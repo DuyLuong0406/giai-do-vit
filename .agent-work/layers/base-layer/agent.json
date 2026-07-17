@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "layerId": "base-layer",
+  "agentId": "base-layer-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": null
+}

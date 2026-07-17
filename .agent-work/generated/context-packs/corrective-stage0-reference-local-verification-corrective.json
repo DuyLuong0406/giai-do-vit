@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage0-reference-local-verification-corrective",
+  "ownerLayerId": "reference",
+  "purpose": "Failure evidence for corrective task stage0-reference-local-verification-corrective.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 296,
+  "dependsOn": [],
+  "generatedAt": "2026-07-17T06:33:56.670Z",
+  "entries": [
+    {
+      "path": ".agent-work/requests/project-fix-reference-local-verification-20260717.json",
+      "purpose": "Failure REF-LOCAL-VERIFY-001: Reference Review Guide requires validation from the external framework checkout instead of the generated game's snapshot-local tools, violating repository isolation.",
+      "required": true,
+      "sha256": "6c43cb634eb1c1b391df1a2efd18dde8238f5dae99491922eed83ad8fa535004",
+      "tokenEstimate": 267
+    }
+  ]
+}

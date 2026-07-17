@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "neutral-contracts",
+  "ownerLayerId": "neutral-contracts",
+  "purpose": "Project architecture constraints for shared typed contracts.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 5000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "purpose": "Approved neutral contract and composition boundaries.",
+      "required": true,
+      "sha256": "5caeded925bcb8eaa054e7a409e9dfbd61b958e5f0ec1a73cd16a36677fd84cb",
+      "tokenEstimate": 41
+    }
+  ],
+  "generatedAt": "2026-07-17T06:40:17.008Z"
+}

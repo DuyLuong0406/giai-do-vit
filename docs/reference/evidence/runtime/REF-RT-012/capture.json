@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-012",
+  "objective": "Record portal SDK console failures while checking whether the core puzzle remains playable.",
+  "status": "closed-observed-with-limitations",
+  "actions": [
+    "Record the Chrome console during selector and gameplay use.",
+    "Correlate recurring portal messages with continued selector/gameplay availability."
+  ],
+  "artifacts": [
+    "console-errors.json"
+  ],
+  "observations": [
+    { "claim": "Six console entries in three repeated pairs report VNG GameInfoLoader/game-info initialization failure.", "status": "observed" },
+    { "claim": "The selector and core puzzle remained usable despite those portal errors.", "status": "observed" },
+    { "claim": "An intentionally blocked-network request or authored loading-overlay fallback was exercised.", "status": "not-observed" }
+  ],
+  "limitations": [
+    "This proves isolation from the observed missing-game-info SDK failure only.",
+    "It does not characterize all portal, network, auth, ads or loading-overlay failure modes."
+  ]
+}

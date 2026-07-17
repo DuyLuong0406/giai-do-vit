@@ -1,0 +1,4 @@
+interface:
+  display_name: "Port HTML Game to Cocos"
+  short_description: "Port HTML prototypes into Cocos projects"
+  default_prompt: "Use $port-html-game-to-cocos to port this HTML gameplay prototype into the current Cocos game."

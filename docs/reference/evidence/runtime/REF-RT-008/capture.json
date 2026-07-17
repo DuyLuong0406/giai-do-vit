@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-008",
+  "objective": "Observe first-clear progression, reward presentation and in-session next-level unlock.",
+  "status": "closed-constrained-unobservable",
+  "actions": [
+    "Finish the initial level while sampling progress milestones.",
+    "Observe the first-clear result and continue to the selector."
+  ],
+  "artifacts": [
+    "01-progress-40.jpg",
+    "02-progress-60.jpg",
+    "03-progress-80.jpg",
+    "04-before-final-screw.jpg",
+    "05-final-box-full.jpg",
+    "06-first-clear-result-x2.jpg",
+    "07-level-2-unlocked.jpg"
+  ],
+  "observations": [
+    { "claim": "Progress displayed 40, 60, 80 and 100 percent during the clear path.", "status": "observed" },
+    { "claim": "The first-clear modal displayed 'Chiến thắng', 'Tiền thưởng lần đầu', reward X2 and 'Tiếp tục'.", "status": "observed" },
+    { "claim": "Level 2 was unlocked in the same session after continue.", "status": "observed" },
+    { "claim": "The unlock survived a fresh reload and exact save-versus-animation/event order was measured.", "status": "constrained-unobservable" }
+  ],
+  "limitations": [
+    "No localStorage inspection or reload-persistence probe was performed.",
+    "Win audio and result-animation timing were not audibly/instrumentally captured."
+  ]
+}

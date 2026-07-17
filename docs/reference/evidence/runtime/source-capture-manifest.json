@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "project": "giai-do-vit",
+  "capturedAt": "2026-07-17T05:55:45.882Z",
+  "captureTool": "Google Chrome controlled in the same Codex session",
+  "chromeSession": "🧩 Gate 0 reference capture",
+  "sourceUrl": "http://127.0.0.1:4173/",
+  "viewport": {
+    "width": 720,
+    "height": 1280,
+    "devicePixelRatio": 1,
+    "orientation": "portrait"
+  },
+  "tab": {
+    "id": "1931877480",
+    "title": "Cocos Creator | screw-puzzle",
+    "url": "http://127.0.0.1:4173/",
+    "lastOpened": "2026-07-17T05:20:58.075Z"
+  },
+  "buildHash": "4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3",
+  "timingsMs": {
+    "cachedReloadToSelectorHidden": 962,
+    "cachedStartClick": 1382,
+    "cachedBoardSample": 3591,
+    "matchingScrewSamples": [
+      462,
+      619,
+      759,
+      961,
+      1268
+    ],
+    "coveredShakeSamples": [
+      311,
+      404,
+      531,
+      670,
+      811,
+      983,
+      1248
+    ],
+    "nonmatchingTraySamples": [
+      480,
+      700,
+      994,
+      1397
+    ],
+    "boxCompletionSamples": [
+      466,
+      622,
+      827,
+      1029,
+      1264,
+      1513,
+      1842
+    ]
+  },
+  "observability": {
+    "fullyObserved": [
+      "splash-selector",
+      "selector-bounds-level1-to-level51",
+      "locked-level",
+      "level1-board",
+      "level2-board",
+      "matching-screw-flight",
+      "covered-screw-rejection",
+      "tray-routing",
+      "automatic-tray-drain",
+      "box-completion",
+      "first-clear-win",
+      "replay-win",
+      "full-tray-failure",
+      "exit-cancel-confirm",
+      "portal-sdk-failure-isolation"
+    ],
+    "staticallyAnchoredButNotAudiblyObserved": [
+      "audio-cue-playback"
+    ],
+    "staticallyAnchoredButNotRuntimeInjected": [
+      "saved-index-51-level-52",
+      "localStorage-subcases"
+    ],
+    "partiallyObserved": [
+      "true-subframe-reservation-race"
+    ],
+    "policyNote": "No localStorage was inspected or modified during Chrome capture."
+  },
+  "checkpoints": {
+    "REF-RT-001": [
+      "01-splash-loading.jpg",
+      "02-level-selector-ready.jpg"
+    ],
+    "REF-RT-002": [
+      "01-level-2-locked-tooltip.jpg",
+      "02-selector-upper-bound-level-51.jpg",
+      "03-selector-lower-bound-level-1.jpg"
+    ],
+    "REF-RT-003": [
+      "01-level-1-clean-board.jpg",
+      "02-level-2-clean-board.jpg"
+    ],
+    "REF-RT-004": [
+      "01-before-matching-green.jpg",
+      "02-lift-and-scale.jpg",
+      "03-flight.jpg",
+      "04-insert.jpg",
+      "05-settle.jpg",
+      "06-post-settle.jpg"
+    ],
+    "REF-RT-005": [
+      "01-covered-before.jpg",
+      "02-shake-311ms.jpg",
+      "03-shake-404ms.jpg",
+      "04-shake-531ms.jpg",
+      "05-reset-670ms.jpg",
+      "06-reset-811ms.jpg",
+      "07-reset-983ms.jpg",
+      "08-reset-1248ms.jpg",
+      "09-covered-screw-remains.jpg"
+    ],
+    "REF-RT-006": [
+      "01-nonmatching-before.jpg",
+      "02-nonmatching-flight-480ms.jpg",
+      "03-nonmatching-flight-700ms.jpg",
+      "04-tray-insert-994ms.jpg",
+      "05-tray-settle-1397ms.jpg",
+      "06-three-orange-in-tray-before-target.jpg",
+      "07-automatic-drain-and-double-complete.jpg",
+      "08-first-box-state.jpg",
+      "09-second-box-state.jpg"
+    ],
+    "REF-RT-007": [
+      "01-box-with-two-before-third.jpg",
+      "02-third-flight-466ms.jpg",
+      "03-third-flight-622ms.jpg",
+      "04-box-full-827ms.jpg",
+      "05-box-shake-1029ms.jpg",
+      "06-box-depart-1264ms.jpg",
+      "07-box-depart-1513ms.jpg",
+      "08-box-gone-1842ms.jpg",
+      "09-replacement-box-progress-20.jpg"
+    ],
+    "REF-RT-008": [
+      "01-progress-40.jpg",
+      "02-progress-60.jpg",
+      "03-progress-80.jpg",
+      "04-before-final-screw.jpg",
+      "05-final-box-full.jpg",
+      "06-first-clear-result-x2.jpg",
+      "07-level-2-unlocked.jpg"
+    ],
+    "REF-RT-009": [
+      "01-replay-level-1-board.jpg",
+      "02-replay-win-no-first-clear-reward.jpg",
+      "03-replay-return-selector.jpg"
+    ],
+    "REF-RT-010": [
+      "01-auto-drain-race-start.jpg",
+      "02-auto-drain-race-after-inputs.jpg",
+      "03-auto-drain-race-draining.jpg",
+      "04-auto-drain-race-settled.jpg",
+      "05-tray-four-pre-fifth.jpg",
+      "06-fifth-screw-departs.jpg",
+      "07-fifth-screw-arrives.jpg",
+      "08-full-tray-failure-modal.jpg",
+      "09-failure-returns-selector-level-2.jpg"
+    ],
+    "REF-RT-011": [
+      "01-exit-confirmation-modal.jpg",
+      "02-cancel-resumes-board.jpg",
+      "03-confirm-returns-selector.jpg"
+    ],
+    "REF-RT-012": [
+      "console-errors.json"
+    ]
+  },
+  "notes": {
+    "REF-RT-010": "The full-tray failure path is fully observed. The earlier automatic-drain sequence is observed, but true sub-frame concurrent reservation timing remains static-source anchored because Chrome canvas input calls were not simultaneous.",
+    "REF-RT-012": "Console evidence records VNG portal SDK initialization errors while selector and gameplay remain available.",
+    "REF-RT-004": "Some late settle samples are byte-identical; treat them as proof of settled state, not distinct motion phases.",
+    "REF-RT-006": "Some tray samples are byte-identical after arrival; use labels as observation windows, not claims of distinct visible states."
+  },
+  "screenshotEncoding": "JPEG (JFIF)"
+}

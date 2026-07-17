@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "controlPlaneVersion": "1.0.0",
+  "installMode": "new-game-template",
+  "projectId": "giai-do-vit",
+  "managedFiles": {}
+}

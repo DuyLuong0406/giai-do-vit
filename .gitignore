@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+temp/
+library/
+local/
+build/
+profiles/
+native/
+*.log
+.game-kit-backups/
+.agent-work/cache/

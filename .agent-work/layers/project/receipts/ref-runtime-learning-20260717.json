@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-runtime-learning-20260717-receipt",
+  "requestId": "ref-runtime-learning-20260717",
+  "targetTaskId": "stage0-runtime-framework-learning",
+  "acceptanceIds": [
+    "PRJ-FL-002"
+  ],
+  "producedAt": "2026-07-17T06:39:27.711Z",
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "report": {
+    "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "sha256": "1dca00f0b978c3f3a0b1b1e7b8f6ca9b85a374f28450e167651a41a8d8a071bb",
+    "checkpointId": "gate-0",
+    "entryIds": [
+      "FW-VAL-001",
+      "FW-PROC-001",
+      "FW-VAL-002",
+      "FW-CAP-001",
+      "FW-PROC-002"
+    ]
+  },
+  "verification": [
+    {
+      "command": "node tools/project-framework-learning.mjs validate --project . --checkpoint gate-0",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Project framework learning validation passed; checkpoints=3, entries=5, actions=0, pendingEntries=5."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs refresh --project . --pack framework-learning --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "framework-learning refreshed; tokenEstimate=4621."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=0; activeTasks=1 before target-task completion."
+    }
+  ],
+  "contextPacks": [
+    {
+      "id": "framework-learning",
+      "manifestPath": ".agent-work/generated/context-packs/framework-learning.json",
+      "manifestSha256": "212ad9609b81bde8192bfdf0234a149b12e62ec72f35dfc0079f00cc5ab65c79",
+      "tokenEstimate": 4621
+    },
+    {
+      "id": "reference",
+      "manifestPath": ".agent-work/generated/context-packs/reference.json",
+      "manifestSha256": "74749be67ae1b5838cf9bb2d2839bc7b4293a3aedeaee77ba68b9676aa5bfd6b",
+      "generatedAt": "2026-07-17T06:34:56.127Z",
+      "tokenEstimate": 5952
+    }
+  ],
+  "crossLayerEvidence": [
+    {
+      "requestId": "ref-runtime-learning-20260717",
+      "statusAtReceipt": "accepted",
+      "evidencePath": "docs/reference/product/RUNTIME-EVIDENCE.md"
+    },
+    {
+      "requestId": "project-fix-reference-local-verification-20260717",
+      "statusAtReceipt": "completed",
+      "evidencePath": ".agent-work/layers/reference/receipts/project-fix-reference-local-verification-20260717.json"
+    }
+  ],
+  "gateState": {
+    "gate0": "ready-for-developer-approval-not-approved",
+    "stage1": "unopened",
+    "reason": "Reference evidence is reconciled and the learning checkpoint is valid, but fidelity constraints, presentation modes and remaining project-owned Stage 0 documents still require developer approval and owning tasks."
+  },
+  "reviewGuide": {
+    "objective": "Review the Gate 0 learning checkpoint as an evidence-backed record without treating it as Gate 0 approval or framework-change authority.",
+    "expectedEndState": "The reviewer confirms five non-duplicative open entries, a valid gate-0 checkpoint, snapshot-local verification and an unopened Stage 1.",
+    "criticalDecisions": [
+      "Exact-observable fidelity never becomes exact-source or hidden-state identity.",
+      "Independent audit corrections and constrained-unobservable facts remain downstream test obligations.",
+      "All framework dispositions remain pending and no shared mutation is authorized."
+    ],
+    "reviewOrder": [
+      "docs/project/FRAMEWORK-IMPROVEMENTS.yaml#gate-0",
+      "docs/reference/REVIEW-GUIDE.md",
+      "docs/reference/product/RUNTIME-EVIDENCE.md",
+      "docs/reference/evidence/runtime/capture-manifest.json",
+      ".agent-work/layers/reference/receipts/project-fix-reference-local-verification-20260717.json",
+      ".agent-work/layers/project/receipts/ref-runtime-learning-20260717.json"
+    ],
+    "knownLimitations": [
+      "Audio, storage mutation, true concurrent input, browser identity and formal timing tolerances were not captured.",
+      "Project SCOPE, ARCHITECTURE, ACCEPTANCE and retention feature specifications are not completed by this task.",
+      "No stage commit exists yet; the orchestrator owns stage-level commit and Gate 0 approval handoff."
+    ],
+    "nextUnopenedGate": "Stage 1 remains unopened until explicit Gate 0 developer approval and all project-owned Gate 0 obligations pass."
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "All five entries remain pending framework-review observations; neither this receipt nor the checkpoint grants shared-framework write authority."
+  }
+}

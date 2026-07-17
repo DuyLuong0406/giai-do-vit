@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Game Character"
+  short_description: "Generate style-locked game characters"
+  brand_color: "#6D5DFB"
+  default_prompt: "Use $generate-game-character to create and validate a Cocos-ready character asset."

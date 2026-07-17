@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "project-fix-reference-local-verification-20260717-receipt",
+  "requestId": "project-fix-reference-local-verification-20260717",
+  "targetTaskId": "stage0-reference-local-verification-corrective",
+  "failureId": "REF-LOCAL-VERIFY-001",
+  "acceptanceIds": [
+    "REF-LOCAL-VERIFY-001"
+  ],
+  "producedAt": "2026-07-17T06:34:18.1376006Z",
+  "changedPaths": [
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/reference/INTAKE.md"
+  ],
+  "verification": [
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "status=valid-with-gaps; errors=0; warnings=0"
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Layered documentation validation passed; retention feature folders validated=0"
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=0"
+    },
+    {
+      "command": "rg -n -F cocos-framework docs/reference --glob *.md",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 1,
+      "result": "No external-checkout references found; zero matches is the expected result."
+    }
+  ],
+  "contextPacks": [
+    {
+      "id": "reference",
+      "manifestPath": ".agent-work/generated/context-packs/reference.json",
+      "manifestSha256": "295638ef4f62e4ccdffa5fc4edb9317704114b42cda2196f1fa7b3930ab33b16",
+      "generatedAt": "2026-07-17T06:31:24.417Z",
+      "tokenEstimate": 5952
+    },
+    {
+      "id": "corrective-stage0-reference-local-verification-corrective",
+      "manifestPath": ".agent-work/generated/context-packs/corrective-stage0-reference-local-verification-corrective.json",
+      "manifestSha256": "1ef1b0d107989dc24bebf27eba58a4ad1e2c85279c2aee1cdd882877c9f3ac60",
+      "generatedAt": "2026-07-17T06:33:56.670Z",
+      "tokenEstimate": 267
+    }
+  ],
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalToolsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "This corrective changes only game-owned reference documentation and task evidence."
+  }
+}

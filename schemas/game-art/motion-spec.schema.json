@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aps.vnggames.net/schemas/game-art/motion-spec.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "name", "fps", "loop", "frames"],
+  "properties": {
+    "schemaVersion": { "const": 1 }, "name": { "type": "string", "minLength": 1 },
+    "fps": { "type": "integer", "minimum": 1, "maximum": 120 }, "loop": { "type": "boolean" },
+    "identityInvariants": { "type": "array", "items": { "type": "string" } },
+    "frames": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["index", "assetId", "durationFrames"], "properties": { "index": { "type": "integer", "minimum": 0 }, "assetId": { "type": "string" }, "durationFrames": { "type": "integer", "minimum": 1 }, "event": { "type": "string" } }, "additionalProperties": false } }
+  }
+}

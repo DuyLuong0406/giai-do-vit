@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aps.vnggames.net/schemas/game-art/art-job-result.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "jobId", "status", "provider", "outputs", "timing", "completedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "jobId": { "type": "string", "minLength": 3 },
+    "status": { "enum": ["succeeded", "failed", "partial", "rejected"] },
+    "provider": { "type": "object", "additionalProperties": false, "required": ["id", "model"], "properties": { "id": { "type": "string" }, "model": { "type": "string" } } },
+    "promptHash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "outputs": { "type": "array", "items": { "$ref": "asset-contract.schema.json" } },
+    "timing": { "type": "object", "additionalProperties": false, "required": ["startedAt", "durationMs"], "properties": { "startedAt": { "type": "string", "format": "date-time" }, "durationMs": { "type": "integer", "minimum": 0 } } },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" },
+          "retryable": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "qa": { "type": "object", "properties": { "technical": { "enum": ["pending", "passed", "failed"] }, "visual": { "enum": ["pending", "approved", "rejected"] }, "runtime": { "enum": ["pending", "passed", "failed"] } }, "additionalProperties": false },
+    "completedAt": { "type": "string", "format": "date-time" }
+  }
+}

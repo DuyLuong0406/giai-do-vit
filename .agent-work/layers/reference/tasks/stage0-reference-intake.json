@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-reference-intake",
+  "layerId": "reference",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Validate and analyze the supplied screw-puzzle web build for Stage 0",
+  "acceptanceIds": [
+    "REF-INTAKE-001",
+    "REF-ANALYSIS-001",
+    "REF-COVERAGE-001",
+    "REF-FLOW-001",
+    "REF-ASSET-001"
+  ],
+  "plannedWritePaths": [
+    "docs/reference/SOURCES.md",
+    "docs/reference/GAMEPLAY.md",
+    "docs/reference/UI-FLOW.md",
+    "docs/reference/META.md",
+    "docs/reference/INTAKE.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/CONFLICTS.md",
+    "docs/reference/PORTING.md",
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/reference/evidence",
+    "docs/reference/product",
+    "docs/reference/base-layer",
+    "docs/reference/gearbox",
+    "docs/reference/retention"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "reference"
+  ],
+  "tokenBudget": 60000,
+  "dependencies": {
+    "taskIds": [],
+    "requestIds": [
+      "ref-static-learning-20260717",
+      "ref-runtime-learning-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/reference/INTAKE.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/product/RUNTIME-EVIDENCE.md",
+    "docs/reference/evidence/runtime/capture-manifest.json",
+    "docs/reference/REVIEW-GUIDE.md"
+  ],
+  "invalidation": {
+    "failureId": "REF-LOCAL-VERIFY-001",
+    "summary": "Reference Review Guide requires validation from the external framework checkout instead of the generated game's snapshot-local tools, violating repository isolation.",
+    "evidencePath": ".agent-work/requests/project-fix-reference-local-verification-20260717.json",
+    "invalidatedAt": "2026-07-17T06:27:27.673Z"
+  }
+}

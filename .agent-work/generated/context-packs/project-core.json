@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "project-core",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Repository rules and approved project-wide constraints required by every task.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 12000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Repository operating rules.",
+      "required": true,
+      "sha256": "6f014306cafd8807accece85355d91d180e54f808e5ac5152344226c32ce0983",
+      "tokenEstimate": 2960
+    },
+    {
+      "path": "docs/project/SCOPE.md",
+      "purpose": "Approved product scope and fidelity mode.",
+      "required": true,
+      "sha256": "b9f50fec4dd3a4c64ed8ed5d0afb4017a4625175a0b70361ee40f435fb64f9e4",
+      "tokenEstimate": 198
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "purpose": "Project-owned layer and ownership boundaries.",
+      "required": true,
+      "sha256": "5caeded925bcb8eaa054e7a409e9dfbd61b958e5f0ec1a73cd16a36677fd84cb",
+      "tokenEstimate": 41
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "purpose": "Cross-layer acceptance index.",
+      "required": true,
+      "sha256": "ed7239e70b91fe40ce39bf58c165bd24a1b453398bc542ad64b204ea52137b39",
+      "tokenEstimate": 46
+    },
+    {
+      "path": "docs/project/QUALITY-POLICY.md",
+      "purpose": "Project-wide resource, browser evidence and QC rules.",
+      "required": true,
+      "sha256": "1187c2189f1799452ece9ad66d5784cfb61b19567bd2ed579164a287e25d7bac",
+      "tokenEstimate": 448
+    },
+    {
+      "path": "docs/project/FRAMEWORK-BOUNDARY.md",
+      "purpose": "Snapshot-only repository boundary and approved framework-change workflow.",
+      "required": true,
+      "sha256": "c291c9c336dfdeb01ed889239e4d0f6eebf5764d4c3f4c6e94a5d1b51b7ba4ff",
+      "tokenEstimate": 470
+    }
+  ],
+  "generatedAt": "2026-07-17T06:40:17.046Z"
+}

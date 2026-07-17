@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-reference-local-verification-corrective",
+  "layerId": "reference",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Correct Stage 0 verification commands to use only the game snapshot",
+  "acceptanceIds": [
+    "REF-INTAKE-001",
+    "REF-ANALYSIS-001",
+    "REF-COVERAGE-001",
+    "REF-FLOW-001",
+    "REF-ASSET-001"
+  ],
+  "plannedWritePaths": [
+    "docs/reference/SOURCES.md",
+    "docs/reference/GAMEPLAY.md",
+    "docs/reference/UI-FLOW.md",
+    "docs/reference/META.md",
+    "docs/reference/INTAKE.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/CONFLICTS.md",
+    "docs/reference/PORTING.md",
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/reference/evidence",
+    "docs/reference/product",
+    "docs/reference/base-layer",
+    "docs/reference/gearbox",
+    "docs/reference/retention"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "reference",
+    "corrective-stage0-reference-local-verification-corrective"
+  ],
+  "tokenBudget": 60000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-reference-intake"
+    ],
+    "requestIds": [
+      "project-fix-reference-local-verification-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage0-reference-intake",
+  "failureEvidencePath": ".agent-work/requests/project-fix-reference-local-verification-20260717.json",
+  "completionEvidencePaths": [
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/reference/INTAKE.md",
+    ".agent-work/layers/reference/receipts/project-fix-reference-local-verification-20260717.json"
+  ]
+}

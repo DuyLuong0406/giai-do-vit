@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "base-contract",
+  "ownerLayerId": "base-layer",
+  "purpose": "Small Base Layer boundary pack for downstream consumers.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 7000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "purpose": "Immutable run input and factual output contract.",
+      "required": true,
+      "sha256": "a17ae8c5f00fccacb6f4711b826c1047e1028af375e80e90f98ae73e1d3ffd54",
+      "tokenEstimate": 32
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "purpose": "Independent Base Layer acceptance IDs.",
+      "required": true,
+      "sha256": "6b25feb20849aabea959201d14195a0dacd55f5a5b99c0ba7ac5a4b44ffe8277",
+      "tokenEstimate": 28
+    }
+  ],
+  "generatedAt": "2026-07-17T03:10:38.864Z"
+}

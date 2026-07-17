@@ -1,0 +1,4 @@
+interface:
+  display_name: "Develop Game in Stages"
+  short_description: "Build and verify Cocos games one stage at a time"
+  default_prompt: "Use $develop-game-in-stages to plan and implement this Cocos game with mandatory test gates."

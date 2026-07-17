@@ -1,0 +1,78 @@
+{
+  "id": "d0o3vl2aac0s72o50dm0",
+  "appId": "1079",
+  "name": "Giải Đố Vít",
+  "logo": [
+    "https://img.choingay.vn/images/games/d17t4ma09c2s72odrvpg.png"
+  ],
+  "smallLogo": [
+    "https://img.choingay.vn/images/games/d17t4mi09c2s72odrvr0.png"
+  ],
+  "description": "{\"game_play\":\"\",\"introduction\":\"\",\"short_description\":\"Game giải đố tháo vít classic mới, thử thách trí tuệ.\",\"publish_info\":[{\"attribute\":\"tag\",\"value\":\"HOT\"}]}",
+  "star": 0,
+  "endpoints": [
+    {
+      "platform": "web",
+      "endpoint": "https://game.choingay.vn/screw-puzzle/index.html?widthRatio=0.562218891&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1079",
+      "region": 0
+    }
+  ],
+  "status": "enabled",
+  "categories": [
+    {
+      "id": "53",
+      "name": "Giải Đố",
+      "type": 0,
+      "subCategories": [],
+      "parentId": "52",
+      "parentPath": "52.",
+      "color": "#532DFF80"
+    },
+    {
+      "id": "60",
+      "name": "Nhẹ Nhàng",
+      "type": 0,
+      "subCategories": [],
+      "parentId": "52",
+      "parentPath": "52.",
+      "color": "#F5F50080"
+    },
+    {
+      "id": "12",
+      "name": "Giải Đố",
+      "type": 0,
+      "subCategories": [],
+      "parentId": "4",
+      "parentPath": "4.",
+      "color": "#532DFF80"
+    }
+  ],
+  "screenshots": [],
+  "cover": [
+    "https://img.choingay.vn/images/games/d17t4mi09c2s72odrvsg.png",
+    "https://img.choingay.vn/images/games/d19tiev6g6hs72o9ls00.png"
+  ],
+  "tags": "",
+  "fullscreen": false,
+  "requireAuth": true,
+  "webShop": "",
+  "mainCover": [],
+  "background": [
+    ""
+  ],
+  "recLogo": [
+    "https://img.choingay.vn/images/games/d8htt40t2n6c72vi1sbg.jpg"
+  ],
+  "additionalData": {
+    "art_style": "2D",
+    "game_name": "Giải Đố Vít",
+    "genre": "Casual",
+    "sub_genre": "Tile Connect",
+    "theme": "Cartoon"
+  },
+  "ageRestriction": 100,
+  "miniAppId": "",
+  "released_date": "2025-05-23T09:26:35Z",
+  "playCount": 23,
+  "slug_name": "giai-do-vit"
+}

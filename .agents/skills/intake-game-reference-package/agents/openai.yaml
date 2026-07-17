@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Reference Intake"
+  short_description: "Validate and normalize game reference packages"
+  default_prompt: "Use $intake-game-reference-package to validate and normalize this game reference package before Stage 0."

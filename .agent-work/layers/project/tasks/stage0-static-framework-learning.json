@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-static-framework-learning",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record framework learning from the Stage 0 static reference slice",
+  "acceptanceIds": [
+    "PRJ-FL-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "reference"
+  ],
+  "tokenBudget": 16000,
+  "dependencies": {
+    "taskIds": [],
+    "requestIds": [
+      "ref-static-learning-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/ref-static-learning-20260717.json"
+  ]
+}

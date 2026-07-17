@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cocos-foundation.local/schemas/game-reference-package-v1.json",
+  "title": "Game Reference Package Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "package", "artifacts", "rights"],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "version", "providedBy"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "providedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "providedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/artifact"
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["declarationPath", "defaultUsage"],
+      "properties": {
+        "declarationPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defaultUsage": {
+          "$ref": "#/definitions/usage"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    }
+  },
+  "definitions": {
+    "usage": {
+      "type": "string",
+      "enum": [
+        "production-approved",
+        "porting-approved",
+        "reference-only",
+        "research-only",
+        "unknown"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "source-code",
+            "game-design",
+            "user-flow",
+            "art-visual",
+            "data",
+            "technical",
+            "screenshot",
+            "video",
+            "wireframe",
+            "source-art",
+            "exported-asset",
+            "audio",
+            "font",
+            "product-link",
+            "playable-build",
+            "other"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["provided", "partial", "missing"]
+        },
+        "locationType": {
+          "type": "string",
+          "enum": ["path", "url"]
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completeness": {
+          "type": "string",
+          "enum": ["complete", "partial", "unknown"]
+        },
+        "authority": {
+          "type": "string",
+          "enum": [
+            "intended-design",
+            "current-implementation",
+            "behavioral-reference",
+            "visual-reference",
+            "inspiration-only",
+            "informational"
+          ]
+        },
+        "usage": {
+          "$ref": "#/definitions/usage"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["web", "cocos", "unity", "native", "other"]
+        },
+        "entryPoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runCommand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["provided", "partial"]
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": [
+              "locationType",
+              "location",
+              "completeness",
+              "authority",
+              "usage"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                { "required": ["locationType"] },
+                { "required": ["location"] },
+                { "required": ["entryPoint"] },
+                { "required": ["runCommand"] }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": { "const": "source-code" },
+              "status": { "enum": ["provided", "partial"] }
+            },
+            "required": ["category", "status"]
+          },
+          "then": {
+            "required": ["platform", "entryPoint"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": { "const": "product-link" },
+              "status": { "enum": ["provided", "partial"] }
+            },
+            "required": ["category", "status"]
+          },
+          "then": {
+            "properties": {
+              "locationType": { "const": "url" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

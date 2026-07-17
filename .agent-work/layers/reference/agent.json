@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "layerId": "reference",
+  "agentId": "reference-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": "stage0-reference-local-verification-corrective",
+  "lastHydratedAt": "2026-07-17T06:28:56.550Z"
+}

@@ -1,0 +1,316 @@
+# Mandatory project-to-framework learning report.
+# Owner: project-agent. Other layers submit observations through cross-layer requests.
+# Update at project start, every gate, every material corrective finding, and final handoff.
+# A framework disposition records review only; it never authorizes framework mutation.
+
+schemaVersion: 1
+project:
+  id: giai-do-vit
+  name: Giải Đố Vít
+  frameworkBaseline:
+    gameKitVersion: "0.1.0"
+    frameworkCommit: null
+  status: active
+  startedAt: "2026-07-17T03:10:38.188Z"
+  completedAt: null
+  lastUpdatedAt: "2026-07-17T06:36:41.137Z"
+ownership:
+  writerLayerId: project
+  writerAgentId: project-agent
+  updatePolicy: gate-and-major-finding
+checkpoints:
+  - id: project-start
+    kind: project-start
+    stageOrGate: project-start
+    taskId: null
+    reviewedAt: "2026-07-17T03:10:38.188Z"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: Report initialized before project evidence was produced.
+  - id: stage0-static-reference-learning
+    kind: task
+    stageOrGate: Stage 0 static reference analysis
+    taskId: stage0-static-framework-learning
+    reviewedAt: "2026-07-17T04:25:18.753Z"
+    outcome: entries-recorded
+    entryIds:
+      - FW-VAL-001
+    rationale: >-
+      The static reference slice has a Completion Review Guide and identifies
+      `level-progression` as an in-scope simple retention feature. The exact
+      read-only reproduction command
+      `node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .`
+      exited 0 and printed `Layered docs validation passed for
+      D:\workspace\cocos-games\giai-do-vit.` followed by `Validated 0 retention
+      feature folder(s).` This checkpoint records the reusable validator gap;
+      runtime closure is still blocked, Gate 0 remains open, and no framework
+      mutation is authorized.
+  - id: gate-0
+    kind: gate
+    stageOrGate: Gate 0 reference evidence ready for developer approval
+    taskId: stage0-runtime-framework-learning
+    reviewedAt: "2026-07-17T06:36:41.137Z"
+    outcome: entries-recorded
+    entryIds:
+      - FW-VAL-001
+      - FW-PROC-001
+      - FW-VAL-002
+      - FW-CAP-001
+      - FW-PROC-002
+    rationale: >-
+      The immutable package has a complete static census and a corrected Google
+      Chrome evidence set: 66 of 66 exported source artifacts passed integrity
+      checks, 62 canonical JPEGs and one console log remain after documented
+      duplicate removal, and REF-RT-001 through REF-RT-012 each have structured
+      capture metadata. Independent audit corrections preserve explicit
+      observed, static-only, constrained-unobservable and not-claimed boundaries.
+      The snapshot-local corrective request
+      `project-fix-reference-local-verification-20260717` also passed package,
+      layered-doc and full-workspace validation from the game root. This learning
+      checkpoint makes the reference slice ready to present for developer Gate 0
+      approval; it does not approve Gate 0, change blocked presentation modes or
+      open Stage 1. Project-owned scope, architecture, acceptance and retention
+      specifications still require their owning tasks, and no framework mutation
+      or framework-change request is authorized.
+entries:
+  - id: FW-VAL-001
+    category: validator
+    title: Layered-doc validator false-passes missing in-scope retention feature folders
+    observation: >-
+      During Stage 0 task `stage0-reference-intake`, the reference analysis
+      identified `level-progression` as the only approved persistent feature and
+      classified it as an in-scope simple retention layer. The project-owned
+      `docs/retention` tree still contained only its catalog README and zero
+      feature directories. Nevertheless, the exact command
+      `node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .`
+      exited 0 and printed `Layered docs validation passed for
+      D:\workspace\cocos-games\giai-do-vit.` and `Validated 0 retention feature
+      folder(s).` Inspection of the game-local snapshot shows that the validator
+      enumerates only existing directories and validates each enumerated folder;
+      it does not reconcile the declared in-scope feature catalog with the
+      project-owned retention topology. The result can therefore falsely satisfy
+      the layered-document portion of Gate 0 while a required retention
+      specification is absent.
+    evidencePaths:
+      - docs/reference/REFERENCE-ANALYSIS.md
+      - docs/reference/INTAKE.md
+      - docs/reference/retention/README.md
+      - docs/retention/README.md
+      - .agent-work/requests/ref-static-learning-20260717.json
+    stageObserved: Stage 0 static reference analysis
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Extend layered-doc validation so its expected retention-feature set comes
+      from a project-owned, machine-readable in-scope catalog, or require an
+      explicit validated no-retention declaration. Fail when an in-scope feature
+      is declared but `docs/retention/<feature-id>` or its required specification
+      and balancing files are missing. Preserve zero-feature projects only when
+      the explicit no-retention state is consistent with reference and project
+      scope evidence.
+    affectedFrameworkAreas:
+      - Stage 0 layered-document validator
+      - Retention feature catalog and topology contract
+      - Gate 0 documentation validation
+    candidateFrameworkPaths:
+      - .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs
+      - .agents/skills/develop-game-in-stages/references/layered-doc-structure.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-PROC-001
+    category: keep-good
+    title: Independent runtime-evidence audit prevented observable-fidelity overclaims
+    observation: >-
+      The Stage 0 runtime export was independently audited before the reference
+      slice was presented for approval. The audit verified 66 of 66 source
+      artifacts by byte count and SHA-256, removed two exact duplicate root
+      screenshots from the canonical set, required REF-RT-012 console evidence
+      to be linked, and rejected filenames or byte-identical frames as proof of
+      animation phases, concurrency or route causality. The corrected evidence
+      now distinguishes observed, partial, static-only,
+      constrained-unobservable, not-observed and not-claimed facts. This process
+      preserved useful screenshots while preventing a nominally "100 percent"
+      clone request from silently becoming an exact-source or unmeasured timing
+      claim.
+    evidencePaths:
+      - docs/reference/product/RUNTIME-EVIDENCE.md
+      - docs/reference/evidence/runtime/capture-manifest.json
+      - docs/reference/CONFLICTS.md
+      - docs/reference/REVIEW-GUIDE.md
+      - .agent-work/requests/ref-runtime-learning-20260717.json
+    stageObserved: Gate 0 runtime reference reconciliation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve an independent read-only runtime-evidence audit before every
+      reference-driven Gate 0 approval. Require the producer to correct artifact
+      integrity, duplicate handling, action context and claim boundaries, then
+      rerun validation before the owning reference task completes. Keep the audit
+      separate from producer self-approval and carry every constrained fact into
+      downstream tests and QC targets.
+    affectedFrameworkAreas:
+      - Stage 0 reference intake process
+      - Independent quality-control workflow
+      - Exact-observable fidelity guidance
+    candidateFrameworkPaths:
+      - .agents/skills/intake-game-reference-package/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-VAL-002
+    category: validator
+    title: Runtime reference evidence has no machine-validated manifest and claim contract
+    observation: >-
+      The pinned game snapshot has validators for the reference package, layered
+      documentation and agent workspace, but no schema or validator for the
+      runtime reference evidence itself. The reference agent and independent
+      auditor therefore had to normalize the capture manifest, reconcile 12
+      per-checkpoint metadata files, verify hashes and JPEG signatures, detect
+      duplicates and downgrade unsupported claims manually. Before correction,
+      a missing console linkage, ambiguous timing labels, duplicate artifacts and
+      legacy filenames could have passed as reviewable evidence without a
+      machine-readable failure.
+    evidencePaths:
+      - docs/reference/product/RUNTIME-EVIDENCE.md
+      - docs/reference/evidence/runtime/capture-manifest.json
+      - docs/reference/evidence/runtime/source-artifact-inventory.json
+      - docs/reference/CONFLICTS.md
+      - docs/reference/REVIEW-GUIDE.md
+    stageObserved: Gate 0 runtime reference reconciliation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add a versioned runtime-reference evidence schema and validator. Require
+      source and canonical inventories, artifact hashes and dimensions, duplicate
+      dispositions, browser and viewport provenance with explicit unavailable
+      reasons, one metadata record per checkpoint, ordered actions, artifact
+      links, typed claim statuses, limitations and integrity totals. Validation
+      should reject missing links, inconsistent counts, unsupported status
+      transitions and claims that lack an allowed evidence class.
+    affectedFrameworkAreas:
+      - Reference evidence schemas
+      - Stage 0 validators
+      - Runtime capture handoff
+    candidateFrameworkPaths:
+      - schemas/agent-work/runtime-reference-evidence.schema.json
+      - tools/validate-reference-runtime-evidence.mjs
+      - .agents/skills/intake-game-reference-package/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-CAP-001
+    category: add-missing
+    title: Reference capture lacks reproducible instrumentation for non-visual runtime facts
+    observation: >-
+      Chrome screenshots closed representative visible paths, but the capture
+      surface did not expose browser version, user agent, locale, absolute
+      per-action timestamps, audio output, localStorage state, event ordering,
+      true simultaneous input, modal pause state or formal motion tolerances.
+      Consequently storage parser cases, reload persistence, reward-event order,
+      reservation races, plate physics, audio mix and several timing claims remain
+      static-only or constrained-unobservable and must become downstream test
+      obligations rather than reference facts.
+    evidencePaths:
+      - docs/reference/product/RUNTIME-EVIDENCE.md
+      - docs/reference/evidence/runtime/capture-manifest.json
+      - docs/reference/REFERENCE-ANALYSIS.md
+      - docs/reference/REVIEW-GUIDE.md
+    stageObserved: Gate 0 runtime reference reconciliation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Provide an opt-in reference capture harness and skill procedure that records
+      browser identity, timestamped input/action traces, console and network
+      context, storage snapshots, application events, audio capture status and
+      repeatable timing samples. Include deterministic multi-input and persistence
+      probes where rights and runtime access allow them. When instrumentation is
+      unavailable, generate explicit constrained-unobservable records and
+      downstream acceptance obligations automatically instead of encouraging
+      visual inference.
+    affectedFrameworkAreas:
+      - Reference runtime capture tooling
+      - Exact-observable clone workflow
+      - Downstream QC target generation
+    candidateFrameworkPaths:
+      - .agents/skills/intake-game-reference-package/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/flow-slice-evidence.md
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-PROC-002
+    category: process
+    title: Review-guide verification commands can escape the generated game snapshot
+    observation: >-
+      The completed Stage 0 reference Review Guide initially instructed reviewers
+      to run from `D:\cocos-framework`, even though this generated game owns a
+      pinned local snapshot and explicitly forbids live tooling dependencies on an
+      adjacent framework checkout. Project review detected the conflict after
+      reference-task completion. Cross-layer request
+      `project-fix-reference-local-verification-20260717` invalidated the historical
+      task, restarted the same stable reference agent and corrected every command
+      to run from the game root. The corrective receipt records package validation
+      `valid-with-gaps` with zero errors/warnings, layered-doc PASS, full workspace
+      validation with zero errors/warnings and no remaining `cocos-framework`
+      reference in reference Markdown.
+    evidencePaths:
+      - docs/reference/REVIEW-GUIDE.md
+      - docs/project/FRAMEWORK-BOUNDARY.md
+      - .agent-work/requests/project-fix-reference-local-verification-20260717.json
+      - .agent-work/layers/reference/receipts/project-fix-reference-local-verification-20260717.json
+    stageObserved: Gate 0 completion review
+    impact: high
+    recurrenceRisk: medium
+    recommendation: >-
+      Require every generated-game Review Guide to declare the game Git root as
+      its working directory and use only snapshot-local tools and skills. Add a
+      validator check that rejects external framework-checkout paths, implicit
+      live dependencies and verification commands that cannot run from the game
+      root. Preserve the corrective-task protocol when a completed guide violates
+      this invariant.
+    affectedFrameworkAreas:
+      - Completion Review Guide generation
+      - Generated-game repository isolation
+      - Agent workspace validation
+    candidateFrameworkPaths:
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - tools/agent-workspace.mjs
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+frameworkReview:
+  status: pending
+  reviewedAt: null
+  reviewedBy: null
+  baselineReviewed: null
+  summary: ""
+  actionChecklist: []

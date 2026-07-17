@@ -1,0 +1,52 @@
+schemaVersion: 1
+
+package:
+  id: giai-do-vit-web-reference
+  title: Giai Do Vit Web Reference
+  version: "1.0.0"
+  providedBy: project-owner
+  providedAt: 2026-07-17
+  notes: Compiled web build supplied for an exact-observable Cocos port.
+
+artifacts:
+  - id: original-source-code
+    category: source-code
+    status: missing
+    notes: Original authoring source is unavailable; only the compiled web build is supplied.
+
+  - id: original-game-design
+    category: game-design
+    status: missing
+
+  - id: original-user-flow
+    category: user-flow
+    status: missing
+
+  - id: original-visual-assets
+    category: art-visual
+    status: provided
+    locationType: path
+    location: web/game.choingay.vn/screw-puzzle/assets
+    completeness: unknown
+    authority: visual-reference
+    usage: production-approved
+
+  - id: original-product-link
+    category: product-link
+    status: missing
+
+  - id: original-playable-build
+    category: playable-build
+    status: provided
+    locationType: path
+    location: web/game.choingay.vn/screw-puzzle
+    completeness: unknown
+    authority: current-implementation
+    usage: porting-approved
+    platform: web
+    entryPoint: index.html
+
+rights:
+  declarationPath: rights/USAGE.md
+  defaultUsage: porting-approved
+  notes: Approved by the project owner for this Cocos recreation.

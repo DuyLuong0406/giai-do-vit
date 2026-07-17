@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "quality-control",
+  "ownerLayerId": "quality-control",
+  "purpose": "Approved targets, project quality policy and acceptance criteria required for independent output review.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 14000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/QUALITY-POLICY.md",
+      "purpose": "Project-owned QC policy, creativity setting and evidence requirements.",
+      "required": true,
+      "sha256": "1187c2189f1799452ece9ad66d5784cfb61b19567bd2ed579164a287e25d7bac",
+      "tokenEstimate": 448
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "purpose": "Cross-layer acceptance IDs checked by QC.",
+      "required": true,
+      "sha256": "ed7239e70b91fe40ce39bf58c165bd24a1b453398bc542ad64b204ea52137b39",
+      "tokenEstimate": 46
+    }
+  ],
+  "generatedAt": "2026-07-17T06:40:17.084Z"
+}

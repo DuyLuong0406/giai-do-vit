@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-007",
+  "objective": "Observe target-box completion, departure, replacement and progress change.",
+  "status": "closed-observed-with-limitations",
+  "actions": [
+    "Start with a target box holding two matching screws.",
+    "Insert the third screw and sample the full, shake, departure and replacement windows."
+  ],
+  "artifacts": [
+    "01-box-with-two-before-third.jpg",
+    "02-third-flight-466ms.jpg",
+    "03-third-flight-622ms.jpg",
+    "04-box-full-827ms.jpg",
+    "05-box-shake-1029ms.jpg",
+    "06-box-depart-1264ms.jpg",
+    "07-box-depart-1513ms.jpg",
+    "08-box-gone-1842ms.jpg",
+    "09-replacement-box-progress-20.jpg"
+  ],
+  "reportedRelativeSampleMs": [466, 622, 827, 1029, 1264, 1513, 1842],
+  "observations": [
+    { "claim": "The third screw filled the box, which shook, departed upward and was replaced; progress later displayed 20 percent.", "status": "observed" },
+    { "claim": "This trace demonstrates the causal physics response of every released plate.", "status": "not-observed" },
+    { "claim": "Exact tween easing, activation delay and audio cue timing were measured.", "status": "constrained-unobservable" }
+  ],
+  "limitations": [
+    "Plate fall/collision behavior needs its own Cocos QC scenario.",
+    "The reported sample delays are observation windows, not a frame-perfect acceptance tolerance."
+  ]
+}

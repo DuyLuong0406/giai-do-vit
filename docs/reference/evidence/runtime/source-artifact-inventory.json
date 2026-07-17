@@ -1,0 +1,399 @@
+{
+  "generatedAt": "2026-07-17T06:01:13.762Z",
+  "files": [
+    {
+      "path": "capture-manifest.json",
+      "bytes": 5265,
+      "sha256": "8167eb1f649552090b629e82d577c58431960834a2beae9f5397408ac420a916"
+    },
+    {
+      "path": "REF-RT-001/01-splash-loading.jpg",
+      "bytes": 22167,
+      "sha256": "9a1e44c860a5c91c61dd39b7cc276993fbdc681a29944fca5d7f403b830df374",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-001/02-level-selector-ready.jpg",
+      "bytes": 75492,
+      "sha256": "d6e36695954dfd3a5febbefb804ceab24515bb4841e1837d6e8fa995ff38772f",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-001-selection.jpg",
+      "bytes": 75492,
+      "sha256": "d6e36695954dfd3a5febbefb804ceab24515bb4841e1837d6e8fa995ff38772f",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-001-splash-0873.jpg",
+      "bytes": 22167,
+      "sha256": "9a1e44c860a5c91c61dd39b7cc276993fbdc681a29944fca5d7f403b830df374",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-002/01-level-2-locked-tooltip.jpg",
+      "bytes": 76674,
+      "sha256": "e7bdbaf5ceffe04851e52237e7385abe6b58e870f60fe8a3b3b57a5c85ebdb5d",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-002/02-selector-upper-bound-level-51.jpg",
+      "bytes": 76292,
+      "sha256": "ee7b5258f9170b30a5def9037ffdd95271fa46fbc1d9689afd68624a2c2d91cd",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-002/03-selector-lower-bound-level-1.jpg",
+      "bytes": 75492,
+      "sha256": "d6e36695954dfd3a5febbefb804ceab24515bb4841e1837d6e8fa995ff38772f",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-003/01-level-1-clean-board.jpg",
+      "bytes": 66979,
+      "sha256": "59291d348c8d1aa213143407e58896df4c3eb42eaf68eb0405f405c8dabf48f7",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-003/02-level-2-clean-board.jpg",
+      "bytes": 76682,
+      "sha256": "145aee2e09594b4464cf9539c15a2a6eeb8c54e3ea679393416b690f7e64059f",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-004/01-before-matching-green.jpg",
+      "bytes": 67002,
+      "sha256": "992da207b3400ffeab25912bcab4e0a086d8059d7f209983ed9451a42a353bf4",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-004/02-lift-and-scale.jpg",
+      "bytes": 67288,
+      "sha256": "18e057a4029baf3f310ab2b5a55f4af407b49abaa4ef8768abecc79de35688b5",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-004/03-flight.jpg",
+      "bytes": 67146,
+      "sha256": "255882c73ea7c7e1afb9f83b1462f4e0459272c2d4243604408f003303680b88",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-004/04-insert.jpg",
+      "bytes": 67011,
+      "sha256": "ccc3520ffd7174128695b581e62aeaf5c9b34ee0f4233a83ec68b59e8eda90c9",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-004/05-settle.jpg",
+      "bytes": 66819,
+      "sha256": "7cada6f00e4d0ec1f952245d997d6e0fddca74f894c6d93fb8f38d69fc2717bc",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-004/06-post-settle.jpg",
+      "bytes": 66819,
+      "sha256": "7cada6f00e4d0ec1f952245d997d6e0fddca74f894c6d93fb8f38d69fc2717bc",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/01-covered-before.jpg",
+      "bytes": 3811,
+      "sha256": "39ef189b9925762dae0c0545444b2cfcd8611b76a7ae281149d9fe470260bf38",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/02-shake-311ms.jpg",
+      "bytes": 3833,
+      "sha256": "0d7fcb7b96e84e4fcf26fe940f1bf2014d4d90200e5e352d398c1c7b28257cdd",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/03-shake-404ms.jpg",
+      "bytes": 3840,
+      "sha256": "4cc0b1d70689d0e2a223091d3fb805abce72a1040cc577552cb91daa27277ae7",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/04-shake-531ms.jpg",
+      "bytes": 3845,
+      "sha256": "9023ecdfce176f7c7c9022c4c24d1f003e3f949304ec19f4f7e0699bd9fc7369",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/05-reset-670ms.jpg",
+      "bytes": 3811,
+      "sha256": "39ef189b9925762dae0c0545444b2cfcd8611b76a7ae281149d9fe470260bf38",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/06-reset-811ms.jpg",
+      "bytes": 3811,
+      "sha256": "39ef189b9925762dae0c0545444b2cfcd8611b76a7ae281149d9fe470260bf38",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/07-reset-983ms.jpg",
+      "bytes": 3811,
+      "sha256": "39ef189b9925762dae0c0545444b2cfcd8611b76a7ae281149d9fe470260bf38",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/08-reset-1248ms.jpg",
+      "bytes": 3811,
+      "sha256": "39ef189b9925762dae0c0545444b2cfcd8611b76a7ae281149d9fe470260bf38",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-005/09-covered-screw-remains.jpg",
+      "bytes": 76682,
+      "sha256": "145aee2e09594b4464cf9539c15a2a6eeb8c54e3ea679393416b690f7e64059f",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/01-nonmatching-before.jpg",
+      "bytes": 76682,
+      "sha256": "145aee2e09594b4464cf9539c15a2a6eeb8c54e3ea679393416b690f7e64059f",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/02-nonmatching-flight-480ms.jpg",
+      "bytes": 77250,
+      "sha256": "0044c422511cdbaca63b6884ffe6a9db354d2b876c8bb3ff50127da4aab3db8b",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/03-nonmatching-flight-700ms.jpg",
+      "bytes": 76678,
+      "sha256": "09e03e65f354fb9a112ab357052ea9d0e144097750f1286efbc45cc98aaf9456",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/04-tray-insert-994ms.jpg",
+      "bytes": 76678,
+      "sha256": "09e03e65f354fb9a112ab357052ea9d0e144097750f1286efbc45cc98aaf9456",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/05-tray-settle-1397ms.jpg",
+      "bytes": 76678,
+      "sha256": "09e03e65f354fb9a112ab357052ea9d0e144097750f1286efbc45cc98aaf9456",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/06-three-orange-in-tray-before-target.jpg",
+      "bytes": 54806,
+      "sha256": "14ba7310223b537576528093430d80e68ee4b206b983731801ae5c6cf48406cc",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/07-automatic-drain-and-double-complete.jpg",
+      "bytes": 45269,
+      "sha256": "2f80c467d3714751970d885af9a16d13187e106300c984a6954fbeebdb100952",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/08-first-box-state.jpg",
+      "bytes": 74871,
+      "sha256": "5420af700f44b9194f72ce0ac75a8b02e0e8b28335d1f4583d5b83a9d43ecdf3",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-006/09-second-box-state.jpg",
+      "bytes": 72715,
+      "sha256": "b2b955b239867fef1d0d428c6401803e5da09bfafe1467ca7e88c700575f901d",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/01-box-with-two-before-third.jpg",
+      "bytes": 66725,
+      "sha256": "57c2447a98e187efc8c7f193da31ed57cf0ebf0efade01d4480f3ae9a3edb2f6",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/02-third-flight-466ms.jpg",
+      "bytes": 67209,
+      "sha256": "c8171ba9f18147b4d1288288d94777d0d402db0f1957db63a673409cafe7d2d1",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/03-third-flight-622ms.jpg",
+      "bytes": 66463,
+      "sha256": "2ca09e743a60780182d7ad3a32a1d0a2912b2dab5361daaf8af44b40b46ee32b",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/04-box-full-827ms.jpg",
+      "bytes": 66877,
+      "sha256": "906b3ccf76bf89ea102f4f7faf4e889b97517789dff4cb9d90df5a26ee5dbefb",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/05-box-shake-1029ms.jpg",
+      "bytes": 66924,
+      "sha256": "fa4c096f8ed882f8e58c0ee6a11af89939e56a61a9648c7e0fcc6eec374fc166",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/06-box-depart-1264ms.jpg",
+      "bytes": 66748,
+      "sha256": "efd31e7b8cb5bf36292faec3a557f3169cd87376a9b6dc56a69750dcb5b6558b",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/07-box-depart-1513ms.jpg",
+      "bytes": 66811,
+      "sha256": "f168050b3a755a0b76b08f8572b0a5bb9c85accf533dc7dd435f81dbb345803b",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/08-box-gone-1842ms.jpg",
+      "bytes": 59243,
+      "sha256": "97dab74e35052bbfe78b9d0447377d320b2256f6c0b0222260ec27a975c5326f",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-007/09-replacement-box-progress-20.jpg",
+      "bytes": 64919,
+      "sha256": "575a4ed9262d5e81f58d56ecd5cfc22a8e2fe138cc71cfacea773e0977437b2e",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-008/01-progress-40.jpg",
+      "bytes": 62620,
+      "sha256": "93275d16ee65eced2d0ecee919445ed2c7326b96beb2871b6119de29cdd16aee",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-008/02-progress-60.jpg",
+      "bytes": 53855,
+      "sha256": "5baa1d533224926206fc571586aca670ad291e7eb58ca661e615d2304b54746d",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-008/03-progress-80.jpg",
+      "bytes": 47057,
+      "sha256": "bab4f3ef31152601fc75729751918e6fc2591f89592528bbfe2d66a7b424dd2e",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-008/04-before-final-screw.jpg",
+      "bytes": 39547,
+      "sha256": "e373b2856b1559acf5610e0af6fd72d1dcde5369c1b02a06bdcf8fe561f52440",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-008/05-final-box-full.jpg",
+      "bytes": 25732,
+      "sha256": "00ceb74eeb51ec997410445a3a08f58ae3ac1dc8598c9dc1f1f686ae16ea5127",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-008/06-first-clear-result-x2.jpg",
+      "bytes": 52132,
+      "sha256": "35995610242c80b7551d1f47980b44252256a7fef8748f2f86b7ded32d23e0fb",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-008/07-level-2-unlocked.jpg",
+      "bytes": 76094,
+      "sha256": "40de00d996c541bb256b04fc5a70eb003fb8595e84c9c8c2a3233bd57de0ae7a",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-009/01-replay-level-1-board.jpg",
+      "bytes": 66860,
+      "sha256": "de531598ea465b45483eae2d316dc5d78ef3c0bf21a1f634022871109b6a7554",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-009/02-replay-win-no-first-clear-reward.jpg",
+      "bytes": 45427,
+      "sha256": "e7a795869be8fed1c1f2dfe0ab0956032f112a8a4ceb9e0961de0eb925dc1071",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-009/03-replay-return-selector.jpg",
+      "bytes": 76094,
+      "sha256": "40de00d996c541bb256b04fc5a70eb003fb8595e84c9c8c2a3233bd57de0ae7a",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/01-auto-drain-race-start.jpg",
+      "bytes": 76968,
+      "sha256": "6e5b7c33e0f209729e21964d9c3eaee2c49f6926e0884c9bf32d4f4342025ebb",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/02-auto-drain-race-after-inputs.jpg",
+      "bytes": 74896,
+      "sha256": "9c5a5b279f92c06b35af0354aca6f6694ea2fa9c8d309badf5445b51eee9b982",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/03-auto-drain-race-draining.jpg",
+      "bytes": 75194,
+      "sha256": "7da1676376d70a8e379e03ef075b81e01fc20bf9136230fb680fa75db19bcfad",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/04-auto-drain-race-settled.jpg",
+      "bytes": 71354,
+      "sha256": "f7475cc9f4975e8fb99463d16c11be9d86927ab574b7b82a45520e15ed5ff804",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/05-tray-four-pre-fifth.jpg",
+      "bytes": 79132,
+      "sha256": "35cb2bfad8f49c7e3e15229103cadeac5c58b9982ec978138ac18df2f9b31583",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/06-fifth-screw-departs.jpg",
+      "bytes": 79341,
+      "sha256": "751cd8071ae8ffeb4fc98c6c2742ae9244c90ade4a440dd67e94e6f3904a78c0",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/07-fifth-screw-arrives.jpg",
+      "bytes": 81143,
+      "sha256": "2d7ae2a6288e087bf87b93a71595e5393361f5fa7badc888e5e586d436822947",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/08-full-tray-failure-modal.jpg",
+      "bytes": 67198,
+      "sha256": "2f7ad69be3c3e36f2810da42e6a7072147d5f4e8b8b86481bd6867bf853baee2",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-010/09-failure-returns-selector-level-2.jpg",
+      "bytes": 76094,
+      "sha256": "40de00d996c541bb256b04fc5a70eb003fb8595e84c9c8c2a3233bd57de0ae7a",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-011/01-exit-confirmation-modal.jpg",
+      "bytes": 61799,
+      "sha256": "72e1015703318eeec8c036aab4157dfb4f6e47afd7014ec1e016f51cb2a4acd2",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-011/02-cancel-resumes-board.jpg",
+      "bytes": 57566,
+      "sha256": "532f3cb4bcfc24f4004a1123398d5ff4c07aab16840eb7b2617233f4eaa4d6e4",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-011/03-confirm-returns-selector.jpg",
+      "bytes": 76094,
+      "sha256": "40de00d996c541bb256b04fc5a70eb003fb8595e84c9c8c2a3233bd57de0ae7a",
+      "jpeg": true
+    },
+    {
+      "path": "REF-RT-012/console-errors.json",
+      "bytes": 3710,
+      "sha256": "78928e593e23d61d963dd6f450c76d6f84c26877b688fc975444fce5d23d82dd"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-runtime-learning-20260717",
+  "sourceLayerId": "reference",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage0-reference-intake",
+  "title": "Record Gate 0 runtime-reference framework learnings",
+  "requestedBehavior": "Review the completed static and Chrome runtime reference intake, record evidence-backed good practices, defects, missing capabilities or skill/template improvements in docs/project/FRAMEWORK-IMPROVEMENTS.yaml, and add or update the Gate 0 checkpoint without authorizing framework mutation.",
+  "requestedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "Reference runtime evidence and independent audit corrections are reviewed",
+    "Gate 0 checkpoint records an exact evidence-backed disposition",
+    "Any proposed shared change remains non-authorizing and follows framework change control"
+  ],
+  "evidencePaths": [
+    "docs/reference/product/RUNTIME-EVIDENCE.md",
+    "docs/reference/evidence/runtime/capture-manifest.json",
+    "docs/reference/REFERENCE-ANALYSIS.md"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage0-runtime-framework-learning",
+  "receiptPath": ".agent-work/layers/project/receipts/ref-runtime-learning-20260717.json"
+}

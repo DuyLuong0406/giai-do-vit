@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-001",
+  "objective": "Observe the loading shell reaching the level selector.",
+  "status": "closed-observed-with-limitations",
+  "actions": [
+    "Open the locally served declared build in the captured Chrome tab.",
+    "Reload the cached build and observe the splash sample and selector-ready state."
+  ],
+  "artifacts": [
+    "01-splash-loading.jpg",
+    "02-level-selector-ready.jpg"
+  ],
+  "observations": [
+    { "claim": "A splash frame at 87.3 percent was visible.", "status": "observed" },
+    { "claim": "The selector became player-visible and interactive.", "status": "observed" },
+    { "claim": "A representative cached selector-ready sample was reported at about 962 ms after reload.", "status": "partial", "note": "The source field name is ambiguous and no request trace or capture start/end timestamp exists; this is not a formal load-time tolerance." }
+  ],
+  "limitations": [
+    "Only one splash-progress frame was captured; the full progress curve and request ordering were not recorded.",
+    "Chrome version, user agent, locale and audio were not captured."
+  ]
+}

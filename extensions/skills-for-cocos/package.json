@@ -1,0 +1,49 @@
+{
+  "package_version": 2,
+  "name": "skills-for-cocos",
+  "version": "1.3.0",
+  "title": "Skills For Cocos",
+  "description": "AI automation skills for Cocos Creator 3.8 via REST API + job queue.",
+  "author": "SoulPlay",
+  "editor": ">=3.8.0",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "node ./node_modules/typescript/bin/tsc -p ./tsconfig.json --pretty false",
+    "test": "node scripts/source-integrity-smoke.mjs && node scripts/security-smoke.mjs && node scripts/release-smoke.mjs && node scripts/ui-binding-smoke.mjs && node scripts/texture-slice-smoke.mjs && node scripts/animation-authoring-smoke.mjs && node scripts/animator-binding-smoke.mjs && node scripts/particle-config-smoke.mjs",
+    "test:security": "npm run build && npm test",
+    "watch": "node ./node_modules/typescript/bin/tsc -w -p ./tsconfig.json",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:watch": "node scripts/deploy.mjs --watch",
+    "pack": "node scripts/pack.mjs",
+    "pack:repo": "node scripts/pack.mjs --out ../SkillsForCocos.zip"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "adm-zip": "^0.5.16",
+    "typescript": "^5.4.0"
+  },
+  "contributions": {
+    "menu": [
+      {
+        "path": "i18n:menu.develop",
+        "label": "Skills For Cocos/Start Server",
+        "message": "start-server"
+      },
+      {
+        "path": "i18n:menu.develop",
+        "label": "Skills For Cocos/Stop Server",
+        "message": "stop-server"
+      },
+      {
+        "path": "i18n:menu.develop",
+        "label": "Skills For Cocos/Reinstall Agent Docs",
+        "message": "reinstall-docs"
+      }
+    ],
+    "messages": {
+      "start-server": { "methods": ["startServer"] },
+      "stop-server": { "methods": ["stopServer"] },
+      "reinstall-docs": { "methods": ["reinstallDocs"] }
+    }
+  }
+}

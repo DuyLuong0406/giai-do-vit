@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-runtime-framework-learning",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record Gate 0 runtime-reference framework learning",
+  "acceptanceIds": [
+    "PRJ-FL-002"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "reference"
+  ],
+  "tokenBudget": 16000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-reference-intake"
+    ],
+    "requestIds": [
+      "ref-runtime-learning-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/ref-runtime-learning-20260717.json"
+  ]
+}

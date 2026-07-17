@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "layerId": "project",
+  "agentId": "project-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": "stage0-runtime-framework-learning",
+  "lastHydratedAt": "2026-07-17T06:35:47.304Z"
+}

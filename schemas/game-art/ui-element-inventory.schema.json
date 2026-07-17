@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aps.vnggames.net/schemas/game-art/ui-element-inventory.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "screenId", "reference", "review", "coverage", "elements", "ignoredRegions"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "screenId": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "rightsDeclaration", "width", "height"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "rightsDeclaration": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "styleContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "contractHash"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "contractHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["draft", "changes-requested", "approved"] },
+        "approvedBy": { "type": "string", "minLength": 1 },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "contentHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "notes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "approved" } }, "required": ["status"] },
+          "then": {
+            "properties": { "approvedBy": true, "approvedAt": true, "contentHash": true },
+            "required": ["approvedBy", "approvedAt", "contentHash"]
+          }
+        }
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimumRatio", "zones"],
+      "properties": {
+        "minimumRatio": { "type": "number", "minimum": 0.9, "maximum": 1 },
+        "zones": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "sourceRect", "elementIds", "ignoredRegionIds"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "name": { "type": "string", "minLength": 1 },
+              "sourceRect": { "$ref": "#/$defs/rect" },
+              "elementIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+              "ignoredRegionIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+            }
+          }
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/element" }
+    },
+    "ignoredRegions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ignoredRegion" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0 },
+        "y": { "type": "integer", "minimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "semanticRole", "componentId", "state", "sourceRect", "illustration", "contentPolicy", "assetStrategy", "dynamic", "localized", "responsive", "confidence", "status", "questions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "category": { "enum": ["screen", "container", "panel", "slot", "button", "icon", "label", "character-art", "background-art", "progress", "badge", "decoration"] },
+        "semanticRole": { "type": "string", "minLength": 1 },
+        "parentId": { "$ref": "#/$defs/id" },
+        "zIndex": { "type": "integer" },
+        "componentId": { "$ref": "#/$defs/id" },
+        "state": { "type": "string", "minLength": 1 },
+        "sourceRect": { "$ref": "#/$defs/rect" },
+        "illustration": { "type": "string", "pattern": "^element-crops/[a-zA-Z0-9_-]+\\.png$" },
+        "contentPolicy": { "enum": ["generated-bitmap", "runtime-text", "runtime-data", "cocos-primitive", "composite", "existing-asset"] },
+        "assetStrategy": { "enum": ["generate", "reuse", "runtime", "existing"] },
+        "visibleContent": { "type": "string" },
+        "dynamic": { "type": "boolean" },
+        "localized": { "type": "boolean" },
+        "interaction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "enum": ["none", "tap", "toggle", "drag", "scroll"] },
+            "callback": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
+        "nineSlice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "notes": { "type": "string" }
+          }
+        },
+        "responsive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "anchor", "safeArea"],
+          "properties": {
+            "mode": { "enum": ["fixed", "pin", "stretch", "aspect-fit", "aspect-fill", "flow"] },
+            "anchor": { "type": "string", "minLength": 1 },
+            "safeArea": { "type": "boolean" },
+            "notes": { "type": "string" }
+          }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "status": { "enum": ["captured", "needs-clarification"] },
+        "questions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      }
+    },
+    "ignoredRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "sourceRect", "illustration", "reason"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "sourceRect": { "$ref": "#/$defs/rect" },
+        "illustration": { "type": "string", "pattern": "^ignored-crops/[a-zA-Z0-9_-]+\\.png$" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

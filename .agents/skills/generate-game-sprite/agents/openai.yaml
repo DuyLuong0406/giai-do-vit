@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Game Sprite"
+  short_description: "Generate gameplay-safe sprites and props"
+  brand_color: "#6D5DFB"
+  default_prompt: "Use $generate-game-sprite to create a gameplay-safe sprite under the project style contract."

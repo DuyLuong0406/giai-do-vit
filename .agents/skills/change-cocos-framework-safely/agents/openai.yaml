@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change Cocos Framework Safely"
+  short_description: "Gate framework changes through approval and MR"
+  default_prompt: "Use $change-cocos-framework-safely to propose or execute an approved framework change without mutating it from a game project."

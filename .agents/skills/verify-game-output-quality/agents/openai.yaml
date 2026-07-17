@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify Game Output Quality"
+  short_description: "Gate game output against approved targets"
+  default_prompt: "Use $verify-game-output-quality to prepare targets, audit resources, capture Chrome evidence, and return PASS or FIX_REQUIRED."

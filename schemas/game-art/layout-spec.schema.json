@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aps.vnggames.net/schemas/game-art/layout-spec.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "designSize", "elements"],
+  "properties": {
+    "schemaVersion": { "enum": [1, 2] },
+    "designSize": { "$ref": "#/$defs/size" },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "contentHash", "approvalStatus"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "contentHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "approvalStatus": { "const": "approved" }
+      }
+    },
+    "safeArea": { "type": "object", "properties": { "top": { "type": "number", "minimum": 0 }, "right": { "type": "number", "minimum": 0 }, "bottom": { "type": "number", "minimum": 0 }, "left": { "type": "number", "minimum": 0 } }, "additionalProperties": false },
+    "elements": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["id", "type", "rect", "anchor", "assetId"], "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" }, "parentId": { "type": "string" }, "inventoryElementId": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+        "type": { "enum": ["panel", "button", "icon", "label", "decoration", "progress"] },
+        "rect": { "type": "object", "required": ["x", "y", "width", "height"], "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "width": { "type": "number", "exclusiveMinimum": 0 }, "height": { "type": "number", "exclusiveMinimum": 0 } }, "additionalProperties": false },
+        "anchor": { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 } }, "additionalProperties": false },
+        "assetId": { "type": "string" }, "nineSlice": { "$ref": "#/$defs/nineSlice" }, "text": { "type": "string" }
+      } }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "schemaVersion": { "const": 2 } }, "required": ["schemaVersion"] },
+      "then": { "properties": { "inventory": true }, "required": ["inventory"] }
+    }
+  ],
+  "$defs": {
+    "size": { "type": "object", "required": ["width", "height"], "properties": { "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+    "nineSlice": { "type": "object", "required": ["left", "right", "top", "bottom"], "properties": { "left": { "type": "integer", "minimum": 0 }, "right": { "type": "integer", "minimum": 0 }, "top": { "type": "integer", "minimum": 0 }, "bottom": { "type": "integer", "minimum": 0 } }, "additionalProperties": false }
+  }
+}

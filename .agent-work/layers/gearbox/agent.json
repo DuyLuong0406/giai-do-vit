@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "layerId": "gearbox",
+  "agentId": "gearbox-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": null
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "projectId": "giai-do-vit",
+  "orchestratorAgentId": "main-orchestrator",
+  "generatedContextRoot": ".agent-work/generated/context-packs",
+  "frameworkChangeControl": {
+    "mode": "snapshot-only",
+    "policyPath": "docs/project/FRAMEWORK-BOUNDARY.md",
+    "requestRoot": ".agent-work/framework-requests",
+    "writePolicy": "explicit-developer-approval-only",
+    "branchPrefix": "codex/",
+    "targetBranch": "main",
+    "reviewMethod": "merge-request"
+  },
+  "qualityControl": {
+    "layerId": "quality-control",
+    "policyPath": "docs/project/QUALITY-POLICY.md",
+    "defaultCreativeFreedomPercent": 20,
+    "previewRuntime": "cocos-browser-preview",
+    "evidenceBrowser": "google-chrome"
+  },
+  "layers": [
+    {
+      "id": "project",
+      "kind": "project",
+      "writerAgentId": "project-agent",
+      "agentDirectory": ".agent-work/layers/project",
+      "writeScopes": [
+        "docs/README.md",
+        "docs/project",
+        "docs/retention/README.md"
+      ]
+    },
+    {
+      "id": "reference",
+      "kind": "reference",
+      "writerAgentId": "reference-agent",
+      "agentDirectory": ".agent-work/layers/reference",
+      "writeScopes": [
+        "docs/reference"
+      ]
+    },
+    {
+      "id": "base-layer",
+      "kind": "base-layer",
+      "writerAgentId": "base-layer-agent",
+      "agentDirectory": ".agent-work/layers/base-layer",
+      "writeScopes": [
+        "assets/app/gameplay",
+        "docs/base-layer",
+        "test/base-layer"
+      ]
+    },
+    {
+      "id": "gearbox",
+      "kind": "gearbox",
+      "writerAgentId": "gearbox-agent",
+      "agentDirectory": ".agent-work/layers/gearbox",
+      "writeScopes": [
+        "assets/app/gearbox",
+        "docs/gearbox",
+        "test/gearbox"
+      ]
+    },
+    {
+      "id": "neutral-contracts",
+      "kind": "neutral-contracts",
+      "writerAgentId": "neutral-contracts-agent",
+      "agentDirectory": ".agent-work/layers/neutral-contracts",
+      "writeScopes": [
+        "assets/app/contracts",
+        "docs/contracts",
+        "test/contracts"
+      ]
+    },
+    {
+      "id": "integration",
+      "kind": "integration",
+      "writerAgentId": "integration-agent",
+      "agentDirectory": ".agent-work/layers/integration",
+      "writeScopes": [
+        "assets/app/bootstrap",
+        "assets/app/platform",
+        "docs/integration",
+        "test/integration"
+      ]
+    },
+    {
+      "id": "quality-control",
+      "kind": "quality-control",
+      "writerAgentId": "quality-control-agent",
+      "agentDirectory": ".agent-work/layers/quality-control",
+      "writeScopes": [
+        "docs/quality"
+      ]
+    }
+  ]
+}

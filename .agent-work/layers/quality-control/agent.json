@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "layerId": "quality-control",
+  "agentId": "quality-control-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": null,
+  "role": "Independent quality gate owner; prepares targets, audits resources, captures Chrome evidence and returns FIX_REQUIRED or PASS without editing producer-owned output.",
+  "defaultCreativeFreedomPercent": 20
+}

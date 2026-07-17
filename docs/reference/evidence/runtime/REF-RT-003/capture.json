@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-003",
+  "objective": "Capture clean initialized boards for the first two authored layouts.",
+  "status": "closed-observed",
+  "actions": [
+    "Start display level 1 and capture the untouched board.",
+    "After unlocking level 2 in the same session, start it and capture the untouched board."
+  ],
+  "artifacts": [
+    "01-level-1-clean-board.jpg",
+    "02-level-2-clean-board.jpg"
+  ],
+  "observations": [
+    { "claim": "Level 1 and level 2 board composition, title, three target boxes, five-slot tray and progress indicator rendered at 720 by 1280.", "status": "observed" },
+    { "claim": "Level 2 rendered a top heart, four cyan corner plates and a lower yellow cross with the overlap ordering described by serialized layout evidence.", "status": "observed" }
+  ],
+  "limitations": [
+    "Random screw-color assignment means the captured colors are one sample, not a deterministic per-level palette.",
+    "No formal geometry tolerance was measured."
+  ]
+}

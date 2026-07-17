@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Animation Frames"
+  short_description: "Generate stable sprite animation frames"
+  brand_color: "#6D5DFB"
+  default_prompt: "Use $generate-game-animation-frames to create identity-stable frames and a Cocos animation plan."

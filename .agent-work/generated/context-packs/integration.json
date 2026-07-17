@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "integration",
+  "ownerLayerId": "integration",
+  "purpose": "Composition-root and platform adapter integration context.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 9000,
+  "dependsOn": [
+    "project-core",
+    "base-contract",
+    "gearbox"
+  ],
+  "entries": [
+    {
+      "path": "assets/app/bootstrap/createGameRuntime.ts",
+      "purpose": "Current composition root implementation.",
+      "required": true,
+      "sha256": "7e29d9b9840a1138c431d12827083e0446e0cba0f821c4a56547df9f7e83ec11",
+      "tokenEstimate": 380
+    },
+    {
+      "path": "assets/app/bootstrap/GameBootstrap.ts",
+      "purpose": "Cocos bootstrap adapter.",
+      "required": true,
+      "sha256": "72cee1c015f00cb930fdc737c3a63786c672bd062fccc5b252cc60da254e5bdd",
+      "tokenEstimate": 121
+    },
+    {
+      "path": "assets/app/platform/ProjectAdsBridge.ts",
+      "purpose": "Project platform adapter boundary.",
+      "required": true,
+      "sha256": "d5211f73e766098ff4bb99858b982d33323b4e059167bd2aa56065df5c683e07",
+      "tokenEstimate": 115
+    }
+  ],
+  "generatedAt": "2026-07-17T03:10:38.877Z"
+}

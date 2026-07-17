@@ -1,0 +1,901 @@
+{
+  "app_id": "1079",
+  "name": "Giải Đố Vít",
+  "slug": "giai-do-vit",
+  "endpoint": "https://game.choingay.vn/screw-puzzle/index.html?widthRatio=0.562218891&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1079",
+  "entry_file": "web/game.choingay.vn/screw-puzzle/index.html",
+  "downloaded_files": 91,
+  "downloaded_bytes": 6065788,
+  "queued_urls": 118,
+  "candidate_misses": 18,
+  "errors": [
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/cocos2d-js.js",
+      "error": "Not Found",
+      "status": 404
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/physics-min.js",
+      "error": "Not Found",
+      "status": 404
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/physics.js",
+      "error": "Not Found",
+      "status": 404
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/jsb-adapter/jsb-engine.js",
+      "error": "Not Found",
+      "status": 404
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/src/cocos2d-jsb.js",
+      "error": "Not Found",
+      "status": 404
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/src/cocos2d-runtime.js",
+      "error": "Not Found",
+      "status": 404
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/jsb-adapter/engine/index.js",
+      "error": "Not Found",
+      "status": 404
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/src/physics.js",
+      "error": "Not Found",
+      "status": 404
+    },
+    {
+      "url": "https://portal-be.choingay.vn/v1",
+      "error": "Not Found",
+      "status": 404
+    }
+  ],
+  "truncated_reason": null,
+  "elapsed_seconds": 21.976,
+  "files": [
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/index.html?widthRatio=0.562218891&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1079",
+      "final_url": "https://game.choingay.vn/screw-puzzle/index.html?widthRatio=0.562218891&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1079",
+      "path": "web/game.choingay.vn/screw-puzzle/index.html",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 3012,
+      "sha256": "1af3cd56f20b417d31295665c5b58d10139c3503c725b6a05ac81a3a9ffc2385"
+    },
+    {
+      "url": "https://img.choingay.vn/images/games/d17t4ma09c2s72odrvpg.png",
+      "final_url": "https://img.choingay.vn/images/games/d17t4ma09c2s72odrvpg.png",
+      "path": "web/img.choingay.vn/images/games/d17t4ma09c2s72odrvpg.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 37201,
+      "sha256": "0e2e456b7592425eaff72d7c3b2a205e82d3c588252db65a0d72c24e13ea9604"
+    },
+    {
+      "url": "https://img.choingay.vn/images/games/d17t4mi09c2s72odrvr0.png",
+      "final_url": "https://img.choingay.vn/images/games/d17t4mi09c2s72odrvr0.png",
+      "path": "web/img.choingay.vn/images/games/d17t4mi09c2s72odrvr0.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 37201,
+      "sha256": "0e2e456b7592425eaff72d7c3b2a205e82d3c588252db65a0d72c24e13ea9604"
+    },
+    {
+      "url": "https://img.choingay.vn/images/games/d17t4mi09c2s72odrvsg.png",
+      "final_url": "https://img.choingay.vn/images/games/d17t4mi09c2s72odrvsg.png",
+      "path": "web/img.choingay.vn/images/games/d17t4mi09c2s72odrvsg.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 37201,
+      "sha256": "0e2e456b7592425eaff72d7c3b2a205e82d3c588252db65a0d72c24e13ea9604"
+    },
+    {
+      "url": "https://img.choingay.vn/images/games/d19tiev6g6hs72o9ls00.png",
+      "final_url": "https://img.choingay.vn/images/games/d19tiev6g6hs72o9ls00.png",
+      "path": "web/img.choingay.vn/images/games/d19tiev6g6hs72o9ls00.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 49726,
+      "sha256": "b2728d0e88f746328fe20cfa8d63b10837b326fbda3b7c2e701a8d024f1bed88"
+    },
+    {
+      "url": "https://img.choingay.vn/images/games/d8htt40t2n6c72vi1sbg.jpg",
+      "final_url": "https://img.choingay.vn/images/games/d8htt40t2n6c72vi1sbg.jpg",
+      "path": "web/img.choingay.vn/images/games/d8htt40t2n6c72vi1sbg.jpg",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 26981,
+      "sha256": "44e3e21ba88656967824fcfb0562793004e1231315d971f752f50feab8fe85de"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/src/settings.7db10.js",
+      "final_url": "https://game.choingay.vn/screw-puzzle/src/settings.7db10.js",
+      "path": "web/game.choingay.vn/screw-puzzle/src/settings.7db10.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 460,
+      "sha256": "9f904293cf5ec121404ce212457f108fa38c5f511b83c05986c7f8046b20ee2c"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/index.5c69d.js",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/index.5c69d.js",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/index.5c69d.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 85317,
+      "sha256": "3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 5460,
+      "sha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 70972,
+      "sha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/import/04/045dda00b.3cb8b.json",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/import/04/045dda00b.3cb8b.json",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/import/04/045dda00b.3cb8b.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 1862,
+      "sha256": "d764e42d77561c98bcd08bfc2f78efda6db45c1aff2e1cfad3c43048ccf52529"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/internal/index.d0832.js",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/internal/index.d0832.js",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/internal/index.d0832.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 463,
+      "sha256": "91e9970eba5f76af1a8585527b6e80352978ac231908ea9e6ec3e139e8f326a5"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/internal/config.d0832.json",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/internal/config.d0832.json",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/internal/config.d0832.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 1433,
+      "sha256": "86dfb3c26162158dff4bb0848254151631b88ef0ad94b6e737f7435cb148f04c"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/internal/import/09/0967b326a.1f618.json",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/internal/import/09/0967b326a.1f618.json",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/internal/import/09/0967b326a.1f618.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 57712,
+      "sha256": "b89124ed6ab4421c3e644b4c2f106119d00f287ef4c1e895a510b1c6ea446cd7"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/cocos2d-js-min.e4485.js",
+      "final_url": "https://game.choingay.vn/screw-puzzle/cocos2d-js-min.e4485.js",
+      "path": "web/game.choingay.vn/screw-puzzle/cocos2d-js-min.e4485.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 1531525,
+      "sha256": "7d291b24752b4cdb93c496fff4fdc973b1fc4e6e92059742e3592f6455835efe"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/style-mobile.25fc5.css",
+      "final_url": "https://game.choingay.vn/screw-puzzle/style-mobile.25fc5.css",
+      "path": "web/game.choingay.vn/screw-puzzle/style-mobile.25fc5.css",
+      "status": 200,
+      "content_type": "text/css",
+      "bytes": 2565,
+      "sha256": "63162c8b46b0e6286dee3d351286bf96440c8ca9ad411a3e6add6aa312fc2cae"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/favicon.8de18.ico",
+      "final_url": "https://game.choingay.vn/screw-puzzle/favicon.8de18.ico",
+      "path": "web/game.choingay.vn/screw-puzzle/favicon.8de18.ico",
+      "status": 200,
+      "content_type": "image/x-icon",
+      "bytes": 1150,
+      "sha256": "0ee6ea35321de21db85992f64e4b846def7abac1222fa2250318878396df988e"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/main.80791.js",
+      "final_url": "https://game.choingay.vn/screw-puzzle/main.80791.js",
+      "path": "web/game.choingay.vn/screw-puzzle/main.80791.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 5000,
+      "sha256": "b99934581c825ec2d509e73ada35d0b2f3c75cbe9c797c57b96049aacc027567"
+    },
+    {
+      "url": "https://portal-be.choingay.vn/v1/configs/sdk/apps/1079",
+      "final_url": "https://portal-be.choingay.vn/v1/configs/sdk/apps/1079",
+      "path": "web/portal-be.choingay.vn/v1/configs/sdk/apps/1079.json",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 1573,
+      "sha256": "b948af787f33b1ea86c7c88fc123e27fbe569adfaf4cd861b5fb74e234b0ef82"
+    },
+    {
+      "url": "https://cdn.choingay.vn/js/vnggamessdk-mini-v3.js",
+      "final_url": "https://cdn.choingay.vn/js/vnggamessdk-mini-v3.js",
+      "path": "web/cdn.choingay.vn/js/vnggamessdk-mini-v3.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "bytes": 416628,
+      "sha256": "1a6a9a27ebab218dfaa8b55122b07a77a16eaa6c79ba9c4e53c511a4b3a2c2ff"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/02/02fc1749-e02a-489f-8a28-30368c117f12.f44fd.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/02/02fc1749-e02a-489f-8a28-30368c117f12.f44fd.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/02/02fc1749-e02a-489f-8a28-30368c117f12.f44fd.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 7013,
+      "sha256": "c5b782298a472d609158849a828d9e9b00cf8c427d08d6ad0c7f93e0050a8fe3"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/08/08fd83a9-0f23-4c83-a286-6f582ec3f6b5.aec02.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/08/08fd83a9-0f23-4c83-a286-6f582ec3f6b5.aec02.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/08/08fd83a9-0f23-4c83-a286-6f582ec3f6b5.aec02.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 45983,
+      "sha256": "ad45c3d7a46ba8b15bb945cb380497bad63a3815e201e3df1b649c0e55df471b"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/1d/1d202f3b-0fe0-4d9f-9ebc-17df3d35f803.716fa.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/1d/1d202f3b-0fe0-4d9f-9ebc-17df3d35f803.716fa.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/1d/1d202f3b-0fe0-4d9f-9ebc-17df3d35f803.716fa.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 874,
+      "sha256": "e7d032ba4c6edf788d3fb6726ff10a22e3ed012366a62d106d810a6b7cc66a5d"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/1f/1f323b8b-2be4-4546-b927-958deeeb55c4.9e29f.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/1f/1f323b8b-2be4-4546-b927-958deeeb55c4.9e29f.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/1f/1f323b8b-2be4-4546-b927-958deeeb55c4.9e29f.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 71194,
+      "sha256": "a282d621a1be973f7c4644b2aa01e73536ee67be99cf3990cf415f1b63c001e6"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/23/232e41de-c817-477c-a016-99e413e68f54.a792c.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/23/232e41de-c817-477c-a016-99e413e68f54.a792c.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/23/232e41de-c817-477c-a016-99e413e68f54.a792c.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 82940,
+      "sha256": "19851a2ede042685d2e8cea58c0b87fbb356a1ddd14e6d51f30df3072cd631c4"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/24/249b54c4-8807-4bb1-82f7-66e7bb07f751.d2997.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/24/249b54c4-8807-4bb1-82f7-66e7bb07f751.d2997.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/24/249b54c4-8807-4bb1-82f7-66e7bb07f751.d2997.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 898,
+      "sha256": "ed5f9f96835e1fb4d543aafb55dd4bb7e37044efbdfeced6bc551d4e8ba94f7f"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/24/24e426e0-018a-4f7a-b04b-e70a6f68c43e.6114b.mp3",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/24/24e426e0-018a-4f7a-b04b-e70a6f68c43e.6114b.mp3",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/24/24e426e0-018a-4f7a-b04b-e70a6f68c43e.6114b.mp3",
+      "status": 200,
+      "content_type": "audio/mpeg",
+      "bytes": 3806,
+      "sha256": "3c836ca8728e641f18ca9cfb712aa31f9121bbba8931a8eebbeeb1a8f58fb28c"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/2b/2ba69f57-b193-4857-85b6-eedcbeb450fc.8bf88.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/2b/2ba69f57-b193-4857-85b6-eedcbeb450fc.8bf88.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/2b/2ba69f57-b193-4857-85b6-eedcbeb450fc.8bf88.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 5109,
+      "sha256": "d6842ef74a988c1e543bc68dfe02155a91ae1d1b9ab5b1d7b88ebedcb7ac4bcc"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/2d/2d062528-7434-4a75-b0c3-4644fbf5840b.ee5e8.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/2d/2d062528-7434-4a75-b0c3-4644fbf5840b.ee5e8.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/2d/2d062528-7434-4a75-b0c3-4644fbf5840b.ee5e8.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 21345,
+      "sha256": "fed5557187285850ee67ee6582716eafaa534f321aba9d0ae0da884b9f8bfe1f"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/2e/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/2e/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/2e/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 334,
+      "sha256": "a2e565bf1a229761c60163dd770370f68bdc4c94ea07e63b40f9b38513d36726"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/3a/3a89c133-f33d-45b6-9581-9b13abffc67d.2f683.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/3a/3a89c133-f33d-45b6-9581-9b13abffc67d.2f683.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/3a/3a89c133-f33d-45b6-9581-9b13abffc67d.2f683.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 100943,
+      "sha256": "cac5064da605e4bba8714d2423f52c92dcd42540e8ee990495a7bbea79a5325b"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/3b/3b778370-f9d8-4564-9a0e-931a1d1de7c4.69869.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/3b/3b778370-f9d8-4564-9a0e-931a1d1de7c4.69869.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/3b/3b778370-f9d8-4564-9a0e-931a1d1de7c4.69869.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 14954,
+      "sha256": "f5a75f5e43736c23a693db31928ff3c6216c0817f4553c8b05e99d94220afab1"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/40/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/40/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/40/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 6651,
+      "sha256": "992217fae72ca3d8326d34b8f0f7f6bf89de1859cf1f91a34880b5e8add8e5e0"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/48/483d54c0-54cd-4d40-a8a0-bdd036b82a7b.4030d.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/48/483d54c0-54cd-4d40-a8a0-bdd036b82a7b.4030d.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/48/483d54c0-54cd-4d40-a8a0-bdd036b82a7b.4030d.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 11003,
+      "sha256": "e6d3e08663ed0a5c6d0437c583bfceea273c5bb16db9d369cd626ee1cf0259aa"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/49/493a889f-449f-4950-bc7d-4a970aa2deb4.9cb57.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/49/493a889f-449f-4950-bc7d-4a970aa2deb4.9cb57.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/49/493a889f-449f-4950-bc7d-4a970aa2deb4.9cb57.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 21887,
+      "sha256": "060796fea76b60013b46e6043e3d8501a288536aa7619e833ff1d9473e994cc0"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/4e/4e5a02be-df5b-4850-9740-29586aaa266f.bf8e8.mp3",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/4e/4e5a02be-df5b-4850-9740-29586aaa266f.bf8e8.mp3",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/4e/4e5a02be-df5b-4850-9740-29586aaa266f.bf8e8.mp3",
+      "status": 200,
+      "content_type": "audio/mpeg",
+      "bytes": 4414,
+      "sha256": "cc334d5f3dc5dc116207e2eff29f9fb7ca6ace8f80d7909b72ad7e172d18d758"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/52/52007fe1-854e-4c07-be02-7157ea073156.3b15d.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/52/52007fe1-854e-4c07-be02-7157ea073156.3b15d.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/52/52007fe1-854e-4c07-be02-7157ea073156.3b15d.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 4480,
+      "sha256": "5e3ba18403e444149bf022afdef749389a54dd6cab35d89908b16c84b49afd31"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/55/55803f01-5c97-4f2c-8cd2-f8dc33826c9a.690cb.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/55/55803f01-5c97-4f2c-8cd2-f8dc33826c9a.690cb.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/55/55803f01-5c97-4f2c-8cd2-f8dc33826c9a.690cb.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 4983,
+      "sha256": "a97aa41c140f2d711ad73eb2996c66cf47049f495f27ca1209b9be76a49eb822"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/58/581676c9-6361-4d23-98ff-e20976b1b726.89523.mp3",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/58/581676c9-6361-4d23-98ff-e20976b1b726.89523.mp3",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/58/581676c9-6361-4d23-98ff-e20976b1b726.89523.mp3",
+      "status": 200,
+      "content_type": "audio/mpeg",
+      "bytes": 725515,
+      "sha256": "44de66f19ada8b0662a774cbee7beb1e1891d568d4ab5352c51494486871b5fd"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/58/58862f8e-598a-48bb-9263-594473d89b54.e567d.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/58/58862f8e-598a-48bb-9263-594473d89b54.e567d.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/58/58862f8e-598a-48bb-9263-594473d89b54.e567d.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 13243,
+      "sha256": "c243ea44daf85c9eb3960e47a8a3c629c80e0260233f2cc6683a4ec0650521c5"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/59/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/59/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/59/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 774,
+      "sha256": "5ee8ac896e3feb96dc145871babcab4cf089c39c616a31449cfb685c58d178be"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/5b/5b81b4f0-69a5-4d86-9682-e3db9a10b9d5.fe030.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/5b/5b81b4f0-69a5-4d86-9682-e3db9a10b9d5.fe030.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/5b/5b81b4f0-69a5-4d86-9682-e3db9a10b9d5.fe030.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 9086,
+      "sha256": "1686442358c2a9b74addf8445b4783e013e80e715eb9ca96e04a0f46e0ee67b4"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/63/637d5151-8994-471b-971a-c66470ea4ab5.31fa5.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/63/637d5151-8994-471b-971a-c66470ea4ab5.31fa5.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/63/637d5151-8994-471b-971a-c66470ea4ab5.31fa5.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 12106,
+      "sha256": "208aee8cf3386ad372f275fd08d5e84c137c844748c8bb531149dab8f513a315"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/63/63d18dd8-2fbc-4b5c-9426-944998c1f962.a1344.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/63/63d18dd8-2fbc-4b5c-9426-944998c1f962.a1344.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/63/63d18dd8-2fbc-4b5c-9426-944998c1f962.a1344.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 45158,
+      "sha256": "7b65df8196b9e9ddb9646997d99e1aa18f6d364b606cd419c4c56c2cfdbb7d47"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/64/64380bcf-8e03-494e-a603-f8decedeff15.67206.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/64/64380bcf-8e03-494e-a603-f8decedeff15.67206.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/64/64380bcf-8e03-494e-a603-f8decedeff15.67206.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 10298,
+      "sha256": "a77e60f7c64c2c73f6275cfb666a6302a8fcb6ef453bdf1ab587a7750027dcaa"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/64/646b05cc-6827-4a5e-86a3-dfc6261a54f2.7c5c0.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/64/646b05cc-6827-4a5e-86a3-dfc6261a54f2.7c5c0.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/64/646b05cc-6827-4a5e-86a3-dfc6261a54f2.7c5c0.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 9338,
+      "sha256": "8cc1cfffd1d490d3d56ab0255f2c26d36326888f087b219c942b91ce15266f4f"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/66/660bd0fd-279b-430e-9503-a797591ad1c0.162cd.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/66/660bd0fd-279b-430e-9503-a797591ad1c0.162cd.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/66/660bd0fd-279b-430e-9503-a797591ad1c0.162cd.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 10844,
+      "sha256": "9d8e966446e6b544fb98752664ad04c8fa16325e7ddc8f68293f8a1f4022015d"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/68/68946127-18bf-4994-a78b-8c97b9442849.18bd1.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/68/68946127-18bf-4994-a78b-8c97b9442849.18bd1.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/68/68946127-18bf-4994-a78b-8c97b9442849.18bd1.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 97315,
+      "sha256": "1cafea2f045a51eab1b14858d54122c4d5c49ea8c5ee25debe759a34ea795e5c"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/72/72ec199a-630e-453f-bbf1-8155d90d1f56.c9190.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/72/72ec199a-630e-453f-bbf1-8155d90d1f56.c9190.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/72/72ec199a-630e-453f-bbf1-8155d90d1f56.c9190.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 45487,
+      "sha256": "8f45c5c179861c76d6d1eede8e016495475eacd2e5dafe5221bad11d71582db0"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/75/75bedf56-ee26-4284-be1d-9cdb728058d9.4f131.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/75/75bedf56-ee26-4284-be1d-9cdb728058d9.4f131.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/75/75bedf56-ee26-4284-be1d-9cdb728058d9.4f131.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 818,
+      "sha256": "98ec64b0493414f1d70fd2c68d957a663779ad4b3ce1824add1d4c1447e1d16f"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/76/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/76/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/76/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 6678,
+      "sha256": "8bdbcb5ab2a787b2f7d2c31cf83ab3d1f2eaed9ed8fc2f586acbc60960ec17f9"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/7c/7c07dae6-0b25-4f66-8d65-4a114d71029c.6b44a.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/7c/7c07dae6-0b25-4f66-8d65-4a114d71029c.6b44a.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/7c/7c07dae6-0b25-4f66-8d65-4a114d71029c.6b44a.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 2102,
+      "sha256": "ebf2c3901fc5bf95d5795c07e97f971181e7e05d8fff3220131ec672fc1ac61b"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/7c/7c5d9b65-83fb-4ecb-aa37-5fb49d697c50.0ea8d.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/7c/7c5d9b65-83fb-4ecb-aa37-5fb49d697c50.0ea8d.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/7c/7c5d9b65-83fb-4ecb-aa37-5fb49d697c50.0ea8d.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 3546,
+      "sha256": "64e813cd9940295afa0dd97469215c1755d5afbd72384345c873065ca0c76ee3"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/80/809e3a37-1722-42ed-8bde-b6ce6518c1df.93b56.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/80/809e3a37-1722-42ed-8bde-b6ce6518c1df.93b56.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/80/809e3a37-1722-42ed-8bde-b6ce6518c1df.93b56.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 6868,
+      "sha256": "d154acb13f1299649b62801381c244de49ffa24e317fe8cc2ab9d4ad5b584e04"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/82/82305dbb-0f1e-4986-b37f-48f773538518.77a12.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/82/82305dbb-0f1e-4986-b37f-48f773538518.77a12.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/82/82305dbb-0f1e-4986-b37f-48f773538518.77a12.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 925,
+      "sha256": "2a2bde5941518542d8f430d1574c9d0b12a4579106d27f8906a2ae655999d002"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/86/86e5c644-e664-49f0-b848-4719e589bff0.424a4.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/86/86e5c644-e664-49f0-b848-4719e589bff0.424a4.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/86/86e5c644-e664-49f0-b848-4719e589bff0.424a4.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 2216,
+      "sha256": "a922fda6040ddd6763a45a150ce2adb5b5f1b4d01e97d70f59e4d8ad1f86eb83"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/91/911da401-d3e9-4820-a65d-c606e8bc2df4.54e1b.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/91/911da401-d3e9-4820-a65d-c606e8bc2df4.54e1b.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/91/911da401-d3e9-4820-a65d-c606e8bc2df4.54e1b.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 7687,
+      "sha256": "ba2ff597312d88de36811e3e5778a74af5e25d81f13d0bc5876177948901807c"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/97/97445184-34e1-40a6-8789-7a5dd087d1e9.f5772.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/97/97445184-34e1-40a6-8789-7a5dd087d1e9.f5772.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/97/97445184-34e1-40a6-8789-7a5dd087d1e9.f5772.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 6694,
+      "sha256": "7c26a8bbda3cc5d1bac79bb6835e4e5489090da5bab62c7cd2884a7a24269acc"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/9c/9c050997-0f2c-4709-aa91-c34acfec7fb1.38a71.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/9c/9c050997-0f2c-4709-aa91-c34acfec7fb1.38a71.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/9c/9c050997-0f2c-4709-aa91-c34acfec7fb1.38a71.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 15585,
+      "sha256": "e94747459a140a4b2364627f938955522b0aebe65f87c69654cc21513d38820d"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/a0/a0a3dd51-9e5f-4557-b007-6ea3eeebf954.37715.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/a0/a0a3dd51-9e5f-4557-b007-6ea3eeebf954.37715.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/a0/a0a3dd51-9e5f-4557-b007-6ea3eeebf954.37715.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 7966,
+      "sha256": "8429d2602d4ef18727418b377fa12b3b1aef5f531b372919fb6484c59f9c9e2a"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/a2/a2e3e680-f788-47c9-b292-67400a86d919.a37c8.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/a2/a2e3e680-f788-47c9-b292-67400a86d919.a37c8.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/a2/a2e3e680-f788-47c9-b292-67400a86d919.a37c8.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 13150,
+      "sha256": "e67665c3b1a0c8311cba6911ea18e60d897e2ab4d2d40cc4313bd7f738cb19dc"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/a6/a63023ed-b047-4a44-8cdd-85a9f9c74599.5762d.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/a6/a63023ed-b047-4a44-8cdd-85a9f9c74599.5762d.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/a6/a63023ed-b047-4a44-8cdd-85a9f9c74599.5762d.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 8127,
+      "sha256": "78afd777a52717f964ad3aadf51859ba747805267c5b52ea9406646e112c9bbd"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/a7/a7d3bc19-021d-44ef-a7df-5348aac7e597.ee0d0.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/a7/a7d3bc19-021d-44ef-a7df-5348aac7e597.ee0d0.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/a7/a7d3bc19-021d-44ef-a7df-5348aac7e597.ee0d0.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 103350,
+      "sha256": "db995eacc3c100321509893ff97e4fb5ad8b6fbb858e4b24079fd31f88317e0a"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/b4/b4381538-76e0-4e1f-82f6-4f33d7ea4edb.0ec6d.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/b4/b4381538-76e0-4e1f-82f6-4f33d7ea4edb.0ec6d.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/b4/b4381538-76e0-4e1f-82f6-4f33d7ea4edb.0ec6d.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 10705,
+      "sha256": "af43b7619629c590ce040c4f1026c5103f413028a853a08c53f58221c7cce9da"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/b4/b4831fc4-4969-4dd5-ad14-2bb6d18503cc.98f30.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/b4/b4831fc4-4969-4dd5-ad14-2bb6d18503cc.98f30.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/b4/b4831fc4-4969-4dd5-ad14-2bb6d18503cc.98f30.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 15813,
+      "sha256": "f318f9c3a8b410ca41067c5b087d2d68a918126dfb2429ccb4e016a66d76aa49"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/b9/b9c3ab8b-9f7f-4ce5-81e6-3eb9f792b7f0.11797.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/b9/b9c3ab8b-9f7f-4ce5-81e6-3eb9f792b7f0.11797.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/b9/b9c3ab8b-9f7f-4ce5-81e6-3eb9f792b7f0.11797.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 3031,
+      "sha256": "2e182b5cd5f5c9f73419211806865a2604c117b254ccec718772693e28c61096"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/ba/ba1efa8c-0506-4aa9-adcb-5cc3fca486ed.13e8b.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/ba/ba1efa8c-0506-4aa9-adcb-5cc3fca486ed.13e8b.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/ba/ba1efa8c-0506-4aa9-adcb-5cc3fca486ed.13e8b.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 6398,
+      "sha256": "36c7d5dc491ec8232707e05cd3919c5356c081b770f815a88684726936761cd5"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/be/be1ad7e8-0bf0-47c7-9420-865b81a3c17c.25100.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/be/be1ad7e8-0bf0-47c7-9420-865b81a3c17c.25100.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/be/be1ad7e8-0bf0-47c7-9420-865b81a3c17c.25100.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 5196,
+      "sha256": "a9783a05988e8646c20b56a2aa7211ab64478ded0fcd4767a8360001b11d6a8a"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/be/be3d0d5c-d3bb-4c17-98c1-e7f34b0f9f91.997f5.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/be/be3d0d5c-d3bb-4c17-98c1-e7f34b0f9f91.997f5.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/be/be3d0d5c-d3bb-4c17-98c1-e7f34b0f9f91.997f5.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1512,
+      "sha256": "7f5ff108ed059d99cf990d097411e6a003e43b6ba3d19a98e65e860cf7d4eead"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/be/bea31e8f-6288-4036-ac1e-ace8bf407a74.6623a.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/be/bea31e8f-6288-4036-ac1e-ace8bf407a74.6623a.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/be/bea31e8f-6288-4036-ac1e-ace8bf407a74.6623a.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 3397,
+      "sha256": "33ea22b9f1f0a1b6e14d877a8f93f22700f7a77e92ccad8fa2e2827f9e9e47ea"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/bf/bf494bb6-8022-4e1d-a17e-bbf4e0e09a9c.9f2ab.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/bf/bf494bb6-8022-4e1d-a17e-bbf4e0e09a9c.9f2ab.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/bf/bf494bb6-8022-4e1d-a17e-bbf4e0e09a9c.9f2ab.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 19131,
+      "sha256": "765e61fa2b5b309112e6f0f54d1e55b2b76b16437d2327f2087f81b15a7c13be"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/c1/c1173506-8c5a-44f6-980f-f8daabf763a1.e47bb.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/c1/c1173506-8c5a-44f6-980f-f8daabf763a1.e47bb.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/c1/c1173506-8c5a-44f6-980f-f8daabf763a1.e47bb.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 6123,
+      "sha256": "987ef04e7c30253f3078ca624f62c02fc347c18c4f6e06dc2c903bb578b74f9e"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/c7/c7a17ae7-cdd4-4913-a2c5-7a583ce4eb08.77a42.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/c7/c7a17ae7-cdd4-4913-a2c5-7a583ce4eb08.77a42.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/c7/c7a17ae7-cdd4-4913-a2c5-7a583ce4eb08.77a42.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 25981,
+      "sha256": "eab1dfda7d85d34100c92f26291fec61763500eb544991ee32196663dc06a3b5"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/d1/d15d8ea2-0f32-49be-a0c3-4e60e992397d.1dcba.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/d1/d15d8ea2-0f32-49be-a0c3-4e60e992397d.1dcba.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/d1/d15d8ea2-0f32-49be-a0c3-4e60e992397d.1dcba.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 5659,
+      "sha256": "471b77b3e7b31c1827b83aa823daff72c027bd5acb4c0bd4ad0b1b5820418e15"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/d3/d3313a73-3b64-40ce-91a9-b1ad6d9af197.d8081.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/d3/d3313a73-3b64-40ce-91a9-b1ad6d9af197.d8081.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/d3/d3313a73-3b64-40ce-91a9-b1ad6d9af197.d8081.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 886,
+      "sha256": "c274b86ea575b2aa00ecc87bbc679c6e8f85a611623e72df918f787d437c99de"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/d9/d966e1bb-475f-42d8-a3b8-19abfe4b90e1.45055.mp3",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/d9/d966e1bb-475f-42d8-a3b8-19abfe4b90e1.45055.mp3",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/d9/d966e1bb-475f-42d8-a3b8-19abfe4b90e1.45055.mp3",
+      "status": 200,
+      "content_type": "audio/mpeg",
+      "bytes": 8950,
+      "sha256": "8e52d4ea5801d2cf73f94459c7ba8b6d23464b27d11abf7d8facea01acd78b01"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/da/da291843-4193-4715-a856-9283190d9161.6fc7e.mp3",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/da/da291843-4193-4715-a856-9283190d9161.6fc7e.mp3",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/da/da291843-4193-4715-a856-9283190d9161.6fc7e.mp3",
+      "status": 200,
+      "content_type": "audio/mpeg",
+      "bytes": 6292,
+      "sha256": "8ce259bd62b1bf6258cab16f2f54001f5ae5985e03c9d80242082b2276394a9e"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/dd/dde723b7-4ff5-4a32-8802-b54df5f3660b.c4b24.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/dd/dde723b7-4ff5-4a32-8802-b54df5f3660b.c4b24.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/dd/dde723b7-4ff5-4a32-8802-b54df5f3660b.c4b24.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 5749,
+      "sha256": "3f1c6f2e32f05d8a92a8233eee1d3205a907894bba87d24d29d99118ad13d638"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/e1/e1ca0f3e-47dc-48a1-a488-c62293cc38d6.eab58.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/e1/e1ca0f3e-47dc-48a1-a488-c62293cc38d6.eab58.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/e1/e1ca0f3e-47dc-48a1-a488-c62293cc38d6.eab58.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 8153,
+      "sha256": "f3076d1132ec4ad1c4e399b041afc106a4a2da91762cfb99d28fb7223edc4510"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/e5/e5122ef1-777c-4b4b-a046-1dd62a678f9f.73202.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/e5/e5122ef1-777c-4b4b-a046-1dd62a678f9f.73202.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/e5/e5122ef1-777c-4b4b-a046-1dd62a678f9f.73202.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 29728,
+      "sha256": "62b77c759a59dee6194cddfb58a3d396ad05996183e17d02275c5115bec0800a"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/ec/ec6de3dc-32ec-4024-a79c-32706ddd79d5.108f3.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/ec/ec6de3dc-32ec-4024-a79c-32706ddd79d5.108f3.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/ec/ec6de3dc-32ec-4024-a79c-32706ddd79d5.108f3.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 22254,
+      "sha256": "5252b5927eb6682eaed9248d4c1239528357f234552b6484b14342056968958d"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/ef/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/ef/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/ef/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 6801,
+      "sha256": "a734edd91e3b47e19f3a6248caa5ec996bac0430c979d481da3b17f6a1fc67ed"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/f1/f1403a71-4bce-4328-855b-fa075d247f02.7cbd4.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/f1/f1403a71-4bce-4328-855b-fa075d247f02.7cbd4.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/f1/f1403a71-4bce-4328-855b-fa075d247f02.7cbd4.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 894,
+      "sha256": "bd42a510cb2819af6d85a6c92b9699a5c9df628bec05bdb6a4c0cc36889d3a9d"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/f2/f2bc2448-91cd-4253-8b8a-f7df425e55a0.69aea.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/f2/f2bc2448-91cd-4253-8b8a-f7df425e55a0.69aea.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/f2/f2bc2448-91cd-4253-8b8a-f7df425e55a0.69aea.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 89019,
+      "sha256": "ef5c8ffcf92b9667f965476649de7cfc476c1ab55275c0a39dbd6676238a19c3"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/f3/f396fae6-719b-4a4a-8ebb-35b65e3026d4.6bd8c.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/f3/f396fae6-719b-4a4a-8ebb-35b65e3026d4.6bd8c.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/f3/f396fae6-719b-4a4a-8ebb-35b65e3026d4.6bd8c.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 19305,
+      "sha256": "9a69ae62215790f318321de5d5c3ee19776c69d48c844f807b33a0a9b43523df"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/main/native/fc/fce6b8c7-d1a7-43c3-8946-6feff1e5dc64.f878c.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/main/native/fc/fce6b8c7-d1a7-43c3-8946-6feff1e5dc64.f878c.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/main/native/fc/fce6b8c7-d1a7-43c3-8946-6feff1e5dc64.f878c.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 334,
+      "sha256": "cdf811060f7f71331ee4f3cddba28062c15a4da43c04ded43a7584b1eaaf4363"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+      "path": "web/game.choingay.vn/screw-puzzle/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 82,
+      "sha256": "83c9b8ce1937570a40bcedde29457a4ab7865ca1db23a46d2d68e6b1949f3c28"
+    },
+    {
+      "url": "https://game.choingay.vn/screw-puzzle/splash.85cfd.png",
+      "final_url": "https://game.choingay.vn/screw-puzzle/splash.85cfd.png",
+      "path": "web/game.choingay.vn/screw-puzzle/splash.85cfd.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 1740106,
+      "sha256": "5b0333ff39e5f7b18bb95c1b03ebf53873de46ae5b239dd479ebdc4a2a2f2958"
+    },
+    {
+      "url": "https://cdn.choingay.vn/js/dana-bridge-v1.js",
+      "final_url": "https://cdn.choingay.vn/js/dana-bridge-v1.js",
+      "path": "web/cdn.choingay.vn/js/dana-bridge-v1.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "bytes": 64092,
+      "sha256": "5c15b678c7f2ec60c1ec44b6f17410ce32b5464b988e4832aec415d8ec556352"
+    },
+    {
+      "url": "https://mp.zalopay.vn/v1/mp/sdk/js-sdk.js?platform=iframe",
+      "final_url": "https://sjs.zalopay.com.vn/mini-app/new-sdk/prod/iframe/0.81.0/sdk.js",
+      "path": "web/sjs.zalopay.com.vn/mini-app/new-sdk/prod/iframe/0.81.0/sdk.js",
+      "status": 200,
+      "content_type": "application/javascript",
+      "bytes": 6534,
+      "sha256": "10dbf8897de02c1b6cfe875d01b9efc0cf475092897ac6e04c05c049177f01de"
+    },
+    {
+      "url": "https://sjs.zalopay.com.vn/mini-app/new-sdk/prod/iframe/0.81.0/sdk.js",
+      "final_url": "https://sjs.zalopay.com.vn/mini-app/new-sdk/prod/iframe/0.81.0/sdk.js",
+      "path": "web/sjs.zalopay.com.vn/mini-app/new-sdk/prod/iframe/0.81.0/sdk.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "bytes": 6534,
+      "reused": true,
+      "sha256": "10dbf8897de02c1b6cfe875d01b9efc0cf475092897ac6e04c05c049177f01de"
+    }
+  ],
+  "bundles": [],
+  "total_bytes_with_bundles": 6065788,
+  "runtime_verification": {
+    "verified_at": "2026-07-15",
+    "web_files_present": 96,
+    "web_bytes_present": 7056601,
+    "orientation": "portrait",
+    "viewport_ratio": 0.562218891,
+    "auth_mode": "local",
+    "sdk_ready": true,
+    "gameplay_state": "level_1_screw_board_loaded_and_orange_screw_collected_into_matching_box",
+    "local_run_repaired_assets": 0,
+    "missing_game_assets": 0,
+    "non_game_missing_requests": [
+      "advertising",
+      "recaptcha",
+      "favicon"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-009",
+  "objective": "Observe a replay clear without first-clear reward presentation.",
+  "status": "closed-observed-with-limitations",
+  "actions": [
+    "Return to and start already-cleared display level 1.",
+    "Clear it again and continue to the selector."
+  ],
+  "artifacts": [
+    "01-replay-level-1-board.jpg",
+    "02-replay-win-no-first-clear-reward.jpg",
+    "03-replay-return-selector.jpg"
+  ],
+  "observations": [
+    { "claim": "The replay result used the regular win presentation and did not show the first-clear X2 panel.", "status": "observed" },
+    { "claim": "Continue returned to the selector at the already unlocked progression state.", "status": "observed-with-action-context", "note": "The selector JPEG is byte-identical to other route end states; route identity depends on the recorded action context, not image bytes alone." },
+    { "claim": "No external reward event fired.", "status": "static-only", "note": "The event bus was not instrumented during capture." }
+  ],
+  "limitations": [
+    "No storage/event trace accompanied the screenshots.",
+    "Regular-win timing/audio were not measured."
+  ]
+}
