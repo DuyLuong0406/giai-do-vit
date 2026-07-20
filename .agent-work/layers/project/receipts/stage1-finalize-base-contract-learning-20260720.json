@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-finalize-base-contract-learning-20260720-receipt",
+  "targetTaskId": "stage1-finalize-base-contract-learning",
+  "producedAt": "2026-07-20T15:09:51.641+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "FIX_READY",
+  "acceptanceIds": [
+    "PRJ-FL-S1-BASE-FINAL-001"
+  ],
+  "checkpoint": {
+    "id": "stage1-base-contract-final-learning-20260720",
+    "kind": "task",
+    "stageOrGate": "Stage 1 Base contract final revalidation",
+    "taskId": "stage1-finalize-base-contract-learning",
+    "outcome": "entries-recorded",
+    "entryIds": [
+      "FW-CAP-002"
+    ]
+  },
+  "reconciliation": {
+    "entryId": "FW-CAP-002",
+    "preliminaryCheckpointId": "stage1-base-contract-learning-20260720",
+    "preliminaryCheckpointPreserved": true,
+    "preliminaryEvidencePath": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json",
+    "preliminaryEvidenceSha256": "7605afffd0a2b17947f4dba33780c0447cf8b79c71c07f7c993c5498a8fdb407",
+    "supersessionScope": "Only the preliminary current-product error shape is superseded; the historical observation and reusable root cause remain preserved.",
+    "currentContract": [
+      "Neutral assets/app/contracts/base-run.ts owns the game-local BaseRunError extended from GameKitBaseRunError with level-not-found, invalid-level-config and level-config-integrity.",
+      "Base assets/app/gameplay/contracts/level-catalog.ts imports the Neutral BaseRunError and defines ScrewPuzzleBaseRunError = BaseRunError.",
+      "Base aliases the same three Neutral configuration error interfaces; no duplicate BaseRunError | LevelCatalogError error authority remains."
+    ],
+    "reusableGap": "Pinned assets/game-kit/src/core/Gearbox.ts still fixes BaseLayer.run to Promise<Result<TOutput, BaseRunError>>, whose game-kit code union is closed to cancelled, invalid-input and runtime-error.",
+    "frameworkMutationAuthorized": false,
+    "frameworkRequestCreated": false
+  },
+  "baseEvidence": {
+    "taskId": "stage1-freeze-config-driven-base-contract",
+    "taskPath": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
+    "currentTaskManifestStatus": "completed",
+    "finalReceiptPath": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json",
+    "finalReceiptStatus": "FIX_READY",
+    "finalReceiptLifecycleSnapshotWasPreCompletion": true,
+    "neutralReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json",
+    "neutralReceiptStatus": "fix-ready-for-independent-audit"
+  },
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-finalize-base-contract-learning-20260720.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 30269,
+      "sha256": "3828559f898d91135e7da6efe64a1ccca7bb5a0c41cce968eee44b787dbeaa2d"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
+      "bytes": 2478,
+      "sha256": "f319d3944263f15745aecf587d277bf5ae10581182cfafd305df5a6d04748221"
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json",
+      "bytes": 13454,
+      "sha256": "4702a2c85001d0cacaed72f20e436990144e975d4fcf699b3601db543d117fc1"
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json",
+      "bytes": 10981,
+      "sha256": "3a414eac0b1c87d5e89c97fcb8344d7497ed723c9fb447429c985992b37e4e46"
+    },
+    {
+      "path": "assets/game-kit/src/core/Gearbox.ts",
+      "bytes": 3098,
+      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b"
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "bytes": 34769,
+      "sha256": "5df451355c7a404eb77e197779f2bcf69c56248f17e86712f6ccc73696aa08f6"
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "bytes": 22781,
+      "sha256": "8e5c6a9487f94717429c0c8a97d9e7cb20cf2ec0703ac515c94278518ce003d1"
+    }
+  ],
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-finalize-base-contract-learning --json",
+    "tokenEstimate": 43746,
+    "tokenBudget": 65000,
+    "readOrderCount": 15,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage1-base-final-learning-evidence"
+    ],
+    "workspaceValidationBeforeEdits": {
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "activeTasks": 1,
+      "frameworkRequests": 0
+    }
+  },
+  "verification": [
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-base-contract-final-learning-20260720",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=8; entries=8; actions=0; pendingEntries=8."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=4, all context-entry-active-output repin notices for the active project task; activeTasks=1; frameworkRequests=0."
+    },
+    {
+      "command": "PowerShell final Base/Neutral/game-kit contract authority audit",
+      "exitCode": 0,
+      "result": "Neutral extended BaseRunError=true; Neutral alias=true; Base alias=true; duplicate BaseRunError | LevelCatalogError absent=true; pinned generic game-kit error boundary remains closed=true."
+    }
+  ],
+  "boundaries": {
+    "gate1": "closed",
+    "stage2": "closed",
+    "runtimeImplementation": "closed",
+    "solver": "closed",
+    "qualityControl": "closed",
+    "frameworkMutationAuthorized": false,
+    "frameworkMutationPerformed": false,
+    "frameworkChangeRequestCreated": false
+  },
+  "taskLifecycle": {
+    "completedByWorker": false,
+    "taskManifestEdited": false,
+    "lifecycleCompletionRun": false,
+    "contextPacksRepinned": false,
+    "staged": false,
+    "commitCreated": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "frameworkRepositoryEdited": false,
+    "gameKitEdited": false,
+    "foreignLayerEdited": false
+  },
+  "orchestratorNext": [
+    "Audit checkpoint stage1-base-contract-final-learning-20260720 and FW-CAP-002 against the completed Base task, final Base receipt and Neutral receipt.",
+    "Repin affected context packs after accepting the ledger change.",
+    "Complete the project task lifecycle only after independent audit; do not infer Gate 1, Stage 2, runtime or framework-change approval."
+  ]
+}

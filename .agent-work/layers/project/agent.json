@@ -4,6 +4,6 @@
   "agentId": "project-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-record-base-contract-learning",
-  "lastHydratedAt": "2026-07-20T06:40:07.490Z"
+  "lastHydratedTaskId": "stage1-finalize-base-contract-learning",
+  "lastHydratedAt": "2026-07-20T08:04:35.827Z"
 }

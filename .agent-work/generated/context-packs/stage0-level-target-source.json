@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 1800,
   "dependsOn": [],
-  "generatedAt": "2026-07-20T07:59:26.812Z",
+  "generatedAt": "2026-07-20T08:13:57.058Z",
   "entries": [
     {
       "path": "inputs/game-reference-supplement-20260720/manifest.yaml",

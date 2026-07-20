@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-base-final-learning-evidence",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Completed Base and Neutral contract evidence for the project-owned Stage 1 framework-learning revalidation.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 45000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "purpose": "Current project-owned learning ledger whose preliminary Base checkpoint must be reconciled with the completed contract.",
+      "required": true,
+      "sha256": "3828559f898d91135e7da6efe64a1ccca7bb5a0c41cce968eee44b787dbeaa2d",
+      "tokenEstimate": 7568
+    },
+    {
+      "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
+      "purpose": "Completed Base task lifecycle and accepted evidence paths.",
+      "required": true,
+      "sha256": "f319d3944263f15745aecf587d277bf5ae10581182cfafd305df5a6d04748221",
+      "tokenEstimate": 620
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json",
+      "purpose": "Final Base bridge, test, hash, scope and limitation evidence accepted after independent audit.",
+      "required": true,
+      "sha256": "4702a2c85001d0cacaed72f20e436990144e975d4fcf699b3601db543d117fc1",
+      "tokenEstimate": 3364
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json",
+      "purpose": "Completed Neutral replacement consumed by the final Base bridge.",
+      "required": true,
+      "sha256": "3a414eac0b1c87d5e89c97fcb8344d7497ed723c9fb447429c985992b37e4e46",
+      "tokenEstimate": 2746
+    },
+    {
+      "path": "assets/game-kit/src/core/Gearbox.ts",
+      "purpose": "Pinned reusable BaseLayer error boundary that motivated the framework capability entry.",
+      "required": true,
+      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
+      "tokenEstimate": 775
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "purpose": "Final game-local Neutral authority for extended Base run errors and validation context.",
+      "required": true,
+      "sha256": "5df451355c7a404eb77e197779f2bcf69c56248f17e86712f6ccc73696aa08f6",
+      "tokenEstimate": 8693
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "purpose": "Final Base consumer aliases Neutral error authority and maps context errors without a duplicate union.",
+      "required": true,
+      "sha256": "8e5c6a9487f94717429c0c8a97d9e7cb20cf2ec0703ac515c94278518ce003d1",
+      "tokenEstimate": 5696
+    },
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "purpose": "Final owning explanation of the game-local compatibility boundary and deferred runtime scope.",
+      "required": true,
+      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb",
+      "tokenEstimate": 3053
+    }
+  ],
+  "generatedAt": "2026-07-20T08:13:57.065Z"
+}
