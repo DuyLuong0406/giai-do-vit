@@ -1,4 +1,4 @@
-# Giai Do Vit - corrected Gate 0 source-aligned candidate
+# Giai Do Vit - approved corrected Gate 0 source-aligned baseline
 
 ## Objective and current state
 
@@ -8,17 +8,19 @@ QC target boundaries and source-aligned Base proposal after withdrawal of
 
 | Boundary | Current state |
 | --- | --- |
-| Corrected Gate 0 | **READY_FOR_DEVELOPER_APPROVAL** |
-| Stage 1 | **PAUSED** |
+| Corrected Gate 0 | **APPROVED** at `ccef8ae43a765806a73e9452bdc178aad60ad9df` |
+| Stage 1 | **ACTIVE - ORDERED CONTRACT REFREEZE ONLY** |
 | Gate 1 | **CLOSED** |
 | Stage 2 | **CLOSED** |
 | Runtime/gameplay implementation | **CLOSED** |
 
-This candidate is reviewable but not approved. Its catalog reports
-`runtimeApproved=false`. The original worker handoff was `FIX_READY`; the
-orchestrator has since completed the owning task and the Project agent is
-stopped. Only the developer may approve Gate 0, after which the orchestrator
-records the decision and refreshes task context.
+The exact developer decision in
+[`GATE-0-CORRECTED-APPROVAL-20260720.md`](GATE-0-CORRECTED-APPROVAL-20260720.md)
+approves this baseline and activates Stage 1 only for ordered contract
+refreeze. Its catalog still reports `runtimeApproved=false`. The original
+corrective worker handoff was `FIX_READY`; its completed evidence supports the
+approved baseline but does not become a current Stage 1 contract or runtime
+authorization.
 
 ## Withdrawal and preserved history
 
@@ -38,6 +40,10 @@ had been approved against full commit
   [`stage0-reference-supplement-withdrawn-20260720.md`](../../.agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md);
 - prior withdrawal learning `FW-PROC-006` and every earlier checkpoint/entry
   remain unchanged.
+
+The current approval record is separate, binds the corrected baseline to full
+commit `ccef8ae43a765806a73e9452bdc178aad60ad9df` and leaves this immutable
+historical file untouched.
 
 The correction does not restore the withdrawn package, delete history or claim
 that old Stage 1 contracts have been revalidated.
@@ -175,7 +181,7 @@ motion/audio fidelity, performance or measured duration.
 
 | ID | Current result |
 | --- | --- |
-| `PRJ-G0-REOPEN-001` | PASS - corrected Gate 0 is ready for developer approval, not approved. |
+| `PRJ-G0-REOPEN-001` | PASS / HISTORICAL - the correction was coherently reopened and presented for decision. |
 | `PRJ-G0-CONFIG-001` | PASS - candidate identity, fail-closed policy and runtime-false state agree. |
 | `PRJ-G0-LEVELS-001` | PASS - exact ten-board mapping and unique/configured totals agree. |
 | `PRJ-G0-DURATION-001` | PASS - provisional table/protocol is explicit and non-runtime. |
@@ -185,16 +191,17 @@ motion/audio fidelity, performance or measured duration.
 | `PRJ-S1-SCOPE-001` | PASS for pause/refreeze scope only. |
 | `PRJ-S1-ARCH-001` | PASS for planned owner boundaries only. |
 | `PRJ-S1-ACCEPT-001` | PASS for Gate 1 prerequisites only. |
-| `PRJ-S1-PLAN-001` | PASS - Stage 1 stays paused until explicit approval. |
+| `PRJ-S1-PLAN-001` | PASS - the pause held until explicit approval and the owner order remains binding. |
 | `PRJ-FL-G0-REBASE-001` | PASS after non-final checkpoint validation. |
+| `PRJ-G0-CORRECTED-APPROVAL-001` | PASS - exact developer sentence, full corrected baseline commit and persistence time are recorded. |
+| `PRJ-S1-CORRECTED-ACTIVATION-001` | PASS - Stage 1 is active only for Base -> Neutral -> Gearbox -> finite progression refreeze. |
+| `PRJ-FL-G0-CORRECTED-APPROVAL-001` | PASS - decision-only checkpoint adds no duplicate learning, request or framework mutation authority. |
 
-## Next decision and post-approval order
+## Active refreeze order and next unopened gate
 
-The next required decision is **explicit developer approval or rejection of
-this corrected Gate 0 candidate**. No stage commit is created by the worker.
-
-If approved, the orchestrator must record the exact approved baseline, refresh
-context and route stable owners to refreeze Base then Neutral, followed by
-Gearbox and finite progression. Historical WIP remains blocked until that
-revalidation. Gate 1 and Stage 2 remain closed until their own later evidence
-and explicit developer approvals.
+The orchestrator must refresh context and route the stable Base owner first,
+then Neutral, Gearbox and finite progression in dependency order. Historical
+WIP remains non-current until its own stable owner reconciles or replaces it.
+The next unopened gate is **Gate 1**; Gate 1, Stage 2 and runtime remain closed
+until their own later evidence and explicit developer approvals. No stage
+commit is created by this worker.

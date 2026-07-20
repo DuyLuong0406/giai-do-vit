@@ -19,8 +19,8 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Active owner order and required Base/config contract exit evidence.",
       "required": true,
-      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
-      "tokenEstimate": 1871
+      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
+      "tokenEstimate": 2076
     },
     {
       "path": ".agent-work/layers/project/receipts/stage1-activate-approved-replacement-gate0-20260720.json",
@@ -37,5 +37,5 @@
       "tokenEstimate": 3859
     }
   ],
-  "generatedAt": "2026-07-20T13:18:53.493Z"
+  "generatedAt": "2026-07-20T16:30:02.250Z"
 }

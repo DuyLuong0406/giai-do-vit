@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-20T19:49:14.984+07:00"
+  lastUpdatedAt: "2026-07-20T23:10:14.864+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -238,6 +238,25 @@ checkpoints:
       explicit developer decision but is not approved; Stage 1 stays paused,
       later gates/runtime stay closed, and no framework request or mutation is
       created or authorized.
+  - id: gate-0-corrected-approved-20260720
+    kind: gate
+    stageOrGate: Corrected Gate 0 approved and Stage 1 ordered contract refreeze active
+    taskId: stage1-record-corrected-gate0-approval
+    reviewedAt: "2026-07-20T23:10:14.864+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      `PRJ-FL-G0-CORRECTED-APPROVAL-001` records the developer decision
+      `Phê duyệt corrected Gate 0 commit
+      ccef8ae43a765806a73e9452bdc178aad60ad9df, bắt đầu Stage 1` against that
+      exact full corrected baseline commit. This approval is a project decision
+      and state transition only: Gate 0 is approved, Stage 1 is active only for
+      Base -> Neutral -> Gearbox -> finite-progression contract refreeze, and
+      Gate 1, Stage 2, runtime and player-visible work stay closed. It does not
+      validate parked WIP or add a reusable framework root cause. Authority
+      rollback and catalog-audit learning already exist as `FW-PROC-006` and
+      `FW-PROC-004`, so this checkpoint creates no duplicate entry, framework
+      request or framework mutation authority.
 entries:
   - id: FW-VAL-001
     category: validator

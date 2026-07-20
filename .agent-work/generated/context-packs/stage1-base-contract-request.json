@@ -23,8 +23,8 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Gate 1 decisions and ordered delivery plan.",
       "required": true,
-      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
-      "tokenEstimate": 1871
+      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
+      "tokenEstimate": 2076
     },
     {
       "path": "docs/reference/base-layer/BEHAVIOR.md",
@@ -62,5 +62,5 @@
       "tokenEstimate": 714
     }
   ],
-  "generatedAt": "2026-07-20T13:18:53.497Z"
+  "generatedAt": "2026-07-20T16:30:02.254Z"
 }

@@ -2,47 +2,47 @@
   "schemaVersion": 1,
   "id": "stage1-gate0-approval-evidence",
   "ownerLayerId": "project",
-  "purpose": "Compact replacement Gate 0 evidence required to record developer approval and activate Stage 1 without reviving historical Stage 1 authority.",
+  "purpose": "Compact corrected Gate 0 evidence required to record developer approval of commit ccef8ae43a765806a73e9452bdc178aad60ad9df and activate Stage 1 without reviving historical Stage 1 authority.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 12000,
+  "maxTokens": 14000,
   "dependsOn": [],
   "entries": [
     {
       "path": "docs/project/GATE-0-CORRECTIVE.md",
       "purpose": "Replacement Gate 0 decision surface and open-gate statement awaiting developer approval.",
       "required": true,
-      "sha256": "7a89cdb73ac6c56e46333eeed5372974b035a46c4989ad28905285d7b0a65d9c",
-      "tokenEstimate": 2408
+      "sha256": "50eb0dab042f0de5a68a7e71d8d4bba5898998753a2a6d88ba0cca72b1786a9d",
+      "tokenEstimate": 2590
     },
     {
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Replacement Stage 1 owner order, dependencies and Gate 1 evidence plan.",
       "required": true,
-      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
-      "tokenEstimate": 1871
+      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
+      "tokenEstimate": 2076
     },
     {
       "path": "docs/project/REVIEW-GUIDE.md",
       "purpose": "Developer review order, verification commands, limitations and next unopened gate for the replacement baseline.",
       "required": true,
-      "sha256": "f3f0761f35f347dabbb35eba57d202ffe17b10d1c226d8bbbe10ecfb358b0dfe",
-      "tokenEstimate": 3811
+      "sha256": "132d34c69851ae7af75c6e8531d499bccb3bf11041aeacfff72245e76af0a45e",
+      "tokenEstimate": 2838
     },
     {
-      "path": ".agent-work/layers/project/tasks/stage0-reopen-project-baseline.json",
-      "purpose": "Immutable lifecycle history for the completed replacement Gate 0 project task.",
+      "path": ".agent-work/layers/project/tasks/stage0-reopen-project-after-reference-withdrawal.json",
+      "purpose": "Completed lifecycle record for the corrected Gate 0 project task after supplement withdrawal.",
       "required": true,
-      "sha256": "b9dfafea772e425a1306e9fc7f690bf3f27fcbfdea15714d7a928e7054f7fb00",
-      "tokenEstimate": 695
+      "sha256": "982236210c52829990822bf3e65871544422a49619ac992c2f62c0e24808d234",
+      "tokenEstimate": 579
     },
     {
-      "path": ".agent-work/layers/project/receipts/stage0-reopen-project-baseline-20260720.json",
-      "purpose": "Completion evidence, decisions, validation results and known gaps for the approved baseline commit.",
+      "path": ".agent-work/layers/project/receipts/stage0-reopen-project-after-reference-withdrawal-20260720.json",
+      "purpose": "Completion evidence, decisions, validation results and known gaps for corrected Gate 0 baseline commit ccef8ae43a765806a73e9452bdc178aad60ad9df.",
       "required": true,
-      "sha256": "a0bd797836b879686e1c5f8646e04bb80a071d98b5430274971ef9d16be2be19",
-      "tokenEstimate": 2957
+      "sha256": "f3edc61c57885710470cdfe98297a18c5493ba62dd6f6be9651c78c26252219f",
+      "tokenEstimate": 4021
     }
   ],
-  "generatedAt": "2026-07-20T13:18:53.511Z"
+  "generatedAt": "2026-07-20T16:30:02.274Z"
 }

@@ -4,6 +4,6 @@
   "agentId": "project-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage0-reopen-project-after-reference-withdrawal",
-  "lastHydratedAt": "2026-07-20T12:38:47.786Z"
+  "lastHydratedTaskId": "stage1-record-corrected-gate0-approval",
+  "lastHydratedAt": "2026-07-20T16:21:55.941Z"
 }

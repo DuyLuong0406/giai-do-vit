@@ -21,29 +21,29 @@
       "path": "docs/README.md",
       "purpose": "Current layered documentation reading map.",
       "required": true,
-      "sha256": "09c4d9fa5a9060b4e2844cad7dce1fdfa3432bef14ecb706f2abc6c031994c96",
-      "tokenEstimate": 1250
+      "sha256": "5c4e4def9040c1927d1a1b71eacceeb96b531c9dadf2b32d87e8c2ce6b0d2b9c",
+      "tokenEstimate": 1343
     },
     {
       "path": "docs/project/KPI.md",
       "purpose": "Stage 1 measurable outcomes and non-goals.",
       "required": true,
-      "sha256": "5d131946c5a61cee4a4b915c87279c76cd6201915b8dbfd423efc3118e849fe5",
-      "tokenEstimate": 1654
+      "sha256": "180fbdffcc54c8566be7d6787a02cbcc69fe71f978d6a7e9abb04de8a967ed7d",
+      "tokenEstimate": 1682
     },
     {
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Project-owned Gate 1 decisions, verification and Review Guide draft.",
       "required": true,
-      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
-      "tokenEstimate": 1871
+      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
+      "tokenEstimate": 2076
     },
     {
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
       "required": true,
-      "sha256": "eb0cdfc93e94a2bffd3ee5f3d17c1e2469c7c9c7dd60a7ab1483342b38f0cb0f",
-      "tokenEstimate": 10605
+      "sha256": "0cdc2d7743e533d0cc8f0b2a3159f292bc2ca3e2b6326fbbabbb8ef6b7ab7cb0",
+      "tokenEstimate": 10883
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-20T13:18:53.518Z"
+  "generatedAt": "2026-07-20T16:30:02.279Z"
 }

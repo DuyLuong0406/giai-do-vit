@@ -15,8 +15,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
       "required": true,
-      "sha256": "eb0cdfc93e94a2bffd3ee5f3d17c1e2469c7c9c7dd60a7ab1483342b38f0cb0f",
-      "tokenEstimate": 10605
+      "sha256": "0cdc2d7743e533d0cc8f0b2a3159f292bc2ca3e2b6326fbbabbb8ef6b7ab7cb0",
+      "tokenEstimate": 10883
     },
     {
       "path": ".agent-work/requests/stage1-base-contract-framework-learning-20260720.json",
@@ -47,5 +47,5 @@
       "tokenEstimate": 1280
     }
   ],
-  "generatedAt": "2026-07-20T13:18:53.495Z"
+  "generatedAt": "2026-07-20T16:30:02.252Z"
 }

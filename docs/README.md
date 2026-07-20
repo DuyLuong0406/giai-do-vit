@@ -1,43 +1,47 @@
 # Giai Do Vit documentation
 
-Corrected Gate 0 is **READY_FOR_DEVELOPER_APPROVAL**, not approved. Stage 1 is
-**PAUSED**. Gate 1, Stage 2 and runtime/gameplay implementation are **CLOSED**.
-The catalog candidate reports `runtimeApproved=false`.
+Corrected Gate 0 is **APPROVED** at full commit
+`ccef8ae43a765806a73e9452bdc178aad60ad9df`. Stage 1 is **ACTIVE FOR ORDERED
+CONTRACT REFREEZE ONLY**. Gate 1, Stage 2 and runtime/gameplay implementation
+are **CLOSED**. The catalog still reports `runtimeApproved=false`.
 
 The developer withdrew `inputs/game-reference-supplement-20260720` after the
 historical replacement Gate 0 approval. That decision/time/commit remains
 preserved in
 [`project/GATE-0-APPROVAL-20260720.md`](project/GATE-0-APPROVAL-20260720.md)
 with its supersession banner; it does not authorize the current candidate or
-Stage 1. The next decision is explicit developer approval or rejection of the
-corrected Gate 0.
+Stage 1. Current authority is
+[`project/GATE-0-CORRECTED-APPROVAL-20260720.md`](project/GATE-0-CORRECTED-APPROVAL-20260720.md),
+which does not rewrite that historical file or validate parked Stage 1 WIP.
 
 ## Current review order
 
-1. [project/GATE-0-CORRECTIVE.md](project/GATE-0-CORRECTIVE.md) - current
-   candidate identity, owner receipts, source mechanics, QC boundary and stage
+1. [project/GATE-0-CORRECTED-APPROVAL-20260720.md](project/GATE-0-CORRECTED-APPROVAL-20260720.md) -
+   exact developer sentence, full approved commit, persistence time, activation
+   scope and non-authorizations.
+2. [project/GATE-0-CORRECTIVE.md](project/GATE-0-CORRECTIVE.md) - approved
+   baseline identity, owner receipts, source mechanics, QC boundary and stage
    state.
-2. [project/ACCEPTANCE.md](project/ACCEPTANCE.md) - twelve current Project
-   acceptance IDs, their bounded results, detailed owner evidence and open gate
-   verdict.
-3. [project/SCOPE.md](project/SCOPE.md) - product/config scope, rights,
+3. [project/ACCEPTANCE.md](project/ACCEPTANCE.md) - current approval/activation
+   IDs, bounded earlier results, owner evidence and later-gate boundary.
+4. [project/SCOPE.md](project/SCOPE.md) - product/config scope, rights,
    presentation boundary and unopened work.
-4. [project/KPI.md](project/KPI.md) - exact catalog/count/digest checks,
+5. [project/KPI.md](project/KPI.md) - exact catalog/count/digest checks,
    provisional duration protocol and current quality metrics.
-5. [project/ARCHITECTURE.md](project/ARCHITECTURE.md) - future ownership/data
-   boundaries and post-approval refreeze order; no current Stage 1 contract.
-6. [base-layer/config/level-catalog.proposed.json](base-layer/config/level-catalog.proposed.json)
+6. [project/ARCHITECTURE.md](project/ARCHITECTURE.md) - ownership/data
+   boundaries and active refreeze order; no current Stage 1 contract.
+7. [base-layer/config/level-catalog.proposed.json](base-layer/config/level-catalog.proposed.json)
    and [base-layer/ACCEPTANCE.md](base-layer/ACCEPTANCE.md) - exact Base
    candidate and headless validation.
-7. [reference/REFERENCE-ANALYSIS.md](reference/REFERENCE-ANALYSIS.md) and
+8. [reference/REFERENCE-ANALYSIS.md](reference/REFERENCE-ANALYSIS.md) and
    [quality/stage0-level-config-baseline/TARGET-OUTPUT.md](quality/stage0-level-config-baseline/TARGET-OUTPUT.md)
    - surviving source/runtime/portrait authority, coverage and gaps.
-8. [project/STAGE-1-PLAN.md](project/STAGE-1-PLAN.md) - paused Stage 1 and the
-   only allowed post-approval Base -> Neutral -> Gearbox -> progression order.
-9. [project/FRAMEWORK-IMPROVEMENTS.yaml](project/FRAMEWORK-IMPROVEMENTS.yaml) -
-   preserved learning history plus the non-final ready-for-review checkpoint;
-   no framework mutation authority.
-10. [project/REVIEW-GUIDE.md](project/REVIEW-GUIDE.md) - decision-order review,
+9. [project/STAGE-1-PLAN.md](project/STAGE-1-PLAN.md) - active Base -> Neutral ->
+   Gearbox -> progression contract-refreeze order and owner-start controls.
+10. [project/FRAMEWORK-IMPROVEMENTS.yaml](project/FRAMEWORK-IMPROVEMENTS.yaml) -
+    preserved learning history plus the non-final approval checkpoint; no
+    framework mutation authority.
+11. [project/REVIEW-GUIDE.md](project/REVIEW-GUIDE.md) - decision-order review,
     exact verification commands/results, known limitations and next decision.
 
 ## Corrected source-aligned candidate
@@ -45,7 +49,8 @@ corrected Gate 0.
 - config version: `2.0.0-gate0-candidate-source-aligned`;
 - canonical digest:
   `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`;
-- status: `candidate-awaiting-gate0-approval`;
+- catalog artifact status at the approved commit:
+  `candidate-awaiting-gate0-approval`;
 - ten complete boards: `Customs1..Customs8`, then explicit `Customs3` and
   `Customs4` repeats;
 - configured totals: 132 plates / 498 holes / 166 triples;
@@ -85,10 +90,10 @@ The developer authorized porting and reuse of the supplied code, assets, audio
 and fonts. The game is still an independent repository using its pinned local
 framework snapshot; see
 [project/FRAMEWORK-BOUNDARY.md](project/FRAMEWORK-BOUNDARY.md). No framework
-request or mutation is created by this correction.
+request or mutation is created by this approval record.
 
-If the developer approves corrected Gate 0, the orchestrator records the exact
-decision and refreshes context. Stable owners then refreeze Base and Neutral
-before Gearbox and finite progression. Historical Stage 1 WIP remains parked
-until revalidated. Gate 1, Stage 2 and runtime remain closed until later
-evidence and explicit approvals.
+The orchestrator must refresh context and route the stable Base owner first,
+then Neutral, Gearbox and finite progression. Historical Stage 1 WIP remains
+parked until its stable owner revalidates it. The next unopened gate is Gate 1;
+Gate 1, Stage 2 and runtime remain closed until later evidence and explicit
+approvals.

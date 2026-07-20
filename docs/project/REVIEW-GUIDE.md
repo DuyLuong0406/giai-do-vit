@@ -1,131 +1,145 @@
-# Giai Do Vit - corrected Gate 0 Review Guide
+# Giai Do Vit - corrected Gate 0 approval and Stage 1 activation Review Guide
 
 ## Objective and expected end state
 
-Review the source-aligned candidate produced after supplement withdrawal. The
-expected end state is a developer can approve or reject one coherent baseline
-with these facts:
+Verify one enabling state transition: the developer approved the corrected
+Gate 0 baseline at full commit
+`ccef8ae43a765806a73e9452bdc178aad60ad9df`, and Stage 1 is now active only
+for ordered contract refreeze. A correct review ends with:
 
-- corrected Gate 0 is `READY_FOR_DEVELOPER_APPROVAL`, not approved;
-- Stage 1 is paused; Gate 1, Stage 2 and runtime are closed;
-- historical approval/time/commit and supersession remain intact;
-- candidate identity is version
-  `2.0.0-gate0-candidate-source-aligned`, digest
-  `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`,
-  `runtimeApproved=false`;
-- ten complete boards are `C1..C8,C3,C4`, configured 132/498/166 and unique
-  source 8/104/393/131;
-- source tap/coverage/three-box/five-tray/queue behavior is current and
-  supplement-only mechanics are not;
-- the 1,800-second curve is provisional and unmeasured;
-- QC authority and partial portrait gaps are explicit, while production
-  preflight remains blocked and no player-visible PASS exists;
-- Stage 1 can open only after explicit developer approval, then refreezes Base
-  and Neutral before Gearbox and progression.
-
-The original worker handoff was **FIX_READY**. The orchestrator subsequently
-completed task `stage0-reopen-project-after-reference-withdrawal`, and the
-Project agent runtime is now stopped. Neither that lifecycle completion nor
-this metadata correction creates a stage commit or approves a gate.
+- the exact developer sentence, approved commit and actual local persistence
+  time preserved in the current approval record;
+- corrected Gate 0 **APPROVED**;
+- Stage 1 **ACTIVE** only for Base -> Neutral -> Gearbox -> finite progression;
+- Gate 1, Stage 2, runtime/gameplay and player-visible production work closed;
+- the catalog's `runtimeApproved=false` state unchanged;
+- historical approval and parked Stage 1 WIP preserved but non-current;
+- no framework request, mutation, stage commit or task-lifecycle completion by
+  this worker.
 
 ## Critical decisions and risks
 
-1. The ten catalog entries reuse eight authored boards. Configured occurrences
-   (132 plates/498 holes/166 triples) must not be confused with unique source
-   content (104/393/131).
-2. Levels 9 and 10 are explicit `Customs3`/`Customs4` repeats. Source formulas,
-   modulo lookup and generated defaults are forbidden.
-3. Exact lookup fails before interaction. Screenshots, OCR, captured scenes,
-   prior output and docs/inputs cannot construct runtime level data.
-4. Whole-board complete triples and deterministic target queues do not prove a
-   legal tap order under coverage, three active colors and a five-slot tray.
-5. The source-aligned candidate is tap-only portrait/Vietnamese. Restoring any
-   supplement-only landscape/rack/rotation/timer/lock/phase/result/meta feature
-   without fresh owner evidence would be scope drift.
-6. Five Base cues are exact candidate data; win/lose, result panels and first-
-   clear `X2` remain Post-owned.
-7. Per-level seconds sum exactly to 1,800 but are not measurements or a runtime
-   countdown. The 27-33 minute claim remains blocked pending the declared
-   five-player/three-seed protocol with failed/retried/cancelled attempts.
-8. `REF-RT-001..011` and `USER-PORTRAIT-001..011` are bounded visual targets;
-   `REF-RT-012` is console-only. Level 5 lacks gameplay portrait evidence and
-   Levels 1-2/6-10 lack portrait evidence entirely.
-9. Evidence integrity PASS is not production readiness. Scenes, prefabs,
-   isolated assets, fonts, audio mappings and import settings are not audited.
-10. Historical Stage 1 WIP is parked, not current. Reviewing or extending it
-    before new approval/refreeze would bypass the stable-owner chain.
+1. Approval is bound to the full SHA above. A moving branch name, abbreviated
+   SHA or dirty worktree is not approval authority.
+2. `recordedAt` is the approval file's NTFS `CreationTime`
+   `2026-07-20T23:10:14.8645302+07:00`, truncated to milliseconds as
+   `2026-07-20T23:10:14.864+07:00`. It is filesystem evidence of first
+   persistence, not the unavailable developer message-send time.
+3. Approval makes the corrected design baseline current; it does not rewrite
+   the catalog artifact's candidate/runtime-false fields or freeze a contract.
+4. The three parked Stage 1 WIP files remain non-current. Only their stable
+   owner may reconcile or replace them in a hydrated owner task.
+5. Owner order is a dependency boundary, not simultaneous authorization:
+   Base, then Neutral, then Gearbox, then finite progression, then independent
+   coherence review.
+6. Evidence-integrity PASS is not production-resource readiness, legal-play
+   proof, Cocos runtime acceptance or player-visible QC PASS.
+7. The historical approval file must remain byte-identical at SHA-256
+   `9987a2b1c4f66d0165d6ce788e7cb4ff68c2f1b328588ded2ced470f5c6c81b9`.
+8. Gate 1 is the next unopened gate, not an implied result of Stage 1
+   activation.
 
 ## Ordered review path
 
 Review in decision order, not implementation order:
 
-1. [Withdrawal failure evidence](../../.agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md)
-   and [historical approval](GATE-0-APPROVAL-20260720.md) - confirm why authority
-   changed and that the original decision/time/commit remains preserved and
-   superseded.
-2. [`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md) - confirm the candidate
-   identity, current owner receipts, source mechanics, target boundary and
-   ready-not-approved state.
-3. [`ACCEPTANCE.md`](ACCEPTANCE.md) - confirm all twelve task acceptance IDs,
-   their bounded PASS meanings and the pending developer verdict.
-4. [`SCOPE.md`](SCOPE.md), [`KPI.md`](KPI.md) and
-   [`ARCHITECTURE.md`](ARCHITECTURE.md) - confirm product/config scope, exact
-   counts/duration protocol and ownership/data boundaries.
-5. [Base candidate catalog](../base-layer/config/level-catalog.proposed.json),
-   [schema](../base-layer/config/level-config.schema.json) and
-   [Base acceptance](../base-layer/ACCEPTANCE.md) - confirm complete-board
-   mappings, digest, source mechanics, closed shape and runtime-false status.
-6. [Reference analysis](../reference/REFERENCE-ANALYSIS.md),
-   [runtime evidence](../reference/product/RUNTIME-EVIDENCE.md),
-   [QC target pack](../quality/stage0-level-config-baseline/TARGET-OUTPUT.md) and
-   [Resource Report](../quality/stage0-level-config-baseline/RESOURCE-REPORT.md)
-   - confirm evidence authority, partial coverage and blocked production work.
-7. [`STAGE-1-PLAN.md`](STAGE-1-PLAN.md) - confirm the pause, post-approval
-   Base -> Neutral -> Gearbox -> progression refreeze and Gate 1 conditions.
-8. [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml) - confirm all
-   historical checkpoints/entries remain and the new non-final checkpoint adds
-   no duplicate root cause, framework request or mutation authority.
-9. Private Reference/QC/Base/Project receipts - confirm hashes, the historical
-   worker handoff, current completed/stopped bookkeeping and no worker gate or
-   commit claim.
-10. [`../README.md`](../README.md) - confirm readers are routed to this current
-    candidate rather than historical Stage 1 evidence.
+1. [`GATE-0-CORRECTED-APPROVAL-20260720.md`](GATE-0-CORRECTED-APPROVAL-20260720.md)
+   - confirm the exact sentence, full baseline SHA, persistence-time meaning,
+   state table, owner order and non-authorizations.
+2. [`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md) and
+   [`ACCEPTANCE.md`](ACCEPTANCE.md) - confirm the approved verdict, three new
+   acceptance IDs and bounded meaning of all earlier evidence.
+3. [`SCOPE.md`](SCOPE.md), [`ARCHITECTURE.md`](ARCHITECTURE.md) and
+   [`KPI.md`](KPI.md) - confirm current state, unchanged catalog identity and
+   closed runtime/QC boundaries.
+4. [`STAGE-1-PLAN.md`](STAGE-1-PLAN.md) - confirm the active owner order,
+   owner-start prerequisites and closed Gate 1/Stage 2/runtime state.
+5. [Base catalog](../base-layer/config/level-catalog.proposed.json),
+   [Base acceptance](../base-layer/ACCEPTANCE.md) and the prior Reference/QC/
+   Base receipts - confirm the exact corrected baseline evidence without
+   treating it as a current Stage 1 contract.
+6. [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml) - confirm the
+   non-final `gate-0-corrected-approved-20260720` checkpoint reuses existing
+   learning and creates no request or mutation authority.
+7. [`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md) - verify its
+   byte hash only; it is immutable superseded history, not current authority.
+8. The private Project receipt for task
+   `stage1-record-corrected-gate0-approval` - confirm output hashes,
+   validations, decisions, limitations and orchestrator handoff.
+9. [`../README.md`](../README.md) - confirm readers are routed to the new
+   approval record and next unopened Gate 1.
 
-Raw input archives, withdrawn deleted files, generated context packs, vendor
-bundles, Cocos caches and parked Stage 1 implementation do not need deep review
-and are not modified by this task.
+Generated context packs, parked Stage 1 WIP, vendor files and Cocos caches do
+not need deep review and are not producer outputs of this task.
 
 ## Exact verification commands and expected results
 
 Run from `D:\workspace\cocos-games\giai-do-vit`.
 
-### Catalog digest and semantics
+### Approved commit identity and baseline facts
+
+```powershell
+$sha = 'ccef8ae43a765806a73e9452bdc178aad60ad9df'
+git cat-file -e "$sha^{commit}"
+if ((git rev-parse $sha).Trim() -ne $sha) { throw 'full SHA mismatch' }
+git merge-base --is-ancestor $sha HEAD
+if ($LASTEXITCODE -ne 0) { throw 'approved baseline is not in current history' }
+$gate = git show "$sha`:docs/project/GATE-0-CORRECTIVE.md"
+foreach ($fact in @('READY_FOR_DEVELOPER_APPROVAL','2.0.0-gate0-candidate-source-aligned','757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52','runtimeApproved=false')) {
+  if ($gate -notmatch [regex]::Escape($fact)) { throw "baseline fact missing: $fact" }
+}
+'Approved baseline identity PASS'
+```
+
+Expected: `Approved baseline identity PASS`. The pre-approval state inside the
+approved commit is correct: this task records the later developer decision
+without pretending the commit originally contained it.
+
+### Approval record, immutable history and acceptance IDs
+
+```powershell
+$approval = [IO.File]::ReadAllText((Resolve-Path 'docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md'))
+$quote = 'Phê duyệt corrected Gate 0 commit ccef8ae43a765806a73e9452bdc178aad60ad9df, bắt đầu Stage 1'
+if (-not $approval.Contains($quote)) { throw 'exact developer sentence missing' }
+$recordedAt = '2026-07-20T23:10:14.864+07:00'
+$approvalItem = Get-Item -LiteralPath 'docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md'
+$creationEvidence = $approvalItem.CreationTime.ToString('yyyy-MM-ddTHH:mm:ss.fffK')
+if ($creationEvidence -ne $recordedAt) { throw 'recordedAt does not equal NTFS CreationTime evidence' }
+if (-not $approval.Contains($recordedAt)) { throw 'approval recordedAt does not equal creation evidence' }
+$historyHash = (Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/project/GATE-0-APPROVAL-20260720.md').Hash.ToLowerInvariant()
+if ($historyHash -ne '9987a2b1c4f66d0165d6ce788e7cb4ff68c2f1b328588ded2ced470f5c6c81b9') { throw 'historical approval changed' }
+$acceptance = [IO.File]::ReadAllText((Resolve-Path 'docs/project/ACCEPTANCE.md'))
+foreach ($id in @('PRJ-G0-CORRECTED-APPROVAL-001','PRJ-S1-CORRECTED-ACTIVATION-001','PRJ-FL-G0-CORRECTED-APPROVAL-001')) {
+  if ([regex]::Matches($acceptance, [regex]::Escape($id)).Count -ne 1) { throw "acceptance ID count mismatch: $id" }
+}
+'Approval/history/acceptance audit PASS'
+```
+
+Expected: `Approval/history/acceptance audit PASS`.
+
+### Catalog evidence and project validators
 
 ```powershell
 node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
 node --test --test-isolation=none .agent-work\layers\base-layer\scratch\level-catalog.test.mjs
-```
-
-Expected: strict AJV/digest validation PASS; candidate/runtime-false identity;
-10 boards, 8 source layouts, configured 132/498/166, unique 104/393/131,
-1,800 provisional seconds, 30 board-seed checks, 30 queue-seed checks, five
-Base cues, four negative probes and 964 semantic assertions. Test result is
-`1 passed / 0 failed`.
-
-### Project learning and layered docs
-
-```powershell
-node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-source-aligned-rebase-ready-20260720
+node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrected-approved-20260720
 node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
 ```
 
-Expected: checkpoint PASS with 11 project-learning entries unchanged and no
-framework action; layered docs PASS with one retention feature folder validated.
+Expected: catalog/schema/digest semantics PASS; private test `1 passed / 0
+failed`; project-learning checkpoint PASS with historical entries unchanged and
+no framework action; layered docs PASS.
 
-### Local Markdown links
+### Local links and current-state coherence
 
 ```powershell
-$files = @('docs/project/SCOPE.md','docs/project/ARCHITECTURE.md','docs/project/ACCEPTANCE.md','docs/project/KPI.md','docs/project/STAGE-1-PLAN.md','docs/project/GATE-0-CORRECTIVE.md','docs/project/REVIEW-GUIDE.md','docs/README.md')
+$files = @(
+  'docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md',
+  'docs/project/GATE-0-CORRECTIVE.md','docs/project/SCOPE.md',
+  'docs/project/ARCHITECTURE.md','docs/project/ACCEPTANCE.md',
+  'docs/project/KPI.md','docs/project/STAGE-1-PLAN.md',
+  'docs/project/REVIEW-GUIDE.md','docs/README.md'
+)
 $missing = @()
 foreach ($file in $files) {
   $text = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file))
@@ -136,137 +150,62 @@ foreach ($file in $files) {
     if (-not (Test-Path -LiteralPath $target)) { $missing += "$file -> $link" }
   }
 }
-if ($missing.Count) { $missing; exit 1 }
-'Markdown link audit PASS'
-```
-
-Expected: `Markdown link audit PASS` and zero missing links.
-
-### Coherence and stale-authority guard
-
-```powershell
-$files = @('docs/project/SCOPE.md','docs/project/ARCHITECTURE.md','docs/project/ACCEPTANCE.md','docs/project/KPI.md','docs/project/STAGE-1-PLAN.md','docs/project/GATE-0-CORRECTIVE.md','docs/project/REVIEW-GUIDE.md','docs/README.md')
+if ($missing.Count) { $missing; throw 'missing Markdown links' }
 $all = ($files | ForEach-Object { [IO.File]::ReadAllText((Resolve-Path $_)) }) -join "`n"
-$required = @('READY_FOR_DEVELOPER_APPROVAL','2.0.0-gate0-candidate-source-aligned','757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52','runtimeApproved=false','132','498','166','104','393','131','REF-RT-012','USER-PORTRAIT-011','BLOCKED_NOT_STARTED','964')
-$forbidden = @(
-  ('1.0.1-gate0-' + 'proposed'),
-  ('1.0.1-gate0-' + 'approved'),
-  ('runtimeApproved' + '=true'),
-  ('Stage 1 | **' + 'ACTIVE**'),
-  ('122 ' + 'phase'),
-  ('462 ' + 'holes')
-)
-foreach ($value in $required) { if (-not $all.Contains($value)) { throw "missing current fact: $value" } }
-foreach ($value in $forbidden) { if ($all.Contains($value)) { throw "stale active fact: $value" } }
-'Project coherence/stale guard PASS'
+foreach ($fact in @('ccef8ae43a765806a73e9452bdc178aad60ad9df','APPROVED','ACTIVE','runtimeApproved=false','Gate 1','CLOSED','Base -> Neutral -> Gearbox')) {
+  if (-not $all.Contains($fact)) { throw "current fact missing: $fact" }
+}
+'Markdown links/current-state coherence PASS'
 ```
 
-Expected: `Project coherence/stale guard PASS`.
+Expected: `Markdown links/current-state coherence PASS` and zero missing
+links. Historical passages may describe their own earlier state only when
+explicitly labeled historical or superseded.
 
-### Evidence receipt identities
-
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath `
-  .agent-work\layers\reference\receipts\stage0-rebase-reference-after-supplement-withdrawal-20260720.json, `
-  .agent-work\layers\quality-control\receipts\stage0-rebase-qc-targets-to-current-evidence-20260720.json, `
-  .agent-work\layers\base-layer\receipts\stage0-rebase-source-aligned-base-design-20260720.json, `
-  .agent-work\layers\project\receipts\stage0-record-withdrawal-and-reopen-gate0-20260720.json
-```
-
-Expected SHA-256 in the same order:
-
-1. `901f5b79e74a6d11edfc1f888294f43608765d1010afd5e7719639cf2dcca2cb`;
-2. `abf33c3d915a2d05bda91c9c16fc442621673a5fed53c2b3181e3f13b29b9a75`;
-3. `9b62bd97c7e9f9f66d0c9fe5001ea7b7e3c5b90c1eda8ab4de967d63245c4c85`;
-4. `4ef1727732155e4288c4b50f167b0890ec661b04dfe1dd8c85254c84c0cdd0f3`.
-
-### Workspace and diff
+### Workspace control plane and scoped diff
 
 ```powershell
 node tools\agent-workspace.mjs validate --project . --full --json
-git -c core.safecrlf=false diff --check -- docs/project/SCOPE.md docs/project/ARCHITECTURE.md docs/project/ACCEPTANCE.md docs/project/KPI.md docs/project/STAGE-1-PLAN.md docs/project/GATE-0-CORRECTIVE.md docs/project/REVIEW-GUIDE.md docs/project/FRAMEWORK-IMPROVEMENTS.yaml docs/README.md .agent-work/layers/project/receipts/stage0-reopen-project-after-reference-withdrawal-20260720.json
-git diff --name-only -- docs/project/SCOPE.md docs/project/ARCHITECTURE.md docs/project/ACCEPTANCE.md docs/project/KPI.md docs/project/STAGE-1-PLAN.md docs/project/GATE-0-CORRECTIVE.md docs/project/REVIEW-GUIDE.md docs/project/FRAMEWORK-IMPROVEMENTS.yaml docs/README.md
+git -c core.safecrlf=false diff --check -- docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md docs/project/GATE-0-CORRECTIVE.md docs/project/SCOPE.md docs/project/ARCHITECTURE.md docs/project/ACCEPTANCE.md docs/project/KPI.md docs/project/STAGE-1-PLAN.md docs/project/REVIEW-GUIDE.md docs/project/FRAMEWORK-IMPROVEMENTS.yaml docs/README.md
+git diff --name-only -- docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md docs/project/GATE-0-CORRECTIVE.md docs/project/SCOPE.md docs/project/ARCHITECTURE.md docs/project/ACCEPTANCE.md docs/project/KPI.md docs/project/STAGE-1-PLAN.md docs/project/REVIEW-GUIDE.md docs/project/FRAMEWORK-IMPROVEMENTS.yaml docs/README.md
 ```
 
-Expected after the orchestrator refreshes any pack invalidated by this metadata
-correction: workspace `valid=true` and zero errors. Before that refresh, record
-the exact stale-pack errors rather than carrying an earlier active-task warning
-snapshot forward. Diff check emits no whitespace errors. The name-only set is
-exactly the nine planned Project outputs; the private receipt is additional task
-evidence.
-
-## Historical worker verification snapshot
-
-Run at `2026-07-20T19:52:14.721+07:00` from the game Git root:
-
-This table records the task while it was still active. Its content/test results
-remain evidence, but its warning and active-task counters are historical rather
-than current lifecycle state.
-
-| Check | Result |
-| --- | --- |
-| Catalog validator | PASS: `valid=true`, candidate/runtime-false identity, digest/hash match, 10 boards, 8 source layouts, 132/498/166 configured, 104/393 unique plates/holes, 1,800 seconds, 30 board checks, 30 queue checks, five Base cues, four negative probes and 964 assertions. |
-| Private catalog test | PASS: 1 test, 1 passed, 0 failed/skipped/cancelled. |
-| Project learning | PASS: 11 checkpoints, 11 entries, 0 actions, 11 pending entries. |
-| Layered docs | PASS: one retention feature folder validated. |
-| Project acceptance index | PASS: all 12 task IDs present exactly once in `ACCEPTANCE.md`. |
-| Markdown links | PASS: eight Markdown outputs, zero missing local links. |
-| Coherence/stale guard | PASS after removing a self-referential literal from the guard itself; current product facts required and stale active facts absent. |
-| Evidence receipt identities | PASS: all four receipt SHA-256 values match the list above. |
-| Full workspace at worker run | PASS at that time: `valid=true`, zero errors, 24 active-output repin warnings, one active task, zero quality checks and zero framework requests. |
-| Planned-output diff check | PASS: no whitespace errors; exactly nine planned Project outputs are in the scoped name list. |
-
-Lifecycle was re-audited at `2026-07-20T20:10:15.836+07:00`: task
-`stage0-reopen-project-after-reference-withdrawal` is `completed`, the Project
-agent runtime is `stopped`, and the pre-correction workspace was `valid=true`
-with zero errors, warnings and active tasks. After this metadata edit, the
-`2026-07-20T20:11:21.628+07:00` full run reports only two current
-`context-entry-stale` errors for orchestrator-owned pack
-`stage1-gate0-approval-evidence`, one for each changed Project document; it
-still reports zero warnings and zero active tasks. The older 24 active-output
-warnings are not current. The orchestrator must refresh that pack and rerun the
-workspace check before commit. The stage commit remains pending; no worker
-receives authority to repin, stage or commit from this record.
+Expected: diff check has no whitespace errors and the scoped name set is
+exactly the ten planned Project outputs. During the active worker task,
+workspace validation may report active-output/context-pack bookkeeping that
+only the orchestrator may refresh; record its exact result in the receipt and
+do not edit generated packs or complete lifecycle from this task.
 
 ## Manual review scenarios
 
-1. Request missing index 10 or delete Level 9 and confirm the design requires a
-   typed pre-interaction failure, never a derived board.
-2. Mutate one complete-board source hash/count and confirm integrity failure.
-3. Run a declared level/seed twice and compare assignment, target queue and
-   initial digest; do not call matching traces proof of solvability.
-4. Inspect Base fields and confirm no result UI, `X2`, reward, save, navigation
-   or progression instruction exists.
-5. Inspect Levels 3-5 portrait coverage and confirm Level 5 has no gameplay
-   target; do not use generic runtime frames to fill missing compositions.
-6. Confirm duration values cannot terminate a run and no visible countdown is
-   required.
-7. Confirm five Base cues and Post-owned win/lose cues remain separated.
-8. Confirm the historical approval file preserves the exact developer quote,
-   recorded time and full approved SHA; the corrective edit added only the
-   supersession banner/current-authority framing and did not alter those three
-   historical fields.
+1. Compare the exact developer sentence and full SHA in the approval file with
+   the requested decision; confirm no character or abbreviation drift.
+2. Confirm the historical approval SHA-256 remains unchanged and that only the
+   new approval file is current authority.
+3. Inspect the three parked Stage 1 WIP paths and confirm this task did not edit
+   or validate them.
+4. Request a runtime scene, resource import or web build from this approval and
+   confirm the documents keep that work closed.
+5. Attempt to route Neutral before a current Base receipt and confirm the plan
+   requires Base first.
+6. Confirm Gate 1 remains closed after activation and needs a later explicit
+   developer approval.
 
 ## Known limitations and out-of-scope work
 
-- no developer approval of the corrected candidate;
-- no current Stage 1 contracts or implementation audit;
+- no current Stage 1 owner contract or cross-owner coherence result;
 - no runtime Base, Cocos scene, production Lab or resource import;
 - no solver/legal replay or measured duration cohort;
-- no game-only derivative for the browser-chrome portrait;
 - no production Resource Report, machine QC state, Browser Preview/Chrome
-  capture or player-visible verdict;
-- no formal motion, audio, physics/contact, responsive, performance or balance
-  tolerance;
-- no economy, energy, shop, ads, analytics, map, badge or remote-service scope.
+  comparison or player-visible PASS;
+- no economy, energy, shop, ads, analytics, map, badge or remote-service scope;
+- no framework request or framework-repository mutation.
 
-## Handoff and next decision
+## Handoff
 
+- Approved baseline commit:
+  `ccef8ae43a765806a73e9452bdc178aad60ad9df`.
 - Stage commit: **pending orchestrator review/commit**.
-- Owning task lifecycle: `completed`; Project agent runtime: `stopped`. The
-  original worker handoff remains `FIX_READY` evidence, not an active task.
-- Next unopened decision: **developer approval or rejection of corrected Gate
-  0**.
-- If approved: refreeze Base, then Neutral, then Gearbox and progression.
-- Gate 1, Stage 2 and runtime remain closed until their later evidence and
-  explicit approvals.
+- Worker handoff: **FIX_READY** after scoped checks and receipt.
+- Next action: refresh context and route the stable Base owner.
+- Next unopened gate: **Gate 1**; Gate 1, Stage 2 and runtime remain closed.

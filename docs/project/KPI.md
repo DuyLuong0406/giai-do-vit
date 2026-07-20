@@ -2,14 +2,16 @@
 
 ## Status
 
-These are corrected Gate 0 candidate targets, not runtime results. Gate 0 is
-`READY_FOR_DEVELOPER_APPROVAL`, `runtimeApproved=false`, Stage 1 is paused and
-later gates/runtime remain closed. No Cocos implementation, solver/legal replay,
-Chrome comparison or player-duration cohort has passed.
+These are targets from the corrected Gate 0 design baseline approved at full
+commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`, not runtime results. The
+catalog remains `runtimeApproved=false`; Stage 1 is active only for ordered
+contract refreeze, while Gate 1, Stage 2 and runtime remain closed. No Cocos
+implementation, solver/legal replay, Chrome comparison or player-duration
+cohort has passed.
 
 ## Configuration integrity targets
 
-| Metric | Corrected Gate 0 candidate | Current evidence |
+| Metric | Approved Gate 0 design baseline | Current evidence |
 | --- | ---: | --- |
 | Config version | `2.0.0-gate0-candidate-source-aligned` | Present |
 | Canonical digest | `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52` | PASS |

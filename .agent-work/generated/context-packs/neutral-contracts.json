@@ -5,7 +5,7 @@
   "purpose": "Pinned project architecture plus the canonical Gate 1 run, progression and optional handoff contract surface for downstream layer owners.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 24000,
+  "maxTokens": 28000,
   "dependsOn": [
     "project-core"
   ],
@@ -14,8 +14,8 @@
       "path": "docs/project/ARCHITECTURE.md",
       "purpose": "Project-owned neutral contract and composition boundaries proposed for Gate 1 approval.",
       "required": true,
-      "sha256": "97fb137fcf64508bef64b6276541e9a5299ac3debeb109f25084e3688c2e6f1c",
-      "tokenEstimate": 1941
+      "sha256": "9f56a9ed472a19e70f8de847ee6c6fc3c20d42ba7629ae75176b6ca96eff5a74",
+      "tokenEstimate": 2031
     },
     {
       "path": "assets/app/contracts/level-catalog.ts",
@@ -53,5 +53,5 @@
       "tokenEstimate": 4829
     }
   ],
-  "generatedAt": "2026-07-20T13:18:53.473Z"
+  "generatedAt": "2026-07-20T16:30:02.231Z"
 }

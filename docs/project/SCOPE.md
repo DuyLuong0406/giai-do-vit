@@ -1,26 +1,28 @@
-# Giai Do Vit - corrected Gate 0 scope
+# Giai Do Vit - approved corrected Gate 0 scope
 
 ## Current stage state
 
 | Boundary | Current state |
 | --- | --- |
-| Corrected Gate 0 | **READY_FOR_DEVELOPER_APPROVAL** |
-| Stage 1 | **PAUSED** |
+| Corrected Gate 0 | **APPROVED** at `ccef8ae43a765806a73e9452bdc178aad60ad9df` |
+| Stage 1 | **ACTIVE - ORDERED CONTRACT REFREEZE ONLY** |
 | Gate 1 | **CLOSED** |
 | Stage 2 | **CLOSED** |
 | Runtime/gameplay implementation | **CLOSED** |
 
-This document defines the source-aligned Gate 0 candidate after the developer
-withdrew `inputs/game-reference-supplement-20260720`. It is ready for review,
-not approved. The catalog deliberately reports `runtimeApproved=false`, and no
-current TypeScript contract, Cocos scene, production resource path or player-
-visible output is authorized by this scope.
+This document defines the source-aligned Gate 0 baseline approved by the exact
+developer decision in
+[`GATE-0-CORRECTED-APPROVAL-20260720.md`](GATE-0-CORRECTED-APPROVAL-20260720.md).
+The catalog artifact deliberately remains `runtimeApproved=false`; approval
+opens only ordered Stage 1 contract refreeze. No current TypeScript contract,
+Cocos scene, production resource path or player-visible output is accepted by
+this scope.
 
 The historical replacement Gate 0 approval at commit
 `e5a2543e94b8f0280d21ae821a60a69c37292784` remains preserved in
 [`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md), but it is
-superseded as current authority. Nothing here rewrites that decision or revives
-the supplement-derived Stage 1 work.
+superseded as current authority. Nothing here rewrites that decision, validates
+parked WIP or revives supplement-derived Stage 1 work.
 
 ## Product objective
 
@@ -29,8 +31,8 @@ that can later be built for standalone web, while keeping every current claim
 traceable to the surviving source package, original runtime evidence, bounded
 portrait evidence or an explicit project-owned candidate decision.
 
-The corrected candidate makes the developer's approximate direction concrete
-for review:
+The approved corrected baseline makes the developer's approximate direction
+concrete for ordered contract refreeze:
 
 - ten explicit, configuration-loaded playable boards;
 - approximately thirty minutes of first-clear play across the candidate curve;
@@ -39,16 +41,17 @@ for review:
   previous run output, the source runtime repeat formula, modulo lookup or a
   generated default.
 
-## Candidate catalog scope
+## Approved Gate 0 catalog baseline
 
-Candidate identity:
+Approved design-baseline identity:
 
 - config version: `2.0.0-gate0-candidate-source-aligned`;
 - canonical digest:
   `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`;
-- status: `candidate-awaiting-gate0-approval`;
+- catalog artifact status: `candidate-awaiting-gate0-approval` (preserved at
+  the approved commit; Stage 1 must refreeze it rather than rewriting history);
 - runtime approval: `false`;
-- exact playable indices: candidate `0..9`, only after developer approval;
+- exact design indices: `0..9`, authorized for Stage 1 contract refreeze only;
 - lookup: exact index, failing before interaction for missing, invalid or
   integrity-failing entries.
 
@@ -94,10 +97,10 @@ facts and must never be conflated.
 
 ## Presentation and fidelity boundary
 
-The source-aligned view candidate is portrait `720 x 1280`, Vietnamese and 60
-FPS. This is a design candidate and original-runtime capture profile, not a
-claim that every user PNG has that viewport or that responsive Cocos output has
-passed.
+The approved source-aligned view direction is portrait `720 x 1280`, Vietnamese
+and 60 FPS. This is a design baseline and original-runtime capture profile, not
+a claim that every user PNG has that viewport or that responsive Cocos output
+has passed.
 
 Current QC authority is limited to:
 
@@ -139,7 +142,9 @@ The requested final outputs remain, only after all later gates pass:
 
 ## Explicitly unopened work
 
-- Gate 0 approval and every Stage 1 contract freeze;
+- Gate 1 approval, Stage 2 and any Stage 1 work outside the ordered Base ->
+  Neutral -> Gearbox -> finite progression contract refreeze;
+- promotion or direct continuation of parked historical Stage 1 WIP;
 - Cocos runtime, production Lab, scenes, prefabs and asset imports;
 - solver or deterministic legal-replay proof for all boards/seeds;
 - measured duration cohort and numeric player-visible tolerances;
@@ -149,9 +154,10 @@ The requested final outputs remain, only after all later gates pass:
   display timer, numeric lock, phase-dot, English-copy, hard-badge, `Epic!`,
   `+50`, map, energy or shop obligation.
 
-## Next decision
+## Next action and unopened gate
 
-The next decision is explicit developer approval or rejection of this corrected
-Gate 0 candidate. If approved, the orchestrator must refresh affected context
-packs and stable owners must refreeze Base and Neutral contracts from this
-candidate before Gearbox or progression contract work resumes.
+The orchestrator must refresh affected context and route the stable Base owner
+first. Neutral follows the current Base receipt, then Gearbox, then finite level
+progression, followed by independent cross-owner coherence review. The next
+unopened gate is **Gate 1**. It stays closed until that evidence is complete and
+the developer explicitly approves it; Stage 2 and runtime remain closed.

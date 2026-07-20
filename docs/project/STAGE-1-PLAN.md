@@ -1,11 +1,14 @@
-# Giai Do Vit - paused Stage 1 refreeze plan
+# Giai Do Vit - active Stage 1 refreeze plan
 
 ## Current state
 
-**PAUSED.** Corrected Gate 0 is `READY_FOR_DEVELOPER_APPROVAL`, not approved.
-Gate 1, Stage 2 and runtime/gameplay implementation are closed. This is a work-
-control plan for what may happen after approval, not authorization to start any
-contract or implementation task.
+**ACTIVE - ORDERED CONTRACT REFREEZE ONLY.** Corrected Gate 0 is approved at
+full commit `ccef8ae43a765806a73e9452bdc178aad60ad9df` by the exact developer
+decision recorded in
+[`GATE-0-CORRECTED-APPROVAL-20260720.md`](GATE-0-CORRECTED-APPROVAL-20260720.md).
+Gate 1, Stage 2 and runtime/gameplay implementation remain closed. This plan
+authorizes the orchestrator to route the stable Base owner first; it does not
+accept a contract or activate later owners by inference.
 
 The historical Stage 1 activation, Neutral/Base/Gearbox/progression artifacts,
 tests and receipts remain audit history. They consumed the withdrawn supplement
@@ -13,9 +16,10 @@ baseline and are parked. They are neither current completion evidence nor an
 approved starting contract; every affected stable owner must revalidate its own
 scope after a new Gate 0 approval.
 
-## Resume trigger
+## Activation authority and owner-start prerequisites
 
-Stage 1 may open only after all of these conditions are true:
+Stage 1 activation is established by the approval record above. Before routing
+each stable owner, the orchestrator must ensure:
 
 1. Reference receipt
    `stage0-rebase-reference-after-supplement-withdrawal-20260720` remains
@@ -24,19 +28,23 @@ Stage 1 may open only after all of these conditions are true:
    current, with production preflight still accurately reported.
 3. Base receipt `stage0-rebase-source-aligned-base-design-20260720` remains
    current and its catalog validator/digest checks pass.
-4. Project scope, architecture, acceptance, KPI, corrective gate and Review
-   Guide agree on the same candidate identity and open gaps.
-5. Layered-doc, project-learning, link, coherence, catalog/digest, workspace and
-   diff checks pass.
-6. The developer explicitly approves the corrected Gate 0 candidate.
-7. The orchestrator records that decision, refreshes affected canonical context
-   packs and hydrates the selected stable owner.
+4. Project scope, architecture, acceptance, KPI, corrective gate, approval
+   record and Review Guide agree on the same approved baseline and open gaps.
+5. The activation deliverable's layered-doc, project-learning, link, coherence,
+   catalog/digest and scoped diff checks pass or any workspace control-plane
+   warning is recorded for the orchestrator.
+6. The exact approval remains bound to
+   `ccef8ae43a765806a73e9452bdc178aad60ad9df`.
+7. The orchestrator refreshes affected canonical context packs and hydrates the
+   selected stable owner before its task acts.
 
-No document, worker receipt or validator substitutes for condition 6.
+No document, worker receipt or validator substitutes for the developer
+decision, and that decision does not substitute for owner-specific hydration
+or evidence.
 
-## Approved candidate facts that Stage 1 would consume
+## Approved baseline facts Stage 1 may consume
 
-Only after developer approval, owners may refreeze against:
+Only the selected, hydrated stable owner may refreeze against:
 
 - config version `2.0.0-gate0-candidate-source-aligned`;
 - canonical digest
@@ -53,11 +61,11 @@ Only after developer approval, owners may refreeze against:
 - portrait/Vietnamese source-aligned presentation and the current bounded QC
   authority/gaps.
 
-Approval would turn these design facts into the Stage 1 refreeze baseline. It
-would not prove runtime correctness, production-resource readiness, legal-play
+Approval turns these design facts into the Stage 1 refreeze baseline. It does
+not prove runtime correctness, production-resource readiness, legal-play
 solvability or player-visible fidelity.
 
-## Stable owner order after approval
+## Active stable-owner order
 
 At most one task may be active for an owner. Use this dependency order:
 
@@ -131,10 +139,11 @@ Gate 1 remains closed until the project can present:
 Gate 1 does not open Stage 2 by inference. The developer must approve it
 explicitly after review.
 
-## Work forbidden while paused
+## Work forbidden during Stage 1 refreeze
 
-- editing or completing parked Stage 1 contracts;
-- auditing historical Stage 1 implementation as if it were current;
+- promoting or directly continuing parked Stage 1 contracts outside the
+  selected stable owner's refreeze task;
+- auditing historical Stage 1 implementation as if it were current evidence;
 - implementing Cocos scenes, runtime Base, resource imports or production Lab;
 - creating solver results, playtest data or Chrome evidence without the later
   owning task;
@@ -148,16 +157,18 @@ explicitly after review.
 
 | ID | Result |
 | --- | --- |
-| `PRJ-S1-SCOPE-001` | PASS - post-approval contract-only scope is explicit. |
+| `PRJ-S1-SCOPE-001` | PASS - active contract-refreeze-only scope is explicit. |
 | `PRJ-S1-ARCH-001` | PASS - stable owner order and layer boundaries are explicit. |
 | `PRJ-S1-ACCEPT-001` | PASS - Gate 1 evidence and approval boundary are explicit. |
-| `PRJ-S1-PLAN-001` | PASS - Stage 1 remains paused and activation prerequisites are exact. |
+| `PRJ-S1-PLAN-001` | PASS - the pre-approval pause held and current owner-start prerequisites are exact. |
+| `PRJ-S1-CORRECTED-ACTIVATION-001` | PASS - approval activates only Base -> Neutral -> Gearbox -> progression refreeze. |
 
-These results validate this pause/refreeze plan only. No Stage 1 contract is
-accepted or active.
+These results validate the activation/work-control plan only. No Stage 1
+contract is accepted by this plan.
 
-## Next decision
+## Next action and unopened gate
 
-The next decision is **developer approval or rejection of corrected Gate 0**.
-Only an approval can trigger the Base -> Neutral -> Gearbox -> progression
-refreeze sequence above.
+The next action is orchestrator refresh and routing of the stable Base owner.
+The next unopened gate is **Gate 1**, which remains closed until the entire
+ordered chain, independent coherence evidence and a later explicit developer
+approval exist.
