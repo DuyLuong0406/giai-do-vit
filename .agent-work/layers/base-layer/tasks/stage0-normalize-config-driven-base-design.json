@@ -68,7 +68,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "causedByTaskId": "stage1-revalidate-base-after-neutral-accounting",
   "failureEvidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
   "completionEvidencePaths": [

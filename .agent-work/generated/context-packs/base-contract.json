@@ -5,7 +5,7 @@
   "purpose": "Small Base Layer boundary pack for downstream consumers.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 7000,
+  "maxTokens": 8000,
   "dependsOn": [
     "project-core"
   ],
@@ -14,16 +14,16 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Immutable run input and factual output contract.",
       "required": true,
-      "sha256": "eac9290a859b75e8ae2c923907640fd0bd716a3d0c8a58becdcfb8b39f972215",
-      "tokenEstimate": 1791
+      "sha256": "9e15691d13d406441f5da11e1bf58d3ed5e49a260208d251f23948749aff4597",
+      "tokenEstimate": 2490
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Independent Base Layer acceptance IDs.",
       "required": true,
-      "sha256": "1469b2bb2e62dfed5b1089c05ba51b757b69fdcafc5092e75a43f64ba13dd9f1",
-      "tokenEstimate": 4305
+      "sha256": "65ab16aa744d7f956b81837fe0856b595f1b962f21b6ffc5df06c9d68b3514e4",
+      "tokenEstimate": 4642
     }
   ],
-  "generatedAt": "2026-07-20T04:25:26.730Z"
+  "generatedAt": "2026-07-20T06:36:10.525Z"
 }

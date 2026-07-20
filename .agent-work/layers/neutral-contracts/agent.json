@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "neutral-contracts",
   "agentId": "neutral-contracts-agent",
-  "runtimeStatus": "stopped",
-  "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-correct-neutral-output-accounting",
-  "lastHydratedAt": "2026-07-17T07:56:43.326Z"
+  "runtimeStatus": "running",
+  "activeTaskId": "stage1-replace-config-driven-neutral-run-contract",
+  "lastHydratedTaskId": "stage1-replace-config-driven-neutral-run-contract",
+  "lastHydratedAt": "2026-07-20T06:37:00.692Z"
 }

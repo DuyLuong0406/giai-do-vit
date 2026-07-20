@@ -15,44 +15,44 @@
       "path": "docs/base-layer/LEVEL-CONFIG.md",
       "purpose": "Normative level settings, immutable load path and semantic validation contract.",
       "required": true,
-      "sha256": "52ea42eeb2d97612da70dd46f36449ab93ba386c37b97ef36ac6c7caaa232233",
-      "tokenEstimate": 2299
+      "sha256": "e70e34350f490a5df2966853e37869cdc378dfecfef1c40aaa3605dad3030042",
+      "tokenEstimate": 2654
     },
     {
       "path": "docs/base-layer/LEVEL-CATALOG.md",
       "purpose": "Human-readable ten-level catalog, source mapping, duration curve and readiness gaps.",
       "required": true,
-      "sha256": "b84fa1907be8230651916277dc6e222d88c189662f9d144a05b8016081d345e6",
-      "tokenEstimate": 1652
+      "sha256": "9a76b6c2b8c1e7731430829c83b1e23bb873664706b9f8d378e474494871ed01",
+      "tokenEstimate": 1662
     },
     {
       "path": "docs/base-layer/CONFIG-CENSUS.md",
       "purpose": "Project-owned config surfaces, element ownership and source-versus-proposal classification.",
       "required": true,
-      "sha256": "1d0d4a4e0a105a7690e9399fb8ebc24e7624c440f056e4f11630684996182e1b",
-      "tokenEstimate": 1946
+      "sha256": "8cd204875bfa1de953312b362c6cf369247640dae7f19f03514a88298a0eab98",
+      "tokenEstimate": 1959
     },
     {
       "path": "docs/base-layer/config/level-config.schema.json",
       "purpose": "Draft 2020-12 schema for the complete replacement Gate 0 catalog.",
       "required": true,
-      "sha256": "73b5ddbc61df27067166e5e9207cba0fa70d3b40b1141c274676c9cad7e73384",
-      "tokenEstimate": 6117
+      "sha256": "f184994aa474b489f53c2f1c40b2d95e0ceff434c5502d7e5fffd93980749b4d",
+      "tokenEstimate": 6107
     },
     {
       "path": "docs/base-layer/config/level-catalog.proposed.json",
       "purpose": "Exactly ten explicit config entries and their typed registries.",
       "required": true,
-      "sha256": "515354118ed65b89a69c9683d58e82af00ba1c9d0fe68afe1080db84bfba6f9d",
-      "tokenEstimate": 12465
+      "sha256": "db31f8a709fa71877686700040f7e48846bfb476d75b79d0fa189bb7e45ee255",
+      "tokenEstimate": 12473
     },
     {
       "path": "docs/base-layer/REVIEW-GUIDE.md",
       "purpose": "Ordered review path, validator commands, risks and next unopened gate.",
       "required": true,
-      "sha256": "f35e7fbadafddde05d73cd4fde3e169288d2d5c84e2f731d83b09d421a83db0a",
-      "tokenEstimate": 2254
+      "sha256": "1d72ba3bd2d35166c9f790cfbc5f2513c9db1f5841513e769372ff0ffe00beb3",
+      "tokenEstimate": 2546
     }
   ],
-  "generatedAt": "2026-07-20T04:26:01.180Z"
+  "generatedAt": "2026-07-20T06:36:19.362Z"
 }

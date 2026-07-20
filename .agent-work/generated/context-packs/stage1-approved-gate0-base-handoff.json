@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-approved-gate0-base-handoff",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Compact approved replacement Gate 0 handoff for the Base owner starting current Stage 1 contract work.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 12000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": "docs/project/GATE-0-APPROVAL-20260720.md",
+      "purpose": "Exact developer approval, approved baseline commit and closed downstream gate boundaries.",
+      "required": true,
+      "sha256": "e693cdf07af9be0cc5de482ceb5e1958924d7eb0871551a8ff3bb579e2a1eff7",
+      "tokenEstimate": 979
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Active owner order and required Base/config contract exit evidence.",
+      "required": true,
+      "sha256": "f0fdb8466d0cc1fb97d6629d913f3f1309b0c69eb44f1a3c3b2218b02ee21152",
+      "tokenEstimate": 2114
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage1-activate-approved-replacement-gate0-20260720.json",
+      "purpose": "Lifecycle and verification receipt proving Gate 0 approval and Stage 1 activation.",
+      "required": true,
+      "sha256": "43c665890eceeeed3e65693477d7a7604125a0fc61129f53cdd8f0bd880ace1f",
+      "tokenEstimate": 2459
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage0-normalize-config-driven-base-design-20260720.json",
+      "purpose": "Completed Base design/config decisions, validation evidence and known proof gaps entering Stage 1.",
+      "required": true,
+      "sha256": "57844cb28626050314894ab84d8960830891712efb12aea3f1710024e87828ed",
+      "tokenEstimate": 3859
+    }
+  ],
+  "generatedAt": "2026-07-20T12:41:41+07:00"
+}

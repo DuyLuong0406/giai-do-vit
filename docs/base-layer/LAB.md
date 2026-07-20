@@ -2,8 +2,8 @@
 
 ## Status
 
-This Stage 0 document specifies the future BaseLayerLab. No Lab or playable
-slice is claimed implemented. Stage 2 must create a project-owned dockable panel
+This approved Gate 0 document specifies the future BaseLayerLab. No Lab or
+playable slice is claimed implemented. Stage 2 must create a project-owned dockable panel
 and Cocos preview path that calls the same production `BaseLayer.run` and catalog
 repository used by the game.
 

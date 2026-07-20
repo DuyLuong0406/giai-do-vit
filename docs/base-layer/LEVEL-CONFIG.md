@@ -5,14 +5,34 @@
 Every playable level is a complete entry in the versioned Base-owned catalog.
 The schema is
 [`config/level-config.schema.json`](config/level-config.schema.json) and the
-replacement Gate 0 candidate is
+approved replacement Gate 0 authoring catalog is
 [`config/level-catalog.proposed.json`](config/level-catalog.proposed.json).
 
-The current catalog is proposed—not approved/runtime-ready—but it is complete
-enough for a resolver to construct all selected plates and holes without a
-screenshot or previous output. Stage 0 source-layout references are
-content-addressed imports. Before shipping, they are expanded into a complete
-project-owned packaged Cocos config snapshot; runtime never reads docs/inputs.
+The catalog content is the approved replacement Gate 0 baseline, but it is not
+yet a Stage 2 runtime asset. The filename `level-catalog.proposed.json` is
+retained as a stable historical path; its internal lifecycle identity is
+`1.0.1-gate0-approved` / `replacement-gate-0-approved`. It is complete enough
+for a resolver to construct all selected plates and holes without a screenshot
+or previous output. Stage 0 source-layout references are content-addressed
+imports. Before shipping, they are expanded into a complete project-owned
+packaged Cocos config snapshot; runtime never reads docs/inputs.
+
+The Base-owned type-only boundary is
+`assets/app/gameplay/contracts/level-catalog.ts`. It freezes exact lookup,
+catalog/entry identity, the non-self-referential exact-byte SHA-256 rule,
+detached snapshot identity, private repository shape and typed config errors.
+It performs no asset loading, catalog parsing, scene construction or gameplay.
+A future trusted packaged manifest must bind the expected algorithm/digest for
+each exact level entry and is itself covered by the separately carried catalog
+digest. Independently, the outer adapter computes SHA-256 over each individual
+packaged level-definition resource before parsing, without newline normalization
+or JSON reserialization, then passes the exact ordered ten-record actual-digest
+list. The contract validates both shapes/orders/identities and compares every
+expected digest with its actual digest; mismatch is `level-config-integrity`.
+Only a matching digest is copied onto the frozen catalog entry and resolved
+snapshot. The manifest and level resources are separate, so hashes are not
+self-referential. This Stage 1 task does not fabricate either packaged resource
+from the Stage 0 authoring monolith.
 
 ## Required settings for one `LevelDefinition`
 
@@ -126,9 +146,10 @@ node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
 ```
 
 Expected summary: `valid: true`, AJV draft 2020-12 PASS, version
-`1.0.1-gate0-proposed`, 10 levels, 13 phases, 8 source layouts, 1,800 expected
-seconds, 3 declared seeds, 39 phase-inventory checks and 1,518 semantic
-assertions. The known superseded Level 3 seed-0 global-scope counts are also
+`1.0.1-gate0-approved`, status `replacement-gate-0-approved`, 10 levels, 13
+phases, 8 source layouts, 1,800 expected seconds, 3 declared seeds, 39
+phase-inventory checks and 1,521 semantic assertions. The known superseded
+Level 3 seed-0 global-scope counts are also
 reproduced as `2/4/6/5/4` so the regression cannot silently return.
 
 ## Prohibited authoring patterns
@@ -145,8 +166,8 @@ reproduced as `2/4/6/5/4` so the regression cannot silently return.
 
 Any geometry, mechanic, capacity, timer, balance, asset or target mapping change
 increments the catalog config version and affected level revision. The
-per-phase assignment/reference correction therefore advances the proposal to
-catalog `1.0.1-gate0-proposed` and every affected level to revision 2. Existing
+per-phase assignment/reference correction was approved as catalog
+`1.0.1-gate0-approved`, with every affected level at revision 2. Existing
 run/replay evidence retains its prior digest. A config revision requires schema
 and semantic validation, solver/replay evidence and—when player-visible—a fresh
 QC preflight/Chrome comparison. Gate approval never turns a screenshot into

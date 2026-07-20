@@ -94,6 +94,9 @@ function simulateLevelColorAssignments(level, resolvedPhases, seed) {
 }
 
 check(catalog.levels.length === 10, 'catalog has exactly ten levels');
+check(catalog.configVersion === '1.0.1-gate0-approved', 'catalog config version is the approved Gate 0 identity');
+check(catalog.status === 'replacement-gate-0-approved', 'catalog lifecycle status is approved');
+check(catalog.levels.every((level) => level.provenance.decisionStatus === 'replacement-gate-0-approved'), 'every level decision status is approved');
 check(catalog.levels.every((level, index) => level.levelIndex === index), 'level indices are contiguous 0..9');
 check(catalog.levels.every((level, index) => level.levelId === `level-${String(index + 1).padStart(2, '0')}`), 'level IDs are contiguous level-01..level-10');
 unique(catalog.levels.map((level) => level.levelId), 'level IDs');
@@ -298,6 +301,8 @@ console.log(JSON.stringify({
   valid: true,
   schema: 'AJV draft 2020-12 PASS',
   configVersion: catalog.configVersion,
+  status: catalog.status,
+  catalogSha256: sha256(catalogPath),
   levels: catalog.levels.length,
   phases: declaredPhaseCount,
   sourceLayouts: sourceLayouts.size,

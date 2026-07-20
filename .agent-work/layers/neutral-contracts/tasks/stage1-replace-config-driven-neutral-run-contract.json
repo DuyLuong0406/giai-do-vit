@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-replace-config-driven-neutral-run-contract",
+  "layerId": "neutral-contracts",
+  "kind": "corrective",
+  "status": "active",
+  "title": "Replace stale source-layout neutral run contract with the ten-level config-driven boundary",
+  "acceptanceIds": [
+    "NC-CATALOG-001",
+    "NC-CATALOG-002",
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-RUN-007",
+    "NC-RUN-008",
+    "NC-RUN-009",
+    "NC-RUN-010"
+  ],
+  "plannedWritePaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-catalog.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "neutral-contracts",
+    "stage1-approved-gate0-base-handoff",
+    "stage1-base-to-neutral-config-driven-run",
+    "corrective-stage1-replace-config-driven-neutral-run-contract"
+  ],
+  "tokenBudget": 80000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-correct-neutral-output-accounting",
+      "stage1-freeze-config-driven-base-contract"
+    ],
+    "requestIds": [
+      "stage1-config-driven-run-contract-20260720"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage1-correct-neutral-output-accounting",
+  "failureEvidencePath": ".agent-work/failures/stage1-config-driven-neutral-contract-drift-20260720.md"
+}

@@ -2,8 +2,8 @@
 
 ## Status and provenance rule
 
-This is the replacement Gate 0 mechanic proposal. It is configuration-complete
-but not yet approved or implemented. Each rule below is labelled as either
+This is the approved replacement Gate 0 mechanic baseline. It is not yet
+implemented. Each rule below retains its provenance label as either
 source-compatible or `deliberate-project-proposed`; the latter is required to
 reconcile the new target images and must not be reported as behavior recovered
 from the compiled build.

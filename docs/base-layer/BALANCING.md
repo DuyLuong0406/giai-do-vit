@@ -2,11 +2,11 @@
 
 ## Balance authority
 
-All proposed values are versioned in
+All approved Gate 0 values are versioned in
 [`config/level-catalog.proposed.json`](config/level-catalog.proposed.json).
 Reference values retain `REF-BAL-*` provenance; the ten-level duration curve,
 unified rack, rotation, locks, phases and target-first landscape composition are
-deliberate project proposals pending replacement Gate 0 approval.
+approved target-first project decisions; their provenance remains explicit.
 
 `expectedFirstClearSeconds` is a measurement target. It is never copied into a
 countdown and is not a pass/fail rule.

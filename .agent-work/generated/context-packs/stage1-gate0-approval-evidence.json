@@ -33,7 +33,7 @@
       "path": ".agent-work/layers/project/tasks/stage0-reopen-project-baseline.json",
       "purpose": "Immutable lifecycle history for the completed replacement Gate 0 project task.",
       "required": true,
-      "sha256": "b9294502a5852ca4ef40f9d6b2eeb88a8e133faef858391de01195ded9b10a42",
+      "sha256": "b006b70045eccbba59e33b9f1aaf81196e4384f32a2d0a0ade031276f22aa183",
       "tokenEstimate": 604
     },
     {
@@ -44,5 +44,5 @@
       "tokenEstimate": 2957
     }
   ],
-  "generatedAt": "2026-07-20T05:39:53.846Z"
+  "generatedAt": "2026-07-20T06:33:18.922Z"
 }

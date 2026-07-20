@@ -14,8 +14,8 @@ immutable RunInput { levelIndex, randomSeed }
   -> factual RunOutput only
 ```
 
-At Stage 0, decoded geometry under `docs/reference` is a content-addressed
-evidence/import source. After approval, the authoring/build pipeline must resolve
+For the approved Gate 0 baseline, decoded geometry under `docs/reference` is a
+content-addressed evidence/import source. The authoring/build pipeline must resolve
 it and package the complete project-owned snapshot under the Cocos project. The
 shipping runtime must never read documentation, `.agent-work`, screenshots,
 OCR, scene captures or a previous output.
@@ -43,7 +43,7 @@ OCR, scene captures or a previous output.
 
 The concrete schema is
 [`config/level-config.schema.json`](config/level-config.schema.json); the
-candidate data is
+approved replacement Gate 0 authoring data is
 [`config/level-catalog.proposed.json`](config/level-catalog.proposed.json).
 
 ## Immutable resolved snapshot
@@ -53,17 +53,21 @@ resolved plate record contains stable project IDs, phase/layer/sibling order,
 finite local transform, archetype ID, ordered hole IDs/anchors, physics profile,
 collider profile and asset ID. No evidence path remains necessary to construct
 the Cocos nodes. The complete resolved object is recursively frozen (or copied
-into immutable domain value objects) before interaction.
+into immutable domain value objects) before interaction. Its identity includes
+the lowercase SHA-256 expected by the catalog-digest-covered trusted manifest
+and independently computed from the exact individual packaged level-definition
+bytes by the outer adapter before parsing without normalization or
+reserialization. The snapshot exists only after expected and actual match.
 
 Catalog hot reload may produce a new version only for a future run. An active
-run retains the version/digest it started with.
+run retains the catalog and level-definition digests it started with.
 
 ## Run-local authoritative state
 
 | Runtime state | Contents | Never authored from config/output |
 | --- | --- | --- |
 | Lifecycle | `loading`, `interactive`, `exit-confirmation`, `settling`, `passed`, `failed`, `cancelled`, `errored` | Terminal winner and listener status. |
-| Identity | input, level ID/revision, catalog version/digest and fixed seed | No mutable caller enrichment. |
+| Identity | input, level ID/revision, catalog version/digest, exact packaged level-definition digest and fixed seed | No mutable caller enrichment. |
 | Phase | current phase index, resolved selected plates/holes and phase completion | Current index is runtime state; ordered phase list is config. |
 | Random stream | one `mulberry32-v1` state/draw count plus ordered per-phase choice/shuffle/assignment traces | No reset per phase, clock or `Math.random()`; no whole-level shuffled inventory. |
 | Plates/holes | remaining screws, coverage/contact counts, active/dynamic/fallen flags and physics transform | Current contacts/velocity are runtime facts, not config edits. |
@@ -105,7 +109,7 @@ Invariant 5 is a triple-count compatibility guard, not a solver certificate.
 Coverage, ordering, locks and five-slot rack pressure still require Stage 2
 solver/legal-replay evidence for every catalog entry and seed.
 
-## Typed start failures proposed for Stage 1 revalidation
+## Typed start failures frozen for Stage 1 revalidation
 
 | Code | Meaning | Boundary |
 | --- | --- | --- |
@@ -116,10 +120,10 @@ solver/legal-replay evidence for every catalog entry and seed.
 | `runtime-error` | unexpected owned failure after start | Idempotent cleanup; no factual output. |
 | `cancelled` | player confirms exit | Idempotent cleanup; no factual output. |
 
-The currently preserved Stage 1 neutral TypeScript contract predates this
-target-first rack/phase catalog and must be revalidated by its owner after the
-replacement Gate 0 is approved. This Base document does not edit that foreign
-contract.
+The currently preserved neutral TypeScript contract predates this approved
+target-first rack/phase catalog and is being revalidated by its owner through
+the active Stage 1 cross-layer request. This Base document does not edit that
+foreign contract.
 
 ## Persistence and cross-layer exclusions
 

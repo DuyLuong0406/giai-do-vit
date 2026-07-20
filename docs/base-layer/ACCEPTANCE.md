@@ -1,38 +1,41 @@
 # Giải Đố Vít — Base Layer acceptance
 
-## Replacement Gate 0 acceptance boundary
+## Approved Gate 0 and active Stage 1 boundary
 
-This file replaces the earlier Gate 1-oriented acceptance plan. It accepts a
-**headless design/configuration package**, not a Cocos runtime, playable level,
-visual comparison, solver proof, or balance playtest.
+This file accepts the approved **headless design/configuration package** and
+the active Stage 1 Base-owned catalog contract. It does not accept a Cocos
+runtime, playable level, visual comparison, solver proof, or balance playtest.
 
-Two statuses are intentionally separate:
+Three statuses are intentionally separate:
 
-- **DESIGN PASS** means the current GD, schema, ten-entry catalog, mappings and
-  test oracles are complete enough for replacement Gate 0 review.
-- **RUNTIME DEFERRED** means Stage 1 contract revalidation, Stage 2 production
+- **DESIGN APPROVED** means the current GD, schema, ten-entry catalog, mappings
+  and test oracles are the approved replacement Gate 0 baseline.
+- **STAGE 1 BASE PASS** means the Base-owned type-only catalog contract and its
+  focused executable test pass; neutral-contract acceptance is still pending.
+- **RUNTIME DEFERRED** means Stage 2 production
   code, BaseLayerLab, Cocos Browser Preview evidence and independent QC still
   have to prove the behavior.
 
-The preserved TypeScript contract in `assets/app/contracts/base-run.ts` belongs
-to the earlier unapproved Stage 1 proposal. It still proves the exact two-field
-input principle, but its modulo layout mapping, source target boxes and
-five-slot temporary tray output do not describe this target-first catalog. Its
-neutral owner must revalidate it after the replacement Gate 0 is approved.
+The preserved neutral contract in `assets/app/contracts/base-run.ts` still
+proves the exact two-field input principle, but its modulo layout mapping,
+source target boxes and five-slot temporary tray output are stale. Draft
+request `stage1-config-driven-run-contract-20260720` asks the neutral owner to
+replace and revalidate that surface. Base acceptance therefore remains
+`awaiting-neutral-request`.
 
 ## Acceptance index
 
 | ID | Gate 0 condition | Current evidence | Status |
 | --- | --- | --- | --- |
-| `BL-GD-001` | Define the complete Base player promise, loop, start/pass/fail/cancel boundary, timer policy, ownership and ten-level curve without relabelling target-only design as source fact. | [GD.md](GD.md), [MECHANICS.md](MECHANICS.md), [BALANCING.md](BALANCING.md), [UI-UX.md](UI-UX.md). | **DESIGN PASS / RUNTIME DEFERRED** |
-| `BL-CONFIG-001` | Supply a closed, versioned schema and exactly ten explicit, schema-valid entries with no implicit repeat/default/generated level. | [level-config.schema.json](config/level-config.schema.json), [level-catalog.proposed.json](config/level-catalog.proposed.json), semantic validator. | **DESIGN PASS** — `1.0.1-gate0-proposed`; AJV 2020-12 PASS; 10 entries; 1,518 semantic assertions. |
-| `BL-CONFIG-002` | Resolve an exact entry and every geometry/profile/media/copy/tutorial/QC reference from immutable input, validate/hash/expand/freeze it before interaction, and forbid screenshots, OCR, scene captures, prior output and modulo fallback as construction data. | [LEVEL-CONFIG.md](LEVEL-CONFIG.md), [DATA.md](DATA.md), [TECH.md](TECH.md), catalog `authorityPolicy`. | **DESIGN PASS / PACKAGED RUNTIME DEFERRED** |
-| `BL-ELEMENT-001` | List every Base element and map it to an authoritative config object or explicit runtime-only state; route every non-Base visual element to its owner. | [ELEMENTS.md](ELEMENTS.md), [CONFIG-CENSUS.md](CONFIG-CENSUS.md). | **DESIGN PASS / RESOURCE PREFLIGHT BLOCKED** |
-| `BL-LEVEL-001` | State the exact source and product counts and provide ten explicit per-level geometry selections. | [LEVEL-CATALOG.md](LEVEL-CATALOG.md), catalog JSON. | **DESIGN PASS** — 8 source layouts; 10 configured entries; 122 configured plate instances and 462 holes including explicit reuse. |
-| `BL-LEVEL-002` | Declare every setting required to author one level and map each proposed entry to source/target evidence, phases, controls, locks, timer, media and balance. | [LEVEL-CONFIG.md](LEVEL-CONFIG.md), [LEVEL-CATALOG.md](LEVEL-CATALOG.md), [UI-UX.md](UI-UX.md). | **DESIGN PASS / TARGET FIDELITY DEFERRED** |
-| `BL-DURATION-001` | Define an approximately 30-minute ten-level first-clear curve and a measurable protocol without turning that budget into a timeout. | [BALANCING.md](BALANCING.md), catalog `balance` plus every `levels[].balance`. | **DESIGN PASS** — exact target sum 1,800 s; playtest evidence deferred. |
-| `BL-CON-001` | Accept only the exact immutable two-field run request. | Scenario below and [INPUT-OUTPUT.md](INPUT-OUTPUT.md). | **ORACLE COMPLETE / EXECUTABLE REVALIDATION DEFERRED** |
-| `BL-CON-002` | Perform exact catalog lookup and fail closed when config is missing or invalid. | Scenario below, schema/catalog and semantic validator. | **DESIGN PASS / RUNTIME TEST DEFERRED** |
+| `BL-GD-001` | Define the complete Base player promise, loop, start/pass/fail/cancel boundary, timer policy, ownership and ten-level curve without relabelling target-only design as source fact. | [GD.md](GD.md), [MECHANICS.md](MECHANICS.md), [BALANCING.md](BALANCING.md), [UI-UX.md](UI-UX.md). | **DESIGN APPROVED / RUNTIME DEFERRED** |
+| `BL-CONFIG-001` | Supply a closed, versioned schema and exactly ten explicit, schema-valid entries with no implicit repeat/default/generated level. | [level-config.schema.json](config/level-config.schema.json), [level-catalog.proposed.json](config/level-catalog.proposed.json), semantic validator. | **DESIGN APPROVED** — `1.0.1-gate0-approved`; `replacement-gate-0-approved`; AJV 2020-12 PASS; 10 entries; 1,521 semantic assertions. |
+| `BL-CONFIG-002` | Resolve an exact entry and every geometry/profile/media/copy/tutorial/QC reference from immutable input, validate/hash/expand/freeze it before interaction, and forbid screenshots, OCR, scene captures, prior output and modulo fallback as construction data. | [LEVEL-CONFIG.md](LEVEL-CONFIG.md), [DATA.md](DATA.md), [TECH.md](TECH.md), catalog `authorityPolicy`. | **DESIGN APPROVED / STAGE 1 BASE PASS / RUNTIME DEFERRED** |
+| `BL-ELEMENT-001` | List every Base element and map it to an authoritative config object or explicit runtime-only state; route every non-Base visual element to its owner. | [ELEMENTS.md](ELEMENTS.md), [CONFIG-CENSUS.md](CONFIG-CENSUS.md). | **DESIGN APPROVED / RUNTIME DEFERRED** |
+| `BL-LEVEL-001` | State the exact source and product counts and provide ten explicit per-level geometry selections. | [LEVEL-CATALOG.md](LEVEL-CATALOG.md), catalog JSON. | **DESIGN APPROVED / RUNTIME DEFERRED** — 8 source layouts; 10 configured entries; 122 configured plate instances and 462 holes including explicit reuse. |
+| `BL-LEVEL-002` | Declare every setting required to author one level and map each proposed entry to source/target evidence, phases, controls, locks, timer, media and balance. | [LEVEL-CONFIG.md](LEVEL-CONFIG.md), [LEVEL-CATALOG.md](LEVEL-CATALOG.md), [UI-UX.md](UI-UX.md). | **DESIGN APPROVED / RUNTIME DEFERRED** |
+| `BL-DURATION-001` | Define an approximately 30-minute ten-level first-clear curve and a measurable protocol without turning that budget into a timeout. | [BALANCING.md](BALANCING.md), catalog `balance` plus every `levels[].balance`. | **DESIGN APPROVED / RUNTIME DEFERRED** — exact target sum 1,800 s; playtest evidence deferred. |
+| `BL-CON-001` | Accept only the exact immutable two-field run request. | Scenario below, [INPUT-OUTPUT.md](INPUT-OUTPUT.md), focused Stage 1 test. | **STAGE 1 BASE PASS / RUNTIME DEFERRED** |
+| `BL-CON-002` | Perform exact catalog lookup and fail closed when config is missing or invalid. | Scenario below, schema/catalog, Base type-only contract and focused Stage 1 test. | **STAGE 1 BASE PASS / RUNTIME DEFERRED** |
 | `BL-CON-003` | Produce deterministic per-phase triple-count-compatible initial state from one stream, input, catalog digest and runtime version. | Scenario below and deterministic policies in catalog. | **ORACLE COMPLETE / SOLVER + RUNTIME TEST DEFERRED** |
 | `BL-CON-004` | Settle one factual pass only after every configured phase clears. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
 | `BL-CON-005` | Settle rack-full puzzle failure only after five playable positions commit and no match/transfer can resolve them. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
@@ -42,11 +45,24 @@ neutral owner must revalidate it after the replacement Gate 0 is approved.
 | `BL-CON-009` | Fail closed for input/config/integrity/runtime errors; timer expiry remains nonterminal. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
 | `BL-CON-010` | Run Base without concrete Gearbox, retention, storage, wallet, map or platform services. | Scenario below and dependency boundaries in [TECH.md](TECH.md). | **ORACLE COMPLETE / MODULE TEST DEFERRED** |
 
+## Active Stage 1 executable evidence
+
+[`assets/app/gameplay/contracts/level-catalog.ts`](../../assets/app/gameplay/contracts/level-catalog.ts)
+freezes approved catalog identity/availability, exact index lookup, exact catalog
+and expected-versus-actual per-level packaged-byte digest integrity, and typed config errors without loading assets or executing
+gameplay. [`test/base-layer/stage1/level-catalog-contract.test.ts`](../../test/base-layer/stage1/level-catalog-contract.test.ts)
+passes 8/8 cases, including all ten resolved definition digests, rejection of
+byte mutation/newline drift, missing/misaligned/malformed actual records and
+manifest mismatch, fail-closed
+lookup/integrity, immutable detached identities and catalog exclusion from
+RunInput and RunOutput. It does not substitute for the pending neutral-contract
+update.
+
 ## Shared future harness rules
 
 - Tests and BaseLayerLab call the same production `BaseLayer.run` and injected
   `LevelCatalogRepository`; they never mutate scene nodes to force a result.
-- A fixture records exact two-field input, catalog/config digest, runtime
+- A fixture records exact two-field input, catalog and level-definition digests, runtime
   version, resolved immutable snapshot digest, seed, action trace and terminal
   output or typed error.
 - Runtime construction uses the packaged project-owned catalog snapshot. The
@@ -135,7 +151,8 @@ neutral owner must revalidate it after the replacement Gate 0 is approved.
 - **Oracle:** reservation-time fullness is not terminal. Exactly one factual
   failure occurs only with five committed playable positions, no pending
   removable triple, zero reservations/transfers and at least one configured
-  screw remaining. Locked visible positions 6–7 do not count as capacity. No
+  screw remaining, with `completedPhaseCount < phaseCount`. Every rack palette
+  count is below three. Locked visible positions 6–7 do not count as capacity. No
   progression/reward/route decision is present.
 - **Future evidence:** `test/base-layer/stage2/rack-failure.test.ts` and
   `BL-LAB-RACK-FAIL`.
@@ -209,7 +226,7 @@ neutral owner must revalidate it after the replacement Gate 0 is approved.
 - **Future evidence:** `test/base-layer/stage2/base-independence.test.ts` and
   `BL-LAB-INDEPENDENT`.
 
-## Current Stage 0 machine evidence
+## Current approved-config machine evidence
 
 From the game Git root:
 
@@ -222,7 +239,9 @@ Current expected result:
 ```text
 valid: true
 schema: AJV draft 2020-12 PASS
-configVersion: 1.0.1-gate0-proposed
+configVersion: 1.0.1-gate0-approved
+status: replacement-gate-0-approved
+catalogSha256: db31f8a709fa71877686700040f7e48846bfb476d75b79d0fa189bb7e45ee255
 levels: 10
 phases: 13
 sourceLayouts: 8
@@ -230,7 +249,7 @@ expectedFirstClearSeconds: 1800
 declaredSeeds: 3
 seededPhaseInventoryChecks: 39
 legacyGlobalLevel03Seed0Phase01Counts: 2/4/6/5/4
-semanticAssertions: 1518
+semanticAssertions: 1521
 ```
 
 The validator checks shape, hashes, exact selections, finite transforms,
@@ -257,8 +276,8 @@ acceptance conclusion. See the
 
 ## Gate disposition
 
-All Stage 0 Base design/config acceptance IDs above are ready for developer
-review. Replacement Gate 0 remains open until the developer explicitly approves
-the target-first conflicts and proposed catalog. After approval, Stage 1 must
-revalidate the neutral contract before Stage 2 can implement the Base runtime.
-No historical Gate 0/Gate 1 commit is rewritten by this corrective package.
+Replacement Gate 0 is approved and Stage 1 is active. The Base-owned catalog
+contract and focused tests pass, but the task remains `awaiting-neutral-request`
+until the neutral owner completes the replacement contract and returns receipt
+evidence. Gate 1, Stage 2 runtime/solver evidence and player-visible QC remain
+unopened. No historical Gate 0/Gate 1 commit is rewritten by this package.

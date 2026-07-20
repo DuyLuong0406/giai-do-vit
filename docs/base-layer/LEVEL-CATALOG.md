@@ -4,18 +4,18 @@
 
 - Supplied compiled build: **8 authored source layouts**, 104 plates, 393 holes.
 - Original runtime after Level 8: implicit cycle through `Customs2..8`.
-- Proposed product: **10 explicit catalog entries**, no implicit cycle or
+- Approved product baseline: **10 explicit catalog entries**, no implicit cycle or
   generated missing entry.
-- Proposed measured first-clear total: **1,800 seconds / 30:00**.
-- Corrected catalog: **`1.0.1-gate0-proposed`**, all ten entries revision 2;
+- Approved measured first-clear total: **1,800 seconds / 30:00**.
+- Corrected catalog: **`1.0.1-gate0-approved`**, all ten entries revision 2;
   phase-scoped color inventory and complete typed reference registries.
 
 The source counts remain immutable evidence in
 [`source-layout-census.json`](../reference/base-layer/source-layout-census.json).
-The project proposal is machine-readable in
+The approved catalog is machine-readable at the stable historical filename
 [`config/level-catalog.proposed.json`](config/level-catalog.proposed.json).
 
-## Proposed entries
+## Approved entries
 
 | Index / ID | Explicit geometry selection | Phases | Plates / holes | Proposed controls/obstacles | Base target coverage | First-clear target |
 | --- | --- | ---: | ---: | --- | --- | ---: |
@@ -94,10 +94,10 @@ qualified players and the declared three-seed set. See
 | Per-phase color counts for 13 phases × 3 declared seeds | PASS — triple-count-compatible only |
 | Expected durations sum to 1,800 | PASS |
 | Screenshots/output excluded as construction data | PASS |
-| Replacement Gate 0 developer approval | PENDING |
+| Replacement Gate 0 developer approval | APPROVED |
 | Target-only isolated Cocos resources/import settings | BLOCKED |
 | Solver/replay proof for every level/seed | STAGE 2 REQUIRED — not implied by phase color counts |
 | Cocos Browser Preview/Google Chrome fidelity and game-feel PASS | NOT STARTED |
 
-Therefore this catalog is a reviewable, validated Stage 0 proposal. It is not a
+Therefore this catalog is the approved, validated Gate 0 baseline. It is not a
 claim that ten levels are already playable or visually accepted.

@@ -77,8 +77,8 @@
       "path": ".agent-work/layers/neutral-contracts/tasks/stage1-correct-neutral-output-accounting.json",
       "purpose": "Completed corrective task lifecycle.",
       "required": true,
-      "sha256": "93505861314ee11ad6de0b1b757807e737e3d34fbe2f9342ece93763470747f1",
-      "tokenEstimate": 369
+      "sha256": "7e68b13196214214ee315f161ef665c6fc99326aeab9888f3f35569db879880d",
+      "tokenEstimate": 461
     },
     {
       "path": ".agent-work/requests/stage1-freeze-base-run-contract-20260717.json",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-20T05:39:53.911Z"
+  "generatedAt": "2026-07-20T06:33:23.405Z"
 }

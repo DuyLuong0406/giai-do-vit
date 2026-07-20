@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-config-driven-base-contract-preliminary-20260720",
+  "targetTaskId": "stage1-freeze-config-driven-base-contract",
+  "producedAt": "2026-07-20T13:27:36.3572274+07:00",
+  "status": "awaiting-neutral-request",
+  "acceptanceFinalized": false,
+  "taskLifecycle": {
+    "completed": false,
+    "staged": false,
+    "committed": false
+  },
+  "request": {
+    "id": "stage1-config-driven-run-contract-20260720",
+    "path": ".agent-work/requests/stage1-config-driven-run-contract-20260720.json",
+    "status": "draft",
+    "targetLayerId": "neutral-contracts",
+    "proposedAcceptanceIds": [
+      "Replacement NC-RUN-004",
+      "NC-CATALOG-001",
+      "NC-CATALOG-002"
+    ]
+  },
+  "changedPaths": [
+    "assets/app/gameplay/contracts/level-catalog.ts",
+    "test/base-layer/stage1/level-catalog-contract.test.ts",
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/base-layer/BALANCING.md",
+    "docs/base-layer/CONFIG-CENSUS.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ELEMENTS.md",
+    "docs/base-layer/GD.md",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/LAB.md",
+    "docs/base-layer/LEVEL-CATALOG.md",
+    "docs/base-layer/LEVEL-CONFIG.md",
+    "docs/base-layer/MECHANICS.md",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    "docs/base-layer/TECH.md",
+    "docs/base-layer/UI-UX.md",
+    "docs/base-layer/config/level-catalog.proposed.json",
+    "docs/base-layer/config/level-config.schema.json",
+    ".agent-work/layers/base-layer/scratch/validate-level-catalog.mjs",
+    ".agent-work/requests/stage1-config-driven-run-contract-20260720.json",
+    ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json"
+  ],
+  "outputHashes": [
+    { "path": "assets/app/gameplay/contracts/level-catalog.ts", "sha256": "37e2e685ea4a985f2f05ee5e0c9671feed587e994d7427f5d1cd35fe360c2560" },
+    { "path": "test/base-layer/stage1/level-catalog-contract.test.ts", "sha256": "55441165c0c6a5fead7acd389bb78def302c9afd852ce82d1edf946e2ec2eb86" },
+    { "path": "docs/base-layer/ACCEPTANCE.md", "sha256": "65ab16aa744d7f956b81837fe0856b595f1b962f21b6ffc5df06c9d68b3514e4" },
+    { "path": "docs/base-layer/BALANCING.md", "sha256": "2b54cb242949688c1f20543db4da05ce91641f89e6ceacc82b84ddd818ffae77" },
+    { "path": "docs/base-layer/CONFIG-CENSUS.md", "sha256": "8cd204875bfa1de953312b362c6cf369247640dae7f19f03514a88298a0eab98" },
+    { "path": "docs/base-layer/DATA.md", "sha256": "0b159583923eb19a3b74bb44f39e65a818703d8055f20c8eeaf61b5f868170c5" },
+    { "path": "docs/base-layer/ELEMENTS.md", "sha256": "21279f54635e4b901c521a16498faf5bc21bd9a0cbff86cff15d8664a5b4f78b" },
+    { "path": "docs/base-layer/GD.md", "sha256": "92d187c3d28d67eee779bb79f1f25c873909fd7be742757110fc749cbc75029d" },
+    { "path": "docs/base-layer/INPUT-OUTPUT.md", "sha256": "9e15691d13d406441f5da11e1bf58d3ed5e49a260208d251f23948749aff4597" },
+    { "path": "docs/base-layer/LAB.md", "sha256": "16efe1db18f86041633ceec62193182b60a58e1ab28e52aab768f9cdbd70a50d" },
+    { "path": "docs/base-layer/LEVEL-CATALOG.md", "sha256": "9a76b6c2b8c1e7731430829c83b1e23bb873664706b9f8d378e474494871ed01" },
+    { "path": "docs/base-layer/LEVEL-CONFIG.md", "sha256": "e70e34350f490a5df2966853e37869cdc378dfecfef1c40aaa3605dad3030042" },
+    { "path": "docs/base-layer/MECHANICS.md", "sha256": "6f351588bd55d938410c6ce34af34c90c9e03e277dcc3fdfb6899d9ab9b1c75f" },
+    { "path": "docs/base-layer/REVIEW-GUIDE.md", "sha256": "1d72ba3bd2d35166c9f790cfbc5f2513c9db1f5841513e769372ff0ffe00beb3" },
+    { "path": "docs/base-layer/TECH.md", "sha256": "881baec82465288b056551ad56faabd6560b213585910aabeedb7a407bc0ec4f" },
+    { "path": "docs/base-layer/UI-UX.md", "sha256": "b98c7ab8a46cf5e861c817c5f5446dfc4cbe1b9aef367213c9b2c99aa21538da" },
+    { "path": "docs/base-layer/config/level-catalog.proposed.json", "sha256": "db31f8a709fa71877686700040f7e48846bfb476d75b79d0fa189bb7e45ee255" },
+    { "path": "docs/base-layer/config/level-config.schema.json", "sha256": "f184994aa474b489f53c2f1c40b2d95e0ceff434c5502d7e5fffd93980749b4d" },
+    { "path": ".agent-work/layers/base-layer/scratch/validate-level-catalog.mjs", "sha256": "aa6ed14bf03ee7b1c6d3a31d20f9ddb849e9dd0a5b3d60feb42ec94572aa595f" },
+    { "path": ".agent-work/requests/stage1-config-driven-run-contract-20260720.json", "sha256": "18239a3bb14258f661276d6233f3cbae9117303959ffbf208a94b82998a5fb79" }
+  ],
+  "verification": [
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "8 passed; 0 failed; all ten expected-versus-actual definition digests matched; mutation/newline drift and missing/misaligned/malformed records failed closed."
+    },
+    {
+      "command": "node .agent-work\\layers\\base-layer\\scratch\\validate-level-catalog.mjs",
+      "exitCode": 0,
+      "result": "valid=true; AJV draft 2020-12 PASS; configVersion=1.0.1-gate0-approved; status=replacement-gate-0-approved; catalogSha256=db31f8a709fa71877686700040f7e48846bfb476d75b79d0fa189bb7e45ee255; levels=10; phases=13; semanticAssertions=1521"
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; active-output repin warnings expected while this task remains active."
+    },
+    {
+      "command": "PowerShell Markdown local-link audit over docs/base-layer",
+      "exitCode": 0,
+      "result": "58 local links resolved."
+    },
+    {
+      "command": "git diff --check -- docs/base-layer assets/app/gameplay test/base-layer .agent-work/layers/base-layer",
+      "exitCode": 0,
+      "result": "No whitespace errors; only informational working-copy line-ending warnings."
+    },
+    {
+      "command": "PowerShell JSON and stale-lifecycle audit",
+      "exitCode": 0,
+      "result": "Schema catalog request and preliminary receipt parse; targeted stale candidate/pending Gate 0 markers and undefined DESIGN PASS vocabulary are absent while deliberate-project-proposed provenance and the historical .proposed.json filename remain."
+    },
+    {
+      "command": "PowerShell SHA-256 audit against receipt outputHashes",
+      "exitCode": 0,
+      "result": "20/20 changed decision-bearing output hashes match."
+    }
+  ],
+  "frameworkLearningCandidate": {
+    "owner": "project-agent",
+    "status": "candidate-not-recorded",
+    "observation": "The pinned game-kit BaseRunError union has no typed catalog lookup validation or integrity failures so this game needs a local extension union.",
+    "evidencePaths": [
+      "assets/app/gameplay/contracts/level-catalog.ts",
+      "docs/base-layer/INPUT-OUTPUT.md",
+      "test/base-layer/stage1/level-catalog-contract.test.ts"
+    ],
+    "recommendedOutcome": "Consider an extensible generic Base error boundary or a documented project-local extension pattern.",
+    "frameworkMutationAuthorized": false
+  },
+  "revalidateAfterNeutralReceipt": [
+    "Confirm neutral output exact fields and pass failure and common invariants match docs/base-layer/INPUT-OUTPUT.md.",
+    "Confirm neutral availability identity exactly matches the approved private Base catalog and exposes no repository or LevelDefinition.",
+    "Confirm typed config errors never produce a completed envelope.",
+    "Update the Base focused test only if required to consume the frozen neutral surface.",
+    "Rerun focused TypeScript tests catalog validation layered-doc validation full workspace validation link and status audits and git diff checks.",
+    "Create final Base acceptance and receipt evidence only after the neutral request is completed."
+  ],
+  "quality": {
+    "mode": "enabling-only",
+    "playerVisibleOutputChanged": false,
+    "qcPassClaimed": false,
+    "runtimeSolverAndQcDeferred": true
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "frameworkMutationPerformed": false,
+    "taskCompletionClaimed": false
+  }
+}

@@ -56,7 +56,7 @@ or prior scene state is consulted.
 | Tap-only board at zero authored Z rotation | source layout data | Retained when rotation is disabled; Levels 2, 5 and 9 explicitly enable proposed rotation. |
 | Vietnamese source gameplay labels | serialized UI/runtime capture | English target copy is proposed through localization keys; font/resource mapping remains blocked. |
 
-These are deliberate project changes pending approval, not claims that the
+These are approved target-first project changes, not claims that the
 compiled build behaved this way.
 
 ## Elements outside Base ownership

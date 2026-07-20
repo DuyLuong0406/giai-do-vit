@@ -8,8 +8,8 @@ census in
 [`docs/reference/base-layer/CONFIG-CENSUS.md`](../reference/base-layer/CONFIG-CENSUS.md).
 
 The source package has distributed Cocos 2 serialized/compiled settings and
-eight layouts. The replacement design normalizes them plus explicit proposed
-changes into one Base catalog. Runtime state and output are not configuration.
+eight layouts. The approved replacement design normalizes them plus explicit
+target-first changes into one Base catalog. Runtime state and output are not configuration.
 
 The later provider ZIP was revalidated as **99/99 byte-identical** to the
 canonical `inputs/game-reference` payload. It strengthens provenance but adds
@@ -30,7 +30,7 @@ rehydration rather than invalidation. See the
 
 | Surface | Machine path | Values/disposition |
 | --- | --- | --- |
-| Catalog identity/version | `schemaVersion`, `catalogId`, `configVersion`, `status` | Schema 1; `giai-do-vit.base-levels`; versioned replacement Gate 0 proposal. |
+| Catalog identity/version | `schemaVersion`, `catalogId`, `configVersion`, `status` | Schema 1; `giai-do-vit.base-levels`; approved replacement Gate 0 baseline used by the active Stage 1 Base contract. |
 | Data-source policy | `authorityPolicy` | exact index; missing/invalid hard-fail; screenshot/OCR/capture/output/modulo/generation forbidden. |
 | Source geometry registry | `registries.sourceLayouts[]` | Eight decoded layouts with path/hash/layer/plate/hole counts; authoring import only. |
 | Plate archetypes | `registries.plateArchetypes[]` | Four IDs, source asset/UUID, runtime prefab ID, physics/collider refs, exact ordered hole anchors/capacity. |
@@ -97,7 +97,7 @@ these fields Base configuration.
 
 ## Validation disposition
 
-Catalog `1.0.1-gate0-proposed` passes AJV draft 2020-12 and the local semantic
+Catalog `1.0.1-gate0-approved` passes AJV draft 2020-12 and the local semantic
 resolver, including all hash/reference/count/transform/capacity/duration/
 no-fallback checks, typed safe-area/copy/tutorial/QC reference closure and 39
 per-phase color-inventory checks across the three declared seeds. This proves

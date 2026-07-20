@@ -1,20 +1,20 @@
 # Giải Đố Vít — Base Layer input/output boundary
 
-## Replacement Gate 0 authority
+## Approved Gate 0 authority and active Stage 1 boundary
 
-The exact Stage 1 TypeScript surface under `assets/app/contracts/base-run.ts`
-is preserved historical evidence from an unapproved Gate 1 proposal. It assumes
-source modulo layout derivation, source target boxes and a five-slot temporary
-tray. The reopened target-first catalog uses exact lookup, a unified rack and
-optional phases/rotation/locks. The neutral-contract owner must therefore
-revalidate the executable surface after replacement Gate 0 approval.
+The replacement Gate 0 baseline is approved and Stage 1 contract revalidation
+is active. The TypeScript surface under `assets/app/contracts/base-run.ts` is
+preserved historical evidence only: it assumes source modulo layout derivation,
+source target boxes and a five-slot temporary tray. The neutral-contract owner
+must replace those assumptions through request
+`stage1-config-driven-run-contract-20260720` before this Base task can finish.
 
 This document states the Base-owned semantic requirement without editing that
 foreign contract.
 
 ## Immutable RunInput
 
-The proposed request remains exactly:
+The approved cross-layer intent remains exactly:
 
 ```ts
 interface ScrewPuzzleRunInput {
@@ -52,6 +52,26 @@ For this catalog:
 The snapshot is Base-private immutable run input derived before construction.
 It is not appended to the cross-layer RunInput and is not returned as output.
 
+Catalog identity uses `giai-do-vit.base-levels`,
+`1.0.1-gate0-approved`, `replacement-gate-0-approved`, and a lowercase SHA-256
+digest over the exact trusted packaged catalog-manifest bytes. That manifest
+binds one expected algorithm/digest to every exact `0..9`/`level-01..level-10`
+entry; its catalog digest is carried beside rather than inside the manifest.
+Independently, the source byte sequence for each actual digest is the complete
+raw content returned for one project-owned packaged level-definition resource
+at its packaged path. The outer adapter hashes each sequence before parsing,
+without newline normalization or JSON reserialization, and passes the exact
+ordered actual-digest records using
+`sha256-exact-packaged-level-definition-bytes-v1`. Base compares every expected
+manifest digest with its independently computed actual resource digest before
+copying it onto the frozen catalog-entry and resolved-snapshot identities; any
+mutation/newline mismatch is `level-config-integrity` before interaction. The
+manifest and level resources are separate, so no digest is self-referential.
+The current monolithic
+`level-catalog.proposed.json` remains Stage 0 authoring evidence, not fabricated
+production per-level resources. An active run retains both digests even if a
+future catalog is loaded.
+
 ## Deterministic seed
 
 Base creates one `mulberry32-v1` stream from `randomSeed`. It iterates phases in
@@ -68,7 +88,7 @@ phase with per-color counts not divisible by `matchSize`. The Stage 0 validator
 checks the declared three-seed set for triple-count compatibility only; Stage 2
 still owns solver/legal-replay proof under coverage, locks and rack capacity.
 
-## Typed non-terminal errors
+## Typed non-terminal errors and game-local extension
 
 | Error | Required behavior |
 | --- | --- |
@@ -79,25 +99,32 @@ still owns solver/legal-replay proof under coverage, locks and rack capacity.
 | `cancelled` | Confirmed exit after cleanup; no normal output. |
 | `runtime-error` | Unexpected Base-owned fault after applicable idempotent cleanup; no normal output. |
 
+The pinned game-kit `BaseRunError` contains only `invalid-input`, `cancelled`
+and `runtime-error`. The Base-owned
+`assets/app/gameplay/contracts/level-catalog.ts` therefore defines the
+game-local union `ScrewPuzzleBaseRunError = BaseRunError | LevelCatalogError`
+for `level-not-found`, `invalid-level-config` and `level-config-integrity`.
+This is a local compatibility boundary, not a game-kit/framework mutation.
+
 Dismissed exit confirmation returns no value and resumes the same run. An
 enabled display timer reaching zero also returns no value and does not end play.
 
 ## Factual RunOutput requirements
 
-Stage 1 must select and freeze an exact neutral type satisfying these facts:
+The neutral owner must freeze an exact, detached and frozen type satisfying
+these facts. Optional action, rotation and lock counters do not belong in the
+normal output; later diagnostics may carry them in a detached Base trace.
 
 | Fact | Meaning |
 | --- | --- |
-| `outcome` | settled `passed/all-phases-cleared` or `failed/rack-full`; cancellation is not an outcome |
-| resolved identity | stable `levelId`, level revision and catalog/config digest actually executed |
-| phase facts | total and completed phase counts |
-| screw facts | configured total, removed/matched and remaining counts by configured palette |
-| rack facts | settled playable committed count; zero pending reservations/transfers at terminal |
-| mechanic facts | optional accepted action/rotation/lock completion counts only when needed for verification |
+| `outcome` | exactly `passed/all-phases-cleared` or `failed/rack-full`; cancellation is not an outcome |
+| resolved identity | `levelId`, `levelRevision`, `catalogId`, `configVersion`, `catalogDigest` and `levelDefinitionDigest` actually executed |
+| phase facts | `phaseCount` and `completedPhaseCount` |
+| global screw facts | `totalScrewCount`, `matchedScrewCount`, `rackCommittedScrewCount`, `remainingScrewCount` and `removedScrewCount` |
+| dynamic palette facts | one readonly `byPalette` record for every configured palette ID, with total/matched/rack-committed/remaining counts; no fixed five-property object |
+| terminal settlement | zero outstanding reservations, active transfers and pending match/removal transactions |
 
-The exact field names and whether diagnostic counts belong in the normal output
-or a detached trace are Stage 1 neutral-owner decisions. Regardless of shape,
-the following are forbidden:
+The following are forbidden:
 
 - `LevelDefinition`, phase geometry, transforms, asset records or catalog data;
 - screenshot/OCR/captured-scene values;
@@ -106,29 +133,42 @@ the following are forbidden:
 - `+50`, coin/wallet/energy/shop/reward grants;
 - save result, platform handoff or navigation/result-screen instruction.
 
+The catalog availability summary is a separate readonly neutral query surface.
+The Base repository and `LevelDefinition` remain private. Neither the catalog,
+its entry list nor its configuration is `RunInput` or `RunOutput`.
+
 ## Terminal invariants
 
 ### Pass
 
 - every configured phase is complete;
-- every configured screw is matched/removed;
+- `completedPhaseCount === phaseCount`;
+- `matchedScrewCount === totalScrewCount` and `removedScrewCount === totalScrewCount`;
 - playable rack is empty;
+- remaining count is zero;
 - zero active transfers/reservations/triple removals;
 - result identity/digest matches the frozen start snapshot.
 
 ### Failure
 
-- exactly five playable rack positions are committed;
-- no pending matching triple can remove them;
-- at least one configured screw remains;
+- `rackCommittedScrewCount === 5` and every rack count in `byPalette` is less
+  than three, proving no committed triple is pending;
+- `completedPhaseCount < phaseCount`, proving a fully completed run cannot be
+  reported as rack-full failure;
+- `remainingScrewCount > 0`;
 - zero active transfers/reservations;
 - no progression/reward/route decision is present.
 
 ### Common
 
-- total/remaining/removed counters are non-negative integers and conserve every
-  configured screw exactly once;
-- matched removal counts are divisible by three;
+- all counters are non-negative safe integers;
+- `totalScrewCount === matchedScrewCount + rackCommittedScrewCount + remainingScrewCount`;
+- `removedScrewCount === matchedScrewCount + rackCommittedScrewCount`;
+- each `byPalette` row and the sum of its rows agree exactly with the global
+  counters; palette IDs equal the configured palette set with no missing,
+  duplicate or extra ID;
+- every palette's total and matched counts are divisible by three; its
+  remaining and rack-committed counts need not be;
 - completed phase count is within `0..phaseCount`;
 - one terminal snapshot wins at most once and is detached/frozen before return.
 
@@ -137,7 +177,7 @@ the following are forbidden:
 | Boundary | Base result | Downstream rule |
 | --- | --- | --- |
 | valid input/config | interactive run | no output yet |
-| missing/invalid config | typed config error | no scene, envelope or Post |
+| missing/invalid/integrity-failed config | typed config error | no scene, envelope or Post |
 | final phase settled | factual pass | Preparation may form a run envelope; Post decides progression/result |
 | rack full settled | factual failure | Post may present failure; no automatic progression/reward |
 | exit dismissed | same run resumes | no result/envelope |
@@ -151,12 +191,12 @@ The following old assumptions cannot be reused without neutral-owner review:
 
 - `AUTHORED_LAYOUT_IDS` limited to `Customs1..8` as the only output identity;
 - modulo layout derivation for indices above 7;
-- `completedTargetBoxCount`, source five-slot tray accounting and source color
-  remaining semantics as the exact new output shape;
+- `completedTargetBoxCount`, fixed five-property remaining colors and source
+  target-box/temporary-tray accounting as the output shape;
 - failure reason `temporary-tray-full` rather than the proposed unified rack;
 - no phase/rotation/lock factual verification surface.
 
-The two-field input, deterministic seed, typed cancellation/error boundary,
-settled factual output principle and Base independence remain valid design
-intent. No Stage 1 implementation opens until replacement Gate 0 is approved
-and the neutral owner completes revalidation.
+The two-field input, deterministic seed, typed cancellation boundary, settled
+factual output principle and Base independence remain valid. Replacement Gate 0
+is approved; this Base task now waits for the neutral owner to complete the
+requested executable revalidation before Base acceptance can be finalized.

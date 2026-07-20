@@ -7,9 +7,9 @@ Levels 1–5. The original compiled build is portrait 720×1280 with Vietnamese
 copy and materially different destination UI. The catalog therefore records a
 target-first landscape proposal, not a claim of source identity.
 
-Presentation remains `blocked` for implementation until replacement Gate 0
-approves orientation/copy/mechanic conflicts and a later QC Resource Report maps
-isolated Cocos assets. The Stage 0 config task is headless.
+Presentation remains `blocked` for implementation until a Stage 2 QC Resource
+Report maps isolated Cocos assets. Gate 0 approved the orientation/copy/mechanic
+decisions; this Stage 1 contract task remains headless.
 
 ## Gameplay layout
 

@@ -1,12 +1,12 @@
 # Giải Đố Vít — Base Layer game design
 
-## Replacement Gate 0 status
+## Approved Gate 0 status
 
 This document replaces the earlier Stage 1-era Base design. The prior proposal
 was based on eight compiled layouts, three color boxes and one five-slot tray.
 The developer reopened Stage 0 with a ten-level, approximately thirty-minute,
-configuration-only requirement and new visual targets. The design below is
-therefore **proposed and not yet approved**.
+configuration-only requirement and new visual targets. That replacement Gate 0
+baseline is approved; Stage 1 contract work is active and runtime remains deferred.
 
 Evidence boundaries are non-negotiable:
 
@@ -153,8 +153,8 @@ random changes, non-configured blockers and timer-forced losses are forbidden.
 | `BL-SLICE-05-PHASE` | Phase cleared → next explicit phase → correct target checkpoint | `BL-LEVEL-001/002`, `BL-CON-004` |
 | `BL-SLICE-06-TERMINAL` | Final clear, full rack or confirmed exit → factual pass/fail or typed cancel | `BL-CON-004/005/007/008` |
 
-This Stage 0 task is enabling-only/headless. None of these slices is claimed
-implemented or visually passed. Each future player-visible slice requires a
+This active Stage 1 Base-contract task is enabling-only/headless. None of these
+slices is claimed implemented or visually passed. Each future player-visible slice requires a
 task-specific QC preflight and current Cocos Browser Preview evidence in Google
 Chrome.
 
