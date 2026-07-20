@@ -2,93 +2,102 @@
 
 ## Status
 
-This approved Gate 0 document specifies the future BaseLayerLab. No Lab or
-playable slice is claimed implemented. Stage 2 must create a project-owned dockable panel
-and Cocos preview path that calls the same production `BaseLayer.run` and catalog
-repository used by the game.
+This document specifies the future BaseLayerLab. No Lab, Cocos scene or
+playable slice is implemented by this Gate 0 correction. The future Lab must
+call the same production `BaseLayer.run` and exact catalog repository used by
+the game.
 
-## Editable request and catalog inspection
+## Editable request
 
-Before a run, the Lab exposes only the complete immutable input:
+Before a run, the Lab exposes only the complete immutable request:
 
-- `levelIndex` constrained to explicit catalog entries 0–9, plus an unsafe mode
-  for missing/out-of-range tests;
-- `randomSeed` as uint32 with fixed presets `0`, `305419896`, `3735928559` and a
-  production-seed request;
-- named scenario/replay identity in the Lab profile, never in RunInput.
+- `levelIndex`, constrained to explicit entries 0–9, plus an unsafe mode for
+  missing/out-of-range tests;
+- `randomSeed` as uint32, with fixed presets `0`, `305419896`, `3735928559`
+  and a “generate production seed” action that creates the seed before forming
+  input;
+- scenario/replay name stored in the Lab profile, never in `RunInput`.
 
-Read-only inspection must show:
+The editor cannot change an active snapshot or write production profiles.
 
-- catalog ID/version/digest and resolved `levelId/revision`;
-- provenance and target IDs (visibly labelled metadata-only);
-- phases, selected source evidence/hash, resolved plate/hole totals and derived
-  stable IDs;
-- palette, `per-phase` assignment scope, single-stream phase order, per-phase
-  draw/color/shuffle traces, rack, rotation, locks, tutorial, timer, media and
-  duration target;
-- resolved camera/safe-area/copy/tutorial-target/phase-target/QC references;
-- JSON Schema and semantic validation result before Run is enabled;
-- the canonical frozen-start validation context as identity, phase count and
-  ordered palette totals only, with definition/geometry explicitly absent.
+## Read-only inspection
 
-The editor can load a deliberately invalid catalog fixture, but cannot mutate an
-active production snapshot or overwrite production profiles.
+Before Run becomes available, show:
+
+- catalog ID/version/status/runtime-approval flag, file hash and canonical
+  digest;
+- level index/ID/revision, direct/explicit-repeat provenance and reused entry;
+- source layout/path/hash and exact layer/plate/hole/triple counts;
+- confirmation that all source layers, plates, ordering and transforms are
+  included;
+- view, tap input, whole-board colors, plate lifecycle, destination, coverage,
+  motion, progress, terminal and tutorial profiles;
+- derived target queue, first-three initial box colors, replacement remainder
+  and serialized box order;
+- source asset/audio IDs, exact five-cue Base selection and missing runtime-path
+  readiness;
+- provisional first-clear value and the project measurement protocol;
+- AJV and semantic validation result.
+
+External quality checkpoint IDs may be shown in a separate comparison panel
+loaded from QC-owned metadata. They must be labelled external and cannot be
+passed into the repository or `run()`.
 
 ## Controls
 
-- **Validate**: run schema and semantic checks without constructing a board.
-- **Run**: freeze request/snapshot and invoke the production Base API.
-- **Pause/Resume**: presentation/scheduler control only; no config mutation.
-- **Stop**: explicit Lab cancellation and idempotent cleanup.
-- **Restart same seed**: new run with byte-identical input/catalog digest.
-- **Restart new seed**: request a new seed before creating a new input.
-- **Time scale**: development-only adapter, excluded from acceptance timing.
-- **Copy input/output/trace/digest**: detached JSON evidence.
-- **Save/replay named scenario**: namespaced `LabProfiles`, never Production.
+- **Validate**: run schema/digest/hash/count/reference checks without creating
+  a board.
+- **Run**: freeze the request and full-board snapshot, then invoke production
+  Base API.
+- **Pause/Resume**: control development presentation/scheduling only.
+- **Stop**: cancel through the production cleanup boundary.
+- **Restart same seed**: create a new run with identical input and catalog
+  digest.
+- **Restart new seed**: generate or enter a seed before creating a new request.
+- **Time scale**: development-only adapter excluded from duration evidence.
+- **Copy evidence**: detach input, identities, output/error and trace JSON.
+- **Save/replay scenario**: namespaced LabProfiles only, never production data.
 
 ## Live state
 
-Show lifecycle, phase, board angle, remaining plate/hole/screw IDs, coverage
-counts, rack slot/reservation/color state, pending triple, lock counts/effects,
-tutorial step, display timer, random draw count, active transfers, removed and
-remaining screw facts. Scene nodes may be inspected as projections but cannot
-be edited to force a result.
+Show lifecycle, random draw count, board/layer/plate/hole identities, assigned
+colors, per-color occurrence counters, derived target queue, active box
+colors/slots/reservations, five temporary slots, replacement/drain queues,
+coverage contacts, active transfers, progress counts, plate body state and
+terminal guard. Scene nodes are projections and cannot be edited to force a
+domain result.
 
 ## Required scenarios
 
 | Scenario ID | Purpose | Acceptance |
 | --- | --- | --- |
-| `BL-LAB-LOAD-01` | Load all ten exact indices; show snapshot, both digests and the pre-interaction context bridge. | `BL-CONFIG-001/002`, `BL-LEVEL-001` |
-| `BL-LAB-LOAD-ERR` | Missing index, corrupt hash, wrong snapshot identity, invalid start facts, unknown layer/asset and malformed transform all fail before interaction. | `BL-CON-002/009` |
-| `BL-LAB-L01-TUTORIAL` | Level 1 seed 0 shows ordered start totals `0/3/0/0/0`, first triple and pass. | `BL-GD-001`, `BL-CON-003/004/006` |
-| `BL-LAB-L02-ROTATE` | Valid/invalid drag, coverage refresh and same-seed replay. | `BL-LEVEL-002`, `BL-CON-003/006` |
-| `BL-LAB-L03-PHASES` | Level 3 seed 0 shows two phases, 57 screws and ordered totals `15/24/12/6/0`; show independent phase inventories for all declared seeds, then clear both phases without duplicated IDs. | `BL-LEVEL-001/002`, `BL-CON-003/004` |
-| `BL-LAB-L04-LOCK` | Count 4 to 0 and apply phase effect once. | `BL-ELEMENT-001`, `BL-CON-006` |
-| `BL-LAB-RACK-FAIL` | Commit five playable positions with no triple and settle fail. | `BL-CON-005` |
-| `BL-LAB-EXIT` | Dismiss then confirm exit on the same snapshot. | `BL-CON-007/008` |
-| `BL-LAB-DURATION` | Record interactive-to-terminal timing for every level/seed. | `BL-DURATION-001` |
-| `BL-LAB-INDEPENDENT` | Run with no Gearbox, retention, storage, wallet or platform implementation. | `BL-CON-010` |
+| `BL-LAB-LOAD-ALL` | Resolve all ten indices and inspect complete source hash/count/profile/media closure. | `BL-CONFIG-001`, `BL-CONFIG-002`, `BL-LEVEL-001`, `BL-LEVEL-002` |
+| `BL-LAB-LOAD-ERROR` | Extra request field, missing index, wrong catalog digest, wrong source hash/count and unresolved media all fail before interaction. | `BL-CON-001`, `BL-CON-002`, `BL-CON-009` |
+| `BL-LAB-DETERMINISM` | Run every entry twice for each declared seed and compare draw/swap/assignment/target-queue/start digests. | `BL-CON-003` |
+| `BL-LAB-COVERED` | Tap a covered screw and inspect unchanged puzzle accounting plus rejection feedback. | `BL-CON-006` |
+| `BL-LAB-BOX-DRAIN` | Commit a target triple; verify shake `[4,-8,4]` over `[.05,.1,.05]` s ×3, departure y 0→500/.3 s, .1 s wait, replacement y 500→0/.1 s, .1 s activation and cues; consume the next queued color in serialized box order; drain a compatible temporary screw. | `BL-GD-001`, `BL-ELEMENT-001`, `BL-CON-006` |
+| `BL-LAB-PASS` | Settle the final required box and verify one factual pass with no Post-owned fields. | `BL-CON-004` |
+| `BL-LAB-TRAY-FAIL` | Commit five incompatible temporary screws with no reservation/drain and verify one factual failure. | `BL-CON-005` |
+| `BL-LAB-EXIT` | Dismiss exit, continue the same run, then confirm and verify typed cancellation/no output. | `BL-CON-007`, `BL-CON-008` |
+| `BL-LAB-DURATION` | Record board-ready to settled-pass data for all ten entries and three seeds. | `BL-DURATION-001` |
+| `BL-LAB-INDEPENDENT` | Run with no concrete Gearbox, retention, storage, wallet or platform service. | `BL-CON-010` |
 
 ## Evidence output
 
-Each later flow slice stores the immutable input/catalog digest, resolved
-snapshot digest, canonical start context, exact Base success wrapper or error,
-five-key envelope, action trace, state/output JSON, test output and current
-Chrome screenshots under its own evidence folder. The context is stored as
-separate evidence and is never inserted into input, output or envelope. Movement traces include
-waypoints, coordinate transforms, duration/easing, scale/rotation and normalized
-intermediate checkpoints.
+Every later scenario stores exact input, catalog file hash/canonical digest,
+source-layout hash, runtime version, immutable snapshot digest, PRNG trace,
+action trace, factual output or typed error and cleanup trace. Player-visible
+work also records the actual Cocos Browser Preview URL, Google Chrome metadata,
+viewport, DPR, locale and screenshots.
 
-Player-visible screenshots must come from Cocos Browser Preview opened in
-Google Chrome at the recorded viewport, scenario, seed and config version.
-Reference screenshots remain separate target evidence. A headless trace or
-Editor screenshot cannot self-approve visual fidelity.
+Reference images and actual captures stay in different evidence paths. A Lab
+trace or Editor screenshot cannot approve visual fidelity. Duration evidence
+must exclude development time scale and satisfy the qualified-player protocol.
 
 ## Independence and cleanup
 
-The Lab composes only Base-owned domain/config/adapters and neutral run/error
-primitives. It has no concrete Gearbox, progression, save, wallet, map, energy,
-shop or platform dependency. Stop/cancel/error disposes input listeners,
-schedules, tweens, transient nodes, physics bodies and audio handles while
-keeping the final inspection record visible until the developer clears it or
-starts another run.
+The Lab composes Base domain/config/adapters and neutral primitives only. Stop,
+cancel and error dispose owned listeners, schedules, tweens, transient nodes,
+bodies and audio handles idempotently while preserving a detached inspection
+record. It has no save, progression, reward, result presentation or navigation
+authority.

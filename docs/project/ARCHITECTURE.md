@@ -1,222 +1,177 @@
-# Giai Do Vit - Replacement Gate 0 architecture
+# Giai Do Vit - corrected Gate 0 architecture
 
-## Status and authority
+## Status
 
-This architecture is the approved replacement Gate 0 boundary for Stage 1
-contract revalidation. Approval is recorded in
-[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md) against full commit
-`e5a2543e94b8f0280d21ae821a60a69c37292784`. It does not authorize runtime
-implementation. Historical contracts produced after commit `9792254`,
-including the Stage 1 proposal preserved at `203bda5`, describe an older
-eight-layout/repeat model and must be revalidated by their stable owners.
+This is the source-aligned **Gate 0 candidate architecture**. Gate 0 is
+`READY_FOR_DEVELOPER_APPROVAL`; Stage 1 is paused; Gate 1, Stage 2 and runtime
+implementation are closed. The document allocates future ownership and
+semantic boundaries only. It does not freeze current TypeScript contracts or
+make the candidate catalog runtime-approved.
 
-The independent game repository consumes only its copied, pinned framework
-snapshot. Runtime code, project configuration and generated deliverables must
-not import from, link to or read an adjacent framework checkout.
+Historical Stage 1 code, tests, contracts and receipts remain audit evidence.
+They consumed the withdrawn supplement baseline and are parked pending stable-
+owner revalidation. They are not current implementation or contract evidence.
 
-## Layer ownership
-
-| Layer/owner | Owns and mutates | Must not own |
-| --- | --- | --- |
-| Base Layer | Catalog repository, immutable level snapshot, phases/layers/plates/holes/screws, color matching, rack, rotation, locks, tutorial, display timer, physics and factual terminal state | Unlocks, wallet, energy, shop, persistence, result campaign routing |
-| Gearbox Preparation | Query unlocked state, select an allowed exact catalog level, create run identity and seed, invoke Base | Gameplay simulation, persistent state, reward mutation |
-| Gearbox Post | Interpret factual run output, call typed retention commands, save required state, then present optional result flow | Directly mutate feature state or reinterpret invalid Base output |
-| `level-progression` retention | Private version-1 compatibility cursor and idempotent ledger; finite public playable index `0..9` plus campaign status | Exposing raw cursor, manufacturing level `10`, level geometry, Base state, wallet/energy/shop state |
-| Economy retention, if approved | Private coin wallet, idempotent grants/spend and persistence | Base results, progression state, UI routing |
-| Energy retention, if approved | Private energy state, recovery/consume policy and persistence | Base state or progression state |
-| Shop feature, if approved | Private catalog/purchase state and presentation contract | Direct mutation of another feature |
-| Composition root | Instantiate owners, resolve typed capabilities, inject dependencies, seal registry | Global runtime service location from feature code |
-| Quality-control owner | Target packs, Resource Reports, Chrome captures, comparisons and findings | Producer implementation or self-approval |
-
-Cross-layer commands and queries use neutral typed capabilities. Events are
-post-commit notifications only; a critical command may not wait for an event to
-complete. Each retention feature owns only its private state.
-
-## Base run boundary
-
-The intended immutable input remains exactly:
-
-```ts
-interface RunInput {
-  readonly levelIndex: number;
-  readonly randomSeed: number;
-}
-```
-
-`levelIndex` is a zero-based exact catalog key and `randomSeed` is a uint32 seed
-for the named deterministic stream. Display number, geometry, mechanic flags,
-timer, media IDs and balance targets are resolved inside Base. They are not
-duplicate input fields.
-
-The catalog/repository is an injected Base-owned dependency. It is neither
-`RunInput` nor `RunOutput`, and it cannot be reconstructed from an earlier run.
-
-## Exact configuration load path
+## Candidate composition
 
 ```text
-RunInput.levelIndex + RunInput.randomSeed
-  -> injected Base-owned LevelCatalogRepository
-  -> exact levelIndex lookup
-  -> JSON Schema validation
-  -> catalog/source hash and reference validation
-  -> semantic validation
-  -> resolve complete packaged project configuration
-  -> detached, deep-immutable LevelDefinition snapshot + digest
-  -> deterministic board builder
-  -> interaction enabled
+approved project catalog (future)
+  -> Preparation resolves exact levelIndex and injects randomSeed
+  -> immutable Base run input
+  -> independently runnable source-aligned Base puzzle
+  -> factual completed-run output
+  -> Gearbox Post result/persistence/progression commands
 ```
 
-The repository must contain a fully packaged game-owned copy of the approved
-catalog and its registries. Stage 0 content under `docs/reference` and `inputs`
-is authoring/import evidence only. Production cannot read `docs`, `inputs`,
-`.agent-work`, screenshot pixels, OCR output, captured Cocos nodes, mutable URLs
-or an external framework root.
+Today only the design candidate exists. Its identity is:
 
-Exact lookup is mandatory. The following are architecture violations:
+- `configVersion = 2.0.0-gate0-candidate-source-aligned`;
+- canonical digest
+  `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`;
+- `status = candidate-awaiting-gate0-approval`;
+- `runtimeApproved = false`.
 
-- `levelIndex % 7 + 1` or any other modulo repeat;
-- defaulting to the last/first loaded layout;
-- generating a missing entry;
-- cloning an earlier scene or consuming a prior `RunOutput`;
-- allowing array position or Cocos sibling order to replace stable IDs/order.
+The future composition root may register and inject capabilities only after
+Stage 1 freezes them. It resolves dependencies once, injects them into owners
+and seals the registry before gameplay. No feature may use the registry as a
+global service locator.
 
-Missing, schema-invalid, integrity-invalid or semantically invalid config must
-return a typed pre-interaction error such as `level-not-found`,
-`invalid-level-config` or `level-config-integrity`. No partial board may remain
-interactive.
+## Catalog and run boundary
 
-## Playability and selection invariant
+The candidate catalog owns ten explicit complete-board records for indices
+`0..9`: `Customs1..Customs8`, then explicit repeats `Customs3` and `Customs4`.
+Configured totals are 132 plates, 498 holes and 166 triples. The eight unique
+source layouts total 104 plates, 393 holes and 131 triples.
 
-A level can be selected and started only when both conditions are true:
+Candidate design intent for a future immutable run input is the pair
+`{ levelIndex, randomSeed }`. This is not yet an approved TypeScript type.
+Preparation will resolve the exact entry and pass a seed; Base will not select a
+level from mutable progression state, screenshots, scene contents or a prior
+run.
 
-```text
-progression says levelIndex is unlocked
-AND
-Base catalog has one exact valid entry for levelIndex
-```
+Catalog resolution is fail-closed before player interaction:
 
-The candidate catalog has the finite domain `0..9`. A migrated or legacy unlock
-frontier above 9 does not manufacture playable indices. Preparation and the
-selector must clamp their candidate list to catalog-backed entries while the
-progression owner preserves and explicitly reconciles its private migration
-policy. Public progression exposes only `highestPlayableUnlockedLevelIndex`
-`0..9` and `campaignStatus: in-progress | catalog-completed`; the raw
-`progressionCursor` stays private. Safe raw cursors `>=10` project to playable
-index `9` plus catalog completion without rewriting the raw value.
+- exact index lookup only;
+- no modulo or source runtime repeat formula;
+- no generated/default entry;
+- no screenshot, OCR or captured-scene construction;
+- no previous `RunOutput` or documentation/runtime file fallback;
+- integrity, schema and referenced-layout mismatch return a typed failure in
+  the future frozen contract rather than a partial board.
 
-## Resolved level model
+Runtime config and media paths are intentionally null in Gate 0. Production
+resources may be named only after an approved import and resource preflight.
 
-Each approved entry must resolve all identity, provenance, camera/safe-area,
-phase order, plate/layer geometry, archetypes/hole anchors, color policy,
-destination/rack rules, rotation, numeric locks, tutorials, display timer,
-terminal policy, media IDs, copy references and balance metadata described by
-[`../base-layer/LEVEL-CONFIG.md`](../base-layer/LEVEL-CONFIG.md).
+## Base Layer ownership
 
-The builder creates one deterministic PRNG from `randomSeed`, visits phases in
-explicit order, creates complete color triples per phase, performs a phase-local
-Fisher-Yates shuffle, assigns that inventory, and continues the same stream into
-the next phase. A whole-level shuffle followed by phase slicing is forbidden;
-it can produce a phase that is not triple-count-compatible.
+Base is independently runnable and owns only one run's puzzle state:
 
-Triple-count compatibility is only a construction invariant. It is not a
-solvability proof. A solver or recorded legal replay must prove every activated
-level in Stage 2.
+- complete source-board geometry and serialized ordering;
+- deterministic whole-board triple construction and Fisher-Yates shuffle from
+  the injected seed;
+- reverse hole traversal and derived target-color queue;
+- tap-only input and higher-layer contact rejection;
+- exclusive destination reservations;
+- three active three-slot target boxes;
+- one five-slot temporary tray;
+- box completion, replacement and compatible tray drain;
+- source progress facts, plate lifecycle and gameplay motion;
+- factual pass/fail/cancel facts and run diagnostics;
+- five Base cues: background, booster-collect, fly-back, treasure-click and
+  ban.
 
-## Base output boundary
+Base does not own selector state, level unlocks, rewards, `X2`, result panels,
+win/lose result cues, save data, navigation, ads or analytics. The provisional
+duration values are measurement hypotheses and cannot create a runtime timer or
+terminal condition.
 
-Base returns only factual terminal information needed by Post and diagnostics:
-pass/fail state, selected level identity/revision/digest, deterministic run
-facts and validated accounting. It does not grant coins, advance progression,
-choose a map node, persist state or present `Epic!` as a reward decision.
+## Gearbox ownership
 
-Confirmed cancellation is a typed run error/no-output path. Unexpected runtime
-and configuration errors are explicit. The display timer, where configured, is
-nonterminal and cannot create a timeout result.
+The future Gearbox remains exactly two phases.
 
-The current Neutral/Base Stage 1 boundary replaces the historical source
-three-box/five-slot, `Customs1..8`, source-repeat and
-`temporary-tray-full` assumptions with exact configured identity, phase and
-dynamic-palette accounting. Historical accounting corrections remain evidence;
-they do not reactivate old output shapes or authorize runtime.
+### Preparation
 
-## Gearbox boundary
+Preparation will query approved progression/catalog capabilities, validate
+entry conditions, build immutable run input, optionally present entry UI and
+start Base. It may generate a production random seed outside Base and inject it.
+No current Preparation contract is frozen.
 
-Gearbox remains exactly two phases:
+### Post
 
-1. **Preparation** gathers typed unlock/catalog information, handles optional
-   selection UI, creates run metadata and invokes Base with the exact input.
-2. **Post** validates/interprets factual output, invokes explicitly approved
-   typed retention commands, performs required saves, then handles optional
-   result UI and route continuation.
+Post will interpret factual Base output, invoke typed owner commands, save
+committed state and optionally show results. First-clear `X2`, win/lose result
+presentation and cues, navigation and progression effects belong here or in an
+injected retention owner. They cannot be added to Base output as UI or reward
+instructions.
 
-Preparation must reject an unlocked-but-unconfigured selection before Base
-interaction. Post must perform zero retention effects for invalid output,
-cancellation or Base errors. Each claim/grant is an idempotent command returning
-`Promise<Result>` and is marked committed only after the grant succeeds.
+Critical operations use command results. `EventHub` is for post-commit,
+non-critical notifications only and is never awaited to make a command correct.
 
-Target-only result/map elements are explicitly deferred as follows:
+## Neutral contracts and retention
 
-- `Epic!`, emoji and rays: future Post/presentation owner;
-- `+50` and coin icon/value: future economy command plus result presentation;
-- map nodes, locks and `PLAY`: future Preparation, progression query and map
-  presentation owners;
-- energy, shop and navigation: future independent feature/presentation owners;
-- hard badge: future authored progression metadata/presentation, never Base
-  difficulty inference;
-- `first-clear-handoff.ts`: dormant Neutral provenance, not injected or called.
+Neutral contracts are owned outside Base, Gearbox and concrete features. Any
+future shared input/output, capability or event identity must use typed exported
+tokens; raw strings are reserved for serialized/config IDs and wrapped by
+factories or constants.
 
-None is part of the current Gate 1 candidate baseline. Their fidelity
-obligations and opening conditions are owned by
-[`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md); no
-placeholder behavior may simulate them.
+The only progression work that may be reconsidered after Gate 0 approval is a
+finite catalog-backed level-progression contract. Its historical Stage 1 WIP is
+parked and needs revalidation against the corrected ten-board candidate. No
+public index beyond the approved catalog may be invented. Private persistence,
+migration policy and campaign-completion semantics must be re-frozen by that
+feature's stable owner.
 
-## Persistence and services
+Economy, energy, shop, badge, map, reward wallet, ads, analytics and other meta
+features are not part of this candidate. Portrait result/selector pixels do not
+create their state or contracts.
 
-Base has no persistent state. Each approved retention feature owns a versioned
-slot, migration, validation and save behavior. Services such as storage, audio,
-haptics or portal APIs sit behind stable injected `game-kit` contracts. Vendor
-APIs never leak into Base or retention domain code.
+## Presentation and platform boundary
 
-The progression slot remains version `1`; no runtime or persisted version-1
-release exists, so version `2` would invent migration history. Observed
-no-radix `parseInt(value) || 0` compatibility is preserved for missing, empty,
-nonnumeric, zero and nonnegative safe parsed values. Safe raw cursors including
-`10`, `12`, `16` and `51` remain private and unchanged. Negative, unsafe or
-non-finite truthy parsed values return typed `legacy-policy-deferred` with no
-state install, versioned/raw write, delete, ready capability or product mapping.
+The source-aligned candidate view is portrait `720 x 1280`, Vietnamese, 60 FPS
+and tap-only. That fact guides later design; it is not current responsive,
+performance or Cocos acceptance.
 
-The composition root resolves capabilities once, injects constructors and then
-seals the registry. `FeatureRegistry` must not become a global service locator.
+Current QC sources remain external comparison evidence:
 
-## Quality boundary
+- `REF-RT-001..011` bounded visual/game-feel targets;
+- `REF-RT-012` console-only evidence;
+- `USER-PORTRAIT-001..011` bounded visible composition with partial Levels 3-5
+  coverage and no Level 5 gameplay frame.
 
-Every player-visible slice requires, in order:
+They never enter production config or ship as flattened UI. Platform, storage,
+audio and other vendors must later sit behind stable game-kit service contracts;
+vendor calls cannot leak into Base or feature domains.
 
-```text
-Target Output Pack
-  -> Resource Report preflight PASS
-  -> Cocos Browser Preview in Google Chrome
-  -> target-versus-actual visual/game-feel/balance comparison
-  -> FIX_REQUIRED loop or independent QC PASS
-```
+Production resource preflight is `BLOCKED_NOT_STARTED`. No scenes, prefabs,
+fonts, production sprites, audio mappings or import settings are approved, and
+no machine quality check exists.
 
-The replacement Gate 0 package contains normalized targets but no production
-resource preflight, Cocos preview or Chrome PASS. Configuration/schema
-validation cannot substitute for visual QC or legal-play evidence.
+## Repository and control-plane isolation
 
-## Active Stage 1 revalidation sequence
+- The game writes only inside its independent Git root and uses its pinned
+  copied framework/game-kit snapshot.
+- No symlink, import, runtime path or context pack points to an adjacent
+  framework checkout.
+- Project, Reference, Base, Neutral, Gearbox, each retention feature and QC keep
+  stable, non-overlapping owners.
+- Cross-layer changes use requests and target-owner receipts.
+- QC owns `docs/quality`; producers cannot self-approve visible output.
+- Completed history is preserved. A failed baseline is invalidated/corrected,
+  never silently rewritten.
+- A reusable framework gap is only recorded in the project ledger. Framework
+  mutation still requires a separate proposed request, explicit developer
+  approval and an isolated framework branch/MR workflow.
 
-1. Base/config owner freezes the repository, immutable snapshot and new factual
-   run boundary.
-2. Neutral-contract owner updates only the cross-layer types actually required.
-3. Gearbox owner revalidates catalog-bound selection and the new result shape.
-4. Progression owner reconciles finite ten-level bounds and map states.
-5. Project owner records the explicit finite-frontier, legacy fail-closed and
-   meta-feature defer decisions before progression finalization or any deferred
-   owner activates. This decision is now recorded in
-   [`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md).
+## Stage boundary and next architecture action
 
-Stage 1 is active only for this ordered contract work. No downstream historical
-receipt becomes current merely because Gate 0 is approved or this document
-exists. Each stable owner must hydrate the approved correction, produce current
-evidence and pass Gate 1. Stage 2 and runtime implementation remain closed.
+No Stage 1 contract in the worktree is current. After explicit developer Gate
+0 approval, the orchestrator must refresh context and route stable owners in
+this order:
+
+1. refreeze Base contract from the approved candidate;
+2. refreeze the Neutral run contract against Base;
+3. freeze Gearbox Preparation/Post against those authorities;
+4. revalidate finite level progression against the approved catalog;
+5. run independent cross-owner coherence review before presenting Gate 1.
+
+Stage 2 runtime work remains closed until a later explicit Gate 1 approval.

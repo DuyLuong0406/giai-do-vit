@@ -30,3 +30,6 @@ Bright 2D casual puzzle presentation with rounded glossy controls, outlined cart
 - Do not use unclassified portal cover/logo art as a runtime asset.
 - Do not approve layout, typography, sprite stacking or motion from this static description. Those require Browser screenshots at fixed checkpoints.
 
+## User portrait evidence
+
+`USER-PORTRAIT-001..011` reinforces the visible portrait cyan/glossy/Vietnamese identity for sampled selectors, level-3/4 gameplay, and level-3/4/5 first-clear results. It also shows one sampled level-4 confetti state. The files have varying canvases, one includes browser chrome, several clip/obscure gameplay, and level 5 has no gameplay frame. Therefore they do not define a new viewport, responsive profile, full layout, motion, mechanics, config, font, or production asset. A QC Target Output Pack must record its crop/scale policy per checkpoint before comparison.

@@ -1,29 +1,29 @@
 # Giải Đố Vít — Stage 0 reference analysis
 
-## Corrected conclusion — reopened 2026-07-20
+## Corrected conclusion — authority rebased 2026-07-20
 
-The developer reopened Stage 0 with the validated `giai-do-vit-level-targets-20260720` supplement. The original static/runtime analysis below remains valid for its immutable compiled-build baseline, but its former Gate 0 conclusion is superseded.
+The former supplement was withdrawn and is absent. Its package identity, fifteen screenshots, hashes, aliases, coverage, and all interpretations derived only from it have no current authority. The immutable original package and runtime evidence remain unchanged.
 
 The corrected reference conclusion is:
 
-- the compiled source has **8 authored layouts**, 104 plate instances and 393 holes; levels above 8 repeat `Customs2..8` by formula;
-- the desired product has **10 explicit config-authored levels** and an approximately **30-minute first-clear** budget, which is developer-supplied intended design and a deliberate project-owned expansion;
-- complete source config, Base element mapping, and exact per-layout data are now in [CONFIG-CENSUS.md](base-layer/CONFIG-CENSUS.md), [ELEMENT-CONFIG-MAP.md](base-layer/ELEMENT-CONFIG-MAP.md), and [LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md);
-- all 15 new screenshots (13 unique hashes) are bounded QC targets in [targets-20260720](evidence/targets-20260720/README.md), never executable level data;
-- timer/coins/rotation/locks/phases/seven-socket rack/map/energy/shop/hard tags/`Epic!`/+50 are target-only candidate features absent from the supplied source and require explicit replacement Gate 0 decisions;
-- the source boot target remains **60 FPS**; no authored 30 FPS setting exists;
-- every run must load an immutable validated `LevelDefinition` from the project catalog before execution, and factual `RunOutput` must never select or construct a level.
+- the compiled build has **8 authored layouts**, 104 plate instances and 393 holes;
+- the exact post-level-8 source formula is `curIndex > 7 ? curIndex % 7 + 1 : curIndex` into the zero-based `Customs1..8` array, so displayed levels 9–15 use `Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2`, then repeat that order;
+- direct product intent is **approximately ten config-loaded levels** and approximately **thirty minutes of first-clear play**; no exact catalog, mapping, per-level timing, geometry, mechanic, digest, or terminal level is approved;
+- complete source config, Base element mapping, and exact per-layout data remain in [CONFIG-CENSUS.md](base-layer/CONFIG-CENSUS.md), [ELEMENT-CONFIG-MAP.md](base-layer/ELEMENT-CONFIG-MAP.md), and [LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md);
+- eleven unique portrait PNGs are bounded Reference/QC-only targets in [user-portrait-targets-20260720](evidence/user-portrait-targets-20260720/README.md): partial levels 3–5, no level-5 gameplay, and one browser-chrome capture;
+- the source boot target remains **60 FPS**; effective runtime FPS and formal tolerance remain unmeasured;
+- every future run must load an immutable validated level definition from approved project config; screenshots, runtime output, and prior output cannot select, construct, or asset-source a level.
 
-Corrected status: `REFERENCE_CORRECTION_COMPLETE / REPLACEMENT_GATE_0_APPROVAL_PENDING`
+Corrected status: `REFERENCE_AUTHORITY_REBASE_COMPLETE / CORRECTED_GATE_0_REVIEW_PENDING`
 Correction date: 2026-07-20
 
 ### Provider archive revalidation
 
 The later provider artifact `giai-do-vit__1079.zip` is pinned at 4,690,453 bytes and SHA-256 `2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631`. A path-safe temporary extraction compared all 99 archive files with the canonical `inputs/game-reference` payload by normalized relative path, byte length, and SHA-256: 99 exact matches, zero unsafe paths, mismatches, archive-only paths, or canonical-only payload paths. See [provider archive verification](evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md).
 
-Impact: the archive proves provider provenance for the already analyzed bytes. It adds no new mechanic, config, layout, asset, or runtime behavior; every corrected conclusion above remains unchanged. `inputs/game-reference` remains the working extraction. Completed Base corrective work must rehydrate to consume the new provenance record but is not invalidated.
+Impact: the archive proves provider provenance for the already analyzed bytes. It adds no new mechanic, config, layout, asset, or runtime behavior; every surviving source conclusion above remains unchanged. `inputs/game-reference` remains the working extraction.
 
-Acceptance records `REF-CONFIG-001`, `REF-ELEMENT-001`, `REF-LEVEL-001`, `REF-TARGET-001`, and `REF-CONFLICT-001` are recorded in [INTAKE.md](INTAKE.md). Their pass status closes reference-owned analysis only; it does not authorize Stage 1 until the replacement Gate 0 is approved.
+Correction acceptance records, including `REF-WITHDRAW-001`, `REF-RUNTIME-QC-001`, `REF-NEW-TARGET-001`, `REF-SOURCE-RETAIN-001`, `REF-USER-INTENT-001`, `REF-COVERAGE-GAP-001`, `REF-CONFLICT-WITHDRAW-001`, and `REF-DOWNSTREAM-001`, are recorded in [INTAKE.md](INTAKE.md). Their pass status closes Reference-owned authority hygiene only; it does not authorize an exact project catalog or Stage 1.
 
 ## Decision and status
 
@@ -49,7 +49,7 @@ See [INTAKE.md](INTAKE.md), [SOURCES.md](SOURCES.md), [product/FILE-CENSUS.md](p
 
 ## Supplied data and coverage
 
-The provider supplied a compiled Cocos web build and native/serialized assets, but no authoring source, GD, authored user flow or product URL. The 102-file package census classifies every file. Runtime evidence adds 12 checkpoint records: 62 canonical JPEGs and one console log after exact duplicate removal. All 66 source-inventory artifacts passed byte/hash/signature validation.
+The provider supplied a compiled Cocos web build and native/serialized assets, but no authoring source, GD, authored user flow or product URL. The 102-file package census classifies every file. Runtime evidence adds 12 checkpoint records: 62 canonical JPEGs and one console log after exact duplicate removal. All 66 source-inventory artifacts passed byte/hash/signature validation. A separate user portrait set adds 11 integrity-verified PNGs with partial visual coverage only; it is not part of the original package or `REF-RT`.
 
 Coverage details:
 
@@ -65,7 +65,7 @@ The player removes colored screws from layered plates. A higher plate rejects ta
 
 Runtime capture directly supports clean level 1/2 boards, matching transfer, covered rejection, tray routing, before/after auto-drain, box completion/replacement, visible progress/pass, sequential fifth-screw failure and exit routing. Exact simultaneous reservations, plate physics response, formal easing/timing tolerances and audio playback remain constrained-unobservable.
 
-Eight authored layouts contain 4/6/15/13/11/13/18/24 plates and 15/24/57/48/39/48/69/93 holes. Colors are generated in triples across five numeric Cocos 2 enum colors, then globally Fisher–Yates shuffled. The level 2 serialized overlap structure is reconciled in [product/RUNTIME-EVIDENCE.md](product/RUNTIME-EVIDENCE.md#level-2-layout-reconciliation).
+Eight authored layouts contain 4/6/15/13/11/13/18/24 plates and 15/24/57/48/39/48/69/93 holes. Colors are generated in triples across five numeric Cocos 2 enum colors, then globally Fisher–Yates shuffled. The level 2 serialized overlap structure is reconciled in [product/RUNTIME-EVIDENCE.md](product/RUNTIME-EVIDENCE.md#level-2-layout-reconciliation). After displayed level 8, the exact source sequence begins level 9=`Customs3`, level 10=`Customs4`, through level 14=`Customs8`, level 15=`Customs2`, then repeats; this is not approval of a project catalog.
 
 ## End-to-end flow
 
@@ -95,6 +95,8 @@ Runtime moves several semantic paths from “static only” to “static plus ob
 
 All 61 native PNG files and seven audio files are catalogued; bundle metadata maps the PNGs one-to-one to 61 SpriteFrames. Runtime screens reconcile selector, level title, boxes/tray, layered plates, progress, first/replay/failure result panels and exit modal with the supplied families. Preserve canvas, trim, offsets and cap insets.
 
+The eleven portrait PNGs visibly reinforce selector/gameplay/result styling for labeled levels 3–5, but are comparison evidence only. They cannot be imported, traced into geometry, or used to claim UUID/native linkage, font identity, responsive rules, mechanics, transitions, or transactions. Level 5 has no gameplay target; one image includes browser chrome and several clip/obscure the board.
+
 No standalone font exists. The screenshots prove the rendered glyph appearance at the captured viewport, not font identity, fallback stack or responsive behavior. Exact audio clip semantics are statically mapped, but playback timing, volume, overlap and looping were not audibly captured. Undeclared portal images remain forbidden and generated replacements are not authorized.
 
 ## Framework example selection map
@@ -113,7 +115,7 @@ No retention example is selected: level progression needs a minimal project-owne
 ## Gaps, conflicts and risks
 
 1. The package lacks authoring source, design/user-flow docs and product URL. Intent beyond compiled behavior cannot be claimed.
-2. Audio playback/mix, font identity, exact easing/cadence, safe-area variants and responsive landscape behavior remain unavailable.
+2. Audio playback/mix, font identity, exact easing/cadence, safe-area and responsive variants remain unavailable.
 3. True sub-frame input/reservation ordering and modal pause/input blocking were not tested.
 4. Plate collision/fall response was not isolated by the runtime trace and Cocos 2→3 physics can drift.
 5. Randomization uses `Math.random` with no exposed seed; preserve algorithm/distribution and inject a test source.
@@ -121,13 +123,14 @@ No retention example is selected: level progression needs a minimal project-owne
 7. Arrow handlers stop at index 50 while initialization/progression is not clamped; display level 52 remains static-only.
 8. First-clear capture proves only in-session unlock, not reload persistence or exact save/event order.
 9. Portal evidence covers observed VNG game-info errors only, not every network/auth/ads/loading-overlay failure.
-10. External reward emission proves no wallet ownership; treating it as an economy grant would invent scope.
+10. External reward emission proves no wallet ownership; treating it as an owned grant would invent scope.
+11. Portrait evidence is partial and still-image-only: no level-5 gameplay, levels 1–2/6+ absent, browser chrome in `004`, and clipped/obscured boards.
 
 ## Gate recommendation
 
-The reference slice is ready to present for developer Gate 0 approval. `REF-INTAKE-001`, `REF-ANALYSIS-001` and `REF-COVERAGE-001` pass; `REF-FLOW-001` and `REF-ASSET-001` pass with declared constraints under the exact-observable policy. No reference-owned evidence blocker remains.
+The corrected reference slice is ready to present for developer Gate 0 review. `REF-INTAKE-001`, `REF-ANALYSIS-001`, `REF-COVERAGE-001`, and the withdrawal/rebase acceptance records pass; `REF-FLOW-001` and `REF-ASSET-001` pass with declared constraints under the exact-observable policy. No Reference-owned authority-hygiene blocker remains.
 
-Overall Gate 0 remains open until the developer explicitly approves the fidelity interpretation, constraint register, feature classifications and proposed presentation modes, and until project-owned Gate 0 obligations outside `docs/reference` pass their own validators. Stage 1 must not start from this report alone.
+Overall Gate 0 remains open until the developer explicitly approves the fidelity interpretation, constraint register, exact project catalog/content decisions, and proposed presentation modes, and until project-owned Gate 0 obligations outside `docs/reference` are revalidated. Stage 1 must not start from this report alone; invalidated downstream catalog/mechanic decisions receive no approval from Reference.
 
 ## Review guide
 

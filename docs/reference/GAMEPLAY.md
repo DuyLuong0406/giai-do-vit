@@ -5,8 +5,8 @@ The Base Layer is a portrait screw-sorting physics puzzle. The player taps an ex
 Detailed evidence:
 
 - [base-layer/CONFIG-CENSUS.md](base-layer/CONFIG-CENSUS.md) — complete normalized source configuration surfaces and authority precedence.
-- [base-layer/ELEMENT-CONFIG-MAP.md](base-layer/ELEMENT-CONFIG-MAP.md) — every Base Layer element mapped to serialized/compiled configuration or marked target-only.
-- [base-layer/LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md) — exact eight-layout source catalog, requested ten-level delta, and config-only loading contract.
+- [base-layer/ELEMENT-CONFIG-MAP.md](base-layer/ELEMENT-CONFIG-MAP.md) — every Base Layer element mapped to serialized/compiled configuration, with portrait evidence kept non-executable.
+- [base-layer/LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md) — exact eight-layout source catalog, approximate product intent, portrait coverage, and config-only loading boundary.
 
 - [base-layer/BEHAVIOR.md](base-layer/BEHAVIOR.md) — run boundary and state machine.
 - [base-layer/MECHANICS.md](base-layer/MECHANICS.md) — `REF-MEC-*` records.
@@ -19,4 +19,6 @@ Static confidence is high for formulas and authored prefab composition. Chrome c
 
 ## Corrected Stage 0 boundary (2026-07-20)
 
-The source has eight authored layouts, not ten. The requested ten levels/~30 minutes and the 15 supplemental screenshots are developer-supplied intended design. Screenshots are QC targets only: a run must resolve an immutable, validated project-owned `LevelDefinition` before Base Layer execution and may never reconstruct a level from pixels, runtime output, or a prior run. Target-only timer, coins, rotation, locks, multi-step boards, map, energy, shop, hard tags, `Epic!` reactions, and +50 rewards require explicit replacement Gate 0 decisions.
+The immutable build contains eight authored layouts, 104 plates, and 393 holes. Its post-level-8 sequence is displayed levels 9–15 = `Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2`, then that seven-layout order repeats. Direct developer intent remains approximately ten explicit config-loaded levels and approximately thirty minutes of first-clear play. Those approximate goals do not approve an exact catalog, extra layouts, per-level timing, mechanics, or a terminal progression rule.
+
+The eleven `USER-PORTRAIT-*` images are Reference/QC-only observations: partial selectors/gameplay/results for levels 3–5, with no level-5 gameplay and one browser-chrome capture. A run must resolve a validated project-owned level definition before Base Layer execution and may never reconstruct a level from pixels, runtime output, or a prior run. The withdrawn supplement and all mechanics inferred only from it have no current authority.

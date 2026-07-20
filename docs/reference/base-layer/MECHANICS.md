@@ -10,7 +10,7 @@ All records use provenance `inferred (compiled-build static)` because the declar
 - State: reads eight prefabs, writes instantiated layout only.
 - Feedback/result: level title remains `levelIndex + 1`, even when layout repeats.
 - Anchor: `index.5c69d.js@3b90957c… -> C_GameScrew.initCustoms`; pack `02784ae2… -> Customs1…Customs8`.
-- Confidence/unknowns: high static; runtime captures only levels 1/2, so the first repeat sequence at indices 8…10 remains unsampled.
+- Confidence/unknowns: high static; runtime captures only levels 1/2, so zero-based repeated indices 8…10 (`Customs3..5`) remain unsampled.
 
 ## `REF-MEC-002` — Triple-balanced random screw colors
 
@@ -102,7 +102,7 @@ All records use provenance `inferred (compiled-build static)` because the declar
 
 | Mechanic | Runtime disposition | Remaining constraint |
 | --- | --- | --- |
-| `REF-MEC-001` layout mapping | levels 1 and 2 clean boards observed in `REF-RT-003` | first repeated layouts at indices 8…10 not sampled |
+| `REF-MEC-001` layout mapping | levels 1 and 2 clean boards observed in `REF-RT-003` | first repeated layouts at zero-based indices 8…10 (`Customs3..5`) not sampled |
 | `REF-MEC-002` color generation | five rendered color families and one assignment per captured run observed | distribution/traversal requires repeated seeded/statistical tests; one sample is not an estimate |
 | `REF-MEC-003` covered rejection | shake and screw remaining in place observed in `REF-RT-005` | exact displacement/cycle timing, input lock and ban audio unmeasured |
 | `REF-MEC-004` destination/reservation | matching target and nonmatching first-tray destinations observed | simultaneous tap ordering/reservations not instrumented |
@@ -117,4 +117,4 @@ No single-run relative sample is promoted to a formal balance/timing tolerance. 
 
 ## Corrected porting rule — 2026-07-20
 
-`REF-MEC-001` describes the supplied build only. The requested project has ten explicit config-authored levels, so the original modulo-repeat behavior is not a valid missing-config fallback unless replacement Gate 0 deliberately approves it. Preparation resolves a stable `levelId`; the catalog validates and snapshots its [required settings](LEVEL-EVIDENCE.md#canonical-settings-required-for-one-cocos-level); Base executes that immutable input; `RunOutput` reports facts only. Screenshots, previous output, scene captures, and generated geometry are forbidden level-data sources.
+`REF-MEC-001` describes the supplied build only. Direct intent is approximately ten explicitly config-loaded levels; it does not approve an exact catalog or the original modulo-repeat rule as a project fallback. Preparation resolves an approved stable identity; the catalog validates and snapshots it under the [config-only invariants](LEVEL-EVIDENCE.md#config-only-loading-invariants); Base executes that immutable input; `RunOutput` reports facts only. Screenshots, previous output, scene captures, browser crops, and generated geometry are forbidden level-data sources.

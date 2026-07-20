@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-reconcile-meta-after-reference-rebase",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage1-reconcile-meta-after-reference-rebase.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1044,
+  "dependsOn": [],
+  "generatedAt": "2026-07-20T13:18:53.465Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Failure STAGE1-META-DECISIONS-EVIDENCE-WITHDRAWN-20260720: The meta-feature defer record treats supplement-only visuals as future fidelity obligations and must be reconciled against the new portrait evidence.",
+      "required": true,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
+    }
+  ]
+}

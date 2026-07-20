@@ -1,235 +1,413 @@
 {
   "schemaVersion": 1,
   "catalogId": "stage0-level-config-baseline",
-  "createdAt": "2026-07-20",
-  "source": {
-    "packageId": "giai-do-vit-level-targets-20260720",
-    "artifactId": "level-output-target-screenshots",
-    "authority": "visual-reference",
-    "usage": "reference-only"
+  "status": "FIX_READY",
+  "rebasedAt": "2026-07-20",
+  "acceptanceIds": [
+    "QC-RT-TARGET-001",
+    "QC-RT-COVERAGE-001",
+    "QC-RT-BOUNDARY-001",
+    "QC-RT-VIEWPORT-001",
+    "QC-RT-PREFLIGHT-001"
+  ],
+  "creativeFreedomPercent": 20,
+  "sources": {
+    "runtime": {
+      "evidenceSetId": "giai-do-vit-gate0-runtime-20260717",
+      "authority": "observed-runtime-bounded",
+      "usage": "reference-and-qc-only",
+      "manifestPath": "docs/reference/evidence/runtime/capture-manifest.json",
+      "manifestSha256": "ee119ee7a8ae19c717f51052483d1413ae7c24e869eb123fda8808b096a5b50f",
+      "reportPath": "docs/reference/product/RUNTIME-EVIDENCE.md",
+      "reportSha256": "8bc8c8295d0c9eb99954c2bd4a9fa57557c3227e600ff3d106b9fec2a31d13c3",
+      "referenceBuildTreeSha256": "4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3",
+      "captureProfile": {
+        "width": 720,
+        "height": 1280,
+        "devicePixelRatio": 1,
+        "orientation": "portrait",
+        "appliesOnlyTo": "original-runtime-evidence"
+      }
+    },
+    "userPortraits": {
+      "evidenceSetId": "user-portrait-targets-20260720",
+      "authority": "visual-reference",
+      "usage": "reference-and-qc-only",
+      "manifestPath": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+      "manifestSha256": "d3d4a81f3d5e2d06d352e6781c49e7ce7375a4ccbeb63b6276fd5383dce14240",
+      "artifactCount": 11,
+      "uniqueSha256Count": 11,
+      "dimensionMeaning": "native-png-canvas-metadata-not-browser-viewport"
+    }
   },
   "rules": {
-    "runtimeDataUseForbidden": true,
-    "sourcePixelsAreLevelConfig": false,
-    "sourceCanvasIsBrowserViewport": false,
-    "actualEvidenceMustComeFromCocosBrowserPreviewInGoogleChrome": true,
-    "creativeFreedomPercent": 20
+    "pixelsMayDefineExecutableConfig": false,
+    "pixelsProveCompleteOrExactGeometry": false,
+    "pixelsAreProductionAssets": false,
+    "pixelsProveRewardTransactions": false,
+    "pixelsProvePersistenceOrUnlocks": false,
+    "runtimeEvidenceMaySupplyOnlyBoundedGenericBehavior": true,
+    "userPortraitsMaySupplyOnlyBoundedVisibleComposition": true,
+    "sourcePreservationRequired": true,
+    "actualAcceptanceEvidenceMustComeFromCocosBrowserPreviewInGoogleChrome": true
   },
-  "artifacts": [
+  "runtimeCheckpoints": [
     {
-      "artifactId": "IMG-TGT-001",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-01-level-01-tutorial.png",
-      "sha256": "74f894b979c3de923a575c530c7314066d30159fe2bbc4a847121d8557a004e4",
-      "byteSize": 64080,
-      "width": 966,
-      "height": 545,
-      "orientation": "landscape",
-      "checkpointId": "L01-TUTORIAL",
-      "levels": [1],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-001",
+      "visualTarget": true,
+      "status": "closed-observed-with-limitations",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-001/capture.json",
+      "boundedTarget": "loading-to-selector presentation",
+      "limitations": "One loading sample and selector end state; full request and progress ordering are not established."
     },
     {
-      "artifactId": "IMG-TGT-002",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-02-level-01-result.png",
-      "sha256": "2c51fce0a77aef7ccee47fa1e1336ab4a10520a14386a6ccc369e51f332fb00c",
-      "byteSize": 109545,
-      "width": 1194,
-      "height": 543,
-      "orientation": "landscape",
-      "checkpointId": "L01-RESULT",
-      "levels": [1],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-002",
+      "visualTarget": true,
+      "status": "closed-constrained-unobservable",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-002/capture.json",
+      "boundedTarget": "selector lower, upper and locked visible states",
+      "limitations": "Initialized out-of-range state and storage behavior are not visual targets."
     },
     {
-      "artifactId": "IMG-TGT-003",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-03-level-02-rotation.png",
-      "sha256": "b49d338664d78b43be6f00c2dd231d5a0ba1af27c8c1a661ed3678c709c46a03",
-      "byteSize": 72783,
-      "width": 958,
-      "height": 541,
-      "orientation": "landscape",
-      "checkpointId": "L02-ROTATE-TUTORIAL",
-      "levels": [2],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-003",
+      "visualTarget": true,
+      "status": "closed-observed",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-003/capture.json",
+      "boundedTarget": "clean original-build boards for displayed levels 1 and 2",
+      "limitations": "The checkpoint does not define a corrected project catalog or executable geometry."
     },
     {
-      "artifactId": "IMG-TGT-004",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-04-level-02-result.png",
-      "sha256": "fac0547926abc998643bdddd8eac1356e3bb4e6ceebb4ec8896fb19515879aef",
-      "byteSize": 131116,
-      "width": 1194,
-      "height": 543,
-      "orientation": "landscape",
-      "checkpointId": "L02-RESULT",
-      "levels": [2],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-004",
+      "visualTarget": true,
+      "status": "closed-constrained-unobservable",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-004/capture.json",
+      "boundedTarget": "matching-screw lift, travel, insertion and settled states",
+      "limitations": "Single-run samples do not establish formal timing, easing, rotation or audio tolerance."
     },
     {
-      "artifactId": "IMG-TGT-005",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-05-level-03-state-a.png",
-      "sha256": "1d522b515bb9e775f1b4bceeb12d5a6df48fc387b5b25f96f930d5be1d2c39fe",
-      "byteSize": 70837,
-      "width": 960,
-      "height": 539,
-      "orientation": "landscape",
-      "checkpointId": "L03-BOARD-A",
-      "levels": [3],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-005",
+      "visualTarget": true,
+      "status": "closed-constrained-unobservable",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-005/capture.json",
+      "boundedTarget": "covered-screw rejection and visible return",
+      "limitations": "Amplitude, duration, input locking and audio are not formally measured."
     },
     {
-      "artifactId": "IMG-TGT-006",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-06-level-03-state-b.png",
-      "sha256": "913b2d62ad1004cf8b89f59bcd2f45c8d4b35e74254afcdb309e2b85aed9c457",
-      "byteSize": 54546,
-      "width": 965,
-      "height": 541,
-      "orientation": "landscape",
-      "checkpointId": "L03-BOARD-B",
-      "levels": [3],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-006",
+      "visualTarget": true,
+      "status": "closed-observed-with-limitations",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-006/capture.json",
+      "boundedTarget": "temporary holding and later compatible drain before-and-after states",
+      "limitations": "Event ordering, causality and exact timing are not instrumented."
     },
     {
-      "artifactId": "IMG-TGT-007",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-07-level-03-result.png",
-      "sha256": "09caa65f0aa78a9cd0d17b680880baed3414f76f7f6f74057f5cbdb7ad59acd8",
-      "byteSize": 43846,
-      "width": 959,
-      "height": 537,
-      "orientation": "landscape",
-      "checkpointId": "L03-RESULT",
-      "levels": [3],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-007",
+      "visualTarget": true,
+      "status": "closed-observed-with-limitations",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-007/capture.json",
+      "boundedTarget": "box full, feedback, departure, replacement and progress change",
+      "limitations": "Plate response and formal motion tolerances are not proven."
     },
     {
-      "artifactId": "IMG-TGT-008",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-08-level-04-state.png",
-      "sha256": "66d06eb1be031cad20d367b2f39c299f522862780283ac4597adcc52076f75ef",
-      "byteSize": 57028,
-      "width": 970,
-      "height": 542,
-      "orientation": "landscape",
-      "checkpointId": "L04-BOARD",
-      "levels": [4],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-008",
+      "visualTarget": true,
+      "status": "closed-constrained-unobservable",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-008/capture.json",
+      "boundedTarget": "first-clear result presentation and in-session next-level availability",
+      "limitations": "Reward grant, persistence after reload and event ordering are not established."
     },
     {
-      "artifactId": "IMG-TGT-009",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-09-level-04-result.png",
-      "sha256": "d78653d9bf5f4e0317e789cc36a9a11d6ba9d5fbbf3226d4aefad7cc5a9ad8e4",
-      "byteSize": 45558,
-      "width": 964,
-      "height": 537,
-      "orientation": "landscape",
-      "checkpointId": "L04-RESULT",
-      "levels": [4],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-009",
+      "visualTarget": true,
+      "status": "closed-observed-with-limitations",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-009/capture.json",
+      "boundedTarget": "replay-result presentation distinct from first clear",
+      "limitations": "Absence of hidden commands or persisted effects is not visual proof."
     },
     {
-      "artifactId": "IMG-TGT-010",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-10-level-05-state-a.png",
-      "sha256": "70bcd479cbfbc340168b589c8a4175f866ed52ba087332d5a72ccd5c39dee5a1",
-      "byteSize": 79614,
-      "width": 958,
-      "height": 536,
-      "orientation": "landscape",
-      "checkpointId": "L05-BOARD-A",
-      "levels": [5],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-010",
+      "visualTarget": true,
+      "status": "closed-constrained-unobservable",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-010/capture.json",
+      "boundedTarget": "normal failure presentation and return to selector",
+      "limitations": "Simultaneous reservation and drain races remain unobserved."
     },
     {
-      "artifactId": "IMG-TGT-011",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-11-level-05-state-b.png",
-      "sha256": "e5d4a966aa0ec2bdb852c0ab176c89222cee1976278a876716fa7fed6b393054",
-      "byteSize": 79852,
-      "width": 962,
-      "height": 542,
-      "orientation": "landscape",
-      "checkpointId": "L05-BOARD-B",
-      "levels": [5],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-011",
+      "visualTarget": true,
+      "status": "closed-observed-with-limitations",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-011/capture.json",
+      "boundedTarget": "exit modal, cancel restoration and confirmed selector return",
+      "limitations": "Modal pause and input blocking were not explicitly measured."
     },
     {
-      "artifactId": "IMG-TGT-012",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-12-level-05-result-a.png",
-      "sha256": "a1a9cc342f936940154b05a1f44fe29413f875f005e20193dd5798b5cd36c5e2",
-      "byteSize": 73829,
-      "width": 968,
-      "height": 541,
-      "orientation": "landscape",
-      "checkpointId": "L05-RESULT",
-      "levels": [5],
-      "canonical": true,
-      "duplicateOf": null
-    },
-    {
-      "artifactId": "IMG-TGT-013",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-13-level-05-result-b-duplicate.png",
-      "sha256": "a1a9cc342f936940154b05a1f44fe29413f875f005e20193dd5798b5cd36c5e2",
-      "byteSize": 73829,
-      "width": 968,
-      "height": 541,
-      "orientation": "landscape",
-      "checkpointId": "L05-RESULT",
-      "levels": [5],
-      "canonical": false,
-      "duplicateOf": "IMG-TGT-012"
-    },
-    {
-      "artifactId": "IMG-TGT-014",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-14-level-05-result-c-duplicate.png",
-      "sha256": "a1a9cc342f936940154b05a1f44fe29413f875f005e20193dd5798b5cd36c5e2",
-      "byteSize": 73829,
-      "width": 968,
-      "height": 541,
-      "orientation": "landscape",
-      "checkpointId": "L05-RESULT",
-      "levels": [5],
-      "canonical": false,
-      "duplicateOf": "IMG-TGT-012"
-    },
-    {
-      "artifactId": "IMG-TGT-015",
-      "path": "inputs/game-reference-supplement-20260720/visuals/target-15-progression-map-levels-06-09.png",
-      "sha256": "759b80bec9a3101d14995ab06a7fc9be5ba0ebe3610a9b2d7ab45421e7fe077d",
-      "byteSize": 35008,
-      "width": 967,
-      "height": 529,
-      "orientation": "landscape",
-      "checkpointId": "MAP-L06-L09",
-      "levels": [6, 7, 8, 9],
-      "canonical": true,
-      "duplicateOf": null
+      "id": "REF-RT-012",
+      "visualTarget": false,
+      "status": "closed-observed-with-limitations",
+      "evidenceChannel": "console-only",
+      "metadataPath": "docs/reference/evidence/runtime/REF-RT-012/capture.json",
+      "boundedTarget": "observed optional-service error isolation",
+      "limitations": "This checkpoint is not a visual target and does not cover every network failure mode."
     }
   ],
-  "duplicateGroups": [
+  "portraitTargets": [
     {
-      "equality": "byte-identical",
-      "sha256": "a1a9cc342f936940154b05a1f44fe29413f875f005e20193dd5798b5cd36c5e2",
-      "canonicalArtifactId": "IMG-TGT-012",
-      "members": ["IMG-TGT-012", "IMG-TGT-013", "IMG-TGT-014"]
+      "id": "USER-PORTRAIT-001",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/01-level-03-selector.png",
+      "sha256": "7a84ef557c3d1566af8bb4ba940f8fa85711f5c903f85b7553b629d8d9f36e7e",
+      "byteSize": 212943,
+      "nativeWidth": 617,
+      "nativeHeight": 905,
+      "checkpoint": "level-03-selector",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-002",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/02-level-03-gameplay-00.png",
+      "sha256": "91f8275b61b1326d44e525bbbe4c13ddd0aa84ff5f293f78489b78aac23126af",
+      "byteSize": 231712,
+      "nativeWidth": 620,
+      "nativeHeight": 908,
+      "checkpoint": "level-03-gameplay-displayed-progress-000",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-003",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/03-level-03-gameplay-31.png",
+      "sha256": "ffa1bfe62d947bce712b7097790d92ffa85f0bbfe43c2da69be4b6890eeb321a",
+      "byteSize": 204516,
+      "nativeWidth": 619,
+      "nativeHeight": 915,
+      "checkpoint": "level-03-gameplay-displayed-progress-031",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-004",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/04-level-03-gameplay-84-browser.png",
+      "sha256": "9578b09184971bd7de065663953b60a8804f54d982625b6185b39ca4532a54b0",
+      "byteSize": 76734,
+      "nativeWidth": 620,
+      "nativeHeight": 951,
+      "checkpoint": "level-03-gameplay-displayed-progress-084-browser-capture",
+      "visualTarget": true,
+      "sourcePreserved": true,
+      "normalization": {
+        "required": true,
+        "status": "pending-provenance-crop",
+        "reason": "Browser controls and address bar are outside the game target.",
+        "sourceMustRemainUnchanged": true,
+        "requiredRecordFields": [
+          "sourceId",
+          "sourcePath",
+          "sourceSha256",
+          "cropRectangleInNativePixels",
+          "toolAndVersion",
+          "createdAt",
+          "outputPath",
+          "outputSha256",
+          "outputDimensions"
+        ]
+      }
+    },
+    {
+      "id": "USER-PORTRAIT-005",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/05-level-03-first-clear-result.png",
+      "sha256": "a2460e82c191611201047828de74ac4774ee2023ce3f190f916c253b3438f7cd",
+      "byteSize": 274493,
+      "nativeWidth": 616,
+      "nativeHeight": 910,
+      "checkpoint": "level-03-first-clear-result",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-006",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/06-level-04-selector.png",
+      "sha256": "c7572ca530b8fc2161ffbe33281239827840195d37df9d3f4dfaf4f6e31f3156",
+      "byteSize": 224857,
+      "nativeWidth": 620,
+      "nativeHeight": 907,
+      "checkpoint": "level-04-selector",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-007",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/07-level-04-gameplay-00.png",
+      "sha256": "d8ee9bec88ef35ed1638b30acd96741f361c54bf459c28b157ea1d8ebe8b8d8d",
+      "byteSize": 287106,
+      "nativeWidth": 617,
+      "nativeHeight": 914,
+      "checkpoint": "level-04-gameplay-displayed-progress-000",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-008",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/08-level-04-gameplay-68.png",
+      "sha256": "c6f64203996a982d564a6bcca782a8bcade9bfc3cd8b1b836c01f2047a189923",
+      "byteSize": 189355,
+      "nativeWidth": 619,
+      "nativeHeight": 907,
+      "checkpoint": "level-04-gameplay-displayed-progress-068",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-009",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/09-level-04-first-clear-result-confetti.png",
+      "sha256": "3d5476147f5df5a23b968274cf2c6fa7efae403c01e88a389b71dc7a01c37068",
+      "byteSize": 362190,
+      "nativeWidth": 618,
+      "nativeHeight": 912,
+      "checkpoint": "level-04-first-clear-result-confetti-sample",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-010",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/10-level-05-selector.png",
+      "sha256": "6ae236ef85b82e7c2aa9727d1a57f4569e96b50d50f563b1e833008dcc816596",
+      "byteSize": 215071,
+      "nativeWidth": 620,
+      "nativeHeight": 919,
+      "checkpoint": "level-05-selector",
+      "visualTarget": true,
+      "sourcePreserved": true
+    },
+    {
+      "id": "USER-PORTRAIT-011",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/11-level-05-first-clear-result.png",
+      "sha256": "ce2a7c53958540f823cf69d1aaf3908585e803193eaf602e415667ed4eb36b4b",
+      "byteSize": 252042,
+      "nativeWidth": 617,
+      "nativeHeight": 912,
+      "checkpoint": "level-05-first-clear-result",
+      "visualTarget": true,
+      "sourcePreserved": true
     }
   ],
-  "coverage": [
-    {"level": 1, "artifactIds": ["IMG-TGT-001", "IMG-TGT-002"], "coverage": "tutorial-and-result"},
-    {"level": 2, "artifactIds": ["IMG-TGT-003", "IMG-TGT-004"], "coverage": "rotation-tutorial-and-result"},
-    {"level": 3, "artifactIds": ["IMG-TGT-005", "IMG-TGT-006", "IMG-TGT-007"], "coverage": "two-board-states-and-result"},
-    {"level": 4, "artifactIds": ["IMG-TGT-008", "IMG-TGT-009"], "coverage": "one-board-state-and-result"},
-    {"level": 5, "artifactIds": ["IMG-TGT-010", "IMG-TGT-011", "IMG-TGT-012", "IMG-TGT-013", "IMG-TGT-014"], "coverage": "two-board-states-and-one-result-state-preserved-three-times"},
-    {"level": 6, "artifactIds": ["IMG-TGT-015"], "coverage": "progression-map-only"},
-    {"level": 7, "artifactIds": ["IMG-TGT-015"], "coverage": "progression-map-only"},
-    {"level": 8, "artifactIds": ["IMG-TGT-015"], "coverage": "progression-map-only"},
-    {"level": 9, "artifactIds": ["IMG-TGT-015"], "coverage": "progression-map-only"},
-    {"level": 10, "artifactIds": [], "coverage": "no-supplied-image"}
-  ]
+  "portraitCoverage": [
+    {
+      "level": 1,
+      "targetIds": [],
+      "coverage": "absent"
+    },
+    {
+      "level": 2,
+      "targetIds": [],
+      "coverage": "absent"
+    },
+    {
+      "level": 3,
+      "targetIds": [
+        "USER-PORTRAIT-001",
+        "USER-PORTRAIT-002",
+        "USER-PORTRAIT-003",
+        "USER-PORTRAIT-004",
+        "USER-PORTRAIT-005"
+      ],
+      "coverage": "selector-progress-000-progress-031-progress-084-with-browser-controls-and-first-clear-result"
+    },
+    {
+      "level": 4,
+      "targetIds": [
+        "USER-PORTRAIT-006",
+        "USER-PORTRAIT-007",
+        "USER-PORTRAIT-008",
+        "USER-PORTRAIT-009"
+      ],
+      "coverage": "selector-progress-000-progress-068-and-first-clear-result-with-confetti-sample"
+    },
+    {
+      "level": 5,
+      "targetIds": [
+        "USER-PORTRAIT-010",
+        "USER-PORTRAIT-011"
+      ],
+      "coverage": "selector-and-first-clear-result-no-gameplay"
+    },
+    {
+      "level": 6,
+      "targetIds": [],
+      "coverage": "absent"
+    },
+    {
+      "level": 7,
+      "targetIds": [],
+      "coverage": "absent"
+    },
+    {
+      "level": 8,
+      "targetIds": [],
+      "coverage": "absent"
+    },
+    {
+      "level": 9,
+      "targetIds": [],
+      "coverage": "absent"
+    },
+    {
+      "level": 10,
+      "targetIds": [],
+      "coverage": "absent"
+    }
+  ],
+  "coverageBoundary": {
+    "runtimeGenericBehaviorMayBoundFutureScenarios": true,
+    "runtimeGenericBehaviorDoesNotFillMissingPortraitComposition": true,
+    "portraitSequenceDoesNotProveCausalityOrTiming": true,
+    "exactCorrectedCatalogStillPending": true
+  },
+  "futureCocosCaptureContract": {
+    "runtime": "cocos-browser-preview",
+    "browser": "google-chrome",
+    "previewUrl": "record-actual-url-never-assume-port",
+    "viewport": "task-specific-and-owner-approved",
+    "requiredMetadata": [
+      "buildIdentity",
+      "configId",
+      "configRevision",
+      "configDigest",
+      "randomSeed",
+      "scenarioId",
+      "runtimeUrl",
+      "chromeVersion",
+      "userAgent",
+      "locale",
+      "viewportCssPixels",
+      "devicePixelRatio",
+      "orientation",
+      "safeArea",
+      "captureTime"
+    ],
+    "requiredStates": [
+      "entry",
+      "action-or-intermediate",
+      "result",
+      "required-error"
+    ],
+    "comparisonDimensions": [
+      "visual",
+      "game-feel",
+      "balancing"
+    ]
+  },
+  "knownGaps": [
+    "No portrait target exists for levels 1-2 or 6-10.",
+    "No portrait gameplay target exists for level 5.",
+    "USER-PORTRAIT-004 requires a provenance-recorded crop before game-only comparison.",
+    "No formal visual or timing tolerance is established by the original single-run samples.",
+    "The approximate thirty-minute first-clear goal has no approved corrected catalog, cohort, seed protocol or measurements.",
+    "No production Cocos scenes, prefabs, assets, fonts or audio mapping has been audited."
+  ],
+  "preflight": {
+    "catalogEvidenceIntegrity": "PASS",
+    "productionResourcePreflight": "BLOCKED_NOT_STARTED",
+    "machineQualityCheckCreated": false,
+    "playerVisiblePassGranted": false
+  }
 }

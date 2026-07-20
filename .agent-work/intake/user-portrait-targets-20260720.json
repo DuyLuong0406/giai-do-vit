@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "evidenceSetId": "user-portrait-targets-20260720",
+  "providedBy": "project-owner",
+  "providedAt": "2026-07-20",
+  "authority": "visual-reference",
+  "usage": "reference-and-qc-only",
+  "developerInstruction": "đây là reference mình sẽ lấy nhé",
+  "boundary": "The eleven PNGs are player-visible reference checkpoints. They may inform QC targets but are not executable level configuration, geometry, persistence or production art by themselves.",
+  "files": [
+    {
+      "id": "USER-PORTRAIT-001",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/01-level-03-selector.png",
+      "checkpoint": "level-03-selector",
+      "bytes": 212943,
+      "width": 617,
+      "height": 905,
+      "sha256": "7a84ef557c3d1566af8bb4ba940f8fa85711f5c903f85b7553b629d8d9f36e7e"
+    },
+    {
+      "id": "USER-PORTRAIT-002",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/02-level-03-gameplay-00.png",
+      "checkpoint": "level-03-gameplay-00-percent",
+      "bytes": 231712,
+      "width": 620,
+      "height": 908,
+      "sha256": "91f8275b61b1326d44e525bbbe4c13ddd0aa84ff5f293f78489b78aac23126af"
+    },
+    {
+      "id": "USER-PORTRAIT-003",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/03-level-03-gameplay-31.png",
+      "checkpoint": "level-03-gameplay-31-percent",
+      "bytes": 204516,
+      "width": 619,
+      "height": 915,
+      "sha256": "ffa1bfe62d947bce712b7097790d92ffa85f0bbfe43c2da69be4b6890eeb321a"
+    },
+    {
+      "id": "USER-PORTRAIT-004",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/04-level-03-gameplay-84-browser.png",
+      "checkpoint": "level-03-gameplay-84-percent-browser-capture",
+      "bytes": 76734,
+      "width": 620,
+      "height": 951,
+      "sha256": "9578b09184971bd7de065663953b60a8804f54d982625b6185b39ca4532a54b0",
+      "limitation": "Includes visible browser chrome and address bar."
+    },
+    {
+      "id": "USER-PORTRAIT-005",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/05-level-03-first-clear-result.png",
+      "checkpoint": "level-03-first-clear-result",
+      "bytes": 274493,
+      "width": 616,
+      "height": 910,
+      "sha256": "a2460e82c191611201047828de74ac4774ee2023ce3f190f916c253b3438f7cd"
+    },
+    {
+      "id": "USER-PORTRAIT-006",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/06-level-04-selector.png",
+      "checkpoint": "level-04-selector",
+      "bytes": 224857,
+      "width": 620,
+      "height": 907,
+      "sha256": "c7572ca530b8fc2161ffbe33281239827840195d37df9d3f4dfaf4f6e31f3156"
+    },
+    {
+      "id": "USER-PORTRAIT-007",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/07-level-04-gameplay-00.png",
+      "checkpoint": "level-04-gameplay-00-percent",
+      "bytes": 287106,
+      "width": 617,
+      "height": 914,
+      "sha256": "d8ee9bec88ef35ed1638b30acd96741f361c54bf459c28b157ea1d8ebe8b8d8d"
+    },
+    {
+      "id": "USER-PORTRAIT-008",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/08-level-04-gameplay-68.png",
+      "checkpoint": "level-04-gameplay-68-percent",
+      "bytes": 189355,
+      "width": 619,
+      "height": 907,
+      "sha256": "c6f64203996a982d564a6bcca782a8bcade9bfc3cd8b1b836c01f2047a189923"
+    },
+    {
+      "id": "USER-PORTRAIT-009",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/09-level-04-first-clear-result-confetti.png",
+      "checkpoint": "level-04-first-clear-result-confetti",
+      "bytes": 362190,
+      "width": 618,
+      "height": 912,
+      "sha256": "3d5476147f5df5a23b968274cf2c6fa7efae403c01e88a389b71dc7a01c37068"
+    },
+    {
+      "id": "USER-PORTRAIT-010",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/10-level-05-selector.png",
+      "checkpoint": "level-05-selector",
+      "bytes": 215071,
+      "width": 620,
+      "height": 919,
+      "sha256": "6ae236ef85b82e7c2aa9727d1a57f4569e96b50d50f563b1e833008dcc816596"
+    },
+    {
+      "id": "USER-PORTRAIT-011",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/11-level-05-first-clear-result.png",
+      "checkpoint": "level-05-first-clear-result",
+      "bytes": 252042,
+      "width": 617,
+      "height": 912,
+      "sha256": "ce2a7c53958540f823cf69d1aaf3908585e803193eaf602e415667ed4eb36b4b"
+    }
+  ]
+}

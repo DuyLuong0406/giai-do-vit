@@ -2,33 +2,68 @@
   "schemaVersion": 1,
   "id": "stage0-level-target-source",
   "ownerLayerId": "orchestrator",
-  "purpose": "Pinned developer brief and immutable supplemental package metadata for the reopened Stage 0 level target baseline.",
+  "purpose": "Pinned developer withdrawal, surviving direct intent, original runtime target authority and new portrait evidence inventory.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 1800,
+  "maxTokens": 16000,
   "dependsOn": [],
-  "generatedAt": "2026-07-20T09:42:02.404Z",
+  "generatedAt": "2026-07-20T13:18:53.487Z",
   "entries": [
     {
-      "path": "inputs/game-reference-supplement-20260720/manifest.yaml",
-      "purpose": "Package identity, artifact declarations, provenance, rights and expected validation gaps.",
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Developer withdrawal, surviving direct scope and gate hold.",
       "required": true,
-      "sha256": "8ee52feac7280cd65de61e793c0bee341d52d388faf38926d8bd08afdea37230",
-      "tokenEstimate": 417
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
     },
     {
-      "path": "inputs/game-reference-supplement-20260720/brief/REQUEST.md",
-      "purpose": "Verbatim developer requirements for ten config-driven levels and an approximately thirty-minute first-clear session.",
+      "path": ".agent-work/intake/user-portrait-targets-20260720.json",
+      "purpose": "Project-local byte/hash inventory for eleven newly supplied portrait reference images.",
       "required": true,
-      "sha256": "eb401c62d346385592ff0e6e430a30d7870466d8c02149663d642f941b09a59c",
-      "tokenEstimate": 320
+      "sha256": "7048185bdebc4c17e9176764e2f6076824b13aa766a64c2ba17064ba3f83983a",
+      "tokenEstimate": 1097
     },
     {
-      "path": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
-      "purpose": "Corrective baseline scope, evidence categories and downstream revalidation requirements.",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+      "purpose": "Reference-owned normalized observations, limitations and immutable records for the eleven portrait images.",
       "required": true,
-      "sha256": "d9d26d21b5fd761fe4262a0f1faf519b1343ede846b5dfe629e43d1f6f52d556",
-      "tokenEstimate": 638
+      "sha256": "d3d4a81f3d5e2d06d352e6781c49e7ce7375a4ccbeb63b6276fd5383dce14240",
+      "tokenEstimate": 2056
+    },
+    {
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/README.md",
+      "purpose": "Reference/QC-only authority, coverage boundary and crop limitations for the portrait set.",
+      "required": true,
+      "sha256": "4cf5f4b4bef83539f26d3006e234eec2286df3108dfa09fbc1cad6e7e86f8656",
+      "tokenEstimate": 680
+    },
+    {
+      "path": "docs/reference/evidence/runtime/capture-manifest.json",
+      "purpose": "Original playable runtime integrity, viewport and checkpoint authority.",
+      "required": true,
+      "sha256": "ee119ee7a8ae19c717f51052483d1413ae7c24e869eb123fda8808b096a5b50f",
+      "tokenEstimate": 897
+    },
+    {
+      "path": "docs/reference/product/RUNTIME-EVIDENCE.md",
+      "purpose": "Bounded interpretation of REF-RT-001 through REF-RT-012 and explicit unknowns.",
+      "required": true,
+      "sha256": "8bc8c8295d0c9eb99954c2bd4a9fa57557c3227e600ff3d106b9fec2a31d13c3",
+      "tokenEstimate": 2185
+    },
+    {
+      "path": ".agent-work/layers/reference/receipts/stage0-rebase-reference-after-supplement-withdrawal-20260720.json",
+      "purpose": "Independent-ready Reference correction receipt and acceptance evidence.",
+      "required": true,
+      "sha256": "901f5b79e74a6d11edfc1f888294f43608765d1010afd5e7719639cf2dcca2cb",
+      "tokenEstimate": 2825
+    },
+    {
+      "path": "inputs/game-reference/manifest.yaml",
+      "purpose": "Original source/playable package authority retained by the developer.",
+      "required": true,
+      "sha256": "e4f276b8ef025f073f4f7dda6573dfa41768151301e19bb2f16d3b4f7d485831",
+      "tokenEstimate": 331
     }
   ]
 }

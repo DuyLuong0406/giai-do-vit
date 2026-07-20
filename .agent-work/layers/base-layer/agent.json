@@ -4,6 +4,6 @@
   "agentId": "base-layer-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-freeze-config-driven-base-contract",
-  "lastHydratedAt": "2026-07-20T07:29:27.431Z"
+  "lastHydratedTaskId": "stage0-rebase-source-aligned-base-design",
+  "lastHydratedAt": "2026-07-20T11:43:28.648Z"
 }

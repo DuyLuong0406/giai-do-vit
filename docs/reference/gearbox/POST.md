@@ -45,4 +45,6 @@ Runtime reconciliation:
 - `REF-RT-010` observes failure returning to the highest-unlocked selector rather than direct retry;
 - `REF-RT-011` observes exit cancel/resume and confirm/selector routing.
 
+`USER-PORTRAIT-005`, `009`, and `011` visibly sample first-clear result panels labeled levels 3–5; only the level-4 sample contains confetti in the captured frame. These images can guide visual comparison but do not prove that a pass occurred, that reward/progression commits ran, that Continue routes anywhere, or that animation/audio behavior matches.
+
 Result animation timing, audio mix, double-click handling, modal input blocking, storage failures and platform-event failures remain unobserved. Implementation must not invent them silently.

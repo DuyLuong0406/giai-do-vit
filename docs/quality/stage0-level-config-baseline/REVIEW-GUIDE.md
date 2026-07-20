@@ -1,106 +1,139 @@
-# Review Guide — Stage 0 level target catalog
+# Review Guide - Stage 0 current-evidence QC targets
 
 ## Objective and expected end state
 
-Review the fifteen developer-supplied images as an immutable, traceable QC
-baseline for a ten-level, configuration-driven product. The expected end state
-is that every image has exact metadata and an observable checkpoint, duplicate
-evidence is honest, Levels 1–10 have explicit coverage status, and no one can
-mistake screenshots for runtime config or Cocos implementation evidence.
+Review the rebased QC catalog against only the currently authorized original
+runtime and eleven user portrait references. The expected end state is:
+
+- REF-RT-001..011 are bounded visual/game-feel references;
+- REF-RT-012 remains console-only with visualTarget=false;
+- USER-PORTRAIT-001..011 are hash-bounded visible-composition targets;
+- portrait coverage and gaps for Levels 1-10 are explicit;
+- runtime viewport metadata is not applied to PNG canvases;
+- production resource preflight remains blocked/not started;
+- no Cocos, Chrome, quality-check or Gate 0 PASS is claimed.
+
+Task handoff status: **FIX_READY**. The worker does not complete lifecycle,
+stage files or create a commit.
 
 ## Critical decisions and risks
 
-1. Images 12–14 are three supplied files but one byte-identical visual state.
-2. Levels 6–9 have progression-map evidence only; Level 10 has no supplied
-   image.
-3. The screenshots conflict materially with the original compiled package:
-   tray/targets, timer, rotation, locks, English copy, `+50` coin presentation,
-   progression bounds and orientation all need replacement Gate 0 decisions.
-4. The source image dimensions are not proven browser viewports.
-5. Twenty-percent freedom applies only where references are silent and cannot
-   resolve any mechanic, timing, balance or economy conflict.
-6. This headless catalog passing does not make runtime resources ready and does
-   not approve any future player-visible task.
+1. Runtime and portrait sources have different authority. Runtime supplies
+   bounded generic behavior; portraits supply bounded visible composition.
+   Neither silently fills gaps in the other.
+2. Level 3 has selector, displayed 0%, 31%, 84%-browser and first-clear result
+   portraits. Level 4 has selector, displayed 0%, 68% and result/confetti.
+   Level 5 has selector/result but no gameplay. Levels 1-2 and 6-10 have no
+   portrait.
+3. USER-PORTRAIT-004 includes browser controls. The original remains
+   unchanged; a future crop needs complete provenance before comparison.
+4. Original runtime 720x1280, DPR 1, portrait is capture metadata for that
+   source only. PNG widths/heights are native canvas metadata, not viewport.
+5. Pixels never establish executable config, complete geometry, production
+   assets, rewards, unlocks, saves or persistence.
+6. Evidence-integrity PASS is not production resource readiness. Missing
+   scenes, prefabs, assets, fonts, audio and import mappings keep production
+   preflight blocked.
+7. The approximately thirty-minute direction has no approved corrected
+   catalog, measurement protocol or cohort. Balance remains blocked.
+8. Twenty-percent creative freedom applies only where all authorized
+   references are silent; it is not acceptance tolerance.
 
 ## Ordered review path
 
-1. [TARGET-OUTPUT.md](TARGET-OUTPUT.md) — confirm the authority boundary,
-   conflict table, observable checkpoints, Chrome protocol and ten-level
-   visual/game-feel/balance matrix.
-2. [TARGET-MANIFEST.json](TARGET-MANIFEST.json) — confirm all 15 paths,
-   dimensions, byte counts, hashes, duplicate aliases and Level 1–10 coverage.
-3. [RESOURCE-REPORT.md](RESOURCE-REPORT.md) — confirm target-reference
-   availability is separated from blocked runtime resource readiness.
-4. `inputs/game-reference-supplement-20260720/manifest.yaml` and
-   `brief/REQUEST.md` — confirm package authority and the developer's ten-level,
-   approximately-thirty-minute, config-only requirement.
-5. `docs/reference/base-layer/ASSET-AUDIT.md`, `docs/base-layer/GD.md` and
-   `docs/project/SCOPE.md` — confirm every old-bundle/new-target conflict is
-   routed to its owner rather than silently resolved inside QC.
-6. `.agent-work/layers/quality-control/receipts/` and the active task manifest —
-   confirm the stable quality-control owner changed only `docs/quality` and its
-   private layer state.
+1. [TARGET-OUTPUT.md](TARGET-OUTPUT.md) - confirm source authority, target
+   boundaries, viewport distinction, exact portrait coverage, future Chrome
+   protocol and blocked balance.
+2. [TARGET-MANIFEST.json](TARGET-MANIFEST.json) - confirm all runtime and
+   portrait IDs, hashes, dimensions, visualTarget flags, coverage and
+   preflight state.
+3. [RESOURCE-REPORT.md](RESOURCE-REPORT.md) - confirm catalog-integrity PASS is
+   separated from blocked production resource preflight.
+4. [runtime capture manifest](../../reference/evidence/runtime/capture-manifest.json)
+   and [runtime evidence report](../../reference/product/RUNTIME-EVIDENCE.md) -
+   confirm build identity, original capture profile, checkpoint status and
+   known limitations.
+5. [portrait manifest](../../reference/evidence/user-portrait-targets-20260720/manifest.json)
+   and [portrait README](../../reference/evidence/user-portrait-targets-20260720/README.md) -
+   confirm eleven unique files, per-image limits and exact Level 3-5 coverage.
+6. [QUALITY-POLICY.md](../../project/QUALITY-POLICY.md) - confirm independent
+   ownership, 20% creative freedom and mandatory future Cocos/Chrome loop.
+7. The private quality-control receipt - confirm output hashes, validation and
+   no lifecycle, stage, commit or framework mutation.
 
 ## Verification
 
-Run from the game Git root:
+Run from the game Git root.
 
-```powershell
-Get-Content -Raw docs\quality\stage0-level-config-baseline\TARGET-MANIFEST.json |
-  ConvertFrom-Json | Select-Object catalogId
-```
+### JSON and target-shape check
 
-Expected: JSON parses and `catalogId` is `stage0-level-config-baseline`.
+    $m = Get-Content -Raw docs\quality\stage0-level-config-baseline\TARGET-MANIFEST.json |
+      ConvertFrom-Json
+    $m.catalogId
+    $m.runtimeCheckpoints.Count
+    $m.portraitTargets.Count
 
-```powershell
-Add-Type -AssemblyName System.Drawing
-Get-ChildItem inputs\game-reference-supplement-20260720\visuals\*.png |
-  Sort-Object Name | ForEach-Object {
-    $image = [System.Drawing.Image]::FromFile($_.FullName)
-    [PSCustomObject]@{
-      File = $_.Name
-      Bytes = $_.Length
-      Width = $image.Width
-      Height = $image.Height
-      Sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant()
-    }
-    $image.Dispose()
-  }
-```
+Expected:
 
-Expected: 15 rows match `TARGET-MANIFEST.json`; rows 12–14 each show 73,829
-bytes, 968×541 and SHA-256
-`a1a9cc342f936940154b05a1f44fe29413f875f005e20193dd5798b5cd36c5e2`.
+- catalogId is stage0-level-config-baseline;
+- runtime checkpoint count is 12;
+- portrait target count is 11;
+- REF-RT-012 has visualTarget=false;
+- every other runtime checkpoint and portrait has visualTarget=true.
 
-```powershell
-node tools\validate-reference-package.mjs `
-  --package inputs\game-reference-supplement-20260720 --json
-```
+### Portrait integrity check
 
-Expected: `valid-with-gaps`, zero errors; gaps remain declared for missing
-source/user-flow/product-link and partial design/visual coverage.
+For every portrait entry, compute file byte size and SHA-256 from its declared
+path and read the PNG dimensions. Expected: 11/11 match; all hashes are unique;
+the manifest source remains unchanged.
 
-```powershell
-node tools\agent-workspace.mjs validate --project . --full --json
-```
+### Coverage check
 
-Expected: `valid: true`, no ownership or task-lifecycle errors.
+Expected portrait counts by Level 1-10:
 
-Manual review: open all 15 PNGs at 100%, verify each observation in the target
-table, and confirm Level 5 result images 12–14 are visually identical. No Cocos
-or Chrome `PASS` is expected in this Stage 0 task.
+    0, 0, 5, 4, 2, 0, 0, 0, 0, 0
 
-## Limitations and next gate
+Level 5 must report no gameplay target. USER-PORTRAIT-004 must report
+pending-provenance-crop and sourceMustRemainUnchanged=true.
 
-- No Cocos runtime, Browser Preview capture, Chrome comparison round or final
-  quality verdict exists yet.
-- No gameplay image is supplied for Levels 6–10; the map covers only nodes
-  6–9. Level 10 has no visual target.
-- Still images do not define animation, input timing, audio, VFX, physics,
-  countdown behavior, economy semantics or exact browser viewport.
-- Generated/vendor Cocos cache files and raw reference packages require no deep
-  implementation review and must remain unchanged.
-- The stage commit is owned and recorded by the orchestrator after all reopened
-  Stage 0 owner work is integrated.
-- The next unopened gate is the **replacement Gate 0**. Stage 1 remains closed
-  until the developer approves the reconciled target/config/GD baseline.
+### Link and stale-authority checks
+
+Run the project-local Markdown link audit across the three Markdown files and
+confirm zero broken local links. Scan all four active QC artifacts for retired
+target namespaces and withdrawn source paths; expected matches: zero.
+
+### Diff and whitespace checks
+
+    git diff --check -- docs/quality/stage0-level-config-baseline
+    git diff --name-only -- docs/quality/stage0-level-config-baseline
+
+Expected: no whitespace errors and exactly the four planned QC artifacts are
+changed in this folder.
+
+### Workspace check
+
+    node tools/agent-workspace.mjs validate --project . --json
+
+The worker records the exact result. If generated context hashes are stale
+because these owned outputs changed, the orchestrator must refresh the affected
+pack before completing the task. The worker must not repin canonical packs or
+complete lifecycle.
+
+## Known limitations and unopened work
+
+- No corrected production scene or runnable Base implementation exists.
+- No approved production scene/prefab/resource/import inventory exists.
+- No game-only derivative exists for USER-PORTRAIT-004.
+- No portrait gameplay exists for Level 5 and no portrait exists for Levels
+  1-2 or 6-10.
+- Original runtime samples provide no formal visual or timing tolerance.
+- No audio, haptics, responsive-layout, solver/legal replay or measured
+  first-clear cohort exists.
+- No machine quality check, Chrome comparison round or player-visible verdict
+  is created by this correction.
+- Raw reference files and producer-owned documents require no modification by
+  QC.
+
+The next decision remains corrected Gate 0 review after Reference, QC, Base and
+Project evidence agree. Stage 1 stays paused; later gates and runtime remain
+closed.

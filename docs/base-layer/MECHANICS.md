@@ -1,96 +1,121 @@
 # Giải Đố Vít — Base Layer mechanics
 
-## Status and provenance rule
+## Authority
 
-This is the approved replacement Gate 0 mechanic baseline. It is not yet
-implemented. Each rule below retains its provenance label as either
-source-compatible or `deliberate-project-proposed`; the latter is required to
-reconcile the new target images and must not be reported as behavior recovered
-from the compiled build.
-
-The authoritative values live in
-[`config/level-catalog.proposed.json`](config/level-catalog.proposed.json). The
-screenshots provide QC checkpoint IDs only. A screenshot, OCR result, scene
-capture or prior `RunOutput` can never execute one of these mechanics.
+These mechanics are the source-aligned Gate 0 candidate encoded by
+[`config/level-catalog.proposed.json`](config/level-catalog.proposed.json).
+They are not implemented or runtime approved. Source behavior is retained;
+seed injection and exact config lookup are explicit project normalizations.
 
 ## Mechanic catalog
 
-| ID | Player-visible rule | Authoritative config | Provenance / note |
-| --- | --- | --- | --- |
-| `MEC-001` | Resolve exactly one level before interaction. | `authorityPolicy`, `levels[levelIndex]` | Project-owned architecture. Missing, duplicate, out-of-range or invalid data is a typed start failure; there is no modulo fallback. |
-| `MEC-002` | Build ordered phases from content-addressed geometry, layers, plates and hole anchors. | `levels[].phases`, `registries.sourceLayouts`, `registries.plateArchetypes` | Geometry and transforms come from decoded compiled-build evidence; target-first selections/splits are project proposals. |
-| `MEC-003` | In configured phase order, create a separate triple-complete inventory, shuffle only inside that phase, assign through that phase's reverse hole order, then continue the same deterministic stream. | `levels[].screws.assignmentScope/assignmentPolicy/streamOrder` | Source-compatible for one-phase layouts; `per-phase` scoping is a corrective project rule required by proposed multi-phase Levels 3–5. |
-| `MEC-004` | Reject a screw covered by a higher configured layer; keep all puzzle facts unchanged and show shake/ban feedback. | phase layer order; `registries.colliderProfiles`; `registries.physicsProfiles[].settings.coveredRejection` | Source-compatible semantic rule; Cocos 3 contacts need Stage 2 verification. |
-| `MEC-005` | An accepted screw reserves the first playable empty rack slot before leaving its hole. A second transfer cannot claim that slot. | `levels[].destinations.rack` | Unified seven-position rack with five playable and two locked positions is `deliberate-project-proposed`; source used three target boxes plus a five-slot tray. |
-| `MEC-006` | When three committed rack screws have the same color, remove the first left-to-right triple, compact remaining screws left, release reservations, then re-evaluate terminal state. | `matchingModel`, `matchSize`, `rack.matchRemoval` | Target-first project proposal derived from “Match 3 Colors”; it is not a source mechanic claim. |
-| `MEC-007` | Where enabled, horizontal drag rotates the board around Z within configured bounds; coverage is recomputed after the transform settles. | `levels[].rotation` | Enabled explicitly for Levels 2, 5 and 9. Axis, range and sensitivity are proposed values, not facts visible in a still image. |
-| `MEC-008` | A numeric lock decrements only after a committed screw in its configured phase; reaching zero applies its typed unlock effect exactly once. | `levels[].numericLocks[]` | Target-only project proposal. Level 4 starts at 4; Level 5’s zero-state enables rotation immediately. |
-| `MEC-009` | Clearing every selected screw in one phase advances to the next configured phase. Clearing the final phase settles a factual pass. | `levels[].phases[].completion`, `terminals.pass` | Multi-phase behavior is target-first. Phase selections are explicit and triple-divisible. |
-| `MEC-010` | A settled full playable rack with no pending match fails. Exit confirmation cancels without output. The optional display countdown never creates a terminal result. | `destinations.rack.failure`, `terminals`, `timer` | Rack failure is project-proposed; cancellation remains contract-compatible. The 300-second display on Levels 2–5 clamps at zero and play continues. |
+| ID | Rule | Catalog authority |
+| --- | --- | --- |
+| `MEC-001` | Resolve exactly one explicit entry before interaction; missing or invalid configuration returns a typed error. | `authorityPolicy`, `levels[]` |
+| `MEC-002` | Construct one complete board from every layer, plate and hole in the content-addressed source layout. | `levels[].sourceLayout`, `levels[].geometry` |
+| `MEC-003` | Generate complete triples across the whole board from yellow, green, pink, orange and brown; seeded Fisher–Yates shuffles them before reverse hole assignment, which also derives the ordered target-color queue. | `colors.source-whole-board-triples-v1` |
+| `MEC-004` | Accept taps only. A higher-layer contact blocks its screw; rejection changes no puzzle facts. | `input.source-tap-only-v1`, `coverage.source-higher-layer-contact-v1` |
+| `MEC-005` | An exposed screw exclusively reserves its destination before source removal and commits or rolls back once. | destination profile reservation fields |
+| `MEC-006` | Route to the first matching active color box with capacity; otherwise route to the first free temporary slot. | destination matching and insertion rules |
+| `MEC-007` | Three committed screws complete a box. The box leaves, the next queued color enters in serialized box order, then compatible waiting screws drain in scan order. | color-queue and destination completion/replacement/drain rules |
+| `MEC-008` | Progress updates only when a color box becomes full, using the source remaining/total formulas. | `progress.source-full-box-v1` |
+| `MEC-009` | Keep the source plate visibility, dynamic-body window, one-second maintenance poll and removal threshold. | `plates.source-lifecycle-v1` |
+| `MEC-010` | Pass after all remaining color counts are exhausted and transactions settle; fail after five committed temporary screws with no outstanding reservation or drain. | `terminal.source-base-facts-v1` |
 
-## Per-phase color assignment transaction
+## Whole-board color construction
 
-Base creates one `mulberry32-v1` stream from `RunInput.randomSeed` and never
-resets it during the run snapshot build. For each phase by ascending `order`:
+The source selects one of five colors once per triple, appends three equal
+values, globally applies Fisher–Yates, then assigns the shuffled list through
+reverse hole traversal. Every board has a hole count divisible by three.
 
-1. compute `tripleCount = phaseHoleCount / matchSize`;
-2. draw one palette choice per triple and append `matchSize` equal values;
-3. Fisher–Yates shuffle only that phase's inventory with the continuing stream;
-4. assign the shuffled values to the selected phase holes in reverse traversal;
-5. continue the same stream state when constructing the next phase.
+The project replaces the source's unobservable `Math.random()` dependency with
+`mulberry32-v1-project-normalization` seeded by `RunInput.randomSeed`. This does
+not change the five-color distribution or construction order. A production
+flow may generate a fresh uint32 seed outside Base and inject it. Tests and
+replays use fixed seeds. Same input, catalog digest and runtime version must
+produce the same draw count, color sequence, swap trace, assignment trace and
+initial-state digest.
 
-A whole-level shuffle followed by phase slicing is forbidden. It can split
-otherwise valid global triples across a phase boundary: Level 3 seed 0
-reproduces phase-1 counts `yellow=2, green=4, pink=6, orange=5, brown=4` under
-the superseded global scope. Per-phase divisibility is a necessary inventory
-invariant, not proof that every action order clears the five-slot rack.
+Target colors are derived from the assigned sequence in that same reverse hole
+traversal. For each color, occurrences 1, 4, 7 and so on emit one queue item,
+so the queue length is exactly `holeCount / 3` and each color appears
+`colorCount / 3` times. Initialization shifts the first three queue values into
+the three active boxes in serialized order. Each later replacement shifts the
+next queue value into the first inactive box in that same order. No second
+random stream or independently generated box color is allowed.
 
-## Deterministic action order
+## Tap transaction
 
-For an exposed screw, Base performs one atomic semantic transaction:
+For one exposed screw, Base performs this semantic transaction:
 
-1. verify lifecycle, phase, screw presence and coverage;
-2. find and reserve the first playable empty rack slot;
-3. remove the screw from its configured hole;
-4. run the configured source-compatible transfer profile;
-5. commit the rack slot, then decrement an applicable lock;
-6. repeatedly remove/compact deterministic left-to-right triples;
-7. settle coverage/plate state, then evaluate phase, pass or failure;
-8. publish only trace/presentation changes inside Base until a terminal factual
-   result is committed.
+1. verify lifecycle, screw presence and higher-layer coverage;
+2. find the first matching active box with a free unreserved slot, otherwise
+   the first free temporary slot;
+3. reserve that slot exclusively;
+4. remove the screw from its hole and begin the configured transfer;
+5. commit once, or restore both screw and reservation on transfer failure;
+6. if a box reaches three, settle its feedback, departure, progress update and
+   replacement;
+7. scan the temporary tray and move the first screw compatible with an active
+   box, repeating only through the source-defined queue behavior;
+8. settle coverage and plate lifecycle; then evaluate pass or failure.
 
-A failed transfer rolls back the reservation and restores the source screw
-before another action is accepted. Terminal settlement waits for zero active
-transfers and reservations.
+A covered tap stops after the rejection feedback. A second action cannot claim
+an occupied reservation. Terminal evaluation waits for active transfers and
+reservations to reach zero.
 
-## Rotation and collision contract
+## Destination lifecycle
 
-Rotation is an input adapter into an authoritative board-angle value; scene
-nodes are projections. The proposed profile uses Z rotation, `-180..180`
-degrees, `0.35` degrees per horizontal pixel, no inertia, and blocks screw taps
-while a drag sample is being committed. Disabling rotation fixes angle at zero.
-Coverage is recalculated through configured layer/collider identities, never by
-screen-space pixel overlap.
+Exactly three active boxes exist, each with three slots. Each active box owns
+one target color shifted from the derived queue. Serialized box order owns both
+initialization and replacement. The temporary tray has exactly five slots. It
+is holding and failure pressure, not a matching row.
 
-The source-compatible physics window keeps plates within top-layer offset 3
-visible, makes those within offset 1 dynamic, polls at one second and removes a
-plate below local Y `-900`. These are semantic porting targets, not permission
-to copy Cocos 2 component behavior blindly.
+The source lifecycle is:
 
-## Movement profile
+```text
+accepted screw
+  -> matching active box, or temporary tray
+  -> three box commits
+  -> full-box progress
+  -> completed box departs
+  -> next required-color box enters
+  -> compatible temporary screw drains
+  -> pass/failure re-evaluation after settlement
+```
 
-The retained source-compatible transfer profile is: 0.4 seconds lift/rotate to
-scale 1.5 and 360 degrees, linear translation at 2400 design units/second, then
-0.2 seconds settle to scale 1 and angle zero. Coordinate conversion is source
-hole world position → Base board local → rack slot destination. Stage 2 must
-record intermediate Chrome checkpoints; start/end positions alone are
-insufficient movement evidence.
+## Source motion and feedback
 
-## Ownership exclusions
+- Transfer: 0.4 s lift/spin to scale 1.5, 360° spin, translation at 2,400
+  design units/second, then 0.2 s settle to normal scale.
+- Covered rejection: x offsets `[-3, 0, 3, 0]`, 0.05 s each, repeated three
+  times.
+- Full box: x offsets `[4, -8, 4]` over `[0.05, 0.1, 0.05]` seconds,
+  repeated three times; the completed box moves from y=0 to y=500 over 0.3 s,
+  waits 0.1 s, and the replacement moves from y=500 to y=0 over 0.1 s before
+  a further 0.1 s activation delay.
 
-Base does not show or configure the `Epic!` result overlay, grant `+50`, mutate
-a coin balance, unlock a map node, consume energy, open the shop, label a map
-node `HARD`, save progression or choose the next level. Those are Gearbox,
-retention or platform decisions. Their screenshot IDs may remain QC metadata on
-a level so reviewers can correlate the end-to-end target, but they never enter
-the Base mechanic state machine.
+The exact ordered Base gameplay cue set is `audio.background` (gameplay
+background), `audio.booster-collect` (`Success_Screw`, completed target box),
+`audio.fly-back` (`Fly_Screw`, screw transfer), `audio.treasure-click`
+(`Open_Screw`, accepted screw opening) and `audio.ban` (covered-screw
+rejection). `audio.win` and `audio.lose` are Gearbox Post result cues.
+
+These are source-compatible semantic targets. Cocos 3.8.8 motion, contacts and
+audio still require measured Browser Preview QC; the static values are not a
+formal tolerance by themselves.
+
+## Plate lifecycle
+
+Layers within offset three of the current top remain visible. Layers within
+offset one become dynamic. Maintenance runs every second and removes a plate
+below local Y `-900`. Scene nodes project this state but do not own it. Porting
+must preserve behavior, not copy obsolete engine APIs.
+
+## Ownership boundary
+
+Base owns board construction, color assignment, tap/coverage rules, destination
+transactions, plate state, progress facts and factual terminal settlement.
+Gearbox Post owns result panels, first-clear `X2`, reward interpretation and
+navigation. Retention owns unlock and persistence. No screenshot or output may
+add a mechanic to the run.

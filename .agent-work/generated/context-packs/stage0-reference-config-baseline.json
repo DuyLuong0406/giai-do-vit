@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stage0-reference-config-baseline",
   "ownerLayerId": "reference",
-  "purpose": "Pinned source config census, Base element mapping, authored layout evidence and normalized screenshot manifest for the reopened Gate 0.",
+  "purpose": "Pinned source config census, Base element mapping, authored layout evidence, current portrait targets and bounded runtime evidence for the reopened Gate 0.",
   "state": "pinned",
   "immutableToWorkers": true,
   "maxTokens": 18000,
@@ -15,44 +15,51 @@
       "path": "docs/reference/base-layer/CONFIG-CENSUS.md",
       "purpose": "Canonical source config surfaces, constants, precedence and source-versus-project authority boundary.",
       "required": true,
-      "sha256": "399787f29bae8061fe34b38ad2db533857a41ef98107f9b5edacf659e14d279b",
-      "tokenEstimate": 2120
+      "sha256": "17bd2c02312a32f962b145c93f0de4f8ea94072bc796ec55d6c356b3cf4c30f7",
+      "tokenEstimate": 2220
     },
     {
       "path": "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
       "purpose": "Complete Base element to source/config/runtime correspondence and ownership boundaries.",
       "required": true,
-      "sha256": "39aa6c8445f6bde6c30f15618c73deafaf5f80ce4a84d8ce39cd5cf5a517f301",
-      "tokenEstimate": 2663
+      "sha256": "8120a3bdc4bce42e9152cb3831931f66fd0911b2a694da80a3ce3fa7342574f6",
+      "tokenEstimate": 2358
     },
     {
       "path": "docs/reference/base-layer/LEVEL-EVIDENCE.md",
-      "purpose": "Eight source-authored layouts, ten-level project requirement, config load sequence and readiness gaps.",
+      "purpose": "Eight source-authored layouts, approximately ten-level product intent, config load sequence and readiness gaps.",
       "required": true,
-      "sha256": "73961c94442e6672542533518b44c2c28a53c836ec2dc0c9ea57dc0c60571a96",
-      "tokenEstimate": 2898
+      "sha256": "801e79acdb9678add063dea32ed7e504243020990fb8dc25f41a11ce0d760ec5",
+      "tokenEstimate": 1943
     },
     {
       "path": "docs/reference/base-layer/source-config-census.json",
       "purpose": "Machine-readable normalized build, gameplay, progression, audio and presentation config census.",
       "required": true,
-      "sha256": "33c3c790af765ebe6fa822db58787b6461b0399ffaa123006dcf06e25e9e532d",
-      "tokenEstimate": 1871
+      "sha256": "85c1a6387d1c0a6b9f4643bc939b07d686ff97412f74a86db92a39e779a59739",
+      "tokenEstimate": 1863
     },
     {
       "path": "docs/reference/base-layer/source-layout-census.json",
       "purpose": "Machine-readable aggregate catalog for the eight decoded source layouts.",
       "required": true,
-      "sha256": "abf24c486ee0668a992b3f7b928a6826b83c8d8615affac0cab15cffd2b5d27f",
-      "tokenEstimate": 1175
+      "sha256": "a2ebf52a6a7c1162162156bbe13da277da4dfb45e53370ba58880ae6fa58a484",
+      "tokenEstimate": 1201
     },
     {
-      "path": "docs/reference/evidence/targets-20260720/manifest.json",
-      "purpose": "Normalized fifteen-image target manifest and non-runtime-data boundary.",
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+      "purpose": "Normalized eleven-image portrait target manifest and reference/QC-only boundary.",
       "required": true,
-      "sha256": "ef81b57f5b00bdcffe04d36f0da3ac6b89c7ccb3ecf70a6e720675dd53e8f008",
-      "tokenEstimate": 1999
+      "sha256": "d3d4a81f3d5e2d06d352e6781c49e7ce7375a4ccbeb63b6276fd5383dce14240",
+      "tokenEstimate": 2056
+    },
+    {
+      "path": "docs/reference/evidence/runtime/capture-manifest.json",
+      "purpose": "Normalized runtime build integrity and bounded REF-RT checkpoint authority.",
+      "required": true,
+      "sha256": "ee119ee7a8ae19c717f51052483d1413ae7c24e869eb123fda8808b096a5b50f",
+      "tokenEstimate": 897
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.409Z"
+  "generatedAt": "2026-07-20T13:18:53.492Z"
 }

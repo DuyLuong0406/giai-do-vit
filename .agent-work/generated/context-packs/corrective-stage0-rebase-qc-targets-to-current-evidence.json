@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage0-rebase-qc-targets-to-current-evidence",
+  "ownerLayerId": "quality-control",
+  "purpose": "Failure evidence for corrective task stage0-rebase-qc-targets-to-current-evidence.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1044,
+  "dependsOn": [],
+  "generatedAt": "2026-07-20T13:18:53.462Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Failure STAGE0-QC-SUPPLEMENT-AUTHORITY-REVOKED-20260720: The fifteen-image QC catalog points only to the withdrawn supplement; temporary targets must use runtime evidence and the eleven new portrait references.",
+      "required": true,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
+    }
+  ]
+}

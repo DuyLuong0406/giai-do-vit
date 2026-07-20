@@ -1,103 +1,109 @@
-# Giải Đố Vít — Ten-level catalog
+# Giải Đố Vít — Ten-entry source-aligned catalog
 
-## Counts and authority
+## Identity and authority
 
-- Supplied compiled build: **8 authored source layouts**, 104 plates, 393 holes.
-- Original runtime after Level 8: implicit cycle through `Customs2..8`.
-- Approved product baseline: **10 explicit catalog entries**, no implicit cycle or
-  generated missing entry.
-- Approved measured first-clear total: **1,800 seconds / 30:00**.
-- Corrected catalog: **`1.0.1-gate0-approved`**, all ten entries revision 2;
-  phase-scoped color inventory and complete typed reference registries.
+The machine catalog is
+[`config/level-catalog.proposed.json`](config/level-catalog.proposed.json),
+validated by the closed schema at
+[`config/level-config.schema.json`](config/level-config.schema.json).
 
-The source counts remain immutable evidence in
-[`source-layout-census.json`](../reference/base-layer/source-layout-census.json).
-The approved catalog is machine-readable at the stable historical filename
-[`config/level-catalog.proposed.json`](config/level-catalog.proposed.json).
+- Catalog version: `2.0.0-gate0-candidate-source-aligned`.
+- Status: `candidate-awaiting-gate0-approval`.
+- Runtime approved: `false`.
+- Canonical digest:
+  `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`.
+- Source authored content: 8 unique layouts, 104 plates, 393 holes, 131
+  triples.
+- Candidate configured content: 10 explicit boards, 132 plate occurrences,
+  498 holes, 166 triples.
 
-## Approved entries
+Every entry is exactly one complete source board. Missing data fails before
+interaction; runtime formulas and generated defaults are forbidden.
 
-| Index / ID | Explicit geometry selection | Phases | Plates / holes | Proposed controls/obstacles | Base target coverage | First-clear target |
-| --- | --- | ---: | ---: | --- | --- | ---: |
-| 0 / `level-01` | `Customs1`, exact plate file `2dPhANbGVLXJHnrRvkVkWt` | 1 | 1 / 3 | tap tutorial, unified rack | `L01-TUTORIAL`; result metadata | 90 s |
-| 1 / `level-02` | all `Customs2` layers 1–3 | 1 | 6 / 24 | Z drag rotation, 300 s nonterminal display | `L02-ROTATE-TUTORIAL`; result metadata | 120 s |
-| 2 / `level-03` | `Customs3` layers 1–3, then 4–8 | 2 | 5/21 + 10/36 | phase dots, 300 s display | `L03-BOARD-A/B`; result metadata | 180 s |
-| 3 / `level-04` | `Customs4` layer 1, then layers 2–4 | 2 | 4/12 + 9/36 | numeric lock 4 gates phase completion; 300 s display | `L04-BOARD`; result metadata | 180 s |
-| 4 / `level-05` | `Customs5` layers 1–2, then 3–4 | 2 | 6/21 + 5/18 | rotation; zero lock enables rotation; 300 s display | `L05-BOARD-A/B`; result metadata | 210 s |
-| 5 / `level-06` | all `Customs6` layers 1–4 | 1 | 13 / 48 | base loop | no board image; map metadata only | 180 s |
-| 6 / `level-07` | all `Customs7` layers 1–6 | 1 | 18 / 69 | hard balance label | no board image; hard map metadata only | 210 s |
-| 7 / `level-08` | all `Customs8` layers 1–8 | 1 | 24 / 93 | base loop | no board image; locked map metadata only | 240 s |
-| 8 / `level-09` | explicit content-addressed `Customs2` reuse | 1 | 6 / 24 | rotation remix | no board image; locked map metadata only | 180 s |
-| 9 / `level-10` | explicit content-addressed `Customs3` reuse | 1 | 15 / 57 | final hard remix | no supplied target | 210 s |
-| **Total** | 10 explicit entries | 13 | **122 / 462** configured phase instances/holes | — | Levels 1–5 direct, 6–9 map-only, 10 none | **1,800 s** |
+## Exact entries
 
-The configured total differs from the source census because Level 1 selects one
-of four source plates and Levels 9/10 deliberately reuse source geometry in
-new explicit entries. This is transparent project configuration, not a claim of
-ten distinct source prefabs.
+| Index / ID | Complete source board | Source SHA-256 | Layers | Plates | Holes | Triples | Provisional seconds |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 / `level-01` | `Customs1` | `d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea` | 1 | 4 | 15 | 5 | 75 |
+| 1 / `level-02` | `Customs2` | `5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39` | 3 | 6 | 24 | 8 | 105 |
+| 2 / `level-03` | `Customs3` | `aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80` | 8 | 15 | 57 | 19 | 200 |
+| 3 / `level-04` | `Customs4` | `ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd` | 4 | 13 | 48 | 16 | 175 |
+| 4 / `level-05` | `Customs5` | `b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078` | 4 | 11 | 39 | 13 | 150 |
+| 5 / `level-06` | `Customs6` | `f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526` | 4 | 13 | 48 | 16 | 175 |
+| 6 / `level-07` | `Customs7` | `ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434` | 6 | 18 | 69 | 23 | 235 |
+| 7 / `level-08` | `Customs8` | `de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483` | 8 | 24 | 93 | 31 | 310 |
+| 8 / `level-09` | explicit repeat of `level-03` / `Customs3` | `aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80` | 8 | 15 | 57 | 19 | 200 |
+| 9 / `level-10` | explicit repeat of `level-04` / `Customs4` | `ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd` | 4 | 13 | 48 | 16 | 175 |
+| **Total** | **10 complete boards** | — | — | **132** | **498** | **166** | **1,800** |
 
-## Target-first versus source evidence
+The explicit repeats preserve the original post-Level-8 source sequence for the
+first two additional displayed entries while still requiring exact authored
+catalog objects. Deleting either object makes that index unavailable.
 
-| Levels | Evidence-backed facts | Deliberate proposed changes / unresolved visual risk |
+## Shared gameplay profile
+
+Every entry references the same source-aligned rules:
+
+- portrait 720×1280, Vietnamese, target 60 FPS;
+- tap-only screw input and higher-layer coverage rejection;
+- complete triples across the whole board using the five source colors;
+- seeded Mulberry32 normalization, Fisher–Yates and reverse hole traversal;
+- target queue emission on each color occurrence 1, 4, 7… in that traversal;
+- first three queued colors initialize serialized boxes; replacements consume
+  the remainder in the same order;
+- three active target boxes with three slots each;
+- one five-slot temporary tray with exclusive reservations;
+- full-box progress, departure, replacement and compatible tray drain;
+- source transfer/rejection motion plus full-box shake `[4,-8,4]` over
+  `[.05,.1,.05]` s ×3, departure y 0→500/.3 s, .1 s wait, replacement
+  y 500→0/.1 s and .1 s activation;
+- exact ordered Base cue set `background`, `booster-collect`, `fly-back`,
+  `treasure-click`, `ban`; win/lose remain Post-owned;
+- source plate visibility/dynamic/cleanup lifecycle;
+- factual Base terminal output with result presentation delegated to Post.
+
+## Tutorial mapping
+
+`Customs1`, `Customs3` and `Customs4` contain a source `GodFinger` root. Their
+direct entries and explicit repeats preserve it. Other entries use the explicit
+no-tutorial profile. No new instruction copy is added.
+
+## External quality mapping
+
+Quality IDs are intentionally absent from runtime config. Reviewers correlate
+them separately:
+
+| Candidate entry | External visible evidence | Boundary |
 | --- | --- | --- |
-| 1 | selected plate transform/archetype/hole anchors from `Customs1` | single-plate target selection, unified rack, English tutorial; exact target plate art still unresolved |
-| 2 | full `Customs2` transforms/layers/holes | drag rotation, landscape HUD, unified rack and display timer |
-| 3 | all `Customs3` source geometry, partitioned without duplication | two ordered phases and target state mapping |
-| 4 | all `Customs4` source geometry, partitioned 12/36 holes | numeric lock and two-phase behavior |
-| 5 | all `Customs5` source geometry, partitioned 21/18 holes | rotation, zero lock, two-phase behavior |
-| 6–8 | full decoded source layouts | landscape/rack target family; no direct board images for validation |
-| 9 | exact `Customs2` reuse | explicit product remix, not source modulo behavior |
-| 10 | exact `Customs3` reuse | explicit product remix; no screenshot supplied |
+| Levels 1–2 | original runtime clean-board and generic gameplay checkpoints | source behavior/composition only |
+| Level 3 | partial portrait gameplay 0%, 31% and 84% samples | incomplete board states; browser controls in one image |
+| Level 4 | partial portrait gameplay 0% and 68% samples | clipped/occluded board; no causal trace |
+| Level 5 | selector and first-clear result only | no gameplay image |
+| Levels 6–10 | no portrait gameplay samples | later owner-approved targets required |
 
-The catalog can construct these semantic boards because every selected source
-record, transform, archetype and hole anchor resolves by hash. It cannot by
-itself close the target-only isolated resource/font/art gaps reported by QC.
-Those remain later player-visible preflight blockers.
+Selector/result images do not prove catalog mapping, reward, persistence or
+navigation. First-clear `X2` and result presentation are Post-owned.
 
-## Explicit Level 9/10 rule
+## Duration disposition
 
-`level-09` and `level-10` are independent objects with their own IDs,
-revisions, view/control/balance/media settings and explicit source-layout
-references. A resolver does not know or execute the original modulo formula.
-Deleting either entry makes the corresponding index fail before interaction.
-
-## Deterministic phase-inventory rule
-
-Each entry declares `assignmentScope: per-phase` and one PRNG stream consumed
-in configured phase order. A phase receives complete triples, shuffles only its
-own inventory and assigns through its reverse hole traversal before the next
-phase consumes the continuing stream. This is essential for Levels 3–5: the
-superseded whole-level Level 3 seed-0 shuffle yields phase-1 counts
-`2/4/6/5/4`, while the corrected validator checks all 13 phases × 3 declared
-seeds have per-color counts divisible by three.
-
-This check establishes triple-count compatibility only. It does not replace
-the Stage 2 solver or approved legal replay required to prove coverage/order/
-lock/rack action solvability.
-
-## Duration status
-
-The numbers are targets for protocol
-`first-clear-interactive-to-terminal-v1`, not authored countdowns. Aggregate
-acceptance is 27:00–33:00; each level median target is ±20%, using at least five
-qualified players and the declared three-seed set. See
-[BALANCING.md](BALANCING.md).
+The 1,800-second sum is a planning hypothesis, not measured acceptance and not
+an in-game time limit. Product acceptance requires the later five-qualified-
+player × three-seed protocol and an aggregate result within 27–33 minutes.
 
 ## Readiness
 
-| Check | Stage 0 status |
+| Check | Current result |
 | --- | --- |
-| Exactly ten explicit schema-valid entries | PASS |
-| Eight source evidence files resolve and match SHA/counts | PASS |
-| All selections, archetypes, holes, camera/safe-area profiles, assets/audio/copy IDs, tutorial targets and phase/QC targets resolve logically | PASS |
-| Phase totals positive and divisible by three | PASS |
-| Per-phase color counts for 13 phases × 3 declared seeds | PASS — triple-count-compatible only |
-| Expected durations sum to 1,800 | PASS |
-| Screenshots/output excluded as construction data | PASS |
-| Replacement Gate 0 developer approval | APPROVED |
-| Target-only isolated Cocos resources/import settings | BLOCKED |
-| Solver/replay proof for every level/seed | STAGE 2 REQUIRED — not implied by phase color counts |
-| Cocos Browser Preview/Google Chrome fidelity and game-feel PASS | NOT STARTED |
+| Closed AJV schema and unknown-field rejection | PASS |
+| Exact ten IDs/indices/source mappings/hashes/counts | PASS |
+| Exact Level 9=`Customs3`, Level 10=`Customs4` repeats | PASS |
+| Source and configured totals | PASS |
+| Full-board-only geometry | PASS |
+| Seeded construction for ten boards × three seeds | PASS — 30 board and 30 derived target-queue checks; inventory only |
+| Exact asset/audio identities, owners and five-cue Base set | PASS |
+| Semantic corruption probes | PASS — 4 fail-closed mutations rejected |
+| Forbidden construction sources and unapproved runtime paths | PASS |
+| Measured solvability, duration, Cocos resources and visual feel | NOT STARTED |
+| Developer Gate 0 approval | PENDING |
 
-Therefore this catalog is the approved, validated Gate 0 baseline. It is not a
-claim that ten levels are already playable or visually accepted.
+Therefore the catalog is `FIX_READY` for Gate 0 review, not runtime use.

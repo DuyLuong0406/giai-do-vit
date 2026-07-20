@@ -15,8 +15,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
       "required": true,
-      "sha256": "65a02605dae811cd7a27705f4eb2333177108a96bc970a33ab2b7346bdc2617f",
-      "tokenEstimate": 9230
+      "sha256": "eb0cdfc93e94a2bffd3ee5f3d17c1e2469c7c9c7dd60a7ab1483342b38f0cb0f",
+      "tokenEstimate": 10605
     },
     {
       "path": ".agent-work/requests/stage1-base-contract-framework-learning-20260720.json",
@@ -43,9 +43,9 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Owning explanation of the pinned framework error gap and local compatibility pattern.",
       "required": true,
-      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb",
-      "tokenEstimate": 3053
+      "sha256": "845e8687f4e6750c772949271a8ff80a05bb14251c4087e69c64915818aab853",
+      "tokenEstimate": 1280
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.412Z"
+  "generatedAt": "2026-07-20T13:18:53.495Z"
 }

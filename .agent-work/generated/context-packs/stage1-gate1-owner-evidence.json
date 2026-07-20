@@ -14,36 +14,36 @@
       "path": "package.json",
       "purpose": "Actual supported project scripts; prevents documenting a nonexistent npm test command.",
       "required": true,
-      "sha256": "4c19fdf0bd3ffbe280faf92f8a82a4c8aa9ff2996739e428592a348f380bafc6",
-      "tokenEstimate": 317
+      "sha256": "75064b7ccaa947244769e107666e755498f762ce6123015e2f3a94cf50e1123d",
+      "tokenEstimate": 310
     },
     {
       "path": "docs/README.md",
       "purpose": "Current layered documentation reading map.",
       "required": true,
-      "sha256": "4025d5f167022eb356497cb7d8bb65b8326110b89303d3c1b9541fc4c53e8cfc",
-      "tokenEstimate": 973
+      "sha256": "09c4d9fa5a9060b4e2844cad7dce1fdfa3432bef14ecb706f2abc6c031994c96",
+      "tokenEstimate": 1250
     },
     {
       "path": "docs/project/KPI.md",
       "purpose": "Stage 1 measurable outcomes and non-goals.",
       "required": true,
-      "sha256": "c944a926cf407ade11a9bb7ff8b76bef10d40549d973aa5d9fad6a796133cd4c",
-      "tokenEstimate": 1133
+      "sha256": "5d131946c5a61cee4a4b915c87279c76cd6201915b8dbfd423efc3118e849fe5",
+      "tokenEstimate": 1654
     },
     {
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Project-owned Gate 1 decisions, verification and Review Guide draft.",
       "required": true,
-      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294",
-      "tokenEstimate": 2656
+      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
+      "tokenEstimate": 1871
     },
     {
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
       "required": true,
-      "sha256": "65a02605dae811cd7a27705f4eb2333177108a96bc970a33ab2b7346bdc2617f",
-      "tokenEstimate": 9230
+      "sha256": "eb0cdfc93e94a2bffd3ee5f3d17c1e2469c7c9c7dd60a7ab1483342b38f0cb0f",
+      "tokenEstimate": 10605
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.430Z"
+  "generatedAt": "2026-07-20T13:18:53.518Z"
 }

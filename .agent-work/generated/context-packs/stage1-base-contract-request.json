@@ -23,44 +23,44 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Gate 1 decisions and ordered delivery plan.",
       "required": true,
-      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294",
-      "tokenEstimate": 2656
+      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
+      "tokenEstimate": 1871
     },
     {
       "path": "docs/reference/base-layer/BEHAVIOR.md",
       "purpose": "Observed and inferred Base behavior.",
       "required": true,
-      "sha256": "b24b2c5944815e8d6cde646af656b5fa9c3d173e9a248d91929c5c7edee54309",
-      "tokenEstimate": 695
+      "sha256": "96b2918c7713b3fdf92da6e437614f75ba8511ec02d599b42ad06f5005ebaa5f",
+      "tokenEstimate": 731
     },
     {
       "path": "docs/reference/base-layer/MECHANICS.md",
       "purpose": "Reference mechanic algorithms and constrained edges.",
       "required": true,
-      "sha256": "849e24eaceb71f99482d96fa11f8d83f173e071191e0cebdb2f8ef774e7feb9f",
-      "tokenEstimate": 2925
+      "sha256": "50f8e38bb399cf708ffac96b7fdbd994cab10cd14722d128572161a7859e3ae2",
+      "tokenEstimate": 2931
     },
     {
       "path": "docs/reference/base-layer/BALANCING.md",
       "purpose": "Reference constants, layout mapping and timing values.",
       "required": true,
-      "sha256": "7c390db8791fc70180bf55de3dada4a4d7be3d7d38b7d7b15d425da78956ceed",
-      "tokenEstimate": 1450
+      "sha256": "b4fd71ffdb80be5ee9f8501b8c9087ab08bbf6c0b6fa6fcdbbfa1c3ba8d175f7",
+      "tokenEstimate": 1470
     },
     {
       "path": "docs/reference/base-layer/USER-FLOW.md",
       "purpose": "Base-owned input, failure, completion and exit flow.",
       "required": true,
-      "sha256": "fec79f8ca0b0fad634c242c237371053dbff4b193747152db721e901843cee7c",
-      "tokenEstimate": 716
+      "sha256": "aa92090c1854b073271f66dda422193e82a17816c7607da6a75e047b5cb2324b",
+      "tokenEstimate": 823
     },
     {
       "path": "docs/reference/GAMEPLAY.md",
       "purpose": "Reference gameplay summary and provenance links.",
       "required": true,
-      "sha256": "368783fdeba5cb2cba738bdf52ef01d5e0f59ed43f480145c0a13541ecc7d6e4",
-      "tokenEstimate": 602
+      "sha256": "e49658169807026519721202541f9f1713bbd8f1c2a27fb194fd54df8d00b669",
+      "tokenEstimate": 714
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.414Z"
+  "generatedAt": "2026-07-20T13:18:53.497Z"
 }

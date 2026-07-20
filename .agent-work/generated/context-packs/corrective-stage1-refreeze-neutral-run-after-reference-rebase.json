@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-refreeze-neutral-run-after-reference-rebase",
+  "ownerLayerId": "neutral-contracts",
+  "purpose": "Failure evidence for corrective task stage1-refreeze-neutral-run-after-reference-rebase.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1044,
+  "dependsOn": [],
+  "generatedAt": "2026-07-20T13:18:53.466Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Failure STAGE1-NEUTRAL-CATALOG-AUTHORITY-WITHDRAWN-20260720: The Neutral catalog and Base-run contract freeze the invalidated catalog identity and target-derived accounting semantics.",
+      "required": true,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
+    }
+  ]
+}

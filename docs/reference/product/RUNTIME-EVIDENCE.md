@@ -6,6 +6,8 @@ The supplied playable build was exercised in Google Chrome and now has a canonic
 
 Canonical evidence: [../evidence/runtime](../evidence/runtime/README.md). Normalized manifest: [capture-manifest.json](../evidence/runtime/capture-manifest.json).
 
+Authority boundary: only artifacts under `docs/reference/evidence/runtime/**` back `REF-RT`. `REF-RT-001..011` may serve as bounded original-build visual/game-feel references; `REF-RT-012` is console-only. The separately supplied `USER-PORTRAIT-*` PNGs are visual/QC-only evidence and never become runtime traces, config, exact geometry, or production assets.
+
 ## Provenance and integrity
 
 - Capture/export timestamp supplied by the source manifest: `2026-07-17T05:55:45.882Z`. No separate capture start/end timestamps exist.

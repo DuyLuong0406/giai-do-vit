@@ -1,212 +1,163 @@
-# Giai Do Vit - Active Stage 1 contract revalidation plan
+# Giai Do Vit - paused Stage 1 refreeze plan
 
-## Activation state
+## Current state
 
-**ACTIVE FOR CONTRACT REVALIDATION.** The developer approved replacement Gate 0
-against full commit `e5a2543e94b8f0280d21ae821a60a69c37292784`; the exact
-decision is recorded in
-[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). This plan now
-authorizes the ordered stable owners to revalidate their contracts. Gate 1,
-Stage 2 and runtime/gameplay implementation remain closed.
+**PAUSED.** Corrected Gate 0 is `READY_FOR_DEVELOPER_APPROVAL`, not approved.
+Gate 1, Stage 2 and runtime/gameplay implementation are closed. This is a work-
+control plan for what may happen after approval, not authorization to start any
+contract or implementation task.
 
-Historical Stage 1 proposal commit `203bda5` and its neutral/Base/Gearbox/
-progression artifacts are preserved as inputs only. The new ten-level catalog,
-target-first mechanics and finite selection domain invalidate their old frozen
-status. Existing stable owners must revalidate their own scopes; the project
-owner must not rewrite layer-owned output.
+The historical Stage 1 activation, Neutral/Base/Gearbox/progression artifacts,
+tests and receipts remain audit history. They consumed the withdrawn supplement
+baseline and are parked. They are neither current completion evidence nor an
+approved starting contract; every affected stable owner must revalidate its own
+scope after a new Gate 0 approval.
 
-## Active objective
+## Resume trigger
 
-Freeze a coherent config-driven boundary for exactly ten playable levels before
-any Cocos gameplay implementation. The expected end state is:
+Stage 1 may open only after all of these conditions are true:
 
-- one approved Base-owned packaged catalog/repository contract;
-- an immutable `LevelDefinition` snapshot and deterministic construction rule;
-- the smallest neutral cross-layer input/output capabilities required;
-- exactly two Gearbox phases selecting only unlocked, catalog-backed levels;
-- progression constrained to the finite ten-level catalog;
-- explicit defer/future-owner decisions for target-visible meta-features and
-  unsafe legacy values;
-- independent executable contract evidence and a developer-approved Gate 1.
+1. Reference receipt
+   `stage0-rebase-reference-after-supplement-withdrawal-20260720` remains
+   current and accepted by the orchestrator.
+2. QC receipt `stage0-rebase-qc-targets-to-current-evidence-20260720` remains
+   current, with production preflight still accurately reported.
+3. Base receipt `stage0-rebase-source-aligned-base-design-20260720` remains
+   current and its catalog validator/digest checks pass.
+4. Project scope, architecture, acceptance, KPI, corrective gate and Review
+   Guide agree on the same candidate identity and open gaps.
+5. Layered-doc, project-learning, link, coherence, catalog/digest, workspace and
+   diff checks pass.
+6. The developer explicitly approves the corrected Gate 0 candidate.
+7. The orchestrator records that decision, refreshes affected canonical context
+   packs and hydrates the selected stable owner.
 
-The current Gate 1 candidate scope is contract-only: exact catalog `0..9` plus
-Base, Neutral, Gearbox and `level-progression`. The project decision in
-[`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md)
-does not approve any runtime, Cocos scene or deferred feature.
+No document, worker receipt or validator substitutes for condition 6.
 
-## Mandatory owner order
+## Approved candidate facts that Stage 1 would consume
 
-### 1. Base/config contract
+Only after developer approval, owners may refreeze against:
 
-Stable owner: `base-layer-agent`.
+- config version `2.0.0-gate0-candidate-source-aligned`;
+- canonical digest
+  `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`;
+- ten exact complete boards `C1..C8,C3,C4`;
+- configured totals 132 plates / 498 holes / 166 triples and unique source
+  totals 8 layouts / 104 plates / 393 holes / 131 triples;
+- exact lookup and fail-closed missing/invalid/integrity behavior;
+- tap-only, higher-layer coverage, whole-board triples, derived target queue,
+  three three-slot boxes and five-slot tray behavior;
+- factual Base results, five Base audio cues and Post-owned win/lose/results/
+  `X2`/progression effects;
+- provisional 1,800-second hypothesis with no runtime countdown;
+- portrait/Vietnamese source-aligned presentation and the current bounded QC
+  authority/gaps.
 
-Required work:
+Approval would turn these design facts into the Stage 1 refreeze baseline. It
+would not prove runtime correctness, production-resource readiness, legal-play
+solvability or player-visible fidelity.
 
-- freeze the catalog repository interface, exact lookup and packaged-resource
-  boundary;
-- freeze immutable snapshot/digest behavior and typed pre-interaction errors;
-- preserve exact `{ levelIndex, randomSeed }` intent while validating the new
-  entry domain and config revision;
-- freeze the target-first rack, phases, rotation, locks, tutorial and timer
-  semantics from the approved catalog;
-- define a factual output sufficient for Post without reward/progression state;
-- preserve the per-phase complete-triple shuffle correction;
-- add a solver or legal replay obligation for every level/revision before Stage
-  2 activation.
+## Stable owner order after approval
 
-Exit evidence: current Base docs/contracts/tests/receipt with no source-repeat or
-`Customs1..8`-only assumption and no screenshot/runtime fallback.
+At most one task may be active for an owner. Use this dependency order:
 
-### 2. Neutral contracts, only if required
+### 1. Base contract refreeze
 
-Stable owner: `neutral-contracts-agent`.
+The Base owner refreezes the catalog-facing run boundary from the approved
+candidate, including exact lookup, immutable seed input intent, typed pre-
+interaction catalog failures, factual output, cancellation and deterministic
+trace obligations. It must reconcile or replace parked Base WIP rather than
+claiming it current.
 
-Required work:
+Expected evidence: Base-owned contract/docs, focused tests, exact candidate
+digest/resource identity checks, Review Guide and receipt. Runtime scenes and
+production gameplay remain unopened.
 
-- update the immutable RunInput/RunOutput/error/envelope shapes required by the
-  approved Base contract;
-- retain useful factual accounting and idempotency invariants from historical
-  Stage 1 where they remain valid;
-- remove assumptions tied to three source boxes, the five-slot source tray,
-  modulo layout repetition or failure `temporary-tray-full` when those no longer
-  describe the approved target;
-- export typed capability/event tokens only for actual cross-layer use.
+### 2. Neutral run-contract refreeze
 
-Exit evidence: focused tests reject invalid/under-accounted envelopes and prove
-that catalog configuration is neither input nor output.
+The Neutral owner consumes the approved candidate plus the current Base receipt
+and refreezes the shared input/output/error authority. There must be one neutral
+definition, no duplicate union invented by Base and no supplement-derived
+phase/timer/rack fields.
 
-### 3. Gearbox Preparation and Post
+Expected evidence: neutral contract, invariant/negative tests, Review Guide and
+receipt. Parked Neutral WIP remains blocked until this revalidation completes.
 
-Stable owner: `gearbox-agent`.
+### 3. Gearbox contract freeze
 
-Required work:
+The Gearbox owner consumes the refrozen Base and Neutral receipts. Preparation
+resolves/injects the approved level and seed; Post interprets factual output and
+owns optional result flow, first-clear `X2`, win/lose cues, save ordering and
+typed feature commands. Gearbox remains exactly Preparation and Post.
 
-- keep exactly two phases: Preparation and Post;
-- Preparation queries progression and catalog availability, then allows a run
-  only when the selected index is both unlocked and exactly configured;
-- define selection behavior for the finite domain `0..9`; never manufacture a
-  level from a high legacy frontier;
-- Post consumes only the new validated factual output, performs zero effects on
-  cancellation/error/invalid output, and invokes only approved typed retention
-  commands;
-- keep required command/save ordering and optional result presentation explicit.
+Expected evidence: two-phase flow/contracts, error/no-Post paths, idempotent
+effect policy, focused traces/tests, Review Guide and receipt. This is contract
+work only.
 
-Exit evidence: trace tests for configured/unconfigured selections, all terminal
-paths, idempotency and zero-effect invalid paths.
+### 4. Finite level-progression revalidation
 
-### 4. Ten-level progression and map boundary
+The level-progression owner consumes the approved catalog and current Neutral/
+Gearbox receipts. It must define a catalog-bounded playable view and campaign
+completion without manufacturing an absent level. Historical cursor/migration
+WIP is evidence to review, not current authority; undecided legacy values must
+remain fail-closed with zero effects until explicitly approved.
 
-Stable owner: `retention-level-progression-agent`.
+Expected evidence: private-state contract, finite boundary and final-clear
+tests, migration zero-effect tests, Review Guide and receipt. No economy,
+energy, shop, map, badge or reward wallet is implied.
 
-Required work:
+### 5. Independent cross-owner coherence review
 
-- reconcile versioned state and legacy migration with a catalog containing only
-  indices `0..9`;
-- expose only finite `highestPlayableUnlockedLevelIndex: 0..9` plus
-  `campaignStatus`; keep raw `progressionCursor` private;
-- preserve safe raw cursors such as `10`, `12`, `16` and `51` while projecting
-  public index `9` plus catalog completion;
-- specify first-clear, replay, final-level and high-frontier behavior;
-- keep save slot version `1`; no runtime/persisted v1 release exists from which
-  to invent a version-2 migration;
-- preserve no-radix `parseInt(value) || 0` safe compatibility and return typed
-  `legacy-policy-deferred` with zero state/storage/capability effects for
-  negative, unsafe or non-finite truthy parsed values;
-- keep `first-clear-handoff.ts` dormant and neither inject nor call it;
-- own only progression state; do not embed geometry, wallet, energy or shop
-  state;
-- update independent tests and presentation mock states for ten levels.
+After all four owner receipts exist, an independent audit must exercise the
+approved candidate identity across Base, Neutral, Gearbox and progression;
+verify error/result invariants; retain exact regressions; and route findings
+back to the same stable owner. Only a clean audit makes Gate 1 ready for
+developer review.
 
-Exit evidence: migration, idempotency, finite-bound and map-state tests plus a
-current receipt.
+## Gate 1 evidence target
 
-### 5. Target meta-feature decision
+Gate 1 remains closed until the project can present:
 
-Stable owner: `project-agent` for scope decision only, followed by one stable
-writer per approved feature.
+- one exact approved catalog identity across all owner contracts;
+- one neutral immutable run input/output/error authority;
+- independently runnable Base without retention;
+- exactly two Gearbox phases with zero Post effects on rejected/cancelled runs;
+- independently testable finite progression with private owned state;
+- focused owner tests and a cross-owner coherence suite;
+- current receipts and concise Review Guides;
+- a valid workspace with refreshed dependency packs;
+- explicit developer approval of Gate 1.
 
-The project-owned decision is now explicit deferral. Each concern retains a
-future owner and fidelity obligation, but none becomes an active Stage 1
-feature task:
+Gate 1 does not open Stage 2 by inference. The developer must approve it
+explicitly after review.
 
-| Concern | Future owner if opened | Recorded state |
-| --- | --- | --- |
-| `+50` reward, wallet and coin balance | Economy retention owner plus Gearbox Post | Deferred; no reward/economy behavior |
-| Energy/lives display and mutation | Energy retention owner | Deferred; no consume/recovery behavior |
-| Shop and purchase state | Shop retention owner | Deferred; no catalog/purchase behavior |
-| `Epic!`/emoji/rays result mechanics | Gearbox Post presentation owner | Deferred; no result behavior |
-| Map nodes, locks and `PLAY` | Progression query, Preparation and map presentation | Deferred; no map/navigation behavior |
-| Hard badge | Authored progression metadata plus presentation | Deferred; no inferred difficulty behavior |
-| First-clear handoff | Neutral, progression and Gearbox integration owners | Dormant provenance; not injected/called |
-| Unsafe legacy `C_Screw` product mapping | Future project decision plus progression/persistence owner | Deferred fail-closed; no normalization/write/delete/ready capability |
+## Work forbidden while paused
 
-A screenshot is not a feature contract. No owner may infer grant amount,
-spending rules, recovery timers, price catalog or persistence behavior without
-approved evidence. Opening conditions are defined in the meta-decision document
-and require an owned contract plus player-visible resource/QC preflight where
-applicable.
+- editing or completing parked Stage 1 contracts;
+- auditing historical Stage 1 implementation as if it were current;
+- implementing Cocos scenes, runtime Base, resource imports or production Lab;
+- creating solver results, playtest data or Chrome evidence without the later
+  owning task;
+- restoring supplement-only landscape, drag/rotation, phase, timer, lock,
+  rack, copy, badge, `Epic!`, `+50`, map, energy or shop behavior;
+- adding result, reward, route or progression fields to Base;
+- creating a framework request or editing `D:\cocos-framework` without a new
+  evidence-backed gap and explicit developer authority.
 
-## Stage 1 task controls
+## Current plan acceptance
 
-With replacement Gate 0 approval recorded, the orchestrator must:
+| ID | Result |
+| --- | --- |
+| `PRJ-S1-SCOPE-001` | PASS - post-approval contract-only scope is explicit. |
+| `PRJ-S1-ARCH-001` | PASS - stable owner order and layer boundaries are explicit. |
+| `PRJ-S1-ACCEPT-001` | PASS - Gate 1 evidence and approval boundary are explicit. |
+| `PRJ-S1-PLAN-001` | PASS - Stage 1 remains paused and activation prerequisites are exact. |
 
-1. preserve this approval evidence and activate one task for the Base/config
-   owner as the first contract-revalidation writer;
-2. generate and hydrate current context packs for that stable owner;
-3. keep one writer per layer and route cross-layer changes through requests;
-4. preserve/invalidate historical tasks rather than rewriting receipts;
-5. activate downstream owners only after their declared dependencies complete;
-6. mark prior Gearbox/progression artifacts for revalidation until current
-   receipts exist;
-7. have the independent quality owner prepare targets/resources before any
-   later player-visible task, while Stage 1 itself remains contract-only;
-8. run an independent coherence audit before presenting Gate 1.
+These results validate this pause/refreeze plan only. No Stage 1 contract is
+accepted or active.
 
-## Stage 1 acceptance requirements
+## Next decision
 
-- All ten exact catalog entries are addressable by the frozen contracts.
-- Missing/unconfigured selections fail before Base interaction.
-- No modulo, generated/default level or external/runtime docs dependency exists.
-- Deterministic config resolution and factual result boundaries are executable.
-- Progression public view is finite/catalog-aware while its version-1 raw cursor
-  remains private compatibility state.
-- Final first clear creates catalog completion, never a playable index `10`.
-- Unsafe legacy input fails closed with zero state, storage or capability side
-  effects; safe nonnegative raw values remain preserved.
-- Economy, energy, shop, badges, result/map presentation and first-clear
-  handoff remain explicitly deferred with no placeholder behavior.
-- Base remains executable without Gearbox or retention.
-- Every retention feature remains executable with a mock Base capability.
-- Gearbox has exactly Preparation and Post.
-- Focused tests, example, layered-doc, workspace and project-learning validation
-  are green.
-- A concise current Completion Review Guide and explicit developer Gate 1
-  approval exist before Stage 2.
-
-## Planned verification
-
-Run from the game Git root, never from an adjacent framework checkout:
-
-```powershell
-node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
-node tools\run-typescript.mjs --test test\retention\level-progression\stage1\finite-progression-contract.test.ts
-node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
-node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
-node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
-node tools\agent-workspace.mjs validate --project . --full --json
-node tools\project-framework-learning.mjs validate --project . --checkpoint stage1-meta-feature-deferrals-20260720
-node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrective-20260720
-node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrective-approved-20260720
-```
-
-Expected focused results are the current finite progression, finite Gearbox and
-Neutral contract suites passing with no failure; layered docs and both learning
-checkpoints pass; full workspace is valid with only active-output repin warnings
-while this task remains active. Owner-specific final tests, `npm.cmd run example`
-and independent coherence audit still belong to complete Gate 1 evidence.
-
-## Next unopened gate
-
-The next unopened gate is Gate 1. Stage 1 is active only for current contract
-revalidation and decision/defer records. Stage 2 and runtime implementation
-remain unopened until Gate 1 is explicitly approved.
+The next decision is **developer approval or rejection of corrected Gate 0**.
+Only an approval can trigger the Base -> Neutral -> Gearbox -> progression
+refreeze sequence above.

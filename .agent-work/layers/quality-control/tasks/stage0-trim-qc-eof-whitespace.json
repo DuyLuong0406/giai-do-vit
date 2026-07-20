@@ -27,7 +27,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     ".agent-work/layers/quality-control/receipts/stage0-trim-qc-eof-whitespace-20260720.json",
     "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",

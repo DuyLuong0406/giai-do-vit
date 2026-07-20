@@ -23,51 +23,51 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Gate 1 decisions and ordered delivery plan.",
       "required": true,
-      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294",
-      "tokenEstimate": 2656
+      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
+      "tokenEstimate": 1871
     },
     {
       "path": "docs/reference/META.md",
       "purpose": "Reference persistence, replay and unlock evidence.",
       "required": true,
-      "sha256": "2b4bd6de2f7f0335cc0c7925bcd946134e33f4bc6bfd01cffce299f088f918fe",
-      "tokenEstimate": 400
+      "sha256": "c6522a9a7bc77ed675f08495e597da65aca9099d0b0224c51e14fb55da8f8ed4",
+      "tokenEstimate": 482
     },
     {
       "path": "docs/reference/retention/level-progression/BEHAVIOR.md",
       "purpose": "Reference progression state and command behavior.",
       "required": true,
-      "sha256": "fd86874d9b746832bbd99c08351334cdb2c617f1c1970573947f648569bbbdb7",
-      "tokenEstimate": 637
+      "sha256": "a8d9e1798325fe2098b2dffe41c0d3da0b647ca4b8f34356065facb13b94872b",
+      "tokenEstimate": 720
     },
     {
       "path": "docs/reference/retention/level-progression/BALANCING.md",
       "purpose": "Reference bounds, constants and no-clamp evidence.",
       "required": true,
-      "sha256": "81c2c4180977f06a24d514f94b377da90cde11f7c43ef7809fa62f758f44456b",
-      "tokenEstimate": 293
+      "sha256": "6608ecdcdd9ed551068530e86b624c57d369ead251f67bb3c1fbaf367ef4c1d7",
+      "tokenEstimate": 336
     },
     {
       "path": "docs/reference/retention/level-progression/USER-FLOW.md",
       "purpose": "Reference first-clear, replay and selector routes.",
       "required": true,
-      "sha256": "e7e1a37d4c65c6749e4a8bd43538237e68286dcbf567039b35d86f65f52eab53",
-      "tokenEstimate": 303
+      "sha256": "bfba8b8617dffadb6e4c791204e7e8f4871b32c8e56495e37fc529394f0d0254",
+      "tokenEstimate": 363
     },
     {
       "path": "assets/game-kit/src/core/FeatureState.ts",
       "purpose": "Pinned private-state atomic-update primitive for future implementation constraints.",
       "required": true,
-      "sha256": "6f8842ba7c384fbd510c00ee859895c7a2157970240f66706adcd2dd8c619d6a",
-      "tokenEstimate": 583
+      "sha256": "9e8083b78784b8e733a6ff5e6c444272fb617d8e359d025e9978661b374bdf94",
+      "tokenEstimate": 564
     },
     {
       "path": "assets/game-kit/src/core/SaveCoordinator.ts",
       "purpose": "Pinned typed save-slot and migration boundary.",
       "required": true,
-      "sha256": "657589de8406b579e41409f009ec89161e2b20042e8b988220f2bdac8c17d889",
-      "tokenEstimate": 1156
+      "sha256": "e4031aa4687866170e8eeb18ff5f82fbe65e689f0ddd6ad57108b8c3d5142253",
+      "tokenEstimate": 1119
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.435Z"
+  "generatedAt": "2026-07-20T13:18:53.522Z"
 }

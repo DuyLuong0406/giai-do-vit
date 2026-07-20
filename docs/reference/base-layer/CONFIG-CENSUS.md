@@ -7,8 +7,9 @@ This document answers “what is configurable in the supplied reference?” with
 - package paths, sizes, and hashes are **exact package metadata**;
 - serialized fields, constants, formulas, and call paths recovered from the build are **inferred compiled-build static evidence**;
 - Chrome captures are **observed runtime evidence**;
-- the 2026-07-20 brief and screenshots are **developer-supplied intended design**;
-- the ten-level/~30-minute catalog is a **deliberate project-owned change pending replacement Gate 0 approval**.
+- direct developer intent is **approximately** ten explicit config-loaded levels and approximately thirty minutes of first-clear play;
+- eleven 2026-07-20 portrait PNGs are **visual-reference / reference-and-QC-only** evidence, not source configuration;
+- no exact project catalog, layout mapping, timing table, mechanic extension, or config digest is approved by this census.
 
 The machine-readable companion is [source-config-census.json](source-config-census.json). Exact authored layouts are indexed by [source-layout-census.json](source-layout-census.json), with one full transform/instance record per layout under [source-layouts](source-layouts).
 
@@ -16,13 +17,13 @@ The machine-readable companion is [source-config-census.json](source-config-cens
 
 | Priority | Surface | What it controls | Source authority | Porting disposition |
 | ---: | --- | --- | --- | --- |
-| 1 | Project-owned level catalog (future Cocos project) | Immutable `levelIndex -> LevelDefinition` resolution | deliberate project-owned change | Canonical level input. Must be validated before a run begins. |
+| 1 | Project-owned level catalog (future Cocos project) | Immutable level identity -> validated run-definition resolution | direct config-only intent; exact catalog pending | Canonical level input once separately approved. Must be validated before a run begins. |
 | 2 | Cocos settings and boot options | platform, scene, orientation, design resolution, 60 FPS, collision groups | inferred compiled-build static | Port semantics intentionally; do not copy Cocos 2 generated boot code. |
 | 3 | Bundle metadata and serialized packs | asset UUID/index mapping, scene/prefab composition, transforms, editor references | inferred compiled-build static | Extraction evidence and asset map. |
 | 4 | Compiled gameplay constants/formulas | capacities, colors, movement, progress, fail/pass, layout repeat rule | inferred compiled-build static | Normalize into typed project config only where design requires authoring. |
 | 5 | Runtime state | reservations, occupied slots, remaining counts, physics state, elapsed animation | ephemeral runtime output/state | Never save as authored level config. |
 | 6 | Local progression | highest unlocked level under `C_Screw` | observed plus compiled static | Retention-owned state; never level geometry. |
-| 7 | Target screenshots | visual checkpoints | developer-supplied intended design | QC targets only; never parsed or copied as level definitions. |
+| 7 | `USER-PORTRAIT-001..011` | partial visual checkpoints for labeled levels 3–5 | visual-reference; reference-and-QC-only | Compare only recorded visible claims; never parse/copy as level definitions, geometry, mechanics, or assets. |
 
 Run output has no precedence in level construction. A run returns facts such as pass/fail/cancel, level ID, progress, and move statistics; it must not contain or select the next level definition.
 
@@ -55,17 +56,17 @@ The census is complete by disposition: every package file is in [file-census.jso
 
 ## What is not source configuration
 
-The supplied build has no authored countdown, coin wallet, drag-to-rotate input, lock/key object, two-step sublevel state, seven-slot fail tray, map nodes, energy, shop, hard-level tag, `Epic!` emoji result, or `+50` coin grant. Those appear only in the 2026-07-20 visual targets. They are intended-design candidates and conflicts, not facts recoverable from the compiled source baseline.
+Rendered images, runtime captures, result screens, inferred transitions, and previous `RunOutput` are not level input. The withdrawn supplement and every config/mechanic interpretation derived only from it have no current authority. The portrait set adds visible comparison states only; it does not add authored geometry, interaction rules, progression transactions, or production media.
 
-The build's `C_Customs._timer = 1` is the plate-maintenance polling interval. It is not a player countdown. The only authored frame-rate value found is **60 FPS**; there is no authored `setFrameRate(30)` in either immutable package.
+The build's `C_Customs._timer = 1` is the plate-maintenance polling interval. It is not evidence for a player countdown. The only authored frame-rate value found is **60 FPS**; there is no authored `setFrameRate(30)` in the immutable build.
 
 ## Acceptance: `REF-CONFIG-001`
 
 Pass when all of the following remain true:
 
 1. [source-config-census.json](source-config-census.json) parses and its source hashes match the immutable package.
-2. Build, bundle, gameplay, level, progression, presentation, media, runtime-only, target-only, and excluded/vendor surfaces all have an explicit disposition.
+2. Build, bundle, gameplay, level, progression, presentation, media, runtime-only, portrait-evidence, and excluded/vendor surfaces all have an explicit disposition.
 3. The project level catalog is the only authority allowed to construct a run; screenshots and run output are explicitly non-authoritative.
 4. The 60 FPS source value is preserved as evidence and no unsupported 30 FPS setting is claimed.
 
-Status: **PASS — corrected Stage 0 reference evidence; project-owned ten-level config still requires replacement Gate 0 approval.**
+Status: **PASS — corrected Stage 0 source census.** The approximate product scope and config-only loading intent are recorded, while exact project catalog authoring/approval remains downstream.

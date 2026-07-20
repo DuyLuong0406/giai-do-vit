@@ -12,7 +12,7 @@
   "runtimeSelection": {
     "directIndices": "levelIndex 0..7 -> Customs1..Customs8",
     "repeatedIndices": "levelIndex > 7 -> customsList[levelIndex % (customsList.length - 1) + 1]",
-    "consequence": "Customs1 never repeats; Customs2..Customs8 repeat in a seven-layout cycle.",
+    "consequence": "Because customsList is zero-based, displayed levels 9..15 map to Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2; that order repeats and Customs1 never repeats.",
     "anchor": "index.5c69d.js@sha256:3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907::C_GameScrew.initCustoms"
   },
   "authoredLayoutCount": 8,

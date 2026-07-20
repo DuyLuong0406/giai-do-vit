@@ -13,21 +13,15 @@
 
 No contradiction between declared rights and requested reuse was identified.
 
-## Reopened Stage 0 conflicts — 2026-07-20
+## Corrected current conflicts — 2026-07-20
 
-The supplemental brief/images are **developer-supplied intended design**. They do not retroactively change facts extracted from the original immutable compiled build.
+The former supplement was withdrawn. Its package identity, fifteen screenshots, hashes, coverage aliases, and any mechanic or UI interpretation derived only from it are not current evidence. The old `REF-CONFLICT-001` acceptance is superseded. Historical IDs `REF-CON-010..017` are invalidated records only; their former detailed claims are intentionally absent from the current decision table.
 
-| ID | Original package evidence | Supplemental target/brief | Resolution/status |
+| ID | Evidence A | Evidence B | Resolution/status |
 | --- | --- | --- | --- |
-| `REF-CON-009` | Eight authored `Customs1..8` layouts; displayed levels above 8 repeat `Customs2..8`. | Ten authored/configured levels requested. | Deliberate project-owned expansion. Require ten explicit catalog entries; levels 9/10 are not present in source evidence. |
-| `REF-CON-010` | Level 1 is 4 plates/15 holes. | Target 01 shows one wooden plate/three screws. | Incompatible board baselines. Replacement Gate 0 must select source, target, or an explicitly documented hybrid. |
-| `REF-CON-011` | No run countdown or drag-rotation input; all 104 source plate instances have 0° Z rotation. | Targets show `04:xx`, `Drag to rotate`, and changed assembly orientation. | New mechanics/config, not recovered source settings. `_timer=1` is only a plate-maintenance poll. |
-| `REF-CON-012` | Three 3-slot color boxes plus one 5-slot temporary tray. | Targets show a seven-socket rack and two lock icons. | Do not equate visual sockets with source gameplay slots. Capacity/role/unlock behavior requires typed project config. |
-| `REF-CON-013` | One prefab/run per source level; no phase list. | Targets 05/06 and 10/11 show two-step states. | New ordered phase model and transition rule are required if approved. Pixels cannot define either phase. |
-| `REF-CON-014` | No lock/key object/class/config. | Targets 08/10 show numbered lock boxes. | New obstacle mechanic, data schema, solver validation, and acceptance cases are required. |
-| `REF-CON-015` | First-clear X2 external handoff; no core wallet/coin balance. | Result/HUD targets show +50 and accumulated coins. | New retention/economy policy. Base output remains factual and cannot grant/mutate currency. |
-| `REF-CON-016` | Scalar highest-unlocked selector with arrows; no map/energy/shop/hard tag. | Target 15 shows map nodes 6–9, energy, shop, start nav, hard level 7. | New independent retention/presentation scope; never a Base level-layout field. |
-| `REF-CON-017` | Source result panels/copy use supplied art and first-clear/replay distinction. | Targets use `Epic!` plus different emoji reactions. | New Gearbox Post presentation; resolve supplied-art reuse expectations before production. |
-| `REF-CON-018` | Source boot target is 60 FPS. | An independent audit briefly reported 30 FPS without an authored anchor. | Keep 60 FPS. Whole-package search finds `main.80791.js:91 frameRate: 60` and no authored `setFrameRate(30)`. |
+| `REF-CON-009` | The immutable build has eight authored `Customs1..8` layouts; after displayed level 8, levels 9–15 map to `Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2`, then repeat. | Direct developer intent is approximately ten explicit config-loaded levels and approximately thirty minutes of first-clear play. | Keep both with different provenance. The exact project catalog count, IDs, ordering, geometry, reuse, per-level timing, and terminal progression behavior remain unapproved. No missing entry may be synthesized from an image or run output. |
+| `REF-CON-018` | The immutable boot script sets 60 FPS. | A former audit asserted 30 FPS without an authored anchor. | Keep 60 FPS as compiled-build static evidence. Effective runtime FPS and Cocos acceptance tolerances remain unmeasured. |
+| `REF-CON-019` | Source/runtime evidence defines the original build's levels 1–2 flow and eight serialized layouts. | `USER-PORTRAIT-*` visibly labels partial selector/gameplay/result samples as levels 3–5. | Treat the images as bounded visual checkpoints only. They do not approve mapping to a source layout or future project catalog, nor complete geometry/mechanics for those labels. |
+| `REF-CON-020` | Original runtime captures use a recorded 720×1280 DPR1 viewport. | The eleven portrait PNGs vary from 616–620 px wide and 905–951 px high; one includes browser chrome and other frames clip/obscure the board. | Do not infer a second design resolution. QC must record per-checkpoint crop/scale/viewport normalization before comparison; no image may become config or an asset. |
 
-Acceptance `REF-CONFLICT-001`: **PASS** — every material source/target contradiction is named, no screenshot-only claim is promoted to source fact, and ownership/decision routes are explicit. The conflicts themselves remain replacement Gate 0 decisions rather than silently resolved implementation choices.
+Acceptance `REF-CONFLICT-WITHDRAW-001`: **PASS for authority hygiene** — withdrawn material is removed from current authority, surviving source/runtime facts are retained, portrait claims are bounded, and unresolved product decisions remain explicit. This does not approve an exact project level catalog or open Stage 1.

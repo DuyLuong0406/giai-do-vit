@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-rebase-reference-after-supplement-withdrawal-20260720-receipt",
+  "targetTaskId": "stage0-rebase-reference-after-supplement-withdrawal",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "producedAt": "2026-07-20T11:12:07.0661403Z",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "REF-WITHDRAW-001",
+    "REF-RUNTIME-QC-001",
+    "REF-NEW-TARGET-001",
+    "REF-SOURCE-RETAIN-001",
+    "REF-USER-INTENT-001",
+    "REF-COVERAGE-GAP-001",
+    "REF-CONFLICT-WITHDRAW-001",
+    "REF-DOWNSTREAM-001",
+    "REF-CONFIG-001",
+    "REF-ELEMENT-001",
+    "REF-LEVEL-001",
+    "REF-INTAKE-001",
+    "REF-ANALYSIS-001",
+    "REF-COVERAGE-001",
+    "REF-FLOW-001",
+    "REF-ASSET-001"
+  ],
+  "changes": {
+    "updatedPaths": [
+      "docs/reference/SOURCES.md",
+      "docs/reference/GAMEPLAY.md",
+      "docs/reference/UI-FLOW.md",
+      "docs/reference/META.md",
+      "docs/reference/INTAKE.md",
+      "docs/reference/REFERENCE-ANALYSIS.md",
+      "docs/reference/CONFLICTS.md",
+      "docs/reference/PORTING.md",
+      "docs/reference/REVIEW-GUIDE.md",
+      "docs/reference/base-layer/ASSET-AUDIT.md",
+      "docs/reference/base-layer/BALANCING.md",
+      "docs/reference/base-layer/BEHAVIOR.md",
+      "docs/reference/base-layer/CONFIG-CENSUS.md",
+      "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+      "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+      "docs/reference/base-layer/MECHANICS.md",
+      "docs/reference/base-layer/USER-FLOW.md",
+      "docs/reference/base-layer/VISUAL-AUDIT.md",
+      "docs/reference/base-layer/source-config-census.json",
+      "docs/reference/base-layer/source-layout-census.json",
+      "docs/reference/gearbox/PREPARATION.md",
+      "docs/reference/gearbox/POST.md",
+      "docs/reference/product/GAME-FLOW.md",
+      "docs/reference/product/RUNTIME-CHECKPOINTS.md",
+      "docs/reference/product/RUNTIME-EVIDENCE.md",
+      "docs/reference/product/VISUAL-DIRECTION.md",
+      "docs/reference/retention/README.md",
+      "docs/reference/retention/level-progression/ASSET-AUDIT.md",
+      "docs/reference/retention/level-progression/BALANCING.md",
+      "docs/reference/retention/level-progression/BEHAVIOR.md",
+      "docs/reference/retention/level-progression/USER-FLOW.md",
+      "docs/reference/retention/level-progression/VISUAL-AUDIT.md"
+    ],
+    "createdPaths": [
+      "docs/reference/evidence/user-portrait-targets-20260720/README.md",
+      "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+      ".agent-work/layers/reference/receipts/stage0-rebase-reference-after-supplement-withdrawal-20260720.json"
+    ],
+    "deletedPaths": [
+      "docs/reference/evidence/targets-20260720/README.md",
+      "docs/reference/evidence/targets-20260720/manifest.json"
+    ],
+    "evidenceInspectedWithoutModification": [
+      "inputs/game-reference/**",
+      "docs/reference/evidence/runtime/**",
+      "docs/reference/evidence/user-portrait-targets-20260720/01-level-03-selector.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/02-level-03-gameplay-00.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/03-level-03-gameplay-31.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/04-level-03-gameplay-84-browser.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/05-level-03-first-clear-result.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/06-level-04-selector.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/07-level-04-gameplay-00.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/08-level-04-gameplay-68.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/09-level-04-first-clear-result-confetti.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/10-level-05-selector.png",
+      "docs/reference/evidence/user-portrait-targets-20260720/11-level-05-first-clear-result.png"
+    ]
+  },
+  "outputHashes": [
+    { "path": "docs/reference/SOURCES.md", "sha256": "fbcd482c3e337ab52a2ee39d55906bc108a56a1a039a92f5b5b8e57cbda4ff8d" },
+    { "path": "docs/reference/INTAKE.md", "sha256": "4b05e80b2acff9921b7e5714e9d3dad0e09f200093e78272f7445febcdd51b17" },
+    { "path": "docs/reference/REFERENCE-ANALYSIS.md", "sha256": "fe3b2d8a0dcae37494ba77141f4827ab5e8840ffab68419bda9694f9a54d7e49" },
+    { "path": "docs/reference/CONFLICTS.md", "sha256": "303e275a9515e4a3156ae15658dcfa77a89386d33ed4e5fa57e8ea43d7fd47e4" },
+    { "path": "docs/reference/REVIEW-GUIDE.md", "sha256": "57e7ef536206ff81bc30a441ec6e47c2d9a49135a7c78584cea830debcfd9c20" },
+    { "path": "docs/reference/base-layer/LEVEL-EVIDENCE.md", "sha256": "801e79acdb9678add063dea32ed7e504243020990fb8dc25f41a11ce0d760ec5" },
+    { "path": "docs/reference/base-layer/source-config-census.json", "sha256": "85c1a6387d1c0a6b9f4643bc939b07d686ff97412f74a86db92a39e779a59739" },
+    { "path": "docs/reference/base-layer/source-layout-census.json", "sha256": "a2ebf52a6a7c1162162156bbe13da277da4dfb45e53370ba58880ae6fa58a484" },
+    { "path": "docs/reference/base-layer/ASSET-AUDIT.md", "sha256": "810b26357ab8d84620cd1ad65f9042469fef7e116e0dfc22e4483063e428d94c" },
+    { "path": "docs/reference/base-layer/VISUAL-AUDIT.md", "sha256": "ea6a84a904248133f60ac07fe5e1ef177960f717bf9c048d66ed26f511350e38" },
+    { "path": "docs/reference/product/RUNTIME-CHECKPOINTS.md", "sha256": "03d94ed5d7f08a10570555ee54bab21398ebba42bb2842cf16ee881a81b39957" },
+    { "path": "docs/reference/evidence/user-portrait-targets-20260720/README.md", "sha256": "4cf5f4b4bef83539f26d3006e234eec2286df3108dfa09fbc1cad6e7e86f8656" },
+    { "path": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json", "sha256": "d3d4a81f3d5e2d06d352e6781c49e7ce7375a4ccbeb63b6276fd5383dce14240" }
+  ],
+  "normalizedFindings": {
+    "withdrawnRawSupplementPresent": false,
+    "withdrawnDerivedTargetDirectoryPresent": false,
+    "sourceAuthoredLayoutCount": 8,
+    "sourcePlateInstanceCount": 104,
+    "sourceHoleCount": 393,
+    "sourceLayoutRepeatFormula": "curIndex > 7 ? curIndex % 7 + 1 : curIndex (zero-based customsList index)",
+    "sourceDisplayedLevels9Through15": ["Customs3", "Customs4", "Customs5", "Customs6", "Customs7", "Customs8", "Customs2"],
+    "sourceFrameRate": 60,
+    "runtimeBuildTreeSha256": "4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3",
+    "runtimeViewport": { "width": 720, "height": 1280, "devicePixelRatio": 1, "orientation": "portrait" },
+    "runtimePlayerVisibleIds": "REF-RT-001..011",
+    "runtimeConsoleOnlyId": "REF-RT-012",
+    "portraitArtifactCount": 11,
+    "portraitUniqueHashCount": 11,
+    "portraitAuthority": "visual-reference",
+    "portraitUsage": "reference-and-qc-only",
+    "portraitCoverage": "partial selectors/gameplay/results for levels 3-5; no level-5 gameplay; one browser-chrome image; clipping/occlusion present",
+    "directProductIntent": "approximately ten explicit config-loaded levels and approximately thirty minutes of first-clear play",
+    "notApproved": "exact catalog/count/IDs/hash, per-level timing, geometry mapping, mechanics, terminal progression, or image-derived config/assets"
+  },
+  "verification": [
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference --json",
+      "exitCode": 0,
+      "result": "status=valid-with-gaps; errors=0; warnings=0; declared original-package gaps only."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "reference-tree-v1 reproduction from docs/reference/product/EXTRACTION-NOTES.md",
+      "exitCode": 0,
+      "result": "package=102/f50e0a1d3faca4e6417400bbbd147b58d3518ca09476a2689d8507f2378dff90; build=83/4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3; art=76/6bca6c682302f78092525968703b23be178a5eaf927a0398726c9ce29739d6d7."
+    },
+    {
+      "command": "PowerShell raw source hash and normalized layout audit",
+      "exitCode": 0,
+      "result": "Entry/main bundle/pack/config/settings/boot hashes matched; 8/8 layout detail hashes matched; totals=104 plates/393 holes."
+    },
+    {
+      "command": "PowerShell runtime source-artifact-inventory reconciliation",
+      "exitCode": 0,
+      "result": "66/66 inventory entries matched bytes/hash/signature; 64 source JPEG records; 62 canonical JPEGs=54 full viewport+8 crops; build hash matched."
+    },
+    {
+      "command": "PowerShell portrait manifest/intake byte-dimension-SHA audit",
+      "exitCode": 0,
+      "result": "11/11 bytes, dimensions, hashes, and intake records matched; 11 unique SHA-256; all images visually inspected at original detail."
+    },
+    {
+      "command": "PowerShell Markdown local-link audit",
+      "exitCode": 0,
+      "result": "broken links=0."
+    },
+    {
+      "command": "retired authority/feature/landscape coherence scans",
+      "exitCode": 0,
+      "result": "retired live IDs/aliases=0; withdrawn-only feature terms=0; landscape/960x540=0; remaining old-path/record references are explicit historical/absence checks only."
+    },
+    {
+      "command": "git diff --exit-code -- inputs\\game-reference docs\\reference\\evidence\\runtime",
+      "exitCode": 0,
+      "result": "immutable original input and runtime evidence unchanged."
+    },
+    {
+      "command": "git diff --check -- docs/reference .agent-work/layers/reference",
+      "exitCode": 0,
+      "result": "no whitespace errors; Git emitted only existing LF-to-CRLF notices."
+    }
+  ],
+  "diagnosticNotes": [
+    "An initial composite portrait-to-intake check used PowerShell .Count on a scalar PSCustomObject and incorrectly marked only IntakeMatch false while bytes/dimensions/hashes were already true. Wrapping the lookup in @() corrected the checker; the rerun passed 11/11 with no artifact mismatch."
+  ],
+  "reviewGuide": {
+    "path": "docs/reference/REVIEW-GUIDE.md",
+    "objective": "Review current Reference authority after supplement withdrawal without reopening retired evidence.",
+    "expectedEndState": "Original source/runtime facts retained; portrait targets bounded; approximate product intent recorded; exact project/downstream decisions remain pending.",
+    "nextUnopenedGate": "Corrected developer Gate 0 approval; Stage 1 remains closed."
+  },
+  "deletion": {
+    "removed": "docs/reference/evidence/targets-20260720 (two derived text files plus empty directory)",
+    "rawInputRemoved": false,
+    "recoverability": "The two tracked derived files remain recoverable from Git history until repository history is rewritten; no raw provider evidence was deleted."
+  },
+  "taskLifecycle": {
+    "taskCompletedByWorker": false,
+    "commitCreatedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stage1OpenedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalToolsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false
+  }
+}

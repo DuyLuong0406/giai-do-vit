@@ -1,22 +1,41 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "catalogId": "giai-do-vit.base-levels",
-  "configVersion": "1.0.1-gate0-approved",
-  "status": "replacement-gate-0-approved",
+  "configVersion": "2.0.0-gate0-candidate-source-aligned",
+  "status": "candidate-awaiting-gate0-approval",
+  "runtimeApproved": false,
+  "catalogDigest": {
+    "algorithm": "sha256-canonical-json-without-catalogDigest-v1",
+    "value": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52"
+  },
   "authorityPolicy": {
     "levelDataSource": "validated-project-catalog-only",
     "lookup": "exact-level-index",
-    "missingEntry": "hard-fail-before-interaction",
-    "invalidEntry": "hard-fail-before-interaction",
+    "missingEntry": "typed-failure-before-interaction",
+    "invalidEntry": "typed-failure-before-interaction",
     "forbiddenSources": [
-      "screenshot-pixels",
+      "screenshot",
       "ocr",
-      "scene-capture",
+      "captured-scene",
       "previous-run-output",
-      "implicit-modulo-repeat",
-      "generated-missing-level"
+      "source-runtime-repeat-formula",
+      "generated-default"
     ],
-    "qcTargetsAreMetadataOnly": true
+    "productionSeedPolicy": "generate-random-seed-outside-base-then-inject-run-input",
+    "externalQualityMappingIsRuntimeData": false
+  },
+  "sourceSummary": {
+    "uniqueAuthoredLayoutCount": 8,
+    "uniqueAuthoredPlateCount": 104,
+    "uniqueAuthoredHoleCount": 393,
+    "uniqueAuthoredTripleCount": 131
+  },
+  "configuredSummary": {
+    "explicitLevelCount": 10,
+    "boardCount": 10,
+    "configuredPlateCount": 132,
+    "configuredHoleCount": 498,
+    "configuredTripleCount": 166
   },
   "registries": {
     "sourceLayouts": [
@@ -27,7 +46,8 @@
         "sha256": "d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea",
         "layerCount": 1,
         "plateCount": 4,
-        "holeCount": 15
+        "holeCount": 15,
+        "tripleCount": 5
       },
       {
         "id": "Customs2",
@@ -36,7 +56,8 @@
         "sha256": "5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39",
         "layerCount": 3,
         "plateCount": 6,
-        "holeCount": 24
+        "holeCount": 24,
+        "tripleCount": 8
       },
       {
         "id": "Customs3",
@@ -45,7 +66,8 @@
         "sha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80",
         "layerCount": 8,
         "plateCount": 15,
-        "holeCount": 57
+        "holeCount": 57,
+        "tripleCount": 19
       },
       {
         "id": "Customs4",
@@ -54,7 +76,8 @@
         "sha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd",
         "layerCount": 4,
         "plateCount": 13,
-        "holeCount": 48
+        "holeCount": 48,
+        "tripleCount": 16
       },
       {
         "id": "Customs5",
@@ -63,7 +86,8 @@
         "sha256": "b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078",
         "layerCount": 4,
         "plateCount": 11,
-        "holeCount": 39
+        "holeCount": 39,
+        "tripleCount": 13
       },
       {
         "id": "Customs6",
@@ -72,7 +96,8 @@
         "sha256": "f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526",
         "layerCount": 4,
         "plateCount": 13,
-        "holeCount": 48
+        "holeCount": 48,
+        "tripleCount": 16
       },
       {
         "id": "Customs7",
@@ -81,7 +106,8 @@
         "sha256": "ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434",
         "layerCount": 6,
         "plateCount": 18,
-        "holeCount": 69
+        "holeCount": 69,
+        "tripleCount": 23
       },
       {
         "id": "Customs8",
@@ -90,72 +116,8 @@
         "sha256": "de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483",
         "layerCount": 8,
         "plateCount": 24,
-        "holeCount": 93
-      }
-    ],
-    "plateArchetypes": [
-      {
-        "id": "plate-3h-a",
-        "sourceAssetIndex": 63,
-        "sourcePrefabUuid": "b4Bp8tLORLTofQnG0nO+J8",
-        "runtimePrefabAssetId": "prefab.plate-3h-a",
-        "physicsProfileId": "physics.source-plate-compat-v1",
-        "colliderProfileId": "collider.source-plate-compat-v1",
-        "holeCapacity": 3,
-        "holeAnchors": [
-          { "id": "hole-01", "order": 0, "position": { "x": 0, "y": -34, "z": 0 } },
-          { "id": "hole-02", "order": 1, "position": { "x": -44, "y": 34, "z": 0 } },
-          { "id": "hole-03", "order": 2, "position": { "x": 44, "y": 34, "z": 0 } }
-        ],
-        "provenance": "inferred-compiled-build-static"
-      },
-      {
-        "id": "plate-3h-b",
-        "sourceAssetIndex": 81,
-        "sourcePrefabUuid": "e5mL2qnXlM+bH3Xu2sz89m",
-        "runtimePrefabAssetId": "prefab.plate-3h-b",
-        "physicsProfileId": "physics.source-plate-compat-v1",
-        "colliderProfileId": "collider.source-plate-compat-v1",
-        "holeCapacity": 3,
-        "holeAnchors": [
-          { "id": "hole-01", "order": 0, "position": { "x": 0, "y": -60, "z": 0 } },
-          { "id": "hole-02", "order": 1, "position": { "x": -50, "y": 40, "z": 0 } },
-          { "id": "hole-03", "order": 2, "position": { "x": 50, "y": 40, "z": 0 } }
-        ],
-        "provenance": "inferred-compiled-build-static"
-      },
-      {
-        "id": "plate-4h-a",
-        "sourceAssetIndex": 56,
-        "sourcePrefabUuid": "a54lE2EwVPxI6mvN7mta4N",
-        "runtimePrefabAssetId": "prefab.plate-4h-a",
-        "physicsProfileId": "physics.source-plate-compat-v1",
-        "colliderProfileId": "collider.source-plate-compat-v1",
-        "holeCapacity": 4,
-        "holeAnchors": [
-          { "id": "hole-01", "order": 0, "position": { "x": -95, "y": -95, "z": 0 } },
-          { "id": "hole-02", "order": 1, "position": { "x": -95, "y": 95, "z": 0 } },
-          { "id": "hole-03", "order": 2, "position": { "x": 95, "y": 95, "z": 0 } },
-          { "id": "hole-04", "order": 3, "position": { "x": 95, "y": -95, "z": 0 } }
-        ],
-        "provenance": "inferred-compiled-build-static"
-      },
-      {
-        "id": "plate-5h-a",
-        "sourceAssetIndex": 37,
-        "sourcePrefabUuid": "5aJgF++lNFHqN7+mISpMRi",
-        "runtimePrefabAssetId": "prefab.plate-5h-a",
-        "physicsProfileId": "physics.source-plate-compat-v1",
-        "colliderProfileId": "collider.source-plate-compat-v1",
-        "holeCapacity": 5,
-        "holeAnchors": [
-          { "id": "hole-01", "order": 0, "position": { "x": -95, "y": -95, "z": 0 } },
-          { "id": "hole-02", "order": 1, "position": { "x": -95, "y": 95, "z": 0 } },
-          { "id": "hole-03", "order": 2, "position": { "x": 95, "y": 95, "z": 0 } },
-          { "id": "hole-04", "order": 3, "position": { "x": 95, "y": -95, "z": 0 } },
-          { "id": "hole-05", "order": 4, "position": { "x": 0, "y": 0, "z": 0 } }
-        ],
-        "provenance": "inferred-compiled-build-static"
+        "holeCount": 93,
+        "tripleCount": 31
       }
     ],
     "palette": [
@@ -165,367 +127,395 @@
       { "id": "orange", "sourceEnumValue": 3, "provenance": "inferred-compiled-build-static" },
       { "id": "brown", "sourceEnumValue": 4, "provenance": "inferred-compiled-build-static" }
     ],
-    "cameraProfiles": [
+    "viewProfiles": [
       {
-        "id": "camera.landscape-target-v1",
-        "provenance": "deliberate-project-proposed",
-        "settings": {
-          "designWidth": 960,
-          "designHeight": 540,
-          "targetFps": 60,
-          "fitWidth": true,
-          "fitHeight": true,
-          "boardCoordinateSpace": "center-origin",
-          "sourceCanvasDimensionsAreNotViewport": true
-        }
+        "id": "view.source-portrait-720x1280-v1",
+        "designWidth": 720,
+        "designHeight": 1280,
+        "orientation": "portrait",
+        "targetFps": 60,
+        "defaultLocale": "vi",
+        "safeAreaPolicy": "preserve-source-design-space-owner-approved-responsive-qc-required",
+        "responsiveReadiness": "stage2-qc-required",
+        "provenance": "inferred-compiled-build-static"
       }
     ],
-    "safeAreaProfiles": [
+    "inputProfiles": [
       {
-        "id": "safe-area.landscape-centered-v1",
-        "orientation": "landscape",
-        "policy": "uniform-board-scale-safe-insets-letterbox",
-        "provenance": "deliberate-project-proposed",
-        "readiness": "stage2-viewport-verification-required"
+        "id": "input.source-tap-only-v1",
+        "primaryAction": "tap-screw",
+        "acceptedGestures": ["tap"],
+        "provenance": "inferred-compiled-build-static"
       }
     ],
-    "copyRefs": [
+    "coverageProfiles": [
       {
-        "id": "copy.level-title",
-        "defaultLocale": "en",
-        "defaultText": "Level {displayNumber}",
-        "provenance": "developer-supplied-intended-design",
-        "readiness": "stage2-localization-required"
+        "id": "coverage.source-higher-layer-contact-v1",
+        "blockingRule": "positive-contact-count-from-higher-layer-blocks-screw",
+        "rejectedAction": "keep-screw-in-hole-and-play-rejection-feedback",
+        "mutatesPuzzleOnReject": false,
+        "provenance": "inferred-compiled-build-static"
+      }
+    ],
+    "colorGenerationProfiles": [
+      {
+        "id": "colors.source-whole-board-triples-v1",
+        "paletteIds": ["yellow", "green", "pink", "orange", "brown"],
+        "matchSize": 3,
+        "assignmentScope": "whole-board",
+        "tripleConstruction": "choose-one-palette-color-per-triple-append-three-equal-values",
+        "shuffle": "fisher-yates",
+        "assignmentTraversal": "reverse-runtime-hole-traversal",
+        "targetColorQueue": {
+          "derivationTraversal": "reverse-runtime-hole-traversal",
+          "emissionRule": "emit-color-on-per-color-occurrence-1-4-7-and-so-on",
+          "queueLength": "hole-count-divided-by-three",
+          "initialActiveBoxFill": "shift-first-three-queue-colors-in-serialized-box-order",
+          "replacementFill": "shift-next-queue-color-into-first-inactive-box-in-serialized-order"
+        },
+        "prng": "mulberry32-v1-project-normalization",
+        "seedSource": "run-input.randomSeed",
+        "productionRandomSeedAllowed": true,
+        "provenance": "source-aligned-project-normalization"
+      }
+    ],
+    "destinationProfiles": [
+      {
+        "id": "destination.source-three-boxes-plus-tray-v1",
+        "matchingModel": "first-active-matching-color-box-otherwise-temporary-tray",
+        "activeTargetBoxes": {
+          "count": 3,
+          "slotsPerBox": 3,
+          "selectionOrder": "first-active-matching-color-with-free-unreserved-slot",
+          "serializedOrderOwnsInitializationAndReplacement": true
+        },
+        "temporaryTray": {
+          "slotCount": 5,
+          "insertionOrder": "first-free-unreserved-slot",
+          "failureRule": "all-five-slots-committed-no-outstanding-reservation"
+        },
+        "reservation": {
+          "timing": "before-source-removal",
+          "exclusive": true,
+          "rollbackOnTransferFailure": true
+        },
+        "boxCompletion": "three-committed-screws-fill-target-box",
+        "replacement": "completed-box-departs-next-required-color-box-enters",
+        "drain": "after-commit-or-replacement-scan-temporary-tray-and-move-first-compatible-screw",
+        "provenance": "inferred-compiled-build-static"
+      }
+    ],
+    "plateLifecycleProfiles": [
+      {
+        "id": "plates.source-lifecycle-v1",
+        "visibleFromTopLayerOffset": 3,
+        "dynamicFromTopLayerOffset": 1,
+        "maintenancePollSeconds": 1,
+        "destroyBelowLocalY": -900,
+        "provenance": "inferred-compiled-build-static"
+      }
+    ],
+    "motionProfiles": [
+      {
+        "id": "motion.source-gameplay-v1",
+        "transfer": {
+          "liftRotateSeconds": 0.4,
+          "liftScale": 1.5,
+          "spinDegrees": 360,
+          "translationDesignUnitsPerSecond": 2400,
+          "settleSeconds": 0.2
+        },
+        "coveredRejection": {
+          "xOffsets": [-3, 0, 3, 0],
+          "segmentSeconds": 0.05,
+          "repeatCount": 3
+        },
+        "fullBox": {
+          "shakeOffsets": [4, -8, 4],
+          "shakeSegmentSeconds": [0.05, 0.1, 0.05],
+          "shakeRepeatCount": 3,
+          "completedBoxDepartureStartY": 0,
+          "completedBoxDepartureTargetY": 500,
+          "departureSeconds": 0.3,
+          "replacementDelaySeconds": 0.1,
+          "replacementStartY": 500,
+          "replacementEndY": 0,
+          "replacementEnterSeconds": 0.1,
+          "replacementActivationSeconds": 0.1
+        },
+        "provenance": "inferred-compiled-build-static"
+      }
+    ],
+    "progressProfiles": [
+      {
+        "id": "progress.source-full-box-v1",
+        "updateTrigger": "target-box-full",
+        "barFormula": "1-minus-remaining-screws-divided-by-total-screws",
+        "labelFormula": "100-minus-ceil-remaining-divided-by-total-times-100",
+        "completionUnit": "three-screw-target-box",
+        "provenance": "inferred-compiled-build-static"
+      }
+    ],
+    "terminalProfiles": [
+      {
+        "id": "terminal.source-base-facts-v1",
+        "pass": "all-remaining-color-counts-nonpositive-and-transactions-settled",
+        "fail": "temporary-tray-full-no-outstanding-reservation-and-transactions-settled",
+        "cancel": "typed-cancelled-error-no-normal-output",
+        "outputPolicy": "factual-only-no-config-reward-progression-navigation-or-result-ui",
+        "resultPresentationOwner": "gearbox-post",
+        "provenance": "source-aligned-project-boundary"
+      }
+    ],
+    "tutorialProfiles": [
+      {
+        "id": "tutorial.source-god-finger-v1",
+        "behavior": "source-node-visibility-and-touch-dismissal",
+        "addsNewInstructionCopy": false,
+        "provenance": "inferred-compiled-build-static"
       },
       {
-        "id": "copy.match-three-colors",
-        "defaultLocale": "en",
-        "defaultText": "Match 3 Colors",
-        "provenance": "developer-supplied-intended-design",
-        "readiness": "stage2-localization-required"
-      },
-      {
-        "id": "copy.drag-to-rotate",
-        "defaultLocale": "en",
-        "defaultText": "Drag to rotate",
-        "provenance": "developer-supplied-intended-design",
-        "readiness": "stage2-localization-required"
-      }
-    ],
-    "physicsProfiles": [
-      {
-        "id": "physics.source-plate-compat-v1",
-        "provenance": "inferred-compiled-build-static",
-        "settings": {
-          "visibleFromTopLayerOffset": 3,
-          "dynamicFromTopLayerOffset": 1,
-          "maintenancePollSeconds": 1,
-          "destroyBelowLocalY": -900,
-          "transfer": {
-            "liftRotateSeconds": 0.4,
-            "liftScale": 1.5,
-            "rotationDegrees": 360,
-            "translationDesignUnitsPerSecond": 2400,
-            "settleSeconds": 0.2
-          },
-          "coveredRejection": {
-            "xOffsets": [-3, 0, 3, 0],
-            "segmentSeconds": 0.05,
-            "repeatCount": 3
-          },
-          "cocos3RequiresSemanticPortAndQc": true
-        }
-      }
-    ],
-    "colliderProfiles": [
-      {
-        "id": "collider.source-plate-compat-v1",
-        "provenance": "inferred-compiled-build-static",
-        "settings": {
-          "coverageRule": "positive-contact-count-from-higher-layer-blocks-screw",
-          "plateGroups": ["default", "group4"],
-          "parityAlternatesGroups": true,
-          "serializedColliderShapesRemainInPortedPrefab": true
-        }
+        "id": "tutorial.none-v1",
+        "behavior": "none",
+        "addsNewInstructionCopy": false,
+        "provenance": "inferred-compiled-build-static"
       }
     ],
     "assetRefs": [
-      { "id": "prefab.plate-3h-a", "kind": "prefab", "sourceIdentity": "asset:63/uuid:b4Bp8tLORLTofQnG0nO+J8", "runtimePath": "assets/game/base-layer/prefabs/plate-3h-a.prefab", "readiness": "stage2-port-required" },
-      { "id": "prefab.plate-3h-b", "kind": "prefab", "sourceIdentity": "asset:81/uuid:e5mL2qnXlM+bH3Xu2sz89m", "runtimePath": "assets/game/base-layer/prefabs/plate-3h-b.prefab", "readiness": "stage2-port-required" },
-      { "id": "prefab.plate-4h-a", "kind": "prefab", "sourceIdentity": "asset:56/uuid:a54lE2EwVPxI6mvN7mta4N", "runtimePath": "assets/game/base-layer/prefabs/plate-4h-a.prefab", "readiness": "stage2-port-required" },
-      { "id": "prefab.plate-5h-a", "kind": "prefab", "sourceIdentity": "asset:37/uuid:5aJgF++lNFHqN7+mISpMRi", "runtimePath": "assets/game/base-layer/prefabs/plate-5h-a.prefab", "readiness": "stage2-port-required" },
-      { "id": "sprite.screw-source-family", "kind": "sprite-family", "sourceIdentity": "C_Screw/C_SwitchFrame five-frame family", "runtimePath": "assets/game/base-layer/sprites/screws", "readiness": "stage2-port-required" },
-      { "id": "ui.rack-seven-slot", "kind": "ui-prefab", "sourceIdentity": "TARGET-20260720 target-only visual family", "runtimePath": "assets/game/base-layer/prefabs/rack-seven-slot.prefab", "readiness": "target-resource-blocked" },
-      { "id": "ui.gameplay-hud", "kind": "ui-prefab", "sourceIdentity": "TARGET-20260720 target-only HUD", "runtimePath": "assets/game/base-layer/prefabs/gameplay-hud.prefab", "readiness": "target-resource-blocked" },
-      { "id": "ui.tutorial-pointer", "kind": "ui-prefab", "sourceIdentity": "source GodFinger plus target hand reference", "runtimePath": "assets/game/base-layer/prefabs/tutorial-pointer.prefab", "readiness": "stage2-port-required" },
-      { "id": "ui.numeric-lock", "kind": "ui-prefab", "sourceIdentity": "TARGET-20260720 target-only numeric lock", "runtimePath": "assets/game/base-layer/prefabs/numeric-lock.prefab", "readiness": "target-resource-blocked" },
-      { "id": "ui.phase-dots", "kind": "code-native", "sourceIdentity": "TARGET-20260720 target-only phase indicator", "runtimePath": null, "readiness": "target-resource-blocked" }
+      { "id": "prefab.plate-3h-a", "kind": "prefab", "sourceIdentity": "asset:63/uuid:b4Bp8tLORLTofQnG0nO+J8", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "prefab.plate-3h-b", "kind": "prefab", "sourceIdentity": "asset:81/uuid:e5mL2qnXlM+bH3Xu2sz89m", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "prefab.plate-4h-a", "kind": "prefab", "sourceIdentity": "asset:56/uuid:a54lE2EwVPxI6mvN7mta4N", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "prefab.plate-5h-a", "kind": "prefab", "sourceIdentity": "asset:37/uuid:5aJgF++lNFHqN7+mISpMRi", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "sprite.screw-source-family", "kind": "sprite-family", "sourceIdentity": "C_Screw/C_SwitchFrame five-frame family", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "ui.source-gameplay-view", "kind": "serialized-ui", "sourceIdentity": "GameScrewView", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "ui.source-target-box", "kind": "serialized-ui", "sourceIdentity": "C_Box", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "ui.source-temporary-tray", "kind": "serialized-ui", "sourceIdentity": "C_SpBox", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "ui.source-progress", "kind": "progress-ui", "sourceIdentity": "GameScrewView progress bar and label refs", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "ui.source-tutorial", "kind": "tutorial-ui", "sourceIdentity": "GodFinger roots in source layouts", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" }
     ],
     "audioRefs": [
-      { "id": "audio.ban", "sourceUuid": "245CbgAYpPerBL5wpvaMQ+", "durationSeconds": 0.287347, "runtimePath": "assets/game/base-layer/audio/ban.mp3", "readiness": "stage2-port-required" },
-      { "id": "audio.fly", "sourceUuid": "4eWgK+31tIUJdAKVhqqiZv", "durationSeconds": 0.365167, "runtimePath": "assets/game/base-layer/audio/fly-back.mp3", "readiness": "stage2-port-required" },
-      { "id": "audio.background", "sourceUuid": "58FnbJY2FNI5j/4gl2sbcm", "durationSeconds": 89.82, "runtimePath": "assets/game/base-layer/audio/background.mp3", "readiness": "stage2-port-required" },
-      { "id": "audio.lose", "sourceUuid": "997R5mF3NFUrI5qKFU27CR", "durationSeconds": 1.854694, "runtimePath": "assets/game/base-layer/audio/lose.ogg", "readiness": "stage2-port-required" },
-      { "id": "audio.booster", "sourceUuid": "d9ZuG7R19C2KO4Gav+S5Dh", "durationSeconds": 1.274, "runtimePath": "assets/game/base-layer/audio/booster-collect.mp3", "readiness": "stage2-port-required" },
-      { "id": "audio.treasure", "sourceUuid": "daKRhDQZNHFahWkoMZDZFh", "durationSeconds": 0.521667, "runtimePath": "assets/game/base-layer/audio/treasure-click.mp3", "readiness": "stage2-port-required" },
-      { "id": "audio.win", "sourceUuid": "e9dBjeGL1KIY2Hk2s0tjqO", "durationSeconds": 3.108571, "runtimePath": "assets/game/base-layer/audio/win.ogg", "readiness": "stage2-port-required" }
+      { "id": "audio.ban", "sourceUuid": "245CbgAYpPerBL5wpvaMQ+", "format": "mp3", "durationSeconds": 0.287347, "owner": "base", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "audio.fly-back", "sourceUuid": "4eWgK+31tIUJdAKVhqqiZv", "format": "mp3", "durationSeconds": 0.365167, "owner": "base", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "audio.background", "sourceUuid": "58FnbJY2FNI5j/4gl2sbcm", "format": "mp3", "durationSeconds": 89.82, "owner": "base", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "audio.lose", "sourceUuid": "997R5mF3NFUrI5qKFU27CR", "format": "ogg", "durationSeconds": 1.854694, "owner": "gearbox-post", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "audio.booster-collect", "sourceUuid": "d9ZuG7R19C2KO4Gav+S5Dh", "format": "mp3", "durationSeconds": 1.274, "owner": "base", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "audio.treasure-click", "sourceUuid": "daKRhDQZNHFahWkoMZDZFh", "format": "mp3", "durationSeconds": 0.521667, "owner": "base", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" },
+      { "id": "audio.win", "sourceUuid": "e9dBjeGL1KIY2Hk2s0tjqO", "format": "ogg", "durationSeconds": 3.108571, "owner": "gearbox-post", "runtimePath": null, "readiness": "source-evidence-ready-stage2-port-required" }
     ]
   },
-  "balance": {
+  "tuningHypothesis": {
+    "status": "provisional-unmeasured",
     "expectedTotalFirstClearSeconds": 1800,
-    "measurementProtocolId": "first-clear-interactive-to-terminal-v1",
-    "aggregateAcceptanceSeconds": { "minimum": 1620, "maximum": 1980 },
-    "perLevelAcceptancePercent": 20,
-    "cohort": {
-      "minimumQualifiedPlayers": 5,
-      "attemptPolicy": "first-completed-clear-with-retries-recorded",
-      "seedSet": [0, 305419896, 3735928559]
+    "aggregateAcceptanceSeconds": {
+      "minimum": 1620,
+      "maximum": 1980
     },
-    "creativeFreedomIsNotBalanceTolerance": true
+    "measurementProtocol": {
+      "minimumQualifiedPlayers": 5,
+      "seedCountPerPlayer": 3,
+      "seedSet": [0, 305419896, 3735928559],
+      "attemptPolicy": "record-first-clear-with-failures-retries-and-cancellations-retained",
+      "measurementWindow": "interactive-board-ready-to-settled-base-pass",
+      "acceptanceRequiresMeasuredEvidence": true
+    },
+    "runtimeTimeLimitAllowed": false
   },
   "levels": [
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 0,
       "levelId": "level-01",
       "displayNumber": 1,
-      "revision": 2,
+      "revision": 3,
       "provenance": {
-        "classification": "deliberate-project-proposed",
-        "sourceLayoutIds": ["Customs1"],
-        "visualAuthority": "developer-supplied-intended-design",
-        "decisionStatus": "replacement-gate-0-approved",
-        "notes": ["Target-first tutorial proposal. It selects one exact source 3-hole plate; the full source Customs1 remains preserved in the source-layout registry."]
+        "classification": "source-aligned-project-candidate",
+        "decisionStatus": "candidate-awaiting-gate0-approval",
+        "sourceAuthority": "inferred-compiled-build-static",
+        "entryKind": "direct-source-layout",
+        "reusesLevelId": null
       },
-      "qc": { "targetIds": ["L01-TUTORIAL", "L01-RESULT"], "coverage": "gameplay-and-result", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 25, "z": 0 }, "boardScale": { "x": 0.72, "y": 0.72, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [
-        {
-          "id": "phase-01",
-          "order": 0,
-          "geometry": { "sourceLayoutId": "Customs1", "selection": { "mode": "plates", "plateFileIds": ["2dPhANbGVLXJHnrRvkVkWt"] }, "expectedPlateCount": 1, "expectedHoleCount": 3 },
-          "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" },
-          "phaseTargetIds": ["L01-TUTORIAL"]
-        }
-      ],
-      "geometrySummary": { "totalPlateCount": 1, "totalHoleCount": 3 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": false, "axis": "none", "minimumDegrees": 0, "maximumDegrees": 0, "degreesPerPixel": 0, "inertia": false, "affectsCoverage": false, "provenance": "inferred-compiled-build-static" },
-      "numericLocks": [],
-      "tutorialSteps": [{ "id": "tutorial.match-three", "order": 0, "phaseId": "phase-01", "trigger": "phase-enter", "action": "tap", "targetElementRef": "phase-01/plate/2dPhANbGVLXJHnrRvkVkWt/hole/hole-01", "copyKey": "copy.match-three-colors", "dismiss": "after-first-match" }],
-      "timer": { "enabled": false, "visible": false, "durationSeconds": null, "terminalOnExpiry": false, "expiryBehavior": "none", "provenance": "inferred-compiled-build-static" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud", "ui.tutorial-pointer"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title", "copy.match-three-colors"], "showPhaseDots": false, "showRestart": false, "showRackLocks": true, "sourceTargetConflict": "target-first-proposal-source-geometry-normalized" },
-      "balance": { "difficulty": "tutorial", "expectedFirstClearSeconds": 90, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "sourceLayout": { "id": "Customs1", "sourceDisplayLevel": 1, "evidencePath": "docs/reference/base-layer/source-layouts/level-01.json", "sha256": "d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea", "layerCount": 1, "plateCount": 4, "holeCount": 15, "tripleCount": 5 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs1", "detailPath": "docs/reference/base-layer/source-layouts/level-01.json", "detailSha256": "d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 1, "expectedPlateCount": 4, "expectedHoleCount": 15, "expectedTripleCount": 5 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.source-god-finger-v1", "sourceRootNames": ["GodFinger"], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 75, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 1,
       "levelId": "level-02",
       "displayNumber": 2,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs2"], "visualAuthority": "developer-supplied-intended-design", "decisionStatus": "replacement-gate-0-approved", "notes": ["Full Customs2 geometry is evidence-backed; drag rotation and the nonterminal 300-second display are approved target-only project changes."] },
-      "qc": { "targetIds": ["L02-ROTATE-TUTORIAL", "L02-RESULT"], "coverage": "gameplay-and-result", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 25, "z": 0 }, "boardScale": { "x": 0.58, "y": 0.58, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [{ "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs2", "selection": { "mode": "layers", "layerNames": ["layer1", "layer2", "layer3"] }, "expectedPlateCount": 6, "expectedHoleCount": 24 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": ["L02-ROTATE-TUTORIAL"] }],
-      "geometrySummary": { "totalPlateCount": 6, "totalHoleCount": 24 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": true, "axis": "z", "minimumDegrees": -180, "maximumDegrees": 180, "degreesPerPixel": 0.35, "inertia": false, "affectsCoverage": true, "provenance": "deliberate-project-proposed" },
-      "numericLocks": [],
-      "tutorialSteps": [{ "id": "tutorial.drag-rotate", "order": 0, "phaseId": "phase-01", "trigger": "phase-enter", "action": "drag-horizontal", "targetElementRef": "phase-01/board-rotation-control", "copyKey": "copy.drag-to-rotate", "dismiss": "after-valid-action" }],
-      "timer": { "enabled": true, "visible": true, "durationSeconds": 300, "terminalOnExpiry": false, "expiryBehavior": "clamp-zero-and-continue", "provenance": "deliberate-project-proposed" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud", "ui.tutorial-pointer"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title", "copy.drag-to-rotate"], "showPhaseDots": false, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "target-first-proposal-source-geometry-normalized" },
-      "balance": { "difficulty": "tutorial", "expectedFirstClearSeconds": 120, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "direct-source-layout", "reusesLevelId": null },
+      "sourceLayout": { "id": "Customs2", "sourceDisplayLevel": 2, "evidencePath": "docs/reference/base-layer/source-layouts/level-02.json", "sha256": "5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39", "layerCount": 3, "plateCount": 6, "holeCount": 24, "tripleCount": 8 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs2", "detailPath": "docs/reference/base-layer/source-layouts/level-02.json", "detailSha256": "5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 3, "expectedPlateCount": 6, "expectedHoleCount": 24, "expectedTripleCount": 8 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.none-v1", "sourceRootNames": [], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 105, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 2,
       "levelId": "level-03",
       "displayNumber": 3,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs3"], "visualAuthority": "developer-supplied-intended-design", "decisionStatus": "replacement-gate-0-approved", "notes": ["Customs3 is explicitly partitioned into two ordered, disjoint, triple-divisible source-layer selections to make the approved target two-state design executable without reading pixels."] },
-      "qc": { "targetIds": ["L03-BOARD-A", "L03-BOARD-B", "L03-RESULT"], "coverage": "gameplay-states-and-result", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 20, "z": 0 }, "boardScale": { "x": 0.48, "y": 0.48, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [
-        { "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs3", "selection": { "mode": "layers", "layerNames": ["layer1", "layer2", "layer3"] }, "expectedPlateCount": 5, "expectedHoleCount": 21 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": ["L03-BOARD-A"] },
-        { "id": "phase-02", "order": 1, "geometry": { "sourceLayoutId": "Customs3", "selection": { "mode": "layers", "layerNames": ["layer4", "layer5", "layer6", "layer7", "layer8"] }, "expectedPlateCount": 10, "expectedHoleCount": 36 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": ["L03-BOARD-B"] }
-      ],
-      "geometrySummary": { "totalPlateCount": 15, "totalHoleCount": 57 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": false, "axis": "none", "minimumDegrees": 0, "maximumDegrees": 0, "degreesPerPixel": 0, "inertia": false, "affectsCoverage": false, "provenance": "inferred-compiled-build-static" },
-      "numericLocks": [],
-      "tutorialSteps": [],
-      "timer": { "enabled": true, "visible": true, "durationSeconds": 300, "terminalOnExpiry": false, "expiryBehavior": "clamp-zero-and-continue", "provenance": "deliberate-project-proposed" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud", "ui.phase-dots"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title"], "showPhaseDots": true, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "target-first-proposal-source-geometry-normalized" },
-      "balance": { "difficulty": "medium", "expectedFirstClearSeconds": 180, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "direct-source-layout", "reusesLevelId": null },
+      "sourceLayout": { "id": "Customs3", "sourceDisplayLevel": 3, "evidencePath": "docs/reference/base-layer/source-layouts/level-03.json", "sha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80", "layerCount": 8, "plateCount": 15, "holeCount": 57, "tripleCount": 19 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs3", "detailPath": "docs/reference/base-layer/source-layouts/level-03.json", "detailSha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 8, "expectedPlateCount": 15, "expectedHoleCount": 57, "expectedTripleCount": 19 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.source-god-finger-v1", "sourceRootNames": ["GodFinger"], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 200, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 3,
       "levelId": "level-04",
       "displayNumber": 4,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs4"], "visualAuthority": "developer-supplied-intended-design", "decisionStatus": "replacement-gate-0-approved", "notes": ["Customs4 layers are explicitly split 12/36 holes; numeric lock count 4 is an approved target-only mechanic, not recovered source behavior."] },
-      "qc": { "targetIds": ["L04-BOARD", "L04-RESULT"], "coverage": "gameplay-and-result", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 20, "z": 0 }, "boardScale": { "x": 0.5, "y": 0.5, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [
-        { "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs4", "selection": { "mode": "layers", "layerNames": ["layer1"] }, "expectedPlateCount": 4, "expectedHoleCount": 12 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": ["L04-BOARD"] },
-        { "id": "phase-02", "order": 1, "geometry": { "sourceLayoutId": "Customs4", "selection": { "mode": "layers", "layerNames": ["layer2", "layer3", "layer4"] }, "expectedPlateCount": 9, "expectedHoleCount": 36 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": [] }
-      ],
-      "geometrySummary": { "totalPlateCount": 13, "totalHoleCount": 48 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": false, "axis": "none", "minimumDegrees": 0, "maximumDegrees": 0, "degreesPerPixel": 0, "inertia": false, "affectsCoverage": false, "provenance": "inferred-compiled-build-static" },
-      "numericLocks": [{ "id": "lock.level-04-main", "phaseId": "phase-01", "initialCount": 4, "decrementOn": "accepted-screw-commit-in-phase", "unlockAt": 0, "unlockEffect": "enable-phase-completion", "provenance": "deliberate-project-proposed" }],
-      "tutorialSteps": [],
-      "timer": { "enabled": true, "visible": true, "durationSeconds": 300, "terminalOnExpiry": false, "expiryBehavior": "clamp-zero-and-continue", "provenance": "deliberate-project-proposed" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud", "ui.phase-dots", "ui.numeric-lock"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title"], "showPhaseDots": true, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "target-first-proposal-source-geometry-normalized" },
-      "balance": { "difficulty": "medium", "expectedFirstClearSeconds": 180, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "direct-source-layout", "reusesLevelId": null },
+      "sourceLayout": { "id": "Customs4", "sourceDisplayLevel": 4, "evidencePath": "docs/reference/base-layer/source-layouts/level-04.json", "sha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd", "layerCount": 4, "plateCount": 13, "holeCount": 48, "tripleCount": 16 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs4", "detailPath": "docs/reference/base-layer/source-layouts/level-04.json", "detailSha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 4, "expectedPlateCount": 13, "expectedHoleCount": 48, "expectedTripleCount": 16 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.source-god-finger-v1", "sourceRootNames": ["GodFinger"], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 175, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 4,
       "levelId": "level-05",
       "displayNumber": 5,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs5"], "visualAuthority": "developer-supplied-intended-design", "decisionStatus": "replacement-gate-0-approved", "notes": ["Customs5 is split into two disjoint 21/18-hole phases. Rotation and a zero-state numeric lock are approved target-only changes."] },
-      "qc": { "targetIds": ["L05-BOARD-A", "L05-BOARD-B", "L05-RESULT"], "coverage": "gameplay-states-and-result", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 18, "z": 0 }, "boardScale": { "x": 0.48, "y": 0.48, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [
-        { "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs5", "selection": { "mode": "layers", "layerNames": ["layer1", "layer2"] }, "expectedPlateCount": 6, "expectedHoleCount": 21 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": ["L05-BOARD-A"] },
-        { "id": "phase-02", "order": 1, "geometry": { "sourceLayoutId": "Customs5", "selection": { "mode": "layers", "layerNames": ["layer3", "layer4"] }, "expectedPlateCount": 5, "expectedHoleCount": 18 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": ["L05-BOARD-B"] }
-      ],
-      "geometrySummary": { "totalPlateCount": 11, "totalHoleCount": 39 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": true, "axis": "z", "minimumDegrees": -180, "maximumDegrees": 180, "degreesPerPixel": 0.35, "inertia": false, "affectsCoverage": true, "provenance": "deliberate-project-proposed" },
-      "numericLocks": [{ "id": "lock.level-05-rotation", "phaseId": "phase-01", "initialCount": 0, "decrementOn": "accepted-screw-commit-in-phase", "unlockAt": 0, "unlockEffect": "enable-board-rotation", "provenance": "deliberate-project-proposed" }],
-      "tutorialSteps": [],
-      "timer": { "enabled": true, "visible": true, "durationSeconds": 300, "terminalOnExpiry": false, "expiryBehavior": "clamp-zero-and-continue", "provenance": "deliberate-project-proposed" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud", "ui.phase-dots", "ui.numeric-lock"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title"], "showPhaseDots": true, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "target-first-proposal-source-geometry-normalized" },
-      "balance": { "difficulty": "medium", "expectedFirstClearSeconds": 210, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "direct-source-layout", "reusesLevelId": null },
+      "sourceLayout": { "id": "Customs5", "sourceDisplayLevel": 5, "evidencePath": "docs/reference/base-layer/source-layouts/level-05.json", "sha256": "b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078", "layerCount": 4, "plateCount": 11, "holeCount": 39, "tripleCount": 13 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs5", "detailPath": "docs/reference/base-layer/source-layouts/level-05.json", "detailSha256": "b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 4, "expectedPlateCount": 11, "expectedHoleCount": 39, "expectedTripleCount": 13 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.none-v1", "sourceRootNames": [], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 150, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 5,
       "levelId": "level-06",
       "displayNumber": 6,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs6"], "visualAuthority": "developer-supplied-intended-design", "decisionStatus": "replacement-gate-0-approved", "notes": ["Full Customs6 geometry is selected explicitly. The only supplemental evidence is a non-Base progression-map node."] },
-      "qc": { "targetIds": ["MAP-L06-L09"], "coverage": "map-only", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 18, "z": 0 }, "boardScale": { "x": 0.48, "y": 0.48, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [{ "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs6", "selection": { "mode": "layers", "layerNames": ["layer1", "layer2", "layer3", "layer4"] }, "expectedPlateCount": 13, "expectedHoleCount": 48 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": [] }],
-      "geometrySummary": { "totalPlateCount": 13, "totalHoleCount": 48 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": false, "axis": "none", "minimumDegrees": 0, "maximumDegrees": 0, "degreesPerPixel": 0, "inertia": false, "affectsCoverage": false, "provenance": "inferred-compiled-build-static" },
-      "numericLocks": [],
-      "tutorialSteps": [],
-      "timer": { "enabled": false, "visible": false, "durationSeconds": null, "terminalOnExpiry": false, "expiryBehavior": "none", "provenance": "inferred-compiled-build-static" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title"], "showPhaseDots": false, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "no-direct-board-target" },
-      "balance": { "difficulty": "medium", "expectedFirstClearSeconds": 180, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "direct-source-layout", "reusesLevelId": null },
+      "sourceLayout": { "id": "Customs6", "sourceDisplayLevel": 6, "evidencePath": "docs/reference/base-layer/source-layouts/level-06.json", "sha256": "f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526", "layerCount": 4, "plateCount": 13, "holeCount": 48, "tripleCount": 16 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs6", "detailPath": "docs/reference/base-layer/source-layouts/level-06.json", "detailSha256": "f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 4, "expectedPlateCount": 13, "expectedHoleCount": 48, "expectedTripleCount": 16 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.none-v1", "sourceRootNames": [], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 175, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 6,
       "levelId": "level-07",
       "displayNumber": 7,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs7"], "visualAuthority": "developer-supplied-intended-design", "decisionStatus": "replacement-gate-0-approved", "notes": ["Full Customs7 geometry is selected explicitly; hard difficulty is approved intended-design metadata supported only by the progression-map target."] },
-      "qc": { "targetIds": ["MAP-L06-L09"], "coverage": "map-only", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 18, "z": 0 }, "boardScale": { "x": 0.44, "y": 0.44, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [{ "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs7", "selection": { "mode": "layers", "layerNames": ["layer1", "layer2", "layer3", "layer4", "layer5", "layer6"] }, "expectedPlateCount": 18, "expectedHoleCount": 69 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": [] }],
-      "geometrySummary": { "totalPlateCount": 18, "totalHoleCount": 69 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": false, "axis": "none", "minimumDegrees": 0, "maximumDegrees": 0, "degreesPerPixel": 0, "inertia": false, "affectsCoverage": false, "provenance": "inferred-compiled-build-static" },
-      "numericLocks": [],
-      "tutorialSteps": [],
-      "timer": { "enabled": false, "visible": false, "durationSeconds": null, "terminalOnExpiry": false, "expiryBehavior": "none", "provenance": "inferred-compiled-build-static" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title"], "showPhaseDots": false, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "no-direct-board-target" },
-      "balance": { "difficulty": "hard", "expectedFirstClearSeconds": 210, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "direct-source-layout", "reusesLevelId": null },
+      "sourceLayout": { "id": "Customs7", "sourceDisplayLevel": 7, "evidencePath": "docs/reference/base-layer/source-layouts/level-07.json", "sha256": "ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434", "layerCount": 6, "plateCount": 18, "holeCount": 69, "tripleCount": 23 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs7", "detailPath": "docs/reference/base-layer/source-layouts/level-07.json", "detailSha256": "ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 6, "expectedPlateCount": 18, "expectedHoleCount": 69, "expectedTripleCount": 23 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.none-v1", "sourceRootNames": [], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 235, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 7,
       "levelId": "level-08",
       "displayNumber": 8,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs8"], "visualAuthority": "developer-supplied-intended-design", "decisionStatus": "replacement-gate-0-approved", "notes": ["Full Customs8 geometry is selected explicitly. Supplemental evidence covers only the locked map node, not the board."] },
-      "qc": { "targetIds": ["MAP-L06-L09"], "coverage": "map-only", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 18, "z": 0 }, "boardScale": { "x": 0.4, "y": 0.4, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [{ "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs8", "selection": { "mode": "layers", "layerNames": ["layer1", "layer2", "layer3", "layer4", "layer5", "layer6", "layer7", "layer8"] }, "expectedPlateCount": 24, "expectedHoleCount": 93 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": [] }],
-      "geometrySummary": { "totalPlateCount": 24, "totalHoleCount": 93 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": false, "axis": "none", "minimumDegrees": 0, "maximumDegrees": 0, "degreesPerPixel": 0, "inertia": false, "affectsCoverage": false, "provenance": "inferred-compiled-build-static" },
-      "numericLocks": [],
-      "tutorialSteps": [],
-      "timer": { "enabled": false, "visible": false, "durationSeconds": null, "terminalOnExpiry": false, "expiryBehavior": "none", "provenance": "inferred-compiled-build-static" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title"], "showPhaseDots": false, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "no-direct-board-target" },
-      "balance": { "difficulty": "hard", "expectedFirstClearSeconds": 240, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "direct-source-layout", "reusesLevelId": null },
+      "sourceLayout": { "id": "Customs8", "sourceDisplayLevel": 8, "evidencePath": "docs/reference/base-layer/source-layouts/level-08.json", "sha256": "de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483", "layerCount": 8, "plateCount": 24, "holeCount": 93, "tripleCount": 31 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs8", "detailPath": "docs/reference/base-layer/source-layouts/level-08.json", "detailSha256": "de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 8, "expectedPlateCount": 24, "expectedHoleCount": 93, "expectedTripleCount": 31 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.none-v1", "sourceRootNames": [], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 310, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 8,
       "levelId": "level-09",
       "displayNumber": 9,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs2"], "visualAuthority": "developer-supplied-intended-design", "decisionStatus": "replacement-gate-0-approved", "notes": ["Customs2 reuse is an explicit level-09 entry with a content-addressed reference; no runtime modulo or missing-level fallback is allowed."] },
-      "qc": { "targetIds": ["MAP-L06-L09"], "coverage": "map-only", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 25, "z": 0 }, "boardScale": { "x": 0.58, "y": 0.58, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [{ "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs2", "selection": { "mode": "layers", "layerNames": ["layer1", "layer2", "layer3"] }, "expectedPlateCount": 6, "expectedHoleCount": 24 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": [] }],
-      "geometrySummary": { "totalPlateCount": 6, "totalHoleCount": 24 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": true, "axis": "z", "minimumDegrees": -180, "maximumDegrees": 180, "degreesPerPixel": 0.35, "inertia": false, "affectsCoverage": true, "provenance": "deliberate-project-proposed" },
-      "numericLocks": [],
-      "tutorialSteps": [],
-      "timer": { "enabled": false, "visible": false, "durationSeconds": null, "terminalOnExpiry": false, "expiryBehavior": "none", "provenance": "inferred-compiled-build-static" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title"], "showPhaseDots": false, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "no-direct-board-target" },
-      "balance": { "difficulty": "medium", "expectedFirstClearSeconds": 180, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "explicit-repeat", "reusesLevelId": "level-03" },
+      "sourceLayout": { "id": "Customs3", "sourceDisplayLevel": 3, "evidencePath": "docs/reference/base-layer/source-layouts/level-03.json", "sha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80", "layerCount": 8, "plateCount": 15, "holeCount": 57, "tripleCount": 19 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs3", "detailPath": "docs/reference/base-layer/source-layouts/level-03.json", "detailSha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 8, "expectedPlateCount": 15, "expectedHoleCount": 57, "expectedTripleCount": 19 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.source-god-finger-v1", "sourceRootNames": ["GodFinger"], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 200, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     },
     {
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "levelIndex": 9,
       "levelId": "level-10",
       "displayNumber": 10,
-      "revision": 2,
-      "provenance": { "classification": "deliberate-project-proposed", "sourceLayoutIds": ["Customs3"], "visualAuthority": "none-supplied", "decisionStatus": "replacement-gate-0-approved", "notes": ["Customs3 reuse is an explicit level-10 entry with a content-addressed reference. No Level 10 screenshot exists; future visual target approval remains required."] },
-      "qc": { "targetIds": [], "coverage": "none", "metadataOnly": true },
-      "view": { "cameraProfileId": "camera.landscape-target-v1", "orientation": "landscape", "boardOrigin": { "x": 0, "y": 20, "z": 0 }, "boardScale": { "x": 0.48, "y": 0.48, "z": 1 }, "safeAreaProfile": "safe-area.landscape-centered-v1", "provenance": "deliberate-project-proposed" },
-      "phases": [{ "id": "phase-01", "order": 0, "geometry": { "sourceLayoutId": "Customs3", "selection": { "mode": "layers", "layerNames": ["layer1", "layer2", "layer3", "layer4", "layer5", "layer6", "layer7", "layer8"] }, "expectedPlateCount": 15, "expectedHoleCount": 57 }, "completion": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" }, "phaseTargetIds": [] }],
-      "geometrySummary": { "totalPlateCount": 15, "totalHoleCount": 57 },
-      "screws": { "paletteIds": ["yellow", "green", "pink", "orange", "brown"], "assignmentScope": "per-phase", "assignmentPolicy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order", "matchSize": 3, "seedSource": "run-input.randomSeed/mulberry32-v1", "streamOrder": "single-stream-configured-phase-order" },
-      "destinations": { "matchingModel": "unified-rack-triples", "rack": { "visibleCapacity": 7, "playableCapacity": 5, "lockedSlotCount": 2, "insertion": "first-playable-empty-slot", "matchRemoval": "remove-first-left-to-right-color-triple-then-compact", "failure": "five-playable-slots-committed-no-pending-triple" }, "legacyTargetBoxes": { "enabled": false, "sourceCount": 3, "sourceSlotsPerBox": 3 } },
-      "rotation": { "enabled": false, "axis": "none", "minimumDegrees": 0, "maximumDegrees": 0, "degreesPerPixel": 0, "inertia": false, "affectsCoverage": false, "provenance": "inferred-compiled-build-static" },
-      "numericLocks": [],
-      "tutorialSteps": [],
-      "timer": { "enabled": false, "visible": false, "durationSeconds": null, "terminalOnExpiry": false, "expiryBehavior": "none", "provenance": "inferred-compiled-build-static" },
-      "terminals": { "pass": "all-phases-all-screws-matched-and-transfers-settled", "fail": "rack-full-no-pending-match-and-transfers-settled", "cancel": "typed-cancelled-error-no-run-output", "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation" },
-      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.rack-seven-slot", "ui.gameplay-hud"], "audioCueIds": ["audio.background", "audio.fly", "audio.ban", "audio.win"] },
-      "presentation": { "gameplayCopyKeys": ["copy.level-title"], "showPhaseDots": false, "showRestart": true, "showRackLocks": true, "sourceTargetConflict": "no-direct-board-target" },
-      "balance": { "difficulty": "hard", "expectedFirstClearSeconds": 210, "measurementProtocolId": "first-clear-interactive-to-terminal-v1", "acceptancePercent": 20 }
+      "revision": 3,
+      "provenance": { "classification": "source-aligned-project-candidate", "decisionStatus": "candidate-awaiting-gate0-approval", "sourceAuthority": "inferred-compiled-build-static", "entryKind": "explicit-repeat", "reusesLevelId": "level-04" },
+      "sourceLayout": { "id": "Customs4", "sourceDisplayLevel": 4, "evidencePath": "docs/reference/base-layer/source-layouts/level-04.json", "sha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd", "layerCount": 4, "plateCount": 13, "holeCount": 48, "tripleCount": 16 },
+      "geometry": { "mode": "full-source-layout", "sourceLayoutId": "Customs4", "detailPath": "docs/reference/base-layer/source-layouts/level-04.json", "detailSha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd", "includeAllLayers": true, "includeAllPlateInstances": true, "preserveLayerOrder": true, "preserveSiblingOrder": true, "preserveSerializedTransforms": true, "expectedLayerCount": 4, "expectedPlateCount": 13, "expectedHoleCount": 48, "expectedTripleCount": 16 },
+      "profiles": { "viewProfileId": "view.source-portrait-720x1280-v1", "inputProfileId": "input.source-tap-only-v1", "colorGenerationProfileId": "colors.source-whole-board-triples-v1", "plateLifecycleProfileId": "plates.source-lifecycle-v1" },
+      "destination": { "profileId": "destination.source-three-boxes-plus-tray-v1" },
+      "coverage": { "profileId": "coverage.source-higher-layer-contact-v1" },
+      "motion": { "profileId": "motion.source-gameplay-v1" },
+      "progress": { "profileId": "progress.source-full-box-v1" },
+      "terminal": { "profileId": "terminal.source-base-facts-v1" },
+      "tutorial": { "profileId": "tutorial.source-god-finger-v1", "sourceRootNames": ["GodFinger"], "copyKeys": [], "addsNewInstructionCopy": false },
+      "media": { "assetIds": ["prefab.plate-3h-a", "prefab.plate-3h-b", "prefab.plate-4h-a", "prefab.plate-5h-a", "sprite.screw-source-family", "ui.source-gameplay-view", "ui.source-target-box", "ui.source-temporary-tray", "ui.source-progress", "ui.source-tutorial"], "audioCueIds": ["audio.background", "audio.booster-collect", "audio.fly-back", "audio.treasure-click", "audio.ban"] },
+      "balance": { "expectedFirstClearSeconds": 175, "status": "provisional-tuning-hypothesis", "runtimeTimeLimitAllowed": false }
     }
   ]
 }

@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-20T16:01:19.596+07:00"
+  lastUpdatedAt: "2026-07-20T19:49:14.984+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -196,6 +196,48 @@ checkpoints:
       fidelity obligations with future owners. This checkpoint records contract
       learning only; it does not approve Gate 1, open Stage 2/runtime/QC, create
       a framework request or authorize framework mutation.
+  - id: gate-0-reference-withdrawal-20260720
+    kind: task
+    stageOrGate: Gate 0 reference authority withdrawal correction
+    taskId: stage0-record-withdrawal-and-reopen-gate0
+    reviewedAt: "2026-07-20T17:24:26.330+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-006
+    rationale: >-
+      The developer withdrew `inputs/game-reference-supplement-20260720` after
+      the replacement Gate 0 had been approved against a commit containing that
+      package and supplement-derived decisions. Corrective project evidence now
+      preserves the verbatim historical approval while superseding its current
+      authority, reopens Gate 0, pauses Stage 1 and keeps Gate 1, Stage 2 and
+      runtime closed. Independently current approximate-level, duration and
+      config-only intent is separated from revoked evidence; temporary target
+      authority is limited to original runtime evidence plus eleven inventoried
+      portrait references pending Reference/QC receipts. This non-final
+      checkpoint records a reusable authority-rollback process only. It does
+      not approve a corrected Gate 0, complete any owner correction, create a
+      framework request or authorize framework mutation.
+  - id: gate-0-source-aligned-rebase-ready-20260720
+    kind: gate
+    stageOrGate: Corrected Gate 0 source-aligned candidate ready for developer approval
+    taskId: stage0-reopen-project-after-reference-withdrawal
+    reviewedAt: "2026-07-20T19:49:14.984+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      `PRJ-FL-G0-REBASE-001` reconciles the current Reference, quality-control
+      and Base corrective receipts into one Project candidate: ten explicit
+      complete boards `Customs1..8,Customs3,Customs4`, source/configured counts
+      kept distinct, exact fail-closed catalog lookup, source-aligned tap/
+      three-box/five-tray behavior, bounded runtime/portrait QC authority and a
+      provisional unmeasured 1,800-second curve. This checkpoint adds no new
+      reusable framework root cause: the authority-withdrawal protocol is
+      already recorded by `FW-PROC-006`, while catalog audit history remains
+      preserved by `FW-PROC-004`. It therefore records no-framework-learning
+      rather than duplicating either entry. Corrected Gate 0 is ready for an
+      explicit developer decision but is not approved; Stage 1 stays paused,
+      later gates/runtime stay closed, and no framework request or mutation is
+      created or authorized.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -692,6 +734,62 @@ entries:
       - .agents/skills/implement-retention-feature/SKILL.md
       - .agents/skills/develop-game-in-stages/SKILL.md
       - templates/cocos-game/docs/retention
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-PROC-006
+    category: process
+    title: Reference authority withdrawal must roll back dependent gates without erasing history
+    observation: >-
+      During corrective task `stage0-record-withdrawal-and-reopen-gate0`, the
+      developer withdrew `inputs/game-reference-supplement-20260720` after the
+      replacement Gate 0 approval had named full commit
+      `e5a2543e94b8f0280d21ae821a60a69c37292784`. That commit and later Stage 1
+      work contained catalog, presentation and target claims derived from the
+      withdrawn package. Simply deleting or ignoring the package would leave a
+      factual approval record that still appeared to authorize downstream work;
+      rewriting the record would destroy audit history. The project instead
+      preserved the approval sentence/time/commit with a supersession banner,
+      reopened Gate 0, paused Stage 1, closed later gates/runtime and separated
+      direct developer intent from revoked evidence. Temporary target authority
+      is bounded to original runtime evidence plus an intake inventory of eleven
+      portrait references until stable Reference and QC owners issue corrective
+      receipts.
+    evidencePaths:
+      - .agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md
+      - .agent-work/intake/user-portrait-targets-20260720.json
+      - docs/reference/evidence/runtime/capture-manifest.json
+      - docs/project/GATE-0-APPROVAL-20260720.md
+      - docs/project/GATE-0-CORRECTIVE.md
+      - docs/project/ACCEPTANCE.md
+    stageObserved: Gate 0 reference authority withdrawal correction
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add an explicit reference-authority withdrawal procedure to the staged
+      workflow. It should preserve the original approval and receipts, identify
+      the earliest affected gate and downstream dependency closure, mark that
+      approval superseded as current authority, pause later stages, separate
+      still-current direct product intent from revoked evidence, and require
+      corrective receipts from every owning layer before a new explicit gate
+      approval. Validators should reject an active later stage when its approved
+      evidence package has been withdrawn, while never rewriting historical
+      checkpoint facts.
+    affectedFrameworkAreas:
+      - Stage and gate authority lifecycle
+      - Reference intake withdrawal and evidence provenance
+      - Corrective dependency and context-pack workflow
+      - Completion Review Guide and project-learning checkpoints
+    candidateFrameworkPaths:
+      - .agents/skills/intake-game-reference-package/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - tools/agent-workspace.mjs
     projectStatus: open
     frameworkDisposition:
       decision: pending

@@ -16,22 +16,22 @@
       "path": "docs/project/GATE-0-APPROVAL-20260720.md",
       "purpose": "Developer approval that activates replacement Stage 1 while Gate 1 remains closed.",
       "required": true,
-      "sha256": "e693cdf07af9be0cc5de482ceb5e1958924d7eb0871551a8ff3bb579e2a1eff7",
-      "tokenEstimate": 979
+      "sha256": "9987a2b1c4f66d0165d6ce788e7cb4ff68c2f1b328588ded2ced470f5c6c81b9",
+      "tokenEstimate": 1360
     },
     {
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Current project-owned Stage 1 work order and boundaries.",
       "required": true,
-      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294",
-      "tokenEstimate": 2656
+      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
+      "tokenEstimate": 1871
     },
     {
       "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
       "purpose": "Completed exact ten-level Base contract lifecycle.",
       "required": true,
-      "sha256": "f319d3944263f15745aecf587d277bf5ae10581182cfafd305df5a6d04748221",
-      "tokenEstimate": 620
+      "sha256": "ab2544804f00516d6e6b4cd68f4afe93d50d78bc845c35b62965f2b1d5ff2b14",
+      "tokenEstimate": 717
     },
     {
       "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json",
@@ -48,5 +48,5 @@
       "tokenEstimate": 2746
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.420Z"
+  "generatedAt": "2026-07-20T13:18:53.504Z"
 }

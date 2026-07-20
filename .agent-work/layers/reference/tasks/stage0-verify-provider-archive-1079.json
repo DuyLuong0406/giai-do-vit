@@ -33,7 +33,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/reference/evidence/provider-archive-20260720/verification.json",
     "docs/reference/evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md",

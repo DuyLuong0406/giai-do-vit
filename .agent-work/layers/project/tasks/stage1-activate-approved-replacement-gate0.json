@@ -3,7 +3,7 @@
   "id": "stage1-activate-approved-replacement-gate0",
   "layerId": "project",
   "kind": "delivery",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Record replacement Gate 0 approval and activate Stage 1 contract revalidation",
   "acceptanceIds": [
     "PRJ-G0-APPROVAL-001",
@@ -38,10 +38,16 @@
   "quality": {
     "mode": "enabling-only"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     ".agent-work/layers/project/receipts/stage1-activate-approved-replacement-gate0-20260720.json",
     "docs/project/GATE-0-APPROVAL-20260720.md",
     "docs/project/REVIEW-GUIDE.md"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "STAGE0-GATE0-APPROVAL-SUPERSEDED-20260720",
+    "summary": "The approved full baseline commit contained the withdrawn supplement, so the approval is historical and Gate 0 must reopen.",
+    "evidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+    "invalidatedAt": "2026-07-20T10:14:39.089Z"
+  }
 }

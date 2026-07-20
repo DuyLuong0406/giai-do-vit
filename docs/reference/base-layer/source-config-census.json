@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provenance": "inferred-compiled-build-static",
-  "authorityBoundary": "This is a normalized census of the supplied compiled playable build. It is evidence, not original authoring source and not the project-owned ten-level catalog.",
+  "authorityBoundary": "This is a normalized census of the supplied compiled playable build. It is evidence, not original authoring source and not an approved project-owned level catalog.",
   "sources": {
     "playableBuildTreeSha256": "4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3",
     "compiledBundle": {
@@ -128,7 +128,7 @@
     "detailsDirectory": "docs/reference/base-layer/source-layouts",
     "directSelection": "levelIndex 0..7 -> Customs1..Customs8",
     "repeatSelection": "levelIndex > 7 -> customsList[levelIndex % (customsList.length - 1) + 1]",
-    "repeatConsequence": "Customs1 never repeats; Customs2..Customs8 repeat forever in a seven-layout cycle.",
+    "repeatConsequence": "Because customsList is zero-based, displayed levels 9..15 map to Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2; that order repeats forever and Customs1 never repeats.",
     "totalPlateInstances": 104,
     "allAuthoredInstanceRotationZDegrees": 0
   },
@@ -153,15 +153,12 @@
   "presentation": {
     "sourceCopyExamples": ["Cấp độ : N", "Tiến độ N%", "Chiến thắng", "Tiền thưởng lần đầu", "Thất bại", "Thật đáng tiếc"],
     "standaloneFontAsset": false,
-    "resultRewardPresentation": "First-clear X2 panel and external C_GameEnd(2); replay has no first-clear reward panel.",
-    "plus50CoinReward": false,
-    "epicEmojiResult": false
+    "resultRewardPresentation": "First-clear X2 panel and external C_GameEnd(2); replay has no first-clear reward panel."
   },
   "coverage": {
     "everyPackageFile": "docs/reference/product/file-census.json",
     "assetMapping": "docs/reference/base-layer/ASSET-AUDIT.md",
     "elementMapping": "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
-    "levelEvidence": "docs/reference/base-layer/LEVEL-EVIDENCE.md",
-    "targetScreens": "docs/reference/evidence/targets-20260720/manifest.json"
+    "levelEvidence": "docs/reference/base-layer/LEVEL-EVIDENCE.md"
   }
 }

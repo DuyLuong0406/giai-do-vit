@@ -15,72 +15,72 @@
       "path": "docs/base-layer/GD.md",
       "purpose": "Player fantasy and gameplay flow.",
       "required": true,
-      "sha256": "92d187c3d28d67eee779bb79f1f25c873909fd7be742757110fc749cbc75029d",
-      "tokenEstimate": 2371
+      "sha256": "c069ed81502c9c3a23674852ecfeeb51e0cf7d33f7f633e9e73ec934f411c163",
+      "tokenEstimate": 1760
     },
     {
       "path": "docs/base-layer/MECHANICS.md",
       "purpose": "Approved mechanic contracts and provenance.",
       "required": true,
-      "sha256": "6f351588bd55d938410c6ce34af34c90c9e03e277dcc3fdfb6899d9ab9b1c75f",
-      "tokenEstimate": 1844
+      "sha256": "b919d6b53bb755a4303c6d846563d284989a85e3dab5d7b3a341207e9bac927e",
+      "tokenEstimate": 1711
     },
     {
       "path": "docs/base-layer/BALANCING.md",
       "purpose": "Approved tunable values and tables.",
       "required": true,
-      "sha256": "2b54cb242949688c1f20543db4da05ce91641f89e6ceacc82b84ddd818ffae77",
-      "tokenEstimate": 1328
+      "sha256": "04928ae4dd48318d2cd89ec79b0ba63523216a939ac61e35a49b24c6ee2030e8",
+      "tokenEstimate": 1039
     },
     {
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Immutable run input and factual output.",
       "required": true,
-      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb",
-      "tokenEstimate": 3053
+      "sha256": "845e8687f4e6750c772949271a8ff80a05bb14251c4087e69c64915818aab853",
+      "tokenEstimate": 1280
     },
     {
       "path": "docs/base-layer/DATA.md",
       "purpose": "Run-local state and configuration ownership.",
       "required": true,
-      "sha256": "840e3d2f444433587ea0d2ecc918e2691d7643949d65f6d5f9337af0b605e867",
-      "tokenEstimate": 2715
+      "sha256": "e080b42227bafeeebdfc96b9b1fc42f4627b00a1a755a8686d0907668eb0ed60",
+      "tokenEstimate": 1538
     },
     {
       "path": "docs/base-layer/TECH.md",
       "purpose": "Runtime algorithm and adapter constraints.",
       "required": true,
-      "sha256": "ab17e8a30e23423d5e5ee888f3c05497f85f7ba96d4d0c2e7455944af919b8f0",
-      "tokenEstimate": 2301
+      "sha256": "f790afe9bebcffde6afafbc198243e5c188aac7f991e51cea8e76800dc4a123d",
+      "tokenEstimate": 1483
     },
     {
       "path": "docs/base-layer/UI-UX.md",
       "purpose": "Gameplay presentation and controls.",
       "required": true,
-      "sha256": "b98c7ab8a46cf5e861c817c5f5446dfc4cbe1b9aef367213c9b2c99aa21538da",
-      "tokenEstimate": 1617
+      "sha256": "0c834ea6e37ef616eb4e854af768657345c1d10da9b0c7c2d82bb31692baffbd",
+      "tokenEstimate": 1177
     },
     {
       "path": "docs/base-layer/ELEMENTS.md",
       "purpose": "Owned visual, audio and VFX elements.",
       "required": true,
-      "sha256": "21279f54635e4b901c521a16498faf5bc21bd9a0cbff86cff15d8664a5b4f78b",
-      "tokenEstimate": 2171
+      "sha256": "8910be1a04818f5758b5dd4c01ddd9f395ed024bde905f0e3c19627b7676e63c",
+      "tokenEstimate": 1576
     },
     {
       "path": "docs/base-layer/LAB.md",
       "purpose": "Independent Lab scenarios and evidence surfaces.",
       "required": true,
-      "sha256": "f075d87c92c07af68ecd664cc7d08ff265d55813ac01e55643735f78b581f730",
-      "tokenEstimate": 1330
+      "sha256": "faf7fdb4dfec0448972394f74493550f0251816a65b8c8ba4f6fa96c4eadf2d6",
+      "tokenEstimate": 1401
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Base Layer acceptance IDs.",
       "required": true,
-      "sha256": "9fa7e97df802a2a6e76a93c0b8f023340e4a956825619402ce7db894361101d7",
-      "tokenEstimate": 5179
+      "sha256": "00e3563c8837bce815ef98ec65ad0d1fd3153e4c7bd5a2daba65b282869a1493",
+      "tokenEstimate": 2973
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.389Z"
+  "generatedAt": "2026-07-20T13:18:53.461Z"
 }

@@ -24,6 +24,8 @@ Arrow handlers browse downward only above 0 and upward only below 50, so ordinar
 
 Runtime reconciliation: `REF-RT-002` shows locked level 2 and browse states at display levels 1 and 51. No storage was inspected or modified, so initialized index 51/display level 52 and malformed-storage cases remain static-only.
 
+`USER-PORTRAIT-001`, `006`, and `010` visibly sample selectors labeled levels 3–5 using a common template. They do not prove arrow/start behavior, unlock state, reward availability, or an approved mapping from the label to a future catalog entry.
+
 ## 3. Base Layer run
 
 The selected prefab is instantiated, screw colors are generated in triples and globally shuffled, three target boxes and a five-slot temporary tray initialize, background audio starts, title becomes `Cấp độ : N`, and progress starts at 0%.
@@ -36,11 +38,15 @@ Each tap follows [base-layer/MECHANICS.md](../base-layer/MECHANICS.md). The run 
 
 Runtime reconciliation: `REF-RT-003..007` show clean level 1/2 boards, accepted matching transfer, covered rejection, nonmatching tray routing, before/after auto-drain, target-box completion/departure/replacement and progress. Exact drain order, formal easing/timing/audio and isolated plate physics response were not instrumented.
 
+`USER-PORTRAIT-002..004` and `007..008` add only sampled visual states labeled levels 3 and 4. Their displayed percentages and changed board/box contents are observations, not an ordered flow trace or proof of the source mechanics/progress formula. Cropping, occlusion, and browser chrome prevent complete geometry claims. There is no level-5 gameplay image.
+
 ## 4. Post — first clear
 
 If completed level index is at or beyond current progression, the first-clear result appears, plays win feedback, shows reward `X2`, increments the highest index, persists it to `C_Screw`, and emits external `C_GameEnd(2)`. Continue returns to selection at the new highest index.
 
 `REF-RT-008` observes progress 40/60/80/100%, `Chiến thắng`, `Tiền thưởng lần đầu`, `X2`, `Tiếp tục` and level 2 unlocked in-session. Persistence after reload, save/event order, animation timing and audio remain unobserved.
+
+`USER-PORTRAIT-005`, `009`, and `011` visibly sample the first-clear panel for labels 3–5; the level-4 frame contains confetti. They do not prove pass causality, grants, persistence, continue routing, animation cadence, or audio.
 
 ## 5. Post — replay clear
 
@@ -66,4 +72,4 @@ Gameplay exit opens a modal asking `Bạn có chắc chắn muốn thoát không
 - Portal SDK, auth/profile/ranking and ad modules are separate from the game flow.
 - The standalone clone must expose explicit platform-unavailable behavior rather than silently requiring the portal.
 
-`REF-RT-012` contains six console entries in three repeated pairs for VNG GameInfoLoader/game-info failure while selector/gameplay remained available. No intentionally blocked-network or loading-overlay fallback was exercised.
+`REF-RT-012` contains six console entries in three repeated pairs for VNG GameInfoLoader/game-info failure while selector/gameplay remained available. It is console/platform-isolation evidence only, not a visual target or proof of general network resilience. No intentionally blocked-network or loading-overlay fallback was exercised.

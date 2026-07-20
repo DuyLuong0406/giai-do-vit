@@ -1,158 +1,138 @@
-# Giai Do Vit - Replacement Gate 0 acceptance and Stage 1 activation
+# Giai Do Vit - acceptance index
 
-## Gate status
+## Current decision state
 
-Current status is **REPLACEMENT_GATE_0_APPROVED / STAGE_1_ACTIVE**. The exact
-developer decision and approved full commit are recorded in
-[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). Stage 1 is active
-for contract revalidation only. Gate 1, Stage 2, runtime implementation and a
-playable Cocos claim remain closed.
-
-Historical Gate 0 commit `9792254` and Stage 1 proposal commit `203bda5` remain
-reviewable history but are not current acceptance authority.
-
-## Current project acceptance index
-
-| ID | Requirement | Owning evidence | Current status |
-| --- | --- | --- | --- |
-| `PRJ-G0-REOPEN-001` | Replacement Gate 0 explicitly supersedes the old eight-layout/repeat and portrait baseline; later gates stay closed. | [`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md), [`SCOPE.md`](SCOPE.md) | **APPROVED** as replacement Gate 0 baseline |
-| `PRJ-G0-CONFIG-001` | A selected run resolves one exact, complete, validated Base-owned config entry before interaction; no modulo/default/generated/screenshot/prior-output fallback. | Base `BL-CONFIG-001/002`; [`../base-layer/LEVEL-CONFIG.md`](../base-layer/LEVEL-CONFIG.md); schema and proposed catalog | Gate 0 design approved; Stage 1 contract revalidation active; runtime evidence pending |
-| `PRJ-G0-LEVELS-001` | Exactly ten entries `level-01..level-10` exist; Levels 9/10 are explicit; source eight-layout facts remain traceable. | Reference `REF-LEVEL-001`; Base `BL-LEVEL-001/002`; [`../base-layer/LEVEL-CATALOG.md`](../base-layer/LEVEL-CATALOG.md) | Gate 0 catalog approved; legal-play proof pending |
-| `PRJ-G0-DURATION-001` | Ten first-clear targets total 1,800 seconds; aggregate measured median is 27-33 minutes and each level median is within +/-20%. | Base `BL-DURATION-001`; [`../base-layer/BALANCING.md`](../base-layer/BALANCING.md) | Gate 0 measurement contract approved; player cohort pending |
-| `PRJ-G0-TARGETS-001` | All 15 supplied target PNGs are normalized, coverage/gaps are explicit and images are QC-only metadata. | Reference `REF-TARGET-001`; QC `QC-TARGET-001..004`; [`../quality/stage0-level-config-baseline/TARGET-OUTPUT.md`](../quality/stage0-level-config-baseline/TARGET-OUTPUT.md) | Gate 0 evidence role approved; Cocos comparison pending |
-| `PRJ-FL-G0-CORRECTIVE-001` | Project learning records the corrective semantic-audit lesson without authorizing framework mutation. | [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml), checkpoint `gate-0-corrective-20260720` | Historical corrective checkpoint must remain valid |
-| `PRJ-G0-APPROVAL-001` | Persist the exact developer approval sentence, actual recording time and approved full baseline commit. | [`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md) | **PASS** |
-| `PRJ-S1-ACTIVATION-001` | Activate Stage 1 only for ordered contract revalidation while Gate 1, Stage 2 and runtime implementation remain closed. | Approval record; [`STAGE-1-PLAN.md`](STAGE-1-PLAN.md) | **ACTIVE** |
-| `PRJ-S1-HISTORY-001` | Preserve all historical/invalidated tasks and commits without reviving them as current authority. | Approval record; task/receipt history | **PASS** |
-| `PRJ-S1-META-DECISION-001` | Limit the current Gate 1 candidate baseline to exact catalog `0..9` plus Base, Neutral, Gearbox and finite `level-progression` contracts; later gates/runtime remain closed. | [`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md); [`SCOPE.md`](SCOPE.md); [`ARCHITECTURE.md`](ARCHITECTURE.md) | **PASS - CONTRACT SCOPE ONLY** |
-| `PRJ-S1-META-DEFER-001` | Explicitly defer economy/`+50`/wallet, energy, shop, hard badge, result celebration, map presentation and first-clear handoff while naming future owners and opening conditions. | [`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md) | **PASS - DEFERRED / NOT ACTIVE** |
-| `PRJ-S1-NEGATIVE-LEGACY-DEFER-001` | Preserve observed safe no-radix legacy parsing; reject negative/unsafe/non-finite truthy parsed values as `legacy-policy-deferred` with no state/storage/capability side effect. | Meta decisions; progression `RET-FIN-006` | **PASS - POLICY DEFERRED FAIL-CLOSED** |
-| `PRJ-FL-S1-META-001` | Record finite-frontier and fail-closed legacy lessons without framework mutation or request authority. | [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml), checkpoint `stage1-meta-feature-deferrals-20260720` | **PASS - NON-FINAL LEARNING CHECKPOINT** |
-| `PRJ-FL-G0-APPROVAL-001` | Record approval as a pure developer decision/state transition with no new framework learning or mutation authority. | [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml), checkpoint `gate-0-corrective-approved-20260720` | **PASS** — evidence-backed checkpoint validation recorded in the project receipt |
-
-## Config-driven acceptance detail
-
-`PRJ-G0-CONFIG-001` and `PRJ-G0-LEVELS-001` require all of the following:
-
-1. Catalog version is `1.0.1-gate0-approved` with ten unique contiguous indices
-   `0..9`, ten stable IDs and ten matching display numbers.
-2. The catalog expands 13 ordered phases, 122 configured phase plate instances
-   and 462 holes from eight content-addressed source layouts.
-3. Every registry and level-local reference resolves; schema shapes are closed;
-   hashes, transforms, capacities and IDs satisfy the semantic validator.
-4. Levels 9 and 10 explicitly reference `Customs2` and `Customs3`. No selection
-   branch derives them from modulo arithmetic.
-5. A run starts only if the selected level is unlocked and exact config lookup
-   succeeds. A progression frontier above index 9 cannot create a level.
-6. Resolution yields a detached immutable `LevelDefinition` snapshot and digest
-   before deterministic construction and before interaction.
-7. Stage 0 docs/inputs/screenshots are not production config sources. The Cocos
-   project packages its approved game-owned catalog.
-8. Missing, invalid or integrity-failed config produces a typed pre-interaction
-   error and leaves no partial playable board.
-9. Per-phase complete triples and phase-local Fisher-Yates use one PRNG stream
-   continued in configured phase order. Whole-level shuffle/slicing is rejected.
-10. All 39 declared phase/seed inventories are triple-count-compatible. This is
-    explicitly not a solvability claim.
-
-The current semantic validator reports: AJV draft 2020-12 PASS, ten levels,
-13 phases, eight source layouts, 1,800 expected seconds, three declared seeds,
-39 phase-inventory checks and 1,521 semantic assertions.
-
-## Duration acceptance detail
-
-The target curve is `90, 120, 180, 180, 210, 180, 210, 240, 180, 210` seconds.
-Measurement starts at first interactive input and ends at the factual first-clear
-terminal. It excludes loading, menus and post-result dwell.
-
-Final balance acceptance requires at least five qualified players, declared
-seeds `0`, `305419896` and `3735928559`, per-level median within `+/-20%`, and
-aggregate median `1,620..1,980` seconds. A visible display timer in Levels 2-5
-clamps at zero and continues; it never creates a fail/timeout result.
-
-## Target-output acceptance detail
-
-- 15 input PNGs are represented by stable target records.
-- 13 distinct file hashes exist; target images 12-14 are byte-identical.
-- Gameplay/result coverage exists for Levels 1-5.
-- Only map coverage exists for Levels 6-9.
-- No supplied Level 10 image exists.
-- Canvas pixel dimensions do not establish the browser viewport.
-- Target images cannot provide geometry, runtime config, OCR-derived copy or
-  mechanic behavior.
-
-The Stage 0 QC Resource Report is correctly blocked/not started for future Cocos
-production. It must not be upgraded to PASS before actual project resources are
-mapped, imported and verified.
-
-## Stage 1 finite progression and defer acceptance
-
-The project decision passes only when all of these remain true:
-
-1. Public progression contains finite
-   `highestPlayableUnlockedLevelIndex: 0..9` and
-   `campaignStatus: in-progress | catalog-completed`; private
-   `progressionCursor` is not exposed.
-2. Safe raw cursors `10`, `12`, `16` and `51` remain unchanged and project to
-   public index `9` plus catalog completion. Final first clear creates no public
-   level `10`.
-3. Slot version stays `1`; no fictional version-2 migration is declared before
-   a shipped version-1 runtime/persisted baseline exists.
-4. Missing, empty, nonnumeric and parsed-zero legacy values resolve to raw `0`;
-   nonnegative safe results remain raw.
-5. Negative, unsafe or non-finite truthy parsed values return
-   `legacy-policy-deferred` with no owner-state install, versioned/raw write,
-   delete, ready capability or product mapping.
-6. `assets/app/contracts/first-clear-handoff.ts` remains dormant provenance and
-   is neither injected nor called by the finite baseline.
-7. Every deferred target concern retains a future owner and explicit opening
-   condition; no placeholder reward, map, result, energy or shop behavior is
-   created.
-
-These decisions unblock only the progression owner's contract evidence. They
-do not themselves approve that owner task, Gate 1, runtime persistence or UI.
-
-## Evidence deliberately deferred to later stages
-
-| Evidence | Why it is not a Gate 0 PASS | Required owner/stage |
+| Boundary | State | Meaning |
 | --- | --- | --- |
-| Solver or legal replay for all ten levels | Triple-compatible color counts do not prove legal solvability. | Base Stage 2 before level activation |
-| Player cohort and 30-minute result | A design curve is not measured playtime. | Base/balance Stage 2 plus independent QC |
-| Production Resource Report PASS | No Cocos resource set or imports exist for this replacement yet. | QC preflight before each visible slice |
-| Cocos Browser Preview in Google Chrome | No replacement implementation exists. | Every player-visible implementation task |
-| Visual fidelity and responsive layout PASS | PNG targets lack actual Cocos comparison and some level coverage. | Independent QC loop |
-| Game-feel, physics, audio and timing PASS | Static config/reference analysis cannot establish feel or mix. | Independent QC loop |
-| Economy, energy, shop, badge, result and map behavior | Explicitly deferred with future fidelity obligation; no approved owned feature specification exists. | Separate future owner task plus explicit approval/resource preflight |
-| First-clear handoff integration | Historical contract file is provenance only and is not current routing authority. | Future Neutral/progression/Gearbox owner tasks after explicit approval |
-| Unsafe legacy-value product mapping | Policy is explicitly deferred to prevent silent user-data rewrite. | Future progression/persistence decision and migration tests |
+| Corrected Gate 0 | **READY_FOR_DEVELOPER_APPROVAL** | Current Reference, QC, Base and Project evidence is coherent enough for a developer decision; it is not approved. |
+| Stage 1 | **PAUSED** | Historical WIP is preserved but not current contract evidence. |
+| Gate 1 | **CLOSED** | Requires a newly approved Gate 0 and refrozen owner contracts. |
+| Stage 2 | **CLOSED** | No runtime work is authorized. |
+| Runtime/gameplay implementation | **CLOSED** | Candidate reports `runtimeApproved=false`. |
 
-## Historical Stage 1 acceptance IDs
+Project-level PASS below means the headless document/evidence condition was
+met. It never means developer Gate 0 approval, current Stage 1 contract freeze,
+resource preflight, legal-play proof or player-visible QC PASS.
 
-The following IDs are retained so review history remains auditable. They are not
-current passes under the replacement baseline.
+## Corrected Gate 0 acceptance
 
-| Historical ID | Current disposition | Required next action |
+| ID | Result | Acceptance oracle |
 | --- | --- | --- |
-| `PRJ-S1-SCOPE-001` | Superseded/needs revalidation | Reconcile ten explicit levels, landscape target and target-first scope after Gate 0 approval. |
-| `PRJ-S1-ARCH-001` | Superseded/needs revalidation | Replace eight-layout/source-repeat assumptions with exact catalog lookup and new ownership. |
-| `PRJ-S1-ACCEPT-001` | Invalidated as current authority | Rebuild cross-owner acceptance against the approved Base config/output boundary. |
-| `PRJ-S1-PLAN-001` | Superseded | Execute the ordered revalidation plan in [`STAGE-1-PLAN.md`](STAGE-1-PLAN.md) only after approval. |
-| `PRJ-FL-G1-001` | Historical checkpoint only | Preserve `gate-1` learning history; do not treat it as approval of the replacement contracts. |
+| `PRJ-G0-REOPEN-001` | **PASS** | Gate 0 is reopened as a source-aligned correction and now marked `READY_FOR_DEVELOPER_APPROVAL`; Stage 1 remains paused and later gates/runtime closed. |
+| `PRJ-G0-CONFIG-001` | **PASS** | Candidate config version `2.0.0-gate0-candidate-source-aligned`, canonical digest `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`, exact lookup/fail-closed policy and `runtimeApproved=false` are consistent across Project and Base evidence. |
+| `PRJ-G0-LEVELS-001` | **PASS** | Ten explicit complete boards map `C1..C8,C3,C4`; configured totals are 132 plates/498 holes/166 triples, separated from eight unique source layouts totaling 104/393/131. |
+| `PRJ-G0-DURATION-001` | **PASS** | Per-level values `75,105,200,175,150,175,235,310,200,175` sum to 1,800 seconds and are explicitly provisional/unmeasured, never a countdown; later 27-33 minute acceptance requires at least five qualified players x three seeds with failures/retries/cancellations retained. |
+| `PRJ-G0-TARGETS-001` | **PASS** | QC authority is exactly bounded to `REF-RT-001..011`, console-only `REF-RT-012` and `USER-PORTRAIT-001..011`; portrait gaps, viewport limits and blocked production preflight are explicit. |
+| `PRJ-G0-REVIEW-001` | **PASS** | The Project Review Guide leads with the candidate objective, risks, decision-order files, exact verification commands/results, limitations, pending stage commit and next developer decision. |
+| `PRJ-FL-G0-CORRECTIVE-001` | **PASS / HISTORICAL** | Withdrawal checkpoint `gate-0-reference-withdrawal-20260720` and `FW-PROC-006` remain unchanged evidence of the rollback; no history is rewritten. |
+| `PRJ-FL-G0-REBASE-001` | **PASS** | Non-final checkpoint `gate-0-source-aligned-rebase-ready-20260720` records this ready-for-review correction without duplicating a framework root cause, creating a framework request or authorizing mutation. |
 
-Historical neutral/Base/Gearbox/progression outputs remain useful inputs only
-where current stable-owner tasks explicitly consume or supersede them. No
-historical receipt or this project decision can open Stage 2.
+Gate verdict: **PENDING EXPLICIT DEVELOPER DECISION**.
 
-## Approved Gate 0 and next exit condition
+## Stage 1 work-control acceptance
 
-The prior approval condition is satisfied by the exact developer sentence and
-full commit recorded in
-[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). Screenshot,
-resource, solver, balance and runtime gaps remain later-stage obligations and
-were not converted into PASS claims.
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-S1-SCOPE-001` | **PASS (pause/plan only)** | Stage 1 scope is limited to post-approval contract refreeze; no runtime or supplement-only feature work is opened. |
+| `PRJ-S1-ARCH-001` | **PASS (pause/plan only)** | Stable owner order and Base/Neutral/Gearbox/progression boundaries are explicit; historical WIP is parked and requires revalidation. |
+| `PRJ-S1-ACCEPT-001` | **PASS (pause/plan only)** | Gate 1 requires owner receipts, focused tests and independent coherence review after corrected Gate 0 approval; no prior Stage 1 evidence is promoted. |
+| `PRJ-S1-PLAN-001` | **PASS (pause/plan only)** | Stage 1 remains paused until explicit developer approval, then Base and Neutral refreeze before Gearbox and progression. |
 
-Stage 1 contract revalidation is active and the required project meta decisions
-are now recorded. Gate 1 remains closed until current stable owners complete
-their ordered contracts/tests, an independent coherence audit passes, the Gate
-1 project-learning checkpoint validates and the developer explicitly approves
-Gate 1. Stage 2 and runtime implementation remain closed.
+These four results validate the plan boundary only. **No current Stage 1
+contract or implementation is accepted.**
+
+## Owning evidence index
+
+### Reference
+
+Receipt:
+`.agent-work/layers/reference/receipts/stage0-rebase-reference-after-supplement-withdrawal-20260720.json`
+(`ready-for-review`). It establishes:
+
+- source totals 8 layouts / 104 plates / 393 holes / 131 triples;
+- source-aligned tap, three-box, five-tray and queue behavior;
+- original runtime `720 x 1280`, DPR 1, portrait, 60 FPS;
+- bounded runtime IDs `REF-RT-001..012`;
+- eleven unique portrait files with partial Levels 3-5 coverage;
+- direct approximate ten-level/thirty-minute config-only intent;
+- no exact project candidate approval.
+
+Detailed Reference acceptance remains in
+[`../reference/INTAKE.md`](../reference/INTAKE.md) and
+[`../reference/REFERENCE-ANALYSIS.md`](../reference/REFERENCE-ANALYSIS.md).
+
+### Quality control
+
+Receipt:
+`.agent-work/layers/quality-control/receipts/stage0-rebase-qc-targets-to-current-evidence-20260720.json`
+(`FIX_READY`). It establishes:
+
+- visual targets `REF-RT-001..011` and `USER-PORTRAIT-001..011`;
+- `REF-RT-012` is console-only, `visualTarget=false`;
+- portrait counts by Levels 1-10 are `0,0,5,4,2,0,0,0,0,0`;
+- catalog evidence integrity PASS;
+- production resource preflight `BLOCKED_NOT_STARTED`;
+- no machine quality check and no player-visible PASS.
+
+Detailed QC acceptance remains in
+[`../quality/stage0-level-config-baseline/TARGET-OUTPUT.md`](../quality/stage0-level-config-baseline/TARGET-OUTPUT.md)
+and its Resource Report.
+
+### Base Layer
+
+Receipt:
+`.agent-work/layers/base-layer/receipts/stage0-rebase-source-aligned-base-design-20260720.json`
+(`FIX_READY`). It establishes the candidate catalog/mechanics and reports:
+
+- strict schema/digest validation;
+- 10 boards / 8 source layouts / configured 132/498/166;
+- 30 seeded board checks and 30 seeded target-queue checks;
+- five Base audio cues, four negative probes and 964 semantic assertions;
+- private test `1 passed / 0 failed`;
+- no runtime, solver, production resources, Chrome evidence or cohort;
+- Stage 1 still paused.
+
+Detailed Base acceptance remains in
+[`../base-layer/ACCEPTANCE.md`](../base-layer/ACCEPTANCE.md).
+
+## Required source-aligned boundary checks
+
+The corrected candidate fails review if any current Project output:
+
+- describes the withdrawn supplement or its targets as current authority;
+- says the historical Gate 0 approval currently authorizes work;
+- says Gate 0 is already approved or Stage 1 active;
+- reports a catalog identity other than the version/digest above;
+- replaces full boards with phases or reports old 122/462 totals;
+- adds landscape, drag/rotation, seven-slot/two-lock rack, display timer,
+  numeric lock or supplement-only result/meta mechanics;
+- permits screenshot/OCR/scene/previous-output/source-formula/modulo/default
+  runtime level construction;
+- treats 1,800 seconds as measured, a countdown or proof of 27-33 minutes;
+- calls evidence-integrity PASS a production resource or player-visible PASS;
+- treats historical Neutral/Base/Gearbox/progression WIP as current contracts.
+
+## Approval and later-gate conditions
+
+Corrected Gate 0 changes from ready to approved only when the developer gives an
+explicit decision against the reviewed current baseline. After approval, the
+orchestrator refreshes context and stable owners refreeze Base and Neutral,
+then Gearbox and finite progression. Gate 1 remains closed until all those
+owner receipts, focused tests and an independent cross-owner coherence audit
+are present and explicitly approved.
+
+Stage 2 additionally requires approved runtime resources, solver/legal replay,
+production APIs/Lab, task-specific QC preflight and later Gate 1 approval.
+
+## Known open evidence
+
+- no developer approval of this corrected candidate;
+- no current TypeScript contract freeze;
+- no legal-play solver/replay proof;
+- no production scene/prefab/font/audio/import inventory;
+- no Cocos Browser Preview or Google Chrome comparison;
+- no measured five-player/three-seed duration cohort;
+- no formal visual, motion, audio, physics, responsive or performance tolerance.
+
+The next required decision is **developer approval or rejection of corrected
+Gate 0**, not Gate 1.

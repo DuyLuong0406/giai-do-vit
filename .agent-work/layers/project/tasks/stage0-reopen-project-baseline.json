@@ -3,7 +3,7 @@
   "id": "stage0-reopen-project-baseline",
   "layerId": "project",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Reopen and normalize the project Gate 0 baseline for ten config-driven levels",
   "acceptanceIds": [
     "PRJ-G0-REOPEN-001",
@@ -74,5 +74,11 @@
     ".agent-work/layers/project/receipts/stage0-reopen-project-baseline-20260720.json",
     "docs/project/GATE-0-CORRECTIVE.md",
     "docs/project/REVIEW-GUIDE.md"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "STAGE0-PROJECT-BASELINE-SUPPLEMENT-WITHDRAWN-20260720",
+    "summary": "The project Gate 0 baseline includes withdrawn screenshot authority and target-derived Base choices.",
+    "evidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+    "invalidatedAt": "2026-07-20T10:14:17.459Z"
+  }
 }

@@ -1,105 +1,106 @@
-# Stage 0 reference completion review guide
+# Stage 0 Reference authority-rebase review guide
 
-## Provider archive revalidation — 2026-07-20
+## Phase objective and expected end state
 
-Objective: verify that the newly supplied `giai-do-vit__1079.zip` pins provider provenance without changing the canonical source/config/layout baseline.
+Review the corrective Reference rebase after withdrawal of the former supplement. The expected end state is:
 
-Expected end state: [verification.json](evidence/provider-archive-20260720/verification.json) records archive SHA-256 `2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631`, 4,690,453 bytes, 99/99 exact normalized path/byte/SHA-256 matches, and zero safety/mismatch/unpaired findings. `inputs/game-reference` remains the working extraction; Base corrective output is rehydrated but not invalidated.
-
-Review [ARCHIVE-VERIFICATION.md](evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md) first, then the archive package manifest/rights, [INTAKE.md](INTAKE.md), [SOURCES.md](SOURCES.md), and [REFERENCE-ANALYSIS.md](REFERENCE-ANALYSIS.md). Confirm `REF-ARCHIVE-001`, `REF-ARCHIVE-EQUIV-001`, and `REF-ARCHIVE-IMPACT-001` pass without reopening any source mechanic/config decision.
-
-Verification expectations: archive validator `valid-with-gaps` with 0 errors/warnings; path-safe temp extraction 99 files; exact matches 99; path issues, mismatches, archive-only and canonical-only payload paths all 0; full workspace validation passes after orchestrator repinning. Known limitation: byte equivalence does not create original authoring-source authority. Replacement Gate 0 remains unopened by this evidence alone.
-
-## Reopened correction objective — 2026-07-20
-
-Confirm that the corrected Stage 0 now distinguishes the **8-layout compiled source baseline** from the developer's **10-level/~30-minute intended product**, inventories every recoverable configuration and Base element, and makes a validated project-owned catalog the only level-loading authority.
-
-Expected corrected end state: the reviewer can verify all 104 source plate instances, see exactly which target features are absent from source, confirm all 15 screenshots are target-only evidence, and make replacement Gate 0 design decisions without allowing pixels or `RunOutput` to become level config. The older objective/review material below remains relevant to the original build/runtime baseline but does not by itself open Stage 1.
-
-### Corrected review order
-
-1. [INTAKE.md](INTAKE.md) — review corrected acceptance records `REF-CONFIG-001`, `REF-ELEMENT-001`, `REF-LEVEL-001`, `REF-TARGET-001`, `REF-CONFLICT-001` and the reopened-gate decisions.
-2. [base-layer/CONFIG-CENSUS.md](base-layer/CONFIG-CENSUS.md) and [source-config-census.json](base-layer/source-config-census.json) — confirm complete surface disposition, source hashes, **60 FPS**, and config authority precedence.
-3. [base-layer/ELEMENT-CONFIG-MAP.md](base-layer/ELEMENT-CONFIG-MAP.md) — confirm every Base element maps to source/project config and target-only candidates are not mislabeled source behavior.
-4. [base-layer/LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md), [source-layout-census.json](base-layer/source-layout-census.json), and representative [level-01.json](base-layer/source-layouts/level-01.json)/[level-08.json](base-layer/source-layouts/level-08.json) — confirm eight authored layouts, exact counts/transforms, repeat formula, ten-level delta, and minimum `LevelDefinition` settings.
-5. [targets-20260720/manifest.json](evidence/targets-20260720/manifest.json) and [CONFLICTS.md](CONFLICTS.md) — confirm 15 artifacts/13 unique hashes and approve/reject each timer/coin/rotation/lock/phase/tray/result/map difference.
-6. Review the original runtime/mechanic/asset evidence in the existing order below, then [REFERENCE-ANALYSIS.md](REFERENCE-ANALYSIS.md) for the corrected conclusion.
-
-### Replacement Gate 0 decisions
-
-1. For target levels 1–5, select source fidelity, intended target replacement, or a documented hybrid per level.
-2. Approve typed behavior/data for every retained target-only mechanic; visual appearance is not a rule specification.
-3. Require explicit project configs for levels 9 and 10 or deliberately approve repetition; never rely on an accidental missing-entry fallback.
-4. Treat ~30 minutes as a measured first-clear content budget unless a separate countdown rule is approved.
-5. Keep Base `RunOutput` factual; economy/progression/results are interpreted after the run by their owners.
-
-## Objective and expected end state
-
-Confirm that the supplied compiled screw-puzzle build is fully bounded, every package/runtime artifact is traceable, visible behavior is reconciled without overclaim, and the reference slice is suitable for explicit developer Gate 0 approval.
-
-Expected end state: the reviewer can approve `exact-observable-clone`, the constraint register and proposed presentation modes while knowing precisely which facts remain static-only or constrained-unobservable. Approval opens only the next project gate after all project-owned Gate 0 checks pass.
+- only the immutable original package, its verified provider archive, direct developer instructions, original-build runtime evidence, and eleven separately supplied portrait PNGs remain current evidence;
+- the withdrawn supplement is absent, its two derived target records are deleted, and its package IDs/hashes/aliases/mechanics/coverage are not live;
+- original source facts remain: eight serialized layouts, 104 plates, 393 holes, and exact post-level-8 mapping formula/order;
+- `REF-RT-001..011` remain bounded original-build visual/game-feel evidence; `REF-RT-012` is console-only;
+- `USER-PORTRAIT-001..011` are integrity-verified Reference/QC-only images with partial levels 3–5 coverage, no level-5 gameplay, and a recorded browser-chrome limitation;
+- direct product intent remains approximate—about ten config-loaded levels and about thirty minutes first-clear—without approval of an exact catalog, digest, timing table, geometry, mechanics, or terminal progression rule;
+- Stage 1 remains closed pending corrected Gate 0 review and downstream revalidation.
 
 ## Critical decisions and risks
 
-1. Accept observable parity, not unavailable hidden/source identity, as the fidelity contract.
-2. Accept audio mix, index-51/storage injection, simultaneous reservation race, plate physics timing and some portal/modal variants as downstream test obligations rather than observed reference facts.
-3. Keep portal auth/ranking/ads/wallet behavior outside the standalone baseline.
-4. Require reuse of all mapped supplied production assets; do not generate replacements.
-5. Treat relative browser samples as reference windows, not formal timing tolerances.
+1. Accept `exact-observable-clone` as bounded observable parity, not hidden/original-source identity.
+2. Accept the source runtime mapping exactly: zero-based `curIndex > 7 ? curIndex % 7 + 1 : curIndex`; displayed levels 9–15 map to `Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2`, then repeat.
+3. Do not convert “approximately ten / approximately thirty minutes” into exactly ten IDs, 1,800 seconds, per-level durations, or two invented layouts.
+4. Require every future playable level to resolve from validated project-owned config; images, browser crops, runtime output, previous output, and implicit generation/repetition cannot fill missing config.
+5. Accept that portrait stills prove visible samples only. They do not prove transitions, input, matching/routing, progress formula, reward grants, persistence, complete geometry, or catalog mapping.
+6. Record QC crop/scale/scenario normalization before comparing variable-size portrait images, especially browser-chrome `USER-PORTRAIT-004` and clipped/obscured gameplay/result frames.
 
-## Review order
+## Ordered review path
 
-1. [INTAKE.md](INTAKE.md) — approve identity, rights, authority, acceptance records, gap dispositions and presentation-mode recommendation.
-2. [product/RUNTIME-EVIDENCE.md](product/RUNTIME-EVIDENCE.md) and [product/RUNTIME-CHECKPOINTS.md](product/RUNTIME-CHECKPOINTS.md) — confirm each `REF-RT` claim boundary and the constraint register.
-3. [evidence/runtime/capture-manifest.json](evidence/runtime/capture-manifest.json) plus representative `REF-RT-001`, `003`, `008`, `010`, `011` artifacts — confirm provenance/integrity and that screenshots support only the stated visual claims.
-4. [base-layer/MECHANICS.md](base-layer/MECHANICS.md), [base-layer/BALANCING.md](base-layer/BALANCING.md) and [base-layer/BEHAVIOR.md](base-layer/BEHAVIOR.md) — confirm private run state, typed boundary candidates, formulas, capacities and runtime reconciliation.
-5. [gearbox/PREPARATION.md](gearbox/PREPARATION.md), [gearbox/POST.md](gearbox/POST.md) and [retention/level-progression/BEHAVIOR.md](retention/level-progression/BEHAVIOR.md) — confirm ownership, first-clear/replay/failure distinctions and scalar persistence semantics.
-6. [base-layer/ASSET-AUDIT.md](base-layer/ASSET-AUDIT.md), [base-layer/VISUAL-AUDIT.md](base-layer/VISUAL-AUDIT.md) and [retention/level-progression/VISUAL-AUDIT.md](retention/level-progression/VISUAL-AUDIT.md) — confirm production-media reuse and unobserved font/audio/cadence limits.
-7. [REFERENCE-ANALYSIS.md](REFERENCE-ANALYSIS.md), [CONFLICTS.md](CONFLICTS.md) and [PORTING.md](PORTING.md) — approve the conclusion and downstream risk treatment.
+1. [INTAKE.md](INTAKE.md) — confirm all corrective acceptance IDs pass only within Reference ownership, the raw/derived withdrawal boundary is explicit, and no Stage 1 approval is implied.
+2. [REFERENCE-ANALYSIS.md](REFERENCE-ANALYSIS.md) and [CONFLICTS.md](CONFLICTS.md) — confirm the current conclusion retains source/runtime facts, invalidates historical `REF-CON-010..017`, and leaves exact project decisions pending.
+3. [SOURCES.md](SOURCES.md) — confirm authority order: original build/assets, direct approximate intent, portrait visual evidence, then non-authoritative mirror material.
+4. [portrait README](evidence/user-portrait-targets-20260720/README.md) and [manifest](evidence/user-portrait-targets-20260720/manifest.json) — verify 11 stable IDs, bytes/dimensions/hashes, per-image observations/unknowns, no level-5 gameplay, and browser-chrome/clipping limits.
+5. [runtime checkpoint ledger](product/RUNTIME-CHECKPOINTS.md) and [runtime manifest](evidence/runtime/capture-manifest.json) — confirm build hash `4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3`, 720×1280 DPR1 portrait, `001..011` bounded visual/game-feel, and `012` console-only.
+6. [LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md), [source-layout-census.json](base-layer/source-layout-census.json), and [source-config-census.json](base-layer/source-config-census.json) — confirm eight layouts/104 plates/393 holes, exact repeat sequence, config-only safety boundary, and absence of an approved exact project catalog.
+7. [ELEMENT-CONFIG-MAP.md](base-layer/ELEMENT-CONFIG-MAP.md), [VISUAL-AUDIT.md](base-layer/VISUAL-AUDIT.md), and [ASSET-AUDIT.md](base-layer/ASSET-AUDIT.md) — confirm portrait pixels add no executable element, geometry, SpriteFrame, font, or production asset.
+8. [GAME-FLOW.md](product/GAME-FLOW.md), [PREPARATION.md](gearbox/PREPARATION.md), [POST.md](gearbox/POST.md), and [level-progression](retention/level-progression/BEHAVIOR.md) — confirm portrait stills do not extend behavior, transitions, progression, or transactions.
+9. Reference private corrective receipt under `.agent-work/layers/reference/receipts/` — confirm changed-path inventory, input/runtime/portrait hashes, validator commands/results, and no lifecycle/git mutation by the Reference worker.
 
-## Verification
+## Verification commands and expected results
 
-Run every command from the independent game Git root `D:\workspace\cocos-games\giai-do-vit`. The commands below use only the pinned tools and skills copied into this game snapshot; they must not depend on any adjacent or external framework checkout.
+Run from the game Git root `D:\workspace\cocos-games\giai-do-vit`.
 
-Correction checks before the original baseline checks:
+1. Original package intake:
 
-1. `node tools\validate-reference-package.mjs --package inputs\game-reference-supplement-20260720 --json`
-   - Expect `valid-with-gaps`, 0 errors; missing supplemental source/user-flow/product-link are declared gaps.
-2. Parse `base-layer/source-config-census.json`, `base-layer/source-layout-census.json`, every `base-layer/source-layouts/level-*.json`, and `evidence/targets-20260720/manifest.json` as JSON.
-   - Expect eight layouts, 104 plates, 393 holes, all plate Z rotations 0°, target manifest 15 files/13 unique SHA-256 values, and source `frameRate` 60.
-3. Re-hash each target path listed in the target manifest.
-   - Expect 15/15 byte counts/dimensions/SHA-256 values to match; targets 12–14 are the only declared duplicate group.
-4. Inspect the level loading contract in [LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md).
-   - Expect missing/invalid config to fail before gameplay; no screenshot, previous output, modulo fallback, or generated board may silently construct a project level.
+   ```powershell
+   node tools\validate-reference-package.mjs --package inputs\game-reference --json
+   ```
 
-1. `node tools\validate-reference-package.mjs --package inputs\game-reference --json`
-   - Expect `valid-with-gaps`, 0 errors, 0 warnings.
-2. `node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .`
-   - Expect `Layered documentation validation passed`; any project-owned failure must be routed to its stable writer.
-3. `node tools\agent-workspace.mjs validate --project . --full --json`
-   - Expect 0 errors and 0 warnings.
-4. Run the three `reference-tree-v1` commands and eight-layout extraction command in [product/EXTRACTION-NOTES.md](product/EXTRACTION-NOTES.md).
-   - Expect the three documented hashes and level rows `4/15`, `6/24`, `15/57`, `13/48`, `11/39`, `13/48`, `18/69`, `24/93` for plates/holes.
-5. Validate [product/file-census.json](product/file-census.json).
-   - Expect 102 unique package rows, valid SHA-256 values, no `OTHER` class and counts matching [product/FILE-CENSUS.md](product/FILE-CENSUS.md).
-6. Validate [evidence/runtime/source-artifact-inventory.json](evidence/runtime/source-artifact-inventory.json) against the canonical payload and source-copy hashes recorded in [evidence/runtime/capture-manifest.json](evidence/runtime/capture-manifest.json).
-   - Expect 66/66 source inventory entries valid; 62 canonical JPEGs after two documented duplicate omissions; 12 parseable checkpoint `capture.json` files.
-7. `node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0`
-   - Expect the project-owned report to contain a valid Gate 0 checkpoint; if absent, route it to `project-agent` rather than editing it here.
+   Expected: `valid-with-gaps`, zero errors, zero warnings; missing original source/GD/user-flow/product-link remain truthful gaps.
 
-Framework-learning handoff: cross-layer request `ref-runtime-learning-20260717` (reference → project) cites the runtime report, normalized manifest and final analysis. Its completion is project-owned and never authorizes shared-framework mutation.
+2. Layered Stage 0 docs:
 
-Manual scenarios to compare during later Cocos QC: selector bounds/lock; clean levels 1/2; matching and covered screws; tray drain; box lifecycle; first/replay win; sequential full-tray failure; exit cancel/confirm; optional portal-service failure isolation.
+   ```powershell
+   node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
+   ```
 
-## Known limitations and exclusions
+   Expected: PASS for the current docs tree.
 
-- No original source/GD/user-flow/product URL exists.
-- Chrome version, user agent, locale and formal reference tolerances are unavailable.
-- Audio was not audibly captured; no font file is declared.
-- `localStorage` was not inspected or changed; reload persistence and parser edge cases remain implementation tests.
-- True sub-frame concurrency and modal pause/input blocking were not probed.
-- Generated/vendor engine files and unclassified portal mirror files do not need deep review.
-- Runtime JPEGs are evidence, not production assets.
+3. Machine-readable evidence:
 
-Stage commit: pending orchestrator commit.  
-Next unopened gate: Stage 1 project constraints, only after explicit Gate 0 approval and all project-owned Gate 0 validators pass.
+   ```powershell
+   Get-Content docs\reference\base-layer\source-config-census.json -Raw | ConvertFrom-Json | Out-Null
+   Get-Content docs\reference\base-layer\source-layout-census.json -Raw | ConvertFrom-Json | Out-Null
+   Get-Content docs\reference\evidence\user-portrait-targets-20260720\manifest.json -Raw | ConvertFrom-Json | Out-Null
+   ```
+
+   Expected: all parse without error; source totals are 8/104/393 and portrait integrity is 11/11 with eleven unique hashes.
+
+4. Withdrawal boundary:
+
+   ```powershell
+   if (Test-Path inputs\game-reference-supplement-20260720) { throw 'withdrawn raw supplement was recreated' }
+   if (Test-Path docs\reference\evidence\targets-20260720) { throw 'withdrawn derived targets still exist' }
+   ```
+
+   Expected: no output/error.
+
+5. Portrait integrity: recompute every PNG byte count, dimensions, and SHA-256 against the normalized manifest.
+
+   Expected: 11 files checked, 11 byte matches, 11 dimension matches, 11 hash matches, 11 unique hashes. Do not crop or rewrite the evidence PNGs during this check.
+
+6. Authority/link scan:
+
+   ```powershell
+   rg -n "giai-do-vit-level-targets-20260720|TARGET-20260720-|IMG-TGT-|QC-TARGET-|REF-TARGET-001" docs\reference --glob '!REVIEW-GUIDE.md'
+   ```
+
+   Expected: no live Reference match. Explicit historical withdrawal wording may name only superseded record ranges, not revive their content.
+
+7. Input/runtime immutability and changed-scope diff:
+
+   ```powershell
+   git diff -- inputs\game-reference docs\reference\evidence\runtime
+   git diff --check -- docs\reference .agent-work\layers\reference
+   ```
+
+   Expected: no raw input/runtime diff; no whitespace errors in Reference-owned changes.
+
+## Known limitations and out of scope
+
+- Original authoring source, GD, authored flow, product URL, standalone font identity, audible mix, exact timing tolerance, true sub-frame race behavior, storage injection/reload evidence, and complete portal failure coverage remain unavailable.
+- Portrait coverage is partial and still-image-only: no level-5 gameplay, no portrait levels 1–2 or 6+, browser chrome in one frame, and clipped/obscured boards.
+- Exact project catalog/content, any future mechanics, balance/pacing table, persistence contract, and downstream implementation are not approved here.
+- Generated Cocos 2 runtime files/vendor modules and immutable runtime JPEGs do not need deep review beyond pinned hashes/inventory.
+- This Reference worker does not edit Project/QC/Base implementation outputs, task lifecycle, git branches, commits, or framework files.
+
+## Handoff state
+
+No corrective stage commit is created by this layer worker; the orchestrator owns lifecycle and commit handoff. The next unopened gate is corrected developer Gate 0 approval. Stage 1 and later stages remain closed until downstream invalidations are revalidated against this authority set.

@@ -22,7 +22,7 @@ Provenance for all source rows is **inferred compiled-build static evidence**, s
 | Board screw / one per authored hole | `Screw1`, asset 65, UUID `b9FU…`; `C_Screw`, `C_SwitchFrame` | generated color ID 0..4; five ordered SpriteFrames | live/removed, enabled input, collision coverage | Color is run-generated in triples, not layout-authored. |
 | Transient flying screw / pooled | same screw visual family, created by controller | start/destination coordinates; lift/rotation/speed/settle constants | tween phase and destination reservation | Visual transfer only; not an authored level element. |
 | Active color target box / 3 | `C_Box` children of `GameScrewView` | x positions −178/0/178; three local holes at (−40,−26), (40,−26), (0,26); target color queue | active/color, occupied and reserved slots | First matching box receives screw; observed in Chrome. |
-| Temporary fail tray / 1 | `C_SpBox` child of `GameScrewView` | five local holes at x −128/−64/0/64/128 | color per occupied slot plus reservations | Fifth committed screw with no reservation triggers fail. Source capacity is five, not target screenshot's seven visible sockets. |
+| Temporary fail tray / 1 | `C_SpBox` child of `GameScrewView` | five local holes at x −128/−64/0/64/128 | color per occupied slot plus reservations | Fifth committed screw with no reservation triggers fail. This source capacity is independently static/runtime backed. |
 | Progress bar and label / 1 each | serialized refs on `GameScrewView` | total hole count; formula `1 - remaining/total`; label rounding formula | displayed percentage after full-box events | No per-screw progress update. |
 | Level title / 1 | serialized label ref | displayed `levelIndex + 1`; source copy `Cấp độ : N` | none after initialization | Presentation input derives from selected config ID. |
 | Board close action / 1 | `C_Game`/view serialized button | confirmation route and localized copy | paused/modal route | Opens exit confirmation; no level geometry. |
@@ -45,43 +45,34 @@ Pack asset names abbreviated with `…` are labels only; exact dependency UUIDs 
 
 These boundary objects may consume the run's factual output, but they cannot mutate Base Layer state or provide ad-hoc geometry after the run starts.
 
-## Target-only candidate elements, not backed by the supplied source
+## Portrait evidence boundary
 
-The following appear in the 2026-07-20 screenshots and are **developer-supplied intended design**, not source-derived config:
+`USER-PORTRAIT-001..011` visibly sample selectors for levels 3–5, gameplay states for levels 3–4, and first-clear results for levels 3–5. They reinforce the visible Vietnamese/cyan/glossy style, source-like five-color screw family, level/progress labels, close control, layered plate silhouettes, and first-clear `X2` presentation.
 
-| Candidate element | Target evidence | Source comparison | Required decision/config ownership |
-| --- | --- | --- | --- |
-| Countdown timer | targets 03, 05, 06, 08, 10, 11 | no run countdown; `_timer=1` is internal plate polling | Explicit level/global rule plus timeout outcome; project-owned. |
-| Coin balance and +50 reward | gameplay/result targets | source has no wallet and uses first-clear X2 handoff | Retention/economy contract; never Base output mutation. |
-| Drag-to-rotate board | target 03 and changed level-5 orientation | source has no rotation input; all 104 authored instances have 0° Z rotation | Explicit rotation control/rules in level config and Base mechanics if approved. |
-| Seven-socket rack and two lock icons | gameplay targets | source temp tray has five playable slots; target boxes are separate 3×3 objects | Define whether sockets are fail buffer, storage, unlock milestones, or decoration. |
-| Lock/key box with numeric state | targets 08 and 10 | no lock/key class, prefab, or rule | New typed obstacle config and mechanic. |
-| Two-step/sublevel indicator | targets 05, 06, 08, 10, 11 | source level is one prefab/run, no phase list | New ordered phase config; completion/transition rule required. |
-| Progression map, hard tag, energy, shop | target 15 | source has scalar selector only | New independent retention features or presentation; not Base level geometry. |
-| `Epic!`, emoji reaction, +50 result | result targets | source uses supplied result panels and first-clear X2 | Gearbox Post presentation/economy decision. |
+They do not add a Base element or configuration record. In particular:
 
-No candidate may be implemented merely by visually tracing a screenshot. It needs an approved typed setting and acceptance rule.
+- level 5 has no gameplay frame;
+- level-4 gameplay frames clip the board;
+- the level-3 84% frame contains browser chrome and no visible board;
+- box contents, gray circles, percentages, and changed boards are visible states, not proof of routing, capacity, causality, transition order, or a progress formula;
+- every image is Reference/QC-only and cannot be imported as art or traced into exact geometry.
 
-## Minimum project-owned `LevelDefinition` needed to load a level
+The withdrawn supplement's former candidate-element map has been removed. No mechanic or UI element inferred only from that material is approved.
 
-This is a normalization requirement, not a claim that the compiled source contained this schema. Each of the requested ten levels must be a validated data object containing at least:
+## Preliminary project-owned level-input boundary
 
-1. identity/version: stable `levelId`, display number, schema version;
-2. pacing: expected first-clear duration and optional approved timer/timeout rule;
-3. board coordinate/camera profile;
-4. ordered phases (one phase if no multi-step mechanic);
-5. per phase, ordered layers and every plate instance: stable instance ID, archetype ID, transform, sibling order;
-6. each plate archetype's exact ordered hole anchors/capacity and physics/collider profile;
-7. color-generation policy: five-color palette, triple grouping, random/seed policy or explicit assignment;
-8. destination rules: active target box count/capacity and temporary tray capacity;
-9. obstacle records such as locks/keys/rotation, only when the corresponding mechanic is approved;
-10. tutorial steps and UI target flags;
-11. pass/fail rules and factual result fields;
-12. asset/audio references by stable project IDs;
-13. validation invariants: unique IDs, known archetypes/assets, valid transforms, holes divisible by three under triple grouping, solvable state, and no screenshot/output dependency.
+The following is a safety boundary, not a frozen schema or approval of an exact catalog. Every playable entry eventually needs a validated immutable data object with:
 
-The detailed authoring contract and ten-level evidence boundary are in [LEVEL-EVIDENCE.md](LEVEL-EVIDENCE.md).
+1. stable identity and schema/revision information;
+2. an approved board/layout reference or complete approved geometry, never pixels or prior output;
+3. ordered source-equivalent layers/instances when a decoded source layout is used;
+4. approved color-generation, destination, pass/fail, physics, tutorial, and presentation settings;
+5. stable project-local media references;
+6. validation for identity, known archetypes/assets, transforms, hole/count invariants, and independence from screenshots/runtime output;
+7. factual run-output fields only; progression/reward decisions remain outside Base.
+
+Direct intent is approximately ten config-loaded levels and approximately thirty minutes of first-clear play. Exact count, IDs, mapping, pacing, extra layouts, and any mechanic extension remain pending. The evidence boundary is in [LEVEL-EVIDENCE.md](LEVEL-EVIDENCE.md).
 
 ## Acceptance: `REF-ELEMENT-001`
 
-Status: **PASS** when every source-backed Base element maps to serialized or compiled configuration, every runtime-only field is separated from authored input, all non-Base boundary elements have an owner, and every screenshot-only element is marked as intended design requiring explicit project config. This document meets that condition for the corrected Stage 0 evidence set.
+Status: **PASS** when every source-backed Base element maps to serialized or compiled configuration, every runtime-only field is separated from authored input, all non-Base boundary elements have an owner, and portrait pixels remain visual/QC evidence rather than elements/config/assets. This document meets that condition for the corrected Stage 0 evidence set; it does not approve a project catalog.

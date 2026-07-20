@@ -3,7 +3,7 @@
   "id": "stage0-catalog-level-targets",
   "layerId": "quality-control",
   "kind": "delivery",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Catalog the fifteen supplied level images as the reopened Stage 0 target output baseline",
   "acceptanceIds": [
     "QC-TARGET-001",
@@ -32,5 +32,11 @@
     "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
     "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
     "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "STAGE0-QC-SUPPLEMENT-AUTHORITY-REVOKED-20260720",
+    "summary": "The fifteen-image QC catalog points only to the withdrawn supplement; temporary targets must use runtime evidence and the eleven new portrait references.",
+    "evidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+    "invalidatedAt": "2026-07-20T10:11:46.991Z"
+  }
 }

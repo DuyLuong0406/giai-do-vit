@@ -14,23 +14,23 @@
       "path": "docs/reference/INTAKE.md",
       "purpose": "Validated input status, rights, gaps and presentation readiness.",
       "required": true,
-      "sha256": "278623e28dc3056981d03255456187f0a0042537701d07757675535bf9fa701a",
-      "tokenEstimate": 4276
+      "sha256": "4b05e80b2acff9921b7e5714e9d3dad0e09f200093e78272f7445febcdd51b17",
+      "tokenEstimate": 5258
     },
     {
       "path": "docs/reference/REFERENCE-ANALYSIS.md",
       "purpose": "Developer and AI reading map for supplied evidence.",
       "required": true,
-      "sha256": "fa6fdb8790e31ba6614c0353f28942ffe307b6a069898ced931015ef53b72d10",
-      "tokenEstimate": 3389
+      "sha256": "fe3b2d8a0dcae37494ba77141f4827ab5e8840ffab68419bda9694f9a54d7e49",
+      "tokenEstimate": 3697
     },
     {
       "path": "docs/reference/CONFLICTS.md",
       "purpose": "Unresolved evidence conflicts and selected resolutions.",
       "required": true,
-      "sha256": "0a9ef8ecfc3f9608698dbf50c3906f523b1476d2352398a811ce6dbfa2454b06",
-      "tokenEstimate": 1318
+      "sha256": "303e275a9515e4a3156ae15658dcfa77a89386d33ed4e5fa57e8ea43d7fd47e4",
+      "tokenEstimate": 1176
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.400Z"
+  "generatedAt": "2026-07-20T13:18:53.476Z"
 }

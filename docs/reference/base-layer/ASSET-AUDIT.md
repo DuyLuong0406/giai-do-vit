@@ -66,3 +66,5 @@ Mapping anchor: packed Game asset `C_SoundManager.soundFile` order plus `SoundNa
 - No missing native game file was discovered statically: config/pack linkage accounts for 61 PNG/61 SpriteFrame and seven audio files.
 - Manifest completeness remains `unknown`, but representative selector, board, result and exit screens are reconciled in [RUNTIME-EVIDENCE.md](../product/RUNTIME-EVIDENCE.md).
 - Portal logo/cover images outside the declared art root are unclassified and must not be used.
+- `USER-PORTRAIT-001..011` are comparison evidence only. They are not declared production art, may not be imported into the Cocos project, and may not replace or extend the 61-PNG/61-SpriteFrame plus seven-audio source inventory.
+- The portrait selector/gameplay/result samples visibly align with the supplied rounded cyan panels, five-color screw/box family, victory panel, `X2`, and confetti families, but pixels do not prove UUID linkage, trim/cap-inset metadata, font identity, or complete asset coverage.

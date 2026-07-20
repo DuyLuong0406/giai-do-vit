@@ -3,7 +3,7 @@
   "id": "stage0-correct-level-config-baseline",
   "layerId": "reference",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Correct Stage 0 reference baseline for config-driven ten-level scope",
   "acceptanceIds": [
     "REF-CONFIG-001",
@@ -62,7 +62,12 @@
     "docs/reference/base-layer/LEVEL-EVIDENCE.md",
     "docs/reference/base-layer/source-config-census.json",
     "docs/reference/base-layer/source-layout-census.json",
-    "docs/reference/evidence/targets-20260720/manifest.json",
     ".agent-work/layers/reference/receipts/stage0-correct-level-config-baseline-20260720.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "STAGE0-REFERENCE-SUPPLEMENT-WITHDRAWN-20260720",
+    "summary": "Developer withdrew the supplemental package and replaced its target authority with runtime evidence plus eleven new portrait references.",
+    "evidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+    "invalidatedAt": "2026-07-20T10:10:47.668Z"
+  }
 }

@@ -3,7 +3,7 @@
   "id": "stage0-normalize-config-driven-base-design",
   "layerId": "base-layer",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Normalize the config-driven Base Layer design for the reopened Gate 0",
   "acceptanceIds": [
     "BL-GD-001",
@@ -89,5 +89,11 @@
     "docs/base-layer/ACCEPTANCE.md",
     "docs/base-layer/REVIEW-GUIDE.md",
     ".agent-work/layers/base-layer/receipts/stage0-normalize-config-driven-base-design-20260720.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "STAGE0-BASE-SUPPLEMENT-DERIVATION-WITHDRAWN-20260720",
+    "summary": "The current Base design and catalog encode mechanics, presentation and target IDs derived from withdrawn screenshots.",
+    "evidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+    "invalidatedAt": "2026-07-20T10:14:07.838Z"
+  }
 }

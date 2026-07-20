@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-rebase-source-aligned-base-design-20260720",
+  "targetTaskId": "stage0-rebase-source-aligned-base-design",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "producedAt": "2026-07-20T19:20:02.5775762+07:00",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "workerDisposition": "FIX_READY",
+  "taskLifecycle": {
+    "completed": false,
+    "staged": false,
+    "committed": false,
+    "gate0Claimed": false,
+    "stage1Resumed": false
+  },
+  "acceptanceIds": ["BL-GD-001", "BL-CONFIG-001", "BL-CONFIG-002", "BL-ELEMENT-001", "BL-LEVEL-001", "BL-LEVEL-002", "BL-DURATION-001", "BL-CON-001", "BL-CON-002", "BL-CON-003", "BL-CON-004", "BL-CON-005", "BL-CON-006", "BL-CON-007", "BL-CON-008", "BL-CON-009", "BL-CON-010"],
+  "changedPaths": [
+    "docs/base-layer/GD.md",
+    "docs/base-layer/MECHANICS.md",
+    "docs/base-layer/BALANCING.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ELEMENTS.md",
+    "docs/base-layer/UI-UX.md",
+    "docs/base-layer/TECH.md",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/LEVEL-CONFIG.md",
+    "docs/base-layer/LEVEL-CATALOG.md",
+    "docs/base-layer/CONFIG-CENSUS.md",
+    "docs/base-layer/config/level-config.schema.json",
+    "docs/base-layer/config/level-catalog.proposed.json",
+    "docs/base-layer/LAB.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/base-layer/REVIEW-GUIDE.md"
+  ],
+  "outputHashes": [
+    {"path": "docs/base-layer/GD.md", "bytes": 7040, "sha256": "c069ed81502c9c3a23674852ecfeeb51e0cf7d33f7f633e9e73ec934f411c163"},
+    {"path": "docs/base-layer/MECHANICS.md", "bytes": 6843, "sha256": "b919d6b53bb755a4303c6d846563d284989a85e3dab5d7b3a341207e9bac927e"},
+    {"path": "docs/base-layer/BALANCING.md", "bytes": 4154, "sha256": "04928ae4dd48318d2cd89ec79b0ba63523216a939ac61e35a49b24c6ee2030e8"},
+    {"path": "docs/base-layer/DATA.md", "bytes": 6150, "sha256": "e080b42227bafeeebdfc96b9b1fc42f4627b00a1a755a8686d0907668eb0ed60"},
+    {"path": "docs/base-layer/ELEMENTS.md", "bytes": 6301, "sha256": "8910be1a04818f5758b5dd4c01ddd9f395ed024bde905f0e3c19627b7676e63c"},
+    {"path": "docs/base-layer/UI-UX.md", "bytes": 4706, "sha256": "0c834ea6e37ef616eb4e854af768657345c1d10da9b0c7c2d82bb31692baffbd"},
+    {"path": "docs/base-layer/TECH.md", "bytes": 5929, "sha256": "f790afe9bebcffde6afafbc198243e5c188aac7f991e51cea8e76800dc4a123d"},
+    {"path": "docs/base-layer/INPUT-OUTPUT.md", "bytes": 5120, "sha256": "845e8687f4e6750c772949271a8ff80a05bb14251c4087e69c64915818aab853"},
+    {"path": "docs/base-layer/LEVEL-CONFIG.md", "bytes": 6621, "sha256": "8b737a4519d9c233047d03755080717b32157f0771da290c820e8b15b47437f0"},
+    {"path": "docs/base-layer/LEVEL-CATALOG.md", "bytes": 6025, "sha256": "2994d98fa9473becf9ca31636af5c269b27583de83e7b70a5e7c12959491f316"},
+    {"path": "docs/base-layer/CONFIG-CENSUS.md", "bytes": 6712, "sha256": "79ea10c9b299cda383177ef78af4fde17a480b59bd6fe98a185faa0f74dcfeff"},
+    {"path": "docs/base-layer/config/level-config.schema.json", "bytes": 32732, "sha256": "79c16dbbdfaecd91db5f918e1ece6d8823abed018c4d5009cb8de855307e3ab3"},
+    {"path": "docs/base-layer/config/level-catalog.proposed.json", "bytes": 38946, "sha256": "3bab8442e93b2bdcbffa2e7c0e3388b7849ffec82051a5ee3bc422e6afd90050"},
+    {"path": "docs/base-layer/LAB.md", "bytes": 5604, "sha256": "faf7fdb4dfec0448972394f74493550f0251816a65b8c8ba4f6fa96c4eadf2d6"},
+    {"path": "docs/base-layer/ACCEPTANCE.md", "bytes": 11891, "sha256": "00e3563c8837bce815ef98ec65ad0d1fd3153e4c7bd5a2daba65b282869a1493"},
+    {"path": "docs/base-layer/REVIEW-GUIDE.md", "bytes": 7704, "sha256": "f894fb3ec7929dc3a47e9d155485968e8591925dc8659b130063a99f6a4b64a5"}
+  ],
+  "privateSupport": {
+    "validator": {"path": ".agent-work/layers/base-layer/scratch/validate-level-catalog.mjs", "sha256": "22c8dd5f93f1020d7cb2bf1421e150b2d2c49080368f6f6344cec9fa3e73d09f"},
+    "test": {"path": ".agent-work/layers/base-layer/scratch/level-catalog.test.mjs", "sha256": "f38a430e2853a2655ffe9a22f333855ddd71f0da3ec72f3430df9e3ef2354ec9"},
+    "receipt": ".agent-work/layers/base-layer/receipts/stage0-rebase-source-aligned-base-design-20260720.json"
+  },
+  "hydration": {
+    "readOrderCount": 37,
+    "readEveryEntryInOrder": true,
+    "activeTaskManifestRead": true,
+    "workspaceBeforeEdits": {"valid": true, "errors": 0, "warnings": 0}
+  },
+  "catalogValidation": {
+    "configVersion": "2.0.0-gate0-candidate-source-aligned",
+    "runtimeApproved": false,
+    "schemaSha256": "79c16dbbdfaecd91db5f918e1ece6d8823abed018c4d5009cb8de855307e3ab3",
+    "catalogFileSha256": "3bab8442e93b2bdcbffa2e7c0e3388b7849ffec82051a5ee3bc422e6afd90050",
+    "catalogCanonicalDigest": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52",
+    "sourceTotals": {"layouts": 8, "plates": 104, "holes": 393, "triples": 131},
+    "configuredTotals": {"boards": 10, "plates": 132, "holes": 498, "triples": 166},
+    "level9": "explicit Customs3",
+    "level10": "explicit Customs4",
+    "provisionalFirstClearSeconds": [75, 105, 200, 175, 150, 175, 235, 310, 200, 175],
+    "expectedTotalFirstClearSeconds": 1800,
+    "seededBoardChecks": 30,
+    "seededTargetQueueChecks": 30,
+    "baseAudioCueCount": 5,
+    "semanticNegativeProbes": 4,
+    "semanticAssertions": 964,
+    "candidateRuntimePathsAreNull": true,
+    "externalQualityIdsInRuntimeConfig": false
+  },
+  "verification": [
+    {"check": "strict AJV catalog validator", "result": "PASS"},
+    {"check": "private node:test with isolation disabled", "result": "1 passed; 0 failed"},
+    {"check": "independent config re-audit", "result": "PASS; exact queue/audio/fullBox/hash/digest and negative probes confirmed; no edits"},
+    {"check": "layered-doc validator", "result": "PASS"},
+    {"check": "14-file Markdown local-link audit", "result": "PASS; missing=0"},
+    {"check": "acceptance index", "result": "PASS; 17/17 unique IDs"},
+    {"check": "planned output scope", "result": "PASS; 16/16 exact docs/base-layer paths"},
+    {"check": "14-file stale/fact and runtime-key scans", "result": "PASS"},
+    {"check": "git diff --check", "result": "PASS; line-ending notices only"},
+    {"check": "workspace full validation", "result": "valid=true; errors=0; 22 expected active-output repin warnings"}
+  ],
+  "reviewGuide": "docs/base-layer/REVIEW-GUIDE.md",
+  "knownLimitations": [
+    "No runtime, Cocos scene, Lab implementation, solver/legal replay, Browser Preview or measured duration cohort is claimed.",
+    "Runtime media import, Resource Report and independent player-visible QC remain later gated work.",
+    "Stage 1 contracts remain paused pending developer Gate 0 approval and stable-owner revalidation."
+  ],
+  "quality": {"mode": "headless", "playerVisibleOutputChanged": false, "qcPassClaimed": false},
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "head": "3ba769a0b95f4df98d7e7dcd46ccfab4a001ea0f",
+    "frameworkWritePerformed": false,
+    "rawReferencePackageMutation": false,
+    "foreignLayerWrite": false
+  }
+}

@@ -8,6 +8,8 @@ First-clear UI shows reward `X2` and emits `C_GameEnd` with value `2`; the build
 
 Chrome evidence confirms the first-clear `X2` presentation, an in-session next-level unlock and a replay result without the first-clear reward panel. Because `localStorage` and the event bus were not inspected, reload persistence, parser edge cases and exact event order remain compiled-static acceptance tests.
 
+`USER-PORTRAIT-005`, `009`, and `011` visibly repeat the first-clear `X2` presentation for labeled levels 3–5. They are visual/QC-only samples and do not prove the grant, save, unlock, continue action, or an approved project catalog mapping.
+
 ## Excluded platform surfaces
 
 Portal auth/profile, rankings, API persistence and ads modules are compiled into the build. No core screw-puzzle call path makes them required for the standalone puzzle loop. They remain a separate platform-integration scope and must not leak into Base Layer or retention state.
@@ -16,4 +18,4 @@ Three repeated VNG GameInfoLoader/game-info error pairs occurred while selector/
 
 ## No evidence
 
-There is no authoritative evidence for quests, daily rewards, energy, shop, skins, battle pass, achievements, inventory or economy beyond the external first-clear reward value.
+There is no authoritative evidence for any additional game-owned retention feature or economy beyond scalar level progression and the external first-clear reward value. Features previously inferred from the withdrawn supplement are outside current authority.

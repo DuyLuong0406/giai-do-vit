@@ -28,5 +28,6 @@
     "docs/gearbox/ACCEPTANCE.md",
     ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md"
   ],
-  "status": "routed"
+  "status": "accepted",
+  "targetTaskId": "stage1-freeze-finite-progression-neutral-contract"
 }

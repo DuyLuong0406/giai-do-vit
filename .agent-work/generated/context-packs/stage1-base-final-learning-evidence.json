@@ -14,15 +14,15 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger whose preliminary Base checkpoint must be reconciled with the completed contract.",
       "required": true,
-      "sha256": "65a02605dae811cd7a27705f4eb2333177108a96bc970a33ab2b7346bdc2617f",
-      "tokenEstimate": 9230
+      "sha256": "eb0cdfc93e94a2bffd3ee5f3d17c1e2469c7c9c7dd60a7ab1483342b38f0cb0f",
+      "tokenEstimate": 10605
     },
     {
       "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
       "purpose": "Completed Base task lifecycle and accepted evidence paths.",
       "required": true,
-      "sha256": "f319d3944263f15745aecf587d277bf5ae10581182cfafd305df5a6d04748221",
-      "tokenEstimate": 620
+      "sha256": "ab2544804f00516d6e6b4cd68f4afe93d50d78bc845c35b62965f2b1d5ff2b14",
+      "tokenEstimate": 717
     },
     {
       "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json",
@@ -42,8 +42,8 @@
       "path": "assets/game-kit/src/core/Gearbox.ts",
       "purpose": "Pinned reusable BaseLayer error boundary that motivated the framework capability entry.",
       "required": true,
-      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
-      "tokenEstimate": 775
+      "sha256": "dd88e4a6a753936e25f806167ea8ab22266ee1ee0ed1bd3ff9af5a51284db2b5",
+      "tokenEstimate": 749
     },
     {
       "path": "assets/app/contracts/base-run.ts",
@@ -63,9 +63,9 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Final owning explanation of the game-local compatibility boundary and deferred runtime scope.",
       "required": true,
-      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb",
-      "tokenEstimate": 3053
+      "sha256": "845e8687f4e6750c772949271a8ff80a05bb14251c4087e69c64915818aab853",
+      "tokenEstimate": 1280
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.416Z"
+  "generatedAt": "2026-07-20T13:18:53.500Z"
 }

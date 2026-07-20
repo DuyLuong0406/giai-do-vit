@@ -1,172 +1,139 @@
 # Giải Đố Vít — Base Layer game design
 
-## Approved Gate 0 status
+## Current decision status
 
-This document replaces the earlier Stage 1-era Base design. The prior proposal
-was based on eight compiled layouts, three color boxes and one five-slot tray.
-The developer reopened Stage 0 with a ten-level, approximately thirty-minute,
-configuration-only requirement and new visual targets. That replacement Gate 0
-baseline is approved; Stage 1 contract work is active and runtime remains deferred.
+This is a **source-aligned Gate 0 candidate**, not an approved runtime design.
+The catalog status is `candidate-awaiting-gate0-approval`, Stage 1 remains
+paused, and no Cocos implementation or player-visible acceptance is claimed.
 
-Evidence boundaries are non-negotiable:
+The candidate keeps the immutable compiled build as its mechanic and content
+anchor while applying only two project normalizations:
 
-- eight decoded `Customs1..8` layouts, source timings and five source colors are
-  compiled-build evidence;
-- the landscape HUD, unified seven-position rack, drag rotation, numeric locks,
-  ordered phases and English tutorial copy are deliberate target-first project
-  proposals;
-- `Epic!`, emoji, `+50`, coin totals, map, energy, shop and progression locks
-  are not Base-owned;
-- screenshots are QC targets only and never level data.
+- every playable entry is an explicit, validated catalog object; and
+- random color generation receives an injected seed so tests and replays are
+  deterministic. Production may generate a fresh random seed before forming
+  `RunInput`.
+
+Screenshots, OCR, captured scene state and earlier run output are comparison
+evidence only. They cannot construct, repair or select a level.
 
 ## Player promise
 
-The player studies a layered object, removes only accessible colored screws and
-manages a small rack by creating groups of three equal colors. Each legal screw
-must improve board readability or create meaningful rack pressure. Later levels
-add controlled board rotation, ordered board phases and numeric locks while
-preserving one readable action loop.
+The player studies one complete portrait board of layered plates, taps only
+uncovered screws, and routes each accepted screw toward one of three active
+three-slot color boxes. A screw with no matching active box waits in the
+five-slot temporary tray. Completing a box advances progress, replaces that
+box with the next required color, and drains compatible waiting screws. The
+player clears the board before the temporary tray reaches its settled failure
+state.
 
-The intended session is ten first clears in about 30 minutes. Challenge comes
-from coverage, color order, rack capacity, phase composition and explicit
-obstacles—not from an unavoidable countdown loss.
+The source-aligned target player is a casual mobile puzzle player comfortable
+with reading visual overlap and matching colors. Skill expression comes from
+identifying uncovered screws, planning removal order, anticipating queued box
+colors and protecting the five temporary slots; it does not depend on reflex
+speed. Intended stress is low to moderate: coverage and finite tray capacity
+create deliberate puzzle tension, while the absence of a gameplay timer avoids
+urgency pressure. This audience/skill/stress statement is a Gate 0 design intent
+and remains unmeasured until later playtests.
 
-## Core loop
+Each catalog entry is exactly one full source layout. There is no staged board
+subdivision and no mechanic added from a still image.
 
-1. Base validates immutable `{ levelIndex, randomSeed }`.
-2. Its injected project-owned catalog resolves the exact explicit entry for
-   `levelIndex`; schema, content hashes, references and semantic invariants pass.
-3. Base freezes a detached `LevelDefinition` snapshot, creates one
-   `mulberry32-v1` stream and, in configured phase order, builds and shuffles a
-   separate triple-complete color inventory for each phase before assigning it
-   through that phase's reverse hole traversal.
-4. The player taps a screw or, when enabled, drags horizontally to rotate.
-5. A covered screw is rejected with no puzzle mutation. An exposed screw
-   reserves the first playable rack slot, transfers and commits.
-6. Three equal committed screws are removed; the rack compacts. A numeric lock
-   may decrement and release its configured effect.
-7. Clearing a phase advances to the next explicit phase. Clearing the final
-   phase passes. Filling all five playable rack slots with no pending triple
-   fails.
-8. Base returns factual terminal data only. Gearbox/retention decide result UI,
-   rewards, currency, progression, persistence and navigation.
+## Core run loop
 
-## Start, pass, fail and cancel
+1. Validate immutable `{ levelIndex, randomSeed }` and reject extra or malformed
+   fields.
+2. Resolve the exact catalog entry for `levelIndex`; missing or invalid data
+   fails before interaction.
+3. Verify the catalog digest, source-layout hash, counts, full-geometry
+   reference, profile references and media references.
+4. Copy and freeze the complete source board with its serialized layer order,
+   sibling order and transforms.
+5. Build complete color triples for the whole board from the five source
+   colors, shuffle them with seeded Fisher–Yates, and assign them through the
+   reverse runtime hole traversal. During that same traversal, emit a target
+   color on each color's 1st, 4th, 7th and later every-third occurrence; shift
+   the first three queued colors into the active boxes in serialized box order
+   and retain the rest as the replacement queue.
+6. Accept tap input. Reject a covered screw without puzzle mutation; reserve a
+   destination before moving an uncovered screw.
+7. Commit the screw to the first matching active box or the first free
+   temporary slot. Resolve box completion, the next queued replacement in
+   serialized box order, compatible drain, plate lifecycle and progress in
+   deterministic order.
+8. Return one factual pass or failure after all transfers and reservations
+   settle, or a typed cancellation/error with no normal output.
+
+## Start and terminal boundaries
 
 ### Valid start
 
-A run becomes interactive only after all of the following succeed:
-
-- input has exactly a non-negative safe `levelIndex` and uint32 `randomSeed`;
-- an exact catalog entry exists at that index and its stable ID is
-  `level-(index+1)`;
-- JSON Schema and semantic validation pass;
-- content-addressed Stage 0 geometry imports resolve and produce a complete,
-  project-owned immutable snapshot;
-- every phase, plate, hole, camera/safe-area profile, asset ID, audio ID, copy
-  key, tutorial target, lock and QC metadata reference resolves;
-- each phase has a positive screw total divisible by three.
-
-The Cocos runtime will consume a packaged Base-owned catalog asset produced
-from the approved snapshot. It must not read `docs/reference`, target images or
-agent files at runtime.
+A run becomes interactive only when the exact entry exists, all schema and
+semantic checks pass, its source geometry matches the recorded SHA-256 and
+counts, every profile/media reference resolves, and a detached immutable board
+snapshot has been created. Invalid input or configuration never produces a
+partial board or a substitute layout.
 
 ### Pass
 
-The final configured phase has no screws remaining, the rack has no committed
-screws, all transfers/reservations have settled, and the lifecycle commits one
-terminal snapshot. Base does not unlock the next level or show the result
-overlay.
+All remaining per-color counts are nonpositive and all box, tray, transfer,
+reservation and plate transactions are settled. Base returns factual board and
+destination accounting only.
 
-### Puzzle failure
+### Failure
 
-All five playable rack positions are committed, there is no pending transfer or
-triple removal, and at least one configured screw remains. This is a normal
-factual gameplay outcome; Base does not choose retry or map routing.
+All five temporary slots are committed, there is no outstanding reservation or
+compatible drain that can settle, and screws remain. Base records the factual
+failure; it does not choose retry or navigation.
 
-### Exit and error
+### Cancel and error
 
-Dismissed exit confirmation resumes the same immutable snapshot. Confirmed exit
-returns a typed cancellation error and no normal output. Missing level,
-config/hash/reference failure, malformed input and unexpected runtime failure
-are typed start/runtime errors. No implicit level, screenshot reconstruction,
-modulo repeat or previous output may rescue an invalid start.
+Dismissed exit confirmation resumes the same immutable run. Confirmed exit is a
+typed cancellation with no normal output. Invalid input, missing entry,
+integrity failure, invalid configuration and runtime failure are typed and
+fail closed.
 
-### Timer policy
+## Explicit ten-entry content curve
 
-Levels 2–5 propose a visible 300-second countdown to match the target HUD. It
-clamps at zero and play continues; it is presentation/diagnostic state, not the
-30-minute balance budget and not a terminal condition. All other levels
-explicitly disable it. A future timed-loss design would require a new Gate 0
-decision and contract revision.
+The catalog contains ten complete boards: Levels 1–8 map directly to
+`Customs1..8`; Level 9 explicitly repeats `Customs3`; Level 10 explicitly
+repeats `Customs4`. The configured totals are 132 plates, 498 holes and 166
+triples. The immutable source census remains eight unique layouts, 104 plates,
+393 holes and 131 triples.
 
-### Per-phase color integrity
+See [LEVEL-CATALOG.md](LEVEL-CATALOG.md) for the exact entry table and hashes.
 
-`screws.assignmentScope` is `per-phase`. One deterministic stream is consumed
-continuously in `phases[].order`; it is not reset per phase. For each phase,
-Base chooses one color per triple, appends three copies, Fisher–Yates shuffles
-only that phase inventory, then assigns it through that phase's reverse hole
-order before continuing the same stream for the next phase.
+## Duration hypothesis
 
-This corrective rule prevents a whole-level shuffle from splitting incomplete
-color groups across an earlier phase. For example, the superseded global Level
-3 seed-0 assignment gives phase 1 counts `2/4/6/5/4`, which cannot all be
-matched in triples. The per-phase rule makes every phase's color counts
-divisible by three for all declared validation seeds. It proves inventory
-compatibility only; legal action-order solvability under the five-slot rack
-still requires the Stage 2 solver/replay gate.
+The first-clear values `75, 105, 200, 175, 150, 175, 235, 310, 200, 175`
+seconds total 1,800 seconds. They are provisional tuning hypotheses only. They
+do not create an in-game clock or a terminal rule. Acceptance of the 27–33
+minute product target requires later measured evidence from at least five
+qualified players, each using all three declared seeds, with failures, retries
+and cancellations retained.
 
-## Level progression inside the Base content curve
+## Presentation and ownership
 
-| Level | Player lesson / challenge | Explicit content source | Target evidence | First-clear target |
-| ---: | --- | --- | --- | ---: |
-| 1 | Tap three matching screws; understand rack removal. | one exact 3-hole plate selected from `Customs1` | tutorial/result | 90 s |
-| 2 | Rotate a layered assembly, then remove exposed screws. | full `Customs2` | rotate tutorial/result | 120 s |
-| 3 | Complete two ordered board phases. | disjoint `Customs3` layer groups, 21 then 36 holes | two board states/result | 180 s |
-| 4 | Reduce a numeric lock from 4 while clearing two phases. | disjoint `Customs4` groups, 12 then 36 holes | board/result | 180 s |
-| 5 | Combine two phases, rotation and a visible zero-state lock. | disjoint `Customs5` groups, 21 then 18 holes | two board states/result | 210 s |
-| 6 | Consolidate the base loop on a larger board. | full `Customs6` | map only | 180 s |
-| 7 | Hard rack planning on a dense layout. | full `Customs7` | map hard tag only | 210 s |
-| 8 | Longest supplied source layout. | full `Customs8` | locked map node only | 240 s |
-| 9 | Explicit rotation remix; never a runtime repeat fallback. | explicit content-addressed `Customs2` reuse | locked map node only | 180 s |
-| 10 | Final dense explicit remix. | explicit content-addressed `Customs3` reuse | none supplied | 210 s |
+Base uses the source portrait 720×1280 design space, Vietnamese gameplay copy,
+source plate/screw/UI families and the five Base gameplay cues: background,
+accepted-screw opening, screw transfer, covered rejection and completed target
+box. Responsive behavior, font identity, asset imports, audio mix and Cocos
+3.8.8 feel remain later QC work.
 
-Total target: exactly 1,800 seconds (30:00). See
-[BALANCING.md](BALANCING.md) for the cohort protocol and acceptance bands.
+First-clear `X2`, victory/failure panels, confetti, reward interpretation,
+progression, persistence and navigation belong to Gearbox Post or retention.
+They are not Base configuration, state or output decisions.
 
-## Player skill and stress
+## Future player-visible slices
 
-The game tests spatial coverage reading, short-horizon color planning, careful
-use of five playable rack positions, phase planning and optional rotation. The
-target audience should understand Level 1 without prior explanation beyond the
-single tutorial. Failure pressure should feel recoverable and legible; hidden
-random changes, non-configured blockers and timer-forced losses are forbidden.
-
-## Base-owned flow slices for later Stage 2
-
-| Slice | Entry → action → observable result | Acceptance |
+| Slice | Entry → action → observable Base result | Acceptance IDs |
 | --- | --- | --- |
-| `BL-SLICE-01-LOAD` | Valid/invalid input → exact catalog resolution → interactive board or typed pre-interaction error | `BL-CONFIG-001/002`, `BL-CON-001/002/009` |
-| `BL-SLICE-02-ACTION` | Interactive phase → covered/accepted tap → rejection or reserved transfer/commit | `BL-GD-001`, `BL-CON-003/006` |
-| `BL-SLICE-03-MATCH` | Rack commit → triple removal/compaction/lock update → stable board | `BL-ELEMENT-001`, `BL-CON-006` |
-| `BL-SLICE-04-CONTROLS` | Rotation/lock-enabled phase → configured gesture/count transition → changed accessibility | `BL-LEVEL-002`, `BL-CON-006` |
-| `BL-SLICE-05-PHASE` | Phase cleared → next explicit phase → correct target checkpoint | `BL-LEVEL-001/002`, `BL-CON-004` |
-| `BL-SLICE-06-TERMINAL` | Final clear, full rack or confirmed exit → factual pass/fail or typed cancel | `BL-CON-004/005/007/008` |
+| Exact load | immutable request → exact lookup and integrity checks → frozen full board or typed pre-interaction error | `BL-CONFIG-001`, `BL-CONFIG-002`, `BL-CON-001`, `BL-CON-002` |
+| Covered tap | interactive board → tap covered screw → source rejection feedback with unchanged puzzle facts | `BL-GD-001`, `BL-CON-006` |
+| Accepted transfer | tap exposed screw → exclusive reservation and motion → box or tray commit | `BL-CON-003`, `BL-CON-006` |
+| Box lifecycle | third box screw → full-box feedback, progress, replacement and compatible drain | `BL-ELEMENT-001`, `BL-CON-006` |
+| Terminal | full clear, settled tray failure or confirmed exit → factual output or typed cancellation | `BL-CON-004`, `BL-CON-005`, `BL-CON-007`, `BL-CON-008` |
 
-This active Stage 1 Base-contract task is enabling-only/headless. None of these
-slices is claimed implemented or visually passed. Each future player-visible slice requires a
-task-specific QC preflight and current Cocos Browser Preview evidence in Google
-Chrome.
-
-## Ownership boundary
-
-Base owns the catalog/repository interface, immutable snapshot, puzzle state,
-deterministic random stream, input semantics, physics/presentation projection,
-audio cues and factual terminal settlement. It has no FeatureRegistry lookup,
-save slot, wallet, progression mutation, result presenter, map, energy, shop,
-ad, analytics or portal dependency.
-
-Result overlay/reaction, `+50`, coin balance, map node status, energy/shop and
-the `HARD` badge are owned outside Base even when their target IDs are attached
-as QC metadata. This prevents a visible output from becoming an unauthorized
-input or retention decision.
+These slices are design oracles only. Each future visible implementation needs
+its own resource preflight and current Cocos Browser Preview evidence captured
+in Google Chrome.

@@ -2,133 +2,107 @@
 
 ## Presentation status
 
-The latest target images propose a landscape, centered-board presentation for
-Levels 1–5. The original compiled build is portrait 720×1280 with Vietnamese
-copy and materially different destination UI. The catalog therefore records a
-target-first landscape proposal, not a claim of source identity.
+The candidate preserves the source presentation anchor: portrait 720×1280,
+Vietnamese gameplay text, the supplied plate/screw/UI families and 60 FPS boot
+target. It is not runtime approved. Responsive layout, font identity, Cocos
+imports and visual fidelity remain blocked until a player-visible producer task
+passes Resource Report preflight and independent Chrome comparison.
 
-Presentation remains `blocked` for implementation until a Stage 2 QC Resource
-Report maps isolated Cocos assets. Gate 0 approved the orientation/copy/mechanic
-decisions; this Stage 1 contract task remains headless.
+The eleven user portrait PNGs are external visual targets only. They reinforce
+portrait/Vietnamese/source-like composition for partial Levels 3–5 but cannot
+define geometry, mechanics, viewports or runtime assets.
 
 ## Gameplay layout
 
-The proposed 960×540 design profile has five zones:
+The source-aligned screen contains:
 
-1. top-left optional nonterminal timer and restart;
-2. centered level title with optional phase dots below;
-3. upper-middle tutorial copy/gesture affordance;
-4. centered board root from `view.boardOrigin/boardScale`;
-5. lower-middle seven-position rack with five playable and two locked positions.
+1. source background and close control;
+2. Vietnamese level title (`Cấp độ : N`);
+3. three active colored target boxes with three holes each;
+4. five temporary tray circles;
+5. the complete layered plate board;
+6. source progress bar and `Tiến độ N%` label;
+7. an optional source `GodFinger` tutorial root where authored.
 
-Coin totals, result overlay, map, energy, settings and shop are deliberately not
-part of the Base HUD. If the end-to-end product retains them, their owners
-compose them outside the Base run.
+Exact node transforms and SpriteFrame mappings come from the source serialized
+evidence and future project-owned imports, not from flattened screenshots.
 
-The supplied PNG canvas dimensions are source-image metadata, not proven browser
-viewports. Future QC must record the actual Chrome viewport, device scale,
-safe-area policy and config revision.
-
-## Input behavior
+## Input and feedback
 
 ### Tap
 
-- Tap ends only on the stable hit area of a configured live screw.
-- Covered tap shows the configured rejection shake and ban cue without changing
-  screw/rack/lock/phase facts.
-- Accepted tap disables duplicate action for that screw, reserves a rack slot,
-  transfers and commits.
-- Input does not bypass the production API through direct scene mutation.
+- A tap resolves only a live configured screw.
+- A covered screw remains in its hole, changes no puzzle facts and plays the
+  source rejection feedback.
+- An exposed screw disables duplicate action, reserves its exact destination,
+  transfers and commits or rolls back once.
+- No other gameplay gesture is accepted by the source-aligned profile.
 
-### Horizontal drag rotation
+### Target boxes and temporary tray
 
-- Available only when `rotation.enabled` is true.
-- Drag samples update the authoritative board angle around Z within bounds.
-- Screw taps are suppressed during an active drag and until coverage recomputes.
-- No inertia is proposed. A disabled config does not register the drag adapter.
-- Tutorial copy `Drag to rotate` and arrows are presentation; the typed config
-  defines axis/range/sensitivity.
+- At initialization, the first three values of the derived target-color queue
+  fill the boxes in serialized source order; replacements consume the
+  remaining queue in that same serialized order.
+- The first active matching-color box receives the screw when it has a free
+  unreserved slot.
+- Otherwise the first free temporary slot receives it.
+- A third committed box screw plays full feedback, advances source progress,
+  replaces the completed box and triggers compatible tray drain.
+- Five settled temporary screws with no outstanding reservation produce a
+  factual Base failure.
 
-### Exit and restart
+Full feedback preserves the source sequence: `[4, -8, 4]` horizontal shake
+segments lasting `[0.05, 0.1, 0.05]` seconds, repeated three times; departure
+from y=0 to y=500 in 0.3 s; 0.1 s delay; replacement y=500 to y=0 in 0.1 s;
+then a 0.1 s activation delay. Static timings are later Browser Preview QC
+targets, not visual acceptance by themselves.
 
-- Exit request presents confirmation through the owning orchestration boundary.
-  Dismiss resumes the same run; confirm cancels with no factual output.
-- Restart, where visible, requests a fresh run using the same selected level and
-  a newly supplied or explicitly fixed seed. It never edits the active snapshot.
+### Exit
 
-## Tutorials and phases
+Exit request opens the owner-composed confirmation flow. Dismissal restores the
+same immutable run. Confirmation returns typed cancellation and no normal Base
+output. Result and navigation UI remain outside Base.
 
-Level 1 displays `Match 3 Colors`, points to a stable configured hole and
-dismisses after the first triple. Level 2 displays `Drag to rotate`, targets the
-board rotation control and dismisses after one valid drag. Other levels have no
-implicit tutorial.
+## Tutorial policy
 
-The copy keys `copy.level-title`, `copy.match-three-colors` and
-`copy.drag-to-rotate` resolve through `registries.copyRefs` with English
-defaults and intended-design provenance. The catalog marks localization wiring
-as Stage 2 work; missing copy is a config-reference error, not silent fallback
-text.
+The source layouts contain a `GodFinger` root on `Customs1`, `Customs3` and
+`Customs4`. Direct entries and explicit repeats retain that source root; other
+boards declare the no-tutorial profile. The Base candidate adds no instruction
+copy and does not infer gestures from portrait images.
 
-When `showPhaseDots` is true, one dot exists per configured phase. Completed
-phases are green, current phase is distinctly active, and later phases are
-inactive. Dot state derives from the authoritative phase index; screenshots do
-not drive it.
+## Progress
 
-## Timer
+Progress changes only on a completed target box, not on every screw. The bar is
+`1 - remaining / total`; the displayed percentage is
+`100 - ceil(remaining / total * 100)`. Labels are Vietnamese by default.
+Progress is a Base projection of factual counts and does not unlock a level or
+grant a reward.
 
-Levels 2–5 propose an initial `05:00` display, decrementing while the board is
-interactive. Exit confirmation pauses its display. At zero it clamps and the
-run continues; no failure/result/navigation is triggered. Levels 1 and 6–10
-explicitly hide/disable it. This policy is deliberately separate from measured
-first-clear duration.
+## Responsive and accessibility boundary
 
-## Numeric locks
+The only source-backed design resolution is portrait 720×1280. A later owner
+must approve viewport, DPR, safe-area treatment, scaling, hit areas, font
+fallback and color-accessibility treatment. PNG canvas dimensions are not
+browser viewports. No candidate rule may stretch board geometry or alter
+coverage topology to fit a device.
 
-A lock displays its current non-negative count and provides distinct decrement,
-zero and unlocked feedback. The underlying typed effect is authoritative.
-Level 4’s proposed count starts at 4 and gates phase completion; Level 5’s
-zero-state immediately enables rotation. Exact sprite/font/animation treatment
-is blocked by the target resource gap.
+## External comparison coverage
 
-## Accessibility and responsive rules
+Quality-owned mapping may use:
 
-- All interactive screws, rack positions, restart and exit controls require a
-  minimum 44×44 CSS-pixel effective hit area after scaling.
-- Color is paired with screw shape/frame and rack motion; do not rely on color
-  alone for match feedback.
-- Tutorial and lock copy must use localization keys and fit without truncation.
-- Safe-area insets use the typed
-  `safe-area.landscape-centered-v1` profile. They may reposition HUD zones but
-  cannot alter board coordinates, hit topology or configured geometry.
-- For non-16:9 landscape, preserve board scale uniformly and letterbox/decorate
-  silence rather than stretch geometry. Portrait fallback requires a separate
-  approved layout profile; it is not inferred from the old build.
+- original runtime evidence for generic loading, boards, transfer, rejection,
+  tray drain, box replacement, progress, terminal and exit behavior;
+- portrait gameplay samples for partial visible Level 3 and Level 4 states;
+- portrait selector/result samples for Levels 3–5, with result portions owned
+  by Gearbox Post;
+- explicit gaps for Level 5 gameplay and Levels 6–10 portrait composition.
 
-## Target coverage by level
+Those identifiers are deliberately absent from runtime configuration. Future
+captures must come from the production API in Cocos Browser Preview opened in
+Google Chrome, with exact catalog version/digest, seed, viewport and scenario.
 
-| Level | Base-visible target checkpoints | Constraint |
-| ---: | --- | --- |
-| 1 | `L01-TUTORIAL` | Result is Post-owned; source/target geometry conflicts are explicit. |
-| 2 | `L02-ROTATE-TUTORIAL` | Still image does not prove rotation feel/range. |
-| 3 | `L03-BOARD-A`, `L03-BOARD-B` | Config defines ordered phase split; legal replay must reach both. |
-| 4 | `L04-BOARD` | Lock behavior comes from config, not the displayed number alone. |
-| 5 | `L05-BOARD-A`, `L05-BOARD-B` | Config defines phase/rotation/zero-lock semantics. |
-| 6–9 | no Base board target | `MAP-L06-L09` is outside Base; new board targets are required before visible implementation. |
-| 10 | none | Full visual target must be approved from config/style before visible implementation. |
+## Result ownership
 
-## Loading and error presentation
-
-Catalog/hash/schema/semantic failure occurs before the board is interactive.
-Base returns a typed error; the outer flow may show a developer-safe error state
-but must not generate a replacement board. During a runtime fault, Base disables
-input and cleans owned nodes/listeners/tweens once. Result/retry/map UI remains
-outside Base ownership.
-
-## QC obligations
-
-Every player-visible slice must use the same packaged catalog and production API
-as the game, run through Cocos Browser Preview in Google Chrome, and capture
-entry/action/intermediate/result/error checkpoints with config version, seed,
-viewport and scenario. Editor screenshots and manually arranged scenes cannot
-pass. Visual fidelity, game feel and balancing are reviewed separately; the
-20% creative-freedom value does not permit mechanic or geometry drift.
+First-clear `X2`, victory/failure panels, confetti, continue/back actions,
+reward transaction, save and navigation begin after the factual Base terminal.
+Base neither configures nor renders them.

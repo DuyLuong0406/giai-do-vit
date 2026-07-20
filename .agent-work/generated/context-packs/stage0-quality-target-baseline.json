@@ -2,43 +2,43 @@
   "schemaVersion": 1,
   "id": "stage0-quality-target-baseline",
   "ownerLayerId": "quality-control",
-  "purpose": "Pinned QC target, resource-gap and review evidence for the reopened ten-level Gate 0 baseline.",
+  "purpose": "Pinned current runtime/portrait QC targets, resource gaps and review evidence for the reopened Gate 0 baseline.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 10000,
+  "maxTokens": 12000,
   "dependsOn": [
     "quality-control",
     "stage0-level-target-source"
   ],
-  "generatedAt": "2026-07-20T09:42:02.407Z",
+  "generatedAt": "2026-07-20T13:18:53.490Z",
   "entries": [
     {
       "path": "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
-      "purpose": "Observable Level 1-10 targets, target/source conflicts and future Chrome comparison matrix.",
+      "purpose": "Bounded runtime and portrait targets, coverage gaps and future Chrome comparison protocol.",
       "required": true,
-      "sha256": "b11deb022495c91c909260eff55ee001748213b70099de8e44a98c245e4421d9",
-      "tokenEstimate": 3620
+      "sha256": "f62d7743ec13efd19f475463b0fdc5fdf091b4a6429df458266577d17a1ff78e",
+      "tokenEstimate": 2916
     },
     {
       "path": "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
-      "purpose": "Machine-readable inventory for all fifteen supplied images, hashes, dimensions and duplicate aliases.",
+      "purpose": "Machine-readable REF-RT and eleven-image portrait inventory with hashes, dimensions and limitations.",
       "required": true,
-      "sha256": "5147a7ffdaa0368408c32fd7fb5c3753042218ee646c88513cb8a5b05a9c5d94",
-      "tokenEstimate": 2135
+      "sha256": "80352edf801cf878ae1948249670922200b522494ddc0d3075c28a0235a4886d",
+      "tokenEstimate": 3772
     },
     {
       "path": "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
       "purpose": "Availability and traceability audit that keeps unresolved Cocos resources/configuration blocked.",
       "required": true,
-      "sha256": "8c78ae3f12c2f2886af9cb2f059cf59beed7ad872ec183d37d743c24e1c3ca32",
-      "tokenEstimate": 1979
+      "sha256": "454dbbd2aa7017e30b5f7a30ea6d653a2d6d50d117136d8525f723f14c5b55fe",
+      "tokenEstimate": 2048
     },
     {
       "path": "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md",
       "purpose": "Ordered review and verification commands for the Stage 0 target baseline.",
       "required": true,
-      "sha256": "d0e0e17e7d62db391424d12f36a1ad9f9878d947680c5ad25fdf9a101d4c2c3b",
-      "tokenEstimate": 1175
+      "sha256": "279f859116a330a551889193779add5c0a28bccae6ae2891d9dff81be5daad53",
+      "tokenEstimate": 1534
     }
   ]
 }

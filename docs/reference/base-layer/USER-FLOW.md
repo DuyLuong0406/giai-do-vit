@@ -41,3 +41,7 @@ Status: sequential fifth-screw failure observed in `REF-RT-010`; simultaneous ra
 Entry: active run. Exit request is presented by orchestration UI; confirmation destroys run layout and returns factual cancellation without progression mutation.
 
 Status: modal, cancel/resume and confirm/selector routes observed in `REF-RT-011`; pause/input blocking was not tested.
+
+## Portrait checkpoint limit
+
+`USER-PORTRAIT-002..004` and `007..008` are sampled gameplay images labeled levels 3 and 4. They show displayed progress and visible board/box states, but no ordered interaction trace; they cannot close or alter any `REF-FLOW-BL-*` transition. Level 5 has no gameplay image. The portrait result frames obscure the terminal board and do not prove pass causality, reward commit, or continue routing.

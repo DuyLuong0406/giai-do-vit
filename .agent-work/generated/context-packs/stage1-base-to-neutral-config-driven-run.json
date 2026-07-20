@@ -14,29 +14,29 @@
       "path": "docs/project/GATE-0-APPROVAL-20260720.md",
       "purpose": "Exact developer decision and closed Gate 1, Stage 2 and runtime boundaries.",
       "required": true,
-      "sha256": "e693cdf07af9be0cc5de482ceb5e1958924d7eb0871551a8ff3bb579e2a1eff7",
-      "tokenEstimate": 979
+      "sha256": "9987a2b1c4f66d0165d6ce788e7cb4ff68c2f1b328588ded2ced470f5c6c81b9",
+      "tokenEstimate": 1360
     },
     {
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Mandatory owner order and neutral contract exit criteria.",
       "required": true,
-      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294",
-      "tokenEstimate": 2656
+      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e",
+      "tokenEstimate": 1871
     },
     {
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Base-owned exact input, resolved identity, digest, dynamic accounting and terminal semantics.",
       "required": true,
-      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb",
-      "tokenEstimate": 3053
+      "sha256": "845e8687f4e6750c772949271a8ff80a05bb14251c4087e69c64915818aab853",
+      "tokenEstimate": 1280
     },
     {
       "path": "docs/base-layer/LEVEL-CONFIG.md",
       "purpose": "Exact lookup, packaged snapshot and forbidden fallback rules.",
       "required": true,
-      "sha256": "e70e34350f490a5df2966853e37869cdc378dfecfef1c40aaa3605dad3030042",
-      "tokenEstimate": 2654
+      "sha256": "8b737a4519d9c233047d03755080717b32157f0771da290c820e8b15b47437f0",
+      "tokenEstimate": 1656
     },
     {
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
@@ -67,5 +67,5 @@
       "tokenEstimate": 2058
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.419Z"
+  "generatedAt": "2026-07-20T13:18:53.502Z"
 }

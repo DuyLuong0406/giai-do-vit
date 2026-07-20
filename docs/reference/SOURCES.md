@@ -4,8 +4,9 @@
 
 1. `original-playable-build` — current implementation behavior; static findings may be reconciled by project-owned runtime evidence without becoming original source.
 2. `original-visual-assets` — visual reference and production-approved reusable media.
-3. User brief — fidelity/scope decision: `exact-observable-clone`, Cocos Creator web output.
-4. Unclassified mirror metadata — inventory only, never mechanic or art authority.
+3. Direct developer instructions — fidelity/scope intent: `exact-observable-clone`, Cocos Creator web output, approximately ten config-loaded levels, and approximately thirty minutes of first-clear play. Approximate count/timing do not approve a catalog, geometry, mechanic, or timer.
+4. User-provided portrait checkpoints — visual-reference authority for bounded Reference/QC comparison only.
+5. Unclassified mirror metadata — inventory only, never mechanic or art authority.
 
 There is no authored source, GD, user-flow document or product link. The build is never labeled original source.
 
@@ -19,18 +20,16 @@ The Chrome capture under `docs/reference/evidence/runtime` is derived evidence f
 - Equivalence: safe temporary extraction produced 99/99 exact normalized path/byte/SHA-256 matches against the canonical payload; all path-issue, mismatch, archive-only and canonical-only counts are zero.
 - Evidence: [ARCHIVE-VERIFICATION.md](evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md) and [verification.json](evidence/provider-archive-20260720/verification.json).
 
-`inputs/game-reference` remains the immutable working extraction because its 99 payload files are exactly equal and its three package-wrapper files provide the validated manifest/README/rights boundary. The provider ZIP strengthens provenance only; it is not a second configuration source and does not supersede the supplemental intended-design package.
+`inputs/game-reference` remains the immutable working extraction because its 99 payload files are exactly equal and its three package-wrapper files provide the validated manifest/README/rights boundary. The provider ZIP strengthens provenance only; it is not a second configuration source.
 
-## Supplemental intended-design package — 2026-07-20
+## Authority correction after supplement withdrawal — 2026-07-20
 
-- Package root: `inputs/game-reference-supplement-20260720`.
-- Identity: `giai-do-vit-level-targets-20260720`, schema 1, version `1.0.0`.
-- Validator result: `valid-with-gaps`, 0 errors.
-- `brief/REQUEST.md`: intended-design authority for ten config-authored levels and approximately 30 minutes of first-clear play.
-- `visuals/*.png`: visual-reference authority only; 15 files/13 unique hashes normalized in [evidence/targets-20260720/manifest.json](evidence/targets-20260720/manifest.json).
-- Missing by truthful declaration: supplemental source code, complete user flow, and product link.
+- The previously supplied supplement and its fifteen derived target records were withdrawn. Its package identity, screenshots, hashes, aliases, mechanics, screen coverage, and downstream interpretations have no current authority.
+- The withdrawn raw package is absent and must not be recreated. Its derived `evidence/targets-20260720` directory was removed during this corrective task.
+- The direct developer intent that survives independently is approximate: about ten explicit config-loaded levels, about thirty minutes of first-clear play, and no level constructed from screenshots or runtime output. It does not approve an exact ten-entry catalog, per-level timing, layouts, hashes, mechanics, or completion order.
+- Eleven separately provided portrait PNGs are normalized under [user-portrait-targets-20260720](evidence/user-portrait-targets-20260720/README.md). They cover only partial selectors/gameplay/results for levels 3–5; level 5 has no gameplay frame and one level-3 frame includes browser chrome.
 
-Authority reconciliation: the original build remains authoritative for what the supplied build actually does; the supplement is authoritative for the developer's desired scope/targets. When they conflict, [CONFLICTS.md](CONFLICTS.md) records a deliberate replacement Gate 0 decision. Neither screenshots nor captured output are executable configuration.
+Authority reconciliation: the immutable build remains authoritative for the supplied implementation. Direct developer instructions express product intent. The eleven portrait images can support bounded visual/QC comparisons only. Neither those images nor runtime output are executable configuration, exact geometry, interaction traces, persistence proof, or production assets. See [CONFLICTS.md](CONFLICTS.md).
 
 ## Declared build boundary
 
@@ -92,3 +91,5 @@ These are compiled-build anchors with `inferred` provenance. They are reproducib
 - Build identity: `4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3`, equal to the declared playable-build tree hash.
 - Integrity: 66/66 source-inventory entries matched byte count and SHA-256; 64/64 source JPEGs passed JFIF signatures; two exact root duplicates were omitted from the 62-image canonical tree.
 - Claim limits: no audible audio, storage mutation, true sub-frame concurrent input, formal timing tolerance, Chrome version/UA/locale or capture start/end trace.
+
+`REF-RT-001` through `REF-RT-011` are bounded player-visible/game-feel checkpoints for this exact build identity. `REF-RT-012` is console/platform-isolation evidence only and must not be used as a visual target. The separate `USER-PORTRAIT-*` set never expands `REF-RT` authority.

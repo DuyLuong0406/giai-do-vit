@@ -20,7 +20,7 @@ Observed VNG GameInfoLoader/game-info errors did not block selector/gameplay. Th
 
 ### Config-only level construction
 
-The Cocos project must resolve each of ten stable level IDs through a project-owned, versioned catalog, validate the complete definition, then pass an immutable snapshot into the Base Layer. Missing/invalid config fails before the run. Do not reconstruct geometry from screenshots, serialized output captures, previous `RunOutput`, or a procedural fallback; do not silently reuse the supplied build's modulo cycle for levels 9/10. The required fields and eight source layout records are in [base-layer/LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md).
+The Cocos project must resolve every playable level through a project-owned, versioned catalog, validate the complete definition, then pass an immutable snapshot into the Base Layer. Missing/invalid config fails before the run. Do not reconstruct geometry from screenshots, serialized output captures, previous `RunOutput`, or a procedural fallback. The developer's current count goal is approximately ten; the exact catalog, IDs, ordering, reuse policy, and extra layouts remain pending. The eight source layout records and current evidence boundary are in [base-layer/LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md).
 
 - Target Cocos Creator: 3.8.8; reference runtime is Cocos 2-era web-mobile.
 - Rebuild typed gameplay rules and Cocos 3.x physics/presentation; do not transplant minified implementation code.
@@ -31,4 +31,4 @@ The Cocos project must resolve each of ten stable level IDs through a project-ow
 
 ## Downstream Cocos QC scenarios
 
-Use [product/RUNTIME-CHECKPOINTS.md](product/RUNTIME-CHECKPOINTS.md) as the reference target set. Every player-visible slice still requires actual Cocos Browser Preview evidence in Google Chrome. Add deterministic instrumentation for simultaneous reservations/drain, storage edge cases and reload persistence; isolate plate physics, modal pause/input blocking, audio timing/mix and optional platform failure variants. Do not reuse reference screenshots as proof of the Cocos output.
+Use `REF-RT-001..011` in [product/RUNTIME-CHECKPOINTS.md](product/RUNTIME-CHECKPOINTS.md) as bounded original-build visual/game-feel references; `REF-RT-012` is console-only. Use [USER-PORTRAIT-001..011](evidence/user-portrait-targets-20260720/README.md) only for their recorded partial visual claims. Every player-visible slice still requires actual Cocos Browser Preview evidence in Google Chrome. Add deterministic instrumentation for simultaneous reservations/drain, storage edge cases and reload persistence; isolate plate physics, modal pause/input blocking, audio timing/mix and optional platform failure variants. Reference screenshots never prove Cocos output or supply level data/assets.

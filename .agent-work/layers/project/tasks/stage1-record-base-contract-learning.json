@@ -28,7 +28,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
     ".agent-work/layers/project/receipts/stage1-record-base-contract-learning-20260720.json"

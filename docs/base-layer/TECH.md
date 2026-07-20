@@ -2,196 +2,129 @@
 
 ## Stage boundary
 
-This is the approved Gate 0 technical baseline plus an active Stage 1 type-only
-contract, not runtime implementation. Stage 2 code remains unopened. The
-Neutral owner completed request `stage1-config-driven-run-contract-20260720`;
-Base consumes its canonical catalog/context/output/wrapper/envelope surface
-without editing Neutral-owned files.
+This document describes a Gate 0 candidate only. The catalog is not runtime
+approved, Stage 1 remains paused, and Stage 2 implementation is closed. Existing
+Stage 1 TypeScript contracts/tests reflect a superseded baseline and are not
+modified or claimed current by this task.
 
-## Components and dependencies
+## Proposed component boundary
 
 ```text
 BaseLayer.run(input)
-  -> LevelCatalogRepository.resolve(input.levelIndex)
-      -> packaged catalog asset
-      -> schema validator
-      -> semantic/reference resolver
-      -> immutable LevelDefinition snapshot + digest
-  -> LevelBuilder(snapshot, seeded random)
-      -> phase count + ordered palette totals captured from frozen start state
-      -> canonical output-validation context
+  -> validate exact two-field request
+  -> LevelCatalogRepository.resolveExact(levelIndex)
+      -> verify candidate approval state when activation is later authorized
+      -> verify catalog canonical digest
+      -> verify source-layout bytes/hash/identity/counts
+      -> copy every source layer, plate, transform and hole
+      -> resolve profiles and media
+      -> freeze immutable full-board snapshot
+  -> WholeBoardColorBuilder(snapshot, injected seed)
   -> ScrewPuzzleDomain
-  -> CocosInputAdapter / CocosPresentationAdapter / AudioAdapter
-  -> factual terminal result
-      -> exact { output, outputValidationContext } success wrapper
-  -> typed Base error on every failed pre-interaction/runtime boundary
+  -> Cocos input/presentation/physics/audio adapters
+  -> factual terminal output or typed error
 ```
 
-All dependencies are constructor-injected in the composition root. The Base
-module may import neutral run/error primitives but cannot query FeatureRegistry,
-storage, progression, wallet, Gearbox or platform services.
+All dependencies are constructor-injected in the composition root. Base may use
+neutral run/error primitives after their owner revalidates them, but it cannot
+query FeatureRegistry, storage, progression, wallet, Gearbox or platform
+services during a run.
 
-## Active Stage 1 repository contract
+## Exact repository behavior
 
-Stage 1 freezes this typed capability in
-`assets/app/gameplay/contracts/level-catalog.ts`; the following is its semantic
-summary rather than a future candidate:
+The future repository accepts only an exact safe integer index. It returns one
+detached immutable definition or a typed `level-not-found`,
+`invalid-level-config` or `level-config-integrity` error. It cannot use the
+source repeat formula, return a default, generate geometry, inspect a screenshot
+or scene, or read earlier output.
 
-```ts
-interface LevelCatalogRepository {
-  resolve(levelIndex: LevelIndex): Result<Readonly<ResolvedLevelDefinition>, LevelConfigError>;
-}
+Before any node/listener creation it verifies:
 
-type LevelConfigError =
-  | LevelNotFoundRunError
-  | InvalidLevelConfigRunError
-  | LevelConfigIntegrityRunError;
-```
+- catalog ID, version, status, activation approval and canonical digest;
+- entry index, ID, revision and candidate provenance;
+- source-layout evidence path, SHA-256, identity and exact counts;
+- complete all-layer/all-plate geometry flags, ordering and finite transforms;
+- view, input, colors, plate lifecycle, destination, coverage, motion, progress,
+  terminal and tutorial profile references;
+- source asset/audio IDs and approved project runtime mappings;
+- whole-board triple divisibility and deterministic construction invariants.
 
-`resolve` performs exact lookup only. It cannot use `(index % N)`, return a
-default, generate geometry, inspect a screenshot/scene, or read prior output.
-It returns a detached recursive immutable snapshot and catalog plus
-level-definition digests suitable for replay evidence. The trusted packaged
-manifest binds expected per-level digests under its catalog digest; the adapter
-independently hashes exact level-resource bytes and mismatch fails integrity.
+The current authoring candidate intentionally keeps media runtime paths null.
+Activation must fail until an approved Stage 2 import creates project-owned
+resources and a new approved runtime catalog.
 
-Base imports/re-exports Neutral's catalog ID/version, configured IDs, revision,
-digest algorithms, branded digest types and `LevelIndex`. Its factory validates
-the Base-private status/authority fields and simultaneously obtains a
-process-canonical Neutral summary from the same manifest digest and independent
-definition-digest records. Structural catalog clones therefore cannot resolve
-or authorize a run-start context.
+## Authoring evidence versus shipping resources
 
-`createRunOutputValidationContextFromSnapshot(catalog, identity, facts)` then:
+Normalized geometry under `docs/reference/base-layer/source-layouts` is
+content-addressed authoring evidence. A later approved build step must verify
+those hashes and emit complete Base-owned definitions under the Cocos project.
+Shipping code cannot read `docs`, `.agent-work`, `inputs`, screenshots, OCR or
+an adjacent framework checkout.
 
-1. requires that factory-verified catalog;
-2. checks the Base snapshot's approved status and exact nine-field Neutral
-   identity against exact availability;
-3. accepts only exact `phaseCount` and configured-order seeded palette totals;
-4. delegates context detachment/freezing to Neutral; and
-5. maps every Neutral context error to `invalid-level-config` with stable Base
-   invariant/path/cause before any interaction.
-
-The context has no geometry/definition. Base must later canonicalize success as
-exact `{ output, outputValidationContext }`; Preparation uses that same context
-as the explicit validator argument while creating the five-key completed run.
-Neither RunInput, RunOutput nor the completed envelope embeds the context.
-
-## Authoring/import versus shipping runtime
-
-At Stage 0, the catalog uses content-addressed
-`docs/reference/base-layer/source-layouts/*.json` records to preserve the eight
-decoded layouts without copying huge instance lists into every entry. The local
-semantic validator proves hashes, counts and selected geometry.
-
-Before Stage 2 production use, an approved project-owned import/build step must:
-
-1. verify the evidence hashes;
-2. expand each phase selection into complete layer/plate/transform/archetype/hole
-   records;
-3. replace source Cocos 2 UUIDs with declared project Cocos 3 asset IDs;
-4. validate all references and semantic invariants;
-5. emit/package separate complete Base-owned level-definition resources plus a
-   trusted catalog manifest that binds their expected digests;
-6. hash the manifest and each level resource independently before parsing;
-7. make runtime resolution depend only on those packaged project assets.
-
-The shipping runtime must not access `docs`, `.agent-work`, `inputs`, target
-PNGs or an external framework checkout.
-
-## Validation pipeline
-
-Validation is two-tiered:
-
-1. AJV draft 2020-12 validates shape, closed properties, types, exact ten-entry
-   order and duration constants.
-2. Semantic validation checks unique IDs, content hashes, source counts,
-   selected layers/plates, finite transforms, archetype/hole capacities,
-   phase order, camera/safe-area/copy/media/tutorial/QC references,
-   rack/rotation/timer consistency, explicit Level 9/10 reuse and exact
-   1,800-second sum. It also simulates the declared seed set with one stream in
-   configured phase order and requires every per-phase color count to be
-   divisible by `matchSize`.
-
-The current evidence command is:
-
-```powershell
-node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
-```
-
-Expected: `valid: true`, AJV draft 2020-12 PASS, config version
-`1.0.1-gate0-approved`, 10 levels, 13 phases, 8 source layouts, 1,800 seconds,
-3 declared seeds, 39 seeded phase-inventory checks and 1,521 semantic
-assertions. This validates design data and triple-count compatibility only; it is
-not a Cocos resource preflight or action-order solvability proof.
+External quality checkpoint IDs remain in quality-owned mappings and never
+enter the emitted runtime definition.
 
 ## Deterministic construction
 
-Given the same input, packaged catalog digest and runtime version:
+For the same input, catalog digest and runtime version:
 
-1. resolve the exact entry;
-2. instantiate phases/layers/plates in declared order;
-3. derive stable plate/hole IDs from level, phase, layer, sibling order, source
-   file identity and archetype anchor ID;
-4. create one `mulberry32-v1` stream from `randomSeed`;
-5. iterate phases in configured order; for each phase choose one color per
-   triple, append three copies, Fisher–Yates shuffle only that phase inventory,
-   assign by that phase's reverse hole order, then continue the same stream;
-6. initialize rack, locks, rotation, tutorial, display timer and counters;
-7. capture the frozen phase/palette start facts and create the canonical output
-   context against the resolved snapshot identity;
-8. enable input only after the state, context and projections agree.
+1. resolve the exact entry and full board;
+2. derive stable layer, plate, hole and screw identities in source runtime
+   order;
+3. create one Mulberry32 stream from `randomSeed`;
+4. choose one palette value per board triple and append three equal values;
+5. apply Fisher–Yates to the whole inventory;
+6. assign through reverse runtime hole traversal while emitting a target color
+   on each color's 1st, 4th, 7th and later every-third occurrence;
+7. assert a `holeCount / 3` target queue with per-color multiplicity
+   `colorCount / 3`;
+8. shift its first three values into active boxes in serialized order and keep
+   the remainder for replacements in that same order;
+9. capture the draw/color/swap/assignment/queue trace and initial-state digest;
+10. initialize five temporary slots, progress, plate state and presentation;
+    then enable tap input.
 
-No Cocos node is authoritative. Scene recreation from the same snapshot must
-produce the same semantic IDs and ordered per-phase assignment trace. A global
-level shuffle followed by phase slicing is forbidden because it can strand
-non-triple color counts inside an independently completed phase.
+A production orchestration flow may supply a newly generated uint32 seed. Base
+never reads clock randomness directly.
 
-## Domain transaction model
+## Transaction and lifecycle model
 
-Tap, transfer, triple removal, compaction, lock update, phase advance and
-terminal settlement are explicit transactions. A destination is reserved before
-source removal. A transfer either commits exactly once or rolls back both source
-and reservation. Late tween/physics callbacks check the run lifecycle and
-snapshot identity before mutation.
+Coverage rejection, destination reservation, source removal, transfer,
+commit/rollback, box completion, replacement, temporary drain, plate
+maintenance and terminal settlement are explicit transactions. Late
+tween/physics/audio callbacks validate lifecycle and run identity before
+mutation. Cleanup owns input listeners, schedules, tweens, transient nodes,
+bodies and audio handles and is idempotent.
 
-Per-frame/contact messages stay inside Base. EventHub is not used as a gameplay
-bus. Terminal output is emitted only after all transactions settle.
+Per-frame/contact traffic stays inside Base. EventHub is not used to complete a
+critical gameplay command.
 
 ## Cocos 3.8.8 adapters
 
-- Input adapter translates touch/mouse tap and optional horizontal drag into
-  domain commands; it owns no rules.
-- Presentation adapter projects immutable config and domain snapshots into
-  nodes, sprites, labels, tweens and phase/rack/lock state.
-- Physics adapter implements higher-layer coverage and plate release against
-  Cocos 3.8.8; Cocos 2 serialized behavior is a semantic target, not copied API.
-- Audio adapter accepts Base cue IDs; vendor/audio implementation remains behind
-  a stable service contract.
-- Cleanup registry owns listeners, schedules, tweens, transient nodes, bodies
-  and pooled sprites and disposes idempotently on every terminal/error path.
+- Input adapter translates pointer/touch taps into domain commands and owns no
+  rules.
+- Presentation adapter projects immutable config and domain state into source
+  art, Vietnamese labels, target boxes, tray, progress and tutorial nodes.
+- Physics adapter ports higher-layer coverage and plate lifecycle semantically;
+  obsolete Cocos 2 APIs are not copied.
+- Audio adapter resolves exactly the five Base gameplay cue IDs behind an
+  injected service; the win/lose result cues remain outside Base.
+- Lab adapter invokes the same repository and production Base API.
 
-Target runtime is 60 FPS. Performance-sensitive per-frame code uses direct
-typed collections; no reflection, decorator-driven registry or generic event
-bus is needed.
+## Required evidence before runtime activation
 
-## Solvability and tests required before Gate 2
+- AJV and semantic validation of the packaged runtime catalog;
+- exact index/error and recursive immutability tests;
+- deterministic construction tests for all ten entries and declared seeds;
+- approved legal replay or solver proof for every entry/seed;
+- coverage, reservation, rollback, replacement, drain, pass/failure and cancel
+  transaction tests;
+- Base independence/module-boundary tests;
+- BaseLayerLab scenarios using production APIs;
+- task-specific Resource Report and Cocos Browser Preview/Chrome evidence for
+  every visible slice;
+- measured duration evidence under the approved five-player/three-seed
+  protocol.
 
-Schema/semantic validity is necessary but insufficient. Stage 2 must provide:
-
-- deterministic snapshot/digest and per-phase color-count tests for all ten
-  entries and the declared fixed seeds;
-- a solver or approved legal replay proving every configured phase can clear
-  under the five-playable-slot rack rule;
-- covered/rotation/lock/phase/rack reservation invariants;
-- pass, full-rack fail, cancellation and every config error path;
-- Base independence/module-boundary test;
-- BaseLayerLab scenarios using the production API;
-- task-specific QC preflight and Chrome evidence for every visible slice.
-
-## Known blockers
-
-The target-only rack/HUD/lock/phase-dot resources, final font/copy, actual
-landscape viewport, Levels 6–10 board targets and exact Level 1–5 visual
-reconciliation remain blocked by the QC Resource Report. The catalog deliberately
-records these gaps instead of embedding flattened screenshots or fake assets.
+Until those obligations and Gate 0/Gate 1 approvals pass, the JSON remains
+authoring evidence and must not be loaded by production gameplay.

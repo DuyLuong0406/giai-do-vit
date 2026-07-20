@@ -31,7 +31,7 @@ Counts derive from the eight serialized prefab compositions. `Triples = holes / 
 | 7 / `Customs7` | 6 | 7 / 7 / 4 | 18 | 69 | 23 |
 | 8 / `Customs8` | 8 | 10 / 7 / 7 | 24 | 93 | 31 |
 
-Provenance: `inferred (compiled serialized build)`, pack `0fbac74ab.25e1b.json@02784ae2…`, high confidence. Levels 1 and 2 geometry/z-order have representative Chrome captures; levels 3…8 and effective difficulty remain runtime-unsampled.
+Provenance: `inferred (compiled serialized build)`, pack `0fbac74ab.25e1b.json@02784ae2…`, high confidence. Levels 1 and 2 geometry/z-order have representative original-build Chrome captures. The separately supplied portrait frames labeled levels 3–4 are incomplete visual/QC samples and do not prove that their boards map to `Customs3/4`; effective difficulty remains unmeasured.
 
 ## Random distribution
 
@@ -64,4 +64,4 @@ Full block mapping and the prefab-instance transform warning are in [RUNTIME-EVI
 
 ## Corrected level-scope boundary — 2026-07-20
 
-The table above is the complete source-authored layout set: eight prefabs, 104 plates, 393 holes. The developer's ten-level/~30-minute request is intended product scope, not an additional pair of layouts discovered in the package. A rough three-minute average is a content/playtest budget, not evidence for a 180-second timer. Exact per-instance transforms and the project config requirements are in [LEVEL-EVIDENCE.md](LEVEL-EVIDENCE.md); levels 9/10 require explicit authored entries rather than the source modulo-repeat fallback.
+The table above is the complete source-authored layout set: eight prefabs, 104 plates, 393 holes. Direct product intent is approximately ten config-loaded levels and approximately thirty minutes of first-clear play. It is not evidence for exactly two more layouts, a per-level duration, a countdown, an exact catalog, or a finite terminal rule. Exact per-instance source transforms and the unresolved project config boundary are in [LEVEL-EVIDENCE.md](LEVEL-EVIDENCE.md).

@@ -12,44 +12,44 @@
       "path": "AGENTS.md",
       "purpose": "Repository operating rules.",
       "required": true,
-      "sha256": "6f014306cafd8807accece85355d91d180e54f808e5ac5152344226c32ce0983",
-      "tokenEstimate": 2960
+      "sha256": "ad2724845511fe7a001d10df5973bc7fceb5ccbf5ebc6bbe8a9b4ce65bd3e451",
+      "tokenEstimate": 2930
     },
     {
       "path": "docs/project/SCOPE.md",
       "purpose": "Approved product scope and fidelity mode.",
       "required": true,
-      "sha256": "dfc91ff834568d742ce8dc859c1c79f7eb51fb3405b505c37124c7847f6eb201",
-      "tokenEstimate": 2252
+      "sha256": "b897ae7546b6f2d86476c83668d2a6eecefbff3e26d4e5324cf875ec60ad0de7",
+      "tokenEstimate": 1797
     },
     {
       "path": "docs/project/ARCHITECTURE.md",
       "purpose": "Project-owned layer and ownership boundaries.",
       "required": true,
-      "sha256": "b998e56a694ef9553223d7f4bf2179ba5d6ddbed5782174af5b44ac43c5d6cc5",
-      "tokenEstimate": 2833
+      "sha256": "97fb137fcf64508bef64b6276541e9a5299ac3debeb109f25084e3688c2e6f1c",
+      "tokenEstimate": 1941
     },
     {
       "path": "docs/project/ACCEPTANCE.md",
       "purpose": "Cross-layer acceptance index.",
       "required": true,
-      "sha256": "03f7424897e75377a0ed45a3127183d9fa79e7bde9e6f8dcbf9951cdc9e8f435",
-      "tokenEstimate": 3154
+      "sha256": "8596a99d5577e373d094efc6c8ccae3fcb356f3c17fe3fd743a48448aa9c5893",
+      "tokenEstimate": 1989
     },
     {
       "path": "docs/project/QUALITY-POLICY.md",
       "purpose": "Project-wide resource, browser evidence and QC rules.",
       "required": true,
-      "sha256": "1187c2189f1799452ece9ad66d5784cfb61b19567bd2ed579164a287e25d7bac",
-      "tokenEstimate": 448
+      "sha256": "735b99f04f5c0f6781221cd9507989e88bbc1f86c9f45a23cc4e6678de65e4db",
+      "tokenEstimate": 440
     },
     {
       "path": "docs/project/FRAMEWORK-BOUNDARY.md",
       "purpose": "Snapshot-only repository boundary and approved framework-change workflow.",
       "required": true,
-      "sha256": "c291c9c336dfdeb01ed889239e4d0f6eebf5764d4c3f4c6e94a5d1b51b7ba4ff",
-      "tokenEstimate": 470
+      "sha256": "425599f0f8591b9d09fa04dabae81c215e68ee66d4622e545c341213d7bf203e",
+      "tokenEstimate": 462
     }
   ],
-  "generatedAt": "2026-07-20T09:42:02.398Z"
+  "generatedAt": "2026-07-20T13:18:53.475Z"
 }

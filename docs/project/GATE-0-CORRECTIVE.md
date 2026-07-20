@@ -1,163 +1,200 @@
-# Giai Do Vit - Gate 0 corrective evidence
+# Giai Do Vit - corrected Gate 0 source-aligned candidate
 
-## Objective and gate state
+## Objective and current state
 
-This checkpoint replaces the previously approved Stage 0 baseline with a
-config-driven ten-level product definition. Its testable end state is a
-reviewable project contract in which every playable level is an explicit,
-validated Base-owned configuration entry and the measured first-clear target is
-approximately 30 minutes across ten levels.
+Reconcile the surviving source/runtime evidence, eleven portrait references,
+QC target boundaries and source-aligned Base proposal after withdrawal of
+`inputs/game-reference-supplement-20260720`.
 
-Current state: **REPLACEMENT_GATE_0_APPROVED / STAGE_1_ACTIVE**. The exact
-developer decision and approved full commit are persisted in
-[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). Stage 1 is active
-for contract revalidation only. Gate 1, Stage 2, gameplay implementation and
-every player-visible production task remain closed.
+| Boundary | Current state |
+| --- | --- |
+| Corrected Gate 0 | **READY_FOR_DEVELOPER_APPROVAL** |
+| Stage 1 | **PAUSED** |
+| Gate 1 | **CLOSED** |
+| Stage 2 | **CLOSED** |
+| Runtime/gameplay implementation | **CLOSED** |
 
-## Superseded history
+This candidate is reviewable but not approved. Its catalog reports
+`runtimeApproved=false`. The original worker handoff was `FIX_READY`; the
+orchestrator has since completed the owning task and the Project agent is
+stopped. Only the developer may approve Gate 0, after which the orchestrator
+records the decision and refreshes task context.
 
-- Historical Gate 0 commit `9792254` remains preserved, but its eight-layout
-  repeat model and portrait product assumptions are superseded by this
-  correction.
-- Historical Stage 1 proposal commit `203bda5` remains preserved as evidence,
-  but its contracts and owner outputs are invalidated as current authority and
-  require owner revalidation after replacement Gate 0 approval.
-- This document originally recorded evidence and decisions without
-  self-approving the gate. The separate developer approval record now approves
-  this replacement baseline and activates only Stage 1 contract revalidation;
-  it does not revive invalidated tasks or authorize implementation.
+## Withdrawal and preserved history
 
-## Evidence baseline
+The developer withdrew the supplement after the historical replacement Gate 0
+had been approved against full commit
+`e5a2543e94b8f0280d21ae821a60a69c37292784`. Therefore:
 
-### Supplied source package
+- [`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md) preserves the
+  developer's exact approval quote, recorded time and full approved commit SHA;
+- the corrective sequence edited that file only to add its supersession banner
+  and current-authority framing. Those additions state that the historical
+  approval no longer authorizes the baseline or Stage 1; they did not alter the
+  preserved quote, time or full SHA;
+- historical tasks, receipts, tests, WIP and commits are preserved but are not
+  current acceptance evidence;
+- failure evidence remains
+  [`stage0-reference-supplement-withdrawn-20260720.md`](../../.agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md);
+- prior withdrawal learning `FW-PROC-006` and every earlier checkpoint/entry
+  remain unchanged.
 
-The provider archive and canonical extracted source are byte-identical:
+The correction does not restore the withdrawn package, delete history or claim
+that old Stage 1 contracts have been revalidated.
 
-- archive:
-  `inputs/game-reference-archive-20260720/archive/giai-do-vit__1079.zip`;
-- archive size: `4,690,453` bytes;
-- SHA-256:
-  `2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631`;
-- comparison: `99/99` exact path, byte-size and SHA-256 matches;
-- unsafe paths, mismatches and unexpected extra files: `0`.
+## Current owner evidence
 
-The compiled source contains exactly eight authored layouts (`Customs1` through
-`Customs8`), 104 plate instances and 393 holes. Source indices `0..7` select
-those layouts directly. Later source indices repeat `Customs2..8` through a
-runtime modulo rule; `Customs1` does not repeat. A selector display that reaches
-51 is therefore not evidence of 51 authored layouts.
+| Owner | Receipt | Handoff | Gate 0 contribution |
+| --- | --- | --- | --- |
+| Reference | `.agent-work/layers/reference/receipts/stage0-rebase-reference-after-supplement-withdrawal-20260720.json` | ready for review | Surviving source/runtime facts, 8/104/393/131 source census, source behavior, portrait inventory/limits and approximate direct intent. |
+| Quality control | `.agent-work/layers/quality-control/receipts/stage0-rebase-qc-targets-to-current-evidence-20260720.json` | `FIX_READY` | Current target IDs/coverage, evidence boundaries and blocked production preflight. |
+| Base Layer | `.agent-work/layers/base-layer/receipts/stage0-rebase-source-aligned-base-design-20260720.json` | `FIX_READY` | Exact ten-board candidate, source mechanics, deterministic config policy, provisional duration curve and headless validation. |
+| Project | completed task and its receipt | completed; receipt ready for review | Cross-owner scope, architecture, KPI, acceptance, planning, learning and review coherence. |
 
-### Developer target evidence
+These receipts support a developer decision; none self-approves a gate.
 
-The 15 supplied PNGs are target-output evidence. They directly cover gameplay
-or result states for Levels 1-5, show map-only states for Levels 6-9, and do not
-show Level 10. Thirteen distinct hashes exist; images 12-14 are byte-identical.
-These images may define QC targets and metadata links only. They are never a
-runtime geometry, mechanic, text, OCR or level-construction source.
+## Corrected candidate identity
 
-No Cocos Browser Preview capture, Google Chrome target-versus-actual comparison,
-resource preflight PASS, solver/legal replay, game-feel PASS or balance cohort
-exists yet. Those are later-stage obligations, not Gate 0 claims.
+- catalog ID: `giai-do-vit.base-levels`;
+- config version: `2.0.0-gate0-candidate-source-aligned`;
+- status: `candidate-awaiting-gate0-approval`;
+- canonical digest:
+  `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`;
+- runtime approval: `false`;
+- entry count: ten exact complete boards;
+- source layouts: eight unique authored boards.
 
-## Corrective product decisions
+| Level | Board | Plates | Holes | Triples | Provisional seconds |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | `Customs1` | 4 | 15 | 5 | 75 |
+| 2 | `Customs2` | 6 | 24 | 8 | 105 |
+| 3 | `Customs3` | 15 | 57 | 19 | 200 |
+| 4 | `Customs4` | 13 | 48 | 16 | 175 |
+| 5 | `Customs5` | 11 | 39 | 13 | 150 |
+| 6 | `Customs6` | 13 | 48 | 16 | 175 |
+| 7 | `Customs7` | 18 | 69 | 23 | 235 |
+| 8 | `Customs8` | 24 | 93 | 31 | 310 |
+| 9 | explicit `Customs3` repeat | 15 | 57 | 19 | 200 |
+| 10 | explicit `Customs4` repeat | 13 | 48 | 16 | 175 |
+| **Configured total** | **10 boards** | **132** | **498** | **166** | **1,800** |
 
-1. The candidate catalog is
-   [`../base-layer/config/level-catalog.proposed.json`](../base-layer/config/level-catalog.proposed.json),
-   version `1.0.1-gate0-proposed`.
-2. It defines exactly ten complete entries, `level-01` through `level-10`, with
-   13 ordered phases, 122 configured phase plate instances and 462 holes.
-3. Levels 9 and 10 explicitly reuse the content-addressed source layouts
-   `Customs2` and `Customs3`. No modulo, missing-level default, generated level,
-   prior output, screenshot, scene capture or OCR fallback is allowed.
-4. `RunInput` remains the proposed exact two-field value
-   `{ levelIndex, randomSeed }`. The catalog is an injected Base dependency; it
-   is neither `RunInput` nor `RunOutput`.
-5. A run may start only when progression says the selected level is unlocked
-   **and** an exact catalog entry exists. A legacy frontier above index 9 does
-   not manufacture additional playable levels.
-6. The Base Layer owns level resolution, immutable snapshots, board/phase/
-   layer/plate/hole/screw state, matching and rack behavior, rotation, numeric
-   locks, tutorial, display timer, physics/presentation/audio cues and factual
-   terminal results.
-7. Result celebration, progression map, coin wallet/reward, energy, shop,
-   navigation and hard-state presentation remain outside Base. Each requires
-   its named Gearbox or retention/presentation owner and separate approval, or
-   an explicit defer decision.
-8. The proposed runtime is Cocos Creator 3.8.8 standalone web at 60 FPS with a
-   landscape `960 x 540` design target. A PNG canvas dimension is not browser
-   viewport evidence; final responsive rules require later QC.
+Unique source totals remain 8 layouts / 104 plates / 393 holes / 131 triples.
+The repeats are explicit config entries; source repeat formulas and modulo
+fallback are forbidden.
 
-## Exact configuration load boundary
+## Runtime/config safety decision
 
-```text
-RunInput.levelIndex + RunInput.randomSeed
-  -> injected Base-owned catalog/repository
-  -> exact level lookup
-  -> JSON Schema + catalog/hash/reference + semantic validation
-  -> resolve fully packaged project config
-  -> detached immutable LevelDefinition snapshot
-  -> deterministic builder
-  -> enable interaction
-```
+Every future playable level must resolve from the approved project catalog by
+exact index. Missing, invalid or integrity-failing data must fail before
+interaction and create zero partial board. The following can never construct or
+substitute executable config:
 
-Stage 0 files under `docs/reference` are authoring/import evidence only. The
-Cocos runtime must package a complete game-owned catalog and may not read
-`docs`, `inputs`, `.agent-work`, an adjacent framework checkout or a mutable
-external URL. Missing or invalid configuration hard-fails before interaction
-with a typed configuration error; no partial board is playable.
+- screenshots or OCR;
+- captured scene/node state;
+- prior Base or Gearbox output;
+- source runtime repeat formula;
+- modulo lookup;
+- generated/default boards;
+- project docs, raw inputs or `.agent-work` files at production runtime.
 
-## Ten-level duration contract
+The candidate's runtime asset/audio paths are null and external QC IDs are not
+runtime config. Production paths require a later approved import and Resource
+Report.
 
-| Level | Target first-clear time |
-| --- | ---: |
-| 1 | 90 s |
-| 2 | 120 s |
-| 3 | 180 s |
-| 4 | 180 s |
-| 5 | 210 s |
-| 6 | 180 s |
-| 7 | 210 s |
-| 8 | 240 s |
-| 9 | 180 s |
-| 10 | 210 s |
-| **Total** | **1,800 s / 30:00** |
+## Source-aligned mechanic decision
 
-Acceptance is measured from first interactive input to terminal first clear:
-each level median must stay within +/-20% of its target, and the aggregate median
-must be `1,620..1,980` seconds (`27:00..33:00`) in a cohort of at least five
-qualified players using declared seeds `0`, `305419896` and `3735928559`.
-This target is not a countdown or fail rule. Level 1 has no timer; Levels 2-5
-may show a nonterminal 300-second display timer that clamps at zero and allows
-play to continue; Levels 6-10 have no timer.
+The candidate adopts source behavior and excludes supplement-only defaults:
+
+- portrait `720 x 1280`, Vietnamese, 60 FPS design profile;
+- tap-only screw input; no drag/rotation gesture;
+- higher-layer positive contact blocks a screw without puzzle mutation;
+- complete triples constructed and shuffled for the whole board from an
+  injected deterministic seed;
+- reverse runtime-hole assignment and target queue derived at color occurrences
+  1, 4, 7 and so on;
+- three active target boxes with three slots each;
+- one five-slot temporary tray;
+- exclusive reservations, target-box replacement and compatible tray drain;
+- factual Base pass/fail/cancel output;
+- Base cues: background, booster-collect, fly-back, treasure-click and ban;
+- win/lose cues, result UI, first-clear `X2`, rewards, navigation and
+  progression effects remain Post/retention-owned.
+
+No landscape, seven-slot/two-lock rack, display timer, numeric lock, phase
+split/dots, English copy, hard badge, `Epic!`, `+50`, map, energy or shop
+obligation survives from the withdrawn supplement.
+
+## Duration decision
+
+The 1,800-second table is a project-owned **provisional tuning hypothesis**. It
+is not measured source behavior, a countdown, a terminal condition or proof of
+the requested session duration. Later aggregate acceptance is 1,620-1,980
+seconds (27-33 minutes) only after at least five qualified players each run the
+three declared seeds and the dataset retains failures, retries and
+cancellations.
+
+## QC authority and gaps
+
+Current bounded target authority is:
+
+- `REF-RT-001..011`: original-runtime visible/game-feel checkpoints;
+- `REF-RT-012`: console-only, `visualTarget=false`;
+- `USER-PORTRAIT-001..011`: visible-composition references only.
+
+Portrait coverage counts for Levels 1-10 are
+`0,0,5,4,2,0,0,0,0,0`. Level 5 has selector/result but no gameplay target;
+Levels 1-2 and 6-10 have no portrait targets. `USER-PORTRAIT-004` includes
+browser controls and requires a provenance-recorded crop before game-only pixel
+comparison.
+
+Pixels do not define config, complete geometry, production assets, rewards,
+unlock, persistence, missing states or numeric tolerance. Evidence catalog
+integrity passes, but production resource preflight is
+`BLOCKED_NOT_STARTED`; no machine quality check, Cocos Browser Preview review,
+Chrome comparison or player-visible PASS exists.
+
+## Candidate validation evidence
+
+The Base owner reports:
+
+- strict AJV closed-shape PASS;
+- schema SHA
+  `79c16dbbdfaecd91db5f918e1ece6d8823abed018c4d5009cb8de855307e3ab3`;
+- catalog file SHA
+  `3bab8442e93b2bdcbffa2e7c0e3388b7849ffec82051a5ee3bc422e6afd90050`;
+- canonical digest match;
+- 30 seeded board checks and 30 seeded target-queue checks;
+- five Base audio cues, four negative probes and 964 semantic assertions;
+- private test `1 passed / 0 failed`.
+
+This evidence validates the candidate document/config shape only. It does not
+prove legal play, runtime resources, Cocos contacts/physics, responsive layout,
+motion/audio fidelity, performance or measured duration.
 
 ## Acceptance trace
 
-| Project ID | Gate 0 evidence and current status |
+| ID | Current result |
 | --- | --- |
-| `PRJ-G0-REOPEN-001` | Supersession history and replacement gate boundary in this document - evidence complete and replacement Gate 0 approved. |
-| `PRJ-G0-CONFIG-001` | Base `BL-CONFIG-001/002`, schema, proposed catalog and semantic validator - design ready, runtime proof pending. |
-| `PRJ-G0-LEVELS-001` | Reference `REF-LEVEL-001` and Base `BL-LEVEL-001/002` - ten explicit entries ready, solver proof pending. |
-| `PRJ-G0-DURATION-001` | Base `BL-DURATION-001` - 1,800-second curve specified, cohort measurement pending. |
-| `PRJ-G0-TARGETS-001` | Reference `REF-TARGET-001` and QC `QC-TARGET-001..004` - target inventory ready, Cocos/Chrome comparison pending. |
-| `PRJ-FL-G0-CORRECTIVE-001` | Project-learning checkpoint `gate-0-corrective-20260720` - must validate before handoff. |
-| `PRJ-G0-APPROVAL-001` | [`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md) - verbatim developer decision recorded against full commit `e5a2543e94b8f0280d21ae821a60a69c37292784`. |
-| `PRJ-S1-ACTIVATION-001` | Replacement Gate 0 approval activates the ordered Stage 1 contract-revalidation plan; Gate 1 and implementation remain closed. |
+| `PRJ-G0-REOPEN-001` | PASS - corrected Gate 0 is ready for developer approval, not approved. |
+| `PRJ-G0-CONFIG-001` | PASS - candidate identity, fail-closed policy and runtime-false state agree. |
+| `PRJ-G0-LEVELS-001` | PASS - exact ten-board mapping and unique/configured totals agree. |
+| `PRJ-G0-DURATION-001` | PASS - provisional table/protocol is explicit and non-runtime. |
+| `PRJ-G0-TARGETS-001` | PASS - current target authority, partial coverage and preflight gap agree. |
+| `PRJ-G0-REVIEW-001` | PASS after Project Review Guide verification. |
+| `PRJ-FL-G0-CORRECTIVE-001` | PASS - withdrawal history/learning is preserved. |
+| `PRJ-S1-SCOPE-001` | PASS for pause/refreeze scope only. |
+| `PRJ-S1-ARCH-001` | PASS for planned owner boundaries only. |
+| `PRJ-S1-ACCEPT-001` | PASS for Gate 1 prerequisites only. |
+| `PRJ-S1-PLAN-001` | PASS - Stage 1 stays paused until explicit approval. |
+| `PRJ-FL-G0-REBASE-001` | PASS after non-final checkpoint validation. |
 
-The semantic validator currently proves schema and reference integrity plus
-per-phase triple-count compatibility for 13 phases x 3 seeds = 39 checks. It
-does **not** prove that a legal move sequence can solve each level. Stage 2 must
-add a solver or legal replay before activating a playable level.
+## Next decision and post-approval order
 
-## Approval decision and remaining boundary
+The next required decision is **explicit developer approval or rejection of
+this corrected Gate 0 candidate**. No stage commit is created by the worker.
 
-The developer approved the ten-level config-driven replacement Gate 0 with the
-exact sentence recorded in
-[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). That decision opens
-Stage 1 contract revalidation in the order defined by
-[`STAGE-1-PLAN.md`](STAGE-1-PLAN.md).
-
-It does not approve Gate 1, Stage 2 or runtime implementation. Historical
-Stage 1 output remains non-authoritative until its stable owner produces current
-revalidation evidence. Economy, energy, shop, wallet/coin rewards, hard badges,
-result/map mechanics and any negative legacy `C_Screw` policy remain
-decision-pending and are not authorized by this approval.
+If approved, the orchestrator must record the exact approved baseline, refresh
+context and route stable owners to refreeze Base then Neutral, followed by
+Gearbox and finite progression. Historical WIP remains blocked until that
+revalidation. Gate 1 and Stage 2 remain closed until their own later evidence
+and explicit developer approvals.
