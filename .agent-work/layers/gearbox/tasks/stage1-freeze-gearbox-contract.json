@@ -44,7 +44,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/gearbox/FLOW.md",
     "docs/gearbox/PREPARATION.md",

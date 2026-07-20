@@ -1,97 +1,200 @@
-# Giai Do Vit - Project architecture
+# Giai Do Vit - Replacement Gate 0 architecture
 
-## Ownership map
+## Status and authority
 
-| Boundary | Stable owner | Owns | Must not own |
-| --- | --- | --- | --- |
-| Base Layer | `base-layer-agent` | Puzzle rules, layouts, seeded shuffle, board state, physics/presentation and factual terminal result | Progression, first-clear, rewards, persistence or selector routing |
-| Neutral contracts | `neutral-contracts-agent` | Run/error/capability types and exported typed tokens | Concrete gameplay, retention state or navigation |
-| Gearbox | `gearbox-agent` | Exactly Preparation and Post plus the run envelope | Puzzle rules or private retention state |
-| Level progression | `retention-level-progression-agent` | Versioned private progression state, migration, query and idempotent command | Base state, result UI or platform calls |
-| Integration | `integration-agent` | Composition root, storage/seed/platform adapters and end-to-end wiring | Reinterpreting layer rules |
-| Quality control | `quality-control-agent` | Target packs, resource reports, Chrome evidence, comparisons and findings | Producer output |
+This architecture is the proposed replacement Gate 0 boundary. It is not yet
+approved for implementation. Historical contracts produced after commit
+`9792254`, including the Stage 1 proposal preserved at `203bda5`, describe an
+older eight-layout/repeat model and must be revalidated by their stable owners
+after this gate is approved.
 
-Every owner writes only its declared workspace scopes. Cross-layer changes require a request and receipt.
+The independent game repository consumes only its copied, pinned framework
+snapshot. Runtime code, project configuration and generated deliverables must
+not import from, link to or read an adjacent framework checkout.
 
-## Frozen Base run boundary
+## Layer ownership
 
-`RunInput` is immutable and contains exactly:
-
-| Field | Owner | Meaning |
+| Layer/owner | Owns and mutates | Must not own |
 | --- | --- | --- |
-| `levelIndex` | Preparation selects; Base consumes | Zero-based selected level identity. Base alone derives display level and authored layout mapping. |
-| `randomSeed` | Injected production seed source or fixed test fixture | Unsigned 32-bit seed used by the Base deterministic random stream. |
+| Base Layer | Catalog repository, immutable level snapshot, phases/layers/plates/holes/screws, color matching, rack, rotation, locks, tutorial, display timer, physics and factual terminal state | Unlocks, wallet, energy, shop, persistence, result campaign routing |
+| Gearbox Preparation | Query unlocked state, select an allowed exact catalog level, create run identity and seed, invoke Base | Gameplay simulation, persistent state, reward mutation |
+| Gearbox Post | Interpret factual run output, call typed retention commands, save required state, then present optional result flow | Directly mutate feature state or reinterpret invalid Base output |
+| `level-progression` retention | Private versioned unlock/frontier state and idempotent progression commands | Level geometry, Base state, wallet/energy/shop state |
+| Economy retention, if approved | Private coin wallet, idempotent grants/spend and persistence | Base results, progression state, UI routing |
+| Energy retention, if approved | Private energy state, recovery/consume policy and persistence | Base state or progression state |
+| Shop feature, if approved | Private catalog/purchase state and presentation contract | Direct mutation of another feature |
+| Composition root | Instantiate owners, resolve typed capabilities, inject dependencies, seal registry | Global runtime service location from feature code |
+| Quality-control owner | Target packs, Resource Reports, Chrome captures, comparisons and findings | Producer implementation or self-approval |
 
-There are no first-clear, reward, progression, route, layout-object or display-label fields in `RunInput`.
+Cross-layer commands and queries use neutral typed capabilities. Events are
+post-commit notifications only; a critical command may not wait for an event to
+complete. Each retention feature owns only its private state.
 
-The random algorithm is the named contract `mulberry32-v1`. It consumes uint32 state and must produce the same draw sequence across JavaScript runtimes. The algorithm version is a contract constant, not a third input field. Production obtains a uint32 from an injected seed-source interface owned outside the Base Layer; tests and labs provide fixed seeds. Base code must not read clock, storage, portal state or `Math.random()` directly.
+## Base run boundary
 
-`RunOutput` contains gameplay facts only. Its normal terminal outcome is the discriminated fact `passed` or `failed`; it contains no reward, first-clear, unlock, save, platform or navigation decision.
+The intended immutable input remains exactly:
 
-Every canonical terminal output also satisfies the corrected accounting lower bound:
-
-```text
-removedScrewCount >= completedTargetBoxCount * 3 + temporaryTrayCommittedCount
+```ts
+interface RunInput {
+  readonly levelIndex: number;
+  readonly randomSeed: number;
+}
 ```
 
-Completed-box screws and committed tray screws are disjoint removals from authored plates; partially filled target boxes may make the factual removed count larger, so this is not an equality. An under-accounted payload is `invalid-run-output` with invariant `removed-accounting`. Preparation cannot form a completed envelope from it, and defensive Post validation performs no progression, save, handoff or result effect.
+`levelIndex` is a zero-based exact catalog key and `randomSeed` is a uint32 seed
+for the named deterministic stream. Display number, geometry, mechanic flags,
+timer, media IDs and balance targets are resolved inside Base. They are not
+duplicate input fields.
 
-### Lifecycle and errors
+The catalog/repository is an injected Base-owned dependency. It is neither
+`RunInput` nor `RunOutput`, and it cannot be reconstructed from an earlier run.
 
-- Start: Preparation validates/creates the immutable input and invokes the Base run. The Base validates uint32 seed and non-negative integer level index before committing a run.
-- Pass completion: all required screw counts reach zero; return factual `passed`.
-- Puzzle failure: five temporary slots are committed with no outstanding reservation; return factual `failed`. This is a normal completion and may enter Post.
-- Exit cancel: dismissing the confirmation resumes the same Base run and produces no terminal result.
-- Confirmed exit: terminate with `BaseRunError.cancelled`; do not manufacture `RunOutput` and do not invoke Post.
-- Invalid input or unexpected Base error: return a typed Base error and do not invoke Post.
-- Timeout: no normal gameplay timeout exists. A host watchdog, if later required, is an integration failure boundary and never a factual puzzle outcome.
+## Exact configuration load path
 
-Selector navigation belongs to Preparation/top-level orchestration. Post may present pass/fail results and return a typed completion to the top level; it does not make navigation a Base fact.
+```text
+RunInput.levelIndex + RunInput.randomSeed
+  -> injected Base-owned LevelCatalogRepository
+  -> exact levelIndex lookup
+  -> JSON Schema validation
+  -> catalog/source hash and reference validation
+  -> semantic validation
+  -> resolve complete packaged project configuration
+  -> detached, deep-immutable LevelDefinition snapshot + digest
+  -> deterministic board builder
+  -> interaction enabled
+```
 
-## Two-phase Gearbox
+The repository must contain a fully packaged game-owned copy of the approved
+catalog and its registries. Stage 0 content under `docs/reference` and `inputs`
+is authoring/import evidence only. Production cannot read `docs`, `inputs`,
+`.agent-work`, screenshot pixels, OCR output, captured Cocos nodes, mutable URLs
+or an external framework root.
 
-Gearbox has exactly two phases:
+Exact lookup is mandatory. The following are architecture violations:
 
-1. Preparation queries the highest unlocked index, displays/selects an allowed level, creates a unique `runId`, obtains a production seed, constructs the two-field `RunInput`, invokes Base, and forms a run envelope containing the unchanged input/output and timing facts.
-2. Post accepts only a normally completed `passed` or `failed` run. Failed runs show the reference failure result without changing progression. Passed runs call the typed progression command, persist committed state, optionally perform the first-clear handoff, then show the correct first-clear or replay result.
+- `levelIndex % 7 + 1` or any other modulo repeat;
+- defaulting to the last/first loaded layout;
+- generating a missing entry;
+- cloning an earlier scene or consuming a prior `RunOutput`;
+- allowing array position or Cocos sibling order to replace stable IDs/order.
 
-Overlapping executions are rejected. A cancelled or errored Base run skips Post. Critical commands return typed `Promise<Result>` values; events are post-commit notifications only.
+Missing, schema-invalid, integrity-invalid or semantically invalid config must
+return a typed pre-interaction error such as `level-not-found`,
+`invalid-level-config` or `level-config-integrity`. No partial board may remain
+interactive.
 
-## Level-progression persistence
+## Playability and selection invariant
 
-The dedicated retention layer owns stable save slot `giai-do-vit.level-progression`, schema version 1, whose validated state records the non-negative integer highest-unlocked level index and the idempotency information required by its command implementation.
+A level can be selected and started only when both conditions are true:
 
-On first load only, when no valid versioned slot exists, its migrator may import legacy key `C_Screw`:
+```text
+progression says levelIndex is unlocked
+AND
+Base catalog has one exact valid entry for levelIndex
+```
 
-1. Apply semantics equivalent to JavaScript `parseInt(value) || 0` first, including numeric-prefix behavior.
-2. Preserve every non-negative parsed value without an upper clamp, including index `51`.
-3. If the parsed legacy value is negative, report an invalid-legacy-state issue and deliberately fall back to `0`. This proposed safe constrained-edge policy remains pending developer Gate 1 approval.
-4. Persist the validated v1 slot before marking migration complete; once successful, never reread the legacy key.
+The candidate catalog has the finite domain `0..9`. A migrated or legacy unlock
+frontier above 9 does not manufacture playable indices. Preparation and the
+selector must clamp their candidate list to catalog-backed entries while the
+progression owner preserves and explicitly reconciles its private migration
+policy.
 
-The query exposes the highest unlocked index. The command is `recordPassedLevel(runId, levelIndex)` and is idempotent:
+## Resolved level model
 
-- the same `runId` and level returns the original receipt without advancing twice;
-- reuse of a `runId` for conflicting input is rejected;
-- a newly passed current frontier advances to at least `levelIndex + 1` without an artificial upper clamp;
-- replay of an already cleared level succeeds without advancement and is not first clear.
+Each approved entry must resolve all identity, provenance, camera/safe-area,
+phase order, plate/layer geometry, archetypes/hole anchors, color policy,
+destination/rack rules, rotation, numeric locks, tutorials, display timer,
+terminal policy, media IDs, copy references and balance metadata described by
+[`../base-layer/LEVEL-CONFIG.md`](../base-layer/LEVEL-CONFIG.md).
 
-The retention owner mutates only this private state.
+The builder creates one deterministic PRNG from `randomSeed`, visits phases in
+explicit order, creates complete color triples per phase, performs a phase-local
+Fisher-Yates shuffle, assigns that inventory, and continues the same stream into
+the next phase. A whole-level shuffle followed by phase slicing is forbidden;
+it can produce a phase that is not triple-count-compatible.
 
-## Save and optional first-clear handoff
+Triple-count compatibility is only a construction invariant. It is not a
+solvability proof. A solver or recorded legal replay must prove every activated
+level in Stage 2.
 
-Post ordering for a passed run is fixed:
+## Base output boundary
 
-1. call `recordPassedLevel(runId, levelIndex)`;
-2. require successful save of the committed progression state;
-3. only when the receipt says the level first advanced, optionally call the platform handoff with opaque value `2` and an idempotency identity derived from `runId`;
-4. show first-clear or replay result from the progression receipt.
+Base returns only factual terminal information needed by Post and diagnostics:
+pass/fail state, selected level identity/revision/digest, deterministic run
+facts and validated accounting. It does not grant coins, advance progression,
+choose a map node, persist state or present `Epic!` as a reward decision.
 
-Save failure is explicit and retryable; it must not pretend success. Optional handoff absence or failure is noncritical, must be observable for diagnostics, and cannot roll back saved progression or block standalone play. Value `2` is not interpreted as currency and no wallet/inventory capability is implied.
+Confirmed cancellation is a typed run error/no-output path. Unexpected runtime
+and configuration errors are explicit. The display timer, where configured, is
+nonterminal and cannot create a timeout result.
 
-## Dependency and composition rules
+The historical neutral output contract assumed the source three-box/five-slot
+model, `Customs1..8`, source-repeat semantics and failure
+`temporary-tray-full`. It is therefore stale. Its useful factual-output and
+removed-screw-accounting lessons remain evidence, but the neutral owner must
+freeze a new output shape only after Gate 0 approval and Base config semantics
+are revalidated.
 
-- Shared interfaces and tokens live under the neutral contracts owner.
-- Composition resolves capabilities once, injects them into constructors and seals the registry before play.
-- No feature imports another feature's concrete implementation.
-- `EventHub` is used only after a successful commit and never to complete progression, saving or handoff.
-- Platform/storage/random providers remain adapters behind stable contracts; vendor APIs never enter Base, Gearbox or retention domain code.
+## Gearbox boundary
+
+Gearbox remains exactly two phases:
+
+1. **Preparation** gathers typed unlock/catalog information, handles optional
+   selection UI, creates run metadata and invokes Base with the exact input.
+2. **Post** validates/interprets factual output, invokes explicitly approved
+   typed retention commands, performs required saves, then handles optional
+   result UI and route continuation.
+
+Preparation must reject an unlocked-but-unconfigured selection before Base
+interaction. Post must perform zero retention effects for invalid output,
+cancellation or Base errors. Each claim/grant is an idempotent command returning
+`Promise<Result>` and is marked committed only after the grant succeeds.
+
+Target-only result/map elements are mapped as follows:
+
+- `Epic!`, emoji and rays: Post/presentation;
+- `+50` and coin icon/value: economy command plus result presentation, only if
+  separately approved;
+- map nodes, locks and `PLAY`: Preparation plus progression query;
+- energy, shop and navigation: independent feature/presentation owners;
+- hard badge: progression metadata/presentation, not Base difficulty inference.
+
+## Persistence and services
+
+Base has no persistent state. Each approved retention feature owns a versioned
+slot, migration, validation and save behavior. Services such as storage, audio,
+haptics or portal APIs sit behind stable injected `game-kit` contracts. Vendor
+APIs never leak into Base or retention domain code.
+
+The composition root resolves capabilities once, injects constructors and then
+seals the registry. `FeatureRegistry` must not become a global service locator.
+
+## Quality boundary
+
+Every player-visible slice requires, in order:
+
+```text
+Target Output Pack
+  -> Resource Report preflight PASS
+  -> Cocos Browser Preview in Google Chrome
+  -> target-versus-actual visual/game-feel/balance comparison
+  -> FIX_REQUIRED loop or independent QC PASS
+```
+
+The replacement Gate 0 package contains normalized targets but no production
+resource preflight, Cocos preview or Chrome PASS. Configuration/schema
+validation cannot substitute for visual QC or legal-play evidence.
+
+## Revalidation sequence after approval
+
+1. Base/config owner freezes the repository, immutable snapshot and new factual
+   run boundary.
+2. Neutral-contract owner updates only the cross-layer types actually required.
+3. Gearbox owner revalidates catalog-bound selection and the new result shape.
+4. Progression owner reconciles finite ten-level bounds and map states.
+5. Project owner opens separately approved economy/energy/shop owners or
+   records explicit deferral.
+
+No downstream historical receipt becomes current merely because this document
+exists. Each stable owner must hydrate the approved correction, produce current
+evidence and pass the next gate.

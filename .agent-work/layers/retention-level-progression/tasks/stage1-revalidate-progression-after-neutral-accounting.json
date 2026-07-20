@@ -37,7 +37,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/retention/level-progression/ACCEPTANCE.md",
     ".agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json"

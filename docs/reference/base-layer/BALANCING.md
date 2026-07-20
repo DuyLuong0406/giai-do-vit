@@ -61,3 +61,7 @@ The capture is one run and cannot establish fairness, effective FPS or acceptabl
 `Customs2` has three layers: yellow `Plate_5H` cross at `(0,0)`; cyan `Plate_4H` plates at NW/NE/SE/SW `(-160,160)`, `(160,160)`, `(160,-160)`, `(-160,-160)`; pink `Plate_3H` heart at `(0,0)`. Heart screws are initially free. Heart removal frees four inner cyan screws and cross H5. Removing cyan SW/NW/NE/SE frees cross H1/H2/H3/H4 respectively.
 
 Full block mapping and the prefab-instance transform warning are in [RUNTIME-EVIDENCE.md](../product/RUNTIME-EVIDENCE.md#level-2-layout-reconciliation). Source prefab root positions are not instance positions; `Customs2` instances without `_trs` use `(0,0)`.
+
+## Corrected level-scope boundary — 2026-07-20
+
+The table above is the complete source-authored layout set: eight prefabs, 104 plates, 393 holes. The developer's ten-level/~30-minute request is intended product scope, not an additional pair of layouts discovered in the package. A rough three-minute average is a content/playtest budget, not evidence for a 180-second timer. Exact per-instance transforms and the project config requirements are in [LEVEL-EVIDENCE.md](LEVEL-EVIDENCE.md); levels 9/10 require explicit authored entries rather than the source modulo-repeat fallback.

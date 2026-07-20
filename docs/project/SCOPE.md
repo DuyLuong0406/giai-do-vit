@@ -1,57 +1,151 @@
 # Giai Do Vit - Project scope
 
-## Gate 0 approval
+## Current authority
 
-The developer approved Gate 0 and opened Stage 1 on 2026-07-17 (Asia/Bangkok) with the exact message `Phê duyệt Gate 0, bắt đầu Stage 1`. The approval accepts the documented reference constraints, the feature classification, and the presentation modes below. Stage 0 is frozen at commit `9792254`.
+The active project checkpoint is the replacement Gate 0 documented in
+[`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md). It is ready for developer review
+but is not approved. No Stage 1, Gate 1 or implementation work is currently
+authorized.
 
-## Product promise and fidelity
+Historical Gate 0 commit `9792254` is preserved but superseded. Historical
+Stage 1 proposal commit `203bda5` is preserved but invalidated as current
+authority; its contracts and owner artifacts are inputs for later revalidation,
+not frozen product contracts.
 
-The product is an independent Cocos Creator 3.8.8 recreation of the supplied screw-puzzle web build. Its fidelity mode is `exact-observable-clone`:
+## Product objective
 
-- reproduce every documented observable mechanic, flow, state, layout, balance rule, screen and transition;
-- preserve inferred compiled-build rules when they are the strongest available evidence and verify them in the target runtime;
-- do not claim original-source identity because original authoring source and design documents were not supplied;
-- treat audio mix, sub-frame input races, hidden storage states and engine-specific physics as explicit test obligations rather than invented facts;
-- require explicit developer approval for any deliberate mechanic, visual, content or balance deviation.
+Build an independent Cocos Creator 3.8.8 screw-puzzle project for standalone
+web. The product combines:
 
-The 20% creative-freedom project default applies only to non-functional polish where the reference is silent. It is not an acceptance tolerance and cannot change identity, geometry, timing, mechanics, balance or flow.
+- exact-observable source behavior where the supplied compiled game provides
+  reliable evidence;
+- an explicitly approved target-first extension to ten config-driven levels;
+- approximately 30 minutes of measured first-clear play across those levels;
+- strict separation between factual Base gameplay, Gearbox orchestration and
+  independently owned retention or presentation features.
 
-## In scope
+"Exact" means exact against approved observable evidence and declared product
+decisions. It does not authorize source-identical implementation claims,
+invention from screenshots, or unmeasured visual/game-feel claims.
 
-- The complete standalone loading, level-selection, puzzle-run, result and return-to-selector flow documented by Stage 0.
-- The eight supplied authored layout families and the reference-compatible level-index mapping, color triples, shuffle, covered-screw rejection, destination reservation, temporary tray, automatic drain, box completion/replacement, plate release, progress, pass, fail and confirmed-exit behavior.
-- Replay, first-clear and level-unlock behavior through a dedicated `level-progression` retention feature.
-- A one-time migration from the legacy `C_Screw` storage value into a game-owned versioned save slot.
-- An optional first-clear platform handoff carrying the observed opaque value `2`; it is not a currency grant and does not establish wallet ownership.
-- Development labs and deterministic automated scenarios that use the same typed production APIs.
-- Independent QC of every player-visible slice in Cocos Browser Preview using Google Chrome at the approved scenario and viewport.
-- Final baseline deliverables after Gate 5: `deliverables/cocos-project/` and `deliverables/web-standalone.zip`.
+## Source facts retained as evidence
 
-## Out of scope
+The validated provider package contains a compiled web game with:
 
-- VNG/portal authentication, ranking, advertising, analytics, remote wallet/economy, portal loading overlays and undeclared portal assets.
-- A concrete wallet, inventory or reward economy. The value `2` remains an optional external handoff payload only.
-- New gameplay modes, levels, art, fonts, monetization, live operations, landscape redesign or content not established by the supplied evidence.
-- Claims of hidden-state, authoring-source or engine-timing identity that cannot be observed or measured.
-- A default Stage 6 or any platform deployment beyond the standalone web handoff.
+- exactly eight authored layouts, `Customs1..Customs8`;
+- 104 source plate instances and 393 source holes;
+- source indices `0..7` selecting those layouts directly;
+- later source indices repeating `Customs2..Customs8` by modulo, while
+  `Customs1` never repeats;
+- a source 60 FPS boot target;
+- three target boxes with capacity three and a five-slot temporary tray.
 
-## Platforms and constraints
+The source does not evidence a normal gameplay countdown/fail timer, drag
+rotation, numeric locks, ordered phases, one unified seven-slot rack, coin
+wallet, energy, map/shop navigation, hard-level badge or emoji result screen.
+Those target-first elements must remain explicit proposals with named owners.
 
-- Authoring/runtime: Cocos Creator `3.8.8` using only this game's pinned snapshot.
-- Baseline target: standalone web, portrait design resolution 720 x 1280, target 60 FPS.
-- The game must remain playable without portal/vendor services.
-- Base Layer must run without Gearbox or retention; each retention feature must run with mocks and no concrete Base Layer.
-- Neutral typed contracts are the only cross-layer dependency surface.
+## Ten-level product proposal
 
-## Art and media reuse policy
+The replacement baseline has exactly ten explicit Base-owned entries:
+`level-01..level-10`. The candidate catalog version is
+`1.0.1-gate0-proposed`. It contains 13 ordered phases, 122 configured phase
+plate instances and 462 holes. Levels 9 and 10 explicitly reuse content from
+`Customs2` and `Customs3`; they are complete entries, not runtime modulo output.
 
-All mapped supplied production art, audio and font evidence is approved for reuse and must be reused unchanged for its mapped purpose. Preserve source canvas, trim, offset, slicing, cap-inset and audio identity. Do not generate replacement art. A missing or unusable required resource is a blocker or an explicitly approved deviation.
+| Level | Expected first-clear seconds | Timer presentation |
+| --- | ---: | --- |
+| 1 | 90 | Disabled |
+| 2 | 120 | Visible 300-second display; clamp at zero and continue |
+| 3 | 180 | Visible 300-second display; clamp at zero and continue |
+| 4 | 180 | Visible 300-second display; clamp at zero and continue |
+| 5 | 210 | Visible 300-second display; clamp at zero and continue |
+| 6 | 180 | Disabled |
+| 7 | 210 | Disabled |
+| 8 | 240 | Disabled |
+| 9 | 180 | Disabled |
+| 10 | 210 | Disabled |
+| **Total** | **1,800 / 30:00** | Nonterminal only |
 
-## Approved presentation modes
+The duration goal is measured playtime, not a fail rule. Aggregate acceptance
+is `27:00..33:00` and per-level median tolerance is `+/-20%`, measured on at
+least five qualified players with the declared fixed-seed protocol. Solver/legal
+replay and cohort evidence remain later-stage requirements.
 
-| Layer | Mode after Gate 0 | Constraint |
+## In-scope Base Layer
+
+Base owns and can run independently with only immutable
+`{ levelIndex, randomSeed }` plus injected production capabilities. Its scope is:
+
+- exact catalog lookup and an immutable resolved `LevelDefinition` snapshot;
+- board, phases, layers, plates, holes and screws;
+- seeded per-phase color assignment and match-size-three behavior;
+- target/rack insertion, deterministic removal/compaction and factual failure;
+- configured rotation, coverage, numeric locks and tutorial actions;
+- display-only timer behavior where enabled;
+- physics, collider, gameplay presentation and gameplay audio cue declarations;
+- factual pass, fail, cancellation and typed configuration/runtime errors.
+
+Base does not unlock levels, grant rewards, save progression, mutate wallets,
+choose map routes or present an economy/result campaign flow.
+
+## Outside Base and approval boundary
+
+| Concern | Intended owner | Replacement Gate 0 state |
 | --- | --- | --- |
-| Base Layer | `visual-approved` | Board, motion, progress and terminal states must match reference evidence and pass QC. |
-| Gearbox Preparation/Post | `visual-approved` | Selector, result and exit flows must match captured states and routes. |
-| `level-progression` | `visual-approved` | Lock/unlock/replay presentation is visible; storage/migration edges are headless tests. |
-| Portal/platform adapters | `headless` / optional | No portal implementation is part of the baseline. |
+| Level selection and result routing | Gearbox Preparation/Post | Proposed; revalidate after approval |
+| Unlock frontier and map availability | `level-progression` retention | Proposed; reconcile to ten-entry catalog |
+| `Epic!`, emoji, rays and result overlay | Gearbox Post/presentation | Target evidence only |
+| `+50` and coin balance | Economy retention plus Post command | Not approved for implementation |
+| Energy/lives | Independent energy retention | Not approved for implementation |
+| Shop and bottom navigation | Independent retention/presentation | Not approved for implementation |
+| Hard badge and map ornamentation | Progression/presentation | Target evidence only |
+| Persistence | Owning retention features | No Base persistence |
+
+Stage 1 must either open separately owned specifications for economy, energy and
+shop behavior or record an explicit defer. Target screenshots alone do not
+approve these mechanics.
+
+## Platform and presentation targets
+
+- Engine: Cocos Creator 3.8.8 using the project-pinned `game-kit` snapshot.
+- Runtime: standalone web build with no live dependency on `D:\cocos-framework`
+  or another external checkout.
+- Frame target: 60 FPS; later device/browser profiles define measured tolerance.
+- Proposed design target: landscape `960 x 540` with responsive safe-area rules.
+- Actual screenshot pixel dimensions are QC metadata, not proof of browser
+  viewport, safe area or final runtime scale.
+- Final baseline handoff, after all gates pass, remains exactly
+  `deliverables/cocos-project/` and `deliverables/web-standalone.zip`.
+
+## Rights and evidence use
+
+The developer authorized reuse and porting of the supplied code, assets, audio
+and fonts for this project. Raw input packages remain immutable. Every shipped
+resource must be copied into the independent game project, declared in a
+project-owned registry and pass a player-visible Resource Report before use.
+
+The 15 developer-supplied PNGs are QC targets only. They may be linked by stable
+target IDs but may not be parsed, sampled or converted into runtime level
+configuration. Missing Level 10 imagery and map-only coverage for Levels 6-9
+remain explicit evidence gaps.
+
+## Excluded or unopened work
+
+- No gameplay implementation, Cocos scene mutation or player-visible slice is
+  authorized before replacement Gate 0 approval.
+- No modulo/default/generated/missing-level fallback is allowed.
+- No screenshot, OCR, captured scene, prior `RunOutput` or legacy selector value
+  may create a level.
+- No portal authentication, ads, ranking, analytics or remote service is in the
+  baseline unless separately specified and approved.
+- No claim of visual PASS, game-feel PASS, balance PASS, resource readiness or
+  full solvability exists at Gate 0.
+- No framework repository mutation is authorized by this project correction.
+
+## Gate exit
+
+The developer must explicitly approve the ten-level config model, duration
+contract, ownership boundaries, target-first differences and deferred evidence
+before Stage 1 can reopen. Until that approval, all downstream plans are
+non-executable proposals.

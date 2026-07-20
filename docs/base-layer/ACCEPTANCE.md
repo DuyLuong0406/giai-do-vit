@@ -1,231 +1,264 @@
-# Giai Do Vit - Base Layer acceptance
+# Giải Đố Vít — Base Layer acceptance
 
-## Stage 1 acceptance contract
+## Replacement Gate 0 acceptance boundary
 
-This file freezes independently testable Base scenarios for Gate 1. It does not
-claim that the Stage 2 Base runtime or the listed future test files already
-exist. Neutral factories and validators are executable now in
-[`test/contracts/stage1-contracts.test.ts`](../../test/contracts/stage1-contracts.test.ts);
-the Base owner will implement the scenarios below through the same production
-API used by BaseLayerLab.
+This file replaces the earlier Gate 1-oriented acceptance plan. It accepts a
+**headless design/configuration package**, not a Cocos runtime, playable level,
+visual comparison, solver proof, or balance playtest.
 
-All fixtures use the canonical neutral exports in
-[`assets/app/contracts/base-run.ts`](../../assets/app/contracts/base-run.ts).
-No fixture may add layout, display, first-clear, progression, persistence,
-reward, route or platform fields to `RunInput`.
+Two statuses are intentionally separate:
+
+- **DESIGN PASS** means the current GD, schema, ten-entry catalog, mappings and
+  test oracles are complete enough for replacement Gate 0 review.
+- **RUNTIME DEFERRED** means Stage 1 contract revalidation, Stage 2 production
+  code, BaseLayerLab, Cocos Browser Preview evidence and independent QC still
+  have to prove the behavior.
+
+The preserved TypeScript contract in `assets/app/contracts/base-run.ts` belongs
+to the earlier unapproved Stage 1 proposal. It still proves the exact two-field
+input principle, but its modulo layout mapping, source target boxes and
+five-slot temporary tray output do not describe this target-first catalog. Its
+neutral owner must revalidate it after the replacement Gate 0 is approved.
+
+## Acceptance index
+
+| ID | Gate 0 condition | Current evidence | Status |
+| --- | --- | --- | --- |
+| `BL-GD-001` | Define the complete Base player promise, loop, start/pass/fail/cancel boundary, timer policy, ownership and ten-level curve without relabelling target-only design as source fact. | [GD.md](GD.md), [MECHANICS.md](MECHANICS.md), [BALANCING.md](BALANCING.md), [UI-UX.md](UI-UX.md). | **DESIGN PASS / RUNTIME DEFERRED** |
+| `BL-CONFIG-001` | Supply a closed, versioned schema and exactly ten explicit, schema-valid entries with no implicit repeat/default/generated level. | [level-config.schema.json](config/level-config.schema.json), [level-catalog.proposed.json](config/level-catalog.proposed.json), semantic validator. | **DESIGN PASS** — `1.0.1-gate0-proposed`; AJV 2020-12 PASS; 10 entries; 1,518 semantic assertions. |
+| `BL-CONFIG-002` | Resolve an exact entry and every geometry/profile/media/copy/tutorial/QC reference from immutable input, validate/hash/expand/freeze it before interaction, and forbid screenshots, OCR, scene captures, prior output and modulo fallback as construction data. | [LEVEL-CONFIG.md](LEVEL-CONFIG.md), [DATA.md](DATA.md), [TECH.md](TECH.md), catalog `authorityPolicy`. | **DESIGN PASS / PACKAGED RUNTIME DEFERRED** |
+| `BL-ELEMENT-001` | List every Base element and map it to an authoritative config object or explicit runtime-only state; route every non-Base visual element to its owner. | [ELEMENTS.md](ELEMENTS.md), [CONFIG-CENSUS.md](CONFIG-CENSUS.md). | **DESIGN PASS / RESOURCE PREFLIGHT BLOCKED** |
+| `BL-LEVEL-001` | State the exact source and product counts and provide ten explicit per-level geometry selections. | [LEVEL-CATALOG.md](LEVEL-CATALOG.md), catalog JSON. | **DESIGN PASS** — 8 source layouts; 10 configured entries; 122 configured plate instances and 462 holes including explicit reuse. |
+| `BL-LEVEL-002` | Declare every setting required to author one level and map each proposed entry to source/target evidence, phases, controls, locks, timer, media and balance. | [LEVEL-CONFIG.md](LEVEL-CONFIG.md), [LEVEL-CATALOG.md](LEVEL-CATALOG.md), [UI-UX.md](UI-UX.md). | **DESIGN PASS / TARGET FIDELITY DEFERRED** |
+| `BL-DURATION-001` | Define an approximately 30-minute ten-level first-clear curve and a measurable protocol without turning that budget into a timeout. | [BALANCING.md](BALANCING.md), catalog `balance` plus every `levels[].balance`. | **DESIGN PASS** — exact target sum 1,800 s; playtest evidence deferred. |
+| `BL-CON-001` | Accept only the exact immutable two-field run request. | Scenario below and [INPUT-OUTPUT.md](INPUT-OUTPUT.md). | **ORACLE COMPLETE / EXECUTABLE REVALIDATION DEFERRED** |
+| `BL-CON-002` | Perform exact catalog lookup and fail closed when config is missing or invalid. | Scenario below, schema/catalog and semantic validator. | **DESIGN PASS / RUNTIME TEST DEFERRED** |
+| `BL-CON-003` | Produce deterministic per-phase triple-count-compatible initial state from one stream, input, catalog digest and runtime version. | Scenario below and deterministic policies in catalog. | **ORACLE COMPLETE / SOLVER + RUNTIME TEST DEFERRED** |
+| `BL-CON-004` | Settle one factual pass only after every configured phase clears. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
+| `BL-CON-005` | Settle rack-full puzzle failure only after five playable positions commit and no match/transfer can resolve them. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
+| `BL-CON-006` | Preserve covered rejection, exclusive reservation, deterministic triple removal, configured rotation and idempotent numeric-lock behavior. | Scenario below and [MECHANICS.md](MECHANICS.md). | **ORACLE COMPLETE / RUNTIME + QC DEFERRED** |
+| `BL-CON-007` | Dismiss exit confirmation and resume the same immutable run. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
+| `BL-CON-008` | Confirm exit as typed cancellation with no normal output. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
+| `BL-CON-009` | Fail closed for input/config/integrity/runtime errors; timer expiry remains nonterminal. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
+| `BL-CON-010` | Run Base without concrete Gearbox, retention, storage, wallet, map or platform services. | Scenario below and dependency boundaries in [TECH.md](TECH.md). | **ORACLE COMPLETE / MODULE TEST DEFERRED** |
 
 ## Shared future harness rules
 
-- Tests create inputs through `createScrewPuzzleRunInput()` and validate normal
-  terminal facts with `validateScrewPuzzleRunOutput()`.
-- Terminal fixtures assert that `removedScrewCount` is at least
-  `completedTargetBoxCount * 3 + temporaryTrayCommittedCount`; an under-reported
-  terminal must fail with invariant `removed-accounting`.
-- A fixed seed and authored fixture version are recorded with every trace.
-- Domain traces include derived layout, PRNG draw count, color choices, shuffle
-  swaps, hole assignment, reservations, transfers, commits and terminal lock.
-- Tests drive the public Base API or its production-equivalent deterministic
-  harness. They do not mutate scene nodes or private state to force success.
-- Player-visible timing, motion, physics, audio and modal behavior remain Stage
-  2 QC obligations in Cocos Browser Preview; headless domain oracles do not
-  self-approve visual fidelity.
-- Every future Base test runs without concrete Gearbox, retention, storage or
-  platform modules.
+- Tests and BaseLayerLab call the same production `BaseLayer.run` and injected
+  `LevelCatalogRepository`; they never mutate scene nodes to force a result.
+- A fixture records exact two-field input, catalog/config digest, runtime
+  version, resolved immutable snapshot digest, seed, action trace and terminal
+  output or typed error.
+- Runtime construction uses the packaged project-owned catalog snapshot. The
+  Stage 0 `docs/reference` includes are import evidence only and cannot remain
+  shipping dependencies.
+- A schema-valid level is not accepted as solvable until an approved legal
+  replay or deterministic solver clears every phase for the declared seed set.
+- Player-visible motion, physics, input feel, audio and presentation require a
+  task-specific QC preflight and current Cocos Browser Preview evidence captured
+  in Google Chrome. Headless tests cannot self-approve them.
+- No test may use a screenshot, OCR result, captured scene, prior `RunOutput`,
+  modulo formula or generated fallback as level data.
 
-## `BL-CON-001` - exact immutable input and validation
+## `BL-CON-001` — exact immutable request
 
-- Fixture/input: valid values `{ levelIndex: 0, randomSeed: 0 }` and boundary
-  values at the largest safe level index and uint32 seed; invalid values cover
-  negative/fractional index, seed outside uint32, missing key, extra `layoutId`,
-  extra retention key, symbol key and hidden own key.
-- Actions: construct through the neutral factory, then call the future Base
-  public boundary with both canonical and deliberately untrusted objects.
-- Oracle: a valid result is frozen and has exactly the two canonical own keys.
-  Base accepts it and commits one run. Every invalid shape returns
-  `BaseRunError.invalid-input` before layout instantiation, listener registration
-  or run-state mutation.
-- Future test path: `test/base-layer/stage2/run-input-contract.test.ts`.
-- Neutral/reference evidence: `NC-RUN-001`, `NC-RUN-002` in
-  [the neutral contract](../contracts/STAGE-1-CONTRACTS.md#base-run-contract),
-  plus the candidate boundary in
-  [Stage 0 behavior](../reference/base-layer/BEHAVIOR.md#semantic-run-input-candidate).
+- **Fixture/input:** trusted and untrusted values around
+  `{ levelIndex: 0, randomSeed: 0 }`; boundaries include index 9, uint32 maximum,
+  missing keys, extra geometry/retention keys, symbol/hidden keys, negative or
+  fractional indices and out-of-range seeds.
+- **Action:** validate at the public Base boundary before repository access,
+  node creation or listener registration.
+- **Oracle:** a valid canonical value is detached/frozen and has exactly
+  `levelIndex` and `randomSeed`. Every malformed shape returns `invalid-input`
+  with zero catalog/scene mutation.
+- **Future evidence:**
+  `test/base-layer/stage2/run-input-and-config-resolution.test.ts` and
+  `BL-LAB-LOAD-01`/`BL-LAB-LOAD-ERR`.
 
-## `BL-CON-002` - Base-derived display and authored layout
+## `BL-CON-002` — exact catalog resolution, no fallback
 
-- Fixture/input: canonical inputs for indices 0, 7, 8 and 14 with fixed seed 0;
-  no layout or display value is supplied.
-- Actions: start initialization through the Base derivation function and capture
-  display identity plus resolved authored layout before color assignment.
-- Oracle: display levels are 1, 8, 9 and 15. Layouts resolve to `Customs1`,
-  `Customs8`, `Customs3` and `Customs2` respectively, using direct indices 0
-  through 7 and `(levelIndex % 7) + 1` afterward. Input remains unchanged and
-  the normal terminal output reports the same derived `resolvedLayoutId`.
-- Future test path: `test/base-layer/stage2/layout-derivation.test.ts`.
-- Neutral/reference evidence: `NC-RUN-001`, canonical `AUTHORED_LAYOUT_IDS`, and
-  [`REF-MEC-001`](../reference/base-layer/MECHANICS.md#ref-mec-001--authored-layout-mapping).
+- **Fixture/input:** indices 0–9 plus missing/out-of-range indices, a duplicate
+  ID, corrupt source hash, unknown camera/safe-area/copy/media/QC ref, invalid
+  phase target, unresolved selected-hole/rotation tutorial target and
+  schema-invalid entry.
+- **Action:** perform exact lookup, schema validation, integrity/reference
+  resolution, geometry expansion and recursive snapshot freeze.
+- **Oracle:** indices 0–9 resolve exactly `level-01..level-10`; indices 8 and 9
+  execute their explicit `Customs2`/`Customs3` reuse entries. Missing or invalid
+  data or unresolved typed reference returns `level-not-found`,
+  `invalid-level-config` or
+  `level-config-integrity` before interaction. No default, source modulo repeat,
+  output-derived repair or screenshot-derived board exists.
+- **Future evidence:**
+  `test/base-layer/stage2/run-input-and-config-resolution.test.ts`.
 
-This explicitly supersedes the Stage 0 candidate `layoutId` input pending Gate
-1 approval.
+## `BL-CON-003` — deterministic snapshot and color assignment
 
-## `BL-CON-003` - seeded color and shuffle determinism
+- **Fixture/input:** two fresh runs for every catalog entry with the same seed
+  and digest; repeat with seeds `0`, `305419896` and `3735928559`.
+- **Action:** expand stable phase/layer/plate/hole IDs, create one
+  `mulberry32-v1` stream, then for every phase in configured order create its
+  complete triples, Fisher–Yates shuffle only that phase inventory and assign
+  through that phase's reverse hole traversal before continuing the stream.
+- **Oracle:** equal input + catalog digest + runtime version produces
+  byte-identical resolved IDs, draw count, ordered per-phase
+  color/swap/assignment trace and initial state digest. Across all 13 phases and
+  the three declared seeds, every phase's per-color count is divisible by
+  `matchSize`. The regression fixture reproduces the forbidden global Level 3
+  seed-0 phase-1 counts `2/4/6/5/4`. Clock, storage, portal state,
+  `Math.random()` and prior runs are not read. This oracle does not claim legal
+  action-order solvability.
+- **Future evidence:** `test/base-layer/stage2/deterministic-builder.test.ts`.
 
-- Fixture/input: two fresh level-index 0 runs with seed 0 and the same versioned
-  `Customs1` hole traversal; a third fresh run repeats after all prior objects
-  have been disposed.
-- Actions: create one `mulberry32-v1` stream per run, draw five color choices for
-  the 15-hole layout, append each choice three times, perform 14 Fisher-Yates
-  draws, then assign through reverse-hole traversal. Capture color-choice,
-  swap-index and final assignment traces.
-- Oracle: every run uses algorithm `mulberry32-v1`, consumes exactly 19 draws,
-  has 15 assigned screws, preserves a count divisible by three for each color,
-  and produces byte-identical traces and final assignments. No clock, storage,
-  `Math.random()` or retained prior stream state is read.
-- Future test path: `test/base-layer/stage2/seeded-randomization.test.ts`.
-- Neutral/reference evidence: `NC-RUN-003` and
-  [`REF-MEC-002`](../reference/base-layer/MECHANICS.md#ref-mec-002--triple-balanced-random-screw-colors).
+## `BL-CON-004` — settled factual pass and phase order
 
-This explicitly supersedes the Stage 0 mutable `randomSource` candidate pending
-Gate 1 approval.
+- **Fixture/input:** one single-phase and one two-phase catalog entry, with the
+  last legal triple ready to settle.
+- **Action:** commit the final screw, remove/compact the triple, settle lock and
+  transfer work, advance an intermediate phase where configured, then clear the
+  final phase; deliver one late callback.
+- **Oracle:** an intermediate phase creates no terminal output. Final clear
+  returns exactly one factual pass with the frozen level identity/digest, every
+  phase complete, every screw conserved and removed/matched, empty playable
+  rack and zero reservations/transfers. The late callback is inert. Output has
+  no reward, first-clear, progression, save, route or next-level data.
+- **Future evidence:** `test/base-layer/stage2/terminal-pass-and-phases.test.ts`.
 
-## `BL-CON-004` - settled factual pass
+## `BL-CON-005` — settled five-position rack failure
 
-- Fixture/input: level-index 0, seed 0, total 15, all five target groups
-  completed, removed count 15, all remaining color counts zero, empty tray and
-  zero reservations/transfers.
-- Actions: commit the final target group, process replacement/drain and progress
-  updates, disable input, settle callbacks, build and validate the terminal
-  snapshot, then attempt one late duplicate callback.
-- Oracle: exactly one output returns with outcome
-  `passed/all-screws-cleared`, `resolvedLayoutId: Customs1`, completed target
-  count 5 and all canonical settled counters. The late callback changes nothing.
-  Output contains no first-clear, progression, reward, save, handoff or route
-  field.
-- Future test path: `test/base-layer/stage2/terminal-output.test.ts`.
-- Neutral/reference evidence: `NC-RUN-004`,
-  [`REF-MEC-010`](../reference/base-layer/MECHANICS.md#ref-mec-010--progress-and-pass)
-  and [`REF-FLOW-BL-005`](../reference/base-layer/USER-FLOW.md#ref-flow-bl-005--pass).
+- **Fixture/input:** a reachable state with four committed playable rack slots,
+  one exposed nonmatching screw, configured screws remaining and no pending
+  removable triple.
+- **Action:** reserve the fifth playable slot, test terminal state while the
+  transfer is pending, commit it, process every deterministic match/compaction
+  opportunity and settle again.
+- **Oracle:** reservation-time fullness is not terminal. Exactly one factual
+  failure occurs only with five committed playable positions, no pending
+  removable triple, zero reservations/transfers and at least one configured
+  screw remaining. Locked visible positions 6–7 do not count as capacity. No
+  progression/reward/route decision is present.
+- **Future evidence:** `test/base-layer/stage2/rack-failure.test.ts` and
+  `BL-LAB-RACK-FAIL`.
 
-## `BL-CON-005` - settled five-slot puzzle failure
+## `BL-CON-006` — action transaction, coverage, matching, rotation and locks
 
-- Fixture/input: level-index 0, seed fixture producing a synthetic reachable
-  state with total 15, removed count 14, three completed target groups, six
-  screws remaining by color, four committed tray slots, one exposed unmatched
-  board screw and no other active transfer.
-- Actions: reserve the fifth tray slot, remove and transfer the board screw,
-  query fullness once while the reservation is outstanding, commit it, settle
-  all transfers, then query terminal failure again.
-- Oracle: the reservation-time check is not terminal. After commit, exactly one
-  output returns with outcome `failed/temporary-tray-full`, five committed tray
-  screws, `removedScrewCount: 15`, zero reservations/transfers and at least one
-  remaining screw. It satisfies the accounting lower bound
-  `15 >= 3 * 3 + 5`; partially filled target boxes explain why equality is not
-  required. The historical impossible payload with total 15, removed 5, three
-  completed target boxes, six remaining-by-color screws and five committed tray
-  screws is rejected with invariant `removed-accounting`. No progression,
-  reward or route decision is present.
-- Future test path: `test/base-layer/stage2/terminal-output.test.ts`.
-- Neutral/reference evidence: `NC-RUN-004`,
-  [`REF-MEC-008`](../reference/base-layer/MECHANICS.md#ref-mec-008--failure) and
-  [`REF-FLOW-BL-006`](../reference/base-layer/USER-FLOW.md#ref-flow-bl-006--fail).
+- **Fixture/input:** covered and exposed screws, at least two available rack
+  destinations, a same-color triple candidate, a rotation-enabled phase and
+  Levels 4/5 lock fixtures.
+- **Action:** reject a covered tap; hold one accepted transfer after reservation
+  while attempting another claim; commit/rollback; create a triple; drag inside
+  and beyond angle bounds; decrement a positive lock to zero and revisit its
+  callback; load the Level 5 zero-state lock.
+- **Oracle:** covered rejection changes no puzzle facts. One destination has at
+  most one owner and every accepted transfer commits or rolls back once. The
+  first left-to-right same-color triple removes exactly three and compacts
+  deterministically. Rotation is available only when configured, clamps to its
+  range and refreshes coverage before taps resume. A lock effect applies exactly
+  once; Level 5 zero-state enables rotation immediately.
+- **Future evidence:** `test/base-layer/stage2/action-transactions.test.ts`,
+  `rotation-and-locks.test.ts`, and Lab scenarios for Levels 2/4/5.
 
-## `BL-CON-006` - covered rejection and exclusive destination reservation
+## `BL-CON-007` — dismissed exit resumes the same run
 
-- Fixture/input: deterministic `Customs2` state with the documented three-layer
-  overlap map; one covered screw, one exposed screw matching the first active
-  serialized target, one exposed nonmatching screw, at least two available
-  destinations and a controllable transfer scheduler.
-- Actions: tap the covered screw; tap the matching screw and hold its transfer
-  after reservation; attempt a second claim; commit the first transfer; tap the
-  nonmatching screw; finally exercise a state with every target/tray destination
-  committed or reserved.
-- Oracle: covered tap leaves all domain counts and source presence unchanged and
-  emits only the rejection-feedback trace. Matching tap reserves the first
-  compatible target slot before source removal. A second transfer cannot claim
-  that slot. Nonmatching tap uses the first temporary slot. With no destination,
-  the source remains present. Every accepted transfer commits or rolls back one
-  exclusive reservation with no duplicated/lost screw.
-- Future test path: `test/base-layer/stage2/screw-routing.test.ts`.
-- Neutral/reference evidence:
-  [`REF-MEC-003`](../reference/base-layer/MECHANICS.md#ref-mec-003--covered-screw-rejection),
-  [`REF-MEC-004`](../reference/base-layer/MECHANICS.md#ref-mec-004--destination-choice-and-reservation),
-  [`REF-MEC-005`](../reference/base-layer/MECHANICS.md#ref-mec-005--screw-transfer-motion)
-  and the level 2 structure in
-  [reference balancing](../reference/base-layer/BALANCING.md#level-2-exact-structure).
+- **Fixture/input:** an interactive run with frozen snapshot identity, active
+  phase/rack facts and optional visible timer.
+- **Action:** request exit, pause owned input/presentation timing, dismiss, then
+  perform one legal action.
+- **Oracle:** dismissal returns neither output nor error, creates no replacement
+  run, preserves snapshot/domain facts and re-enables the same run. A visible
+  timer resumes from its paused display value and remains non-authoritative.
+- **Future evidence:** `test/base-layer/stage2/cancellation.test.ts`.
 
-## `BL-CON-007` - exit dismissal resumes the same run
+## `BL-CON-008` — confirmed exit cancels without output
 
-- Fixture/input: an active deterministic run with a captured domain snapshot,
-  one run identity, no terminal settlement and an exit-confirmation presenter
-  stub.
-- Actions: request exit, present the confirmation, dismiss it and perform one
-  legal screw action through the same run instance.
-- Oracle: dismissal creates no `RunOutput` or `BaseRunError`, does not construct
-  a second run, preserves all authoritative puzzle data from the pre-modal
-  snapshot, and re-enables legal input. Presentation-only modal trace may change;
-  no progression/storage call exists.
-- Future test path: `test/base-layer/stage2/cancellation.test.ts`.
-- Neutral/reference evidence: `NC-RUN-005` and
-  [`REF-FLOW-BL-007`](../reference/base-layer/USER-FLOW.md#ref-flow-bl-007--cancel).
+- **Fixture/input:** the same active-run fixture with spies for listeners,
+  schedules, tweens, transient nodes, physics bodies and terminal callbacks.
+- **Action:** request and confirm exit, then deliver late callbacks.
+- **Oracle:** Base returns one typed `cancelled` error, no normal `RunOutput` or
+  completed envelope, cleans owned resources idempotently and ignores late
+  callbacks. No Post/progression/wallet action is triggered by Base.
+- **Future evidence:** `test/base-layer/stage2/cancellation.test.ts` and
+  `BL-LAB-EXIT`.
 
-## `BL-CON-008` - confirmed exit is cancellation, not output
+## `BL-CON-009` — fail-closed errors and nonterminal timer expiry
 
-- Fixture/input: the same active-run fixture as `BL-CON-007`, with spies for
-  Base-owned listeners, schedules, tweens, transient nodes and terminal output.
-- Actions: request exit and confirm it; then deliver a late input/transfer
-  callback.
-- Oracle: Base returns exactly one `BaseRunError` with code `cancelled`, creates
-  no `RunOutput` or completed-run envelope, cleans up owned resources
-  idempotently and ignores the late callback. A cancelled outcome shape is
-  rejected by the neutral output validator.
-- Future test path: `test/base-layer/stage2/cancellation.test.ts`.
-- Neutral/reference evidence: `NC-RUN-005` and
-  [`REF-FLOW-BL-007`](../reference/base-layer/USER-FLOW.md#ref-flow-bl-007--cancel).
+- **Fixture/input:** malformed input, missing entry, schema violation, corrupt
+  hash, unknown source/profile/asset, malformed transform, initialization fault,
+  active runtime fault and an enabled display timer advanced past zero.
+- **Action:** invoke the public boundary or inject the owned fault at its named
+  lifecycle point; advance the timer without player action.
+- **Oracle:** input/config/integrity errors occur before an interactive board;
+  runtime fault disables input and performs idempotent cleanup. Every error has
+  no factual output. Timer zero clamps and play continues; it never produces
+  pass, failure, cancellation, reward or navigation.
+- **Future evidence:** `test/base-layer/stage2/error-boundary.test.ts` and
+  `BL-LAB-LOAD-ERR`.
 
-This explicitly supersedes the Stage 0 factual-cancellation candidate pending
-Gate 1 approval. Gearbox separately proves that Post is skipped.
+## `BL-CON-010` — independent Base execution
 
-## `BL-CON-009` - typed errors and no normal timeout
+- **Fixture/input:** a composition containing only Base domain/config/adapters,
+  neutral run/error primitives and fakes for Cocos-facing presentation/audio.
+  Gearbox, progression, storage, save, map, economy and platform services are
+  absent.
+- **Action:** execute exact resolution, deterministic build, accepted/rejected
+  actions, rotation/lock/phase paths, pass, failure, cancellation and errors via
+  the production API.
+- **Oracle:** focused results/traces are unchanged; the module graph and spies
+  record zero concrete cross-layer lookup. Missing optional external services
+  cannot prevent a Base run.
+- **Future evidence:** `test/base-layer/stage2/base-independence.test.ts` and
+  `BL-LAB-INDEPENDENT`.
 
-- Fixture/input: one malformed untrusted input, one valid input whose layout
-  adapter throws during initialization, one valid active run whose owned
-  scheduler throws, and one valid idle run under a fake clock advanced far
-  beyond any reference animation duration.
-- Actions: invoke the public boundary for each case, capture mutation/cleanup
-  spies and advance the idle fake clock without player action.
-- Oracle: malformed input returns `invalid-input` before mutation. Unexpected
-  initialization/runtime faults return `runtime-error` after applicable cleanup
-  and no factual output. Advancing time alone produces no timeout, failure or
-  output; the run remains active until puzzle terminal action, cancellation or
-  an actual runtime error.
-- Future test path: `test/base-layer/stage2/error-boundary.test.ts`.
-- Neutral/reference evidence: `NC-RUN-002`, `NC-RUN-005` and the
-  [project lifecycle decision](../project/ARCHITECTURE.md#lifecycle-and-errors).
+## Current Stage 0 machine evidence
 
-## `BL-CON-010` - independent Base execution
+From the game Git root:
 
-- Fixture/input: a Base test composition containing only the future Base domain,
-  Base-owned layout/config/presentation fakes and the neutral run contract. No
-  feature registry entry or concrete Gearbox, progression, storage, save,
-  handoff, portal or wallet module is present.
-- Actions: run the input validation case, deterministic initialization, one
-  routing transition, factual pass, factual failure, cancellation and injected
-  runtime error through the public production API.
-- Oracle: every scenario reaches the same result/trace as its focused contract
-  test; dependency spies record zero retention/storage/platform lookups, and the
-  module graph has no concrete cross-layer import. Missing optional platform
-  services cannot prevent Base execution.
-- Future test path: `test/base-layer/stage2/base-independence.test.ts`.
-- Neutral/reference evidence: the
-  [project ownership map](../project/ARCHITECTURE.md#ownership-map),
-  [Stage 0 Base boundary](../reference/base-layer/BEHAVIOR.md#boundary) and the
-  staged workflow Gate 1 rule that Base requires no concrete retention.
+```powershell
+node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
+```
 
-## Gate 1 evidence and Stage 2 handoff
+Current expected result:
 
-For Stage 1, acceptance means these IDs have an unambiguous fixture, input,
-action, oracle, future owner test and reference/neutral evidence map. The neutral
-contract tests must pass now. The listed Base tests, Lab traces and player-visible
-QC become mandatory Stage 2 evidence and cannot be marked passed from this
-document alone.
+```text
+valid: true
+schema: AJV draft 2020-12 PASS
+configVersion: 1.0.1-gate0-proposed
+levels: 10
+phases: 13
+sourceLayouts: 8
+expectedFirstClearSeconds: 1800
+declaredSeeds: 3
+seededPhaseInventoryChecks: 39
+legacyGlobalLevel03Seed0Phase01Counts: 2/4/6/5/4
+semanticAssertions: 1518
+```
 
-The Base implementation remains unopened until the developer approves Gate 1.
+The validator checks shape, hashes, exact selections, finite transforms,
+archetype anchors/capacities, phase totals, camera/safe-area/copy/media refs,
+selected-hole/rotation tutorial targets, normalized phase/QC targets,
+rack/timer/rotation consistency, explicit Levels 9/10, the duration sum,
+forbidden construction sources and per-phase color counts for every declared
+seed. It proves reference closure and triple-count compatibility. It does not
+prove legal action-order solvability, gameplay feel, actual resource imports or
+visual fidelity; deterministic solver/legal-replay remains a Stage 2 blocker.
+
+## Target evidence and quality status
+
+The 15 supplied PNGs are immutable targets: 13 unique hashes, direct Base board
+coverage for Levels 1–5, progression-map-only coverage for Levels 6–9 and no
+image for Level 10. Result/economy/map portions remain outside Base ownership.
+The QC Resource Report marks future Cocos resources and player-visible preflight
+blocked. Consequently no `PASS` is claimed for Cocos Preview or Google Chrome.
+
+The later provider ZIP comparison found all **99/99** payload files identical
+to `inputs/game-reference`; it strengthens provenance and changes no config or
+acceptance conclusion. See the
+[provider archive verification](../reference/evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md).
+
+## Gate disposition
+
+All Stage 0 Base design/config acceptance IDs above are ready for developer
+review. Replacement Gate 0 remains open until the developer explicitly approves
+the target-first conflicts and proposed catalog. After approval, Stage 1 must
+revalidate the neutral contract before Stage 2 can implement the Base runtime.
+No historical Gate 0/Gate 1 commit is rewritten by this corrective package.

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage0-normalize-config-driven-base-design",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task stage0-normalize-config-driven-base-design.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 638,
+  "dependsOn": [],
+  "generatedAt": "2026-07-20T02:37:22.377Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+      "purpose": "Failure BL-LEVEL-CONFIG-001: Reopened Stage 0 requires normalized Base GD, complete element/config mapping, and an explicit ten-level config catalog before Gate 1 can be reconsidered.",
+      "required": true,
+      "sha256": "d9d26d21b5fd761fe4262a0f1faf519b1343ede846b5dfe629e43d1f6f52d556",
+      "tokenEstimate": 638
+    }
+  ]
+}

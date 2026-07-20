@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-verify-provider-archive-1079",
+  "layerId": "reference",
+  "kind": "revalidation",
+  "status": "completed",
+  "title": "Verify the provider-supplied 1079 archive against the canonical reference package",
+  "acceptanceIds": [
+    "REF-ARCHIVE-001",
+    "REF-ARCHIVE-EQUIV-001",
+    "REF-ARCHIVE-IMPACT-001"
+  ],
+  "plannedWritePaths": [
+    "docs/reference/INTAKE.md",
+    "docs/reference/SOURCES.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/reference/evidence/provider-archive-20260720"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "reference",
+    "stage0-reference-config-baseline",
+    "stage0-provider-archive-source"
+  ],
+  "tokenBudget": 40000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-correct-level-config-baseline"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/reference/evidence/provider-archive-20260720/verification.json",
+    "docs/reference/evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md",
+    "docs/reference/INTAKE.md",
+    "docs/reference/SOURCES.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/REVIEW-GUIDE.md",
+    ".agent-work/layers/reference/receipts/stage0-verify-provider-archive-1079-20260720.json"
+  ]
+}

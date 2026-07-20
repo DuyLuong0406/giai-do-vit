@@ -1,5 +1,38 @@
 # Stage 0 reference completion review guide
 
+## Provider archive revalidation — 2026-07-20
+
+Objective: verify that the newly supplied `giai-do-vit__1079.zip` pins provider provenance without changing the canonical source/config/layout baseline.
+
+Expected end state: [verification.json](evidence/provider-archive-20260720/verification.json) records archive SHA-256 `2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631`, 4,690,453 bytes, 99/99 exact normalized path/byte/SHA-256 matches, and zero safety/mismatch/unpaired findings. `inputs/game-reference` remains the working extraction; Base corrective output is rehydrated but not invalidated.
+
+Review [ARCHIVE-VERIFICATION.md](evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md) first, then the archive package manifest/rights, [INTAKE.md](INTAKE.md), [SOURCES.md](SOURCES.md), and [REFERENCE-ANALYSIS.md](REFERENCE-ANALYSIS.md). Confirm `REF-ARCHIVE-001`, `REF-ARCHIVE-EQUIV-001`, and `REF-ARCHIVE-IMPACT-001` pass without reopening any source mechanic/config decision.
+
+Verification expectations: archive validator `valid-with-gaps` with 0 errors/warnings; path-safe temp extraction 99 files; exact matches 99; path issues, mismatches, archive-only and canonical-only payload paths all 0; full workspace validation passes after orchestrator repinning. Known limitation: byte equivalence does not create original authoring-source authority. Replacement Gate 0 remains unopened by this evidence alone.
+
+## Reopened correction objective — 2026-07-20
+
+Confirm that the corrected Stage 0 now distinguishes the **8-layout compiled source baseline** from the developer's **10-level/~30-minute intended product**, inventories every recoverable configuration and Base element, and makes a validated project-owned catalog the only level-loading authority.
+
+Expected corrected end state: the reviewer can verify all 104 source plate instances, see exactly which target features are absent from source, confirm all 15 screenshots are target-only evidence, and make replacement Gate 0 design decisions without allowing pixels or `RunOutput` to become level config. The older objective/review material below remains relevant to the original build/runtime baseline but does not by itself open Stage 1.
+
+### Corrected review order
+
+1. [INTAKE.md](INTAKE.md) — review corrected acceptance records `REF-CONFIG-001`, `REF-ELEMENT-001`, `REF-LEVEL-001`, `REF-TARGET-001`, `REF-CONFLICT-001` and the reopened-gate decisions.
+2. [base-layer/CONFIG-CENSUS.md](base-layer/CONFIG-CENSUS.md) and [source-config-census.json](base-layer/source-config-census.json) — confirm complete surface disposition, source hashes, **60 FPS**, and config authority precedence.
+3. [base-layer/ELEMENT-CONFIG-MAP.md](base-layer/ELEMENT-CONFIG-MAP.md) — confirm every Base element maps to source/project config and target-only candidates are not mislabeled source behavior.
+4. [base-layer/LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md), [source-layout-census.json](base-layer/source-layout-census.json), and representative [level-01.json](base-layer/source-layouts/level-01.json)/[level-08.json](base-layer/source-layouts/level-08.json) — confirm eight authored layouts, exact counts/transforms, repeat formula, ten-level delta, and minimum `LevelDefinition` settings.
+5. [targets-20260720/manifest.json](evidence/targets-20260720/manifest.json) and [CONFLICTS.md](CONFLICTS.md) — confirm 15 artifacts/13 unique hashes and approve/reject each timer/coin/rotation/lock/phase/tray/result/map difference.
+6. Review the original runtime/mechanic/asset evidence in the existing order below, then [REFERENCE-ANALYSIS.md](REFERENCE-ANALYSIS.md) for the corrected conclusion.
+
+### Replacement Gate 0 decisions
+
+1. For target levels 1–5, select source fidelity, intended target replacement, or a documented hybrid per level.
+2. Approve typed behavior/data for every retained target-only mechanic; visual appearance is not a rule specification.
+3. Require explicit project configs for levels 9 and 10 or deliberately approve repetition; never rely on an accidental missing-entry fallback.
+4. Treat ~30 minutes as a measured first-clear content budget unless a separate countdown rule is approved.
+5. Keep Base `RunOutput` factual; economy/progression/results are interpreted after the run by their owners.
+
 ## Objective and expected end state
 
 Confirm that the supplied compiled screw-puzzle build is fully bounded, every package/runtime artifact is traceable, visible behavior is reconciled without overclaim, and the reference slice is suitable for explicit developer Gate 0 approval.
@@ -27,6 +60,17 @@ Expected end state: the reviewer can approve `exact-observable-clone`, the const
 ## Verification
 
 Run every command from the independent game Git root `D:\workspace\cocos-games\giai-do-vit`. The commands below use only the pinned tools and skills copied into this game snapshot; they must not depend on any adjacent or external framework checkout.
+
+Correction checks before the original baseline checks:
+
+1. `node tools\validate-reference-package.mjs --package inputs\game-reference-supplement-20260720 --json`
+   - Expect `valid-with-gaps`, 0 errors; missing supplemental source/user-flow/product-link are declared gaps.
+2. Parse `base-layer/source-config-census.json`, `base-layer/source-layout-census.json`, every `base-layer/source-layouts/level-*.json`, and `evidence/targets-20260720/manifest.json` as JSON.
+   - Expect eight layouts, 104 plates, 393 holes, all plate Z rotations 0°, target manifest 15 files/13 unique SHA-256 values, and source `frameRate` 60.
+3. Re-hash each target path listed in the target manifest.
+   - Expect 15/15 byte counts/dimensions/SHA-256 values to match; targets 12–14 are the only declared duplicate group.
+4. Inspect the level loading contract in [LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md).
+   - Expect missing/invalid config to fail before gameplay; no screenshot, previous output, modulo fallback, or generated board may silently construct a project level.
 
 1. `node tools\validate-reference-package.mjs --package inputs\game-reference --json`
    - Expect `valid-with-gaps`, 0 errors, 0 warnings.

@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "giai-do-vit://schemas/base-layer/level-catalog/v1",
+  "title": "Giai Do Vit Base Layer level catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "catalogId", "configVersion", "status", "authorityPolicy", "registries", "balance", "levels"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "catalogId": { "const": "giai-do-vit.base-levels" },
+    "configVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+-gate0-proposed$" },
+    "status": { "const": "replacement-gate-0-proposed" },
+    "authorityPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["levelDataSource", "lookup", "missingEntry", "invalidEntry", "forbiddenSources", "qcTargetsAreMetadataOnly"],
+      "properties": {
+        "levelDataSource": { "const": "validated-project-catalog-only" },
+        "lookup": { "const": "exact-level-index" },
+        "missingEntry": { "const": "hard-fail-before-interaction" },
+        "invalidEntry": { "const": "hard-fail-before-interaction" },
+        "forbiddenSources": { "const": ["screenshot-pixels", "ocr", "scene-capture", "previous-run-output", "implicit-modulo-repeat", "generated-missing-level"] },
+        "qcTargetsAreMetadataOnly": { "const": true }
+      }
+    },
+    "registries": { "$ref": "#/$defs/registries" },
+    "balance": { "$ref": "#/$defs/catalogBalance" },
+    "levels": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "prefixItems": [
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level01" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level02" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level03" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level04" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level05" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level06" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level07" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level08" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level09" }] },
+        { "allOf": [{ "$ref": "#/$defs/level" }, { "$ref": "#/$defs/level10" }] }
+      ],
+      "items": false
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "vec3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number", "minimum": -1000000, "maximum": 1000000 },
+        "y": { "type": "number", "minimum": -1000000, "maximum": 1000000 },
+        "z": { "type": "number", "minimum": -1000000, "maximum": 1000000 }
+      }
+    },
+    "sourceLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceDisplayLevel", "evidencePath", "sha256", "layerCount", "plateCount", "holeCount"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^Customs[1-8]$" },
+        "sourceDisplayLevel": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "evidencePath": { "type": "string", "pattern": "^docs/reference/base-layer/source-layouts/level-[0-9]{2}\\.json$" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "layerCount": { "type": "integer", "minimum": 1 },
+        "plateCount": { "type": "integer", "minimum": 1 },
+        "holeCount": { "type": "integer", "minimum": 3, "multipleOf": 3 }
+      }
+    },
+    "holeAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order", "position"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "order": { "type": "integer", "minimum": 0 },
+        "position": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "plateArchetype": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceAssetIndex", "sourcePrefabUuid", "runtimePrefabAssetId", "physicsProfileId", "colliderProfileId", "holeCapacity", "holeAnchors", "provenance"],
+      "properties": {
+        "id": { "enum": ["plate-3h-a", "plate-3h-b", "plate-4h-a", "plate-5h-a"] },
+        "sourceAssetIndex": { "type": "integer", "minimum": 0 },
+        "sourcePrefabUuid": { "$ref": "#/$defs/text" },
+        "runtimePrefabAssetId": { "$ref": "#/$defs/id" },
+        "physicsProfileId": { "$ref": "#/$defs/id" },
+        "colliderProfileId": { "$ref": "#/$defs/id" },
+        "holeCapacity": { "type": "integer", "minimum": 3, "maximum": 5 },
+        "holeAnchors": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "$ref": "#/$defs/holeAnchor" } },
+        "provenance": { "const": "inferred-compiled-build-static" }
+      }
+    },
+    "namedProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "provenance", "settings"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "provenance": { "enum": ["inferred-compiled-build-static", "deliberate-project-proposed"] },
+        "settings": { "type": "object" }
+      }
+    },
+    "safeAreaProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "orientation", "policy", "provenance", "readiness"],
+      "properties": {
+        "id": { "const": "safe-area.landscape-centered-v1" },
+        "orientation": { "const": "landscape" },
+        "policy": { "const": "uniform-board-scale-safe-insets-letterbox" },
+        "provenance": { "const": "deliberate-project-proposed" },
+        "readiness": { "const": "stage2-viewport-verification-required" }
+      }
+    },
+    "copyRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "defaultLocale", "defaultText", "provenance", "readiness"],
+      "properties": {
+        "id": { "enum": ["copy.level-title", "copy.match-three-colors", "copy.drag-to-rotate"] },
+        "defaultLocale": { "const": "en" },
+        "defaultText": { "$ref": "#/$defs/text" },
+        "provenance": { "const": "developer-supplied-intended-design" },
+        "readiness": { "const": "stage2-localization-required" }
+      }
+    },
+    "assetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "sourceIdentity", "runtimePath", "readiness"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["prefab", "sprite-family", "ui-prefab", "code-native"] },
+        "sourceIdentity": { "type": ["string", "null"] },
+        "runtimePath": { "type": ["string", "null"] },
+        "readiness": { "enum": ["source-evidence-ready", "stage2-port-required", "target-resource-blocked"] }
+      }
+    },
+    "audioRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceUuid", "durationSeconds", "runtimePath", "readiness"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "sourceUuid": { "$ref": "#/$defs/text" },
+        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "runtimePath": { "type": ["string", "null"] },
+        "readiness": { "const": "stage2-port-required" }
+      }
+    },
+    "paletteColor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceEnumValue", "provenance"],
+      "properties": {
+        "id": { "enum": ["yellow", "green", "pink", "orange", "brown"] },
+        "sourceEnumValue": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "provenance": { "const": "inferred-compiled-build-static" }
+      }
+    },
+    "registries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceLayouts", "plateArchetypes", "palette", "cameraProfiles", "safeAreaProfiles", "copyRefs", "physicsProfiles", "colliderProfiles", "assetRefs", "audioRefs"],
+      "properties": {
+        "sourceLayouts": { "type": "array", "minItems": 8, "maxItems": 8, "items": { "$ref": "#/$defs/sourceLayout" } },
+        "plateArchetypes": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "$ref": "#/$defs/plateArchetype" } },
+        "palette": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/paletteColor" } },
+        "cameraProfiles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/namedProfile" } },
+        "safeAreaProfiles": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/safeAreaProfile" } },
+        "copyRefs": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/copyRef" } },
+        "physicsProfiles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/namedProfile" } },
+        "colliderProfiles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/namedProfile" } },
+        "assetRefs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/assetRef" } },
+        "audioRefs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/audioRef" } }
+      }
+    },
+    "catalogBalance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expectedTotalFirstClearSeconds", "measurementProtocolId", "aggregateAcceptanceSeconds", "perLevelAcceptancePercent", "cohort", "creativeFreedomIsNotBalanceTolerance"],
+      "properties": {
+        "expectedTotalFirstClearSeconds": { "const": 1800 },
+        "measurementProtocolId": { "const": "first-clear-interactive-to-terminal-v1" },
+        "aggregateAcceptanceSeconds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum", "maximum"],
+          "properties": { "minimum": { "const": 1620 }, "maximum": { "const": 1980 } }
+        },
+        "perLevelAcceptancePercent": { "const": 20 },
+        "cohort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimumQualifiedPlayers", "attemptPolicy", "seedSet"],
+          "properties": {
+            "minimumQualifiedPlayers": { "const": 5 },
+            "attemptPolicy": { "const": "first-completed-clear-with-retries-recorded" },
+            "seedSet": { "const": [0, 305419896, 3735928559] }
+          }
+        },
+        "creativeFreedomIsNotBalanceTolerance": { "const": true }
+      }
+    },
+    "sourceGeometryRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceLayoutId", "selection", "expectedPlateCount", "expectedHoleCount"],
+      "properties": {
+        "sourceLayoutId": { "type": "string", "pattern": "^Customs[1-8]$" },
+        "selection": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "layerNames"],
+              "properties": {
+                "mode": { "const": "layers" },
+                "layerNames": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" }, "uniqueItems": true }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "plateFileIds"],
+              "properties": {
+                "mode": { "const": "plates" },
+                "plateFileIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" }, "uniqueItems": true }
+              }
+            }
+          ]
+        },
+        "expectedPlateCount": { "type": "integer", "minimum": 1 },
+        "expectedHoleCount": { "type": "integer", "minimum": 3, "multipleOf": 3 }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order", "geometry", "completion", "phaseTargetIds"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^phase-[0-9]{2}$" },
+        "order": { "type": "integer", "minimum": 0 },
+        "geometry": { "$ref": "#/$defs/sourceGeometryRef" },
+        "completion": { "const": { "kind": "all-selected-screws-matched", "advance": "next-phase-or-pass" } },
+        "phaseTargetIds": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true }
+      }
+    },
+    "rotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "axis", "minimumDegrees", "maximumDegrees", "degreesPerPixel", "inertia", "affectsCoverage", "provenance"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "axis": { "enum": ["none", "z"] },
+        "minimumDegrees": { "type": "number", "minimum": -360, "maximum": 360 },
+        "maximumDegrees": { "type": "number", "minimum": -360, "maximum": 360 },
+        "degreesPerPixel": { "type": "number", "minimum": 0, "maximum": 10 },
+        "inertia": { "type": "boolean" },
+        "affectsCoverage": { "type": "boolean" },
+        "provenance": { "enum": ["inferred-compiled-build-static", "deliberate-project-proposed"] }
+      }
+    },
+    "numericLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "phaseId", "initialCount", "decrementOn", "unlockAt", "unlockEffect", "provenance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "phaseId": { "type": "string", "pattern": "^phase-[0-9]{2}$" },
+        "initialCount": { "type": "integer", "minimum": 0 },
+        "decrementOn": { "const": "accepted-screw-commit-in-phase" },
+        "unlockAt": { "const": 0 },
+        "unlockEffect": { "enum": ["enable-phase-completion", "enable-board-rotation"] },
+        "provenance": { "const": "deliberate-project-proposed" }
+      }
+    },
+    "tutorialStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order", "phaseId", "trigger", "action", "targetElementRef", "copyKey", "dismiss"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "order": { "type": "integer", "minimum": 0 },
+        "phaseId": { "type": "string", "pattern": "^phase-[0-9]{2}$" },
+        "trigger": { "enum": ["phase-enter", "first-interactable"] },
+        "action": { "enum": ["tap", "drag-horizontal"] },
+        "targetElementRef": { "$ref": "#/$defs/text" },
+        "copyKey": { "$ref": "#/$defs/id" },
+        "dismiss": { "enum": ["after-valid-action", "after-first-match"] }
+      }
+    },
+    "timer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "visible", "durationSeconds", "terminalOnExpiry", "expiryBehavior", "provenance"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "durationSeconds": { "type": ["integer", "null"], "minimum": 1 },
+        "terminalOnExpiry": { "const": false },
+        "expiryBehavior": { "enum": ["none", "clamp-zero-and-continue"] },
+        "provenance": { "enum": ["inferred-compiled-build-static", "deliberate-project-proposed"] }
+      }
+    },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "levelIndex", "levelId", "displayNumber", "revision", "provenance", "qc", "view", "phases", "geometrySummary", "screws", "destinations", "rotation", "numericLocks", "tutorialSteps", "timer", "terminals", "media", "presentation", "balance"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "levelIndex": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "levelId": { "type": "string", "pattern": "^level-[0-9]{2}$" },
+        "displayNumber": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "revision": { "type": "integer", "minimum": 1 },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["classification", "sourceLayoutIds", "visualAuthority", "decisionStatus", "notes"],
+          "properties": {
+            "classification": { "const": "deliberate-project-proposed" },
+            "sourceLayoutIds": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "type": "string", "pattern": "^Customs[1-8]$" } },
+            "visualAuthority": { "enum": ["developer-supplied-intended-design", "none-supplied"] },
+            "decisionStatus": { "const": "replacement-gate-0-pending" },
+            "notes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+          }
+        },
+        "qc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["targetIds", "coverage", "metadataOnly"],
+          "properties": {
+            "targetIds": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+            "coverage": { "enum": ["gameplay-and-result", "gameplay-states-and-result", "map-only", "none"] },
+            "metadataOnly": { "const": true }
+          }
+        },
+        "view": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cameraProfileId", "orientation", "boardOrigin", "boardScale", "safeAreaProfile", "provenance"],
+          "properties": {
+            "cameraProfileId": { "$ref": "#/$defs/id" },
+            "orientation": { "const": "landscape" },
+            "boardOrigin": { "$ref": "#/$defs/vec3" },
+            "boardScale": { "$ref": "#/$defs/vec3" },
+            "safeAreaProfile": { "$ref": "#/$defs/id" },
+            "provenance": { "const": "deliberate-project-proposed" }
+          }
+        },
+        "phases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/phase" } },
+        "geometrySummary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["totalPlateCount", "totalHoleCount"],
+          "properties": {
+            "totalPlateCount": { "type": "integer", "minimum": 1 },
+            "totalHoleCount": { "type": "integer", "minimum": 3, "multipleOf": 3 }
+          }
+        },
+        "screws": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["paletteIds", "assignmentScope", "assignmentPolicy", "matchSize", "seedSource", "streamOrder"],
+          "properties": {
+            "paletteIds": { "const": ["yellow", "green", "pink", "orange", "brown"] },
+            "assignmentScope": { "const": "per-phase" },
+            "assignmentPolicy": { "const": "seeded-per-phase-triples-fisher-yates-reverse-hole-order" },
+            "matchSize": { "const": 3 },
+            "seedSource": { "const": "run-input.randomSeed/mulberry32-v1" },
+            "streamOrder": { "const": "single-stream-configured-phase-order" }
+          }
+        },
+        "destinations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["matchingModel", "rack", "legacyTargetBoxes"],
+          "properties": {
+            "matchingModel": { "const": "unified-rack-triples" },
+            "rack": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["visibleCapacity", "playableCapacity", "lockedSlotCount", "insertion", "matchRemoval", "failure"],
+              "properties": {
+                "visibleCapacity": { "const": 7 },
+                "playableCapacity": { "const": 5 },
+                "lockedSlotCount": { "const": 2 },
+                "insertion": { "const": "first-playable-empty-slot" },
+                "matchRemoval": { "const": "remove-first-left-to-right-color-triple-then-compact" },
+                "failure": { "const": "five-playable-slots-committed-no-pending-triple" }
+              }
+            },
+            "legacyTargetBoxes": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["enabled", "sourceCount", "sourceSlotsPerBox"],
+              "properties": { "enabled": { "const": false }, "sourceCount": { "const": 3 }, "sourceSlotsPerBox": { "const": 3 } }
+            }
+          }
+        },
+        "rotation": { "$ref": "#/$defs/rotation" },
+        "numericLocks": { "type": "array", "items": { "$ref": "#/$defs/numericLock" } },
+        "tutorialSteps": { "type": "array", "items": { "$ref": "#/$defs/tutorialStep" } },
+        "timer": { "$ref": "#/$defs/timer" },
+        "terminals": {
+          "const": {
+            "pass": "all-phases-all-screws-matched-and-transfers-settled",
+            "fail": "rack-full-no-pending-match-and-transfers-settled",
+            "cancel": "typed-cancelled-error-no-run-output",
+            "outputPolicy": "factual-only-never-level-config-reward-progression-or-navigation"
+          }
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["assetIds", "audioCueIds"],
+          "properties": {
+            "assetIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+            "audioCueIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+          }
+        },
+        "presentation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gameplayCopyKeys", "showPhaseDots", "showRestart", "showRackLocks", "sourceTargetConflict"],
+          "properties": {
+            "gameplayCopyKeys": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+            "showPhaseDots": { "type": "boolean" },
+            "showRestart": { "type": "boolean" },
+            "showRackLocks": { "const": true },
+            "sourceTargetConflict": { "enum": ["target-first-proposal-source-geometry-normalized", "no-direct-board-target"] }
+          }
+        },
+        "balance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["difficulty", "expectedFirstClearSeconds", "measurementProtocolId", "acceptancePercent"],
+          "properties": {
+            "difficulty": { "enum": ["tutorial", "easy", "medium", "hard"] },
+            "expectedFirstClearSeconds": { "type": "integer", "minimum": 30, "maximum": 600 },
+            "measurementProtocolId": { "const": "first-clear-interactive-to-terminal-v1" },
+            "acceptancePercent": { "const": 20 }
+          }
+        }
+      }
+    },
+    "level01": { "properties": { "levelIndex": { "const": 0 }, "levelId": { "const": "level-01" }, "displayNumber": { "const": 1 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 90 } } } } },
+    "level02": { "properties": { "levelIndex": { "const": 1 }, "levelId": { "const": "level-02" }, "displayNumber": { "const": 2 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 120 } } } } },
+    "level03": { "properties": { "levelIndex": { "const": 2 }, "levelId": { "const": "level-03" }, "displayNumber": { "const": 3 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 180 } } } } },
+    "level04": { "properties": { "levelIndex": { "const": 3 }, "levelId": { "const": "level-04" }, "displayNumber": { "const": 4 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 180 } } } } },
+    "level05": { "properties": { "levelIndex": { "const": 4 }, "levelId": { "const": "level-05" }, "displayNumber": { "const": 5 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 210 } } } } },
+    "level06": { "properties": { "levelIndex": { "const": 5 }, "levelId": { "const": "level-06" }, "displayNumber": { "const": 6 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 180 } } } } },
+    "level07": { "properties": { "levelIndex": { "const": 6 }, "levelId": { "const": "level-07" }, "displayNumber": { "const": 7 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 210 } } } } },
+    "level08": { "properties": { "levelIndex": { "const": 7 }, "levelId": { "const": "level-08" }, "displayNumber": { "const": 8 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 240 } } } } },
+    "level09": { "properties": { "levelIndex": { "const": 8 }, "levelId": { "const": "level-09" }, "displayNumber": { "const": 9 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 180 } } } } },
+    "level10": { "properties": { "levelIndex": { "const": 9 }, "levelId": { "const": "level-10" }, "displayNumber": { "const": 10 }, "balance": { "properties": { "expectedFirstClearSeconds": { "const": 210 } } } } }
+  }
+}

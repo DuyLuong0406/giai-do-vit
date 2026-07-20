@@ -11,6 +11,27 @@ There is no authored source, GD, user-flow document or product link. The build i
 
 The Chrome capture under `docs/reference/evidence/runtime` is derived evidence for the exact declared build hash. It is not a provider artifact and does not expand manifest authority.
 
+## Provider archive provenance — 2026-07-20
+
+- Package root: `inputs/game-reference-archive-20260720`.
+- Artifact: `archive/giai-do-vit__1079.zip`, current-implementation authority and porting-approved usage.
+- Identity: 4,690,453 bytes; SHA-256 `2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631`.
+- Equivalence: safe temporary extraction produced 99/99 exact normalized path/byte/SHA-256 matches against the canonical payload; all path-issue, mismatch, archive-only and canonical-only counts are zero.
+- Evidence: [ARCHIVE-VERIFICATION.md](evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md) and [verification.json](evidence/provider-archive-20260720/verification.json).
+
+`inputs/game-reference` remains the immutable working extraction because its 99 payload files are exactly equal and its three package-wrapper files provide the validated manifest/README/rights boundary. The provider ZIP strengthens provenance only; it is not a second configuration source and does not supersede the supplemental intended-design package.
+
+## Supplemental intended-design package — 2026-07-20
+
+- Package root: `inputs/game-reference-supplement-20260720`.
+- Identity: `giai-do-vit-level-targets-20260720`, schema 1, version `1.0.0`.
+- Validator result: `valid-with-gaps`, 0 errors.
+- `brief/REQUEST.md`: intended-design authority for ten config-authored levels and approximately 30 minutes of first-clear play.
+- `visuals/*.png`: visual-reference authority only; 15 files/13 unique hashes normalized in [evidence/targets-20260720/manifest.json](evidence/targets-20260720/manifest.json).
+- Missing by truthful declaration: supplemental source code, complete user flow, and product link.
+
+Authority reconciliation: the original build remains authoritative for what the supplied build actually does; the supplement is authoritative for the developer's desired scope/targets. When they conflict, [CONFLICTS.md](CONFLICTS.md) records a deliberate replacement Gate 0 decision. Neither screenshots nor captured output are executable configuration.
+
 ## Declared build boundary
 
 - Entry: `inputs/game-reference/web/game.choingay.vn/screw-puzzle/index.html`

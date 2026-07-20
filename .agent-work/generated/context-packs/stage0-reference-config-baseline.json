@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-reference-config-baseline",
+  "ownerLayerId": "reference",
+  "purpose": "Pinned source config census, Base element mapping, authored layout evidence and normalized screenshot manifest for the reopened Gate 0.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 18000,
+  "dependsOn": [
+    "reference",
+    "stage0-level-target-source"
+  ],
+  "entries": [
+    {
+      "path": "docs/reference/base-layer/CONFIG-CENSUS.md",
+      "purpose": "Canonical source config surfaces, constants, precedence and source-versus-project authority boundary.",
+      "required": true,
+      "sha256": "399787f29bae8061fe34b38ad2db533857a41ef98107f9b5edacf659e14d279b",
+      "tokenEstimate": 2120
+    },
+    {
+      "path": "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+      "purpose": "Complete Base element to source/config/runtime correspondence and ownership boundaries.",
+      "required": true,
+      "sha256": "39aa6c8445f6bde6c30f15618c73deafaf5f80ce4a84d8ce39cd5cf5a517f301",
+      "tokenEstimate": 2663
+    },
+    {
+      "path": "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+      "purpose": "Eight source-authored layouts, ten-level project requirement, config load sequence and readiness gaps.",
+      "required": true,
+      "sha256": "73961c94442e6672542533518b44c2c28a53c836ec2dc0c9ea57dc0c60571a96",
+      "tokenEstimate": 2898
+    },
+    {
+      "path": "docs/reference/base-layer/source-config-census.json",
+      "purpose": "Machine-readable normalized build, gameplay, progression, audio and presentation config census.",
+      "required": true,
+      "sha256": "33c3c790af765ebe6fa822db58787b6461b0399ffaa123006dcf06e25e9e532d",
+      "tokenEstimate": 1871
+    },
+    {
+      "path": "docs/reference/base-layer/source-layout-census.json",
+      "purpose": "Machine-readable aggregate catalog for the eight decoded source layouts.",
+      "required": true,
+      "sha256": "abf24c486ee0668a992b3f7b928a6826b83c8d8615affac0cab15cffd2b5d27f",
+      "tokenEstimate": 1175
+    },
+    {
+      "path": "docs/reference/evidence/targets-20260720/manifest.json",
+      "purpose": "Normalized fifteen-image target manifest and non-runtime-data boundary.",
+      "required": true,
+      "sha256": "ef81b57f5b00bdcffe04d36f0da3ac6b89c7ccb3ecf70a6e720675dd53e8f008",
+      "tokenEstimate": 1999
+    }
+  ],
+  "generatedAt": "2026-07-20T03:52:58.992Z"
+}

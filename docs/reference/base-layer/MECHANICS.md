@@ -114,3 +114,7 @@ All records use provenance `inferred (compiled-build static)` because the declar
 | `REF-MEC-010` progress/pass | 40/60/80/100% and first-clear terminal presentation observed in `REF-RT-008` | exact departure/result timing and audio unavailable |
 
 No single-run relative sample is promoted to a formal balance/timing tolerance. See [runtime evidence](../product/RUNTIME-EVIDENCE.md).
+
+## Corrected porting rule — 2026-07-20
+
+`REF-MEC-001` describes the supplied build only. The requested project has ten explicit config-authored levels, so the original modulo-repeat behavior is not a valid missing-config fallback unless replacement Gate 0 deliberately approves it. Preparation resolves a stable `levelId`; the catalog validates and snapshots its [required settings](LEVEL-EVIDENCE.md#canonical-settings-required-for-one-cocos-level); Base executes that immutable input; `RunOutput` reports facts only. Screenshots, previous output, scene captures, and generated geometry are forbidden level-data sources.

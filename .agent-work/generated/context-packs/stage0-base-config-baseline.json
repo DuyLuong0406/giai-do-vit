@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-base-config-baseline",
+  "ownerLayerId": "base-layer",
+  "purpose": "Pinned replacement Gate 0 LevelConfig contract, ten-level catalog and Base review evidence.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 35000,
+  "dependsOn": [
+    "base-layer",
+    "stage0-reference-config-baseline"
+  ],
+  "entries": [
+    {
+      "path": "docs/base-layer/LEVEL-CONFIG.md",
+      "purpose": "Normative level settings, immutable load path and semantic validation contract.",
+      "required": true,
+      "sha256": "52ea42eeb2d97612da70dd46f36449ab93ba386c37b97ef36ac6c7caaa232233",
+      "tokenEstimate": 2299
+    },
+    {
+      "path": "docs/base-layer/LEVEL-CATALOG.md",
+      "purpose": "Human-readable ten-level catalog, source mapping, duration curve and readiness gaps.",
+      "required": true,
+      "sha256": "b84fa1907be8230651916277dc6e222d88c189662f9d144a05b8016081d345e6",
+      "tokenEstimate": 1652
+    },
+    {
+      "path": "docs/base-layer/CONFIG-CENSUS.md",
+      "purpose": "Project-owned config surfaces, element ownership and source-versus-proposal classification.",
+      "required": true,
+      "sha256": "1d0d4a4e0a105a7690e9399fb8ebc24e7624c440f056e4f11630684996182e1b",
+      "tokenEstimate": 1946
+    },
+    {
+      "path": "docs/base-layer/config/level-config.schema.json",
+      "purpose": "Draft 2020-12 schema for the complete replacement Gate 0 catalog.",
+      "required": true,
+      "sha256": "73b5ddbc61df27067166e5e9207cba0fa70d3b40b1141c274676c9cad7e73384",
+      "tokenEstimate": 6117
+    },
+    {
+      "path": "docs/base-layer/config/level-catalog.proposed.json",
+      "purpose": "Exactly ten explicit config entries and their typed registries.",
+      "required": true,
+      "sha256": "515354118ed65b89a69c9683d58e82af00ba1c9d0fe68afe1080db84bfba6f9d",
+      "tokenEstimate": 12465
+    },
+    {
+      "path": "docs/base-layer/REVIEW-GUIDE.md",
+      "purpose": "Ordered review path, validator commands, risks and next unopened gate.",
+      "required": true,
+      "sha256": "f35e7fbadafddde05d73cd4fde3e169288d2d5c84e2f731d83b09d421a83db0a",
+      "tokenEstimate": 2254
+    }
+  ],
+  "generatedAt": "2026-07-20T04:26:01.180Z"
+}

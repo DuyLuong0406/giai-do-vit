@@ -21,29 +21,29 @@
       "path": "docs/README.md",
       "purpose": "Current layered documentation reading map.",
       "required": true,
-      "sha256": "94b1a9768cdad8d3cb215236bf087afc4c4d3b949fb558f0fa69aface955683e",
-      "tokenEstimate": 496
+      "sha256": "a2056ce340602e18f93a8f709a0c0d66dd3aa0052823cb555b934d740e7fc6cf",
+      "tokenEstimate": 845
     },
     {
       "path": "docs/project/KPI.md",
       "purpose": "Stage 1 measurable outcomes and non-goals.",
       "required": true,
-      "sha256": "e00284cd10e7bf6307e469cdec66ccb341d23b2478a813add3b7e8733e5de917",
-      "tokenEstimate": 398
+      "sha256": "c944a926cf407ade11a9bb7ff8b76bef10d40549d973aa5d9fad6a796133cd4c",
+      "tokenEstimate": 1133
     },
     {
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Project-owned Gate 1 decisions, verification and Review Guide draft.",
       "required": true,
-      "sha256": "1abf0a4a97e509f4ac9600a7871dc53c4557b1df8a0d4bcc54d70c8b96190bb8",
-      "tokenEstimate": 2471
+      "sha256": "a68a610dbe94f873a8616d5fa48188e993f466e6a200cb21ce071618a6a5c93a",
+      "tokenEstimate": 1930
     },
     {
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
       "required": true,
-      "sha256": "90e33fda6f1f90576d20dbefb5dd2d79ce571efb5e3d2164455ee2315ecd3cb7",
-      "tokenEstimate": 4778
+      "sha256": "0b5a01ccd52c9588b970f77195e6858750e6654189b242233066e92f20ad7560",
+      "tokenEstimate": 5675
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
@@ -105,8 +105,8 @@
       "path": ".agent-work/layers/base-layer/tasks/stage1-revalidate-base-after-neutral-accounting.json",
       "purpose": "Completed Base revalidation lifecycle.",
       "required": true,
-      "sha256": "7d9fa1c543278f46c2f5d1b3936a61a2d88470df4f9ff9525bf404f7ab67ea3e",
-      "tokenEstimate": 327
+      "sha256": "c6ee0beb527c96253c8ccc9184ebfd3d2c2da3ea11c14754eab71710a2875d52",
+      "tokenEstimate": 422
     },
     {
       "path": ".agent-work/requests/stage1-freeze-level-progression-contract-20260717.json",
@@ -133,7 +133,7 @@
       "path": ".agent-work/layers/retention-level-progression/tasks/stage1-revalidate-progression-after-neutral-accounting.json",
       "purpose": "Completed progression revalidation lifecycle.",
       "required": true,
-      "sha256": "e63fc430ad63db579f465b26792897f4ec05a2a73111d08684ecbd00a7d23c4a",
+      "sha256": "101184aed501c659d6e6c957ddc67ce859c62851b142e5fd79f6ebaad474b5a9",
       "tokenEstimate": 366
     },
     {
@@ -147,7 +147,7 @@
       "path": ".agent-work/layers/gearbox/tasks/stage1-freeze-gearbox-contract.json",
       "purpose": "Completed Gearbox delivery lifecycle.",
       "required": true,
-      "sha256": "5c412b15e4bba6aa20470a3746ea24d49c38d48d03958b7697924552cb845347",
+      "sha256": "e10590dccceda0ed64dfff3cbd324b41614a8e8f8aaf616de20963be9c9ed2ad",
       "tokenEstimate": 370
     },
     {
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-17T08:51:17.402Z"
+  "generatedAt": "2026-07-20T04:53:01.931Z"
 }

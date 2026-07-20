@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-catalog-level-targets",
+  "layerId": "quality-control",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Catalog the fifteen supplied level images as the reopened Stage 0 target output baseline",
+  "acceptanceIds": [
+    "QC-TARGET-001",
+    "QC-TARGET-002",
+    "QC-TARGET-003",
+    "QC-TARGET-004"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/stage0-level-config-baseline"
+  ],
+  "contextPackIds": [
+    "quality-control",
+    "stage0-level-target-source"
+  ],
+  "tokenBudget": 30000,
+  "dependencies": {
+    "taskIds": [],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+    "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
+    "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+    "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md"
+  ]
+}

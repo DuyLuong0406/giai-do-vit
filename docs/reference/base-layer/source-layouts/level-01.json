@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "provenance": "inferred-compiled-build-static",
+  "authorityBoundary": "Compiled playable-build evidence; not original authoring source.",
+  "source": {
+    "packPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+    "packSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca",
+    "bundleConfigPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+    "bundleConfigSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5",
+    "packId": "0fbac74ab"
+  },
+  "layout": {
+    "sourceDisplayLevel": 1,
+    "prefabName": "Customs1",
+    "packAssetIndex": 20,
+    "assetUuid": "31RMqE8m1NHa0Eo4+nuprt",
+    "rootChildOrder": [
+      "layer",
+      "GodFinger"
+    ],
+    "layerCount": 1,
+    "layerNamesInRuntimeOrder": [
+      "layer"
+    ],
+    "plateCount": 4,
+    "holeCount": 15,
+    "tripleCount": 5,
+    "plateInstances": [
+      {
+        "instanceName": "Plate_3H_1",
+        "fileId": "2dPhANbGVLXJHnrRvkVkWt",
+        "prefabUuid": "b4Bp8tLORLTofQnG0nO+J8",
+        "parentLayerName": "layer",
+        "parentLayerOrder": 0,
+        "childOrder": 0,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": -152.173,
+            "y": -261.311,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -152.173,
+            -261.311,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_3H_2",
+        "fileId": "beoN0pt9dPHrx+WoxnO2IG",
+        "prefabUuid": "e5mL2qnXlM+bH3Xu2sz89m",
+        "parentLayerName": "layer",
+        "parentLayerOrder": 0,
+        "childOrder": 1,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": -166.008,
+            "y": 60.106,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -166.008,
+            60.106,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_4H_1",
+        "fileId": "7cRN7S8/VKmpxpqzbeB1n4",
+        "prefabUuid": "a54lE2EwVPxI6mvN7mta4N",
+        "parentLayerName": "layer",
+        "parentLayerOrder": 0,
+        "childOrder": 2,
+        "holeCapacity": 4,
+        "transform": {
+          "position": {
+            "x": 169.79,
+            "y": 52.303,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            169.79,
+            52.303,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_5H_1",
+        "fileId": "45Cf8fFlNAZYOf8KVIi19n",
+        "prefabUuid": "5aJgF++lNFHqN7+mISpMRi",
+        "parentLayerName": "layer",
+        "parentLayerOrder": 0,
+        "childOrder": 3,
+        "holeCapacity": 5,
+        "transform": {
+          "position": {
+            "x": 170.05,
+            "y": -260.391,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            170.05,
+            -260.391,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "tutorialRoots": [
+      {
+        "name": "GodFinger",
+        "active": true,
+        "transform": {
+          "position": {
+            "x": 170.05,
+            "y": -260.391,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 0.7,
+            "y": 0.7,
+            "z": 0.5
+          },
+          "raw": [
+            170.05,
+            -260.391,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.7,
+            0.7,
+            0.5
+          ]
+        },
+        "componentTypes": [
+          "cc.Animation",
+          "94f17Pp2PJC5r5m+4SUJoai"
+        ],
+        "children": [
+          {
+            "name": "circle",
+            "active": true,
+            "transform": {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "rotationZDegrees": 0,
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "raw": null
+            },
+            "componentTypes": [
+              "cc.Sprite"
+            ],
+            "children": []
+          },
+          {
+            "name": "circle2",
+            "active": true,
+            "transform": {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "rotationZDegrees": 0,
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "raw": null
+            },
+            "componentTypes": [
+              "cc.Sprite"
+            ],
+            "children": []
+          },
+          {
+            "name": "hand",
+            "active": true,
+            "transform": {
+              "position": {
+                "x": 63.882,
+                "y": -71.1,
+                "z": 0
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "rotationZDegrees": 0,
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "raw": [
+                63.882,
+                -71.1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "componentTypes": [
+              "cc.Sprite"
+            ],
+            "children": []
+          },
+          {
+            "name": "touch",
+            "active": true,
+            "transform": {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "rotationZDegrees": 0,
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "raw": null
+            },
+            "componentTypes": [],
+            "children": []
+          }
+        ]
+      }
+    ],
+    "rootComponentTypes": [
+      "14bedIjE/VCo75Swb6wOuTV"
+    ]
+  }
+}

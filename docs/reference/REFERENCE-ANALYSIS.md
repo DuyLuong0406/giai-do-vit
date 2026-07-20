@@ -1,5 +1,30 @@
 # Giải Đố Vít — Stage 0 reference analysis
 
+## Corrected conclusion — reopened 2026-07-20
+
+The developer reopened Stage 0 with the validated `giai-do-vit-level-targets-20260720` supplement. The original static/runtime analysis below remains valid for its immutable compiled-build baseline, but its former Gate 0 conclusion is superseded.
+
+The corrected reference conclusion is:
+
+- the compiled source has **8 authored layouts**, 104 plate instances and 393 holes; levels above 8 repeat `Customs2..8` by formula;
+- the desired product has **10 explicit config-authored levels** and an approximately **30-minute first-clear** budget, which is developer-supplied intended design and a deliberate project-owned expansion;
+- complete source config, Base element mapping, and exact per-layout data are now in [CONFIG-CENSUS.md](base-layer/CONFIG-CENSUS.md), [ELEMENT-CONFIG-MAP.md](base-layer/ELEMENT-CONFIG-MAP.md), and [LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md);
+- all 15 new screenshots (13 unique hashes) are bounded QC targets in [targets-20260720](evidence/targets-20260720/README.md), never executable level data;
+- timer/coins/rotation/locks/phases/seven-socket rack/map/energy/shop/hard tags/`Epic!`/+50 are target-only candidate features absent from the supplied source and require explicit replacement Gate 0 decisions;
+- the source boot target remains **60 FPS**; no authored 30 FPS setting exists;
+- every run must load an immutable validated `LevelDefinition` from the project catalog before execution, and factual `RunOutput` must never select or construct a level.
+
+Corrected status: `REFERENCE_CORRECTION_COMPLETE / REPLACEMENT_GATE_0_APPROVAL_PENDING`
+Correction date: 2026-07-20
+
+### Provider archive revalidation
+
+The later provider artifact `giai-do-vit__1079.zip` is pinned at 4,690,453 bytes and SHA-256 `2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631`. A path-safe temporary extraction compared all 99 archive files with the canonical `inputs/game-reference` payload by normalized relative path, byte length, and SHA-256: 99 exact matches, zero unsafe paths, mismatches, archive-only paths, or canonical-only payload paths. See [provider archive verification](evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md).
+
+Impact: the archive proves provider provenance for the already analyzed bytes. It adds no new mechanic, config, layout, asset, or runtime behavior; every corrected conclusion above remains unchanged. `inputs/game-reference` remains the working extraction. Completed Base corrective work must rehydrate to consume the new provenance record but is not invalidated.
+
+Acceptance records `REF-CONFIG-001`, `REF-ELEMENT-001`, `REF-LEVEL-001`, `REF-TARGET-001`, and `REF-CONFLICT-001` are recorded in [INTAKE.md](INTAKE.md). Their pass status closes reference-owned analysis only; it does not authorize Stage 1 until the replacement Gate 0 is approved.
+
 ## Decision and status
 
 Static analysis and Google Chrome runtime reconciliation are complete for the supplied immutable package. The declared build/art roots are fully hash-catalogued; all 12 runtime checkpoints are closed by observation or an explicit constrained-unobservable disposition. The reference slice is ready to present for developer Gate 0 approval.

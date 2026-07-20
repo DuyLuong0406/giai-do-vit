@@ -3,7 +3,7 @@
   "id": "stage0-reference-local-verification-corrective",
   "layerId": "reference",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Correct Stage 0 verification commands to use only the game snapshot",
   "acceptanceIds": [
     "REF-INTAKE-001",
@@ -52,5 +52,11 @@
     "docs/reference/REVIEW-GUIDE.md",
     "docs/reference/INTAKE.md",
     ".agent-work/layers/reference/receipts/project-fix-reference-local-verification-20260717.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "REF-LEVEL-CONFIG-001",
+    "summary": "Developer reopened Stage 0 with a config-driven ten-level, thirty-minute baseline and fifteen new target images.",
+    "evidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+    "invalidatedAt": "2026-07-20T02:32:41.734Z"
+  }
 }

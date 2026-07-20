@@ -3,7 +3,7 @@
   "id": "stage1-project-constraints-plan",
   "layerId": "project",
   "kind": "delivery",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Freeze Stage 1 project constraints and ordered implementation plan",
   "acceptanceIds": [
     "PRJ-S1-SCOPE-001",
@@ -52,7 +52,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/project/SCOPE.md",
     "docs/project/ARCHITECTURE.md",
@@ -62,5 +62,11 @@
     "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
     "docs/README.md",
     ".agent-work/layers/project/receipts/stage1-project-constraints-plan-20260717.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "PRJ-LEVEL-CONFIG-001",
+    "summary": "Developer reopened Gate 0 and replaced the old eight-layout scope with a proposed ten-level, approximately thirty-minute, fully config-driven baseline.",
+    "evidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+    "invalidatedAt": "2026-07-20T02:38:36.610Z"
+  }
 }

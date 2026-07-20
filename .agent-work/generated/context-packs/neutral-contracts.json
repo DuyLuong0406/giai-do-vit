@@ -14,8 +14,8 @@
       "path": "docs/project/ARCHITECTURE.md",
       "purpose": "Project-owned neutral contract and composition boundaries proposed for Gate 1 approval.",
       "required": true,
-      "sha256": "07ada56aaedbf0653566c204b8caac5c33103e4e221b76398ef981d432846e74",
-      "tokenEstimate": 1894
+      "sha256": "10a67c0534bd9e560409c4ca86bcf021a2f87dfb57eb4f881e1d30cea9e02d5a",
+      "tokenEstimate": 2403
     },
     {
       "path": "assets/app/contracts/base-run.ts",
@@ -46,5 +46,5 @@
       "tokenEstimate": 2980
     }
   ],
-  "generatedAt": "2026-07-17T08:51:16.841Z"
+  "generatedAt": "2026-07-20T04:53:01.780Z"
 }

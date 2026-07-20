@@ -1,100 +1,177 @@
-# Giai Do Vit - Stage 1 contract and delivery plan
+# Giai Do Vit - Conditional Stage 1 revalidation plan
 
-## Objective and current boundary
+## Activation state
 
-Freeze independent run, orchestration, progression and platform boundaries before gameplay implementation. Gate 0 was approved from commit `9792254`; Stage 1 changes contracts and plans only. It does not implement or visually approve a Cocos gameplay slice.
+**CLOSED.** This plan cannot activate until the developer explicitly approves
+the replacement Gate 0 baseline in
+[`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md). It is an ordered handoff plan,
+not permission to edit contracts or implement gameplay.
 
-Current status: `OWNER_EVIDENCE_COMPLETE / READY_FOR_DEVELOPER_REVIEW / GATE_1_NOT_APPROVED`. Stage 2 remains unopened.
+Historical Stage 1 proposal commit `203bda5` and its neutral/Base/Gearbox/
+progression artifacts are preserved as inputs only. The new ten-level catalog,
+target-first mechanics and finite selection domain invalidate their old frozen
+status. Existing stable owners must revalidate their own scopes; the project
+owner must not rewrite layer-owned output.
 
-## Frozen decisions
+## Objective after activation
 
-- Base `RunInput` contains only `levelIndex` and uint32 `randomSeed`; Base derives display/layout.
-- `mulberry32-v1` is the deterministic algorithm contract; production seeds come from an injected source and tests use fixed seeds.
-- Normal Base output is factual `passed`/`failed`; confirmed exit is `BaseRunError.cancelled`, skips Post and returns through Preparation/top-level routing.
-- There is no normal gameplay timeout.
-- Dedicated `retention-level-progression` owns versioned state, one-time exact-parser legacy migration and idempotent `recordPassedLevel(runId, levelIndex)`.
-- Proposed Gate 1 policy: negative legacy parsed values report invalid state and deliberately fall back to zero; numeric-prefix and index51 behavior are preserved. This constrained-edge policy remains pending developer Gate 1 approval.
-- Passed-run ordering is progression command, successful save, then optional noncritical first-clear handoff carrying opaque value `2`.
+Freeze a coherent config-driven boundary for exactly ten playable levels before
+any Cocos gameplay implementation. The expected end state is:
 
-## Stage 1 owner work and requests
+- one approved Base-owned packaged catalog/repository contract;
+- an immutable `LevelDefinition` snapshot and deterministic construction rule;
+- the smallest neutral cross-layer input/output capabilities required;
+- exactly two Gearbox phases selecting only unlocked, catalog-backed levels;
+- progression constrained to the finite ten-level catalog;
+- explicit owner/defer decisions for economy, energy and shop targets;
+- independent executable contract evidence and a developer-approved Gate 1.
 
-| Order | Owner | Request/current lifecycle | Canonical evidence |
-| --- | --- | --- | --- |
-| 1 | `neutral-contracts-agent` | `stage1-freeze-neutral-contracts-20260717` completed; original task invalidated by `S1-NC-RUN-004-REMOVED-ACCOUNTING`; corrective `stage1-correct-neutral-output-accounting` completed. | Corrected run/progression/handoff contracts, 11 focused tests and corrective receipt. |
-| 2 | `base-layer-agent` | `stage1-freeze-base-run-contract-20260717` completed; `stage1-revalidate-base-after-neutral-accounting` completed with no remaining revalidation flag. | `BL-CON-001..010`, delivery receipt and revalidation receipt. |
-| 3 | `retention-level-progression-agent` | `stage1-freeze-level-progression-contract-20260717` completed; `stage1-revalidate-progression-after-neutral-accounting` completed with no document change required. | `RET-CON-001`, delivery receipt and unchanged-hash revalidation receipt. |
-| 4 | `gearbox-agent` | `stage1-freeze-gearbox-contract-20260717` completed after the corrected upstream evidence was hydrated. | `PRE-CON-001..002`, `POST-CON-001..004` and Gearbox receipt. |
+## Mandatory owner order
 
-Completion of the project task records reviewed evidence and lets the orchestrator repin canonical packs; task completion does not approve Gate 1 or open Stage 2. The project-agent did not edit target-owned output.
+### 1. Base/config contract
 
-## Corrective contract decision
+Stable owner: `base-layer-agent`.
 
-The invalidated neutral delivery accepted an impossible failure payload. The corrected canonical lower bound is:
+Required work:
 
-```text
-removedScrewCount >= completedTargetBoxCount * 3 + temporaryTrayCommittedCount
-```
+- freeze the catalog repository interface, exact lookup and packaged-resource
+  boundary;
+- freeze immutable snapshot/digest behavior and typed pre-interaction errors;
+- preserve exact `{ levelIndex, randomSeed }` intent while validating the new
+  entry domain and config revision;
+- freeze the target-first rack, phases, rotation, locks, tutorial and timer
+  semantics from the approved catalog;
+- define a factual output sufficient for Post without reward/progression state;
+- preserve the per-phase complete-triple shuffle correction;
+- add a solver or legal replay obligation for every level/revision before Stage
+  2 activation.
 
-The equation is a lower bound because partially filled target boxes may hold additional removed screws. Under-accounted output returns `removed-accounting`, cannot form a completed envelope and causes zero Post effects. The historical output, corrective receipt, Base/progression revalidations and late Gearbox receipt preserve the complete lifecycle rather than rewriting history.
+Exit evidence: current Base docs/contracts/tests/receipt with no source-repeat or
+`Customs1..8`-only assumption and no screenshot/runtime fallback.
 
-## Ordered implementation after Gate 1
+### 2. Neutral contracts, only if required
 
-1. **Stage 2 - Base Layer.** Implement one reference flow slice at a time through the production API and BaseLayerLab using fixed seeds. Keep retention absent. Prepare QC target/resource evidence before every visible slice; require Chrome `PASS`; commit the verified Base Layer.
-2. **Stage 3 - Gearbox.** Implement exactly Preparation and Post with mock progression, storage and handoff capabilities. Prove unchanged input/output envelopes, cancellation skip, failure flow and command/save failure traces; require visible QC and commit.
-3. **Stage 4 - level progression.** Implement the dedicated retention feature independently with v1 persistence, migration fixtures, idempotency and a feature lab. Integrate only through neutral capabilities; require visible QC for lock/unlock/replay states and commit.
-4. **Stage 5 - integration.** Replace mocks at the composition root, add standalone storage/seed adapters and optional null/noncritical handoff, verify save/reload and duplicate-run handling, run end-to-end Chrome QC and commit.
-5. **Final handoff after Gate 5.** Produce only `deliverables/cocos-project/` and `deliverables/web-standalone.zip`, checksum them and smoke-test the approved flow in Google Chrome.
+Stable owner: `neutral-contracts-agent`.
 
-Portal auth, ranking, ads, analytics and wallet/economy remain unopened scope. Any later addition requires a separately owned task and approval.
+Required work:
 
-## Verification for Gate 1
+- update the immutable RunInput/RunOutput/error/envelope shapes required by the
+  approved Base contract;
+- retain useful factual accounting and idempotency invariants from historical
+  Stage 1 where they remain valid;
+- remove assumptions tied to three source boxes, the five-slot source tray,
+  modulo layout repetition or failure `temporary-tray-full` when those no longer
+  describe the approved target;
+- export typed capability/event tokens only for actual cross-layer use.
 
-Run from the game Git root after owner receipts exist:
+Exit evidence: focused tests reject invalid/under-accounted envelopes and prove
+that catalog configuration is neither input nor output.
+
+### 3. Gearbox Preparation and Post
+
+Stable owner: `gearbox-agent`.
+
+Required work:
+
+- keep exactly two phases: Preparation and Post;
+- Preparation queries progression and catalog availability, then allows a run
+  only when the selected index is both unlocked and exactly configured;
+- define selection behavior for the finite domain `0..9`; never manufacture a
+  level from a high legacy frontier;
+- Post consumes only the new validated factual output, performs zero effects on
+  cancellation/error/invalid output, and invokes only approved typed retention
+  commands;
+- keep required command/save ordering and optional result presentation explicit.
+
+Exit evidence: trace tests for configured/unconfigured selections, all terminal
+paths, idempotency and zero-effect invalid paths.
+
+### 4. Ten-level progression and map boundary
+
+Stable owner: `retention-level-progression-agent`.
+
+Required work:
+
+- reconcile versioned state and legacy migration with a catalog containing only
+  indices `0..9`;
+- define query results for map/selector availability without creating missing
+  levels;
+- specify first-clear, replay, final-level and high-frontier behavior;
+- own only progression state; do not embed geometry, wallet, energy or shop
+  state;
+- update independent tests and presentation mock states for ten levels.
+
+Exit evidence: migration, idempotency, finite-bound and map-state tests plus a
+current receipt.
+
+### 5. Target meta-feature decision
+
+Stable owner: `project-agent` for scope decision only, followed by one stable
+writer per approved feature.
+
+For each target-visible concern, record either a separately approved Stage 1
+feature task or explicit deferral:
+
+| Concern | Required owner if opened |
+| --- | --- |
+| `+50` reward and coin wallet | Economy retention owner plus Gearbox Post contract |
+| Energy/lives display and mutation | Energy retention owner |
+| Shop and purchase state | Shop retention owner |
+| `Epic!`/emoji/rays result flow | Gearbox presentation owner |
+| Map nodes, locks, `PLAY` and hard badge | Progression plus Preparation/presentation |
+
+A screenshot is not a feature contract. No owner may infer grant amount,
+spending rules, recovery timers, price catalog or persistence behavior without
+approved evidence.
+
+## Stage 1 activation and task controls
+
+After replacement Gate 0 approval, the orchestrator must:
+
+1. record the approval evidence and activate one task for the Base/config owner;
+2. generate and hydrate current context packs for that stable owner;
+3. keep one writer per layer and route cross-layer changes through requests;
+4. preserve/invalidate historical tasks rather than rewriting receipts;
+5. activate downstream owners only after their declared dependencies complete;
+6. mark prior Gearbox/progression artifacts for revalidation until current
+   receipts exist;
+7. have the independent quality owner prepare targets/resources before any
+   player-visible task, while Stage 1 itself remains contract-only;
+8. run an independent coherence audit before presenting Gate 1.
+
+## Stage 1 acceptance requirements
+
+- All ten exact catalog entries are addressable by the frozen contracts.
+- Missing/unconfigured selections fail before Base interaction.
+- No modulo, generated/default level or external/runtime docs dependency exists.
+- Deterministic config resolution and factual result boundaries are executable.
+- Progression/map behavior is finite and catalog-aware.
+- Economy/energy/shop are either independently specified or explicitly deferred.
+- Base remains executable without Gearbox or retention.
+- Every retention feature remains executable with a mock Base capability.
+- Gearbox has exactly Preparation and Post.
+- Focused tests, example, layered-doc, workspace and project-learning validation
+  are green.
+- A concise current Completion Review Guide and explicit developer Gate 1
+  approval exist before Stage 2.
+
+## Planned verification
+
+Run from the game Git root, never from an adjacent framework checkout:
 
 ```powershell
-node tools/agent-workspace.mjs validate --project . --full
-node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .
-node tools/project-framework-learning.mjs validate --project . --checkpoint gate-1
-node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts
-npm.cmd run example
+node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
+node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
+node tools\agent-workspace.mjs validate --project . --full --json
+node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrective-20260720
 ```
 
-Expected: workspace and layered docs pass; the Gate 1 learning checkpoint validates; the focused runner reports 11 passing tests and zero failures; the pinned example completes. These checks make the package ready for developer review. They do not approve the negative legacy-state policy or Gate 1.
+Owner-specific Stage 1 tests and `npm.cmd run example` must be added to Gate 1
+evidence after the contracts are frozen. The current historical 11-test runner
+does not by itself validate the replacement config/output contract.
 
-## Gate 1 Review Guide
+## Next unopened gate
 
-### Objective, scope and expected end state
-
-Review the frozen Stage 1 contracts and their complete corrective history without treating specifications as gameplay implementation. The expected end state is one executable neutral boundary, aligned Base/Gearbox/progression owner documents, passing headless checks and an explicit developer decision on the negative legacy parser edge. Gate 1 remains unapproved until that decision and explicit Gate 1 approval are given.
-
-### Critical decisions and risks
-
-- Base input is exactly `levelIndex` plus uint32 `randomSeed`; display/layout are Base-derived and `mulberry32-v1` is the named deterministic stream.
-- Normal output is factual settled pass/fail. Confirmed exit is `BaseRunError.cancelled`, creates no envelope and skips Post; there is no normal timeout.
-- Corrected terminal accounting is a lower bound, not equality. The invalidated neutral history and `removed-accounting` regression must remain visible.
-- Progression owns versioned state and durable idempotency. Post orders command, required save, optional advanced-only handoff and result presentation.
-- Opaque value `2` is not currency. Optional handoff failure is noncritical and cannot roll back saved progression.
-- Negative parsed legacy `C_Screw` -> `invalid-legacy-state` diagnostic plus fallback `0` is only a proposed safe policy. The developer must approve or replace it at Gate 1.
-
-### Ordered review path
-
-1. [ACCEPTANCE.md](ACCEPTANCE.md): confirm project IDs, exact lifecycle ledger, corrected invariant and pending developer decisions.
-2. [ARCHITECTURE.md](ARCHITECTURE.md): confirm ownership, two-field input, factual output/error boundaries, persistence and command/save/handoff order.
-3. [neutral contracts](../contracts/STAGE-1-CONTRACTS.md): confirm executable shapes and all `NC-*` invariants, especially `removed-accounting`.
-4. [Base input/output](../base-layer/INPUT-OUTPUT.md) and [Base acceptance](../base-layer/ACCEPTANCE.md): confirm Base derives layout and all `BL-CON-001..010` remain implementation-independent.
-5. [Gearbox flow](../gearbox/FLOW.md) and [Gearbox acceptance](../gearbox/ACCEPTANCE.md): confirm exactly two phases, cancellation/error skip, transaction order and no-effect regression.
-6. [progression data](../retention/level-progression/DATA.md) and [progression acceptance](../retention/level-progression/ACCEPTANCE.md): confirm v1 ownership, exact parser-first migration and pending negative-value policy.
-7. [failure evidence](../../.agent-work/failures/stage1-neutral-run-output-removed-accounting.md), corrective and owner receipts indexed by [ACCEPTANCE.md](ACCEPTANCE.md): confirm invalidation, correction and selective revalidation rather than rewritten history.
-8. [FRAMEWORK-IMPROVEMENTS.yaml](FRAMEWORK-IMPROVEMENTS.yaml): confirm the Gate 1 checkpoint records a reusable keep-good process lesson only and grants no framework authority.
-
-### Verification
-
-Run the commands in the preceding section from the game Git root. Also run `git diff --check`. Expected results are 11/11 focused tests, completed example, layered-doc PASS for one retention folder, full workspace `valid: true` with zero errors, valid `gate-1` learning checkpoint and no whitespace error. A project-document link/status audit must find no missing local targets, no obsolete package-level test command, no claim that Gate 1 is approved and explicit pending-negative-policy text.
-
-### Known limitations and unopened scope
-
-Stage 1 contains no Base/Gearbox/progression runtime implementation, Cocos scene, development Lab, player-visible QC or standalone build. Audio mix, sub-frame input, physics/easing and the other Stage 0 constrained observations remain later test/QC obligations. Portal auth, ranking, ads, analytics, wallet/economy and all generated/vendor/cache output remain outside review. The original neutral receipt hashes are historical and intentionally superseded by the corrective receipt; generated context-pack metadata does not need deep review.
-
-### Commit and next gate
-
-Stage 1 commit: none in this project-agent task; the orchestrator owns the verified stage commit after task review and the developer Gate 1 decision. Next unopened gate: Gate 2 / Base Layer implementation. Do not activate it before explicit Gate 1 approval.
+The next decision is replacement Gate 0 developer approval. Only after that
+decision may this Stage 1 plan activate. Stage 2 remains unopened until the
+later replacement Gate 1 is explicitly approved.

@@ -4,6 +4,6 @@
   "agentId": "project-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-project-constraints-plan",
-  "lastHydratedAt": "2026-07-17T08:29:48.966Z"
+  "lastHydratedTaskId": "stage0-reopen-project-baseline",
+  "lastHydratedAt": "2026-07-20T04:44:50.413Z"
 }

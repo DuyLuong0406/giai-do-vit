@@ -18,6 +18,10 @@ Observed VNG GameInfoLoader/game-info errors did not block selector/gameplay. Th
 
 ## Porting constraints
 
+### Config-only level construction
+
+The Cocos project must resolve each of ten stable level IDs through a project-owned, versioned catalog, validate the complete definition, then pass an immutable snapshot into the Base Layer. Missing/invalid config fails before the run. Do not reconstruct geometry from screenshots, serialized output captures, previous `RunOutput`, or a procedural fallback; do not silently reuse the supplied build's modulo cycle for levels 9/10. The required fields and eight source layout records are in [base-layer/LEVEL-EVIDENCE.md](base-layer/LEVEL-EVIDENCE.md).
+
 - Target Cocos Creator: 3.8.8; reference runtime is Cocos 2-era web-mobile.
 - Rebuild typed gameplay rules and Cocos 3.x physics/presentation; do not transplant minified implementation code.
 - Preserve the observed 720×1280 portrait composition and the configured 60 FPS target; effective reference FPS was not measured.

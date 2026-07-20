@@ -4,7 +4,8 @@
   "agentId": "quality-control-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": null,
+  "lastHydratedTaskId": "stage0-trim-qc-eof-whitespace",
   "role": "Independent quality gate owner; prepares targets, audits resources, captures Chrome evidence and returns FIX_REQUIRED or PASS without editing producer-owned output.",
-  "defaultCreativeFreedomPercent": 20
+  "defaultCreativeFreedomPercent": 20,
+  "lastHydratedAt": "2026-07-20T04:55:35.685Z"
 }

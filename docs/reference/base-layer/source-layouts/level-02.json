@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "provenance": "inferred-compiled-build-static",
+  "authorityBoundary": "Compiled playable-build evidence; not original authoring source.",
+  "source": {
+    "packPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+    "packSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca",
+    "bundleConfigPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+    "bundleConfigSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5",
+    "packId": "0fbac74ab"
+  },
+  "layout": {
+    "sourceDisplayLevel": 2,
+    "prefabName": "Customs2",
+    "packAssetIndex": 28,
+    "assetUuid": "45u5pBrddOI4gvVb7J2zzx",
+    "rootChildOrder": [
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "layerCount": 3,
+    "layerNamesInRuntimeOrder": [
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "plateCount": 6,
+    "holeCount": 24,
+    "tripleCount": 8,
+    "plateInstances": [
+      {
+        "instanceName": "Plate_5H_1",
+        "fileId": "2byjhOsydC84djzCKpXyRO",
+        "prefabUuid": "5aJgF++lNFHqN7+mISpMRi",
+        "parentLayerName": "layer1",
+        "parentLayerOrder": 0,
+        "childOrder": 0,
+        "holeCapacity": 5,
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": null
+        }
+      },
+      {
+        "instanceName": "Plate_4H_1",
+        "fileId": "2dg8nnP05IzblmR0KU5xCw",
+        "prefabUuid": "a54lE2EwVPxI6mvN7mta4N",
+        "parentLayerName": "layer2",
+        "parentLayerOrder": 1,
+        "childOrder": 0,
+        "holeCapacity": 4,
+        "transform": {
+          "position": {
+            "x": -160,
+            "y": 160,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -160,
+            160,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_4H_1",
+        "fileId": "40jWCfflJCEKaQSjXgIgia",
+        "prefabUuid": "a54lE2EwVPxI6mvN7mta4N",
+        "parentLayerName": "layer2",
+        "parentLayerOrder": 1,
+        "childOrder": 1,
+        "holeCapacity": 4,
+        "transform": {
+          "position": {
+            "x": 160,
+            "y": 160,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            160,
+            160,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_4H_1",
+        "fileId": "64LM6GZJ9DAbn1NeOYFDVE",
+        "prefabUuid": "a54lE2EwVPxI6mvN7mta4N",
+        "parentLayerName": "layer2",
+        "parentLayerOrder": 1,
+        "childOrder": 2,
+        "holeCapacity": 4,
+        "transform": {
+          "position": {
+            "x": 160,
+            "y": -160,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            160,
+            -160,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_4H_1",
+        "fileId": "fdJYA3JWNOlL6t+xST7tGz",
+        "prefabUuid": "a54lE2EwVPxI6mvN7mta4N",
+        "parentLayerName": "layer2",
+        "parentLayerOrder": 1,
+        "childOrder": 3,
+        "holeCapacity": 4,
+        "transform": {
+          "position": {
+            "x": -160,
+            "y": -160,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -160,
+            -160,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_3H_1",
+        "fileId": "6c9W/Yh0NJQrAmkMXMABdY",
+        "prefabUuid": "b4Bp8tLORLTofQnG0nO+J8",
+        "parentLayerName": "layer3",
+        "parentLayerOrder": 2,
+        "childOrder": 0,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": null
+        }
+      }
+    ],
+    "tutorialRoots": [],
+    "rootComponentTypes": [
+      "14bedIjE/VCo75Swb6wOuTV"
+    ]
+  }
+}

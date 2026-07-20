@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-verify-provider-archive-1079-20260720-receipt",
+  "targetTaskId": "stage0-verify-provider-archive-1079",
+  "producedAt": "2026-07-20T03:51:50.4473330Z",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "REF-ARCHIVE-001",
+    "REF-ARCHIVE-EQUIV-001",
+    "REF-ARCHIVE-IMPACT-001"
+  ],
+  "changedPaths": [
+    "docs/reference/evidence/provider-archive-20260720/verification.json",
+    "docs/reference/evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md",
+    "docs/reference/INTAKE.md",
+    "docs/reference/SOURCES.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/REVIEW-GUIDE.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/reference/evidence/provider-archive-20260720/verification.json",
+      "bytes": 3462,
+      "sha256": "290737c7bbc2b2e39f41072dcca7bd80bc70ed07d8a5e9e12b2fe6b294e119f0"
+    },
+    {
+      "path": "docs/reference/evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md",
+      "bytes": 5032,
+      "sha256": "abf0187476471430a2d851c2862936345174ef3c23961d62658c09a1e4653eb5"
+    },
+    {
+      "path": "docs/reference/INTAKE.md",
+      "bytes": 17101,
+      "sha256": "278623e28dc3056981d03255456187f0a0042537701d07757675535bf9fa701a"
+    },
+    {
+      "path": "docs/reference/SOURCES.md",
+      "bytes": 7373,
+      "sha256": "624a8cb9fdb4d8526925ad35ab05d1912f8d4a49bbedf4c2f501d27e9755efde"
+    },
+    {
+      "path": "docs/reference/REFERENCE-ANALYSIS.md",
+      "bytes": 13556,
+      "sha256": "fa6fdb8790e31ba6614c0353f28942ffe307b6a069898ced931015ef53b72d10"
+    },
+    {
+      "path": "docs/reference/REVIEW-GUIDE.md",
+      "bytes": 11302,
+      "sha256": "9e2522345a79897a988088a001e86be384ce4293cc86e5479360944774c275c3"
+    }
+  ],
+  "hydration": {
+    "taskId": "stage0-verify-provider-archive-1079",
+    "readOrderCount": 21,
+    "readEveryEntryInOrder": true,
+    "tokenEstimate": 31858,
+    "tokenBudget": 40000,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "stage0-reference-config-baseline",
+      "stage0-provider-archive-source"
+    ]
+  },
+  "archiveIdentity": {
+    "path": "inputs/game-reference-archive-20260720/archive/giai-do-vit__1079.zip",
+    "bytes": 4690453,
+    "sha256": "2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631",
+    "fileEntries": 99,
+    "directoryEntries": 101,
+    "entryPrefix": "giai-do-vit__1079/"
+  },
+  "equivalence": {
+    "canonicalWorkingExtraction": "inputs/game-reference",
+    "archivePayloadFiles": 99,
+    "canonicalPayloadFiles": 99,
+    "exactPathByteSha256Matches": 99,
+    "unsafePathCount": 0,
+    "mismatchCount": 0,
+    "archiveOnlyCount": 0,
+    "canonicalOnlyCount": 0,
+    "comparisonSetSha256": "46a3916d7a8b25936db181d2b7e24d9e0658667663af3068785d03e72fe656a0",
+    "temporaryExtractionRemoved": true
+  },
+  "impactDisposition": {
+    "workingExtractionChanged": false,
+    "sourceConfigConclusionsChanged": false,
+    "sourceLayoutConclusionsChanged": false,
+    "runtimeEvidenceConclusionsChanged": false,
+    "completedBaseCorrectiveInvalidated": false,
+    "requiredDownstreamAction": "Rehydrate affected consumers after reference pack repinning; preserve completed Base corrective history."
+  },
+  "verification": [
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference-archive-20260720 --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Orchestrator preflight: status=valid-with-gaps; errors=0; warnings=0; declared gaps are missing authoring source/GD/user flow/product link and unknown embedded visual completeness."
+    },
+    {
+      "command": "PowerShell System.IO.Compression path-safe temporary extraction plus Get-FileHash per-entry comparison",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Archive bytes=4690453 and SHA-256=2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631; 99 file entries safely extracted; 99 canonical payload files; 99 exact normalized path/byte/SHA-256 matches; path issues=0; mismatches=0; archive-only=0; canonical-only=0; comparison-set SHA-256=46a3916d7a8b25936db181d2b7e24d9e0658667663af3068785d03e72fe656a0; temp removed."
+    },
+    {
+      "command": "PowerShell verification.json parse and archive identity assertion",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "JSON parsed; result=exact-equivalent; archive bytes/hash matched; exactMatches=99; every issue/mismatch/unpaired count=0; all three acceptance values PASS."
+    },
+    {
+      "command": "git diff --check -- docs/reference/INTAKE.md docs/reference/SOURCES.md docs/reference/REFERENCE-ANALYSIS.md docs/reference/REVIEW-GUIDE.md",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "No new whitespace error; only line-ending conversion notices were emitted."
+    }
+  ],
+  "reviewGuide": {
+    "objective": "Verify provider ZIP identity and payload equivalence without replacing the canonical extraction or reopening settled reference conclusions.",
+    "expectedEndState": "The artifact is hash-pinned, all 99 payload files are exact, inputs/game-reference remains working evidence, and downstream Base work rehydrates without invalidation.",
+    "reviewOrder": [
+      "docs/reference/evidence/provider-archive-20260720/verification.json",
+      "docs/reference/evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md",
+      "inputs/game-reference-archive-20260720/manifest.yaml",
+      "inputs/game-reference-archive-20260720/rights/USAGE.md",
+      "docs/reference/INTAKE.md",
+      "docs/reference/SOURCES.md",
+      "docs/reference/REFERENCE-ANALYSIS.md",
+      "docs/reference/REVIEW-GUIDE.md"
+    ],
+    "knownLimitations": [
+      "Exact archive/extraction equivalence does not create original Cocos authoring-source authority.",
+      "This headless provenance task does not approve replacement Gate 0 or open Stage 1.",
+      "Generated engine/vendor files are unchanged and do not require renewed mechanic analysis."
+    ],
+    "stageCommit": "none; orchestrator-owned and pending",
+    "nextUnopenedGate": "Replacement Gate 0 remains pending."
+  },
+  "taskLifecycle": {
+    "taskCompletedByWorker": false,
+    "completionOwnedByOrchestrator": true,
+    "commitCreatedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stage1OpenedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalToolsOnly": true,
+    "externalFrameworkDependency": false,
+    "rawPackagesEdited": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false
+  }
+}

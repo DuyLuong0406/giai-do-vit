@@ -23,8 +23,8 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Gate 1 decisions and ordered delivery plan.",
       "required": true,
-      "sha256": "1abf0a4a97e509f4ac9600a7871dc53c4557b1df8a0d4bcc54d70c8b96190bb8",
-      "tokenEstimate": 2471
+      "sha256": "a68a610dbe94f873a8616d5fa48188e993f466e6a200cb21ce071618a6a5c93a",
+      "tokenEstimate": 1930
     },
     {
       "path": "docs/reference/base-layer/BEHAVIOR.md",
@@ -37,15 +37,15 @@
       "path": "docs/reference/base-layer/MECHANICS.md",
       "purpose": "Reference mechanic algorithms and constrained edges.",
       "required": true,
-      "sha256": "035df2e9017ad119e23efa087802eb4e4e17cef5f0f71181458d5223d7de5aa5",
-      "tokenEstimate": 2769
+      "sha256": "849e24eaceb71f99482d96fa11f8d83f173e071191e0cebdb2f8ef774e7feb9f",
+      "tokenEstimate": 2925
     },
     {
       "path": "docs/reference/base-layer/BALANCING.md",
       "purpose": "Reference constants, layout mapping and timing values.",
       "required": true,
-      "sha256": "53e3f6f581755edbded0bd81bab31ebe1c3619e71c59e6aae358f54f3fe2fc77",
-      "tokenEstimate": 1304
+      "sha256": "7c390db8791fc70180bf55de3dada4a4d7be3d7d38b7d7b15d425da78956ceed",
+      "tokenEstimate": 1450
     },
     {
       "path": "docs/reference/base-layer/USER-FLOW.md",
@@ -58,9 +58,9 @@
       "path": "docs/reference/GAMEPLAY.md",
       "purpose": "Reference gameplay summary and provenance links.",
       "required": true,
-      "sha256": "3a0d013aba6a0f516a03d88dabbc5b38188f38bd542494426b30c8f4e55ebdc0",
-      "tokenEstimate": 336
+      "sha256": "368783fdeba5cb2cba738bdf52ef01d5e0f59ed43f480145c0a13541ecc7d6e4",
+      "tokenEstimate": 602
     }
   ],
-  "generatedAt": "2026-07-17T08:51:17.322Z"
+  "generatedAt": "2026-07-20T04:53:01.900Z"
 }

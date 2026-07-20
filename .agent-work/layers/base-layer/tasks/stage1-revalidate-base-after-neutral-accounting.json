@@ -3,7 +3,7 @@
   "id": "stage1-revalidate-base-after-neutral-accounting",
   "layerId": "base-layer",
   "kind": "revalidation",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Revalidate Base run documents after neutral output-accounting correction",
   "acceptanceIds": [
     "BL-CON-001",
@@ -48,5 +48,11 @@
     "docs/base-layer/DATA.md",
     "docs/base-layer/ACCEPTANCE.md",
     ".agent-work/layers/base-layer/receipts/stage1-revalidate-base-after-neutral-accounting-20260717.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "BL-LEVEL-CONFIG-001",
+    "summary": "Reopened Stage 0 requires normalized Base GD, complete element/config mapping, and an explicit ten-level config catalog before Gate 1 can be reconsidered.",
+    "evidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+    "invalidatedAt": "2026-07-20T02:37:22.378Z"
+  }
 }

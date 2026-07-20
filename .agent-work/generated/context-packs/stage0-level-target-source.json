@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-level-target-source",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Pinned developer brief and immutable supplemental package metadata for the reopened Stage 0 level target baseline.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1800,
+  "dependsOn": [],
+  "generatedAt": "2026-07-20T00:00:00.000+07:00",
+  "entries": [
+    {
+      "path": "inputs/game-reference-supplement-20260720/manifest.yaml",
+      "purpose": "Package identity, artifact declarations, provenance, rights and expected validation gaps.",
+      "required": true,
+      "sha256": "8ee52feac7280cd65de61e793c0bee341d52d388faf38926d8bd08afdea37230",
+      "tokenEstimate": 417
+    },
+    {
+      "path": "inputs/game-reference-supplement-20260720/brief/REQUEST.md",
+      "purpose": "Verbatim developer requirements for ten config-driven levels and an approximately thirty-minute first-clear session.",
+      "required": true,
+      "sha256": "eb401c62d346385592ff0e6e430a30d7870466d8c02149663d642f941b09a59c",
+      "tokenEstimate": 320
+    },
+    {
+      "path": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+      "purpose": "Corrective baseline scope, evidence categories and downstream revalidation requirements.",
+      "required": true,
+      "sha256": "d9d26d21b5fd761fe4262a0f1faf519b1343ede846b5dfe629e43d1f6f52d556",
+      "tokenEstimate": 638
+    }
+  ]
+}

@@ -1,154 +1,162 @@
-# Giai Do Vit - Base Layer input and output
+# Giải Đố Vít — Base Layer input/output boundary
 
-## Status and authority
+## Replacement Gate 0 authority
 
-This document is the Base Layer interpretation of the Stage 1 neutral run
-contract. It does not define a second TypeScript surface. The canonical types,
-factories, validators and constants are:
+The exact Stage 1 TypeScript surface under `assets/app/contracts/base-run.ts`
+is preserved historical evidence from an unapproved Gate 1 proposal. It assumes
+source modulo layout derivation, source target boxes and a five-slot temporary
+tray. The reopened target-first catalog uses exact lookup, a unified rack and
+optional phases/rotation/locks. The neutral-contract owner must therefore
+revalidate the executable surface after replacement Gate 0 approval.
 
-- [`ScrewPuzzleRunInput`, `ScrewPuzzleRunOutput`, `BaseRunError` and the seeded
-  random helpers](../../assets/app/contracts/base-run.ts);
-- [the normative Stage 1 contract decisions](../contracts/STAGE-1-CONTRACTS.md);
-- [the project ownership and lifecycle boundary](../project/ARCHITECTURE.md).
-
-The contract remains a Gate 1 proposal until the developer approves Gate 1.
-Stage 2 must consume these neutral exports directly rather than copying their
-field lists into a Base-owned interface.
-
-## Superseded Stage 0 candidates
-
-The Stage 0 reference handoff deliberately called its boundary a candidate.
-Pending Gate 1 approval, the following project decisions supersede those
-candidates:
-
-| Stage 0 candidate | Stage 1 Base boundary | Reason |
-| --- | --- | --- |
-| `layoutId` as input | Base derives the authored layout from `levelIndex`. | Avoid two authorities for level identity and preserve the compiled mapping. |
-| `randomSource` as input | Input carries one validated `randomSeed`; Base creates the named `mulberry32-v1` stream. | Make a run immutable and reproducible without passing mutable behavior. |
-| `cancelled` as a normal result | Confirmed exit returns `BaseRunError.cancelled` and no `RunOutput`. | Cancellation is not a solved or failed puzzle and must skip Post. |
-| `actionCount` or elapsed time in Base output | Timing belongs to the neutral completed-run envelope; optional Lab traces stay diagnostic. | Keep normal Base output limited to gameplay facts required by Post and verification. |
-
-These choices change the clone architecture and testability boundary, not the
-observable puzzle rules. The evidence candidates remain preserved in
-[the Stage 0 behavior report](../reference/base-layer/BEHAVIOR.md).
+This document states the Base-owned semantic requirement without editing that
+foreign contract.
 
 ## Immutable RunInput
 
-The canonical `ScrewPuzzleRunInput` contains exactly two readonly fields.
+The proposed request remains exactly:
 
-| Field | Producer | Base meaning | Runtime rule |
-| --- | --- | --- | --- |
-| `levelIndex` | Preparation selects an unlocked level. | Zero-based level identity used to derive the display number and authored layout. | `LevelIndex`: non-negative safe integer. |
-| `randomSeed` | An injected production seed source, or a fixed Lab/test fixture. | Initial state for the single Base random stream used by color selection and shuffle. | `RunSeed`: integer in the uint32 range. |
+```ts
+interface ScrewPuzzleRunInput {
+  readonly levelIndex: LevelIndex; // non-negative safe integer
+  readonly randomSeed: RunSeed;    // uint32
+}
+```
 
-Preparation should create the value with `createScrewPuzzleRunInput()`. The Base
-public boundary validates it again before it instantiates a layout, creates a
-scene node, registers listeners or commits any run-local state. The factory
-rejects missing and extra own keys and returns a frozen canonical value. First
-clear, progression, reward, route, display label, layout object, storage and
-platform context are forbidden inputs.
+There is no `levelId`, layout/prefab, phase list, object transform, tutorial,
+timer, difficulty, first-clear, reward, progression, route, screenshot or output
+field. Preparation selects an allowed index and injects a seed; Base validates
+both again.
 
-### Derived display and layout
+## Derived level input
 
-Base derives, but does not add to `RunInput`:
+`levelIndex` is a lookup key, not permission to generate a board. Base derives
+configuration only through:
 
-- display level: `levelIndex + 1`;
-- authored layout array index: `levelIndex` for indices 0 through 7, otherwise
-  `(levelIndex % 7) + 1`;
-- authored layout identity: the item at that array index in
-  `AUTHORED_LAYOUT_IDS` (`Customs1` through `Customs8`).
+```text
+RunInput.levelIndex
+  -> exact LevelCatalogRepository entry
+  -> schema/hash/reference/semantic validation
+  -> immutable ResolvedLevelDefinition snapshot
+```
 
-The repeat branch therefore cycles authored array indices 1 through 7 and does
-not reuse array index 0 (`Customs1`). The factual identity selected by this rule
-is returned as `resolvedLayoutId`. The rule comes from
-[`REF-MEC-001`](../reference/base-layer/MECHANICS.md#ref-mec-001--authored-layout-mapping).
+For this catalog:
 
-### Deterministic random stream
+- index `0..9` resolves exactly `level-01..level-10`;
+- index 8 is the explicit Level 9 entry referencing `Customs2`;
+- index 9 is the explicit Level 10 entry referencing `Customs3`;
+- any other/missing index fails `level-not-found` before interaction;
+- no source modulo repeat, default layout, screenshot parser, scene clone or
+  prior `RunOutput` is allowed.
 
-Base creates exactly one stream with `createMulberry32Random(randomSeed)` and
-checks that its algorithm is `RUN_RANDOM_ALGORITHM`, whose frozen value is
-`mulberry32-v1`. Base never reads the clock, storage, portal data or
-`Math.random()`.
+The snapshot is Base-private immutable run input derived before construction.
+It is not appended to the cross-layer RunInput and is not returned as output.
 
-The stream is consumed in the reference order:
+## Deterministic seed
 
-1. For each group of three authored holes, draw one of the five canonical screw
-   colors and append that color three times.
-2. Fisher-Yates shuffle the complete screw-color list.
-3. Assign the shuffled list through the reference reverse-hole traversal.
+Base creates one `mulberry32-v1` stream from `randomSeed`. It iterates phases in
+configured order without resetting the stream. For each phase it creates a
+separate complete-triple inventory, Fisher–Yates shuffles only that inventory
+and assigns through that phase's reverse hole traversal before continuing the
+same stream. It never reads clock, storage, portal state or `Math.random()` for
+gameplay. Same input + catalog digest + runtime version must yield the same
+resolved IDs, per-phase draw/color/swap/assignment trace and initial state
+digest.
 
-For `N` holes this consumes `N / 3` color draws and `N - 1` shuffle draws. The
-same `RunInput`, authored layout data and traversal order must produce the same
-color choices, swap trace and final hole assignment. Distribution and traversal
-evidence is in
-[`REF-MEC-002`](../reference/base-layer/MECHANICS.md#ref-mec-002--triple-balanced-random-screw-colors).
+A global level inventory followed by phase slicing is invalid: it can leave a
+phase with per-color counts not divisible by `matchSize`. The Stage 0 validator
+checks the declared three-seed set for triple-count compatibility only; Stage 2
+still owns solver/legal-replay proof under coverage, locks and rack capacity.
 
-## Factual RunOutput
+## Typed non-terminal errors
 
-Only a normally settled pass or puzzle failure creates a canonical
-`ScrewPuzzleRunOutput`. Base builds the factual snapshot, validates it through
-`validateScrewPuzzleRunOutput()`, detaches gameplay listeners and prevents later
-terminal mutation before returning it.
-
-| Fact | Base meaning |
+| Error | Required behavior |
 | --- | --- |
-| `outcome` | `passed/all-screws-cleared` or `failed/temporary-tray-full`. |
-| `resolvedLayoutId` | Authored layout derived by Base from the input index. |
-| `totalScrewCount` | Positive authored hole count for this layout. |
-| `removedScrewCount` | Number of screws removed from authored plates, including screws later held in targets or the temporary tray. |
-| `completedTargetBoxCount` | Number of committed three-screw target groups completed. |
-| `remainingByColor` | Screws not yet committed into completed target groups; these counts may include screws parked in the temporary tray. |
-| `temporaryTrayCommittedCount` | Settled screws committed in the five-slot temporary tray. |
-| `outstandingReservationCount` | Uncommitted destination claims; always zero in terminal output. |
-| `activeTransferCount` | Transfers still moving or settling; always zero in terminal output. |
+| `invalid-input` | Reject malformed/extra input before repository access or scene mutation. |
+| `level-not-found` | Reject an index with no exact explicit entry; do not repeat/generate. |
+| `invalid-level-config` | Reject schema/semantic failure with stable invariant/path. |
+| `level-config-integrity` | Reject missing/hash-mismatched evidence/import or unresolved packaged reference. |
+| `cancelled` | Confirmed exit after cleanup; no normal output. |
+| `runtime-error` | Unexpected Base-owned fault after applicable idempotent cleanup; no normal output. |
 
-Reward, first-clear, unlock, persistence, handoff, result-screen and navigation
-decisions are not Base facts and cannot be appended to this exact output shape.
-The unchanged input and timestamps belong to `ScrewPuzzleCompletedRun`, which
-Preparation forms only after a successful normal Base output.
+Dismissed exit confirmation returns no value and resumes the same run. An
+enabled display timer reaching zero also returns no value and does not end play.
 
-### Terminal invariants
+## Factual RunOutput requirements
 
-Every returned output satisfies the neutral validator:
+Stage 1 must select and freeze an exact neutral type satisfying these facts:
 
-- total count is positive and divisible by three;
-- every remaining color count is non-negative and divisible by three;
-- completed target boxes equal `(total - sum of remaining colors) / 3`;
-- removed screws are at least `completedTargetBoxCount * 3 +
-  temporaryTrayCommittedCount`; completed-box screws and committed tray screws
-  are disjoint removals, while partially filled target boxes may make the
-  factual removed count larger;
-- reservations and active transfers are zero;
-- pass has no remaining screws, all screws removed and an empty temporary tray;
-- failure has exactly five committed temporary screws and at least one remaining
-  screw.
+| Fact | Meaning |
+| --- | --- |
+| `outcome` | settled `passed/all-phases-cleared` or `failed/rack-full`; cancellation is not an outcome |
+| resolved identity | stable `levelId`, level revision and catalog/config digest actually executed |
+| phase facts | total and completed phase counts |
+| screw facts | configured total, removed/matched and remaining counts by configured palette |
+| rack facts | settled playable committed count; zero pending reservations/transfers at terminal |
+| mechanic facts | optional accepted action/rotation/lock completion counts only when needed for verification |
 
-The failure check occurs only after the fifth temporary screw is committed and
-no reservation remains. An in-flight reservation suppresses terminal failure
-until the run settles. See
-[`REF-MEC-008`](../reference/base-layer/MECHANICS.md#ref-mec-008--failure) and
-[`REF-MEC-010`](../reference/base-layer/MECHANICS.md#ref-mec-010--progress-and-pass).
+The exact field names and whether diagnostic counts belong in the normal output
+or a detached trace are Stage 1 neutral-owner decisions. Regardless of shape,
+the following are forbidden:
 
-## Lifecycle result matrix
+- `LevelDefinition`, phase geometry, transforms, asset records or catalog data;
+- screenshot/OCR/captured-scene values;
+- next-level selection or generated layout;
+- first-clear/replay/unlock decisions;
+- `+50`, coin/wallet/energy/shop/reward grants;
+- save result, platform handoff or navigation/result-screen instruction.
 
-| Boundary | Base result | Output/envelope rule |
+## Terminal invariants
+
+### Pass
+
+- every configured phase is complete;
+- every configured screw is matched/removed;
+- playable rack is empty;
+- zero active transfers/reservations/triple removals;
+- result identity/digest matches the frozen start snapshot.
+
+### Failure
+
+- exactly five playable rack positions are committed;
+- no pending matching triple can remove them;
+- at least one configured screw remains;
+- zero active transfers/reservations;
+- no progression/reward/route decision is present.
+
+### Common
+
+- total/remaining/removed counters are non-negative integers and conserve every
+  configured screw exactly once;
+- matched removal counts are divisible by three;
+- completed phase count is within `0..phaseCount`;
+- one terminal snapshot wins at most once and is detached/frozen before return.
+
+## Lifecycle matrix
+
+| Boundary | Base result | Downstream rule |
 | --- | --- | --- |
-| Valid start | Running state created from the frozen input. | No output yet. |
-| All groups cleared and terminal work settled | Normal `passed` output. | Preparation may form a completed-run envelope and enter Post. |
-| Five tray slots committed, no reservation/transfer, puzzle unresolved | Normal `failed` output. | Preparation may form a completed-run envelope and enter Post. |
-| Exit modal dismissed | The same run resumes. | No output and no new run identity. |
-| Exit confirmed | `BaseRunError.cancelled`. | No output, no completed-run envelope and no Post. |
-| Invalid runtime input | `BaseRunError.invalid-input`. | Reject before run/scene mutation; no Post. |
-| Unexpected initialization or runtime fault | `BaseRunError.runtime-error`. | Clean up owned resources; no output and no Post. |
-| Time passes without a terminal action | Run remains active. | There is no normal gameplay timeout. |
+| valid input/config | interactive run | no output yet |
+| missing/invalid config | typed config error | no scene, envelope or Post |
+| final phase settled | factual pass | Preparation may form a run envelope; Post decides progression/result |
+| rack full settled | factual failure | Post may present failure; no automatic progression/reward |
+| exit dismissed | same run resumes | no result/envelope |
+| exit confirmed | typed `cancelled` | no output/envelope/Post |
+| runtime fault | typed `runtime-error` | cleanup; no false output |
+| display timer reaches zero | run remains active | no timeout output |
 
-A future host watchdog, if approved, is an integration failure boundary. It
-must never be converted into a factual Base failure or timeout outcome.
+## Revalidation impact on preserved Stage 1 surface
 
-## Ownership rule
+The following old assumptions cannot be reused without neutral-owner review:
 
-Base owns puzzle state, deterministic layout/color derivation, gameplay
-presentation and factual terminal settlement. It must remain directly runnable
-with the neutral contract and Base-owned adapters only. It does not import or
-resolve Gearbox, level progression, storage, save coordination, first-clear
-handoff, wallet, portal or any other platform service.
+- `AUTHORED_LAYOUT_IDS` limited to `Customs1..8` as the only output identity;
+- modulo layout derivation for indices above 7;
+- `completedTargetBoxCount`, source five-slot tray accounting and source color
+  remaining semantics as the exact new output shape;
+- failure reason `temporary-tray-full` rather than the proposed unified rack;
+- no phase/rotation/lock factual verification surface.
+
+The two-field input, deterministic seed, typed cancellation/error boundary,
+settled factual output principle and Base independence remain valid design
+intent. No Stage 1 implementation opens until replacement Gate 0 is approved
+and the neutral owner completes revalidation.

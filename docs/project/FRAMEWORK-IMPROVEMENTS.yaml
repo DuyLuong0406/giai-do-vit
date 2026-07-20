@@ -6,14 +6,14 @@
 schemaVersion: 1
 project:
   id: giai-do-vit
-  name: Giải Đố Vít
+  name: Giai Do Vit
   frameworkBaseline:
     gameKitVersion: "0.1.0"
     frameworkCommit: null
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-17T08:32:20.947Z"
+  lastUpdatedAt: "2026-07-20T04:35:52.505Z"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -92,6 +92,24 @@ checkpoints:
       reusable corrective/revalidation practice; it makes Stage 1 ready for
       developer review but does not approve Gate 1, approve the pending negative
       legacy-value policy, open Stage 2 or authorize framework mutation.
+  - id: gate-0-corrective-20260720
+    kind: gate
+    stageOrGate: Gate 0 corrective config-driven baseline
+    taskId: stage0-reopen-project-baseline
+    reviewedAt: "2026-07-20T04:35:52.505Z"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-004
+    rationale: >-
+      The reopened Gate 0 now separates the eight authored source layouts from
+      ten explicit proposed product levels, forbids modulo/screenshot/output
+      fallbacks and records a 1,800-second first-clear curve. An independent
+      semantic catalog audit caught a P1 whole-level shuffle defect that could
+      produce non-triple phase inventories, required per-phase complete triples
+      plus phase-local Fisher-Yates, and verified all 39 phase/declared-seed
+      inventories. This checkpoint records the reusable audit practice. It does
+      not approve replacement Gate 0, reopen Stage 1, prove solvability or
+      authorize framework mutation.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -370,6 +388,56 @@ entries:
       - .agents/skills/develop-game-in-stages/SKILL.md
       - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
       - tools/agent-workspace.mjs
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-PROC-004
+    category: keep-good
+    title: Independent semantic catalog audit caught a phase-breaking shuffle defect before implementation
+    observation: >-
+      The first ten-level candidate created complete color triples for the whole
+      level, shuffled that global inventory and then sliced it across configured
+      phases. An independent semantic audit reproduced Level 3 seed 0 phase-1
+      per-color counts of yellow=2, green=4, pink=6, orange=5 and brown=4, so a
+      phase could not complete all colors in match-size-three groups. The Base
+      owner corrected the design to create complete triples per phase, apply a
+      phase-local Fisher-Yates shuffle and continue one PRNG stream through
+      configured phase order. The validator now checks 13 phases under three
+      declared seeds (39 inventories) and reports 1,518 semantic assertions.
+      The evidence deliberately calls this triple-count-compatible rather than
+      solvable and keeps a later solver/legal-replay obligation.
+    evidencePaths:
+      - docs/base-layer/LEVEL-CONFIG.md
+      - docs/base-layer/config/level-catalog.proposed.json
+      - docs/base-layer/ACCEPTANCE.md
+      - docs/base-layer/REVIEW-GUIDE.md
+      - .agent-work/layers/base-layer/receipts/stage0-normalize-config-driven-base-design-20260720.json
+      - .agent-work/layers/base-layer/scratch/validate-level-catalog.mjs
+    stageObserved: Gate 0 corrective config-driven baseline
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve an independent semantic audit for authored multi-phase catalogs
+      before contract approval. Require validation at the same ownership scope
+      as the mechanic invariant, include declared deterministic seed matrices,
+      retain an exact regression for the faulty algorithm, and distinguish
+      inventory compatibility from legal-play solvability. Route findings back
+      to the stable layer owner and revalidate downstream consumers only after
+      the corrected contract is approved.
+    affectedFrameworkAreas:
+      - Stage 0 config-driven Base design workflow
+      - Level catalog semantic validation guidance
+      - Independent contract and balancing audit
+      - Completion Review Guide evidence
+    candidateFrameworkPaths:
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
     projectStatus: open
     frameworkDisposition:
       decision: pending

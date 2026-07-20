@@ -14,16 +14,16 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Immutable run input and factual output contract.",
       "required": true,
-      "sha256": "06e5a9eba2452763e4bad2ff31b272ec0429cbc4e19013d9a4b1ab4118bd8f2f",
-      "tokenEstimate": 2178
+      "sha256": "eac9290a859b75e8ae2c923907640fd0bd716a3d0c8a58becdcfb8b39f972215",
+      "tokenEstimate": 1791
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Independent Base Layer acceptance IDs.",
       "required": true,
-      "sha256": "d551aeedff53a1e0352f156df0677abf3527208dcce77e17e26df6db05ca1435",
-      "tokenEstimate": 3353
+      "sha256": "1469b2bb2e62dfed5b1089c05ba51b757b69fdcafc5092e75a43f64ba13dd9f1",
+      "tokenEstimate": 4305
     }
   ],
-  "generatedAt": "2026-07-17T08:09:00.199Z"
+  "generatedAt": "2026-07-20T04:25:26.730Z"
 }
