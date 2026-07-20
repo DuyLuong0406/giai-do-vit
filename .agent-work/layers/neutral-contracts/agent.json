@@ -4,5 +4,6 @@
   "agentId": "neutral-contracts-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": null
+  "lastHydratedTaskId": "stage1-correct-neutral-output-accounting",
+  "lastHydratedAt": "2026-07-17T07:56:43.326Z"
 }

@@ -2,21 +2,49 @@
   "schemaVersion": 1,
   "id": "neutral-contracts",
   "ownerLayerId": "neutral-contracts",
-  "purpose": "Project architecture constraints for shared typed contracts.",
+  "purpose": "Pinned project architecture plus the canonical Gate 1 run, progression and optional handoff contract surface for downstream layer owners.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 5000,
+  "maxTokens": 18000,
   "dependsOn": [
     "project-core"
   ],
   "entries": [
     {
       "path": "docs/project/ARCHITECTURE.md",
-      "purpose": "Approved neutral contract and composition boundaries.",
+      "purpose": "Project-owned neutral contract and composition boundaries proposed for Gate 1 approval.",
       "required": true,
-      "sha256": "5caeded925bcb8eaa054e7a409e9dfbd61b958e5f0ec1a73cd16a36677fd84cb",
-      "tokenEstimate": 41
+      "sha256": "07ada56aaedbf0653566c204b8caac5c33103e4e221b76398ef981d432846e74",
+      "tokenEstimate": 1894
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "purpose": "Canonical typed Base run, error, seed, output and envelope contract.",
+      "required": true,
+      "sha256": "be1ae374a4662e0d74fbca36423c8b49f4d4d7076387db4b0d391299dbb7a698",
+      "tokenEstimate": 3898
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "purpose": "Canonical typed progression query, idempotent command, receipt and save contract.",
+      "required": true,
+      "sha256": "b03e4cc0537a84a685998d9838575a55c3809b01c282b4fe2e7842c81b5dc61b",
+      "tokenEstimate": 984
+    },
+    {
+      "path": "assets/app/contracts/first-clear-handoff.ts",
+      "purpose": "Canonical optional noncritical first-clear handoff contract.",
+      "required": true,
+      "sha256": "b7edf02818ea5df161a333d33d5d59a50fa4515fca4bf0f4f83f349820e5ccca",
+      "tokenEstimate": 463
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "purpose": "Normative Gate 1 ownership, lifecycle, invariant and acceptance mapping.",
+      "required": true,
+      "sha256": "c31d5ca8224afc607e450fb690fba6d4c6209616761c3f66f90ab00036a0cc70",
+      "tokenEstimate": 2980
     }
   ],
-  "generatedAt": "2026-07-17T06:40:17.008Z"
+  "generatedAt": "2026-07-17T08:51:16.841Z"
 }

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-neutral-contract-request",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Atomic Gate 1 request, project decisions, reference facts and local game-kit types required to freeze neutral run and progression contracts.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 18000,
+  "dependsOn": [
+    "project-core",
+    "reference"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/requests/stage1-freeze-neutral-contracts-20260717.json",
+      "purpose": "Routed behavior and acceptance request from the project owner.",
+      "required": true,
+      "sha256": "0f84065e4d744781ee265c2cd56aa5389f3358b8a3094da7b530e346e6c54a4d",
+      "tokenEstimate": 499
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Gate 1 decisions and ordered delivery plan.",
+      "required": true,
+      "sha256": "1abf0a4a97e509f4ac9600a7871dc53c4557b1df8a0d4bcc54d70c8b96190bb8",
+      "tokenEstimate": 2471
+    },
+    {
+      "path": "docs/reference/base-layer/BEHAVIOR.md",
+      "purpose": "Reference gameplay facts needed by the neutral run result.",
+      "required": true,
+      "sha256": "b24b2c5944815e8d6cde646af656b5fa9c3d173e9a248d91929c5c7edee54309",
+      "tokenEstimate": 695
+    },
+    {
+      "path": "docs/reference/gearbox/PREPARATION.md",
+      "purpose": "Reference Preparation queries and run-input evidence.",
+      "required": true,
+      "sha256": "c1b704c52e411ca30fd1e7ac78275646be78024d387a371c19a306b322320815",
+      "tokenEstimate": 639
+    },
+    {
+      "path": "docs/reference/gearbox/POST.md",
+      "purpose": "Reference Post outcomes and first-clear handoff evidence.",
+      "required": true,
+      "sha256": "2fa8ce8fcca3039efaaa693147fb14c31c8c566d73aff23990bbf5ba4597cbb9",
+      "tokenEstimate": 663
+    },
+    {
+      "path": "docs/reference/retention/level-progression/BEHAVIOR.md",
+      "purpose": "Reference progression behavior and legacy-state evidence.",
+      "required": true,
+      "sha256": "fd86874d9b746832bbd99c08351334cdb2c617f1c1970573947f648569bbbdb7",
+      "tokenEstimate": 637
+    },
+    {
+      "path": "assets/game-kit/src/core/Gearbox.ts",
+      "purpose": "Pinned Base/Gearbox result and run-envelope types to extend without duplication.",
+      "required": true,
+      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
+      "tokenEstimate": 775
+    },
+    {
+      "path": "assets/game-kit/src/core/result.ts",
+      "purpose": "Pinned Result type for typed command outcomes.",
+      "required": true,
+      "sha256": "e7f343ee27a6afc5947fb375a90bb1d714e6ef71397b1106f5e1d340fcf48b46",
+      "tokenEstimate": 119
+    },
+    {
+      "path": "assets/game-kit/src/core/tokens.ts",
+      "purpose": "Pinned capability and event token factories.",
+      "required": true,
+      "sha256": "614237a6ead54139d39d399fb10958dce465a5336dd79fd693136850d9626291",
+      "tokenEstimate": 146
+    },
+    {
+      "path": "assets/game-kit/src/core/SaveCoordinator.ts",
+      "purpose": "Pinned save-slot boundary that progression contracts must use.",
+      "required": true,
+      "sha256": "657589de8406b579e41409f009ec89161e2b20042e8b988220f2bdac8c17d889",
+      "tokenEstimate": 1156
+    }
+  ],
+  "generatedAt": "2026-07-17T08:51:17.665Z"
+}

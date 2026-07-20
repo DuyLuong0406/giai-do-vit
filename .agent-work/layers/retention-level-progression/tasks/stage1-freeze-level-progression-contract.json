@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-level-progression-contract",
+  "layerId": "retention-level-progression",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Freeze level-progression data, persistence and acceptance for Gate 1",
+  "acceptanceIds": [
+    "RET-CON-001"
+  ],
+  "plannedWritePaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md"
+  ],
+  "contextPackIds": [
+    "stage1-level-progression-request",
+    "neutral-contracts"
+  ],
+  "tokenBudget": 36000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-freeze-neutral-contracts"
+    ],
+    "requestIds": [
+      "stage1-freeze-level-progression-contract-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md",
+    ".agent-work/layers/retention-level-progression/receipts/stage1-freeze-level-progression-contract-20260717.json"
+  ]
+}

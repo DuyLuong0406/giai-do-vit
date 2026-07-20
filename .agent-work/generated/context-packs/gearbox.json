@@ -15,29 +15,29 @@
       "path": "docs/gearbox/FLOW.md",
       "purpose": "Complete two-phase sequence and failure paths.",
       "required": true,
-      "sha256": "53bd635789215c2be8177a3e3af473ca435f0940388e6bb3d7006fb890cea31b",
-      "tokenEstimate": 31
+      "sha256": "68795918e5b55c868e31d309bd1e6196675262e631557306137fc99b33f0bd49",
+      "tokenEstimate": 1789
     },
     {
       "path": "docs/gearbox/PREPARATION.md",
       "purpose": "Preparation behavior and input construction.",
       "required": true,
-      "sha256": "130d6d55956c82c5a8798af183c9963ecbf0f74bef72824e517e5e74155fbcfe",
-      "tokenEstimate": 39
+      "sha256": "b1ab7c59d6fd5c75114e8ccb69e727b4be6655f8ebddb2d1828ca5650064c1fe",
+      "tokenEstimate": 1874
     },
     {
       "path": "docs/gearbox/POST.md",
       "purpose": "Post behavior, commands and save semantics.",
       "required": true,
-      "sha256": "006607f6f0f307ae64cbc1957b573a70cc0e290cddba4a3f97e11f3430d35e59",
-      "tokenEstimate": 40
+      "sha256": "8abcf2e4c1e5c6260a3249bfa697e679fadec65dc4ffd51ee94f4cc95038f39b",
+      "tokenEstimate": 1997
     },
     {
       "path": "docs/gearbox/DATA.md",
       "purpose": "Orchestration-owned context and receipts.",
       "required": true,
-      "sha256": "598958010edcf905a1b89edb099c00041565c5583410689e82a396fcab202d33",
-      "tokenEstimate": 33
+      "sha256": "d72648179be19f9af97010e1af4203fafa140d79d96c14cba3c1534eadcd9496",
+      "tokenEstimate": 2091
     },
     {
       "path": "docs/gearbox/LAB.md",
@@ -50,9 +50,9 @@
       "path": "docs/gearbox/ACCEPTANCE.md",
       "purpose": "Gearbox acceptance IDs.",
       "required": true,
-      "sha256": "76c9791013b220029f749dee27e48f182c69f2e7ac6276c2b3f1e265ae066b07",
-      "tokenEstimate": 35
+      "sha256": "8043625236d4d5bf98fd51fe449145bf68222c67cf0696f71a16e82d14aff457",
+      "tokenEstimate": 3784
     }
   ],
-  "generatedAt": "2026-07-17T03:10:38.875Z"
+  "generatedAt": "2026-07-17T08:27:08.244Z"
 }

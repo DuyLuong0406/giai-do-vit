@@ -15,8 +15,8 @@
       "path": "docs/base-layer/GD.md",
       "purpose": "Player fantasy and gameplay flow.",
       "required": true,
-      "sha256": "b9897dd06c8a093350e81dc02c2fbe6879804c67df6b4a5e1c83b1be83d69b3b",
-      "tokenEstimate": 80
+      "sha256": "0480352aecc43dfa4d8d30816e97c6d99457ff9be51fdfdd1c571912e250292c",
+      "tokenEstimate": 1855
     },
     {
       "path": "docs/base-layer/MECHANICS.md",
@@ -36,15 +36,15 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Immutable run input and factual output.",
       "required": true,
-      "sha256": "a17ae8c5f00fccacb6f4711b826c1047e1028af375e80e90f98ae73e1d3ffd54",
-      "tokenEstimate": 32
+      "sha256": "06e5a9eba2452763e4bad2ff31b272ec0429cbc4e19013d9a4b1ab4118bd8f2f",
+      "tokenEstimate": 2178
     },
     {
       "path": "docs/base-layer/DATA.md",
       "purpose": "Run-local state and configuration ownership.",
       "required": true,
-      "sha256": "08603495994883cefe3c7369dbe4faafa53a7871ed6718871b61038a7db7cf86",
-      "tokenEstimate": 60
+      "sha256": "1d7ae5addaee0de44d86f43cd2793c583339b9e993c6d51c7248e08ea4cab5a6",
+      "tokenEstimate": 2231
     },
     {
       "path": "docs/base-layer/TECH.md",
@@ -78,9 +78,9 @@
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Base Layer acceptance IDs.",
       "required": true,
-      "sha256": "6b25feb20849aabea959201d14195a0dacd55f5a5b99c0ba7ac5a4b44ffe8277",
-      "tokenEstimate": 28
+      "sha256": "d551aeedff53a1e0352f156df0677abf3527208dcce77e17e26df6db05ca1435",
+      "tokenEstimate": 3353
     }
   ],
-  "generatedAt": "2026-07-17T03:10:38.870Z"
+  "generatedAt": "2026-07-17T08:09:00.263Z"
 }

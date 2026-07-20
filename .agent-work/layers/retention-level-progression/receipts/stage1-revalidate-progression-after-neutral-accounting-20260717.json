@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-revalidate-progression-after-neutral-accounting-20260717-receipt",
+  "targetTaskId": "stage1-revalidate-progression-after-neutral-accounting",
+  "revalidatesTaskId": "stage1-freeze-level-progression-contract",
+  "originalReceiptPath": ".agent-work/layers/retention-level-progression/receipts/stage1-freeze-level-progression-contract-20260717.json",
+  "producedAt": "2026-07-17T08:05:38.8184554Z",
+  "status": "ready-for-review",
+  "acceptanceIds": [
+    "RET-CON-001"
+  ],
+  "changedPaths": [],
+  "revalidatedPaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/retention/level-progression/GD.md",
+      "sha256": "dad5b0b10bc55d0b26e8b2121663dabee2b8bbf802f2615a12ecdae0d12a45b2",
+      "matchesOriginalReceipt": true
+    },
+    {
+      "path": "docs/retention/level-progression/BALANCING.md",
+      "sha256": "13479a622f241ff8eabd71df141b7cbd28af3c2cf97fd56252427999cbee9a89",
+      "matchesOriginalReceipt": true
+    },
+    {
+      "path": "docs/retention/level-progression/DATA.md",
+      "sha256": "88f902d9a1a2cf922c1ff56332d547314afb7ab8c923f98626d919c19a524297",
+      "matchesOriginalReceipt": true
+    },
+    {
+      "path": "docs/retention/level-progression/CONTRACT.md",
+      "sha256": "5009115beeae42e6c88e5eebf02425a8cbce7ee81c08cc31aab4ef7425817012",
+      "matchesOriginalReceipt": true
+    },
+    {
+      "path": "docs/retention/level-progression/MOCKS.md",
+      "sha256": "130e40ecdbda8ab3f00b044d3ca8009e1415133ce89d11844dc2d7fc3a21f0f9",
+      "matchesOriginalReceipt": true
+    },
+    {
+      "path": "docs/retention/level-progression/ACCEPTANCE.md",
+      "sha256": "865877e83d5c37509c6e3368fb18d875aa3b516f0b129499f64550d58b10bbd3",
+      "matchesOriginalReceipt": true
+    },
+    {
+      "path": "docs/retention/level-progression/UI-UX.md",
+      "sha256": "761fe759cd8b02ed2cd950b3490d61d9a51258614ee3a2194e227b386ef8b58b",
+      "matchesOriginalReceipt": true
+    },
+    {
+      "path": "docs/retention/level-progression/ELEMENTS.md",
+      "sha256": "e6dc00da74a1412d59cbbcba7b88db5d20fdd723fcff4445e9a1c06077cb838c",
+      "matchesOriginalReceipt": true
+    }
+  ],
+  "correctedNeutralLinkage": {
+    "invalidatedTaskId": "stage1-freeze-neutral-contracts",
+    "correctiveTaskId": "stage1-correct-neutral-output-accounting",
+    "correctiveReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json",
+    "failureId": "S1-NC-RUN-004-REMOVED-ACCOUNTING",
+    "failureEvidencePath": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+    "correctedInvariant": "removedScrewCount >= completedTargetBoxCount * 3 + temporaryTrayCommittedCount"
+  },
+  "impactAssessment": {
+    "result": "no-progression-document-change-required",
+    "reason": "The correction strengthens validation of Base-owned terminal screw-accounting facts only. Level progression consumes runId and levelIndex through recordPassedLevel after Gearbox has accepted a factual passed outcome; it does not consume or interpret removedScrewCount, completedTargetBoxCount, temporaryTrayCommittedCount, or remainingByColor.",
+    "passBoundaryUnchanged": true,
+    "progressionCapabilityUnchanged": true,
+    "progressionPersistenceUnchanged": true,
+    "baseOutputCounterReferencesInProgressionDocs": 0
+  },
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage1-revalidate-progression-after-neutral-accounting --json",
+    "tokenEstimate": 36765,
+    "tokenBudget": 50000,
+    "readOrderCount": 29,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "neutral-contracts",
+      "stage1-level-progression-request",
+      "retention-level-progression",
+      "level-progression-contract"
+    ]
+  },
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "11 tests passed and 0 failed, including the corrected NC-RUN-004 terminal-accounting cases and every NC-PROG-001..004 contract case."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Layered documentation passed; one retention feature folder was validated."
+    },
+    {
+      "command": "PowerShell compare all eight progression document SHA-256 values with the original receipt; scan every line for trailing whitespace; scan for Base output-counter names",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "All eight hashes exactly matched the original receipt; trailing-whitespace findings=0; Base output-counter coupling matches=0."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "valid=true and errors=0. Nine context-entry-active-output warnings belong only to concurrently active Base/Gearbox outputs pending orchestrator repinning; no warning names a progression-owned document."
+    }
+  ],
+  "reviewGuide": {
+    "objective": "Confirm that the corrected neutral Base terminal-accounting invariant does not invalidate or require edits to the Stage 1 level-progression specification.",
+    "expectedEndState": "All progression documents remain byte-identical to their original reviewed outputs, RET-CON-001 remains coherent with the corrected neutral contracts, and independent checks pass without opening Stage 2 or approving Gate 1.",
+    "criticalDecisions": [
+      "The corrected equation is entirely inside factual Base RunOutput validation; it is not progression state or command input.",
+      "Progression remains gated by the unchanged passed outcome and consumes only validated runId and levelIndex.",
+      "No no-op document rewrite is made; unchanged hashes are the revalidation evidence.",
+      "The proposed negative legacy fallback remains pending explicit developer Gate 1 approval and is unaffected by this correction."
+    ],
+    "reviewOrder": [
+      ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+      ".agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json",
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      "docs/retention/level-progression/ACCEPTANCE.md",
+      "docs/retention/level-progression/DATA.md",
+      "docs/retention/level-progression/CONTRACT.md",
+      ".agent-work/layers/retention-level-progression/receipts/stage1-freeze-level-progression-contract-20260717.json",
+      ".agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json"
+    ],
+    "verification": [
+      "Run the focused Stage 1 contract test and expect 11/11 passing.",
+      "Run the layered-doc validator and expect one retention folder to pass.",
+      "Compare the eight hashes with the original receipt and expect exact equality plus zero whitespace/counter-coupling findings.",
+      "Run full workspace validation and expect valid=true with zero errors; foreign active-output warnings clear when their owners complete and packs are repinned."
+    ],
+    "knownLimitations": [
+      "This revalidation changes no production or specification document and does not implement the progression feature.",
+      "The progression feature, persistence bootstrap, feature Lab and player-visible QC remain later-stage work.",
+      "The negative legacy-value policy still requires explicit developer Gate 1 approval.",
+      "This receipt does not complete its task lifecycle or approve Gate 1; the orchestrator owns those actions."
+    ],
+    "nextUnopenedGate": "Stage 2 remains unopened until every Stage 1 task and revalidation is completed, final Gate 1 validation passes, and the developer explicitly approves Gate 1."
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "This revalidation records game-local evidence only and makes no framework change."
+  }
+}

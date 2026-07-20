@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-gearbox-contract-20260717",
+  "sourceLayerId": "project",
+  "targetLayerId": "gearbox",
+  "originatingTaskId": "stage1-project-constraints-plan",
+  "title": "Freeze Preparation and Post contracts for Gate 1",
+  "requestedBehavior": "Reconcile Gearbox-owned documents to exactly two phases. Preparation queries progression; selects an allowed level; creates runId; obtains an injected uint32 seed; invokes Base with the frozen input; and owns selector routing. Confirmed cancellation or Base error skips Post. Post handles only normal passed or failed output; uses idempotent progression; saves before optional first-clear handoff; and treats opaque value 2 as non-currency with noncritical handoff failure.",
+  "requestedPaths": [
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/ACCEPTANCE.md"
+  ],
+  "acceptanceCriteria": [
+    "PRE-CON-001 freezes query selection runId seed and unchanged Base invocation",
+    "PRE-CON-002 makes overlap preparation rejection Base error and cancellation observable while skipping Post",
+    "POST-CON-001 keeps failed runs free of progression and handoff",
+    "POST-CON-002 enforces progression then save before optional handoff and result presentation",
+    "POST-CON-003 distinguishes first clear from replay without currency semantics",
+    "POST-CON-004 makes save failure critical and optional handoff failure noncritical without rollback"
+  ],
+  "evidencePaths": [
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/reference/REFERENCE-ANALYSIS.md"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-freeze-gearbox-contract",
+  "receiptPath": ".agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json"
+}

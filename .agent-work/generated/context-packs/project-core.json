@@ -19,22 +19,22 @@
       "path": "docs/project/SCOPE.md",
       "purpose": "Approved product scope and fidelity mode.",
       "required": true,
-      "sha256": "b9f50fec4dd3a4c64ed8ed5d0afb4017a4625175a0b70361ee40f435fb64f9e4",
-      "tokenEstimate": 198
+      "sha256": "eec01db4d4d351810947335eb620054b0be172ddd3c9a69f9ed29d42d23998a4",
+      "tokenEstimate": 1128
     },
     {
       "path": "docs/project/ARCHITECTURE.md",
       "purpose": "Project-owned layer and ownership boundaries.",
       "required": true,
-      "sha256": "5caeded925bcb8eaa054e7a409e9dfbd61b958e5f0ec1a73cd16a36677fd84cb",
-      "tokenEstimate": 41
+      "sha256": "07ada56aaedbf0653566c204b8caac5c33103e4e221b76398ef981d432846e74",
+      "tokenEstimate": 1894
     },
     {
       "path": "docs/project/ACCEPTANCE.md",
       "purpose": "Cross-layer acceptance index.",
       "required": true,
-      "sha256": "ed7239e70b91fe40ce39bf58c165bd24a1b453398bc542ad64b204ea52137b39",
-      "tokenEstimate": 46
+      "sha256": "a735b5e82fbefee62a76ab46793f45344af210a26e44d625a8c5dcaa39d27830",
+      "tokenEstimate": 2035
     },
     {
       "path": "docs/project/QUALITY-POLICY.md",
@@ -51,5 +51,5 @@
       "tokenEstimate": 470
     }
   ],
-  "generatedAt": "2026-07-17T06:40:17.046Z"
+  "generatedAt": "2026-07-17T08:51:17.115Z"
 }

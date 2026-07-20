@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-gearbox-contract-request",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Atomic Gate 1 request and reference flow evidence required to freeze exactly-two-phase Gearbox contracts.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 18000,
+  "dependsOn": [
+    "project-core",
+    "reference",
+    "neutral-contracts",
+    "base-contract"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/requests/stage1-freeze-gearbox-contract-20260717.json",
+      "purpose": "Routed Gearbox-owned behavior and acceptance request.",
+      "required": true,
+      "sha256": "0fcc704eb90d9cc6298551f9c23a09092c8992903425c2a607b71e11ec7784cb",
+      "tokenEstimate": 470
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Gate 1 decisions and ordered delivery plan.",
+      "required": true,
+      "sha256": "1abf0a4a97e509f4ac9600a7871dc53c4557b1df8a0d4bcc54d70c8b96190bb8",
+      "tokenEstimate": 2471
+    },
+    {
+      "path": "docs/reference/gearbox/PREPARATION.md",
+      "purpose": "Reference selector, queries, seed and Base-start behavior.",
+      "required": true,
+      "sha256": "c1b704c52e411ca30fd1e7ac78275646be78024d387a371c19a306b322320815",
+      "tokenEstimate": 639
+    },
+    {
+      "path": "docs/reference/gearbox/POST.md",
+      "purpose": "Reference pass, fail, replay and first-clear result behavior.",
+      "required": true,
+      "sha256": "2fa8ce8fcca3039efaaa693147fb14c31c8c566d73aff23990bbf5ba4597cbb9",
+      "tokenEstimate": 663
+    },
+    {
+      "path": "docs/reference/product/GAME-FLOW.md",
+      "purpose": "End-to-end reference route and terminal-state evidence.",
+      "required": true,
+      "sha256": "8f48ef34b571ea63d77316f70671f12a49beb99b65adeee19a761c93c4efcbbd",
+      "tokenEstimate": 1388
+    },
+    {
+      "path": "docs/reference/UI-FLOW.md",
+      "purpose": "Selector, modal and result transition evidence.",
+      "required": true,
+      "sha256": "749b3fa8c0d36ceba880aba9b9fa5118ef644776d0c40ea089ea0084dfe60fc6",
+      "tokenEstimate": 329
+    },
+    {
+      "path": "docs/reference/retention/level-progression/BEHAVIOR.md",
+      "purpose": "Progression query/command facts Gearbox coordinates without owning.",
+      "required": true,
+      "sha256": "fd86874d9b746832bbd99c08351334cdb2c617f1c1970573947f648569bbbdb7",
+      "tokenEstimate": 637
+    }
+  ],
+  "generatedAt": "2026-07-17T08:51:17.504Z"
+}

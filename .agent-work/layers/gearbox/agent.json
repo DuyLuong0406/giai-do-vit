@@ -4,5 +4,6 @@
   "agentId": "gearbox-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": null
+  "lastHydratedTaskId": "stage1-freeze-gearbox-contract",
+  "lastHydratedAt": "2026-07-17T08:12:37.850Z"
 }

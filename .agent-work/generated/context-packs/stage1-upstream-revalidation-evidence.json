@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-upstream-revalidation-evidence",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Pinned corrective and downstream revalidation receipts that Stage 1 Gearbox and project owners must consume before Gate 1 closure.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 20000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+      "purpose": "Independent failure evidence that invalidated the historical neutral contract task.",
+      "required": true,
+      "sha256": "19dcae4dd5aeb53c482c2e45bc26e6ecc65fa6ca9fc0232ed27a803281892a90",
+      "tokenEstimate": 484
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json",
+      "purpose": "Corrected neutral invariant, regression evidence and output hashes.",
+      "required": true,
+      "sha256": "75076e74379becec65182f852cbc1f382dbb53a340d50381d31ee0492dccb194",
+      "tokenEstimate": 1914
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-revalidate-base-after-neutral-accounting-20260717.json",
+      "purpose": "Base owner alignment and revalidation evidence after the neutral correction.",
+      "required": true,
+      "sha256": "ec5378f8f19333af4695684544e6fde7f476fa6f6fb9710dd8098b528f2c97c0",
+      "tokenEstimate": 2136
+    },
+    {
+      "path": ".agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json",
+      "purpose": "Progression owner no-change revalidation evidence after the neutral correction.",
+      "required": true,
+      "sha256": "5820cfb8802090162b2127f5f3ab5013944e72506cc187dea0c219ecf8700d72",
+      "tokenEstimate": 2247
+    }
+  ],
+  "generatedAt": "2026-07-17T08:12:07.707Z"
+}

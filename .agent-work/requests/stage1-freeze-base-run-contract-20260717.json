@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-base-run-contract-20260717",
+  "sourceLayerId": "project",
+  "targetLayerId": "base-layer",
+  "originatingTaskId": "stage1-project-constraints-plan",
+  "title": "Freeze Base run boundary for Gate 1",
+  "requestedBehavior": "Reconcile Base-owned documents to the frozen two-field immutable run input; Base-derived display and layout; mulberry32-v1 deterministic random stream; factual passed or failed output; cancelled confirmed exit with no output; typed invalid and unexpected errors; and no normal gameplay timeout. Keep Base independently runnable without Gearbox retention storage or platform services.",
+  "requestedPaths": [
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/GD.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ACCEPTANCE.md"
+  ],
+  "acceptanceCriteria": [
+    "BL-CON-001 through BL-CON-003 define and verify the exact input and deterministic derivation boundary",
+    "BL-CON-004 through BL-CON-006 define factual pass fail and reference mechanic terminals",
+    "BL-CON-007 and BL-CON-008 distinguish modal resume from confirmed cancellation",
+    "BL-CON-009 defines typed errors and absence of normal timeout",
+    "BL-CON-010 proves Base runs without concrete Gearbox retention storage or platform"
+  ],
+  "evidencePaths": [
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/reference/REFERENCE-ANALYSIS.md"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-freeze-base-run-contract",
+  "receiptPath": ".agent-work/layers/base-layer/receipts/stage1-freeze-base-run-contract-20260717.json"
+}

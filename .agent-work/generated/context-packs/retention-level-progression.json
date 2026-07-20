@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "retention-level-progression",
+  "ownerLayerId": "retention-level-progression",
+  "purpose": "Complete pinned level-progression design, data, contract, fixtures, acceptance and presentation boundary for its stable owner.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 22000,
+  "dependsOn": [
+    "project-core",
+    "neutral-contracts"
+  ],
+  "entries": [
+    {
+      "path": "docs/retention/level-progression/GD.md",
+      "purpose": "Player purpose, rules, lifecycle and exclusions.",
+      "required": true,
+      "sha256": "dad5b0b10bc55d0b26e8b2121663dabee2b8bbf802f2615a12ecdae0d12a45b2",
+      "tokenEstimate": 1072
+    },
+    {
+      "path": "docs/retention/level-progression/BALANCING.md",
+      "purpose": "Fixed compatibility constants and explicit no-tuning decision.",
+      "required": true,
+      "sha256": "13479a622f241ff8eabd71df141b7cbd28af3c2cf97fd56252427999cbee9a89",
+      "tokenEstimate": 555
+    },
+    {
+      "path": "docs/retention/level-progression/DATA.md",
+      "purpose": "Private v1 state, slot and legacy bootstrap semantics.",
+      "required": true,
+      "sha256": "88f902d9a1a2cf922c1ff56332d547314afb7ab8c923f98626d919c19a524297",
+      "tokenEstimate": 1553
+    },
+    {
+      "path": "docs/retention/level-progression/CONTRACT.md",
+      "purpose": "Neutral query, command, save, dependency and retry interpretation.",
+      "required": true,
+      "sha256": "5009115beeae42e6c88e5eebf02425a8cbce7ee81c08cc31aab4ef7425817012",
+      "tokenEstimate": 1434
+    },
+    {
+      "path": "docs/retention/level-progression/MOCKS.md",
+      "purpose": "Versioned, legacy, storage, command and Lab fixtures.",
+      "required": true,
+      "sha256": "130e40ecdbda8ab3f00b044d3ca8009e1415133ce89d11844dc2d7fc3a21f0f9",
+      "tokenEstimate": 1459
+    },
+    {
+      "path": "docs/retention/level-progression/ACCEPTANCE.md",
+      "purpose": "RET-CON-001 acceptance matrix and planned executable evidence.",
+      "required": true,
+      "sha256": "865877e83d5c37509c6e3368fb18d875aa3b516f0b129499f64550d58b10bbd3",
+      "tokenEstimate": 1483
+    },
+    {
+      "path": "docs/retention/level-progression/UI-UX.md",
+      "purpose": "Typed visible-state boundary and future QC obligations.",
+      "required": true,
+      "sha256": "761fe759cd8b02ed2cd950b3490d61d9a51258614ee3a2194e227b386ef8b58b",
+      "tokenEstimate": 1068
+    },
+    {
+      "path": "docs/retention/level-progression/ELEMENTS.md",
+      "purpose": "Semantic element inventory and concrete presentation ownership.",
+      "required": true,
+      "sha256": "e6dc00da74a1412d59cbbcba7b88db5d20fdd723fcff4445e9a1c06077cb838c",
+      "tokenEstimate": 760
+    }
+  ],
+  "generatedAt": "2026-07-17T08:08:29.558Z"
+}

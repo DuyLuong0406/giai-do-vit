@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "level-progression-contract",
+  "ownerLayerId": "retention-level-progression",
+  "purpose": "Small pinned progression contract, persistence and acceptance pack for Gearbox and integration consumers.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 12000,
+  "dependsOn": [
+    "project-core",
+    "neutral-contracts"
+  ],
+  "entries": [
+    {
+      "path": "docs/retention/level-progression/CONTRACT.md",
+      "purpose": "Command, receipt, save and retry semantics consumed by Post.",
+      "required": true,
+      "sha256": "5009115beeae42e6c88e5eebf02425a8cbce7ee81c08cc31aab4ef7425817012",
+      "tokenEstimate": 1434
+    },
+    {
+      "path": "docs/retention/level-progression/DATA.md",
+      "purpose": "Private ownership and persistence boundary consumed by integration planning.",
+      "required": true,
+      "sha256": "88f902d9a1a2cf922c1ff56332d547314afb7ab8c923f98626d919c19a524297",
+      "tokenEstimate": 1553
+    },
+    {
+      "path": "docs/retention/level-progression/ACCEPTANCE.md",
+      "purpose": "Downstream acceptance IDs and edge-case evidence map.",
+      "required": true,
+      "sha256": "865877e83d5c37509c6e3368fb18d875aa3b516f0b129499f64550d58b10bbd3",
+      "tokenEstimate": 1483
+    }
+  ],
+  "generatedAt": "2026-07-17T08:08:29.457Z"
+}

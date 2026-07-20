@@ -1,13 +1,17 @@
-# Giải Đố Vít documentation
+# Giai Do Vit documentation
 
-Project-wide constraints live in `project`; raw evidence is normalized in `reference`; `reference/REFERENCE-ANALYSIS.md` is the dev/AI reading map; gameplay belongs to `base-layer`; orchestration belongs to `gearbox`; each retention feature owns a folder under `retention`.
+Gate 0 reference analysis was approved on 2026-07-17 and frozen at commit `9792254`. Stage 1 owner delivery, corrective and revalidation evidence is complete and ready for developer review. Gate 1 is not approved, the proposed negative legacy `C_Screw` policy still needs a developer decision, and Stage 2 remains unopened.
 
-Do not replace layer-owned documents with flattened root GD, DATA, TECH, UI/UX or acceptance files.
+Start with:
 
-AI work ownership, task history and deterministic context rehydration live under `.agent-work`. Read `docs/architecture/layer-agent-context-model.md`; validate the workspace before a stage and hydrate the selected task again after compaction, restart or handoff.
+1. [project/SCOPE.md](project/SCOPE.md) for fidelity, rights, platform and exclusions.
+2. [project/ARCHITECTURE.md](project/ARCHITECTURE.md) for the frozen run, Gearbox, persistence and platform boundaries.
+3. [project/ACCEPTANCE.md](project/ACCEPTANCE.md) for the cross-layer Gate 1 acceptance and exact request/task/corrective/revalidation ledger.
+4. [project/STAGE-1-PLAN.md](project/STAGE-1-PLAN.md) for the final ready-for-review guide and the Base -> Gearbox -> progression -> integration order.
+5. [reference/REFERENCE-ANALYSIS.md](reference/REFERENCE-ANALYSIS.md) for the supplied-evidence reading map.
 
-Project-wide quality rules and the default 20% presentation freedom live in `project/QUALITY-POLICY.md`. Independent Target Output Packs, Resource Reports, Chrome captures, comparisons and QC findings live under `quality`; producers cannot self-approve player-visible tasks.
+Layer-owned details remain under `base-layer`, `gearbox`, `contracts` and `retention/level-progression`; project docs index but do not replace them. AI task ownership and deterministic hydration live under `.agent-work`. Independent player-visible targets, resource reports, Chrome captures and findings live under `quality`; producers cannot self-approve.
 
-Reusable lessons from this delivery live in the mandatory `project/FRAMEWORK-IMPROVEMENTS.yaml`. The project-agent updates it at project start, every gate and material corrective finding, then records framework dispositions and the action checklist before final handoff.
+The preserved Stage 1 correction is [S1-NC-RUN-004-REMOVED-ACCOUNTING](../.agent-work/failures/stage1-neutral-run-output-removed-accounting.md): canonical terminal facts require `removedScrewCount >= completedTargetBoxCount * 3 + temporaryTrayCommittedCount`. The invalidated neutral history, corrective receipt and downstream revalidations are indexed in [project/ACCEPTANCE.md](project/ACCEPTANCE.md).
 
-This repository is an independent game outside `cocos-framework`. Read `project/FRAMEWORK-BOUNDARY.md`: use only the pinned local snapshot, and never modify the framework without explicit developer approval followed by a separate framework branch, push and merge request into `main`.
+Reusable project-to-framework lessons live in `project/FRAMEWORK-IMPROVEMENTS.yaml`. This game is an independent repository using only its pinned local framework snapshot; see [project/FRAMEWORK-BOUNDARY.md](project/FRAMEWORK-BOUNDARY.md).

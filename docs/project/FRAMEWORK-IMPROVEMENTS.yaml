@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-17T06:36:41.137Z"
+  lastUpdatedAt: "2026-07-17T08:32:20.947Z"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -72,6 +72,26 @@ checkpoints:
       open Stage 1. Project-owned scope, architecture, acceptance and retention
       specifications still require their owning tasks, and no framework mutation
       or framework-change request is authorized.
+  - id: gate-1
+    kind: gate
+    stageOrGate: Gate 1 contract freeze ready for developer review
+    taskId: stage1-project-constraints-plan
+    reviewedAt: "2026-07-17T08:32:20.947Z"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+    rationale: >-
+      An independent contract-coherence audit found that the first completed
+      neutral RunOutput validator accepted an impossible terminal payload whose
+      removed count was lower than the screws already committed to completed
+      boxes plus the temporary tray. The workspace preserved the historical
+      task as invalidated, completed a neutral corrective with an exact
+      regression, revalidated Base and progression evidence, and hydrated the
+      late Gearbox owner against the corrected chain. Focused tests now reject
+      the payload with `removed-accounting`. This checkpoint records the
+      reusable corrective/revalidation practice; it makes Stage 1 ready for
+      developer review but does not approve Gate 1, approve the pending negative
+      legacy-value policy, open Stage 2 or authorize framework mutation.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -295,6 +315,57 @@ entries:
       - Completion Review Guide generation
       - Generated-game repository isolation
       - Agent workspace validation
+    candidateFrameworkPaths:
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - tools/agent-workspace.mjs
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-PROC-003
+    category: keep-good
+    title: Contract-coherence audit and corrective revalidation stopped an invalid terminal invariant at Gate 1
+    observation: >-
+      After the original neutral Stage 1 task completed, an independent
+      read-only coherence audit reproduced a terminal failure payload with
+      `removedScrewCount: 5`, three completed boxes and five committed tray
+      screws that the validator incorrectly accepted. The workspace invalidated
+      the historical neutral task instead of rewriting it, created corrective
+      task `stage1-correct-neutral-output-accounting`, added the lower bound
+      `removedScrewCount >= completedTargetBoxCount * 3 +
+      temporaryTrayCommittedCount` and an exact regression, then completed
+      targeted Base and progression revalidations. Gearbox hydrated the entire
+      corrected evidence chain and specified zero downstream effects for that
+      invalid envelope. The focused test runner reports 11 passing tests and the
+      historical payload now fails with invariant `removed-accounting`.
+    evidencePaths:
+      - .agent-work/failures/stage1-neutral-run-output-removed-accounting.md
+      - .agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json
+      - .agent-work/layers/base-layer/receipts/stage1-revalidate-base-after-neutral-accounting-20260717.json
+      - .agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json
+      - .agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json
+      - test/contracts/stage1-contracts.test.ts
+    stageObserved: Stage 1 contract freeze
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve a read-only cross-owner coherence audit before every contract
+      gate. When a completed upstream contract fails, keep its history,
+      invalidate it, add an exact executable regression in the corrective task,
+      revalidate only downstream owners that consumed the changed fact, and
+      require later owners to hydrate the corrective receipts before work.
+      Report the original failure, corrected invariant and remaining developer
+      decisions in the gate Review Guide.
+    affectedFrameworkAreas:
+      - Stage-gate contract review
+      - Corrective task and downstream revalidation workflow
+      - Context-pack dependency and hydration guidance
+      - Completion Review Guide evidence
     candidateFrameworkPaths:
       - .agents/skills/develop-game-in-stages/SKILL.md
       - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md

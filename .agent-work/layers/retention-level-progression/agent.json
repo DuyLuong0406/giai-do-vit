@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "layerId": "retention-level-progression",
+  "agentId": "retention-level-progression-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": "stage1-revalidate-progression-after-neutral-accounting",
+  "lastHydratedAt": "2026-07-17T08:04:00.311Z"
+}

@@ -74,6 +74,17 @@
       ]
     },
     {
+      "id": "retention-level-progression",
+      "kind": "retention-feature",
+      "writerAgentId": "retention-level-progression-agent",
+      "agentDirectory": ".agent-work/layers/retention-level-progression",
+      "writeScopes": [
+        "assets/app/retention/level-progression",
+        "docs/retention/level-progression",
+        "test/retention/level-progression"
+      ]
+    },
+    {
       "id": "integration",
       "kind": "integration",
       "writerAgentId": "integration-agent",

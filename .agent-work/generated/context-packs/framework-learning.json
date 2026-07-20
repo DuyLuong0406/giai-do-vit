@@ -14,8 +14,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Canonical project learning ledger and final framework disposition checklist.",
       "required": true,
-      "sha256": "1dca00f0b978c3f3a0b1b1e7b8f6ca9b85a374f28450e167651a41a8d8a071bb",
-      "tokenEstimate": 3782
+      "sha256": "90e33fda6f1f90576d20dbefb5dd2d79ce571efb5e3d2164455ee2315ecd3cb7",
+      "tokenEstimate": 4778
     },
     {
       "path": ".agents/skills/develop-game-in-stages/references/project-framework-learning.md",
@@ -25,5 +25,5 @@
       "tokenEstimate": 839
     }
   ],
-  "generatedAt": "2026-07-17T06:40:16.967Z"
+  "generatedAt": "2026-07-17T08:51:16.701Z"
 }

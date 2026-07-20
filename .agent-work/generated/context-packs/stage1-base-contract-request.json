@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-base-contract-request",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Atomic Gate 1 request and reference mechanic evidence required to freeze the Base Layer run boundary.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 18000,
+  "dependsOn": [
+    "project-core",
+    "reference",
+    "neutral-contracts"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/requests/stage1-freeze-base-run-contract-20260717.json",
+      "purpose": "Routed Base-owned behavior and acceptance request.",
+      "required": true,
+      "sha256": "55d4b62cdbf5bf5ffc3056a435cf9e432e35ee5eeab4bda1636b6826d82c57cf",
+      "tokenEstimate": 415
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Gate 1 decisions and ordered delivery plan.",
+      "required": true,
+      "sha256": "1abf0a4a97e509f4ac9600a7871dc53c4557b1df8a0d4bcc54d70c8b96190bb8",
+      "tokenEstimate": 2471
+    },
+    {
+      "path": "docs/reference/base-layer/BEHAVIOR.md",
+      "purpose": "Observed and inferred Base behavior.",
+      "required": true,
+      "sha256": "b24b2c5944815e8d6cde646af656b5fa9c3d173e9a248d91929c5c7edee54309",
+      "tokenEstimate": 695
+    },
+    {
+      "path": "docs/reference/base-layer/MECHANICS.md",
+      "purpose": "Reference mechanic algorithms and constrained edges.",
+      "required": true,
+      "sha256": "035df2e9017ad119e23efa087802eb4e4e17cef5f0f71181458d5223d7de5aa5",
+      "tokenEstimate": 2769
+    },
+    {
+      "path": "docs/reference/base-layer/BALANCING.md",
+      "purpose": "Reference constants, layout mapping and timing values.",
+      "required": true,
+      "sha256": "53e3f6f581755edbded0bd81bab31ebe1c3619e71c59e6aae358f54f3fe2fc77",
+      "tokenEstimate": 1304
+    },
+    {
+      "path": "docs/reference/base-layer/USER-FLOW.md",
+      "purpose": "Base-owned input, failure, completion and exit flow.",
+      "required": true,
+      "sha256": "fec79f8ca0b0fad634c242c237371053dbff4b193747152db721e901843cee7c",
+      "tokenEstimate": 716
+    },
+    {
+      "path": "docs/reference/GAMEPLAY.md",
+      "purpose": "Reference gameplay summary and provenance links.",
+      "required": true,
+      "sha256": "3a0d013aba6a0f516a03d88dabbc5b38188f38bd542494426b30c8f4e55ebdc0",
+      "tokenEstimate": 336
+    }
+  ],
+  "generatedAt": "2026-07-17T08:51:17.322Z"
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-correct-neutral-output-accounting",
+  "layerId": "neutral-contracts",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Correct neutral RunOutput removed-screw accounting",
+  "acceptanceIds": [
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-PROG-001",
+    "NC-PROG-002",
+    "NC-PROG-003",
+    "NC-PROG-004"
+  ],
+  "plannedWritePaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-progression.ts",
+    "assets/app/contracts/first-clear-handoff.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "contextPackIds": [
+    "stage1-neutral-contract-request",
+    "neutral-contracts",
+    "corrective-stage1-correct-neutral-output-accounting"
+  ],
+  "tokenBudget": 30000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-freeze-neutral-contracts"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage1-freeze-neutral-contracts",
+  "failureEvidencePath": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+  "completionEvidencePaths": [
+    "assets/app/contracts/base-run.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts",
+    ".agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json"
+  ]
+}

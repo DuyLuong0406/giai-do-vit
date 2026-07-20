@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-gate1-owner-evidence",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Pinned Stage 1 owner requests, task lifecycles, receipts, executable contract evidence and project drafts required for project-agent Gate 1 finalization.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 40000,
+  "dependsOn": [
+    "stage1-upstream-revalidation-evidence"
+  ],
+  "entries": [
+    {
+      "path": "package.json",
+      "purpose": "Actual supported project scripts; prevents documenting a nonexistent npm test command.",
+      "required": true,
+      "sha256": "4c19fdf0bd3ffbe280faf92f8a82a4c8aa9ff2996739e428592a348f380bafc6",
+      "tokenEstimate": 317
+    },
+    {
+      "path": "docs/README.md",
+      "purpose": "Current layered documentation reading map.",
+      "required": true,
+      "sha256": "94b1a9768cdad8d3cb215236bf087afc4c4d3b949fb558f0fa69aface955683e",
+      "tokenEstimate": 496
+    },
+    {
+      "path": "docs/project/KPI.md",
+      "purpose": "Stage 1 measurable outcomes and non-goals.",
+      "required": true,
+      "sha256": "e00284cd10e7bf6307e469cdec66ccb341d23b2478a813add3b7e8733e5de917",
+      "tokenEstimate": 398
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Project-owned Gate 1 decisions, verification and Review Guide draft.",
+      "required": true,
+      "sha256": "1abf0a4a97e509f4ac9600a7871dc53c4557b1df8a0d4bcc54d70c8b96190bb8",
+      "tokenEstimate": 2471
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
+      "required": true,
+      "sha256": "90e33fda6f1f90576d20dbefb5dd2d79ce571efb5e3d2164455ee2315ecd3cb7",
+      "tokenEstimate": 4778
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "purpose": "Executable neutral contract evidence including the corrected removed-accounting regression.",
+      "required": true,
+      "sha256": "b80486311674f341e726fedd16ef15dcb253835421e9706bf942f4324df3f1d4",
+      "tokenEstimate": 3353
+    },
+    {
+      "path": ".agent-work/requests/stage1-freeze-neutral-contracts-20260717.json",
+      "purpose": "Completed neutral-contract request lifecycle.",
+      "required": true,
+      "sha256": "0f84065e4d744781ee265c2cd56aa5389f3358b8a3094da7b530e346e6c54a4d",
+      "tokenEstimate": 499
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/tasks/stage1-freeze-neutral-contracts.json",
+      "purpose": "Preserved invalidated historical neutral task.",
+      "required": true,
+      "sha256": "e161207968a1ac0450ab58ac87e2e2da9cbf746efdd97df434dd65b782574fdf",
+      "tokenEstimate": 437
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-neutral-contracts-20260717.json",
+      "purpose": "Historical neutral delivery receipt retained for audit continuity.",
+      "required": true,
+      "sha256": "f9e379e5296f578013ecba23ce54cce4b08bfe7eee241bccdbcbfb950ade5a9f",
+      "tokenEstimate": 2081
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/tasks/stage1-correct-neutral-output-accounting.json",
+      "purpose": "Completed corrective task lifecycle.",
+      "required": true,
+      "sha256": "93505861314ee11ad6de0b1b757807e737e3d34fbe2f9342ece93763470747f1",
+      "tokenEstimate": 369
+    },
+    {
+      "path": ".agent-work/requests/stage1-freeze-base-run-contract-20260717.json",
+      "purpose": "Completed Base contract request lifecycle.",
+      "required": true,
+      "sha256": "55d4b62cdbf5bf5ffc3056a435cf9e432e35ee5eeab4bda1636b6826d82c57cf",
+      "tokenEstimate": 415
+    },
+    {
+      "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-base-run-contract.json",
+      "purpose": "Original Base delivery lifecycle after resolved revalidation.",
+      "required": true,
+      "sha256": "b620939cfc0b8408b0ee817b0af40a1f4bbbdc3ebaf42f99f259b255d6394ed7",
+      "tokenEstimate": 303
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-base-run-contract-20260717.json",
+      "purpose": "Original Base delivery receipt.",
+      "required": true,
+      "sha256": "71587b26edaf3882ed343e3c89e23759a5a7592095a37add52df73539e510cbc",
+      "tokenEstimate": 2494
+    },
+    {
+      "path": ".agent-work/layers/base-layer/tasks/stage1-revalidate-base-after-neutral-accounting.json",
+      "purpose": "Completed Base revalidation lifecycle.",
+      "required": true,
+      "sha256": "7d9fa1c543278f46c2f5d1b3936a61a2d88470df4f9ff9525bf404f7ab67ea3e",
+      "tokenEstimate": 327
+    },
+    {
+      "path": ".agent-work/requests/stage1-freeze-level-progression-contract-20260717.json",
+      "purpose": "Completed progression contract request lifecycle.",
+      "required": true,
+      "sha256": "1b3bb0a3e48051d93ae4c873efffdd6161d9cdbc1e9e380428617c17a02593dd",
+      "tokenEstimate": 614
+    },
+    {
+      "path": ".agent-work/layers/retention-level-progression/tasks/stage1-freeze-level-progression-contract.json",
+      "purpose": "Original progression delivery lifecycle after resolved revalidation.",
+      "required": true,
+      "sha256": "696e8746fcd069fca5dd80623c85437306db91ff4a4a35b00c4b9f214b358acd",
+      "tokenEstimate": 411
+    },
+    {
+      "path": ".agent-work/layers/retention-level-progression/receipts/stage1-freeze-level-progression-contract-20260717.json",
+      "purpose": "Original progression delivery receipt.",
+      "required": true,
+      "sha256": "1b5c59e50a730715461284cd267e931e8f41ac593500c07df35ffdf590b51f75",
+      "tokenEstimate": 2602
+    },
+    {
+      "path": ".agent-work/layers/retention-level-progression/tasks/stage1-revalidate-progression-after-neutral-accounting.json",
+      "purpose": "Completed progression revalidation lifecycle.",
+      "required": true,
+      "sha256": "e63fc430ad63db579f465b26792897f4ec05a2a73111d08684ecbd00a7d23c4a",
+      "tokenEstimate": 366
+    },
+    {
+      "path": ".agent-work/requests/stage1-freeze-gearbox-contract-20260717.json",
+      "purpose": "Completed Gearbox request and receipt linkage.",
+      "required": true,
+      "sha256": "0fcc704eb90d9cc6298551f9c23a09092c8992903425c2a607b71e11ec7784cb",
+      "tokenEstimate": 470
+    },
+    {
+      "path": ".agent-work/layers/gearbox/tasks/stage1-freeze-gearbox-contract.json",
+      "purpose": "Completed Gearbox delivery lifecycle.",
+      "required": true,
+      "sha256": "5c412b15e4bba6aa20470a3746ea24d49c38d48d03958b7697924552cb845347",
+      "tokenEstimate": 370
+    },
+    {
+      "path": ".agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json",
+      "purpose": "Gearbox owner decisions, hashes, verification and Review Guide.",
+      "required": true,
+      "sha256": "8cd78796de5ad9c6924e988de43dd1ee0042b625def4a8738a93c236f7b99e3a",
+      "tokenEstimate": 3899
+    }
+  ],
+  "generatedAt": "2026-07-17T08:51:17.402Z"
+}

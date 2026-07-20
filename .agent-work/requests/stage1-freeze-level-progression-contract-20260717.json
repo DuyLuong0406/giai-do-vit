@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-level-progression-contract-20260717",
+  "sourceLayerId": "project",
+  "targetLayerId": "retention-level-progression",
+  "originatingTaskId": "stage1-project-constraints-plan",
+  "title": "Define level-progression persistence and capability acceptance",
+  "requestedBehavior": "Define Stage 1 documents for the dedicated independently testable level-progression feature. It owns save slot giai-do-vit.level-progression schema v1; a one-time C_Screw importer that applies parseInt(value) or zero semantics before validation; preserves numeric-prefix and non-negative index51; reports negative parsed state and falls back to zero; exposes highest-unlocked query; and specifies idempotent recordPassedLevel(runId levelIndex) receipts without implementing the feature yet.",
+  "requestedPaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md"
+  ],
+  "acceptanceCriteria": [
+    "RET-CON-001 owns versioned private state and a validated stable slot identifier",
+    "Importer runs only when no valid v1 slot exists and never rereads C_Screw after successful persistence",
+    "Importer preserves missing invalid to zero and numeric-prefix parse semantics",
+    "Importer preserves every non-negative value including index51 without an upper clamp",
+    "Negative parsed legacy state emits an issue and deliberately falls back to zero",
+    "recordPassedLevel is idempotent for duplicate runId and rejects conflicting reuse",
+    "Replay succeeds without advancement while frontier pass advances to at least levelIndex plus one",
+    "Documents prove the feature is independently testable with mock storage and no concrete Base"
+  ],
+  "evidencePaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/reference/REFERENCE-ANALYSIS.md"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-freeze-level-progression-contract",
+  "receiptPath": ".agent-work/layers/retention-level-progression/receipts/stage1-freeze-level-progression-contract-20260717.json"
+}
