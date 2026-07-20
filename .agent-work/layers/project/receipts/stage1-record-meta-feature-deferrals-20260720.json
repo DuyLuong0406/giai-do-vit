@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-meta-feature-deferrals-20260720-receipt",
+  "targetTaskId": "stage1-record-meta-feature-deferrals",
+  "requestId": "stage1-meta-feature-deferrals-20260720",
+  "producedAt": "2026-07-20T16:12:09.271+07:00",
+  "updatedAt": "2026-07-20T16:28:27.705+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "FIX_READY",
+  "acceptanceIds": [
+    "PRJ-S1-META-DECISION-001",
+    "PRJ-S1-META-DEFER-001",
+    "PRJ-S1-NEGATIVE-LEGACY-DEFER-001",
+    "PRJ-FL-S1-META-001"
+  ],
+  "correctiveAudit": {
+    "finding": "P2 current-authority catalog metadata drift in SCOPE.md and ACCEPTANCE.md.",
+    "resolution": "Replaced both current catalog-version occurrences with 1.0.1-gate0-approved and updated the current semantic assertion count from 1,518 to 1,521.",
+    "catalogValidator": "valid=true; configVersion=1.0.1-gate0-approved; status=replacement-gate-0-approved; levels=10; phases=13; seededPhaseInventoryChecks=39; semanticAssertions=1521.",
+    "historicalLedgerPreserved": true,
+    "historicalLedgerSha256": "65a02605dae811cd7a27705f4eb2333177108a96bc970a33ab2b7346bdc2617f",
+    "historicalAssertionEvidenceRetained": "FW-PROC-004 still factually records the earlier 1,518-assertion audit.",
+    "foreignPathsEdited": false
+  },
+  "decision": {
+    "gate1CandidateScope": "Exact catalog 0..9 plus Base, Neutral, two-phase Gearbox and finite level-progression contracts only.",
+    "publicProgressionView": {
+      "highestPlayableUnlockedLevelIndex": "0..9",
+      "campaignStatus": "in-progress | catalog-completed",
+      "rawProgressionCursor": "private version-1 persisted compatibility state"
+    },
+    "safeHighCursorPolicy": "Preserve raw 10, 12, 16 and 51; publicly project playable index 9 plus catalog-completed without rewrite.",
+    "saveSlotVersion": 1,
+    "version2Declared": false,
+    "legacyParsing": "Preserve no-radix parseInt(value) || 0 for missing, empty, nonnumeric, zero and every nonnegative safe parsed result.",
+    "unsafeLegacyResult": "legacy-policy-deferred",
+    "unsafeLegacyZeroEffects": [
+      "no owner-state install",
+      "no version-1 slot write",
+      "no raw-key write",
+      "no raw-key delete or mutation",
+      "no ready capability",
+      "no product mapping"
+    ],
+    "deferredConcerns": [
+      "economy/+50/wallet/coin balance",
+      "energy/lives",
+      "shop/purchases",
+      "hard-level badge",
+      "Epic!/emoji/rays result presentation",
+      "map nodes/locks/PLAY",
+      "first-clear handoff"
+    ],
+    "futureOwnersAndOpeningConditionsRecorded": true,
+    "firstClearHandoff": "Dormant provenance; not injected, resolved or called by the baseline.",
+    "placeholderBehaviorCreated": false
+  },
+  "frameworkLearning": {
+    "checkpointId": "stage1-meta-feature-deferrals-20260720",
+    "outcome": "entries-recorded",
+    "entryIds": [
+      "FW-CAP-003",
+      "FW-PROC-005"
+    ],
+    "historicalCheckpointsPreserved": true,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false
+  },
+  "changedPaths": [
+    "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-meta-feature-deferrals-20260720.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+      "bytes": 5974,
+      "sha256": "1e396902806b83e2f8766e17ada4f1b36faef18b11b6e5ce3a5f8a401910a10d"
+    },
+    {
+      "path": "docs/project/SCOPE.md",
+      "bytes": 9006,
+      "sha256": "dfc91ff834568d742ce8dc859c1c79f7eb51fb3405b505c37124c7847f6eb201"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "bytes": 11331,
+      "sha256": "b998e56a694ef9553223d7f4bf2179ba5d6ddbed5782174af5b44ac43c5d6cc5"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 12613,
+      "sha256": "03f7424897e75377a0ed45a3127183d9fa79e7bde9e6f8dcbf9951cdc9e8f435"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "bytes": 10622,
+      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 4006,
+      "sha256": "38bca12e9f7fe1d1937156c721b7a97c6894c5728be29c73787480a77f8b4e85"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 36919,
+      "sha256": "65a02605dae811cd7a27705f4eb2333177108a96bc970a33ab2b7346bdc2617f"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": ".agent-work/requests/stage1-meta-feature-deferrals-20260720.json",
+      "bytes": 2279,
+      "sha256": "efe7d03c471fda1811cc314e22a365418ba434e2f4825260b2900d4e1205f0dc"
+    },
+    {
+      "path": ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
+      "bytes": 4404,
+      "sha256": "45a2b5cec3f8105beb197aec6ca02b6548350326ebf6eec7a7b8bcd2446e66c7"
+    },
+    {
+      "path": "docs/retention/level-progression/ACCEPTANCE.md",
+      "bytes": 5853,
+      "sha256": "f572dd2dc1475d6570008c0fb01dd2d9a147018eb7b1f2f78ccf64a67af6fca2"
+    },
+    {
+      "path": "test/retention/level-progression/stage1/finite-progression-contract.test.ts",
+      "bytes": 22056,
+      "sha256": "2cddf32002e25b016912b8a40b287c1d77e7adbd2490450d163b3ad7c24a4351"
+    },
+    {
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "bytes": 28185,
+      "sha256": "49e2a3c808cba96996a8814a84b73c5ebadc26ffb17a6a68430243ec4f6700d3"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "bytes": 40004,
+      "sha256": "f175cda6ea15612de8d391b82ef7b8b3ad925e6402ef53ed5fcd56df8445ea23"
+    }
+  ],
+  "hashRefresh": {
+    "refreshedAt": "2026-07-20T16:28:27.705+07:00",
+    "allOutputHashesRecomputed": true,
+    "outputCount": 7,
+    "allEvidenceHashesRecomputed": true,
+    "evidenceCount": 6
+  },
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-record-meta-feature-deferrals --json",
+    "tokenEstimate": 25598,
+    "tokenBudget": 50000,
+    "readOrderCount": 13,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage1-meta-feature-defer-request"
+    ],
+    "workspaceValidationBeforeEdits": {
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "activeTasks": 1,
+      "frameworkRequests": 0
+    }
+  },
+  "verification": [
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\retention\\level-progression\\stage1\\finite-progression-contract.test.ts",
+      "exitCode": 0,
+      "result": "13 passed; 0 failed."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\gearbox\\stage1\\finite-contract-traces.test.ts",
+      "exitCode": 0,
+      "result": "10 passed; 0 failed."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "20 passed; 0 failed."
+    },
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-meta-feature-deferrals-20260720",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=9; entries=10; actions=0; pendingEntries=10."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "PowerShell local Markdown link audit over six project documents",
+      "exitCode": 0,
+      "result": "36 links checked; missing=0."
+    },
+    {
+      "command": "PowerShell meta-decision coherence audit",
+      "exitCode": 0,
+      "result": "All 13 finite-scope, legacy, deferral, learning and gate-boundary checks passed."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=21, all context-entry-active-output repin notices for this active project task; activeTasks=1; frameworkRequests=0."
+    },
+    {
+      "command": "git diff --check -- docs/project .agent-work/layers/project",
+      "exitCode": 0,
+      "result": "No whitespace errors; Git emitted informational LF-to-CRLF notices only."
+    },
+    {
+      "command": "node .agent-work\\layers\\base-layer\\scratch\\validate-level-catalog.mjs",
+      "exitCode": 0,
+      "result": "valid=true; AJV draft 2020-12 PASS; configVersion=1.0.1-gate0-approved; levels=10; phases=13; seededPhaseInventoryChecks=39; semanticAssertions=1521."
+    },
+    {
+      "command": "PowerShell current-authority catalog metadata and historical-ledger preservation audit",
+      "exitCode": 0,
+      "result": "SCOPE/ACCEPTANCE use only 1.0.1-gate0-approved; ACCEPTANCE reports 1,521; historical ledger SHA-256 remains unchanged and retains factual 1,518 evidence."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/project/REVIEW-GUIDE.md",
+    "objective": "Verify finite contract-only Gate 1 scope, explicit meta-feature deferrals and fail-closed unsafe legacy policy.",
+    "expectedEndState": "Public progression remains within 0..9, deferred behavior stays inactive, and Gate 1/Stage 2/runtime remain closed.",
+    "stageCommit": "pending until orchestrator commit",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "boundaries": {
+    "gate1": "closed",
+    "stage2": "closed",
+    "runtimeImplementation": "closed",
+    "cocosScene": "closed",
+    "qualityControl": "closed",
+    "frameworkMutationAuthorized": false,
+    "frameworkMutationPerformed": false,
+    "frameworkChangeRequestCreated": false
+  },
+  "taskLifecycle": {
+    "completedByWorker": false,
+    "taskManifestEdited": false,
+    "requestLifecycleEdited": false,
+    "lifecycleCompletionRun": false,
+    "contextPacksRepinned": false,
+    "staged": false,
+    "commitCreated": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "frameworkRepositoryEdited": false,
+    "gameKitEdited": false,
+    "foreignLayerEdited": false
+  },
+  "orchestratorNext": [
+    "Audit the seven project outputs, checkpoint stage1-meta-feature-deferrals-20260720 and entries FW-CAP-003/FW-PROC-005.",
+    "Route this receipt to the blocked progression owner and repin affected context packs after acceptance.",
+    "Complete lifecycle and commit only after independent audit; do not infer Gate 1, Stage 2, runtime, QC or framework-change approval."
+  ]
+}

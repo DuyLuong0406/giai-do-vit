@@ -25,8 +25,14 @@ any Cocos gameplay implementation. The expected end state is:
 - the smallest neutral cross-layer input/output capabilities required;
 - exactly two Gearbox phases selecting only unlocked, catalog-backed levels;
 - progression constrained to the finite ten-level catalog;
-- explicit owner/defer decisions for economy, energy and shop targets;
+- explicit defer/future-owner decisions for target-visible meta-features and
+  unsafe legacy values;
 - independent executable contract evidence and a developer-approved Gate 1.
+
+The current Gate 1 candidate scope is contract-only: exact catalog `0..9` plus
+Base, Neutral, Gearbox and `level-progression`. The project decision in
+[`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md)
+does not approve any runtime, Cocos scene or deferred feature.
 
 ## Mandatory owner order
 
@@ -96,9 +102,17 @@ Required work:
 
 - reconcile versioned state and legacy migration with a catalog containing only
   indices `0..9`;
-- define query results for map/selector availability without creating missing
-  levels;
+- expose only finite `highestPlayableUnlockedLevelIndex: 0..9` plus
+  `campaignStatus`; keep raw `progressionCursor` private;
+- preserve safe raw cursors such as `10`, `12`, `16` and `51` while projecting
+  public index `9` plus catalog completion;
 - specify first-clear, replay, final-level and high-frontier behavior;
+- keep save slot version `1`; no runtime/persisted v1 release exists from which
+  to invent a version-2 migration;
+- preserve no-radix `parseInt(value) || 0` safe compatibility and return typed
+  `legacy-policy-deferred` with zero state/storage/capability effects for
+  negative, unsafe or non-finite truthy parsed values;
+- keep `first-clear-handoff.ts` dormant and neither inject nor call it;
 - own only progression state; do not embed geometry, wallet, energy or shop
   state;
 - update independent tests and presentation mock states for ten levels.
@@ -111,22 +125,26 @@ current receipt.
 Stable owner: `project-agent` for scope decision only, followed by one stable
 writer per approved feature.
 
-For each target-visible concern, record either a separately approved Stage 1
-feature task or explicit deferral. Replacement Gate 0 approval made none of
-these decisions:
+The project-owned decision is now explicit deferral. Each concern retains a
+future owner and fidelity obligation, but none becomes an active Stage 1
+feature task:
 
-| Concern | Required owner if opened | Current state |
+| Concern | Future owner if opened | Recorded state |
 | --- | --- | --- |
-| `+50` reward, wallet and coin balance | Economy retention owner plus Gearbox Post contract | Decision-pending / not authorized |
-| Energy/lives display and mutation | Energy retention owner | Decision-pending / not authorized |
-| Shop and purchase state | Shop retention owner | Decision-pending / not authorized |
-| `Epic!`/emoji/rays result mechanics | Gearbox presentation owner | Decision-pending / not authorized |
-| Map nodes, locks, `PLAY` and hard badge | Progression plus Preparation/presentation | Decision-pending / not authorized |
-| Negative legacy `C_Screw` policy | Project decision then progression/persistence owner | Decision-pending / no normalization or migration policy authorized |
+| `+50` reward, wallet and coin balance | Economy retention owner plus Gearbox Post | Deferred; no reward/economy behavior |
+| Energy/lives display and mutation | Energy retention owner | Deferred; no consume/recovery behavior |
+| Shop and purchase state | Shop retention owner | Deferred; no catalog/purchase behavior |
+| `Epic!`/emoji/rays result mechanics | Gearbox Post presentation owner | Deferred; no result behavior |
+| Map nodes, locks and `PLAY` | Progression query, Preparation and map presentation | Deferred; no map/navigation behavior |
+| Hard badge | Authored progression metadata plus presentation | Deferred; no inferred difficulty behavior |
+| First-clear handoff | Neutral, progression and Gearbox integration owners | Dormant provenance; not injected/called |
+| Unsafe legacy `C_Screw` product mapping | Future project decision plus progression/persistence owner | Deferred fail-closed; no normalization/write/delete/ready capability |
 
 A screenshot is not a feature contract. No owner may infer grant amount,
 spending rules, recovery timers, price catalog or persistence behavior without
-approved evidence.
+approved evidence. Opening conditions are defined in the meta-decision document
+and require an owned contract plus player-visible resource/QC preflight where
+applicable.
 
 ## Stage 1 task controls
 
@@ -150,8 +168,13 @@ With replacement Gate 0 approval recorded, the orchestrator must:
 - Missing/unconfigured selections fail before Base interaction.
 - No modulo, generated/default level or external/runtime docs dependency exists.
 - Deterministic config resolution and factual result boundaries are executable.
-- Progression/map behavior is finite and catalog-aware.
-- Economy/energy/shop are either independently specified or explicitly deferred.
+- Progression public view is finite/catalog-aware while its version-1 raw cursor
+  remains private compatibility state.
+- Final first clear creates catalog completion, never a playable index `10`.
+- Unsafe legacy input fails closed with zero state, storage or capability side
+  effects; safe nonnegative raw values remain preserved.
+- Economy, energy, shop, badges, result/map presentation and first-clear
+  handoff remain explicitly deferred with no placeholder behavior.
 - Base remains executable without Gearbox or retention.
 - Every retention feature remains executable with a mock Base capability.
 - Gearbox has exactly Preparation and Post.
@@ -166,15 +189,21 @@ Run from the game Git root, never from an adjacent framework checkout:
 
 ```powershell
 node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
+node tools\run-typescript.mjs --test test\retention\level-progression\stage1\finite-progression-contract.test.ts
+node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
+node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
 node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
 node tools\agent-workspace.mjs validate --project . --full --json
+node tools\project-framework-learning.mjs validate --project . --checkpoint stage1-meta-feature-deferrals-20260720
 node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrective-20260720
 node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrective-approved-20260720
 ```
 
-Owner-specific Stage 1 tests and `npm.cmd run example` must be added to Gate 1
-evidence after the contracts are frozen. The current historical 11-test runner
-does not by itself validate the replacement config/output contract.
+Expected focused results are the current finite progression, finite Gearbox and
+Neutral contract suites passing with no failure; layered docs and both learning
+checkpoints pass; full workspace is valid with only active-output repin warnings
+while this task remains active. Owner-specific final tests, `npm.cmd run example`
+and independent coherence audit still belong to complete Gate 1 evidence.
 
 ## Next unopened gate
 

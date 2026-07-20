@@ -21,9 +21,9 @@
       "path": "docs/project/ACCEPTANCE.md",
       "purpose": "Cross-layer acceptance IDs checked by QC.",
       "required": true,
-      "sha256": "b1b6816ea83a24130bf592b216376af21369c0035d1a2b30e3b92038a535de11",
-      "tokenEstimate": 2462
+      "sha256": "03f7424897e75377a0ed45a3127183d9fa79e7bde9e6f8dcbf9951cdc9e8f435",
+      "tokenEstimate": 3154
     }
   ],
-  "generatedAt": "2026-07-20T08:53:03.629Z"
+  "generatedAt": "2026-07-20T09:42:02.398Z"
 }

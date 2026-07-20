@@ -22,8 +22,8 @@
       "path": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
       "purpose": "Why the historical unbounded Gearbox contract was invalidated.",
       "required": true,
-      "sha256": "1c9beded2080278db01e50f4b86d54b6daa952e1111f18fdee3f782263e2fa2c",
-      "tokenEstimate": 834
+      "sha256": "c8f29636a5f03d4037105365c1726396bcbcd5c42891ad058f5a8eb70a8aa600",
+      "tokenEstimate": 833
     },
     {
       "path": ".agent-work/layers/gearbox/tasks/stage1-replace-finite-catalog-gearbox-contract.json",
@@ -36,8 +36,8 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Current project-owned Stage 1 work order and closed later gates.",
       "required": true,
-      "sha256": "f0fdb8466d0cc1fb97d6629d913f3f1309b0c69eb44f1a3c3b2218b02ee21152",
-      "tokenEstimate": 2114
+      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294",
+      "tokenEstimate": 2656
     },
     {
       "path": "assets/app/contracts/level-catalog.ts",
@@ -61,5 +61,5 @@
       "tokenEstimate": 2640
     }
   ],
-  "generatedAt": "2026-07-20T08:53:03.653Z"
+  "generatedAt": "2026-07-20T09:42:02.422Z"
 }

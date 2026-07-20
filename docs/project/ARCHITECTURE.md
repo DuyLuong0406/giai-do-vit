@@ -21,7 +21,7 @@ not import from, link to or read an adjacent framework checkout.
 | Base Layer | Catalog repository, immutable level snapshot, phases/layers/plates/holes/screws, color matching, rack, rotation, locks, tutorial, display timer, physics and factual terminal state | Unlocks, wallet, energy, shop, persistence, result campaign routing |
 | Gearbox Preparation | Query unlocked state, select an allowed exact catalog level, create run identity and seed, invoke Base | Gameplay simulation, persistent state, reward mutation |
 | Gearbox Post | Interpret factual run output, call typed retention commands, save required state, then present optional result flow | Directly mutate feature state or reinterpret invalid Base output |
-| `level-progression` retention | Private versioned unlock/frontier state and idempotent progression commands | Level geometry, Base state, wallet/energy/shop state |
+| `level-progression` retention | Private version-1 compatibility cursor and idempotent ledger; finite public playable index `0..9` plus campaign status | Exposing raw cursor, manufacturing level `10`, level geometry, Base state, wallet/energy/shop state |
 | Economy retention, if approved | Private coin wallet, idempotent grants/spend and persistence | Base results, progression state, UI routing |
 | Energy retention, if approved | Private energy state, recovery/consume policy and persistence | Base state or progression state |
 | Shop feature, if approved | Private catalog/purchase state and presentation contract | Direct mutation of another feature |
@@ -99,7 +99,10 @@ The candidate catalog has the finite domain `0..9`. A migrated or legacy unlock
 frontier above 9 does not manufacture playable indices. Preparation and the
 selector must clamp their candidate list to catalog-backed entries while the
 progression owner preserves and explicitly reconciles its private migration
-policy.
+policy. Public progression exposes only `highestPlayableUnlockedLevelIndex`
+`0..9` and `campaignStatus: in-progress | catalog-completed`; the raw
+`progressionCursor` stays private. Safe raw cursors `>=10` project to playable
+index `9` plus catalog completion without rewriting the raw value.
 
 ## Resolved level model
 
@@ -130,12 +133,11 @@ Confirmed cancellation is a typed run error/no-output path. Unexpected runtime
 and configuration errors are explicit. The display timer, where configured, is
 nonterminal and cannot create a timeout result.
 
-The historical neutral output contract assumed the source three-box/five-slot
-model, `Customs1..8`, source-repeat semantics and failure
-`temporary-tray-full`. It is therefore stale. Its useful factual-output and
-removed-screw-accounting lessons remain evidence, but the neutral owner must
-freeze a new output shape only after Gate 0 approval and Base config semantics
-are revalidated.
+The current Neutral/Base Stage 1 boundary replaces the historical source
+three-box/five-slot, `Customs1..8`, source-repeat and
+`temporary-tray-full` assumptions with exact configured identity, phase and
+dynamic-palette accounting. Historical accounting corrections remain evidence;
+they do not reactivate old output shapes or authorize runtime.
 
 ## Gearbox boundary
 
@@ -152,21 +154,21 @@ interaction. Post must perform zero retention effects for invalid output,
 cancellation or Base errors. Each claim/grant is an idempotent command returning
 `Promise<Result>` and is marked committed only after the grant succeeds.
 
-Target-only result/map elements are mapped as follows:
+Target-only result/map elements are explicitly deferred as follows:
 
-- `Epic!`, emoji and rays: decision-pending Post/presentation;
-- `+50` and coin icon/value: economy command plus result presentation, only if
-  separately approved;
-- map nodes, locks and `PLAY`: decision-pending Preparation plus progression
-  query/presentation;
-- energy, shop and navigation: decision-pending independent
-  feature/presentation owners;
-- hard badge: decision-pending progression metadata/presentation, not Base
-  difficulty inference.
+- `Epic!`, emoji and rays: future Post/presentation owner;
+- `+50` and coin icon/value: future economy command plus result presentation;
+- map nodes, locks and `PLAY`: future Preparation, progression query and map
+  presentation owners;
+- energy, shop and navigation: future independent feature/presentation owners;
+- hard badge: future authored progression metadata/presentation, never Base
+  difficulty inference;
+- `first-clear-handoff.ts`: dormant Neutral provenance, not injected or called.
 
-None of those target-only mechanics is authorized by replacement Gate 0
-approval. Economy, energy, shop, wallet/coin rewards, hard badges and result/map
-mechanics require a separately approved owner contract or explicit deferral.
+None is part of the current Gate 1 candidate baseline. Their fidelity
+obligations and opening conditions are owned by
+[`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md); no
+placeholder behavior may simulate them.
 
 ## Persistence and services
 
@@ -175,9 +177,13 @@ slot, migration, validation and save behavior. Services such as storage, audio,
 haptics or portal APIs sit behind stable injected `game-kit` contracts. Vendor
 APIs never leak into Base or retention domain code.
 
-The policy for negative legacy `C_Screw` values remains decision-pending. No
-owner may silently clamp, preserve, migrate, reward from or otherwise assign
-product meaning to such a value until a current Stage 1 decision is recorded.
+The progression slot remains version `1`; no runtime or persisted version-1
+release exists, so version `2` would invent migration history. Observed
+no-radix `parseInt(value) || 0` compatibility is preserved for missing, empty,
+nonnumeric, zero and nonnegative safe parsed values. Safe raw cursors including
+`10`, `12`, `16` and `51` remain private and unchanged. Negative, unsafe or
+non-finite truthy parsed values return typed `legacy-policy-deferred` with no
+state install, versioned/raw write, delete, ready capability or product mapping.
 
 The composition root resolves capabilities once, injects constructors and then
 seals the registry. `FeatureRegistry` must not become a global service locator.
@@ -205,9 +211,10 @@ validation cannot substitute for visual QC or legal-play evidence.
 2. Neutral-contract owner updates only the cross-layer types actually required.
 3. Gearbox owner revalidates catalog-bound selection and the new result shape.
 4. Progression owner reconciles finite ten-level bounds and map states.
-5. Project owner records separate approve/defer decisions for economy, energy,
-   shop, wallet/coin rewards, hard badges, result/map mechanics and negative
-   legacy `C_Screw` handling before any such owner activates.
+5. Project owner records the explicit finite-frontier, legacy fail-closed and
+   meta-feature defer decisions before progression finalization or any deferred
+   owner activates. This decision is now recorded in
+   [`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md).
 
 Stage 1 is active only for this ordered contract work. No downstream historical
 receipt becomes current merely because Gate 0 is approved or this document

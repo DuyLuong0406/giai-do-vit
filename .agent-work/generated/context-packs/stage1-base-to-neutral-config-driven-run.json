@@ -21,8 +21,8 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Mandatory owner order and neutral contract exit criteria.",
       "required": true,
-      "sha256": "f0fdb8466d0cc1fb97d6629d913f3f1309b0c69eb44f1a3c3b2218b02ee21152",
-      "tokenEstimate": 2114
+      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294",
+      "tokenEstimate": 2656
     },
     {
       "path": "docs/base-layer/INPUT-OUTPUT.md",
@@ -67,5 +67,5 @@
       "tokenEstimate": 2058
     }
   ],
-  "generatedAt": "2026-07-20T08:53:03.648Z"
+  "generatedAt": "2026-07-20T09:42:02.419Z"
 }

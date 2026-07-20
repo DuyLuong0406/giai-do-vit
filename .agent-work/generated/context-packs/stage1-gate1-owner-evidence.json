@@ -5,7 +5,7 @@
   "purpose": "Pinned Stage 1 owner requests, task lifecycles, receipts, executable contract evidence and project drafts required for project-agent Gate 1 finalization.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 40000,
+  "maxTokens": 45000,
   "dependsOn": [
     "stage1-upstream-revalidation-evidence"
   ],
@@ -35,15 +35,15 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Project-owned Gate 1 decisions, verification and Review Guide draft.",
       "required": true,
-      "sha256": "f0fdb8466d0cc1fb97d6629d913f3f1309b0c69eb44f1a3c3b2218b02ee21152",
-      "tokenEstimate": 2114
+      "sha256": "12b1c293b7533185f8e9a1aeba2d72c86415493111fe513448f825cda1b75294",
+      "tokenEstimate": 2656
     },
     {
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
       "required": true,
-      "sha256": "3828559f898d91135e7da6efe64a1ccca7bb5a0c41cce968eee44b787dbeaa2d",
-      "tokenEstimate": 7568
+      "sha256": "65a02605dae811cd7a27705f4eb2333177108a96bc970a33ab2b7346bdc2617f",
+      "tokenEstimate": 9230
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-20T08:53:03.662Z"
+  "generatedAt": "2026-07-20T09:42:02.430Z"
 }

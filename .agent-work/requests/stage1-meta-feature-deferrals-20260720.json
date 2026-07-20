@@ -33,6 +33,7 @@
     ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
     "docs/gearbox/ACCEPTANCE.md"
   ],
-  "status": "accepted",
-  "targetTaskId": "stage1-record-meta-feature-deferrals"
+  "status": "completed",
+  "targetTaskId": "stage1-record-meta-feature-deferrals",
+  "receiptPath": ".agent-work/layers/project/receipts/stage1-record-meta-feature-deferrals-20260720.json"
 }

@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-20T15:07:59.410+07:00"
+  lastUpdatedAt: "2026-07-20T16:01:19.596+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -173,6 +173,29 @@ checkpoints:
       the closed game-kit `BaseRunError`. This checkpoint does not approve Gate
       1, open Stage 2 or runtime/solver/QC work, authorize framework mutation, or
       create a proposed framework-change request.
+  - id: stage1-meta-feature-deferrals-20260720
+    kind: task
+    stageOrGate: Stage 1 meta-feature and legacy deferral decisions
+    taskId: stage1-record-meta-feature-deferrals
+    reviewedAt: "2026-07-20T16:01:19.596+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-005
+    rationale: >-
+      Accepted request `stage1-meta-feature-deferrals-20260720` shows two
+      reusable contract risks. An unbounded public unlock frontier can
+      manufacture absent levels when an exact catalog ends, and silently
+      normalizing an undecided negative/unsafe legacy value to zero can install
+      and rewrite user state before product policy is approved. The project now
+      keeps a private version-1 compatibility cursor behind a finite public
+      `0..9`/campaign-completion view and returns typed
+      `legacy-policy-deferred` with zero state, storage or capability effects for
+      negative, unsafe or non-finite truthy parsed values. Economy, energy,
+      shop, badge, result, map and first-clear-handoff behavior remain deferred
+      fidelity obligations with future owners. This checkpoint records contract
+      learning only; it does not approve Gate 1, open Stage 2/runtime/QC, create
+      a framework request or authorize framework mutation.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -568,6 +591,107 @@ entries:
       - packages/game-kit/test/Gearbox.test.ts
       - .agents/skills/implement-base-layer/SKILL.md
       - templates/cocos-game/assets/app/contracts
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-CAP-003
+    category: add-missing
+    title: Finite catalogs need separate private compatibility cursors and public playable completion views
+    observation: >-
+      The effective historical progression contract exposed an unbounded
+      `highestUnlockedLevelIndex`, treated every lower scalar as playable and
+      advanced final configured level 9 to public index 10. It also preserved a
+      legacy cursor 51 as display level 52. That behavior conflicts with the
+      replacement catalog, whose exact playable domain is `0..9`. Corrective
+      progression evidence and project decision
+      `STAGE-1-META-DECISIONS-20260720` separate the private version-1
+      `progressionCursor` from the public view. Public output is now limited to
+      `highestPlayableUnlockedLevelIndex: 0..9` plus
+      `campaignStatus: in-progress | catalog-completed`; safe raw cursors
+      `10`, `12`, `16` and `51` stay unchanged and project to index 9 plus
+      completion. The focused Phase-A suite passes 13 tests, including final
+      clear without index 10 and high-cursor preservation. Runtime and owner
+      completion remain outside this project decision.
+    evidencePaths:
+      - .agent-work/failures/stage1-finite-level-progression-drift-20260720.md
+      - .agent-work/requests/stage1-meta-feature-deferrals-20260720.json
+      - docs/project/STAGE-1-META-DECISIONS-20260720.md
+      - docs/retention/level-progression/ACCEPTANCE.md
+      - test/retention/level-progression/stage1/finite-progression-contract.test.ts
+    stageObserved: Stage 1 finite progression contract revalidation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add a finite-catalog progression pattern to retention guidance and
+      templates. Require a catalog-backed playable view separate from any raw
+      persisted compatibility cursor, an explicit catalog-completed state, a
+      final-clear effect that cannot name an absent next level, and fixtures for
+      valid high cursors that prove projection does not rewrite private state.
+      Keep catalog availability as an injected typed fact rather than deriving
+      it from the frontier.
+    affectedFrameworkAreas:
+      - Retention progression contract guidance and templates
+      - Finite catalog capability integration
+      - Migration and public-view acceptance fixtures
+      - Gate 1 cross-owner coherence audit
+    candidateFrameworkPaths:
+      - .agents/skills/implement-retention-feature/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - templates/cocos-game/docs/retention
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-PROC-005
+    category: process
+    title: Fail-closed legacy migration deferral prevents unapproved user-data normalization
+    observation: >-
+      Reference evidence preserves no-radix `parseInt(value) || 0`: missing,
+      empty, nonnumeric and parsed zero become zero, while nonnegative safe
+      parsed values remain exact. The historical progression proposal went
+      further and mapped negative, unsafe or non-finite truthy parsed values to
+      zero, installed owner state and wrote the version-1 slot even though that
+      product policy was explicitly undecided. The corrective evidence and
+      project decision now return typed `legacy-policy-deferred` for those
+      values with no state install, versioned/raw write, raw deletion or
+      mutation, ready capability or product mapping. Slot version remains 1
+      because no runtime/persisted version-1 product has shipped; inventing
+      version 2 would create fictional migration history. Focused tests prove
+      all mutation counters remain zero.
+    evidencePaths:
+      - .agent-work/failures/stage1-finite-level-progression-drift-20260720.md
+      - .agent-work/requests/stage1-meta-feature-deferrals-20260720.json
+      - docs/project/STAGE-1-META-DECISIONS-20260720.md
+      - docs/retention/level-progression/ACCEPTANCE.md
+      - test/retention/level-progression/stage1/finite-progression-contract.test.ts
+    stageObserved: Stage 1 legacy progression policy decision
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Require retention migration guidance to separate observed parsing from
+      product normalization policy. When a parsed value is outside approved
+      semantics, return a typed deferred-policy result before owner-state
+      installation, storage writes/deletes or capability publication. Require
+      executable zero-side-effect fixtures and forbid schema-version bumps that
+      are not anchored to an actually shipped persisted version.
+    affectedFrameworkAreas:
+      - Retention migration and persistence guidance
+      - Legacy import fixtures and zero-effect acceptance
+      - Feature capability readiness contract
+      - Versioning guidance for unshipped schemas
+    candidateFrameworkPaths:
+      - .agents/skills/implement-retention-feature/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - templates/cocos-game/docs/retention
     projectStatus: open
     frameworkDisposition:
       decision: pending
