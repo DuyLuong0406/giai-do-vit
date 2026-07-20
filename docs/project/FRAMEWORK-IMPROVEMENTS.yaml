@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-20T12:24:30.857+07:00"
+  lastUpdatedAt: "2026-07-20T13:44:02.663+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -126,6 +126,29 @@ checkpoints:
       closed. This is only a developer decision and project state transition;
       it adds no reusable framework learning and authorizes no framework
       mutation.
+  - id: stage1-base-contract-learning-20260720
+    kind: task
+    stageOrGate: Stage 1 Base contract revalidation
+    taskId: stage1-record-base-contract-learning
+    reviewedAt: "2026-07-20T13:44:02.663+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-002
+    rationale: >-
+      Project task `stage1-record-base-contract-learning` consumed accepted
+      request `stage1-base-contract-framework-learning-20260720` from source
+      Base task `stage1-freeze-config-driven-base-contract` and its independently
+      audited preliminary receipt
+      `.agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json`.
+      The evidence shows that the pinned game-kit fixes `BaseLayer.run` to
+      `BaseRunError`, whose code union cannot represent the three required
+      configuration failures, so the game must add a local extension boundary.
+      The exact-byte manifest/resource digest comparison remains verified
+      project evidence; no second learning entry is created because the existing
+      independent contract and semantic audit entries already capture the
+      reusable audit practice. This checkpoint does not finalize the Base task,
+      approve Gate 1, open Stage 2 or runtime/solver/QC work, authorize framework
+      mutation, or create a proposed framework-change request.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -454,6 +477,62 @@ entries:
       - .agents/skills/develop-game-in-stages/SKILL.md
       - .agents/skills/implement-base-layer/SKILL.md
       - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-CAP-002
+    category: add-missing
+    title: Pinned Base layer contract cannot express typed game-specific run failures
+    observation: >-
+      During Stage 1 task `stage1-freeze-config-driven-base-contract`, the
+      approved exact catalog boundary required `level-not-found`,
+      `invalid-level-config` and `level-config-integrity` failures before player
+      interaction and without a completed run envelope. The pinned
+      `assets/game-kit/src/core/Gearbox.ts` declares `BaseLayer.run` as
+      `Promise<Result<TOutput, BaseRunError>>`, while `BaseRunError.code` is
+      closed to `cancelled`, `invalid-input` and `runtime-error`. The game-owned
+      contract therefore defines `ScrewPuzzleBaseRunError = BaseRunError |
+      LevelCatalogError` and must use a local Base interface/adapter rather than
+      the pinned generic interface to retain the required discriminated errors.
+      The audited preliminary receipt records eight focused passing tests,
+      including typed config errors and fail-closed exact-byte digest drift, but
+      remains explicitly awaiting the neutral-contract receipt. No game-kit or
+      shared framework file was changed.
+    evidencePaths:
+      - assets/game-kit/src/core/Gearbox.ts
+      - assets/app/gameplay/contracts/level-catalog.ts
+      - docs/base-layer/INPUT-OUTPUT.md
+      - test/base-layer/stage1/level-catalog-contract.test.ts
+      - .agent-work/requests/stage1-base-contract-framework-learning-20260720.json
+      - .agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json
+    stageObserved: Stage 1 Base contract revalidation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add a backward-compatible typed error extension point to the reusable Base
+      layer contract, for example a third generic error parameter constrained by
+      the common Base error shape and defaulted to `BaseRunError`. Document and
+      test how generated games extend the union with domain-specific
+      pre-interaction failures while preserving cancellation and runtime-error
+      handling, and ensure Gearbox can propagate those errors without forming a
+      `CompletedRun`. If the shared interface remains closed, publish an equally
+      explicit project-local interface/adapter pattern in the Base implementation
+      guidance so games do not erase typed failures into `runtime-error`.
+    affectedFrameworkAreas:
+      - Game-kit BaseLayer and BaseRunError contracts
+      - Gearbox error propagation contract
+      - Base Layer implementation guidance and examples
+      - Contract tests for generated games
+    candidateFrameworkPaths:
+      - packages/game-kit/src/core/Gearbox.ts
+      - packages/game-kit/test/Gearbox.test.ts
+      - .agents/skills/implement-base-layer/SKILL.md
+      - templates/cocos-game/assets/app/contracts
     projectStatus: open
     frameworkDisposition:
       decision: pending

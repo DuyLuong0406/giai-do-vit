@@ -3,7 +3,7 @@
   "id": "stage1-freeze-config-driven-base-contract",
   "layerId": "base-layer",
   "kind": "delivery",
-  "status": "blocked",
+  "status": "active",
   "title": "Freeze the approved config-driven Base catalog and run semantics for Gate 1",
   "acceptanceIds": [
     "BL-GD-001",
@@ -50,7 +50,8 @@
     "stage0-base-config-baseline",
     "stage0-reference-config-baseline",
     "neutral-contracts",
-    "stage1-approved-gate0-base-handoff"
+    "stage1-approved-gate0-base-handoff",
+    "stage1-neutral-to-base-config-driven-run"
   ],
   "tokenBudget": 150000,
   "dependencies": {

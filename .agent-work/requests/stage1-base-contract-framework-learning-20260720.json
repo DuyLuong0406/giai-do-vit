@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-base-contract-framework-learning-20260720",
+  "sourceLayerId": "base-layer",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage1-freeze-config-driven-base-contract",
+  "title": "Record Stage 1 Base contract framework learning",
+  "requestedBehavior": "Add a Stage 1 Base contract checkpoint to docs/project/FRAMEWORK-IMPROVEMENTS.yaml. Record the evidence-backed missing-capability candidate that the pinned game-kit BaseRunError cannot express typed level-not-found invalid-level-config or level-config-integrity failures, requiring a game-local extension union and local Base interface. Preserve the expected-versus-actual exact-byte digest comparison and independent audit as good practice only when supported by the existing receipt. Do not authorize framework mutation or create an approved framework-change request.",
+  "requestedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "One unique Stage 1 Base checkpoint names the source task and audited receipt",
+    "Any new entry has valid category evidence impact recurrence recommendation affected areas candidate paths and pending disposition",
+    "The checkpoint does not claim Gate 1 Stage 2 runtime solver QC or framework-change approval",
+    "The project-learning validator passes for the new checkpoint"
+  ],
+  "evidencePaths": [
+    "assets/app/gameplay/contracts/level-catalog.ts",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-record-base-contract-learning",
+  "receiptPath": ".agent-work/layers/project/receipts/stage1-record-base-contract-learning-20260720.json"
+}

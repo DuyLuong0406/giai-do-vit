@@ -42,15 +42,15 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
       "required": true,
-      "sha256": "af88a3929acfd83906b43e73e0062ee9fa36552556e69d08bf6c5aa03bc7f7f9",
-      "tokenEstimate": 5892
+      "sha256": "84bb3547fcf6dc62b48dd35ea706ff9f1ef569dd2ce4c08c76c9e59da9d578f6",
+      "tokenEstimate": 6997
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
       "purpose": "Executable neutral contract evidence including the corrected removed-accounting regression.",
       "required": true,
-      "sha256": "b80486311674f341e726fedd16ef15dcb253835421e9706bf942f4324df3f1d4",
-      "tokenEstimate": 3353
+      "sha256": "f175cda6ea15612de8d391b82ef7b8b3ad925e6402ef53ed5fcd56df8445ea23",
+      "tokenEstimate": 10001
     },
     {
       "path": ".agent-work/requests/stage1-freeze-neutral-contracts-20260717.json",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-20T06:33:23.405Z"
+  "generatedAt": "2026-07-20T07:27:34.503Z"
 }

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-base-contract-learning",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record framework learning from the audited Stage 1 Base contract",
+  "acceptanceIds": [
+    "PRJ-FL-S1-BASE-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "stage1-base-contract-learning-evidence"
+  ],
+  "tokenBudget": 50000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-activate-approved-replacement-gate0",
+      "stage1-freeze-config-driven-base-contract"
+    ],
+    "requestIds": [
+      "stage1-base-contract-framework-learning-20260720"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-base-contract-learning-20260720.json"
+  ]
+}

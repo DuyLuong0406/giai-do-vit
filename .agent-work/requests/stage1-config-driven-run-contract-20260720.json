@@ -31,6 +31,7 @@
     "test/base-layer/stage1/level-catalog-contract.test.ts",
     "docs/base-layer/config/level-catalog.proposed.json"
   ],
-  "status": "accepted",
-  "targetTaskId": "stage1-replace-config-driven-neutral-run-contract"
+  "status": "completed",
+  "targetTaskId": "stage1-replace-config-driven-neutral-run-contract",
+  "receiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json"
 }

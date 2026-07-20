@@ -56,8 +56,8 @@
       "path": ".agent-work/requests/stage1-config-driven-run-contract-20260720.json",
       "purpose": "Cross-layer behavior, target paths and acceptance requested by the active Base task.",
       "required": true,
-      "sha256": "4db5268b32de2224b5b392406a4110d7258e13f2e8ff969af158a9e3d935ed3d",
-      "tokenEstimate": 1150
+      "sha256": "872dbf58950c6db7414e2173603da32a6c8919a38a5aa1efd7f5aee1baffa833",
+      "tokenEstimate": 1183
     },
     {
       "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json",
@@ -67,5 +67,5 @@
       "tokenEstimate": 2058
     }
   ],
-  "generatedAt": "2026-07-20T06:35:18.463Z"
+  "generatedAt": "2026-07-20T07:27:34.501Z"
 }

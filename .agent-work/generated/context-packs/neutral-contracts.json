@@ -5,7 +5,7 @@
   "purpose": "Pinned project architecture plus the canonical Gate 1 run, progression and optional handoff contract surface for downstream layer owners.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 18000,
+  "maxTokens": 24000,
   "dependsOn": [
     "project-core"
   ],
@@ -18,11 +18,18 @@
       "tokenEstimate": 2639
     },
     {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "purpose": "Canonical ten-level identity, availability and exact-byte digest proof contract.",
+      "required": true,
+      "sha256": "43c782608a5b735c36e7c669a133a04364cf58d9180387dc4e219ef4e2912339",
+      "tokenEstimate": 3509
+    },
+    {
       "path": "assets/app/contracts/base-run.ts",
       "purpose": "Canonical typed Base run, error, seed, output and envelope contract.",
       "required": true,
-      "sha256": "be1ae374a4662e0d74fbca36423c8b49f4d4d7076387db4b0d391299dbb7a698",
-      "tokenEstimate": 3898
+      "sha256": "5df451355c7a404eb77e197779f2bcf69c56248f17e86712f6ccc73696aa08f6",
+      "tokenEstimate": 8693
     },
     {
       "path": "assets/app/contracts/level-progression.ts",
@@ -42,9 +49,9 @@
       "path": "docs/contracts/STAGE-1-CONTRACTS.md",
       "purpose": "Normative Gate 1 ownership, lifecycle, invariant and acceptance mapping.",
       "required": true,
-      "sha256": "c31d5ca8224afc607e450fb690fba6d4c6209616761c3f66f90ab00036a0cc70",
-      "tokenEstimate": 2980
+      "sha256": "589775515565c9500f36f5951e260999721301de7eff61890755fdf8bd84b455",
+      "tokenEstimate": 4829
     }
   ],
-  "generatedAt": "2026-07-20T05:39:53.606Z"
+  "generatedAt": "2026-07-20T07:27:34.492Z"
 }
