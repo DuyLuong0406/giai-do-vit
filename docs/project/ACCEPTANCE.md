@@ -1,10 +1,12 @@
-# Giai Do Vit - Replacement Gate 0 acceptance
+# Giai Do Vit - Replacement Gate 0 acceptance and Stage 1 activation
 
 ## Gate status
 
-Current status is **EVIDENCE_READY / REPLACEMENT_GATE_0_PENDING**. The checks in
-this document establish that a coherent ten-level design package exists. They do
-not approve Gate 0, reactivate Stage 1 or prove a playable Cocos build.
+Current status is **REPLACEMENT_GATE_0_APPROVED / STAGE_1_ACTIVE**. The exact
+developer decision and approved full commit are recorded in
+[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). Stage 1 is active
+for contract revalidation only. Gate 1, Stage 2, runtime implementation and a
+playable Cocos claim remain closed.
 
 Historical Gate 0 commit `9792254` and Stage 1 proposal commit `203bda5` remain
 reviewable history but are not current acceptance authority.
@@ -13,12 +15,17 @@ reviewable history but are not current acceptance authority.
 
 | ID | Requirement | Owning evidence | Current status |
 | --- | --- | --- | --- |
-| `PRJ-G0-REOPEN-001` | Replacement Gate 0 explicitly supersedes the old eight-layout/repeat and portrait baseline; later stages stay closed. | [`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md), [`SCOPE.md`](SCOPE.md) | Ready for developer decision; not approved |
-| `PRJ-G0-CONFIG-001` | A selected run resolves one exact, complete, validated Base-owned config entry before interaction; no modulo/default/generated/screenshot/prior-output fallback. | Base `BL-CONFIG-001/002`; [`../base-layer/LEVEL-CONFIG.md`](../base-layer/LEVEL-CONFIG.md); schema and proposed catalog | Design and semantic evidence PASS; runtime evidence pending |
-| `PRJ-G0-LEVELS-001` | Exactly ten entries `level-01..level-10` exist; Levels 9/10 are explicit; source eight-layout facts remain traceable. | Reference `REF-LEVEL-001`; Base `BL-LEVEL-001/002`; [`../base-layer/LEVEL-CATALOG.md`](../base-layer/LEVEL-CATALOG.md) | Catalog evidence PASS; legal-play proof pending |
-| `PRJ-G0-DURATION-001` | Ten first-clear targets total 1,800 seconds; aggregate measured median is 27-33 minutes and each level median is within +/-20%. | Base `BL-DURATION-001`; [`../base-layer/BALANCING.md`](../base-layer/BALANCING.md) | Curve/schema PASS; player cohort pending |
-| `PRJ-G0-TARGETS-001` | All 15 supplied target PNGs are normalized, coverage/gaps are explicit and images are QC-only metadata. | Reference `REF-TARGET-001`; QC `QC-TARGET-001..004`; [`../quality/stage0-level-config-baseline/TARGET-OUTPUT.md`](../quality/stage0-level-config-baseline/TARGET-OUTPUT.md) | Target inventory PASS; Cocos comparison pending |
-| `PRJ-FL-G0-CORRECTIVE-001` | Project learning records the corrective semantic-audit lesson without authorizing framework mutation. | [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml), checkpoint `gate-0-corrective-20260720` | Must validate at handoff |
+| `PRJ-G0-REOPEN-001` | Replacement Gate 0 explicitly supersedes the old eight-layout/repeat and portrait baseline; later gates stay closed. | [`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md), [`SCOPE.md`](SCOPE.md) | **APPROVED** as replacement Gate 0 baseline |
+| `PRJ-G0-CONFIG-001` | A selected run resolves one exact, complete, validated Base-owned config entry before interaction; no modulo/default/generated/screenshot/prior-output fallback. | Base `BL-CONFIG-001/002`; [`../base-layer/LEVEL-CONFIG.md`](../base-layer/LEVEL-CONFIG.md); schema and proposed catalog | Gate 0 design approved; Stage 1 contract revalidation active; runtime evidence pending |
+| `PRJ-G0-LEVELS-001` | Exactly ten entries `level-01..level-10` exist; Levels 9/10 are explicit; source eight-layout facts remain traceable. | Reference `REF-LEVEL-001`; Base `BL-LEVEL-001/002`; [`../base-layer/LEVEL-CATALOG.md`](../base-layer/LEVEL-CATALOG.md) | Gate 0 catalog approved; legal-play proof pending |
+| `PRJ-G0-DURATION-001` | Ten first-clear targets total 1,800 seconds; aggregate measured median is 27-33 minutes and each level median is within +/-20%. | Base `BL-DURATION-001`; [`../base-layer/BALANCING.md`](../base-layer/BALANCING.md) | Gate 0 measurement contract approved; player cohort pending |
+| `PRJ-G0-TARGETS-001` | All 15 supplied target PNGs are normalized, coverage/gaps are explicit and images are QC-only metadata. | Reference `REF-TARGET-001`; QC `QC-TARGET-001..004`; [`../quality/stage0-level-config-baseline/TARGET-OUTPUT.md`](../quality/stage0-level-config-baseline/TARGET-OUTPUT.md) | Gate 0 evidence role approved; Cocos comparison pending |
+| `PRJ-FL-G0-CORRECTIVE-001` | Project learning records the corrective semantic-audit lesson without authorizing framework mutation. | [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml), checkpoint `gate-0-corrective-20260720` | Historical corrective checkpoint must remain valid |
+| `PRJ-G0-APPROVAL-001` | Persist the exact developer approval sentence, actual recording time and approved full baseline commit. | [`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md) | **PASS** |
+| `PRJ-S1-ACTIVATION-001` | Activate Stage 1 only for ordered contract revalidation while Gate 1, Stage 2 and runtime implementation remain closed. | Approval record; [`STAGE-1-PLAN.md`](STAGE-1-PLAN.md) | **ACTIVE** |
+| `PRJ-S1-HISTORY-001` | Preserve all historical/invalidated tasks and commits without reviving them as current authority. | Approval record; task/receipt history | **PASS** |
+| `PRJ-S1-META-DECISION-001` | Keep economy, energy, shop, wallet/coin rewards, hard badges, result/map mechanics and negative legacy `C_Screw` policy pending unless separately approved or deferred. | Approval record; [`SCOPE.md`](SCOPE.md); [`ARCHITECTURE.md`](ARCHITECTURE.md) | **DECISION PENDING / NOT AUTHORIZED** |
+| `PRJ-FL-G0-APPROVAL-001` | Record approval as a pure developer decision/state transition with no new framework learning or mutation authority. | [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml), checkpoint `gate-0-corrective-approved-20260720` | **PASS** — evidence-backed checkpoint validation recorded in the project receipt |
 
 ## Config-driven acceptance detail
 
@@ -105,18 +112,16 @@ Gearbox and progression artifacts carry `needsRevalidation: true`. Historical
 neutral/Base/Gearbox/progression outputs remain useful inputs but cannot open
 Stage 2.
 
-## Replacement Gate 0 pass condition
+## Approved Gate 0 and next exit condition
 
-The project can request an explicit developer PASS only when:
+The prior approval condition is satisfied by the exact developer sentence and
+full commit recorded in
+[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). Screenshot,
+resource, solver, balance and runtime gaps remain later-stage obligations and
+were not converted into PASS claims.
 
-- all six current project acceptance rows are traceable and validators are
-  green;
-- the ten-level model, 30-minute measurement contract, landscape target and
-  Base/external ownership are explicitly accepted;
-- screenshot/QC/resource/solver/balance gaps remain visible as later-stage
-  obligations;
-- project-learning validation passes without any framework mutation authority;
-- Stage 1 stays closed until the developer's approval message is recorded.
-
-Documentation readiness is not self-approval. The next unopened gate is the
-replacement Gate 0 developer decision.
+Stage 1 contract revalidation is now active. Gate 1 remains closed until current
+stable owners complete their ordered contracts/tests, meta-feature decisions are
+approved or deferred, an independent coherence audit passes, the Gate 1
+project-learning checkpoint validates and the developer explicitly approves
+Gate 1. Stage 2 and runtime implementation remain closed.

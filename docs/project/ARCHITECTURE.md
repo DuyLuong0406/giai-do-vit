@@ -2,11 +2,13 @@
 
 ## Status and authority
 
-This architecture is the proposed replacement Gate 0 boundary. It is not yet
-approved for implementation. Historical contracts produced after commit
-`9792254`, including the Stage 1 proposal preserved at `203bda5`, describe an
-older eight-layout/repeat model and must be revalidated by their stable owners
-after this gate is approved.
+This architecture is the approved replacement Gate 0 boundary for Stage 1
+contract revalidation. Approval is recorded in
+[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md) against full commit
+`e5a2543e94b8f0280d21ae821a60a69c37292784`. It does not authorize runtime
+implementation. Historical contracts produced after commit `9792254`,
+including the Stage 1 proposal preserved at `203bda5`, describe an older
+eight-layout/repeat model and must be revalidated by their stable owners.
 
 The independent game repository consumes only its copied, pinned framework
 snapshot. Runtime code, project configuration and generated deliverables must
@@ -152,12 +154,19 @@ cancellation or Base errors. Each claim/grant is an idempotent command returning
 
 Target-only result/map elements are mapped as follows:
 
-- `Epic!`, emoji and rays: Post/presentation;
+- `Epic!`, emoji and rays: decision-pending Post/presentation;
 - `+50` and coin icon/value: economy command plus result presentation, only if
   separately approved;
-- map nodes, locks and `PLAY`: Preparation plus progression query;
-- energy, shop and navigation: independent feature/presentation owners;
-- hard badge: progression metadata/presentation, not Base difficulty inference.
+- map nodes, locks and `PLAY`: decision-pending Preparation plus progression
+  query/presentation;
+- energy, shop and navigation: decision-pending independent
+  feature/presentation owners;
+- hard badge: decision-pending progression metadata/presentation, not Base
+  difficulty inference.
+
+None of those target-only mechanics is authorized by replacement Gate 0
+approval. Economy, energy, shop, wallet/coin rewards, hard badges and result/map
+mechanics require a separately approved owner contract or explicit deferral.
 
 ## Persistence and services
 
@@ -165,6 +174,10 @@ Base has no persistent state. Each approved retention feature owns a versioned
 slot, migration, validation and save behavior. Services such as storage, audio,
 haptics or portal APIs sit behind stable injected `game-kit` contracts. Vendor
 APIs never leak into Base or retention domain code.
+
+The policy for negative legacy `C_Screw` values remains decision-pending. No
+owner may silently clamp, preserve, migrate, reward from or otherwise assign
+product meaning to such a value until a current Stage 1 decision is recorded.
 
 The composition root resolves capabilities once, injects constructors and then
 seals the registry. `FeatureRegistry` must not become a global service locator.
@@ -185,16 +198,18 @@ The replacement Gate 0 package contains normalized targets but no production
 resource preflight, Cocos preview or Chrome PASS. Configuration/schema
 validation cannot substitute for visual QC or legal-play evidence.
 
-## Revalidation sequence after approval
+## Active Stage 1 revalidation sequence
 
 1. Base/config owner freezes the repository, immutable snapshot and new factual
    run boundary.
 2. Neutral-contract owner updates only the cross-layer types actually required.
 3. Gearbox owner revalidates catalog-bound selection and the new result shape.
 4. Progression owner reconciles finite ten-level bounds and map states.
-5. Project owner opens separately approved economy/energy/shop owners or
-   records explicit deferral.
+5. Project owner records separate approve/defer decisions for economy, energy,
+   shop, wallet/coin rewards, hard badges, result/map mechanics and negative
+   legacy `C_Screw` handling before any such owner activates.
 
-No downstream historical receipt becomes current merely because this document
+Stage 1 is active only for this ordered contract work. No downstream historical
+receipt becomes current merely because Gate 0 is approved or this document
 exists. Each stable owner must hydrate the approved correction, produce current
-evidence and pass the next gate.
+evidence and pass Gate 1. Stage 2 and runtime implementation remain closed.

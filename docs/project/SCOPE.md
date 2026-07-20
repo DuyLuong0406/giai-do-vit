@@ -3,9 +3,12 @@
 ## Current authority
 
 The active project checkpoint is the replacement Gate 0 documented in
-[`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md). It is ready for developer review
-but is not approved. No Stage 1, Gate 1 or implementation work is currently
-authorized.
+[`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md). The developer approved it
+against full commit `e5a2543e94b8f0280d21ae821a60a69c37292784`; the verbatim
+decision is persisted in
+[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). Stage 1 is active
+for contract revalidation. Gate 1, Stage 2 and runtime implementation remain
+closed.
 
 Historical Gate 0 commit `9792254` is preserved but superseded. Historical
 Stage 1 proposal commit `203bda5` is preserved but invalidated as current
@@ -93,18 +96,19 @@ choose map routes or present an economy/result campaign flow.
 
 | Concern | Intended owner | Replacement Gate 0 state |
 | --- | --- | --- |
-| Level selection and result routing | Gearbox Preparation/Post | Proposed; revalidate after approval |
-| Unlock frontier and map availability | `level-progression` retention | Proposed; reconcile to ten-entry catalog |
-| `Epic!`, emoji, rays and result overlay | Gearbox Post/presentation | Target evidence only |
+| Level selection and result routing | Gearbox Preparation/Post | Stage 1 contract revalidation authorized; runtime implementation closed |
+| Unlock frontier and map availability | `level-progression` retention | Stage 1 contract revalidation authorized; campaign/map mechanics still decision-pending |
+| `Epic!`, emoji, rays and result overlay | Gearbox Post/presentation | Decision-pending target evidence only; not authorized |
 | `+50` and coin balance | Economy retention plus Post command | Not approved for implementation |
 | Energy/lives | Independent energy retention | Not approved for implementation |
 | Shop and bottom navigation | Independent retention/presentation | Not approved for implementation |
-| Hard badge and map ornamentation | Progression/presentation | Target evidence only |
+| Hard badge and map ornamentation | Progression/presentation | Decision-pending target evidence only; not authorized |
 | Persistence | Owning retention features | No Base persistence |
 
-Stage 1 must either open separately owned specifications for economy, energy and
-shop behavior or record an explicit defer. Target screenshots alone do not
-approve these mechanics.
+Stage 1 must record an explicit owner/approval or defer decision for economy,
+energy, shop, wallet/coin rewards, hard badges, result/map mechanics and the
+negative legacy `C_Screw` policy. The replacement Gate 0 approval does not
+authorize them, and target screenshots alone do not approve mechanics.
 
 ## Platform and presentation targets
 
@@ -133,7 +137,7 @@ remain explicit evidence gaps.
 ## Excluded or unopened work
 
 - No gameplay implementation, Cocos scene mutation or player-visible slice is
-  authorized before replacement Gate 0 approval.
+  authorized during Stage 1 contract revalidation or before Gate 1 approval.
 - No modulo/default/generated/missing-level fallback is allowed.
 - No screenshot, OCR, captured scene, prior `RunOutput` or legacy selector value
   may create a level.
@@ -143,9 +147,10 @@ remain explicit evidence gaps.
   full solvability exists at Gate 0.
 - No framework repository mutation is authorized by this project correction.
 
-## Gate exit
+## Gate exit and active stage
 
-The developer must explicitly approve the ten-level config model, duration
-contract, ownership boundaries, target-first differences and deferred evidence
-before Stage 1 can reopen. Until that approval, all downstream plans are
-non-executable proposals.
+Replacement Gate 0 is approved by the decision recorded in
+[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). Stage 1 contract
+revalidation is active under [`STAGE-1-PLAN.md`](STAGE-1-PLAN.md). The next
+unopened gate is Gate 1; Stage 2 and runtime implementation remain closed until
+that later gate is explicitly approved.

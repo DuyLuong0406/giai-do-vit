@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-gate0-approval-evidence",
+  "ownerLayerId": "project",
+  "purpose": "Compact replacement Gate 0 evidence required to record developer approval and activate Stage 1 without reviving historical Stage 1 authority.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 12000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": "docs/project/GATE-0-CORRECTIVE.md",
+      "purpose": "Replacement Gate 0 decision surface and open-gate statement awaiting developer approval.",
+      "required": true,
+      "sha256": "514fc0dae274647b4a516c78f4937a24136caecc047bd1822ad3deeeb96eb9af",
+      "tokenEstimate": 2088
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Replacement Stage 1 owner order, dependencies and Gate 1 evidence plan.",
+      "required": true,
+      "sha256": "f0fdb8466d0cc1fb97d6629d913f3f1309b0c69eb44f1a3c3b2218b02ee21152",
+      "tokenEstimate": 2114
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "purpose": "Developer review order, verification commands, limitations and next unopened gate for the replacement baseline.",
+      "required": true,
+      "sha256": "5c6c32200036210aa05ea62bc8d0da5ff8ea1f21d48176392b49ae8f0b729183",
+      "tokenEstimate": 2917
+    },
+    {
+      "path": ".agent-work/layers/project/tasks/stage0-reopen-project-baseline.json",
+      "purpose": "Immutable lifecycle history for the completed replacement Gate 0 project task.",
+      "required": true,
+      "sha256": "b9294502a5852ca4ef40f9d6b2eeb88a8e133faef858391de01195ded9b10a42",
+      "tokenEstimate": 604
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage0-reopen-project-baseline-20260720.json",
+      "purpose": "Completion evidence, decisions, validation results and known gaps for the approved baseline commit.",
+      "required": true,
+      "sha256": "a0bd797836b879686e1c5f8646e04bb80a071d98b5430274971ef9d16be2be19",
+      "tokenEstimate": 2957
+    }
+  ],
+  "generatedAt": "2026-07-20T05:39:53.846Z"
+}

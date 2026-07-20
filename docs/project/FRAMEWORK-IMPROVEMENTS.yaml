@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-20T04:35:52.505Z"
+  lastUpdatedAt: "2026-07-20T12:24:30.857+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -110,6 +110,22 @@ checkpoints:
       inventories. This checkpoint records the reusable audit practice. It does
       not approve replacement Gate 0, reopen Stage 1, prove solvability or
       authorize framework mutation.
+  - id: gate-0-corrective-approved-20260720
+    kind: gate
+    stageOrGate: Replacement Gate 0 approved and Stage 1 contract revalidation active
+    taskId: stage1-activate-approved-replacement-gate0
+    reviewedAt: "2026-07-20T12:24:30.857+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      `PRJ-FL-G0-APPROVAL-001` records the developer decision `Phê duyệt
+      replacement Gate 0, bắt đầu Stage 1` against approved baseline commit
+      `e5a2543e94b8f0280d21ae821a60a69c37292784`. The decision transitions the
+      replacement Gate 0 to approved and activates Stage 1 contract
+      revalidation while Gate 1, Stage 2 and runtime implementation remain
+      closed. This is only a developer decision and project state transition;
+      it adds no reusable framework learning and authorizes no framework
+      mutation.
 entries:
   - id: FW-VAL-001
     category: validator

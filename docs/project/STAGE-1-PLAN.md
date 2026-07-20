@@ -1,11 +1,13 @@
-# Giai Do Vit - Conditional Stage 1 revalidation plan
+# Giai Do Vit - Active Stage 1 contract revalidation plan
 
 ## Activation state
 
-**CLOSED.** This plan cannot activate until the developer explicitly approves
-the replacement Gate 0 baseline in
-[`GATE-0-CORRECTIVE.md`](GATE-0-CORRECTIVE.md). It is an ordered handoff plan,
-not permission to edit contracts or implement gameplay.
+**ACTIVE FOR CONTRACT REVALIDATION.** The developer approved replacement Gate 0
+against full commit `e5a2543e94b8f0280d21ae821a60a69c37292784`; the exact
+decision is recorded in
+[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). This plan now
+authorizes the ordered stable owners to revalidate their contracts. Gate 1,
+Stage 2 and runtime/gameplay implementation remain closed.
 
 Historical Stage 1 proposal commit `203bda5` and its neutral/Base/Gearbox/
 progression artifacts are preserved as inputs only. The new ten-level catalog,
@@ -13,7 +15,7 @@ target-first mechanics and finite selection domain invalidate their old frozen
 status. Existing stable owners must revalidate their own scopes; the project
 owner must not rewrite layer-owned output.
 
-## Objective after activation
+## Active objective
 
 Freeze a coherent config-driven boundary for exactly ten playable levels before
 any Cocos gameplay implementation. The expected end state is:
@@ -110,25 +112,28 @@ Stable owner: `project-agent` for scope decision only, followed by one stable
 writer per approved feature.
 
 For each target-visible concern, record either a separately approved Stage 1
-feature task or explicit deferral:
+feature task or explicit deferral. Replacement Gate 0 approval made none of
+these decisions:
 
-| Concern | Required owner if opened |
-| --- | --- |
-| `+50` reward and coin wallet | Economy retention owner plus Gearbox Post contract |
-| Energy/lives display and mutation | Energy retention owner |
-| Shop and purchase state | Shop retention owner |
-| `Epic!`/emoji/rays result flow | Gearbox presentation owner |
-| Map nodes, locks, `PLAY` and hard badge | Progression plus Preparation/presentation |
+| Concern | Required owner if opened | Current state |
+| --- | --- | --- |
+| `+50` reward, wallet and coin balance | Economy retention owner plus Gearbox Post contract | Decision-pending / not authorized |
+| Energy/lives display and mutation | Energy retention owner | Decision-pending / not authorized |
+| Shop and purchase state | Shop retention owner | Decision-pending / not authorized |
+| `Epic!`/emoji/rays result mechanics | Gearbox presentation owner | Decision-pending / not authorized |
+| Map nodes, locks, `PLAY` and hard badge | Progression plus Preparation/presentation | Decision-pending / not authorized |
+| Negative legacy `C_Screw` policy | Project decision then progression/persistence owner | Decision-pending / no normalization or migration policy authorized |
 
 A screenshot is not a feature contract. No owner may infer grant amount,
 spending rules, recovery timers, price catalog or persistence behavior without
 approved evidence.
 
-## Stage 1 activation and task controls
+## Stage 1 task controls
 
-After replacement Gate 0 approval, the orchestrator must:
+With replacement Gate 0 approval recorded, the orchestrator must:
 
-1. record the approval evidence and activate one task for the Base/config owner;
+1. preserve this approval evidence and activate one task for the Base/config
+   owner as the first contract-revalidation writer;
 2. generate and hydrate current context packs for that stable owner;
 3. keep one writer per layer and route cross-layer changes through requests;
 4. preserve/invalidate historical tasks rather than rewriting receipts;
@@ -136,7 +141,7 @@ After replacement Gate 0 approval, the orchestrator must:
 6. mark prior Gearbox/progression artifacts for revalidation until current
    receipts exist;
 7. have the independent quality owner prepare targets/resources before any
-   player-visible task, while Stage 1 itself remains contract-only;
+   later player-visible task, while Stage 1 itself remains contract-only;
 8. run an independent coherence audit before presenting Gate 1.
 
 ## Stage 1 acceptance requirements
@@ -164,6 +169,7 @@ node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
 node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
 node tools\agent-workspace.mjs validate --project . --full --json
 node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrective-20260720
+node tools\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrective-approved-20260720
 ```
 
 Owner-specific Stage 1 tests and `npm.cmd run example` must be added to Gate 1
@@ -172,6 +178,6 @@ does not by itself validate the replacement config/output contract.
 
 ## Next unopened gate
 
-The next decision is replacement Gate 0 developer approval. Only after that
-decision may this Stage 1 plan activate. Stage 2 remains unopened until the
-later replacement Gate 1 is explicitly approved.
+The next unopened gate is Gate 1. Stage 1 is active only for current contract
+revalidation and decision/defer records. Stage 2 and runtime implementation
+remain unopened until Gate 1 is explicitly approved.

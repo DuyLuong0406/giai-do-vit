@@ -8,9 +8,11 @@ reviewable project contract in which every playable level is an explicit,
 validated Base-owned configuration entry and the measured first-clear target is
 approximately 30 minutes across ten levels.
 
-Current state: **READY_FOR_DEVELOPER_REVIEW / REPLACEMENT_GATE_0_PENDING**.
-Stage 1, Gate 1, gameplay implementation and every player-visible production
-task remain closed until the developer explicitly approves this replacement.
+Current state: **REPLACEMENT_GATE_0_APPROVED / STAGE_1_ACTIVE**. The exact
+developer decision and approved full commit are persisted in
+[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). Stage 1 is active
+for contract revalidation only. Gate 1, Stage 2, gameplay implementation and
+every player-visible production task remain closed.
 
 ## Superseded history
 
@@ -20,8 +22,10 @@ task remain closed until the developer explicitly approves this replacement.
 - Historical Stage 1 proposal commit `203bda5` remains preserved as evidence,
   but its contracts and owner outputs are invalidated as current authority and
   require owner revalidation after replacement Gate 0 approval.
-- This document records evidence and decisions; it does not approve the gate,
-  reopen Stage 1 or authorize implementation.
+- This document originally recorded evidence and decisions without
+  self-approving the gate. The separate developer approval record now approves
+  this replacement baseline and activates only Stage 1 contract revalidation;
+  it does not revive invalidated tasks or authorize implementation.
 
 ## Evidence baseline
 
@@ -130,22 +134,30 @@ play to continue; Levels 6-10 have no timer.
 
 | Project ID | Gate 0 evidence and current status |
 | --- | --- |
-| `PRJ-G0-REOPEN-001` | Supersession history and replacement gate boundary in this document - evidence ready, approval pending. |
+| `PRJ-G0-REOPEN-001` | Supersession history and replacement gate boundary in this document - evidence complete and replacement Gate 0 approved. |
 | `PRJ-G0-CONFIG-001` | Base `BL-CONFIG-001/002`, schema, proposed catalog and semantic validator - design ready, runtime proof pending. |
 | `PRJ-G0-LEVELS-001` | Reference `REF-LEVEL-001` and Base `BL-LEVEL-001/002` - ten explicit entries ready, solver proof pending. |
 | `PRJ-G0-DURATION-001` | Base `BL-DURATION-001` - 1,800-second curve specified, cohort measurement pending. |
 | `PRJ-G0-TARGETS-001` | Reference `REF-TARGET-001` and QC `QC-TARGET-001..004` - target inventory ready, Cocos/Chrome comparison pending. |
 | `PRJ-FL-G0-CORRECTIVE-001` | Project-learning checkpoint `gate-0-corrective-20260720` - must validate before handoff. |
+| `PRJ-G0-APPROVAL-001` | [`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md) - verbatim developer decision recorded against full commit `e5a2543e94b8f0280d21ae821a60a69c37292784`. |
+| `PRJ-S1-ACTIVATION-001` | Replacement Gate 0 approval activates the ordered Stage 1 contract-revalidation plan; Gate 1 and implementation remain closed. |
 
 The semantic validator currently proves schema and reference integrity plus
 per-phase triple-count compatibility for 13 phases x 3 seeds = 39 checks. It
 does **not** prove that a legal move sequence can solve each level. Stage 2 must
 add a solver or legal replay before activating a playable level.
 
-## Approval condition
+## Approval decision and remaining boundary
 
-Replacement Gate 0 may pass only after the developer explicitly approves the
-ten-level config-driven baseline, the 30-minute measured target, Base versus
-external ownership, and the unresolved evidence obligations above. Until then,
-all candidate configuration and downstream plans remain proposed, historical
-Stage 1 output is non-authoritative, and no later gate is open.
+The developer approved the ten-level config-driven replacement Gate 0 with the
+exact sentence recorded in
+[`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md). That decision opens
+Stage 1 contract revalidation in the order defined by
+[`STAGE-1-PLAN.md`](STAGE-1-PLAN.md).
+
+It does not approve Gate 1, Stage 2 or runtime implementation. Historical
+Stage 1 output remains non-authoritative until its stable owner produces current
+revalidation evidence. Economy, energy, shop, wallet/coin rewards, hard badges,
+result/map mechanics and any negative legacy `C_Screw` policy remain
+decision-pending and are not authorized by this approval.
