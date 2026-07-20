@@ -1,347 +1,188 @@
-# Giai Do Vit - Gearbox acceptance
+# Giai Do Vit - Finite Gearbox acceptance
 
-## Stage 1 acceptance contract
+## Corrective Stage 1 disposition
 
-This file freezes independently testable Preparation and Post scenarios for
-Gate 1. It does not claim that the Stage 3 Gearbox runtime, the future test
-files or player-visible QC already exist. The implementation must use exactly
-two phases and the canonical neutral exports described in
-[the Stage 1 contracts](../contracts/STAGE-1-CONTRACTS.md).
+This package replaces the invalidated unbounded selector and active handoff
+proposal with a finite, catalog-aware two-phase contract. Phase-A docs and
+headless traces are **FIX_READY / BLOCK_READY**: they pass against production
+Base/catalog factories and a local finite progression consumer projection.
+They are not final because the progression owner and neutral owner have not yet
+delivered the current typed capability receipt.
 
-The current executable boundary evidence is
-[`test/contracts/stage1-contracts.test.ts`](../../test/contracts/stage1-contracts.test.ts).
-Stage 3 will exercise the same production phase APIs through GearboxLab with
-mock progression, save, seed, Base, handoff and presenter capabilities. No
-acceptance fixture may import a concrete retention feature, storage adapter or
-platform SDK.
+No Stage 3 runtime, Cocos scene, map/result UI, reward, handoff, player-visible
+QC, Gate 1 approval or Stage 2 work is claimed.
 
-## Shared future harness rules
+## Acceptance index
 
-- One outer Gearbox execution owns exactly one Preparation attempt followed by
-  zero or one Post attempt. Busy rejection and top-level routing are not extra
-  phases.
-- Neutral factories validate untrusted input, output and envelopes. Tests do
-  not cast malformed data into success or strip extra fields before validation.
-- The harness records an ordered immutable trace and call counts for every
-  query, command, save, handoff, presenter and route dependency.
-- A completed envelope and runId remain byte-stable across an explicit Post
-  retry. Repairing Post never reruns Base or creates another run identity.
-- EventHub acknowledgements and elapsed time never complete a command, save,
-  handoff, presenter or Base run.
-- Headless traces prove orchestration only. Selector and result rendering still
-  require later Target Output, resource preflight and Google Chrome evidence
-  from Cocos Browser Preview.
+| ID | Requirement | Phase-A evidence | Status |
+| --- | --- | --- | --- |
+| `PRE-CON-001` | Create one exact immutable input and five-key envelope from a canonical normal Base completion. | Exact-input/envelope executable trace. | **PASS, pending canonical progression import** |
+| `PRE-CON-002` | Busy/rejection/seed/Base error/cancellation/invalid completion skips Post without fabricated output. | Error matrix and zero-effect traces. | **PASS, pending canonical progression import** |
+| `PRE-FIN-001` | Selector exposes only canonical catalog entries `0..9`; no raw cursor or `0..50/51` path. | Finite catalog/browse trace. | **PASS** |
+| `PRE-FIN-002` | Start requires both exact catalog availability and progression state `current-first-clear` or `cleared-replayable`. | Unconfigured/locked pre-run rejection trace. | **PASS, cross-layer contract requested** |
+| `PRE-FIN-003` | Base config/integrity/input/cancel/runtime and invalid envelope paths have zero Post effects. | Typed Base error loop and forged completion/envelope cases. | **PASS** |
+| `POST-CON-001` | Post defensively rejects invalid envelope and gives factual rack-full no progression effects. | Forged envelope plus canonical rack-full traces. | **PASS** |
+| `POST-CON-002` | Canonical pass invokes typed progression command before required save. | Ordered pass trace. | **PASS, cross-layer contract requested** |
+| `POST-CON-003` | Committed/duplicate advanced, final-completed and replay facts come only from owner receipt; every success saves. | Receipt-variant trace. | **PASS against requested projection** |
+| `POST-CON-004` | Command/save failures are explicit and retry preserves the same envelope/run ID. | Command failure, save failure and duplicate-save traces. | **PASS against requested projection** |
+| `POST-FIN-001` | Rack-full has zero progression, save, handoff, reward, navigation and result-UI effects. | Six-counter rack-full trace. | **PASS** |
+| `POST-FIN-002` | Baseline pass does only progression command then required save; historical handoff stays dormant. | Ordered effects/counter assertions. | **PASS** |
+| `POST-FIN-003` | First clear of index `9` is `catalog-completed`, never an unlock of scalar index `10`. | Committed/duplicate final-level trace. | **PASS against requested projection** |
 
-### Canonical terminal fixtures
+## Shared harness rules
 
-The normal failed fixture is a valid canonical output with total 15, removed
-15, three completed target boxes, six remaining screws, five committed tray
-screws and zero reservations/transfers. Its accounting is valid because
-`15 >= 3 * 3 + 5`. The normal passed fixture has total/removed 15, five
-completed boxes, zero remaining screws and an empty tray.
+- Use the production neutral catalog/input/completion/output/envelope factories;
+  never cast malformed data into success or strip extra fields.
+- Use exactly `Preparation` and `Post`. Busy/Base/persistence/routing are not
+  extra phases.
+- Canonical output validation context stays separate from the five-key
+  envelope and is stable across Post retry.
+- Record exact call counts for progression, save, handoff, reward, navigation
+  and result presentation.
+- Event acknowledgements and elapsed time never complete Base, command or save.
+- Headless traces prove contracts only; they do not self-approve visual output.
 
-The exact historical under-accounted regression payload is deliberately
-untrusted:
+## `PRE-CON-001` and `PRE-FIN-001` - finite normal start
 
-```ts
-{
-  outcome: { kind: 'failed', reason: 'temporary-tray-full' },
-  resolvedLayoutId: 'Customs1',
-  totalScrewCount: 15,
-  removedScrewCount: 5,
-  completedTargetBoxCount: 3,
-  remainingByColor: {
-    yellow: 3,
-    green: 3,
-    pink: 0,
-    orange: 0,
-    brown: 0,
-  },
-  temporaryTrayCommittedCount: 5,
-  outstandingReservationCount: 0,
-  activeTransferCount: 0,
-}
+**Fixture:** canonical summary `0..9`; public highest playable index `0` or `9`;
+typed start-eligible state; validated run ID; fixed uint32 seed; canonical Base
+pass/rack-full completion.
+
+**Action:** initialize from the finite public view, browse only adjacent catalog
+entries, validate availability/state, create the exact input, call Base once,
+validate completion and create the exact envelope.
+
+**Oracle:**
+
+- catalog entries are exactly index `0..9`, IDs `level-01..level-10`;
+- left at `0` and right at `9` remain in place; `10/51` are not configured;
+- completed campaign initializes at public playable index `9` without exposing
+  private raw cursor;
+- Base receives exactly frozen `{ levelIndex, randomSeed }`;
+- envelope keys are exactly `runId`, `input`, `output`, `startedAtMs`,
+  `endedAtMs`; context is separate;
+- no geometry, display, progression, reward, route or presentation field leaks.
+
+## `PRE-CON-002`, `PRE-FIN-002` and `PRE-FIN-003` - fail closed
+
+**Fixture matrix:** concurrent entry; malformed public highest; scalar-valid but
+unconfigured `10/51`; configured locked entry; invalid run ID/seed; Base
+`level-not-found`, `invalid-level-config`, `level-config-integrity`,
+`invalid-input`, `cancelled`, `runtime-error`; completion/envelope with a foreign
+field.
+
+**Oracle:**
+
+- unconfigured/locked fails before run ID, seed and Base;
+- Base/config/cancel/runtime never creates a replacement failed output;
+- invalid completion/envelope preserves the nested cause and never enters Post;
+- progression, save, handoff, reward, navigation and result-presentation call
+  counts are all zero.
+
+## `POST-CON-001` and `POST-FIN-001` - rack-full and invalid envelope
+
+**Fixture:** one canonical settled `failed/rack-full` envelope and one forged
+envelope enriched with reward/config data.
+
+**Action:** call Post with the original canonical context.
+
+**Oracle:** forged input fails before every effect. Canonical rack-full records
+only the factual branch and headless completion. Both have zero progression,
+save, handoff, reward, navigation and result presentation. No first-clear,
+route or economy conclusion is inferred.
+
+## `POST-CON-002..004` and `POST-FIN-002` - pass ordering and retry
+
+**Fixture matrix:** canonical pass plus command results committed/duplicate
+`advanced`, `catalog-completed`, `replay`; command error/conflict; save accepted
+or failed.
+
+**Oracle:**
+
+1. Envelope validates before effects.
+2. Progression command starts exactly once per Post attempt.
+3. Command error makes save count zero.
+4. Every successful committed or duplicate result makes save count one.
+5. Save failure ends the attempt; same-envelope retry returns duplicate and
+   saves again without rerunning Base.
+6. Handoff, reward, navigation and result-presentation counts stay zero for all
+   variants.
+7. Receipt, not Preparation hint, owns advanced/completed/replay truth.
+
+## `POST-FIN-003` - finite final clear
+
+**Fixture:** canonical pass at index `9`, once as a committed owner result and
+once as an exact duplicate.
+
+**Oracle:** both return the stored `catalog-completed` receipt and require save;
+neither receipt has `newlyUnlockedLevelIndex`. Catalog availability for scalar
+`10` remains `not-configured`. A later replay of index `9` is `replay`, while
+the public highest playable entry remains `9` and campaign status remains
+`catalog-completed`.
+
+## Exact cross-layer dependency request
+
+Before this Gearbox task can finish, the progression owner must provide a
+finite ten-level contract satisfying all of the following:
+
+1. Public view exposes only `highestPlayableUnlockedLevelIndex` guaranteed
+   catalog-backed `0..9` and `campaignStatus: in-progress|catalog-completed`.
+2. A typed per-level query reports `locked`, `current-first-clear` or
+   `cleared-replayable`; raw `progressionCursor` remains private.
+3. First clear of index `0..8` returns `advanced` and may name only the next
+   index `1..9`; first clear of index `9` returns `catalog-completed` and names
+   no new index; later configured clears are `replay`.
+4. Raw persisted values `10`, `12`, `16` and `51` are preserved privately but
+   project publicly to highest playable `9` plus `catalog-completed`; they do
+   not manufacture config.
+5. Command ordering is: validate primitive run ID/index; exact ledger match
+   returns duplicate; same run/different attempted index returns
+   `idempotency-conflict` even when attempted index is unconfigured; only a new
+   run then checks catalog/unlock/campaign eligibility.
+6. Every committed or duplicate `advanced`, `catalog-completed` or `replay`
+   success requires the progression save slot. Conflict, locked,
+   not-configured, malformed or deferred-policy errors require no save.
+7. Negative/unsafe legacy `C_Screw` policy remains deferred with no state
+   install/write/delete until the project owner records the decision.
+
+The progression owner may choose its private representation. Gearbox requests
+observable query/command/save behavior, not an internal implementation.
+
+## Verification
+
+Run from the game Git root:
+
+```powershell
+node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
+node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
+node tools\run-typescript.mjs --test test\base-layer\stage1\level-catalog-contract.test.ts
 ```
 
-It is impossible because completed boxes plus committed tray slots already
-account for fourteen disjoint screws removed from authored plates. Canonical
-validation must return `invalid-run-output` with invariant
-`removed-accounting`.
-
-## `PRE-CON-001` - query, selection and unchanged normal envelope
-
-### Fixture/input
-
-- Progression fake A exposes frontier 0. Its selector actions browse to locked
-  index 1, return to 0 and Start.
-- Progression fake B exposes frontier 51. One variant starts immediately from
-  display level 52; another moves left to 50 and attempts right again.
-- The run-ID generator returns `run-pre-001`, the seed source returns uint32
-  `305419896`, and the clock returns ordered non-negative start/end values.
-- Base asserts object identity for the frozen two-field input and returns one
-  canonical normal output fixture.
-
-### Actions
-
-1. Enter Preparation and read the detached progression view.
-2. Initialize and drive selector actions through the fixed arrow rules.
-3. Recheck `isLevelUnlocked` when Start is requested.
-4. Create the runId, obtain the injected seed and call
-   `createScrewPuzzleRunInput()` with exactly `levelIndex` and `randomSeed`.
-5. Capture `startedAtMs`, call Base once with that same object, capture
-   `endedAtMs`, then create `ScrewPuzzleCompletedRun` from the unchanged input
-   and output.
-
-### Oracle
-
-- Selector initialization equals the frontier without clamping. Index 51 is
-  unlocked, displays 52, enables left and disables right. After left reaches
-  50, right remains disabled.
-- Locked Start at index 1 is rejected before runId, seed or Base work. An
-  accepted Start consumes one runId and one seed only.
-- Base receives one frozen object with exactly the canonical two keys. Display,
-  layout, first-clear, progression, reward, save, platform and route facts are
-  absent.
-- The envelope contains exactly runId, unchanged input/output and ordered
-  timestamps. A normal pass or failure is the only result that can enter Post.
-- The trace order is progression view, selector, accepted selection, runId,
-  seed, input, Base start/completion and envelope creation.
-
-### Future Stage 3 test paths
-
-- `test/gearbox/stage3/preparation-normal.test.ts`
-- `test/gearbox/stage3/selector-boundaries.test.ts`
-
-### Evidence
-
-- `NC-RUN-001`, `NC-RUN-002`, `NC-RUN-003` and `NC-RUN-006` in
-  [the neutral contract](../contracts/STAGE-1-CONTRACTS.md).
-- [Base input/output ownership](../base-layer/INPUT-OUTPUT.md).
-- [Reference Preparation behavior](../reference/gearbox/PREPARATION.md) and
-  [the observed selector flow](../reference/product/GAME-FLOW.md).
-
-## `PRE-CON-002` - rejection, Base error, cancellation and invalid envelope
-
-### Fixture/input
-
-The matrix contains an already-active Gearbox execution, selector Close,
-locked/malformed Start, invalid runId, seed unavailable/runtime error, Base
-`invalid-input`, Base `runtime-error`, confirmed Base `cancelled`, and a normal
-Base return containing the exact under-accounted payload above. A direct Post
-boundary call also receives an untrusted envelope containing that payload to
-prove defense in depth.
-
-### Actions
-
-1. Invoke each case separately with call-count and ordered-trace spies.
-2. For confirmed cancellation, let Base return its typed cancellation error;
-   for modal dismissal, keep the same Base promise/run active and perform one
-   later legal action without returning to Preparation.
-3. For the accounting regression, let Preparation attempt
-   `createScrewPuzzleCompletedRun()` around the invalid output, then separately
-   invoke Post with the forged envelope.
-
-### Oracle
-
-- Overlap returns busy before Preparation data is created and leaves the active
-  execution unchanged.
-- Close requests only the host-close route. Rejected selection consumes no
-  runId or seed and makes no Base call. Invalid runId consumes no seed.
-- Seed failures make no Base call. Base invalid-input/runtime-error/cancelled
-  create no RunOutput substitution, no completed envelope and no Post attempt.
-- Modal dismissal produces no terminal value and resumes the same Base run.
-- Both under-accounted boundary attempts return typed invalid-envelope with
-  nested `invalid-run-output` / `removed-accounting`. Progression command, save,
-  handoff, result presenter and selector-success route call counts remain zero.
-- Every diagnostic preserves its original typed cause; no timeout or event is
-  reinterpreted as successful completion.
-
-### Future Stage 3 test paths
-
-- `test/gearbox/stage3/preparation-errors.test.ts`
-- `test/gearbox/stage3/cancellation-skip.test.ts`
-- `test/gearbox/stage3/invalid-envelope.test.ts`
-
-### Evidence
-
-- `NC-RUN-004`, `NC-RUN-005` and `NC-RUN-006` in
-  [the neutral contract](../contracts/STAGE-1-CONTRACTS.md).
-- [Base cancellation and terminal invariants](../base-layer/INPUT-OUTPUT.md#lifecycle-result-matrix).
-- Failure `S1-NC-RUN-004-REMOVED-ACCOUNTING` and the corrected validator in
-  [`base-run.ts`](../../assets/app/contracts/base-run.ts).
-- [Reference exit and error boundaries](../reference/product/GAME-FLOW.md#7-exit).
-
-## `POST-CON-001` - factual failure has no progression effects
-
-### Fixture/input
-
-A validated completed envelope carries the canonical failed fixture described
-above. Progression, SaveCoordinator and handoff fakes fail the test if invoked.
-The failure presenter has one success variant and one typed failure variant.
-
-### Actions
-
-1. Revalidate the exact envelope at Post entry.
-2. Execute the factual failed branch with each presenter variant.
-3. On presenter success, request selector routing; on presenter failure, expose
-   the typed Post error and retry with the same envelope.
-
-### Oracle
-
-- The valid failed fixture reaches Post and satisfies the removed-accounting
-  lower bound; it is not confused with the forged regression fixture.
-- LevelProgressionCapability, SaveCoordinator and FirstClearHandoffCapability
-  have zero calls on every failure attempt.
-- Presenter success returns a selector route with no embedded frontier. The
-  next Preparation must query the current highest-unlocked index.
-- Presenter failure returns `result-presentation-failed`, changes no domain
-  owner and may be retried with the same envelope.
-
-### Future Stage 3 test path
-
-`test/gearbox/stage3/post-failed.test.ts`
-
-### Evidence
-
-- `NC-RUN-004` and the factual failure boundary in
-  [the neutral contract](../contracts/STAGE-1-CONTRACTS.md).
-- [Reference failure return behavior](../reference/gearbox/POST.md#failed).
-- Project requirement `POST-CON-001` in
-  [the acceptance index](../project/ACCEPTANCE.md#gearbox-owner-scenarios).
-
-## `POST-CON-002` - passed command, required save, handoff and result order
-
-### Fixture/input
-
-A validated passed envelope uses one stable runId/levelIndex. The progression
-fake returns a successful committed advanced receipt, SaveCoordinator returns
-the required progression slot in `succeeded` with no matching issue, the
-optional handoff accepts, and the first-clear presenter succeeds.
-
-### Actions
-
-1. Revalidate the envelope.
-2. Call `recordPassedLevel(runId, levelIndex)` once.
-3. After command success, call `saveAll()` and verify the named slot through
-   `didSaveRequiredLevelProgression()`.
-4. After accepted save, call the optional advanced-only handoff.
-5. Present the result from the authoritative receipt, then return the selector
-   route.
-
-### Oracle
-
-- The ordered trace is envelope validation, passed branch, progression command,
-  command result, save, accepted save, handoff, first-clear presentation and
-  selector route.
-- No save starts before command success. No handoff or success presentation
-  starts before the required save is accepted.
-- Every successful progression result requires save, including replay and
-  duplicate results exercised by `POST-CON-003`.
-- The selector hint from Preparation cannot override the command receipt.
-
-### Future Stage 3 test path
-
-`test/gearbox/stage3/post-passed-order.test.ts`
-
-### Evidence
-
-- `NC-PROG-002`, `NC-PROG-003` and `NC-PROG-004` in
-  [the neutral contract](../contracts/STAGE-1-CONTRACTS.md).
-- [Progression command and save semantics](../retention/level-progression/CONTRACT.md#result-and-save-semantics).
-- [Project save/handoff ordering](../project/ARCHITECTURE.md#save-and-optional-first-clear-handoff).
-
-## `POST-CON-003` - first clear, replay and duplicate truth
-
-### Fixture/input
-
-Four passed-envelope attempts use distinct stable fixtures whose progression
-results are committed advanced, committed replay, duplicate original advanced
-and duplicate original replay. All required saves succeed. The selector hint is
-deliberately stale in at least one variant. Handoff and result spies capture
-identity, value and presentation choice.
-
-### Actions
-
-Run Post for each fixture through command and required save, then allow the
-receipt effect to select handoff eligibility and result presentation.
-
-### Oracle
-
-- Committed and duplicate advanced receipts present first-clear and may invoke
-  exactly the idempotent request `first-clear:<runId>` with the same runId,
-  levelIndex and literal opaque value `2` after save.
-- Committed and duplicate replay receipts present regular success and never
-  invoke handoff.
-- Duplicate execution changes diagnostics only; the stored receipt preserves
-  advanced versus replay truth and save remains required.
-- Value `2` is never named or routed as currency, wallet, inventory or a local
-  grant. Optional handoff is the only consumer.
-- Result selection follows the command receipt, not Preparation's hint.
-
-### Future Stage 3 test path
-
-`test/gearbox/stage3/post-receipt-variants.test.ts`
-
-### Evidence
-
-- [Neutral progression and handoff contracts](../contracts/STAGE-1-CONTRACTS.md#level-progression-contract).
-- [Reference first-clear and replay behavior](../reference/gearbox/POST.md).
-- [Progression idempotency rules](../retention/level-progression/CONTRACT.md#command-algorithm).
-
-## `POST-CON-004` - critical failure and retry safety
-
-### Fixture/input
-
-The matrix covers progression command failure, required save failure after an
-advanced owner commit, save retry returning duplicate, missing optional handoff,
-handoff unavailable/rejected/runtime-error, and result-presenter failure after
-save/handoff. Every retry retains the original canonical envelope and runId.
-
-### Actions
-
-1. Execute each failing attempt and capture all owner effects.
-2. For save failure, retry Post with the same envelope; progression returns the
-   original receipt as duplicate and save succeeds on the later attempt.
-3. For advanced handoff failure and presenter failure, retry only as required
-   by the owning flow policy, using the same `first-clear:<runId>` identity.
-
-### Oracle
-
-- Command failure is critical: no success save, handoff or result presentation
-  occurs, and the failed command commits no owner state.
-- Required save failure is critical: no handoff or success result occurs. The
-  in-memory progression commit is not rolled back or falsely presented as
-  persisted.
-- Same-envelope retry does not rerun Base or advance progression twice. The
-  duplicate command requests save again; only accepted save unlocks later
-  effects.
-- Missing or failed optional handoff is diagnostic and noncritical. It never
-  rolls back saved progression or blocks the correct first-clear result.
-- Presenter failure is explicit after prior committed effects. It causes no
-  rollback; retry repeats command/save safely and reuses the handoff identity.
-- Completion notification handler failure is isolated after Post success and
-  cannot alter the returned result.
-
-### Future Stage 3 test paths
-
-- `test/gearbox/stage3/post-failures.test.ts`
-- `test/gearbox/stage3/post-retry-idempotency.test.ts`
-
-### Evidence
-
-- `NC-PROG-002..004` in
-  [the neutral contract](../contracts/STAGE-1-CONTRACTS.md).
-- [Progression failure and retry rules](../retention/level-progression/CONTRACT.md#failure-and-retry-rules).
-- [Post retry and error criticality](POST.md#error-criticality).
-
-## Stage 1 evidence and Stage 3 handoff
-
-For Stage 1, acceptance means every ID above has an explicit fixture/input,
-actions, oracle, future owner test path and neutral/reference evidence. The
-neutral contract tests must pass now. Stage 3 must implement the listed tests,
-GearboxLab traces and player-visible selector/result QC before these scenarios
-can be marked runtime-complete.
-
-The Gearbox implementation remains unopened until the developer approves Gate
-1. This document neither completes the task/request lifecycle nor approves the
-gate.
+Phase-A expected result: finite Gearbox traces pass, Neutral remains `20/20`,
+Base remains `12/12`. Final Gearbox evidence must rerun after replacing the
+local requested progression projection with the delivered neutral capability.
+
+## Review guide
+
+Objective: verify exactly two finite Gearbox phases whose only successful Post
+effect is progression command followed by required save. Review in this order:
+
+1. This acceptance file: confirm finite invariants, zero-effect matrix and the
+   cross-layer request.
+2. [FLOW.md](FLOW.md), [PREPARATION.md](PREPARATION.md) and
+   [POST.md](POST.md): confirm ownership and ordered phase paths.
+3. [DATA.md](DATA.md): confirm raw progression cursor, Base config and all
+   retention state remain private to their owners.
+4. The executable trace test: confirm production neutral factories, exact
+   catalog bounds, final-level behavior and effect call counts.
+
+Critical risks are treating scalar `10/51` as levels, accepting an unavailable
+public frontier, fabricating a Base failure, embedding validation context in the
+envelope, saving before command success, skipping save for duplicates, calling
+the dormant handoff, or creating level `10` after the final clear.
+
+Known limitations: the finite progression contract/receipt is pending; the
+current local test projection must not ship as neutral authority. Stage 3
+runtime, GearboxLab panel, result/map presentation, economy and all
+player-visible QC remain unopened. The next unopened gate is Gate 1; no worker
+commit or task completion is claimed by this Phase-A draft.

@@ -15,44 +15,44 @@
       "path": "docs/gearbox/FLOW.md",
       "purpose": "Complete two-phase sequence and failure paths.",
       "required": true,
-      "sha256": "68795918e5b55c868e31d309bd1e6196675262e631557306137fc99b33f0bd49",
-      "tokenEstimate": 1789
+      "sha256": "9af716d32c80b494ed357b79b4315d02ace2ec0bcf99e590bc450d0198a483f0",
+      "tokenEstimate": 1705
     },
     {
       "path": "docs/gearbox/PREPARATION.md",
       "purpose": "Preparation behavior and input construction.",
       "required": true,
-      "sha256": "b1ab7c59d6fd5c75114e8ccb69e727b4be6655f8ebddb2d1828ca5650064c1fe",
-      "tokenEstimate": 1874
+      "sha256": "e1c1100ab6b2eedfca13fcf3dc982257386f118f15275fd8bffeccf7b5857e03",
+      "tokenEstimate": 1620
     },
     {
       "path": "docs/gearbox/POST.md",
       "purpose": "Post behavior, commands and save semantics.",
       "required": true,
-      "sha256": "8abcf2e4c1e5c6260a3249bfa697e679fadec65dc4ffd51ee94f4cc95038f39b",
-      "tokenEstimate": 1997
+      "sha256": "02e2b470cd505f3ea094fb0122491c707a08ba1daf19d97995db33c4592dae27",
+      "tokenEstimate": 1366
     },
     {
       "path": "docs/gearbox/DATA.md",
       "purpose": "Orchestration-owned context and receipts.",
       "required": true,
-      "sha256": "d72648179be19f9af97010e1af4203fafa140d79d96c14cba3c1534eadcd9496",
-      "tokenEstimate": 2091
+      "sha256": "3f3f2c74c7b702718956c997987f6b1644f4b53d36723f96c6cc97bc422e3659",
+      "tokenEstimate": 1564
     },
     {
       "path": "docs/gearbox/LAB.md",
       "purpose": "Gearbox trace Lab scenarios.",
       "required": true,
-      "sha256": "30ca4a1002a7440f4c5c4ab0d5dcdc9a1ed5064330724059028882a59b71895a",
-      "tokenEstimate": 43
+      "sha256": "f0425008e9f9bc97d4ffaa3c4ff6984c552db9436144cb06a6e8ee956a5378e6",
+      "tokenEstimate": 1231
     },
     {
       "path": "docs/gearbox/ACCEPTANCE.md",
       "purpose": "Gearbox acceptance IDs.",
       "required": true,
-      "sha256": "8043625236d4d5bf98fd51fe449145bf68222c67cf0696f71a16e82d14aff457",
-      "tokenEstimate": 3784
+      "sha256": "deef78d07dfe1c4f9eb6889e9a18a86ed4019159852ea1f42e46e14a39c724c1",
+      "tokenEstimate": 2640
     }
   ],
-  "generatedAt": "2026-07-20T08:13:57.053Z"
+  "generatedAt": "2026-07-20T08:53:03.622Z"
 }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-finite-level-progression-contract-20260720",
+  "sourceLayerId": "gearbox",
+  "targetLayerId": "retention-level-progression",
+  "originatingTaskId": "stage1-replace-finite-catalog-gearbox-contract",
+  "title": "Provide finite catalog-aware progression facts to Gearbox",
+  "requestedBehavior": "Replace the unbounded public frontier with an exact catalog-aware public view. Expose only highestPlayableUnlockedLevelIndex and campaignStatus; keep raw progressionCursor private. Provide typed locked, current-first-clear and cleared-replayable level states. Define advanced only for first clears of levels 0 through 8, catalog-completed for the first clear of level 9 without manufacturing level 10, and replay for later configured clears. Preserve raw valid legacy cursors 10, 12, 16 and 51 privately. Validate primitive runId and LevelIndex before ledger duplicate or conflict lookup; only new commands check catalog availability and eligibility. Preserve required-save semantics for committed and duplicate successes. Follow the project-owned fail-closed negative legacy defer decision and expose no handoff, reward, map or result-UI behavior.",
+  "requestedPaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md",
+    "test/retention/level-progression/stage1/finite-progression-contract.test.ts"
+  ],
+  "acceptanceCriteria": [
+    "RET-FIN-001 exposes only finite catalog-backed playable view facts",
+    "RET-FIN-002 never reports index 10 or 51 as playable",
+    "RET-FIN-003 distinguishes advanced catalog-completed and replay without level 10",
+    "RET-FIN-004 preserves primitive-validation duplicate and conflict precedence",
+    "RET-FIN-005 preserves high positive cursor privately and requires save for every committed or duplicate success",
+    "RET-FIN-006 applies the project-owned negative legacy defer without install write or delete"
+  ],
+  "evidencePaths": [
+    ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
+    ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json",
+    ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage1/finite-contract-traces.test.ts"
+  ],
+  "status": "accepted",
+  "targetTaskId": "stage1-replace-finite-level-progression-contract"
+}

@@ -4,6 +4,6 @@
   "agentId": "retention-level-progression-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-revalidate-progression-after-neutral-accounting",
-  "lastHydratedAt": "2026-07-17T08:04:00.311Z"
+  "lastHydratedTaskId": "stage1-replace-finite-level-progression-contract",
+  "lastHydratedAt": "2026-07-20T08:34:58.832Z"
 }

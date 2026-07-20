@@ -1,16 +1,36 @@
-# Level progression - contract
+# Level progression - finite public contract request
 
-## Canonical neutral surface
+## Authority and blocking state
 
-The executable neutral authority is [level-progression.ts](../../../assets/app/contracts/level-progression.ts) and its normative explanation is [STAGE-1-CONTRACTS.md](../../contracts/STAGE-1-CONTRACTS.md#level-progression-contract). This feature implements those names, fields, result variants, tokens and constants verbatim. It does not create a second public interface.
+This feature document owns progression semantics. The canonical cross-layer
+types must be delivered by `neutral-contracts-agent` in
+`assets/app/contracts/level-progression.ts`; this layer does not edit that file
+or create a second shipping interface. The current executable test uses a local
+consumer projection only and the progression task remains blocked until the
+Neutral receipt exists.
 
-Public token: `LEVEL_PROGRESSION` (`giai-do-vit.level-progression`).
+Public token remains `LEVEL_PROGRESSION`
+(`giai-do-vit.level-progression`). Slot ID and version remain unchanged at
+`giai-do-vit.level-progression` / `1`.
+
+## Requested neutral query surface
 
 ```ts
+interface LevelProgressionView {
+  readonly highestPlayableUnlockedLevelIndex: LevelIndex; // exact 0..9
+  readonly campaignStatus: 'in-progress' | 'catalog-completed';
+}
+
+type LevelProgressionLevelState =
+  | { readonly kind: 'locked'; readonly levelIndex: LevelIndex }
+  | { readonly kind: 'current-first-clear'; readonly levelIndex: LevelIndex }
+  | { readonly kind: 'cleared-replayable'; readonly levelIndex: LevelIndex };
+
 interface LevelProgressionCapability {
   getView(): Readonly<LevelProgressionView>;
-  isLevelUnlocked(levelIndex: LevelIndex): boolean;
-  isFirstClear(levelIndex: LevelIndex): boolean;
+  getLevelState(
+    levelIndex: LevelIndex,
+  ): Result<Readonly<LevelProgressionLevelState>, LevelProgressionQueryError>;
   recordPassedLevel(
     runId: RunId,
     levelIndex: LevelIndex,
@@ -18,34 +38,77 @@ interface LevelProgressionCapability {
 }
 ```
 
-## Queries
+`getView()` contains exactly the two shown fields. `getLevelState()` accepts
+only a configured index and returns typed `level-not-configured` otherwise.
+Both queries are detached, frozen and side-effect free: no state mutation,
+storage, event, Base call, raw cursor or ledger exposure.
 
-| Query | Result | Side effects | Rule |
-| --- | --- | --- | --- |
-| `getView()` | Frozen/detached `LevelProgressionView` | None | Returns the current highest unlocked index. |
-| `isLevelUnlocked(levelIndex)` | `boolean` | None | True when `levelIndex <= highestUnlockedLevelIndex`. |
-| `isFirstClear(levelIndex)` | `boolean` | None | UI/trace hint: true only when the index equals the current frontier. It is not authoritative for Post. |
+Projection from private state is exact:
 
-Queries never mutate, save, emit an event, read storage or expose the ledger. Runtime callers must provide a valid neutral `LevelIndex`; invalid external data is rejected before capability invocation by its owning boundary.
+| Private cursor | Public highest | Status | Configured level states |
+| ---: | ---: | --- | --- |
+| `0..9` | same cursor | `in-progress` | lower = replayable, equal = current first clear, higher = locked |
+| `>=10` | `9` | `catalog-completed` | all `0..9` = replayable |
 
-## Command algorithm
+## Requested receipts
 
-`recordPassedLevel()` is the only mutation command. The implementation validates runtime values even when TypeScript brands are present and linearizes overlapping calls in invocation order. It performs ledger lookup and `FeatureState.updateAtomically()` without awaiting an external operation between them.
+```ts
+type RecordPassedLevelReceipt =
+  | {
+      readonly effect: 'advanced';
+      readonly firstClear: true;
+      readonly runId: RunId;
+      readonly levelIndex: LevelIndex; // 0..8
+      readonly newlyUnlockedLevelIndex: LevelIndex; // 1..9
+    }
+  | {
+      readonly effect: 'catalog-completed';
+      readonly firstClear: true;
+      readonly runId: RunId;
+      readonly levelIndex: LevelIndex; // exactly 9
+    }
+  | {
+      readonly effect: 'replay';
+      readonly firstClear: false;
+      readonly runId: RunId;
+      readonly levelIndex: LevelIndex; // configured 0..9
+    };
+```
 
-1. If `runId` or `levelIndex` is invalid, return `invalid-command`; state is unchanged.
-2. Look up the durable ledger by `runId`.
-3. If the run exists with the same level, return the stored receipt with `execution: duplicate`, `ownerStateChanged: false` and the required-save descriptor. Do not mutate again.
-4. If the run exists with another level, return `idempotency-conflict` containing original and attempted indices. Do not save or hand off as success.
-5. If the level is greater than the current highest unlocked index, return `invalid-command` for `levelIndex`; a caller cannot use this command to skip a locked frontier.
-6. If the level equals the frontier, create an `advanced` receipt whose current frontier is exactly `levelIndex + 1`. Validate that result as `LevelIndex`, then atomically update frontier and append the receipt.
-7. If the level is lower than the frontier, create a `replay` receipt with unchanged previous/current frontier and atomically append it to the ledger.
-8. Return the new receipt with `execution: committed`, `ownerStateChanged: true` and the required-save descriptor.
+Receipts expose no previous/current raw cursor. `catalog-completed` has no
+`newlyUnlockedLevelIndex`; scalar index `10` is never a receipt-created level.
+`RecordPassedLevelResult` retains committed/duplicate execution,
+`ownerStateChanged`, exact stored receipt and the required-save descriptor.
 
-A state-validation or atomic-update failure returns `state-error` and no draft is committed.
+## Command ordering and eligibility
 
-## Result and save semantics
+`recordPassedLevel()` is the only mutation command. It must validate runtime
+values despite TypeScript brands and linearize overlapping calls.
 
-Every success carries:
+1. Validate primitive `runId`, then scalar `LevelIndex`. Invalid values return
+   `invalid-command` before ledger access.
+2. Look up the durable ledger by valid `runId`.
+3. Same run and same level returns the exact stored receipt as `duplicate`, no
+   mutation, save required.
+4. Same run and different level returns `idempotency-conflict` before catalog
+   availability. Thus attempted `10` or `51` is still a conflict.
+5. For a new run only, require exact catalog availability; otherwise return
+   `level-not-configured`.
+6. If cursor is `0..9` and the configured candidate is greater, return
+   `level-locked`.
+7. Candidate equal cursor `0..8` commits `advanced`, cursor `+1` and one ledger
+   record.
+8. Candidate/cursor both `9` commits `catalog-completed`, private cursor `10`
+   and one ledger record.
+9. A lower configured candidate, or any configured candidate with cursor
+   `>=10`, commits `replay` and preserves the raw cursor.
+
+A draft/state validation failure returns `state-error`; no partial state is
+committed. New command errors contain no save descriptor.
+
+## Required save semantics
+
+Every committed or duplicate success carries:
 
 ```ts
 save: {
@@ -55,45 +118,31 @@ save: {
 }
 ```
 
-This applies to new first clear, new replay and identical duplicate retry. Post cannot infer whether an earlier attempt saved. It calls `SaveCoordinator.saveAll()` and uses `didSaveRequiredLevelProgression()`; command success alone is not completed Post success.
+Gearbox Post calls the command before `SaveCoordinator.saveAll()` and verifies
+the named slot. Command success alone is not Post success. A failed save is
+retryable using the same run/envelope; the retry returns the stored receipt and
+requests save again. Conflict, malformed, locked, not-configured and
+legacy-policy-deferred branches require no save.
 
-| Command result | Frontier | Ledger this call | First-clear handoff eligibility |
-| --- | --- | --- | --- |
-| committed `advanced` | `+1` | append | Only after required save succeeds. |
-| committed `replay` | unchanged | append | Never. |
-| duplicate original `advanced` or `replay` | unchanged | none | Receipt retains its fact; Post still saves. Handoff remains idempotent and only follows an advanced receipt plus successful save. |
-| conflict/error | unchanged | none | Never. |
+## Errors, dependencies and events
 
-## Required and optional dependencies
+The public command error union must distinguish:
 
-Required domain dependencies:
+- `invalid-command` (`runId` or `levelIndex`);
+- `idempotency-conflict` with original/attempted scalar indices;
+- `level-not-configured`;
+- `level-locked`;
+- `state-error`.
 
-- neutral `LevelIndex`, `RunId`, capability and result types;
-- pinned `FeatureState` for private atomic state;
-- pinned `SaveSlot`/`SaveBinding` and `SaveCoordinator` report semantics;
-- injected storage/bootstrap access for the separate raw `C_Screw` import.
+Required implementation dependencies are neutral `LevelIndex`, `RunId`,
+catalog availability, `FeatureState`, save binding/coordinator contracts and an
+injected raw-key bootstrap adapter. A diagnostic sink is optional.
 
-Optional dependency:
+Forbidden dependencies are concrete Base/Gearbox implementations, a service
+locator, selector/map/result presenters, economy/reward/wallet, energy, shop,
+navigation and `FIRST_CLEAR_HANDOFF`. The historical handoff contract/value `2`
+remains dormant provenance and is never injected or called.
 
-- a diagnostic logger/issue sink. Its absence cannot change state semantics.
-
-Forbidden dependencies:
-
-- concrete Base Layer or Gearbox modules;
-- selector/result presenters or navigation;
-- `FIRST_CLEAR_HANDOFF`, wallet, inventory, reward or portal services;
-- a global service locator or raw-string capability lookup.
-
-## Events
-
-Gate 1 defines no public progression `EventToken`. The command `Result` and required `SaveReport` are the critical completion path. `FeatureState` listeners, if used internally by a feature Lab, are not cross-feature events and cannot prove persistence.
-
-Any future public event requires a neutral-contract owner request and may describe only a fact after both the owner commit and required save succeed. No caller may wait for an event to complete the command, save or handoff.
-
-## Failure and retry rules
-
-- `invalid-command`, `idempotency-conflict` and `state-error` are typed command failures.
-- Storage/bootstrap failures are persistence issues, not successful command results.
-- Save failure is critical and retryable. It does not roll back the in-memory owner commit, manufacture first-clear success or authorize platform handoff.
-- Retrying the same run/level is safe because it returns the original durable receipt and requests save again.
-- The optional value-`2` platform handoff is outside this feature and cannot mutate or roll back progression.
+No public progression event is defined in Stage 1. Critical completion uses the
+command `Result` followed by required save; an event may never substitute for
+either.

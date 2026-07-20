@@ -1,166 +1,148 @@
-# Giai Do Vit - Gearbox data
+# Giai Do Vit - Finite Gearbox data
 
-## Ownership and canonical types
+## Ownership
 
-Gearbox owns ephemeral orchestration data only. It does not own a persistent
-feature state or define another RunInput, RunOutput, progression receipt or
-handoff request. Canonical TypeScript authority remains in:
+Gearbox owns transient orchestration values only. It has no save slot and keeps
+no persistent frontier, command ledger, catalog definition, Base board,
+currency, energy, shop, map or platform state.
 
-- [base-run.ts](../../assets/app/contracts/base-run.ts) for LevelIndex, RunSeed,
-  RunId, ScrewPuzzleRunInput, ScrewPuzzleRunOutput and
-  ScrewPuzzleCompletedRun;
-- [level-progression.ts](../../assets/app/contracts/level-progression.ts) for
-  views, command results, receipts and required-save checks;
-- [first-clear-handoff.ts](../../assets/app/contracts/first-clear-handoff.ts)
-  for the optional request, receipt and literal opaque value 2;
-- [the pinned Gearbox core](../../assets/game-kit/src/core/Gearbox.ts) for
-  RunContext, PhaseError, busy handling and the two-phase lifecycle.
+Canonical types remain with their owners:
 
-The sketches below describe planned Gearbox-owned projections and traces for
-Stage 3. They do not replace those exports.
+- `level-catalog.ts`: catalog identity and exact availability;
+- `base-run.ts`: immutable input, canonical Base completion, factual output,
+  frozen-start context and completed envelope;
+- the pending finite `level-progression.ts`: public view, per-level state,
+  command result/receipt and save requirement;
+- pinned game-kit: Gearbox two-phase lifecycle and `SaveCoordinator` report.
 
-## Per-execution data
+The historical first-clear handoff contract is not active Gearbox data. Its
+literal `2` is not a reward amount and is neither read nor copied by the finite
+flow.
 
-| Data | Lifetime | Owner/use | Forbidden content |
+## Per-execution values
+
+| Value | Lifetime | Meaning | Forbidden content |
 | --- | --- | --- | --- |
-| RunContext | One execute request | Entry source/request timing for trace. | Gameplay randomness or retention state. |
-| SelectionSnapshot | Preparation selector session | Highest/selected/display/unlocked/first-clear hint. | Mutable progression reference or Base layout. |
-| ScrewPuzzleRunInput | Frozen Base call | Exact levelIndex and randomSeed. | Display, layout, reward, first-clear, route or platform data. |
-| ScrewPuzzleCompletedRun | Preparation success through Post/retry | Stable runId, unchanged input/output and timing facts. | Save, handoff, result UI or progression decisions. |
-| PostProcessingTrace | One Post attempt, linked by runId | Ordered command/save/handoff/presenter facts. | Authoritative retention state. |
-| GearboxPostResult | Successful Post return | Branch, route and detached receipts needed for inspection. | Private state references or concrete service handles. |
+| `RunContext` | One outer execution | Entry source/timestamp for diagnostics. | Gameplay seed, raw progression cursor or feature state. |
+| `FiniteSelectionSnapshot` | One Preparation selector session | Canonical entries, selected entry, finite campaign status and typed level state. | Unconfigured scalar, geometry, map node, reward or mutable owner state. |
+| `ScrewPuzzleRunInput` | One Base call | Exact frozen `{ levelIndex, randomSeed }`. | Catalog/definition, display, progression, reward, route. |
+| `ScrewPuzzleBaseRunCompletion` | Base return boundary | Exact `{ output, outputValidationContext }`. | Foreign fields or mutable wrapper. |
+| `CompletedRunBundle` | Preparation success through Post/retry | Exact five-key envelope plus the same separate canonical context. | Context embedded in envelope, save/result/route fields. |
+| `GearboxTrace` | One phase attempt | Ordered immutable observations and call counts. | Authoritative feature state or success inferred from events. |
+| `HeadlessPostResult` | Successful Post return | Rack-full/no-effects or pass effect/execution after accepted save. | Reward grant, map route, result UI or private progression data. |
 
-Gearbox keeps no profile data between application boots. The completed envelope
-may be retained in memory only while an explicit Post retry is offered. Durable
-idempotency belongs to the progression command ledger and optional platform
-handoff, not to an in-memory Gearbox flag.
+## Finite selection snapshot
 
-## SelectionSnapshot
+The requested shape is a detached immutable projection:
 
-The Stage 3 Preparation model will expose a detached immutable snapshot with:
+```ts
+interface FiniteSelectionSnapshot {
+  readonly entries: readonly LevelCatalogEntrySummary[]; // exact 0..9
+  readonly selectedLevelIndex: LevelIndex;                // one available entry
+  readonly displayNumber: number;                         // from catalog entry
+  readonly levelState:
+    | 'locked'
+    | 'current-first-clear'
+    | 'cleared-replayable';
+  readonly campaignStatus: 'in-progress' | 'catalog-completed';
+  readonly leftEnabled: boolean;
+  readonly rightEnabled: boolean;
+}
+```
 
-| Field | Source and meaning |
-| --- | --- |
-| highestUnlockedLevelIndex | Current progression view at selector entry. |
-| selectedLevelIndex | Current validated selection. Initializes to the frontier without clamping. |
-| displayLevel | selectedLevelIndex + 1 for presenter copy only. |
-| unlocked | Result of isLevelUnlocked for this selection. |
-| firstClearHint | Result of isFirstClear for selector copy/trace only. |
-| leftEnabled | True only when selectedLevelIndex is greater than 0. |
-| rightEnabled | True only when selectedLevelIndex is less than 50. |
+The public progression view contributes only
+`highestPlayableUnlockedLevelIndex` and `campaignStatus`. Raw
+`progressionCursor` is private and may preserve legacy values above `9` without
+manufacturing an entry. Gearbox validates the public highest index against the
+canonical catalog and fails closed if it is unavailable.
 
-The snapshot is replaced after an accepted arrow action. It is not passed to
-Base or persisted. The required boundary case is highest and selected index 51:
-display 52, unlocked true, left enabled and right disabled. Left then reaches
-50; right remains disabled at 50.
+The snapshot is replaced after an accepted browse action and never passed to
+Base or persistence.
 
-## Completed envelope identity
+## Completed-run bundle
 
-Preparation creates one runId after Start passes the unlock check. That identity
-must remain stable for:
+Preparation retains this internal pair for Post:
 
-- the Base completed envelope;
-- recordPassedLevel command calls;
-- every same-envelope Post retry;
-- first-clear handoff identity first-clear:<runId>;
-- ordered trace correlation.
+```text
+{
+  run: ScrewPuzzleCompletedRun,                         // exact five keys
+  outputValidationContext: Canonical...ValidationContext // separate
+}
+```
 
-startedAtMs is captured immediately before BaseLayer.run. endedAtMs is captured
-only after a normal Base result. createScrewPuzzleCompletedRun validates the
-exact envelope and creates a detached/frozen canonical value. Cancellation and
-errors never produce it. The canonical output validation includes the
-removed-accounting lower bound; if it fails, Gearbox retains the nested
-invariant as diagnostic trace detail but creates no envelope and owns no copy of
-the Base counters.
+The context is produced before Base interaction from trusted catalog/snapshot
+facts and returns inside the canonical Base completion. It is used only to
+revalidate output and envelope; it is not serialized as player/profile data.
 
-## Planned successful Post result
+Cancellation, config/integrity/input errors, runtime errors and invalid
+completions never produce the bundle.
 
-GearboxPostResult is a detached inspection/result projection with one of two
-branches:
+## Requested finite progression surface
 
-| Branch | Required facts |
-| --- | --- |
-| failed | outcome failed, route selector, presentation failure-result, progression/save/handoff marked not-applicable. |
-| passed | outcome passed, route selector, authoritative RecordPassedLevelResult, accepted required SaveReport, presentation first-clear or replay, and handoff diagnostic status. |
+Gearbox requires the neutral capability to expose behavior equivalent to:
 
-The handoff diagnostic status is one of not-applicable, unavailable, accepted,
-duplicate, rejected or runtime-error. It is not a grant receipt owned by
-Gearbox, and it never changes the authoritative progression receipt.
+```ts
+getView(): {
+  highestPlayableUnlockedLevelIndex: LevelIndex; // catalog-backed 0..9
+  campaignStatus: 'in-progress' | 'catalog-completed';
+}
+getLevelState(levelIndex):
+  | 'locked'
+  | 'current-first-clear'
+  | 'cleared-replayable';
+recordPassedLevel(runId, levelIndex): Promise<Result<...>>;
+```
 
-A Post error returns PhaseError instead of a successful GearboxPostResult. When
-an error happens after an owner commit, the error/trace records that fact so UI
-does not pretend nothing happened. It still exposes no mutable owner state.
+The command success contains `execution: committed|duplicate`, the exact stored
+receipt effect `advanced|catalog-completed|replay`, and a required save marker
+for slot `giai-do-vit.level-progression`. An `advanced` receipt may name only
+`1..9`; `catalog-completed` contains no newly unlocked index. The feature owns
+all mutation, cursor interpretation, ledger and error precedence.
 
-## Ordered trace contract
+The local declarations in the Phase-A trace test are temporary consumer
+expectations, not production authority. Final Gearbox evidence must import the
+neutral contract delivered through the cross-layer receipt.
 
-The development GearboxLab and future tests must capture ordered immutable
-records through the same production phase APIs. Minimum Preparation steps are:
+## Ordered trace
 
-1. preparation-started
-2. progression-view-read
-3. selector-initialized
-4. selector-action for every browse/start/close action
-5. selection-accepted or selection-rejected
-6. run-id-created
-7. seed-resolved
-8. input-created
-9. base-started
-10. base-completed or base-error
-11. envelope-created when normal
+Minimum Preparation steps:
 
-Minimum Post steps are:
+1. `preparation/started`
+2. catalog summary/view read and validated
+3. selector initialized/browsed
+4. exact availability checked
+5. progression level state checked
+6. run ID and seed created only after eligibility
+7. exact input created
+8. Base started
+9. Base completed or typed error
+10. exact completion/envelope validated when normal
 
-1. post-started
-2. envelope-validated
-3. outcome-failed or outcome-passed
-4. progression-command-started/result for passed only
-5. save-started/report/accepted-or-failed for every command success
-6. handoff-started/result for advanced after accepted save only
-7. handoff-skipped for replay or absent optional capability
-8. result-presentation-started/result
-9. selector-route-returned
-10. post-completed
+Minimum Post steps:
 
-Each trace record includes runId when one exists, attempt number, monotonic
-sequence number, step name, status and detached factual detail. Diagnostic
-cause values may be inspected in development but are not persisted as profile
-state. No trace/event acknowledgement controls the domain path.
+1. `post/started`
+2. envelope validated or rejected
+3. factual rack-full or pass branch
+4. progression command started/result for pass only
+5. required save started/result for command success only
+6. headless completion
 
-## Phase errors and route facts
+Each trace record is immutable and may carry attempt, sequence, run ID and
+detached factual detail. No trace/event acknowledgement is an owner command or
+save proof.
 
-Preparation errors use phase preparation and distinguish busy at the outer
-Gearbox boundary, selection-closed, selection-rejected, invalid-run-id,
-seed-unavailable, seed-runtime-error, invalid-input, cancelled, runtime-error
-and invalid-envelope.
+## Effect counters and retry identity
 
-Post errors use phase post and distinguish invalid-envelope,
-progression-command-failed, save-failed and result-presentation-failed. Optional
-handoff failures are not PhaseError because the contract makes them
-noncritical.
+The Stage 1 harness records exact counts for progression, save, handoff, reward,
+navigation and result presentation. The latter four remain zero in every
+baseline scenario. Rack-full and every invalid/skip-Post path have all six zero.
 
-Routes are typed orchestration facts such as selector or host-close. They carry
-no level frontier. A selector route begins a new Preparation query so it cannot
-use a stale Post copy of progression state.
+For Post retry, `runId`, input, output, timing and validation context remain
+stable. Duplicate owner success still requests save. Retrying Post never reruns
+Base or creates a new run identity.
 
-## Retry and idempotency data
+## Persistence exclusion
 
-| Retry situation | Stable data | Owner behavior |
-| --- | --- | --- |
-| Preparation rejection before Base | No runId/envelope | Player may choose again; no owner state changed. |
-| Base cancellation/error | No envelope | Start a new Gearbox execution only after returning to selector. |
-| Post command error | Same completed envelope for an explicit Post retry | Failed owner command leaves state unchanged. |
-| Save failure after command success | Same envelope/runId | Duplicate command returns original receipt and requests save again. |
-| Advanced handoff failure | Saved progression plus same handoff ID | Failure is diagnostic; normal result still completes. |
-| Presenter failure after save/handoff | Same envelope/runId and prior trace | Duplicate command/save and idempotent advanced handoff make retry safe. |
-
-Full Gearbox.execute is not rerun merely to repair a Post save/presenter error,
-because that would replay Base and create a different run identity. The
-game-specific retry policy re-invokes Post with the retained canonical envelope.
-
-## Mutation and persistence exclusions
-
-Gearbox never stores highest unlocked index, the progression ledger, migration
-state, handoff ledger, wallet value or Base board state. It coordinates typed
-owners and stores only transient flow data. SaveCoordinator reports are proof
-of attempted persistence, not mutable Gearbox state. EventHub is used only for
-post-success notifications after the critical path has completed.
+Gearbox does not persist selector state or command results. It only verifies a
+`SaveCoordinator` report for the owner-required progression slot. Private
+cursor/ledger state and legacy migration belong exclusively to progression.

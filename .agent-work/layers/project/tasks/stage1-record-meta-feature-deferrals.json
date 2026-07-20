@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-meta-feature-deferrals",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "ready",
+  "title": "Record Stage 1 target-feature and unsafe legacy deferrals",
+  "acceptanceIds": [
+    "PRJ-S1-META-DECISION-001",
+    "PRJ-S1-META-DEFER-001",
+    "PRJ-S1-NEGATIVE-LEGACY-DEFER-001",
+    "PRJ-FL-S1-META-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "stage1-meta-feature-defer-request"
+  ],
+  "tokenBudget": 50000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-activate-approved-replacement-gate0",
+      "stage1-finalize-base-contract-learning"
+    ],
+    "requestIds": [
+      "stage1-meta-feature-deferrals-20260720"
+    ]
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false
+}

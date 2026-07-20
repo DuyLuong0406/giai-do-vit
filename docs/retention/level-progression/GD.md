@@ -1,67 +1,104 @@
-# Level progression - game design
+# Level progression - finite ten-level game design
 
-## Classification and phase
+## Classification and current phase
 
 - Feature ID: `level-progression`.
 - Classification: `simple` retention feature.
-- Presentation mode: `visual-approved` for the visible lock, unlock, first-clear and replay states.
-- Current task: headless Stage 1 specification only. It creates no Cocos nodes and does not approve a player-visible implementation.
+- Current presentation mode: `headless` for corrective Stage 1 contract work.
+- Active task: `stage1-replace-finite-level-progression-contract`.
 
-The feature has one player purpose: remember the highest unlocked zero-based level index so a successful first clear opens the next level and a replay does not advance again. It is a permanent, non-expiring progression record. It has no claim cycle, reset schedule, season, energy, currency or player-facing reset action.
+This feature remembers campaign progress for the exact configured catalog
+`level-01..level-10` (indices `0..9`). It is permanent and non-expiring. The
+current task freezes domain semantics and executable traces only; it creates no
+Cocos nodes, map, result screen or runtime feature implementation.
 
 ## Player rules
 
-1. A new or validly reset profile starts with level index `0` unlocked.
-2. Preparation reads the feature view before showing level selection.
-3. An index at or below `highestUnlockedLevelIndex` is unlocked. A greater index is locked.
-4. Only a normally completed Base run whose factual outcome is `passed` may reach the progression command through Post.
-5. Passing the current frontier advances the highest unlocked index by exactly one.
-6. Passing an earlier unlocked level is a replay. It succeeds without changing the frontier and is not a first clear.
-7. A failed, cancelled, invalid or errored Base run never invokes the command and never changes progression.
-8. The command receipt, not a pre-run UI query, is the authoritative first-clear decision.
+1. A fresh compatible profile starts with raw private `progressionCursor = 0`.
+2. The public view exposes only the highest playable configured index and
+   whether the finite campaign is still in progress or completed.
+3. While the cursor is `0..9`, lower configured indices are replayable, the
+   cursor index is the current first-clear level, and higher configured indices
+   are locked.
+4. First-clearing an index `0..8` advances exactly once and unlocks only the
+   next configured index `1..9`.
+5. First-clearing index `9` records `catalog-completed`; it never creates or
+   unlocks scalar index `10`.
+6. After completion, every configured index `0..9` is replayable and no new
+   first-clear exists.
+7. Only a canonical passed Base envelope may cause Gearbox Post to call
+   `recordPassedLevel(runId, levelIndex)`. Base failure, cancellation, config
+   error or invalid envelope has zero progression effects.
+8. The command receipt is the authoritative `advanced`,
+   `catalog-completed` or `replay` fact. A pre-run query is only a start-state
+   fact.
+9. Every committed command and exact duplicate success requires the named
+   progression save. A rejected command requires no save.
 
-The reference selector arrows browse indices `0..50`, but this is a Gearbox presentation bound. Stored progression has no product-level upper clamp. In particular, clearing index `50` records index `51`, and an initialized index `51` can represent display level `52`.
+## Finite view versus private compatibility cursor
+
+The raw `progressionCursor` is private persistence compatibility data. Valid
+raw values `10`, `12`, `16`, `51` and other non-negative safe integers are
+preserved rather than rewritten. They all project to the same finite public
+view:
+
+```text
+highestPlayableUnlockedLevelIndex = 9
+campaignStatus = catalog-completed
+```
+
+Neither Gearbox nor UI can read the raw cursor or interpret it as a level.
+Scalar-valid indices `10` and `51` remain `not-configured` in the Base catalog.
+The historical display-level-52 behavior is preserved only as reference
+evidence, not as an approved product level.
 
 ## Lifecycle
 
 ### Entry
 
-Before selection becomes ready, the composition root initializes the feature from its versioned save slot. When no valid v1 slot exists, the feature-owned bootstrap importer may read legacy key `C_Screw` under the migration rules in [DATA.md](DATA.md). The feature then exposes a readonly view through the neutral capability.
+The feature initializes from versioned slot
+`giai-do-vit.level-progression`, version `1`. A valid slot wins and the raw
+legacy key is not read. When no valid v1 state exists, the bootstrap adapter may
+evaluate `C_Screw` under [DATA.md](DATA.md).
+
+Observed `parseInt(value) || 0` compatibility is retained for missing, empty,
+nonnumeric, zero and non-negative safe values. Negative, unsafe or non-finite
+results return typed `legacy-policy-deferred`; they install no owner state,
+write no v1 slot and never alter/delete the raw key. The project owner must
+record this explicit defer before the progression task can finish.
 
 ### Progression
 
-Post calls `recordPassedLevel(runId, levelIndex)` only for a passed run. A first execution commits both its domain receipt and the durable idempotency-ledger entry. Post must then save the named slot before treating the result as successful. Replay and duplicate retry also require save according to the neutral contract.
+Post calls the command only for a passed configured run. A new success commits
+one immutable receipt plus one durable ledger record atomically. An exact retry
+returns that stored receipt without a second mutation. Same-run/different-level
+reuse is a conflict even when the attempted scalar is unconfigured.
 
 ### Return
 
-After successful save, Gearbox presents either the first-clear or replay route from the command receipt and returns to selection. The feature does not navigate, render a result screen or call a platform service.
+After the command and required save succeed, Gearbox may continue its headless
+baseline flow. Map routing, hard badges, `Epic!`, emoji/rays, `+50`, wallet,
+energy, shop and result presentation are deferred project concerns, not
+progression behavior.
 
-## Independent operation
+## Ownership and independent operation
 
-The feature runs and is testable with neutral value types, fake storage and no concrete Base Layer or Gearbox. Disabling or replacing it in a development composition cannot prevent the Base Layer from executing. The baseline product composition requires a progression capability for selection, but that dependency is outside Base.
+The feature owns only:
 
-## Ownership and exclusions
+- private v1 cursor/ledger state and validation;
+- finite readonly query projection;
+- idempotent passed-level command and receipts;
+- save binding and safe legacy-bootstrap boundary.
 
-The feature owns:
+It never owns puzzle/config data, Base output, selection orchestration,
+SaveCoordinator ordering, concrete UI, navigation, reward/economy, energy,
+shop, platform services or the dormant first-clear handoff. It remains testable
+with the neutral catalog/types and fake persistence, with no concrete Base or
+Gearbox implementation.
 
-- private v1 state and validation;
-- the public save-slot binding;
-- one-time legacy import semantics;
-- side-effect-free progression queries;
-- the idempotent passed-level command and stored receipts.
+## Acceptance authority
 
-It does not own:
-
-- puzzle state, run outcome or level layout selection;
-- selector or result-screen nodes and navigation;
-- SaveCoordinator orchestration in Post;
-- the optional first-clear handoff or opaque value `2`;
-- wallet, inventory, reward, milestone or portal state.
-
-The catalogued reference milestone thresholds `5, 10, 20, 30, 40, 60` have no proven claim flow or state and remain out of scope.
-
-## Evidence and approval status
-
-The in-session first unlock and replay presentation are observed. Reload persistence, malformed legacy values and initialized index `51` are compiled-build/static evidence and become explicit tests. The proposed rule for a negative parsed legacy value is to report an issue and fall back to `0`; this remains pending explicit developer approval at Gate 1.
-
-Reference: [BEHAVIOR.md](../../reference/retention/level-progression/BEHAVIOR.md), [USER-FLOW.md](../../reference/retention/level-progression/USER-FLOW.md), and [project architecture](../../project/ARCHITECTURE.md).
+`RET-CON-001` and `RET-FIN-001..006` in [ACCEPTANCE.md](ACCEPTANCE.md) own the
+finite contract. Phase-A traces are executable now. Final Stage 1 completion is
+blocked on a Neutral public-contract receipt and a Project defer/learning
+receipt. Gate 1, Stage 2 and runtime remain closed.

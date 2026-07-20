@@ -1,61 +1,96 @@
-# Level progression - acceptance
+# Level progression - corrective Stage 1 acceptance
 
-## Gate 1 acceptance owner
+## Status and boundary
 
-`RET-CON-001` is the owning acceptance group for the private v1 progression feature. Stage 1 freezes the requirements and test map below; it does not claim the Stage 4 implementation or player-visible QC already exists.
+`RET-CON-001` and `RET-FIN-001..006` own the finite ten-level progression
+contract. Current Phase-A docs and the private-domain trace are
+**FIX_READY / BLOCK_READY** once both cross-layer requests are routed. They do
+not claim a runtime feature, persistence adapter, Cocos UI, visual QC, Gate 1
+or Stage 2.
 
 ## Acceptance matrix
 
-| Case | Requirement | Planned executable evidence |
+| ID | Requirement | Current evidence/status |
 | --- | --- | --- |
-| `RET-CON-001-A` | Feature is classified `simple`, owns only private progression state, and imports no concrete Base, Gearbox or platform implementation. | Dependency/import test and minimal feature-only composition. |
-| `RET-CON-001-B` | Default valid state is frontier `0` with an empty ledger; all exposed views are detached/readonly. | State validation and query immutability tests. |
-| `RET-CON-001-C` | Public logical slot is exactly `giai-do-vit.level-progression`, version `1`, and its binding rejects partial/invalid candidates. | Save-slot creation, binding replacement and SaveReport identity tests. |
-| `RET-CON-001-D` | A valid v1 slot loads without reading `C_Screw`, even when conflicting legacy data exists. | Fake-storage ordered-call assertion. |
-| `RET-CON-001-E` | Missing, malformed, wrong-version or owner-invalid v1 data enters the one-time legacy bootstrap. | Versioned-envelope fixture matrix. |
-| `RET-CON-001-F` | Legacy parsing first matches no-radix `parseInt(value) || 0`: missing/empty/nonnumeric/zero become `0`; whitespace, sign, hexadecimal and numeric-prefix cases retain their parsed value. | Raw legacy fixture table from [MOCKS.md](MOCKS.md). |
-| `RET-CON-001-G` | Every parsed non-negative valid `LevelIndex`, including `51`, is preserved with no product clamp. | Boundary fixtures `0`, `50`, `51` and a larger safe integer. |
-| `RET-CON-001-H` | A negative parsed legacy value reports `invalid-legacy-state` and falls back to `0`; this remains a proposed policy pending developer Gate 1 approval. | Negative legacy fixture and issue-recorder assertion. |
-| `RET-CON-001-I` | Migration completes only after the v1 slot save succeeds; a failed write is retryable and a later valid v1 load never rereads or deletes `C_Screw`. | Fail-once storage, retry/reload and legacy-read-count tests. |
-| `RET-CON-001-J` | `getView`, `isLevelUnlocked` and `isFirstClear` are side-effect free; the first-clear query is only a hint. | Before/after state and storage-call snapshots. |
-| `RET-CON-001-K` | Passing the current frontier commits one `advanced` receipt and durable ledger entry, advances exactly one index, and requires save. | Command/owner-state/result assertion. |
-| `RET-CON-001-L` | Passing an earlier unlocked level commits one `replay` receipt and durable ledger entry, does not advance, and requires save. | Replay command assertion. |
-| `RET-CON-001-M` | Same run ID and level returns the original receipt as `duplicate` without mutation and still requires save, including after reload. | In-session and persisted-ledger duplicate tests. |
-| `RET-CON-001-N` | Same run ID with another level returns `idempotency-conflict` and leaves state unchanged. | Conflict test with exact original/attempted indices. |
-| `RET-CON-001-O` | A locked-future index, invalid run ID, invalid index or overflowing advance returns a typed error before mutation. | Invalid-command/state boundary matrix. |
-| `RET-CON-001-P` | Overlapping commands are linearized so one run ID cannot create two records or advance twice. | Controlled concurrent-call test and unique-ledger assertion. |
-| `RET-CON-001-Q` | Every success path (advanced, replay, duplicate) identifies the required slot; matching SaveReport failure is critical and retryable. | Neutral helper plus feature/save integration tests. |
-| `RET-CON-001-R` | The feature emits no critical event and never invokes the optional first-clear handoff. | Event/handoff recorder remains empty. |
-| `RET-CON-001-S` | Typed lock/unlock/advanced/replay states map to the Gearbox-owned presentation contract without feature-owned Cocos nodes. | Presenter fixture review now; Cocos Browser Preview QC in Stage 4 integration slice. |
+| `RET-CON-001` | Simple headless feature owns only private v1 cursor/ledger; slot is exactly `giai-do-vit.level-progression`, version `1`; no Base/Gearbox/platform/UI dependency. | Focused trace verifies slot/version and minimal public surface. **PASS Phase A** |
+| `RET-FIN-001` | Public view contains exactly finite `highestPlayableUnlockedLevelIndex` `0..9` plus `campaignStatus`; raw cursor is absent. | Cursor `4` and high `10/12/16/51` projection traces. **PASS Phase A; Neutral receipt pending** |
+| `RET-FIN-002` | Configured query returns typed locked/current-first-clear/cleared-replayable; scalar `10/51` is never a level. | Complete finite state matrix and availability rejection. **PASS Phase A; Neutral receipt pending** |
+| `RET-FIN-003` | `advanced` only for `0..8`, `catalog-completed` only for first clear `9` with no index `10`, later configured clears replay, high raw cursors stay unchanged. | Advance/final/replay executable traces. **PASS Phase A** |
+| `RET-FIN-004` | Order is primitive validation, exact duplicate/conflict, then new-run availability/eligibility; exact stored receipt survives reload. | Invalid primitive, attempted `10/51` conflict, duplicate and reload traces. **PASS Phase A** |
+| `RET-FIN-005` | Every committed/duplicate advanced/completed/replay success requires save; rejected commands do not mutate or request save. | Success matrix and locked/not-configured zero-effect traces. **PASS Phase A; Neutral receipt pending** |
+| `RET-FIN-006` | Observed safe legacy parsing is preserved; negative/unsafe/non-finite policy is deferred with no install, slot write, raw write or delete. | Legacy fixture and four-counter zero-effect traces. **PASS Phase A; Project defer receipt pending** |
 
-## Test ownership and commands
+## Required detailed oracles
 
-Stage 4 implementation will place feature tests only under `test/retention/level-progression/` and production code only under `assets/app/retention/level-progression/`. Tests use the real neutral contract and fake external capabilities from [MOCKS.md](MOCKS.md). They must run with no concrete Base Layer.
+### Finite view and state
 
-Expected implementation verification:
+- Cursor `0..9` projects to the same playable index and `in-progress`.
+- Cursor `>=10` projects to playable `9` and `catalog-completed` without
+  rewriting the private value.
+- At cursor `n <= 9`: lower entries replay, `n` is current first clear, higher
+  entries lock. At cursor `>=10`, all exact entries replay.
+- Public objects are detached/frozen and contain no `progressionCursor`, old
+  `highestUnlockedLevelIndex`, geometry, map or economy data.
+
+### Commands and receipts
+
+- A valid new run at frontier `0..8` appends one `advanced` record and names
+  only `1..9` as newly unlocked.
+- A valid new run at cursor/level `9` appends one `catalog-completed` record,
+  moves only the private cursor to `10` and has no newly-unlocked field.
+- A configured replay appends one record and preserves cursor, including raw
+  `10/12/16/51`.
+- Same valid run/level returns the stored receipt with no append; same run and
+  different scalar returns conflict before availability.
+- Invalid primitive data precedes ledger lookup. New `10/51` is
+  `level-not-configured`; a configured future index is `level-locked`.
+
+### Persistence and legacy
+
+- Slot version remains `1`; no fictional v2 migration exists.
+- Every committed or duplicate success identifies the exact required slot.
+- `parseInt(value) || 0` fixture behavior covers missing/empty/nonnumeric/zero,
+  whitespace/sign, prefix text, hexadecimal and high safe integers.
+- Negative, unsafe and non-finite truthy parsed values return
+  `legacy-policy-deferred` and leave all state/storage mutation counters zero.
+- A valid v1 load must bypass the raw key; a safe import is complete only after
+  required save. These I/O paths remain Stage 4 implementation tests.
+
+## Verification
+
+Run from the independent game Git root:
 
 ```powershell
-node tools/run-typescript.mjs --test test/retention/level-progression/*.test.ts
-node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts
+node tools\run-typescript.mjs --test test\retention\level-progression\stage1\finite-progression-contract.test.ts
+node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
+node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
+node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
+node tools\agent-workspace.mjs validate --project . --full --json
 ```
 
-Every `RET-CON-001-*` case must map to a named test before the Stage 4 feature task can pass. Player-visible lock/unlock/replay output additionally requires a QC Target Output Pack, resource preflight and Google Chrome evidence from Cocos Browser Preview.
+Focused Phase-A expected result is `13/13`. Final progression evidence must
+rerun after importing the delivered Neutral contract and project defer receipt.
 
-## Stage 1 document verification
+## Review guide
 
-For the current headless specification task:
+Objective: verify a finite, idempotent v1 progression boundary that never turns
+a compatibility cursor into a level. Review in this order:
 
-```powershell
-node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .
-node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts
-node tools/agent-workspace.mjs validate --project . --full --json
-```
+1. This file: confirm acceptance state and blocked dependencies.
+2. [CONTRACT.md](CONTRACT.md): confirm exact view, effects, command precedence
+   and save rules requested from Neutral.
+3. [DATA.md](DATA.md): confirm private cursor, v1 persistence and zero-effect
+   legacy defer.
+4. The focused executable trace: confirm final clear, high cursors, duplicate,
+   conflict, locked/not-configured and legacy cases.
+5. [GD.md](GD.md), [UI-UX.md](UI-UX.md) and [ELEMENTS.md](ELEMENTS.md): confirm
+   map/result/economy/handoff remain unopened.
 
-Expected: layered documentation passes, the completed neutral contract tests pass, and workspace validation reports zero errors/warnings. These checks prove contract alignment, not retention implementation.
+Critical risks are leaking the raw cursor, exposing index `10`, checking
+availability before conflict, omitting duplicate save, silently normalizing a
+negative legacy value or reviving the handoff. Generated context packs and
+historical invalidated receipts do not need deep semantic review.
 
-## Known constraints
-
-- Reload persistence and malformed legacy values were not runtime-instrumented in the reference; compatibility comes from compiled-build/static evidence and must be tested explicitly.
-- The negative legacy fallback is a deliberate safe policy still awaiting developer Gate 1 approval.
-- The v1 command ledger is intentionally durable and unpruned. A later compaction rule requires a new schema and approval.
-- Selector/result rendering is Gearbox-owned; this feature supplies facts only.
+Known limitations: Neutral and Project receipts are pending; storage/runtime,
+concurrency through real `FeatureState`, Lab, Cocos presentation and Chrome QC
+remain later stages. No worker commit or Gate 1 approval is claimed.

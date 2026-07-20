@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-meta-feature-defer-request",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Routed progression evidence for the project-owned Stage 1 meta and unsafe-legacy defer decision.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 16000,
+  "dependsOn": [
+    "project-core",
+    "framework-learning"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/requests/stage1-meta-feature-deferrals-20260720.json",
+      "purpose": "Progression-to-project decision request and acceptance criteria.",
+      "required": true,
+      "sha256": "efe7d03c471fda1811cc314e22a365418ba434e2f4825260b2900d4e1205f0dc",
+      "tokenEstimate": 570
+    },
+    {
+      "path": "docs/project/GATE-0-APPROVAL-20260720.md",
+      "purpose": "Approved replacement baseline and still-closed later gates.",
+      "required": true,
+      "sha256": "e693cdf07af9be0cc5de482ceb5e1958924d7eb0871551a8ff3bb579e2a1eff7",
+      "tokenEstimate": 979
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Current work order requiring explicit Stage 1 decision ownership.",
+      "required": true,
+      "sha256": "f0fdb8466d0cc1fb97d6629d913f3f1309b0c69eb44f1a3c3b2218b02ee21152",
+      "tokenEstimate": 2114
+    },
+    {
+      "path": ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
+      "purpose": "Finite frontier and unsafe legacy-policy failure evidence.",
+      "required": true,
+      "sha256": "282edb85e388fe9b9c5cc9f786b3ee0eee052934a3bb2623cdd1bb542e4c3c7e",
+      "tokenEstimate": 1102
+    },
+    {
+      "path": "docs/retention/level-progression/ACCEPTANCE.md",
+      "purpose": "Blocked progression owner acceptance and exact defer dependency.",
+      "required": true,
+      "sha256": "f572dd2dc1475d6570008c0fb01dd2d9a147018eb7b1f2f78ccf64a67af6fca2",
+      "tokenEstimate": 1464
+    }
+  ],
+  "generatedAt": "2026-07-20T08:53:03.668Z"
+}

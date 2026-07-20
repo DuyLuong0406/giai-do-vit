@@ -1,51 +1,60 @@
-# Level progression - UI and UX contract
+# Level progression - finite UI/UX boundary
 
-## Presentation status and ownership
+## Current presentation status
 
-The feature presentation mode is `visual-approved`, because lock/unlock, first-clear and replay are player-visible. This Stage 1 task specifies typed visible states only. The concrete selector, buttons, result panels, navigation, Cocos nodes, animation and audio remain Gearbox-owned. The retention feature owns no presenter and can run headlessly.
+The corrective Stage 1 task is headless. It defines consumer facts only and
+owns no presenter, Cocos node, prefab, sprite, label, button, animation, audio
+or route. Map nodes/locks/`PLAY`, hard badges and result presentation remain
+project-deferred, so this document is not approval to implement them.
 
-Later player-visible work must reuse the supplied production-approved art and pass independent QC in Cocos Browser Preview through Google Chrome at the approved 720 x 1280 scenario. No generated replacement art is authorized.
+## Typed facts available to a future consumer
 
-## View-to-presentation states
-
-| Typed fact | Consumer-visible meaning | Concrete owner |
+| Typed fact | Meaning | Consumer owner |
 | --- | --- | --- |
-| `getView().highestUnlockedLevelIndex` | Selection initializes at the highest unlocked index. | Gearbox Preparation |
-| `isLevelUnlocked(selected) = true` | Selected level is startable. | Gearbox Preparation |
-| `isLevelUnlocked(selected) = false` | Selected level shows the reference locked state and cannot start. | Gearbox Preparation |
-| `isFirstClear(selected) = true` | Optional pre-run UI/trace hint only; never promises a reward/result. | Gearbox Preparation |
-| command receipt `effect: advanced` | First-clear result path and newly unlocked selector state after required save. | Gearbox Post / Preparation |
-| command receipt `effect: replay` | Regular replay result with no first-clear presentation. | Gearbox Post |
-| command/save failure | Do not show completed success or invoke handoff; expose a retryable Post/integration error route. | Gearbox Post / integration |
+| `highestPlayableUnlockedLevelIndex` | Exact configured selector start in `0..9`. | Gearbox Preparation |
+| `campaignStatus: in-progress` | One current first-clear level remains. | Gearbox trace/copy only unless presentation is approved |
+| `campaignStatus: catalog-completed` | All ten configured levels are replayable. | Gearbox trace/copy only unless presentation is approved |
+| level state `locked` | Start is forbidden. | Gearbox Preparation |
+| `current-first-clear` | Configured Start is allowed; receipt later decides actual first clear. | Gearbox Preparation |
+| `cleared-replayable` | Configured replay Start is allowed. | Gearbox Preparation |
+| receipt `advanced` | Non-final first clear committed; named next level is `1..9`. | Gearbox Post after save |
+| receipt `catalog-completed` | Final level first clear committed; no level `10`. | Gearbox Post after save |
+| receipt `replay` | No unlock/completion transition. | Gearbox Post after save |
 
-The command receipt is authoritative. A hint captured before the run may be stale and must not decide the result presentation.
+The receipt is authoritative. Preparation state can become stale during a run
+and may not choose a result, reward or route.
 
-## Player flow
+## Headless baseline flow
 
-1. Integration initializes progression before Gearbox presents a ready selector.
-2. Preparation reads the highest unlocked view, applies the reference arrow-browse bound and queries the selected index.
-3. Locked selection blocks Start; unlocked selection may start a Base run.
-4. Failure, cancellation and Base error return through their Gearbox routes without a progression command.
-5. Passed Post records the level and saves the required slot.
-6. Only after save success does an `advanced` receipt select the first-clear result; a `replay` receipt selects the regular result.
-7. Continue returns to selection, where the saved highest-unlocked index determines lock/start state.
+1. Integration initializes a valid v1 profile before exposing a ready Gearbox.
+2. Preparation obtains the finite view and canonical catalog entries only.
+3. It may start only `current-first-clear` or `cleared-replayable` configured
+   levels; locked/not-configured stops before Base.
+4. Base failure/cancel/error makes no progression call.
+5. Passed Post calls progression, then the required save.
+6. Save failure is retryable and cannot publish completed success.
+7. The baseline performs no handoff, reward, navigation or result-UI action.
 
-Clearing index `50` may produce frontier `51`. Although arrow handlers browse only through index `50`, initialization at `51` must support the statically evidenced display level `52` state rather than clamp private progression.
+Raw cursor values such as `10` or `51` never display level 11/52. They project
+to configured level 10 (index `9`) plus completed campaign.
 
-## Loading, migration and error UX boundary
+## Loading and deferred legacy state
 
-The neutral view represents initialized valid state only. Loading and bootstrap failure are integration states, not invented fields on `LevelProgressionView`:
+The public view exists only after valid initialization. A safe missing or
+nonnumeric legacy value may create the normal cursor-0 profile after save.
+Negative/unsafe/non-finite legacy data yields `legacy-policy-deferred`: keep the
+selector unready, expose diagnostics to integration/Lab and do not silently
+show a fresh profile. The raw value is untouched.
 
-- do not show a ready selector until initialization succeeds;
-- missing/invalid legacy data that validly resolves to `0` is a normal fresh-profile state;
-- a storage read/write failure is diagnostic and retryable, not silent progression success;
-- a negative legacy fallback may show no player warning in the baseline, but the diagnostic issue must remain observable to the Lab/logging path;
-- result success and the optional handoff remain blocked until the required save succeeds.
+## Future visible work and QC
 
-## Reference fidelity and QC obligations
+If the project later approves selector/map/result presentation, its owner must
+prepare a QC Target Output Pack and Resource Report before implementation, then
+capture actual Cocos Browser Preview in Google Chrome at the approved landscape
+`960 x 540` scenario with responsive safe-area variants. Static PNGs are target
+evidence, not runtime config or approval of mechanics.
 
-Target states include fresh level 1, locked level 2, arrow-browsed display level 51, in-session unlock of level 2, first-clear `X2`, replay without the first-clear panel, and unchanged selection after failure/cancel. Exact text, glyph geometry, spacing, hit targets, pressed states, motion, audio and route timing are not specified by this retention domain; Gearbox and QC must use the reference evidence.
-
-The initialized index `51`/display level `52` state is static-only evidence and needs an explicit Stage 4/5 scenario. Reload persistence, malformed-value migration and save retry remain headless tests.
-
-Reference: [visual audit](../../reference/retention/level-progression/VISUAL-AUDIT.md), [user flow](../../reference/retention/level-progression/USER-FLOW.md), and [project quality policy](../../project/QUALITY-POLICY.md).
+Potential future states are fresh level 1, locked next entry, non-final unlock,
+final completion, completed replay and unchanged selection after failure/cancel.
+Exact copy, art, hit targets, motion, audio and route timing stay outside this
+retention domain.

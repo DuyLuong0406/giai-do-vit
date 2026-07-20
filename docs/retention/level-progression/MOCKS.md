@@ -1,98 +1,85 @@
-# Level progression - mocks and fixtures
+# Level progression - finite mocks and fixtures
 
-## Independent test composition
+## Independent Stage 1 trace composition
 
-The feature must run with no concrete Base Layer, Gearbox, Cocos scene or platform SDK. Its minimal composition uses:
+The focused Stage 1 test is a feature-private contract trace, not production
+runtime. It uses the canonical ten-entry catalog and neutral scalar factories,
+then models only private v1 cursor/ledger transitions. It has no concrete Base,
+Gearbox, Cocos scene, storage SDK, navigation, handoff, reward or event service.
 
-- the real neutral progression types and the real feature domain under test;
-- `FeatureState` and the real `SaveCoordinator` with a fake `StorageService`;
-- a recording diagnostic issue sink;
-- fixed `RunId` and `LevelIndex` factories from the neutral contract;
-- no clock, random source, navigation, handoff, wallet or event dependency.
-
-The feature Lab uses profile namespace `giai-do-vit.lab.level-progression`. Lab writes are isolated from the Production Profile and may seed state only before initialization. After initialization, scenarios use the same public queries, command and save binding as production.
+After Neutral delivery, the trace must import the canonical progression types
+instead of its local requested projection. Stage 4 later uses real
+`FeatureState`, `SaveCoordinator` and a fake `StorageService`.
 
 ## Versioned state fixtures
 
-All state fixtures are copied before each test and validated through the production persistence boundary.
-
-| Fixture | Envelope/state | Purpose |
+| Fixture | Private state | Expected public projection |
 | --- | --- | --- |
-| `v1-empty` | version 1, frontier `0`, empty ledger | Fresh/default profile. |
-| `v1-normal` | version 1, frontier `2`, one valid advanced receipt | Normal persisted first clear. |
-| `v1-rich` | version 1, frontier `51`, one advanced and one replay receipt with unique run IDs | Index 51, replay and durable duplicate behavior. |
-| `v1-boundary-zero` | version 1, frontier `0`, empty ledger | Lowest valid index. |
-| `v1-invalid-negative-frontier` | version 1, frontier `-1` | Owner validation rejection. |
-| `v1-invalid-unsafe-frontier` | version 1, frontier greater than `Number.MAX_SAFE_INTEGER` | Neutral-domain rejection, never clamping. |
-| `v1-invalid-duplicate-run-id` | two ledger receipts with one run ID | Ledger uniqueness rejection. |
-| `v1-invalid-advanced-receipt` | advanced receipt whose current frontier is not level plus one | Receipt invariant rejection. |
-| `v1-invalid-replay-receipt` | replay receipt whose previous/current values differ | Receipt invariant rejection. |
-| `wrong-envelope-version` | non-v1 envelope with no declared envelope migration | Forces invalid-versioned-state/bootstrap path. |
-| `malformed-envelope-json` | invalid JSON | Forces invalid-versioned-state/bootstrap path. |
+| `v1-empty` | cursor `0`, empty ledger | playable `0`, in progress |
+| `v1-mid` | cursor `4`, valid ordered records | playable `4`, in progress |
+| `v1-final-open` | cursor `9` | playable `9`, current first clear |
+| `v1-completed` | cursor `10`, final receipt | playable `9`, completed |
+| `v1-high-12` | cursor `12`, empty/bootstrap ledger | playable `9`, completed; raw preserved |
+| `v1-high-16` | cursor `16`, empty/bootstrap ledger | playable `9`, completed; raw preserved |
+| `v1-high-51` | cursor `51`, replay record | playable `9`, completed; raw preserved |
+| `v1-invalid-negative-cursor` | cursor `-1` | owner validation rejection |
+| `v1-invalid-unsafe-cursor` | cursor above `MAX_SAFE_INTEGER` | owner validation rejection |
+| `v1-invalid-duplicate-run-id` | two records share run ID | ledger rejection |
+| `v1-invalid-advanced` | advance outside `0..8` or next outside `1..9` | receipt rejection |
+| `v1-invalid-final` | completed receipt not level `9` or cursor not `9 -> 10` | receipt rejection |
+| `wrong-envelope-version` | non-v1 envelope | no fictional migration; raw bootstrap boundary |
 
-The rich fixture's stored receipts are returned byte-for-byte in domain meaning on duplicate retry after reload; the wrapper changes only from original `execution: committed` to retry `execution: duplicate`.
+All fixtures are detached before use. Durable duplicate tests reload from the
+serialized ledger and compare exact receipt values.
 
-## Legacy raw-value fixtures
+## Query fixtures
 
-The fake storage records each read of literal key `C_Screw`.
-
-| Raw value | `parseInt(value) || 0` result | Imported frontier | Expected issue |
-| --- | ---: | ---: | --- |
-| missing / `null` | `0` | `0` | none |
-| `""` | `0` | `0` | none |
-| `"not-a-number"` | `0` | `0` | none |
-| `"0"` | `0` | `0` | none |
-| `"-0"` | `0` | `0` | none |
-| `"12abc"` | `12` | `12` | none |
-| `"  +7tail"` | `7` | `7` | none |
-| `"0x10"` | `16` | `16` | none; no radix argument is supplied |
-| `"51"` | `51` | `51` | none; no product clamp |
-| `"-1"` | `-1` | `0` | `invalid-legacy-state`; proposed Gate 1 policy |
-| unsafe/non-finite parsed number | outside `LevelIndex` | `0` | `invalid-legacy-state` |
-
-These fixtures test compatibility semantics, not permission to expose a debug import command to players.
-
-## Fake storage modes
-
-`FakeStorageService` supports deterministic modes and records ordered calls:
-
-1. valid v1 slot present;
-2. versioned slot missing and legacy present;
-3. versioned slot malformed and legacy present;
-4. both versioned and legacy values missing;
-5. read failure for the versioned slot;
-6. read failure for `C_Screw`;
-7. first v1 write fails, retry succeeds;
-8. all writes fail;
-9. valid v1 slot plus conflicting legacy value, proving zero legacy reads;
-10. namespaced physical-key recorder, proving the logical slot ID is not rewritten by the feature.
-
-Tests use the real SaveCoordinator report shape. A successful fake write must list `giai-do-vit.level-progression` in `succeeded` and have no matching save issue. Failure must produce a matching `save` issue and never mark migration or Post success.
+At cursor `4`, expected states are level `3 = cleared-replayable`,
+`4 = current-first-clear`, `5 = locked`. At cursors `10/12/16/51`, every exact
+index `0..9` is `cleared-replayable`. Scalar `10` and `51` return
+`level-not-configured`; no fixture adds a catalog entry.
 
 ## Command scenarios
 
-| Scenario | Initial frontier | Call | Expected domain result |
+| Scenario | Private cursor | Call | Expected result |
 | --- | ---: | --- | --- |
-| first clear | `0` | run A, level `0` | committed advanced, current `1`, ledger append, save required |
-| replay | `3` | run B, level `1` | committed replay, frontier `3`, ledger append, save required |
-| duplicate advanced | persisted run A/level `0` | run A, level `0` | duplicate original advanced receipt, no mutation, save required |
-| duplicate replay | persisted run B/level `1` | run B, level `1` | duplicate original replay receipt, no mutation, save required |
-| conflicting reuse | persisted run A/level `0` | run A, level `1` | `idempotency-conflict`, no mutation |
-| locked future | `2` | run C, level `3` | `invalid-command` for level, no mutation |
-| invalid run ID | any | blank run ID | `invalid-command`, no mutation |
-| overflow advance | maximum valid frontier | pass current frontier | typed failure before mutation, never clamp |
+| non-final first clear | `0`, `4` or `8` | new run, same level | committed `advanced`, next only `1..9`, append, save |
+| final first clear | `9` | new run, level `9` | committed `catalog-completed`, cursor `10`, no next field, save |
+| completed replay | `10/12/16/51` | new run, configured level | committed `replay`, raw cursor unchanged, save |
+| exact retry | stored same run/level | same pair | exact stored receipt, duplicate, no append, save |
+| persisted retry | reload stored same run/level | same pair | same receipt values, duplicate, save |
+| conflicting reuse | stored run/level `9` | same run, attempted `10/51` | conflict before availability, no mutation/save |
+| invalid primitive | any | blank run or `-1` index | invalid command before ledger lookup |
+| new unconfigured | any | new run, `10/51` | `level-not-configured`, no mutation/save |
+| locked future | cursor `2` | new run, level `3` | `level-locked`, no mutation/save |
 
-Each scenario snapshots state before and after every query/command, captures storage calls, and asserts that no Base, Gearbox or platform callback occurred.
+Every trace records the state before/after and asserts no handoff, reward, map,
+navigation or result callback exists.
 
-## Lab panels for Stage 4
+## Legacy raw-value fixtures
 
-The feature-owned dockable Lab panel will expose only production-boundary controls:
+The compatibility parser intentionally supplies no radix.
 
-- choose a versioned/legacy fixture before initialization;
-- initialize/reload and inspect migration issues/read counts;
-- query the readonly view and unlocked/first-clear hints;
-- submit a validated run ID and level to the real command;
-- run required save and inspect `SaveReport`;
-- inspect detached frontier/ledger snapshots and ordered trace.
+| Raw value | Compatibility result | Bootstrap outcome |
+| --- | ---: | --- |
+| missing, `""`, nonnumeric, `"0"`, `"-0"` | `0` | safe cursor `0` |
+| `"12abc"` | `12` | preserve private `12` |
+| `"  +7tail"` | `7` | preserve private `7` |
+| `"0x10"` | `16` | preserve private `16` |
+| `"51"` | `51` | preserve private `51` |
+| `"-1"` | `-1` | `legacy-policy-deferred`, zero mutation |
+| unsafe integer string | unsafe | `legacy-policy-deferred`, zero mutation |
+| digit string parsing to infinity | non-finite | `legacy-policy-deferred`, zero mutation |
 
-There is no player-state editor after initialization. Resetting a Lab scenario recreates the isolated Lab Profile; it never clears or edits the Production Profile.
+The deferred fake records exactly zero state installs, versioned writes, raw
+writes and raw deletes. A safe-import fake may install and request a v1 save but
+never rewrites/deletes `C_Screw`.
+
+## Stage 4 storage/Lab fixtures (unopened)
+
+Future fake storage covers valid v1 bypassing legacy, missing/malformed v1,
+legacy read failure, v1 write fail/retry, matching `SaveReport` identity and
+physical namespace ownership. The feature Lab namespace will be
+`giai-do-vit.lab.level-progression`; it may seed only before initialization and
+must use production queries/commands afterward. No Production Profile editor or
+player-facing migration control is authorized.

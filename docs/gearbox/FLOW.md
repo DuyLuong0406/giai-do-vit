@@ -1,117 +1,125 @@
-# Giai Do Vit - Gearbox flow
+# Giai Do Vit - Finite Gearbox flow
 
-## Stage 1 status and authority
+## Corrective Stage 1 status
 
-This document freezes the project Gearbox flow for Gate 1. It is a headless
-contract and test plan, not a Stage 3 implementation or player-visible approval.
-The canonical cross-layer types remain in
-[the neutral Stage 1 contract](../contracts/STAGE-1-CONTRACTS.md). Base-owned
-terminal semantics are defined in
-[the Base input/output contract](../base-layer/INPUT-OUTPUT.md), and progression
-command/save semantics are defined in
-[the level-progression contract](../retention/level-progression/CONTRACT.md).
+This document replaces the invalidated unbounded `0..50/51` Gearbox proposal.
+The active product catalog contains exactly ten canonical entries, indices
+`0..9`. This is a headless Stage 1 contract and executable trace oracle; it is
+not a Stage 3 implementation, result screen, map, Cocos runtime or Gate 1 PASS.
+
+The Base boundary is frozen in
+[INPUT-OUTPUT.md](../base-layer/INPUT-OUTPUT.md), and the catalog/run factories
+live in the neutral contracts. The finite progression capability is still a
+cross-layer dependency. Gearbox remains blocked after this Phase-A draft until
+the progression owner supplies and the neutral owner publishes that current
+contract.
 
 ## Exactly two phases
 
-The runtime Gearbox contains exactly these phases:
+Gearbox has exactly these phases:
 
-1. Preparation owns entry, selector routing, immutable input creation and the
-   complete Base invocation. It returns a completed-run envelope only after a
-   normal settled Base pass or puzzle failure.
-2. Post accepts that normal envelope, interprets its factual outcome, performs
-   required commands and saving, optionally calls the first-clear handoff, and
-   presents the result.
+1. **Preparation** reads canonical catalog availability and the finite public
+   progression view, performs bounded selection, creates the exact immutable
+   `{ levelIndex, randomSeed }`, invokes Base and validates a normal completion.
+2. **Post** revalidates the exact completed envelope. A factual pass calls the
+   finite progression command and then the required save. Every other path has
+   the explicitly declared zero-effect or error result.
 
-Busy rejection, top-level routing and the Base Layer are boundaries around the
-two phases. They are not additional Gearbox phases. Migration, persistence and
-platform implementations remain owned by their injected capabilities.
+Busy rejection, Base execution, persistence and application routing are
+boundaries around those phases. They are not additional Gearbox phases.
 
-## End-to-end sequence
+## Canonical finite Preparation flow
 
-### Entry and Preparation
+1. Reject a concurrent Gearbox execution before creating Preparation data.
+2. Read the canonical `LevelCatalogSummary`; its exact entries are the only
+   browsable candidates and are ordered `0..9` / `level-01..level-10`.
+3. Read the progression view. Its public fields are only
+   `highestPlayableUnlockedLevelIndex` and `campaignStatus`. The highest
+   playable index must itself be catalog-available; raw persisted cursors such
+   as `10`, `12`, `16` or `51` never cross this query boundary.
+4. Initialize selection at `highestPlayableUnlockedLevelIndex`. Left/right may
+   move only to an adjacent entry already present in the canonical summary.
+   Thus left stops at `0`, right stops at `9`, and scalar-valid indices `10` or
+   `51` remain `not-configured` rather than hidden levels.
+5. Start only when the catalog says `available` and progression reports the
+   level state as `current-first-clear` or `cleared-replayable`. `locked` and
+   unconfigured selections are rejected before run ID, seed or Base work.
+6. Create one validated run ID and one injected uint32 seed. Construct the exact
+   two-field input and call Base with that frozen value unchanged.
+7. Base success must be the canonical two-key
+   `{ output, outputValidationContext }` completion. Preparation validates the
+   output again with the same context and creates the exact five-key envelope.
+   The validation context remains beside the envelope; it is never embedded in
+   `RunInput`, `RunOutput` or the envelope.
+8. Return a completed-run bundle to Post only for a normal canonical
+   `passed/all-phases-cleared` or `failed/rack-full` output.
 
-1. Gearbox rejects a second execute call while one execution is active.
-2. Preparation queries the progression view and opens the selector at the
-   highest unlocked index without clamping it.
-3. The selector applies the reference arrow behavior: left is allowed only
-   above index 0 and right is allowed only below index 50. Ordinary browsing is
-   therefore 0..50, while initialization at index 51 remains valid and displays
-   level 52. After moving left from 51 to 50, right does not return to 51.
-4. Start is accepted only for a valid index reported as unlocked by the typed
-   progression query. A locked or malformed selection is rejected before a run
-   identity, seed or Base call is created.
-5. Preparation creates one runId, obtains one uint32 seed from the injected
-   source and canonicalizes exactly levelIndex plus randomSeed.
-6. Preparation records startedAtMs immediately before calling Base with that
-   frozen input.
-7. A normal settled Base pass or failure is validated, including the canonical
-   removed-screw accounting lower bound, endedAtMs is recorded, and Preparation
-   creates the exact ScrewPuzzleCompletedRun envelope with the unchanged input
-   and output. An under-accounted output fails with nested invariant
-   removed-accounting and never reaches Post.
-8. A Base cancellation, invalid-input error or runtime error creates no
-   envelope and skips Post. Confirmed cancellation routes back to the selector;
-   an unexpected error routes back with diagnostics. Dismissing the exit modal
-   never leaves Base and resumes the same run.
+`level-not-found`, `invalid-level-config`, `level-config-integrity`, malformed
+input, confirmed cancellation, Base runtime failure, invalid completion and
+invalid envelope all skip Post. No failed output is fabricated for an error.
 
-### Post for a factual failure
+## Finite Post flow
 
-1. Post validates the completed envelope and sees failed/temporary-tray-full.
-2. It does not call any progression command, SaveCoordinator or first-clear
-   handoff.
-3. It presents the reference failure result.
-4. The result action requests selector routing. The new Preparation entry
-   queries the current highest unlocked index; Post does not embed progression
-   state in the route.
+### Invalid, cancelled or Base-error path
 
-### Post for a factual pass
+These paths never produce a completed envelope, so Post is not entered. The
+effect vector is exactly zero progression commands, saves, handoffs, rewards,
+navigation actions and result presentations.
 
-1. Post calls recordPassedLevel with the envelope runId and input levelIndex.
-2. A command error is a critical Post failure. There is no save, handoff or
-   success presentation.
-3. Every command success - new advanced, new replay or duplicate - requires
-   SaveCoordinator.saveAll and confirmation that the named progression slot
-   succeeded with no matching save issue.
-4. Save failure is critical and retryable. There is no handoff or success
-   presentation.
-5. After a successful required save, an advanced receipt may call the optional
-   handoff with the deterministic identity first-clear:<runId> and opaque value
-   2. A duplicate advanced receipt may safely retry that same idempotent
-   request. Replay receipts never call it.
-6. Missing or failed optional handoff is recorded as a diagnostic result. It is
-   noncritical, cannot roll back progression and cannot block standalone play.
-7. Post presents first-clear or replay success from the authoritative command
-   receipt, not from the earlier Preparation hint.
-8. The result action requests selector routing, where the next Preparation
-   query observes the saved frontier.
+### Factual rack-full path
 
-The command -> required save -> optional advanced-only handoff -> result order
-is a deliberate transactional Gate 1 boundary. The reference shows the visible
-first-clear screen and a compiled external value-2 call, but did not instrument
-their exact storage/event ordering.
+Post revalidates the envelope, records the factual `rack-full` branch and
+completes headlessly. It performs zero progression commands and zero saves. It
+also performs zero handoff, reward, map/navigation and result-UI work. Failure
+presentation/routing may be proposed later only through separately approved
+player-visible scope.
 
-## Failure, retry and route matrix
+### Factual pass path
 
-| Condition | Owner/result | Post entered | Retry and route rule |
+1. Revalidate the exact envelope against the same canonical frozen-start
+   context.
+2. Call the finite `recordPassedLevel(runId, levelIndex)` command exactly once
+   for this Post attempt.
+3. Treat a command error as critical. Do not save or perform any later effect.
+4. For every successful `committed` or `duplicate` result, call the required
+   `SaveCoordinator` path and verify the named progression slot succeeded.
+5. Treat save failure as critical and retain the same envelope/run ID for a
+   safe Post retry. The duplicate owner receipt still requires save.
+6. Complete headlessly after accepted save. Do not call the dormant historical
+   first-clear handoff and do not grant or present reward, coin, energy, shop,
+   map, hard-badge or celebration behavior.
+
+The authoritative receipt effect is finite:
+
+- `advanced` is possible only when clearing index `0..8` first time and may
+  name one newly playable index `1..9`;
+- `catalog-completed` is the first clear of index `9`, names no index `10`, and
+  leaves the public highest playable entry at `9`;
+- `replay` changes no unlock frontier;
+- `duplicate` returns the original stored receipt and still requires save;
+- same run ID with another attempted index is a conflict owned by progression.
+
+## Ordered trace matrix
+
+| Input/result | Preparation | Post | Required effects |
 | --- | --- | --- | --- |
-| Another Gearbox execution is active | Gearbox busy | No | Keep the active execution; reject the overlap without creating selector/run data. |
-| Selector closes | Preparation selection-closed | No | Request the approved host close/end-game route; no Base or progression work. |
-| Selection is invalid or locked | Preparation selection-rejected | No | Stay in selector with unchanged progression and allow another choice. |
-| Run ID or seed source fails | Preparation typed error | No | No Base call; preserve an explicit diagnostic and return to selector. |
-| Base returns cancelled | Preparation cancelled | No | Confirmed exit returns to selector; no output or envelope. |
-| Base returns invalid-input or runtime-error | Preparation typed error | No | Cleanly return to selector with diagnostics; never manufacture failed output. |
-| Envelope validation fails, including removed-accounting | Preparation invalid-envelope | No | Preserve the canonical validation cause, treat it as explicit Preparation failure and do not pass untrusted facts to Post. |
-| Normal puzzle failure | Successful Post failure branch | Yes | Show failure, then return to highest-unlocked selector; no command/save/handoff. |
-| Progression command fails | Critical Post error | Yes | Keep the completed envelope for a policy-approved Post retry; no success UI. |
-| Required save fails after command commit | Critical Post error | Yes | Retry Post with the same envelope/runId. The owner returns duplicate and requests save again. |
-| Optional advanced handoff fails | Successful Post with diagnostic | Yes | Do not roll back or block result. A later same-ID request is safe if Post is retried. |
-| Result presenter fails | Explicit Post error after recorded prior effects | Yes | Do not hide the error or roll back saved progression; retry uses the same envelope. |
+| Unconfigured scalar `10`/`51` | Reject before run identity | Not entered | All zero |
+| Catalog-available but `locked` | Reject before run identity | Not entered | All zero |
+| Base config/integrity error | Return typed Preparation failure | Not entered | All zero |
+| Confirmed cancellation/runtime error | Return typed Preparation failure | Not entered | All zero |
+| Invalid Base completion/envelope | Fail closed with nested cause | Not entered | All zero |
+| Canonical `rack-full` | Create exact envelope | Validate and finish headlessly | All zero |
+| Canonical pass + command error | Create exact envelope | Stop at command error | One command; no save/later effects |
+| Canonical pass + command success + save failure | Create exact envelope | Stop at save failure | One command, one save; no later effects |
+| Canonical pass + accepted save | Create exact envelope | Finish headlessly | One command, one required save only |
 
-## Completion boundary
+## Phase-A evidence and block
 
-Gearbox publishes or returns completion only after the selected Post branch has
-completed. EventHub notifications are post-commit facts and never substitute
-for progression command, required save, optional handoff or presenter results.
-Stage 1 does not implement these phases. Stage 3 must prove the full ordered
-trace through production APIs and mock capabilities before any concrete
-retention integration.
+[`finite-contract-traces.test.ts`](../../test/gearbox/stage1/finite-contract-traces.test.ts)
+uses the production neutral catalog/input/output/envelope factories and
+Gearbox-owned fakes to prove the bounded selector, exact input/envelope,
+zero-effect paths, final catalog completion and command-before-save ordering.
+Its local finite progression projection is a consumer expectation only. It must
+be removed in favor of the current neutral capability after the progression
+receipt is delivered. Until then this corrective task is **BLOCK_READY**, not
+complete.

@@ -1,89 +1,133 @@
-# Level progression - data and persistence
+# Level progression - finite data and persistence
 
-## Ownership
+## Ownership and schema identity
 
-`retention-level-progression-agent` owns this feature's private state, validation, save binding and legacy-import policy. No caller receives a mutable state reference. Callers receive neutral readonly views and command results from [level-progression.ts](../../../assets/app/contracts/level-progression.ts).
+`retention-level-progression-agent` owns the private state, validation, save
+binding and legacy bootstrap. No caller receives a mutable state or raw cursor.
+The `SaveCoordinator` envelope carries schema version, so feature data does not
+duplicate it.
 
-## Version 1 private state
+- Logical slot ID: `giai-do-vit.level-progression`.
+- Slot version: `1`.
+- Version `2` is intentionally not created: no progression runtime or persisted
+  v1 release has shipped in this project, so a v2 migration would be fictional.
 
-The `SaveCoordinator` envelope carries the version, so the feature data does not duplicate a schema-version field.
+## Private version-1 state
 
 ```ts
 interface LevelProgressionStateV1 {
-  highestUnlockedLevelIndex: LevelIndex;
+  progressionCursor: LevelIndex;
   commandLedger: PassedLevelCommandRecordV1[];
 }
 
 interface PassedLevelCommandRecordV1 {
   receipt: RecordPassedLevelReceipt;
+  progressionCursorBefore: LevelIndex;
+  progressionCursorAfter: LevelIndex;
 }
 ```
 
-The persisted ledger is an array, not a JSON object keyed by an unrestricted `runId`. This avoids prototype-key ambiguity and keeps the serialized shape deterministic. Runtime lookup may derive a private `Map`, but only the validated array is saved. The receipt already contains `runId`, `levelIndex`, effect, first-clear fact and previous/current frontier.
-
-Default state:
+The ledger is a deterministic array rather than an object keyed by arbitrary
+`runId`. A private runtime `Map` may accelerate lookup, but only the validated
+array is persisted. Default state is:
 
 ```json
 {
-  "highestUnlockedLevelIndex": 0,
+  "progressionCursor": 0,
   "commandLedger": []
 }
 ```
 
 ## State invariants
 
-1. `highestUnlockedLevelIndex` and every receipt index pass the neutral `LevelIndex` validation.
-2. Every `runId` passes neutral `RunId` validation and appears at most once in the ledger.
-3. An `advanced` receipt has `firstClear: true`, `levelIndex = previousHighestUnlockedLevelIndex`, and `currentHighestUnlockedLevelIndex = levelIndex + 1`.
-4. A `replay` receipt has `firstClear: false`, `levelIndex < previousHighestUnlockedLevelIndex`, and equal previous/current frontier values.
-5. The current state frontier is greater than or equal to every stored receipt's current frontier.
-6. Receipt facts are immutable after commit. A duplicate retry returns the stored receipt.
-7. V1 performs no silent ledger pruning because duplicate/conflict behavior must survive reload. A future retention policy is a schema change.
+1. `progressionCursor` and both cursor facts in every record are non-negative
+   safe `LevelIndex` values. Raw values above `9` remain valid private data.
+2. Every receipt level is exactly configured index `0..9`; no ledger record may
+   create level `10`.
+3. Every valid `RunId` appears once at most.
+4. `advanced` is valid only for level `0..8`, has
+   `newlyUnlockedLevelIndex = levelIndex + 1` in `1..9`, and moves the private
+   cursor from the cleared level to that new index.
+5. `catalog-completed` is valid only for level `9`, has no newly unlocked field,
+   and moves cursor `9 -> 10`.
+6. `replay` leaves the cursor unchanged. It is valid for an earlier configured
+   level while cursor is `0..9`, or any configured level when cursor is `>=10`.
+7. Record `progressionCursorBefore` equals the preceding record's cursor-after;
+   state cursor equals the final record's cursor-after. An empty ledger may
+   begin with any validated imported cursor.
+8. Receipts are immutable after commit. An exact retry returns the stored
+   receipt; the ledger is not silently pruned in v1.
 
-The owner uses `FeatureState.updateAtomically()` for a new command. Validation occurs on the draft before one commit; no await or external call may occur between ledger lookup and commit. `replaceFromPersistence()` accepts only a fully validated v1 candidate.
+The future implementation must use `FeatureState.updateAtomically()` and may not
+await I/O between ledger lookup, draft validation and commit.
 
-## Public save identity
+## Public projection
 
-- Neutral logical slot ID: `giai-do-vit.level-progression`.
-- Slot version: `1`.
-- Constants: `LEVEL_PROGRESSION_SAVE_SLOT_ID` and `LEVEL_PROGRESSION_SAVE_SLOT_VERSION` from the neutral contract.
+The neutral public view is derived, detached and frozen:
 
-The logical slot ID is also the ID reported in `SaveReport`. `SaveCoordinator` constructs its physical storage key as `<integration namespace>.<logical slot ID>`. The integration owner supplies that namespace; this feature must not duplicate the namespace or invent another public slot identity.
+```text
+cursor 0..9  -> highestPlayableUnlockedLevelIndex = cursor,
+                campaignStatus = in-progress
+cursor >= 10 -> highestPlayableUnlockedLevelIndex = 9,
+                campaignStatus = catalog-completed
+```
 
-The feature provides a `SaveBinding<LevelProgressionStateV1>`:
+Raw compatible values `10`, `12`, `16` and `51` are preserved exactly. They are
+never clamped in private state, exposed publicly or used to manufacture catalog
+entries. The per-level query accepts only exact configured indices `0..9`.
 
-- `read()` returns a detached, validated state snapshot;
-- `replace(value)` validates the complete candidate before replacing owner state;
-- invalid stored data returns an error and is never partially applied.
+## Save binding and command boundary
 
-## One-time legacy bootstrap
+The feature-owned `SaveBinding<LevelProgressionStateV1>` returns detached state
+and rejects a partial or invalid replacement before mutation. The logical slot
+ID is also the `SaveReport` ID; integration alone owns the physical namespace.
 
-The legacy key is the literal, unnamespaced reference key `C_Screw`. It is not a v0 `SaveCoordinator` envelope. `SaveSlot.migrate()` can migrate older envelopes but cannot read a separate raw key, so legacy import is an explicit feature-owned bootstrap around the save boundary with injected storage access and integration-resolved physical slot key.
+`recordPassedLevel()` commits state in memory and returns a required-save
+descriptor. It never calls storage. Gearbox Post calls
+`SaveCoordinator.saveAll()` after command success and verifies the named slot.
+Committed `advanced`, `catalog-completed`, `replay` and exact duplicates all
+require save. Conflict, locked, not-configured, malformed and deferred-policy
+results carry no save requirement.
 
-The bootstrap sequence is:
+If save fails after a commit, the in-memory record remains. Retrying the same
+run/level returns the exact receipt as `duplicate` and requires save again.
 
-1. Read and decode the versioned physical slot.
-2. If it contains a valid v1 envelope and valid feature state, load it and do not read `C_Screw`.
-3. If no valid v1 slot exists, read `C_Screw` once.
-4. First apply ECMAScript semantics equivalent to `parseInt(value) || 0` with no radix argument. This preserves whitespace/sign handling, decimal or hexadecimal recognition and numeric prefixes such as `"12abc" -> 12`.
-5. Validate the parsed result as a neutral `LevelIndex`.
-6. Missing, empty, nonnumeric, parsed `NaN`, parsed zero and negative zero resolve to `0` as in the reference.
-7. Every non-negative safe parsed integer is preserved without a product clamp, including `51`.
-8. A negative parsed value reports `invalid-legacy-state` and deliberately falls back to `0`. This policy is proposed and remains pending developer Gate 1 approval.
-9. A non-finite or unsafe parsed value cannot form a neutral `LevelIndex`; report `invalid-legacy-state` and fall back to `0` rather than clamp or persist imprecise state.
-10. Install `{ highestUnlockedLevelIndex: importedIndex, commandLedger: [] }` in owner state and save the v1 slot.
-11. Treat migration as complete only when the save report confirms the public slot succeeded with no matching save issue.
+## One-time raw `C_Screw` bootstrap
 
-The existence of a valid persisted v1 slot is the completion marker. After successful persistence, later boots never read or delete `C_Screw`. If persistence fails, migration is not complete; surface a retryable issue and repeat the bootstrap on retry or next boot. The raw legacy value remains untouched so failure is recoverable.
+`C_Screw` is a separate unnamespaced raw key, not a v0 envelope. The safe
+bootstrap sequence is:
 
-## Invalid versioned data
+1. Read and validate the versioned v1 slot.
+2. If valid, install it and do not read `C_Screw`.
+3. Otherwise read `C_Screw` once and first apply no-radix JavaScript semantics
+   equivalent to `parseInt(value) || 0`.
+4. Missing, empty, nonnumeric, parsed `NaN`, zero and negative zero become `0`.
+5. Preserve every non-negative safe parsed integer, including `10`, `12`, `16`
+   and `51`, as the private cursor; install an empty ledger and request v1 save.
+6. For a negative, unsafe or non-finite truthy parsed result, return typed
+   `legacy-policy-deferred` and stop.
 
-An absent, malformed, wrong-version or owner-invalid v1 slot is not accepted as state. The bootstrap records a diagnostic issue, then follows the legacy path. If legacy data is also absent/invalid, it imports the reference-compatible default `0` and attempts to persist a clean v1 slot.
+The deferred branch has an exact zero-effect guarantee:
 
-Envelope-version migration after v1 is separate from raw-key import and must be added through an explicit schema migration. It must never cause a successfully persisted v1 profile to reread `C_Screw`.
+```text
+owner state install = 0
+versioned slot write = 0
+raw C_Screw write = 0
+raw C_Screw delete = 0
+ready capability = false
+```
 
-## Command/save transaction boundary
+It does not silently fall back to `0`, clamp, preserve as usable state or assign
+product meaning. The original raw value remains recoverable. This fail-closed
+defer must be recorded by the project owner before task completion.
 
-`recordPassedLevel()` atomically commits the private frontier/ledger in memory and returns the neutral required-save descriptor. It does not call storage. Post calls `SaveCoordinator.saveAll()` and verifies the named slot using `didSaveRequiredLevelProgression()`.
+For a safe import, migration is complete only after the v1 slot save succeeds.
+The raw key is never mutated or deleted. A failed save is retryable and cannot
+expose a ready profile as durably migrated.
 
-Every successful new command and identical duplicate retry requires save. If save fails, the in-memory commit remains available; retrying the same command returns its original receipt as `duplicate` and safely requests save again. No platform handoff or player-success route may occur before the required save succeeds.
+## Invalid versioned data and future migration
+
+Absent, malformed, wrong-version or owner-invalid v1 data is never partially
+installed. It records a diagnostic and proceeds to the raw bootstrap boundary.
+A future envelope/schema migration requires a separate approved version change;
+this Stage 1 correction neither invents v2 nor rewrites historical user data.

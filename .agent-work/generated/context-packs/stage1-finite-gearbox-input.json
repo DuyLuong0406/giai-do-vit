@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-finite-gearbox-input",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Approved finite catalog, Base completion and current Neutral evidence for the Gearbox corrective.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 12000,
+  "dependsOn": [
+    "project-core",
+    "neutral-contracts",
+    "base-contract"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/GATE-0-APPROVAL-20260720.md",
+      "purpose": "Developer approval that activates replacement Stage 1 while Gate 1 remains closed.",
+      "required": true,
+      "sha256": "e693cdf07af9be0cc5de482ceb5e1958924d7eb0871551a8ff3bb579e2a1eff7",
+      "tokenEstimate": 979
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Current project-owned Stage 1 work order and boundaries.",
+      "required": true,
+      "sha256": "f0fdb8466d0cc1fb97d6629d913f3f1309b0c69eb44f1a3c3b2218b02ee21152",
+      "tokenEstimate": 2114
+    },
+    {
+      "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
+      "purpose": "Completed exact ten-level Base contract lifecycle.",
+      "required": true,
+      "sha256": "f319d3944263f15745aecf587d277bf5ae10581182cfafd305df5a6d04748221",
+      "tokenEstimate": 620
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json",
+      "purpose": "Final audited Base catalog/context bridge evidence.",
+      "required": true,
+      "sha256": "4702a2c85001d0cacaed72f20e436990144e975d4fcf699b3601db543d117fc1",
+      "tokenEstimate": 3364
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json",
+      "purpose": "Current canonical Neutral catalog/run/output contract receipt.",
+      "required": true,
+      "sha256": "3a414eac0b1c87d5e89c97fcb8344d7497ed723c9fb447429c985992b37e4e46",
+      "tokenEstimate": 2746
+    }
+  ],
+  "generatedAt": "2026-07-20T08:53:03.650Z"
+}

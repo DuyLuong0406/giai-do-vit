@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-replace-finite-catalog-gearbox-contract",
+  "ownerLayerId": "gearbox",
+  "purpose": "Failure evidence for corrective task stage1-replace-finite-catalog-gearbox-contract.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 834,
+  "dependsOn": [],
+  "generatedAt": "2026-07-20T08:53:03.619Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
+      "purpose": "Failure S1-GB-FINITE-CATALOG-DRIFT: Historical Gearbox exposes levels 0..50 and 51 plus source-layout output and an unapproved handoff instead of the approved exact 0..9 catalog boundary.",
+      "required": true,
+      "sha256": "1c9beded2080278db01e50f4b86d54b6daa952e1111f18fdee3f782263e2fa2c",
+      "tokenEstimate": 834
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-meta-feature-deferrals-20260720",
+  "sourceLayerId": "retention-level-progression",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage1-replace-finite-level-progression-contract",
+  "title": "Record Stage 1 meta-feature and unsafe legacy deferrals",
+  "requestedBehavior": "Record explicit deferral for economy wallet plus-50 energy shop hard badge result celebration map presentation and dormant first-clear handoff. Record negative unsafe or non-finite truthy parsed C_Screw as legacy-policy-deferred with no owner-state install no v1 slot write no raw write or delete no ready capability and no invented product mapping. Preserve observed parseInt compatibility for default zero and nonnegative safe cursors. Keep Gate 1 Stage 2 runtime and QC closed. Add project learning without framework authority.",
+  "requestedPaths": [
+    "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "PRJ-S1-META-DEFER-001 records deferred target features and future owners without activation",
+    "PRJ-S1-NEGATIVE-LEGACY-DEFER-001 records fail-closed no-install no-write no-delete and no-ready-capability behavior",
+    "PRJ-S1-META-DECISION-001 keeps finite progression and later gates coherent without reward map result or handoff claims",
+    "PRJ-FL-S1-META-001 adds valid learning with no framework mutation authority",
+    "Project Review Guide gives ordered evidence and verification"
+  ],
+  "evidencePaths": [
+    "docs/project/GATE-0-APPROVAL-20260720.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "test/retention/level-progression/stage1/finite-progression-contract.test.ts",
+    ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
+    "docs/gearbox/ACCEPTANCE.md"
+  ],
+  "status": "accepted",
+  "targetTaskId": "stage1-record-meta-feature-deferrals"
+}

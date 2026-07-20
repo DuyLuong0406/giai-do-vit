@@ -3,7 +3,7 @@
   "id": "stage1-freeze-gearbox-contract",
   "layerId": "gearbox",
   "kind": "delivery",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Freeze Preparation and Post contracts for Gate 1",
   "acceptanceIds": [
     "PRE-CON-001",
@@ -52,5 +52,11 @@
     "docs/gearbox/DATA.md",
     "docs/gearbox/ACCEPTANCE.md",
     ".agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "S1-GB-FINITE-CATALOG-DRIFT",
+    "summary": "Historical Gearbox exposes levels 0..50 and 51 plus source-layout output and an unapproved handoff instead of the approved exact 0..9 catalog boundary.",
+    "evidencePath": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
+    "invalidatedAt": "2026-07-20T08:15:40.720Z"
+  }
 }

@@ -133,8 +133,8 @@
       "path": ".agent-work/layers/retention-level-progression/tasks/stage1-revalidate-progression-after-neutral-accounting.json",
       "purpose": "Completed progression revalidation lifecycle.",
       "required": true,
-      "sha256": "101184aed501c659d6e6c957ddc67ce859c62851b142e5fd79f6ebaad474b5a9",
-      "tokenEstimate": 366
+      "sha256": "d472fb8aa8093e3c8952929ec0116769f926b2f2453efa8e30ae991e0326d60f",
+      "tokenEstimate": 462
     },
     {
       "path": ".agent-work/requests/stage1-freeze-gearbox-contract-20260717.json",
@@ -147,8 +147,8 @@
       "path": ".agent-work/layers/gearbox/tasks/stage1-freeze-gearbox-contract.json",
       "purpose": "Completed Gearbox delivery lifecycle.",
       "required": true,
-      "sha256": "e10590dccceda0ed64dfff3cbd324b41614a8e8f8aaf616de20963be9c9ed2ad",
-      "tokenEstimate": 370
+      "sha256": "9fe1a3f033ea0c19484a7df25aa7b6cc04442408da125690171dbb2674d812a1",
+      "tokenEstimate": 466
     },
     {
       "path": ".agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-20T08:13:57.068Z"
+  "generatedAt": "2026-07-20T08:53:03.662Z"
 }

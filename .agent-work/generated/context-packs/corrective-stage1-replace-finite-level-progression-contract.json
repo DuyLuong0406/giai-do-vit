@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-replace-finite-level-progression-contract",
+  "ownerLayerId": "retention-level-progression",
+  "purpose": "Failure evidence for corrective task stage1-replace-finite-level-progression-contract.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1102,
+  "dependsOn": [],
+  "generatedAt": "2026-07-20T08:53:03.619Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
+      "purpose": "Failure S1-RET-FINITE-CATALOG-DRIFT: Historical progression leaks an unbounded frontier and manufactures index 10 after final clear while retaining an unapproved negative legacy fallback.",
+      "required": true,
+      "sha256": "282edb85e388fe9b9c5cc9f786b3ee0eee052934a3bb2623cdd1bb542e4c3c7e",
+      "tokenEstimate": 1102
+    }
+  ]
+}

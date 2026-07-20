@@ -1,42 +1,45 @@
-# Level progression - elements
+# Level progression - finite semantic elements
 
 ## Ownership decision
 
-The retention feature owns semantic progression facts but no concrete Cocos node, prefab, sprite, label, button, animation, audio clip or VFX. Concrete selector/result elements are Gearbox-owned. This file prevents visual-approved progression states from being mistaken for permission to duplicate presentation inside the feature.
+This feature owns semantic facts only. The current headless contract creates no
+concrete Cocos element. Any future selector/map/result element belongs to its
+approved presentation owner and must consume the neutral facts without reading
+private state.
 
-## Semantic element inventory
+## Semantic inventory
 
-| Semantic element | Typed source | Required state | Concrete owner |
+| Semantic element | Typed source | Allowed value | Owner |
 | --- | --- | --- | --- |
-| Highest-unlocked marker | `LevelProgressionView.highestUnlockedLevelIndex` | Non-negative valid `LevelIndex` | Gearbox Preparation |
-| Selected-level unlocked state | `isLevelUnlocked(selected)` | startable / locked | Gearbox Preparation |
-| First-clear hint | `isFirstClear(selected)` | hint only, never authoritative | Gearbox Preparation trace/UI |
-| First-clear result fact | `RecordPassedLevelReceipt.effect = advanced` | first clear, previous/current frontier | Gearbox Post |
-| Replay result fact | `RecordPassedLevelReceipt.effect = replay` | no first clear, unchanged frontier | Gearbox Post |
-| Save-required fact | `RecordPassedLevelResult.save` | named slot must succeed | Gearbox Post / integration |
-| Migration issue | feature bootstrap diagnostic | headless issue code and cause | Retention Lab / integration logging |
-| Durable command record | private v1 ledger receipt | never player-visible or mutable | Retention only |
+| Highest playable configured marker | `LevelProgressionView.highestPlayableUnlockedLevelIndex` | exact `0..9` | Progression fact; Gearbox consumer |
+| Campaign status | `LevelProgressionView.campaignStatus` | `in-progress` / `catalog-completed` | Progression fact; Gearbox consumer |
+| Locked configured entry | `getLevelState().kind` | `locked` | Progression fact; Gearbox Preparation |
+| Current first-clear entry | `getLevelState().kind` | `current-first-clear` | Progression fact; Gearbox Preparation |
+| Cleared replayable entry | `getLevelState().kind` | `cleared-replayable` | Progression fact; Gearbox Preparation |
+| Non-final first-clear receipt | `effect = advanced` | level `0..8`, next `1..9` | Progression command; Gearbox Post |
+| Final completion receipt | `effect = catalog-completed` | level `9`, no next index | Progression command; Gearbox Post |
+| Replay receipt | `effect = replay` | configured `0..9` | Progression command; Gearbox Post |
+| Required-save fact | command result `save` | exact logical slot | Progression contract; Gearbox/integration |
+| Deferred legacy diagnostic | `legacy-policy-deferred` | headless issue/cause only | Progression/integration Lab |
+| Raw cursor and ledger | private v1 state | never player-visible | Progression only |
 
-## Referenced production media
+## Explicitly absent elements
 
-Progression-related reference families include left/right/close controls, selector labels, locked/start states, win/result panels, coin/reward icon, `X2`, buttons, burst/confetti frames and mapped success audio. They are production-approved evidence for the Gearbox/QC resource plan, not feature-owned assets.
+No map node, `PLAY` button, lock badge, hard badge, `Epic!`, emoji/rays, `+50`,
+coin/wallet, energy, shop/navigation, first-clear handoff or display-level-52
+element is authorized by this feature. Reference media for those families stays
+evidence-only until the project owner approves a feature/presentation contract.
 
-Exact paths, dimensions, trim/cap-inset evidence and audio mappings remain in:
+The raw `C_Screw` key and private cursor are data, not labels or selector IDs.
+Scalar `10/51` cannot appear as catalog-backed visual entries.
 
-- [reference asset audit](../../reference/retention/level-progression/ASSET-AUDIT.md);
-- [reference visual audit](../../reference/retention/level-progression/VISUAL-AUDIT.md);
-- [Base asset audit](../../reference/base-layer/ASSET-AUDIT.md).
+## Future Lab/QC boundary
 
-No standalone font is supplied. Portal cover/logo images outside the declared art root are forbidden. No generated replacement art is authorized.
+A later feature Lab may show developer-only text for public view, a detached
+private snapshot, command receipt, save report and legacy diagnostic in an
+isolated Lab Profile. These inspectors are not production UI.
 
-## Future implementation and QC
-
-Stage 4/5 player-visible integration must:
-
-1. bind the semantic facts above through the Gearbox-owned presentation API;
-2. use the approved supplied media without changing canvas, trim, offset, slicing or cap insets;
-3. keep the retention module runnable with no presentation implementation;
-4. prepare a QC Target Output Pack and Resource Report before node/prefab work;
-5. compare actual Cocos Browser Preview in Google Chrome against fresh, locked, first-clear, replay and index-51/52 target states.
-
-The retention Lab may render developer-only text inspectors for view, ledger, migration issues and SaveReport. Those controls are Lab elements, use the isolated Lab Profile, and are not production UI or reference-fidelity evidence.
+If visible progression is approved later, the presentation owner must map only
+the semantic inventory above, pass resource preflight, and obtain independent
+Chrome QC from Cocos Browser Preview. This retention module must still run with
+no presenter.
