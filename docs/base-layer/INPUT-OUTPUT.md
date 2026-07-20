@@ -3,14 +3,13 @@
 ## Approved Gate 0 authority and active Stage 1 boundary
 
 The replacement Gate 0 baseline is approved and Stage 1 contract revalidation
-is active. The TypeScript surface under `assets/app/contracts/base-run.ts` is
-preserved historical evidence only: it assumes source modulo layout derivation,
-source target boxes and a five-slot temporary tray. The neutral-contract owner
-must replace those assumptions through request
-`stage1-config-driven-run-contract-20260720` before this Base task can finish.
-
-This document states the Base-owned semantic requirement without editing that
-foreign contract.
+is active. Request `stage1-config-driven-run-contract-20260720` is completed by
+the Neutral owner and receipt
+`stage1-replace-config-driven-neutral-run-contract-20260720` is consumed here.
+The current `assets/app/contracts/base-run.ts` and neutral catalog surface now
+model exact ten-level availability, frozen-start output validation, the exact
+Base success wrapper and the five-key completed envelope. This document records
+the Base-owned producer obligations without editing those foreign contracts.
 
 ## Immutable RunInput
 
@@ -88,6 +87,35 @@ phase with per-color counts not divisible by `matchSize`. The Stage 0 validator
 checks the declared three-seed set for triple-count compatibility only; Stage 2
 still owns solver/legal-replay proof under coverage, locks and rack capacity.
 
+## Frozen-start validation bridge
+
+Before interaction, Base calls
+`createRunOutputValidationContextFromSnapshot()` with exactly three authorities:
+
+1. a catalog returned by Base's verified `createLevelCatalogContract()`;
+2. the resolved immutable Base snapshot identity; and
+3. seeded run-start facts copied from that snapshot after deterministic
+   construction: positive `phaseCount` plus the dense configured-order palette
+   inventory and totals.
+
+The Base catalog factory reuses Neutral's catalog constants, digest brands and
+canonical summary factory. The bridge compares all nine cross-layer identity
+fields—level index/ID/revision, catalog ID/version/algorithm/digest and level
+definition algorithm/digest—then asks Neutral to canonicalize the context. The
+private lifecycle status is checked but does not cross the boundary. Structural
+catalog clones, identity drift, invalid phase/palette facts and all hidden,
+symbol or foreign keys fail as typed `invalid-level-config` before interaction;
+Neutral context errors are wrapped as the Base error with invariant, path and
+cause rather than leaking a second error code.
+
+The canonical context contains exactly `resolvedLevel`, `phaseCount` and
+`paletteInventory`. It is neither `RunInput` nor `RunOutput`; it contains no
+definition, geometry, mechanic, seed, reward, progression or route data. Palette
+totals are copied from the frozen seeded start state, never inferred from a
+terminal. Focused evidence fixes Level 1 seed 0 at ordered totals
+`0/3/0/0/0`, and Level 3 seed 0 at two phases, 57 screws and ordered totals
+`15/24/12/6/0` for yellow/green/pink/orange/brown.
+
 ## Typed non-terminal errors and game-local extension
 
 | Error | Required behavior |
@@ -99,26 +127,25 @@ still owns solver/legal-replay proof under coverage, locks and rack capacity.
 | `cancelled` | Confirmed exit after cleanup; no normal output. |
 | `runtime-error` | Unexpected Base-owned fault after applicable idempotent cleanup; no normal output. |
 
-The pinned game-kit `BaseRunError` contains only `invalid-input`, `cancelled`
-and `runtime-error`. The Base-owned
-`assets/app/gameplay/contracts/level-catalog.ts` therefore defines the
-game-local union `ScrewPuzzleBaseRunError = BaseRunError | LevelCatalogError`
-for `level-not-found`, `invalid-level-config` and `level-config-integrity`.
-This is a local compatibility boundary, not a game-kit/framework mutation.
+The Neutral game-local `BaseRunError` extends the pinned game-kit union with the
+three catalog/config members. The Base-owned catalog contract aliases those
+Neutral error interfaces and keeps `ScrewPuzzleBaseRunError = BaseRunError`;
+it does not redeclare a second structural error authority. This remains a
+game-local compatibility boundary, not a game-kit/framework mutation.
 
 Dismissed exit confirmation returns no value and resumes the same run. An
 enabled display timer reaching zero also returns no value and does not end play.
 
 ## Factual RunOutput requirements
 
-The neutral owner must freeze an exact, detached and frozen type satisfying
-these facts. Optional action, rotation and lock counters do not belong in the
-normal output; later diagnostics may carry them in a detached Base trace.
+The current Neutral contract freezes an exact, detached type satisfying these
+facts. Optional action, rotation and lock counters do not belong in normal
+output; later diagnostics may carry them in a detached Base trace.
 
 | Fact | Meaning |
 | --- | --- |
 | `outcome` | exactly `passed/all-phases-cleared` or `failed/rack-full`; cancellation is not an outcome |
-| resolved identity | `levelId`, `levelRevision`, `catalogId`, `configVersion`, `catalogDigest` and `levelDefinitionDigest` actually executed |
+| resolved identity | the exact nine-field identity copied from the canonical frozen-start context, including both digest algorithms and digests |
 | phase facts | `phaseCount` and `completedPhaseCount` |
 | global screw facts | `totalScrewCount`, `matchedScrewCount`, `rackCommittedScrewCount`, `remainingScrewCount` and `removedScrewCount` |
 | dynamic palette facts | one readonly `byPalette` record for every configured palette ID, with total/matched/rack-committed/remaining counts; no fixed five-property object |
@@ -126,7 +153,7 @@ normal output; later diagnostics may carry them in a detached Base trace.
 
 The following are forbidden:
 
-- `LevelDefinition`, phase geometry, transforms, asset records or catalog data;
+- `LevelDefinition`, phase geometry, transforms, asset records or catalog configuration beyond the required resolved identity;
 - screenshot/OCR/captured-scene values;
 - next-level selection or generated layout;
 - first-clear/replay/unlock decisions;
@@ -136,6 +163,14 @@ The following are forbidden:
 The catalog availability summary is a separate readonly neutral query surface.
 The Base repository and `LevelDefinition` remain private. Neither the catalog,
 its entry list nor its configuration is `RunInput` or `RunOutput`.
+
+On a successful normal terminal, Base must call
+`createScrewPuzzleBaseRunCompletion()` and return the exact frozen two-key
+`{ output, outputValidationContext }` value. Preparation then passes that same
+canonical context explicitly to `createScrewPuzzleCompletedRun()`. The completed
+run remains exactly `runId`, `input`, `output`, `startedAtMs`, `endedAtMs`;
+the context is never embedded in the five-key envelope. Foreign or geometry
+fields fail exact-shape validation at both boundaries.
 
 ## Terminal invariants
 
@@ -185,18 +220,20 @@ its entry list nor its configuration is `RunInput` or `RunOutput`.
 | runtime fault | typed `runtime-error` | cleanup; no false output |
 | display timer reaches zero | run remains active | no timeout output |
 
-## Revalidation impact on preserved Stage 1 surface
+## Consumed replacement Stage 1 surface
 
-The following old assumptions cannot be reused without neutral-owner review:
+The completed Neutral replacement removes these invalidated assumptions without
+aliases:
 
 - `AUTHORED_LAYOUT_IDS` limited to `Customs1..8` as the only output identity;
 - modulo layout derivation for indices above 7;
 - `completedTargetBoxCount`, fixed five-property remaining colors and source
   target-box/temporary-tray accounting as the output shape;
 - failure reason `temporary-tray-full` rather than the proposed unified rack;
-- no phase/rotation/lock factual verification surface.
+- no configured identity, phase or dynamic-palette binding for factual output.
 
 The two-field input, deterministic seed, typed cancellation boundary, settled
-factual output principle and Base independence remain valid. Replacement Gate 0
-is approved; this Base task now waits for the neutral owner to complete the
-requested executable revalidation before Base acceptance can be finalized.
+factual output principle and Base independence remain valid. Base executable
+evidence now consumes the canonical context and wrapper, rejects identity/phase/
+palette drift and is ready for independent Stage 1 audit. Gate 1, Stage 2,
+runtime, solver and player-visible QC remain unopened.

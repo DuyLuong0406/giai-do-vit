@@ -4,8 +4,9 @@
 
 This is the approved Gate 0 technical baseline plus an active Stage 1 type-only
 contract, not runtime implementation. Stage 2 code remains unopened. The
-current neutral TypeScript files require owner revalidation through the pending
-cross-layer request; this Base task does not edit them.
+Neutral owner completed request `stage1-config-driven-run-contract-20260720`;
+Base consumes its canonical catalog/context/output/wrapper/envelope surface
+without editing Neutral-owned files.
 
 ## Components and dependencies
 
@@ -17,9 +18,13 @@ BaseLayer.run(input)
       -> semantic/reference resolver
       -> immutable LevelDefinition snapshot + digest
   -> LevelBuilder(snapshot, seeded random)
+      -> phase count + ordered palette totals captured from frozen start state
+      -> canonical output-validation context
   -> ScrewPuzzleDomain
   -> CocosInputAdapter / CocosPresentationAdapter / AudioAdapter
-  -> factual terminal result or typed Base error
+  -> factual terminal result
+      -> exact { output, outputValidationContext } success wrapper
+  -> typed Base error on every failed pre-interaction/runtime boundary
 ```
 
 All dependencies are constructor-injected in the composition root. The Base
@@ -38,9 +43,9 @@ interface LevelCatalogRepository {
 }
 
 type LevelConfigError =
-  | { code: 'level-not-found'; levelIndex: number }
-  | { code: 'invalid-level-config'; levelIndex: number; invariant: string; path?: string }
-  | { code: 'level-config-integrity'; levelIndex: number; reference: string };
+  | LevelNotFoundRunError
+  | InvalidLevelConfigRunError
+  | LevelConfigIntegrityRunError;
 ```
 
 `resolve` performs exact lookup only. It cannot use `(index % N)`, return a
@@ -49,6 +54,28 @@ It returns a detached recursive immutable snapshot and catalog plus
 level-definition digests suitable for replay evidence. The trusted packaged
 manifest binds expected per-level digests under its catalog digest; the adapter
 independently hashes exact level-resource bytes and mismatch fails integrity.
+
+Base imports/re-exports Neutral's catalog ID/version, configured IDs, revision,
+digest algorithms, branded digest types and `LevelIndex`. Its factory validates
+the Base-private status/authority fields and simultaneously obtains a
+process-canonical Neutral summary from the same manifest digest and independent
+definition-digest records. Structural catalog clones therefore cannot resolve
+or authorize a run-start context.
+
+`createRunOutputValidationContextFromSnapshot(catalog, identity, facts)` then:
+
+1. requires that factory-verified catalog;
+2. checks the Base snapshot's approved status and exact nine-field Neutral
+   identity against exact availability;
+3. accepts only exact `phaseCount` and configured-order seeded palette totals;
+4. delegates context detachment/freezing to Neutral; and
+5. maps every Neutral context error to `invalid-level-config` with stable Base
+   invariant/path/cause before any interaction.
+
+The context has no geometry/definition. Base must later canonicalize success as
+exact `{ output, outputValidationContext }`; Preparation uses that same context
+as the explicit validator argument while creating the five-key completed run.
+Neither RunInput, RunOutput nor the completed envelope embeds the context.
 
 ## Authoring/import versus shipping runtime
 
@@ -111,7 +138,9 @@ Given the same input, packaged catalog digest and runtime version:
    triple, append three copies, Fisher–Yates shuffle only that phase inventory,
    assign by that phase's reverse hole order, then continue the same stream;
 6. initialize rack, locks, rotation, tutorial, display timer and counters;
-7. enable input only after the state and projections agree.
+7. capture the frozen phase/palette start facts and create the canonical output
+   context against the resolved snapshot identity;
+8. enable input only after the state, context and projections agree.
 
 No Cocos node is authoritative. Scene recreation from the same snapshot must
 produce the same semantic IDs and ordered per-phase assignment trace. A global

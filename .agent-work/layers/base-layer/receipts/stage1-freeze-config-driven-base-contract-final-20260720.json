@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-config-driven-base-contract-final-20260720",
+  "targetTaskId": "stage1-freeze-config-driven-base-contract",
+  "producedAt": "2026-07-20T14:49:31.5396020+07:00",
+  "status": "FIX_READY",
+  "disposition": "ready-for-independent-audit",
+  "baseEvidenceFinalized": true,
+  "taskLifecycle": {
+    "completed": false,
+    "staged": false,
+    "committed": false,
+    "gate1Claimed": false,
+    "stage2Opened": false
+  },
+  "changedPaths": [
+    "assets/app/gameplay/contracts/level-catalog.ts",
+    "test/base-layer/stage1/level-catalog-contract.test.ts",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/TECH.md",
+    "docs/base-layer/LAB.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "bytes": 22781,
+      "sha256": "8e5c6a9487f94717429c0c8a97d9e7cb20cf2ec0703ac515c94278518ce003d1"
+    },
+    {
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "bytes": 27023,
+      "sha256": "79aa4c093dac2932649b1d7c3d2d08cd42791b1177794853054e5c753dd9d06b"
+    },
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "bytes": 12212,
+      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb"
+    },
+    {
+      "path": "docs/base-layer/DATA.md",
+      "bytes": 10857,
+      "sha256": "840e3d2f444433587ea0d2ecc918e2691d7643949d65f6d5f9337af0b605e867"
+    },
+    {
+      "path": "docs/base-layer/TECH.md",
+      "bytes": 9201,
+      "sha256": "ab17e8a30e23423d5e5ee888f3c05497f85f7ba96d4d0c2e7455944af919b8f0"
+    },
+    {
+      "path": "docs/base-layer/LAB.md",
+      "bytes": 5319,
+      "sha256": "f075d87c92c07af68ecd664cc7d08ff265d55813ac01e55643735f78b581f730"
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "bytes": 20714,
+      "sha256": "9fa7e97df802a2a6e76a93c0b8f023340e4a956825619402ce7db894361101d7"
+    },
+    {
+      "path": "docs/base-layer/REVIEW-GUIDE.md",
+      "bytes": 8081,
+      "sha256": "ee3d9705de6d23f47c2cd35d9bf672f68ffede37e3e0d4d369b6cc8cda324e10"
+    }
+  ],
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-freeze-config-driven-base-contract --json",
+    "tokenEstimate": 134950,
+    "tokenBudget": 150000,
+    "readOrderCount": 49,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "base-layer",
+      "base-contract",
+      "stage0-level-target-source",
+      "stage0-reference-config-baseline",
+      "stage0-base-config-baseline",
+      "neutral-contracts",
+      "stage1-approved-gate0-base-handoff",
+      "stage1-base-to-neutral-config-driven-run",
+      "stage1-neutral-to-base-config-driven-run"
+    ],
+    "workspaceValidationBeforeEdits": {
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "layers": 8,
+      "tasks": 22,
+      "activeTasks": 1,
+      "requests": 9,
+      "contextPacks": 33
+    }
+  },
+  "consumedNeutralReceipt": {
+    "requestId": "stage1-config-driven-run-contract-20260720",
+    "receiptId": "stage1-replace-config-driven-neutral-run-contract-20260720-receipt",
+    "path": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json",
+    "sha256": "3a414eac0b1c87d5e89c97fcb8344d7497ed723c9fb447429c985992b37e4e46",
+    "receiptStatus": "fix-ready-for-independent-audit",
+    "focusedTests": "20 passed; 0 failed",
+    "consumedWithoutForeignLayerWrite": true
+  },
+  "preservedPreliminaryReceipt": {
+    "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json",
+    "sha256": "7605afffd0a2b17947f4dba33780c0447cf8b79c71c07f7c993c5498a8fdb407",
+    "unchanged": true
+  },
+  "contractBridge": {
+    "catalogAuthority": "Base imports and re-exports Neutral LevelIndex, configured IDs, revision, digest algorithms and branded identity types; createLevelCatalogContract also obtains the process-canonical Neutral summary from the same exact manifest and actual definition digests.",
+    "errorAuthority": "Base aliases Neutral level-not-found, invalid-level-config and level-config-integrity interfaces; ScrewPuzzleBaseRunError is exactly Neutral BaseRunError.",
+    "contextFactory": "createRunOutputValidationContextFromSnapshot requires a factory-verified Base catalog, exact matching Base snapshot identity and exact seeded phase/palette start facts before interaction.",
+    "identityFields": [
+      "levelIndex",
+      "levelId",
+      "levelRevision",
+      "catalogId",
+      "configVersion",
+      "catalogDigestAlgorithm",
+      "catalogDigest",
+      "levelDefinitionDigestAlgorithm",
+      "levelDefinitionDigest"
+    ],
+    "basePrivateStatusChecked": true,
+    "neutralContextErrorsMappedTo": "invalid-level-config with stable invariant/path/cause",
+    "outputDerivedTotalsAllowed": false,
+    "geometryInContextAllowed": false,
+    "contextLocations": {
+      "runInput": false,
+      "runOutput": false,
+      "baseSuccessWrapper": true,
+      "completedEnvelope": false
+    },
+    "successWrapperKeys": [
+      "output",
+      "outputValidationContext"
+    ],
+    "completedEnvelopeKeys": [
+      "runId",
+      "input",
+      "output",
+      "startedAtMs",
+      "endedAtMs"
+    ]
+  },
+  "executableSeedEvidence": [
+    {
+      "levelId": "level-01",
+      "levelIndex": 0,
+      "seed": 0,
+      "phaseCount": 1,
+      "totalScrewCount": 3,
+      "paletteOrder": [
+        "yellow",
+        "green",
+        "pink",
+        "orange",
+        "brown"
+      ],
+      "paletteTotals": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "levelId": "level-03",
+      "levelIndex": 2,
+      "seed": 0,
+      "phaseCount": 2,
+      "totalScrewCount": 57,
+      "paletteOrder": [
+        "yellow",
+        "green",
+        "pink",
+        "orange",
+        "brown"
+      ],
+      "paletteTotals": [
+        15,
+        24,
+        12,
+        6,
+        0
+      ]
+    }
+  ],
+  "acceptanceIds": [
+    "BL-GD-001",
+    "BL-CONFIG-001",
+    "BL-CONFIG-002",
+    "BL-ELEMENT-001",
+    "BL-LEVEL-001",
+    "BL-LEVEL-002",
+    "BL-DURATION-001",
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "acceptanceMapping": [
+    {
+      "ids": [
+        "BL-GD-001",
+        "BL-ELEMENT-001",
+        "BL-LEVEL-001",
+        "BL-LEVEL-002",
+        "BL-DURATION-001"
+      ],
+      "result": "Approved Gate 0 design remains authoritative and runtime/QC evidence remains explicitly deferred.",
+      "evidence": [
+        "docs/base-layer/ACCEPTANCE.md",
+        "docs/base-layer/LEVEL-CATALOG.md",
+        "docs/base-layer/LEVEL-CONFIG.md"
+      ]
+    },
+    {
+      "ids": [
+        "BL-CONFIG-001",
+        "BL-CONFIG-002",
+        "BL-CON-002"
+      ],
+      "result": "Exact ten-entry schema/catalog, expected-versus-actual byte integrity, canonical catalog proof, exact lookup and pre-interaction bridge failures pass.",
+      "evidence": [
+        "assets/app/gameplay/contracts/level-catalog.ts",
+        "test/base-layer/stage1/level-catalog-contract.test.ts",
+        ".agent-work/layers/base-layer/scratch/validate-level-catalog.mjs"
+      ]
+    },
+    {
+      "ids": [
+        "BL-CON-001"
+      ],
+      "result": "RunInput remains exactly frozen levelIndex plus randomSeed; context/catalog/geometry extras fail.",
+      "evidence": [
+        "test/base-layer/stage1/level-catalog-contract.test.ts",
+        "test/contracts/stage1-contracts.test.ts"
+      ]
+    },
+    {
+      "ids": [
+        "BL-CON-003"
+      ],
+      "result": "Single-stream per-phase construction is evidenced by exact Level 1 and Level 3 seed-0 start contexts; solver/runtime remain deferred.",
+      "evidence": [
+        "test/base-layer/stage1/level-catalog-contract.test.ts",
+        "docs/base-layer/INPUT-OUTPUT.md"
+      ]
+    },
+    {
+      "ids": [
+        "BL-CON-004",
+        "BL-CON-005"
+      ],
+      "result": "Canonical context binds pass/fail accounting, identity, phase and palette invariants; true pass wrapper/envelope succeeds while drift fails.",
+      "evidence": [
+        "test/base-layer/stage1/level-catalog-contract.test.ts",
+        "test/contracts/stage1-contracts.test.ts"
+      ]
+    },
+    {
+      "ids": [
+        "BL-CON-006",
+        "BL-CON-007",
+        "BL-CON-008"
+      ],
+      "result": "Contract oracles and cancellation/output boundaries remain current; player interaction implementation remains Stage 2 deferred.",
+      "evidence": [
+        "docs/base-layer/ACCEPTANCE.md",
+        "test/contracts/stage1-contracts.test.ts"
+      ]
+    },
+    {
+      "ids": [
+        "BL-CON-009"
+      ],
+      "result": "Catalog, identity and seeded-context failures map to typed Base config/integrity errors before interaction and cannot form a wrapper/envelope.",
+      "evidence": [
+        "assets/app/gameplay/contracts/level-catalog.ts",
+        "test/base-layer/stage1/level-catalog-contract.test.ts"
+      ]
+    },
+    {
+      "ids": [
+        "BL-CON-010"
+      ],
+      "result": "The headless Base contract imports only game-local neutral/game-kit primitives; concrete Gearbox, retention, storage and platform services remain absent.",
+      "evidence": [
+        "assets/app/gameplay/contracts/level-catalog.ts",
+        "docs/base-layer/TECH.md"
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "20 passed; 0 failed."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "12 passed; 0 failed; original eight tests preserved plus four true context/bridge/wrapper/envelope cases."
+    },
+    {
+      "command": "node .agent-work\\layers\\base-layer\\scratch\\validate-level-catalog.mjs",
+      "exitCode": 0,
+      "result": "valid=true; AJV draft 2020-12 PASS; version/status approved; catalog digest db31f8a709fa71877686700040f7e48846bfb476d75b79d0fa189bb7e45ee255; levels=10; phases=13; semanticAssertions=1521."
+    },
+    {
+      "command": "npm.cmd run example",
+      "exitCode": 0,
+      "result": "Game-local vertical-slice example completed successfully."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=13, all context-entry-active-output repin notices expected while the Base task remains active."
+    },
+    {
+      "command": "PowerShell local Markdown link audit over six updated Base documents",
+      "exitCode": 0,
+      "result": "36 local links checked; missing=0."
+    },
+    {
+      "command": "git diff --check -- docs/base-layer assets/app/gameplay test/base-layer .agent-work/layers/base-layer",
+      "exitCode": 0,
+      "result": "No whitespace errors; Git emitted informational LF-to-CRLF notices only."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/base-layer/REVIEW-GUIDE.md",
+    "objective": "Verify the Base-to-Neutral canonical frozen-start bridge and final Stage 1 consumer evidence without treating it as runtime or Gate 1 approval.",
+    "expectedEndState": "Exact ten-level catalog identity, true seeded context/output success, exact wrapper/envelope, typed fail-closed errors and no geometry/retention leakage.",
+    "stageCommit": "No worker commit; staging, lifecycle completion and Stage 1 commit remain orchestrator-owned.",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "knownLimitations": [
+    "No Base runtime, Cocos scene, implemented BaseLayerLab, solver/legal replay, Browser Preview, Chrome comparison or standalone build is produced.",
+    "Target-only rack/HUD/lock/phase-dot assets, font/copy, landscape viewport and Levels 6-10 board targets remain future resource/QC blockers.",
+    "Cocos physics, collision ordering, transfer easing, simultaneous input, audio, performance and player-duration cohort evidence remain Stage 2 obligations.",
+    "Gearbox and finite ten-level progression still require their own stable-owner Stage 1 revalidation.",
+    "Economy, energy, shop, rewards, hard badges, result/map mechanics and negative legacy C_Screw policy remain decision-pending and unauthorized."
+  ],
+  "quality": {
+    "mode": "enabling-only",
+    "playerVisibleOutputChanged": false,
+    "qcPassClaimed": false,
+    "runtimeSolverAndQcDeferred": true
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "headDuringReceipt": "5801872e4de5f053c4842940098ce242e4f96413",
+    "gameLocalImportsOnly": true,
+    "externalFrameworkReadOrWrite": false,
+    "gameKitMutation": false,
+    "rawReferencePackageMutation": false,
+    "foreignLayerWrite": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "authorized": false
+  }
+}

@@ -36,22 +36,22 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Immutable run input and factual output.",
       "required": true,
-      "sha256": "9e15691d13d406441f5da11e1bf58d3ed5e49a260208d251f23948749aff4597",
-      "tokenEstimate": 2490
+      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb",
+      "tokenEstimate": 3053
     },
     {
       "path": "docs/base-layer/DATA.md",
       "purpose": "Run-local state and configuration ownership.",
       "required": true,
-      "sha256": "0b159583923eb19a3b74bb44f39e65a818703d8055f20c8eeaf61b5f868170c5",
-      "tokenEstimate": 2436
+      "sha256": "840e3d2f444433587ea0d2ecc918e2691d7643949d65f6d5f9337af0b605e867",
+      "tokenEstimate": 2715
     },
     {
       "path": "docs/base-layer/TECH.md",
       "purpose": "Runtime algorithm and adapter constraints.",
       "required": true,
-      "sha256": "881baec82465288b056551ad56faabd6560b213585910aabeedb7a407bc0ec4f",
-      "tokenEstimate": 1914
+      "sha256": "ab17e8a30e23423d5e5ee888f3c05497f85f7ba96d4d0c2e7455944af919b8f0",
+      "tokenEstimate": 2301
     },
     {
       "path": "docs/base-layer/UI-UX.md",
@@ -71,16 +71,16 @@
       "path": "docs/base-layer/LAB.md",
       "purpose": "Independent Lab scenarios and evidence surfaces.",
       "required": true,
-      "sha256": "16efe1db18f86041633ceec62193182b60a58e1ab28e52aab768f9cdbd70a50d",
-      "tokenEstimate": 1194
+      "sha256": "f075d87c92c07af68ecd664cc7d08ff265d55813ac01e55643735f78b581f730",
+      "tokenEstimate": 1330
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Base Layer acceptance IDs.",
       "required": true,
-      "sha256": "65ab16aa744d7f956b81837fe0856b595f1b962f21b6ffc5df06c9d68b3514e4",
-      "tokenEstimate": 4642
+      "sha256": "9fa7e97df802a2a6e76a93c0b8f023340e4a956825619402ce7db894361101d7",
+      "tokenEstimate": 5179
     }
   ],
-  "generatedAt": "2026-07-20T07:27:34.488Z"
+  "generatedAt": "2026-07-20T07:59:26.784Z"
 }

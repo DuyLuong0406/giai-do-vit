@@ -36,16 +36,16 @@
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
       "purpose": "Concrete local Base error extension and digest integrity boundary.",
       "required": true,
-      "sha256": "37e2e685ea4a985f2f05ee5e0c9671feed587e994d7427f5d1cd35fe360c2560",
-      "tokenEstimate": 4235
+      "sha256": "8e5c6a9487f94717429c0c8a97d9e7cb20cf2ec0703ac515c94278518ce003d1",
+      "tokenEstimate": 5696
     },
     {
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Owning explanation of the pinned framework error gap and local compatibility pattern.",
       "required": true,
-      "sha256": "9e15691d13d406441f5da11e1bf58d3ed5e49a260208d251f23948749aff4597",
-      "tokenEstimate": 2490
+      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb",
+      "tokenEstimate": 3053
     }
   ],
-  "generatedAt": "2026-07-20T07:27:34.499Z"
+  "generatedAt": "2026-07-20T07:59:26.820Z"
 }

@@ -27,7 +27,9 @@ Read-only inspection must show:
   draw/color/shuffle traces, rack, rotation, locks, tutorial, timer, media and
   duration target;
 - resolved camera/safe-area/copy/tutorial-target/phase-target/QC references;
-- JSON Schema and semantic validation result before Run is enabled.
+- JSON Schema and semantic validation result before Run is enabled;
+- the canonical frozen-start validation context as identity, phase count and
+  ordered palette totals only, with definition/geometry explicitly absent.
 
 The editor can load a deliberately invalid catalog fixture, but cannot mutate an
 active production snapshot or overwrite production profiles.
@@ -56,11 +58,11 @@ be edited to force a result.
 
 | Scenario ID | Purpose | Acceptance |
 | --- | --- | --- |
-| `BL-LAB-LOAD-01` | Load all ten exact indices; show snapshot and digest. | `BL-CONFIG-001/002`, `BL-LEVEL-001` |
-| `BL-LAB-LOAD-ERR` | Missing index, corrupt hash, unknown layer/asset and malformed transform. | `BL-CON-002/009` |
-| `BL-LAB-L01-TUTORIAL` | Level 1 first triple and pass. | `BL-GD-001`, `BL-CON-004/006` |
+| `BL-LAB-LOAD-01` | Load all ten exact indices; show snapshot, both digests and the pre-interaction context bridge. | `BL-CONFIG-001/002`, `BL-LEVEL-001` |
+| `BL-LAB-LOAD-ERR` | Missing index, corrupt hash, wrong snapshot identity, invalid start facts, unknown layer/asset and malformed transform all fail before interaction. | `BL-CON-002/009` |
+| `BL-LAB-L01-TUTORIAL` | Level 1 seed 0 shows ordered start totals `0/3/0/0/0`, first triple and pass. | `BL-GD-001`, `BL-CON-003/004/006` |
 | `BL-LAB-L02-ROTATE` | Valid/invalid drag, coverage refresh and same-seed replay. | `BL-LEVEL-002`, `BL-CON-003/006` |
-| `BL-LAB-L03-PHASES` | Show independent phase color inventories for all declared seeds, then clear phase 1 and phase 2 without duplicated plate/hole IDs. | `BL-LEVEL-001/002`, `BL-CON-003/004` |
+| `BL-LAB-L03-PHASES` | Level 3 seed 0 shows two phases, 57 screws and ordered totals `15/24/12/6/0`; show independent phase inventories for all declared seeds, then clear both phases without duplicated IDs. | `BL-LEVEL-001/002`, `BL-CON-003/004` |
 | `BL-LAB-L04-LOCK` | Count 4 to 0 and apply phase effect once. | `BL-ELEMENT-001`, `BL-CON-006` |
 | `BL-LAB-RACK-FAIL` | Commit five playable positions with no triple and settle fail. | `BL-CON-005` |
 | `BL-LAB-EXIT` | Dismiss then confirm exit on the same snapshot. | `BL-CON-007/008` |
@@ -70,8 +72,10 @@ be edited to force a result.
 ## Evidence output
 
 Each later flow slice stores the immutable input/catalog digest, resolved
-snapshot digest, action trace, state/output/error JSON, test output and current
-Chrome screenshots under its own evidence folder. Movement traces include
+snapshot digest, canonical start context, exact Base success wrapper or error,
+five-key envelope, action trace, state/output JSON, test output and current
+Chrome screenshots under its own evidence folder. The context is stored as
+separate evidence and is never inserted into input, output or envelope. Movement traces include
 waypoints, coordinate transforms, duration/easing, scale/rotation and normalized
 intermediate checkpoints.
 

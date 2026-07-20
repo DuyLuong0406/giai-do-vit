@@ -11,17 +11,19 @@ Three statuses are intentionally separate:
 - **DESIGN APPROVED** means the current GD, schema, ten-entry catalog, mappings
   and test oracles are the approved replacement Gate 0 baseline.
 - **STAGE 1 BASE PASS** means the Base-owned type-only catalog contract and its
-  focused executable test pass; neutral-contract acceptance is still pending.
+  focused executable bridge/consumer evidence pass against the completed
+  Neutral replacement receipt.
 - **RUNTIME DEFERRED** means Stage 2 production
   code, BaseLayerLab, Cocos Browser Preview evidence and independent QC still
   have to prove the behavior.
 
-The preserved neutral contract in `assets/app/contracts/base-run.ts` still
-proves the exact two-field input principle, but its modulo layout mapping,
-source target boxes and five-slot temporary tray output are stale. Draft
-request `stage1-config-driven-run-contract-20260720` asks the neutral owner to
-replace and revalidate that surface. Base acceptance therefore remains
-`awaiting-neutral-request`.
+Request `stage1-config-driven-run-contract-20260720` and Neutral receipt
+`stage1-replace-config-driven-neutral-run-contract-20260720` are completed and
+consumed. Base now reuses Neutral identity/error authorities and bridges a
+verified catalog, matching snapshot identity and seeded start facts into the
+canonical output-validation context before interaction. Final Base evidence is
+`FIX_READY` for independent audit; it does not claim lifecycle completion or
+Gate 1 approval.
 
 ## Acceptance index
 
@@ -36,13 +38,13 @@ replace and revalidate that surface. Base acceptance therefore remains
 | `BL-DURATION-001` | Define an approximately 30-minute ten-level first-clear curve and a measurable protocol without turning that budget into a timeout. | [BALANCING.md](BALANCING.md), catalog `balance` plus every `levels[].balance`. | **DESIGN APPROVED / RUNTIME DEFERRED** — exact target sum 1,800 s; playtest evidence deferred. |
 | `BL-CON-001` | Accept only the exact immutable two-field run request. | Scenario below, [INPUT-OUTPUT.md](INPUT-OUTPUT.md), focused Stage 1 test. | **STAGE 1 BASE PASS / RUNTIME DEFERRED** |
 | `BL-CON-002` | Perform exact catalog lookup and fail closed when config is missing or invalid. | Scenario below, schema/catalog, Base type-only contract and focused Stage 1 test. | **STAGE 1 BASE PASS / RUNTIME DEFERRED** |
-| `BL-CON-003` | Produce deterministic per-phase triple-count-compatible initial state from one stream, input, catalog digest and runtime version. | Scenario below and deterministic policies in catalog. | **ORACLE COMPLETE / SOLVER + RUNTIME TEST DEFERRED** |
-| `BL-CON-004` | Settle one factual pass only after every configured phase clears. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
-| `BL-CON-005` | Settle rack-full puzzle failure only after five playable positions commit and no match/transfer can resolve them. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
+| `BL-CON-003` | Produce deterministic per-phase triple-count-compatible initial state from one stream, input, catalog digest and runtime version. | Scenario below, catalog validator and focused seed-0 bridge fixtures. | **STAGE 1 BASE PASS / SOLVER + RUNTIME TEST DEFERRED** |
+| `BL-CON-004` | Settle one factual pass only after every configured phase clears. | Scenario below plus canonical context/output/wrapper/envelope consumer evidence. | **STAGE 1 BASE CONTRACT PASS / RUNTIME TEST DEFERRED** |
+| `BL-CON-005` | Settle rack-full puzzle failure only after five playable positions commit and no match/transfer can resolve them. | Scenario below plus Neutral 20-test terminal accounting regression. | **STAGE 1 CONTRACT PASS / RUNTIME TEST DEFERRED** |
 | `BL-CON-006` | Preserve covered rejection, exclusive reservation, deterministic triple removal, configured rotation and idempotent numeric-lock behavior. | Scenario below and [MECHANICS.md](MECHANICS.md). | **ORACLE COMPLETE / RUNTIME + QC DEFERRED** |
 | `BL-CON-007` | Dismiss exit confirmation and resume the same immutable run. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
 | `BL-CON-008` | Confirm exit as typed cancellation with no normal output. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
-| `BL-CON-009` | Fail closed for input/config/integrity/runtime errors; timer expiry remains nonterminal. | Scenario below. | **ORACLE COMPLETE / RUNTIME TEST DEFERRED** |
+| `BL-CON-009` | Fail closed for input/config/integrity/runtime errors; timer expiry remains nonterminal. | Scenario below plus Base bridge error-mapping evidence. | **STAGE 1 BASE PASS / RUNTIME TEST DEFERRED** |
 | `BL-CON-010` | Run Base without concrete Gearbox, retention, storage, wallet, map or platform services. | Scenario below and dependency boundaries in [TECH.md](TECH.md). | **ORACLE COMPLETE / MODULE TEST DEFERRED** |
 
 ## Active Stage 1 executable evidence
@@ -51,20 +53,23 @@ replace and revalidate that surface. Base acceptance therefore remains
 freezes approved catalog identity/availability, exact index lookup, exact catalog
 and expected-versus-actual per-level packaged-byte digest integrity, and typed config errors without loading assets or executing
 gameplay. [`test/base-layer/stage1/level-catalog-contract.test.ts`](../../test/base-layer/stage1/level-catalog-contract.test.ts)
-passes 8/8 cases, including all ten resolved definition digests, rejection of
+preserves the original 8 cases and passes 12/12 after adding four Base/Neutral
+bridge cases. Evidence includes all ten resolved definition digests, rejection of
 byte mutation/newline drift, missing/misaligned/malformed actual records and
-manifest mismatch, fail-closed
-lookup/integrity, immutable detached identities and catalog exclusion from
-RunInput and RunOutput. It does not substitute for the pending neutral-contract
-update.
+manifest mismatch, fail-closed lookup/integrity, immutable detached identities,
+Level 1 seed-0 ordered totals `0/3/0/0/0`, Level 3 seed-0 two phases/57 screws/
+ordered totals `15/24/12/6/0`, exact nine-field identity, wrong digest/phase/
+palette rejection, and exact frozen success wrapper/five-key envelope with no
+geometry or embedded context. The Neutral focused suite remains green at 20/20.
 
 ## Shared future harness rules
 
 - Tests and BaseLayerLab call the same production `BaseLayer.run` and injected
   `LevelCatalogRepository`; they never mutate scene nodes to force a result.
 - A fixture records exact two-field input, catalog and level-definition digests, runtime
-  version, resolved immutable snapshot digest, seed, action trace and terminal
-  output or typed error.
+  version, resolved immutable snapshot digest, seed, canonical frozen-start
+  context, action trace and exact success wrapper or typed error. The same
+  context validates the five-key envelope but is not embedded in it.
 - Runtime construction uses the packaged project-owned catalog snapshot. The
   Stage 0 `docs/reference` includes are import evidence only and cannot remain
   shipping dependencies.
@@ -98,13 +103,18 @@ update.
   phase target, unresolved selected-hole/rotation tutorial target and
   schema-invalid entry.
 - **Action:** perform exact lookup, schema validation, integrity/reference
-  resolution, geometry expansion and recursive snapshot freeze.
+  resolution, geometry expansion and recursive snapshot freeze; before
+  interaction, bridge the verified catalog, snapshot identity and exact seeded
+  phase/palette start facts to Neutral's canonical validation context.
 - **Oracle:** indices 0–9 resolve exactly `level-01..level-10`; indices 8 and 9
   execute their explicit `Customs2`/`Customs3` reuse entries. Missing or invalid
   data or unresolved typed reference returns `level-not-found`,
   `invalid-level-config` or
   `level-config-integrity` before interaction. No default, source modulo repeat,
-  output-derived repair or screenshot-derived board exists.
+  output-derived repair or screenshot-derived board exists. A structural
+  catalog clone, wrong catalog/definition digest, invalid phase/palette start
+  fact or foreign context field maps to `invalid-level-config` with invariant,
+  path and cause before interaction.
 - **Future evidence:**
   `test/base-layer/stage2/run-input-and-config-resolution.test.ts`.
 
@@ -123,7 +133,9 @@ update.
   `matchSize`. The regression fixture reproduces the forbidden global Level 3
   seed-0 phase-1 counts `2/4/6/5/4`. Clock, storage, portal state,
   `Math.random()` and prior runs are not read. This oracle does not claim legal
-  action-order solvability.
+  action-order solvability. Stage 1 additionally fixes Level 1 seed 0 at ordered
+  totals `0/3/0/0/0` and Level 3 seed 0 at two phases, 57 screws and
+  `15/24/12/6/0`.
 - **Future evidence:** `test/base-layer/stage2/deterministic-builder.test.ts`.
 
 ## `BL-CON-004` — settled factual pass and phase order
@@ -137,7 +149,10 @@ update.
   returns exactly one factual pass with the frozen level identity/digest, every
   phase complete, every screw conserved and removed/matched, empty playable
   rack and zero reservations/transfers. The late callback is inert. Output has
-  no reward, first-clear, progression, save, route or next-level data.
+  no reward, first-clear, progression, save, route or next-level data. Base
+  returns only canonical `{ output, outputValidationContext }`; Preparation
+  validates the five-key envelope with that same context, which is absent from
+  RunInput, RunOutput and envelope.
 - **Future evidence:** `test/base-layer/stage2/terminal-pass-and-phases.test.ts`.
 
 ## `BL-CON-005` — settled five-position rack failure
@@ -200,11 +215,14 @@ update.
 ## `BL-CON-009` — fail-closed errors and nonterminal timer expiry
 
 - **Fixture/input:** malformed input, missing entry, schema violation, corrupt
-  hash, unknown source/profile/asset, malformed transform, initialization fault,
+  hash, noncanonical catalog, identity drift, invalid seeded start facts,
+  unknown source/profile/asset, malformed transform, initialization fault,
   active runtime fault and an enabled display timer advanced past zero.
 - **Action:** invoke the public boundary or inject the owned fault at its named
   lifecycle point; advance the timer without player action.
 - **Oracle:** input/config/integrity errors occur before an interactive board;
+  Neutral context canonicalization errors are wrapped as Base
+  `invalid-level-config`, never leaked as another Base error code;
   runtime fault disables input and performs idempotent cleanup. Every error has
   no factual output. Timer zero clamps and play continues; it never produces
   pass, failure, cancellation, reward or navigation.
@@ -231,8 +249,17 @@ update.
 From the game Git root:
 
 ```powershell
+node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
+node tools\run-typescript.mjs --test test\base-layer\stage1\level-catalog-contract.test.ts
 node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
+npm.cmd run example
 ```
+
+Expected contract results are Neutral `20 passed / 0 failed`, Base
+`12 passed / 0 failed` and a successful game-local example. The Base suite
+includes two real catalog seed-0 contexts and true output/wrapper/envelope
+success evidence; omission of the required context is not used as the sole
+consumer proof.
 
 Current expected result:
 
@@ -277,7 +304,8 @@ acceptance conclusion. See the
 ## Gate disposition
 
 Replacement Gate 0 is approved and Stage 1 is active. The Base-owned catalog
-contract and focused tests pass, but the task remains `awaiting-neutral-request`
-until the neutral owner completes the replacement contract and returns receipt
-evidence. Gate 1, Stage 2 runtime/solver evidence and player-visible QC remain
-unopened. No historical Gate 0/Gate 1 commit is rewritten by this package.
+contract has consumed the completed Neutral receipt and the expanded focused
+tests pass. The Base deliverable is **FIX_READY for independent audit**; the
+worker does not complete task lifecycle, stage files, commit or Gate 1. Gate 1,
+Stage 2 runtime/solver evidence and player-visible QC remain unopened. No
+historical Gate 0/Gate 1 commit is rewritten by this package.

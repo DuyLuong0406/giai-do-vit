@@ -28,8 +28,8 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Base-owned exact input, resolved identity, digest, dynamic accounting and terminal semantics.",
       "required": true,
-      "sha256": "9e15691d13d406441f5da11e1bf58d3ed5e49a260208d251f23948749aff4597",
-      "tokenEstimate": 2490
+      "sha256": "2eb34e7595132b5039968fa2570b077f06d2921e7c6469948c09a9411a8ebcfb",
+      "tokenEstimate": 3053
     },
     {
       "path": "docs/base-layer/LEVEL-CONFIG.md",
@@ -42,15 +42,15 @@
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
       "purpose": "Base-private repository identity and expected-versus-actual exact-byte digest contract.",
       "required": true,
-      "sha256": "37e2e685ea4a985f2f05ee5e0c9671feed587e994d7427f5d1cd35fe360c2560",
-      "tokenEstimate": 4235
+      "sha256": "8e5c6a9487f94717429c0c8a97d9e7cb20cf2ec0703ac515c94278518ce003d1",
+      "tokenEstimate": 5696
     },
     {
       "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
       "purpose": "Executable Base evidence for exact ten-level resolution, integrity drift and isolation.",
       "required": true,
-      "sha256": "55441165c0c6a5fead7acd389bb78def302c9afd852ce82d1edf946e2ec2eb86",
-      "tokenEstimate": 3383
+      "sha256": "79aa4c093dac2932649b1d7c3d2d08cd42791b1177794853054e5c753dd9d06b",
+      "tokenEstimate": 6756
     },
     {
       "path": ".agent-work/requests/stage1-config-driven-run-contract-20260720.json",
@@ -67,5 +67,5 @@
       "tokenEstimate": 2058
     }
   ],
-  "generatedAt": "2026-07-20T07:27:34.501Z"
+  "generatedAt": "2026-07-20T07:59:26.827Z"
 }

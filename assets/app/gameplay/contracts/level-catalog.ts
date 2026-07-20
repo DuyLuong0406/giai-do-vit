@@ -1,20 +1,50 @@
-import type { BaseRunError } from '../../../game-kit/src/core/Gearbox.ts';
 import type { Result } from '../../../game-kit/src/core/result.ts';
-import type { LevelIndex } from '../../contracts/base-run.ts';
+import {
+  createScrewPuzzleRunOutputValidationContext,
+  type BaseRunError,
+  type CanonicalScrewPuzzleRunOutputValidationContext,
+  type InvalidLevelConfigRunError,
+  type LevelConfigIntegrityRunError,
+  type LevelNotFoundRunError,
+  type PaletteScrewInventoryExpectation,
+} from '../../contracts/base-run.ts';
+import {
+  CONFIGURED_LEVEL_IDS,
+  createLevelCatalogSummary,
+  createLevelIndex,
+  getLevelCatalogAvailability,
+  LEVEL_CATALOG_CONFIG_VERSION,
+  LEVEL_CATALOG_DIGEST_ALGORITHM,
+  LEVEL_CATALOG_ID,
+  LEVEL_DEFINITION_DIGEST_ALGORITHM,
+  LEVEL_DEFINITION_REVISION,
+  type CanonicalLevelCatalogSummary,
+  type ConfiguredLevelId,
+  type ExactPackagedLevelDefinitionDigestRecord,
+  type LevelCatalogContractError,
+  type LevelCatalogDigest,
+  type LevelDefinitionDigest,
+  type LevelIndex,
+} from '../../contracts/level-catalog.ts';
 
-declare const LEVEL_CATALOG_DIGEST_BRAND: unique symbol;
-declare const LEVEL_DEFINITION_DIGEST_BRAND: unique symbol;
+export {
+  CONFIGURED_LEVEL_IDS,
+  createLevelIndex,
+  LEVEL_CATALOG_CONFIG_VERSION,
+  LEVEL_CATALOG_DIGEST_ALGORITHM,
+  LEVEL_CATALOG_ID,
+  LEVEL_DEFINITION_DIGEST_ALGORITHM,
+  LEVEL_DEFINITION_REVISION,
+} from '../../contracts/level-catalog.ts';
+export type {
+  ConfiguredLevelId,
+  ExactPackagedLevelDefinitionDigestRecord,
+  LevelCatalogDigest,
+  LevelDefinitionDigest,
+  LevelIndex,
+} from '../../contracts/level-catalog.ts';
 
-export const LEVEL_CATALOG_ID = 'giai-do-vit.base-levels' as const;
-export const LEVEL_CATALOG_CONFIG_VERSION = '1.0.1-gate0-approved' as const;
 export const LEVEL_CATALOG_STATUS = 'replacement-gate-0-approved' as const;
-export const LEVEL_CATALOG_DIGEST_ALGORITHM = 'sha256-exact-packaged-bytes-v1' as const;
-export const LEVEL_DEFINITION_DIGEST_ALGORITHM = 'sha256-exact-packaged-level-definition-bytes-v1' as const;
-
-export const CONFIGURED_LEVEL_IDS = Object.freeze([
-  'level-01', 'level-02', 'level-03', 'level-04', 'level-05',
-  'level-06', 'level-07', 'level-08', 'level-09', 'level-10',
-] as const);
 
 export const FORBIDDEN_LEVEL_DATA_SOURCES = Object.freeze([
   'screenshot-pixels',
@@ -25,20 +55,10 @@ export const FORBIDDEN_LEVEL_DATA_SOURCES = Object.freeze([
   'generated-missing-level',
 ] as const);
 
-export type ConfiguredLevelId = (typeof CONFIGURED_LEVEL_IDS)[number];
-export type LevelCatalogDigest = string & {
-  readonly [LEVEL_CATALOG_DIGEST_BRAND]: 'LevelCatalogDigest';
-};
-export type LevelDefinitionDigest = string & {
-  readonly [LEVEL_DEFINITION_DIGEST_BRAND]: 'LevelDefinitionDigest';
-};
-
-export interface ExactPackagedLevelDefinitionDigestRecord {
-  readonly levelIndex: number;
-  readonly levelId: ConfiguredLevelId;
-  readonly levelDefinitionDigestAlgorithm: typeof LEVEL_DEFINITION_DIGEST_ALGORITHM;
-  readonly levelDefinitionDigest: LevelDefinitionDigest;
-}
+const canonicalSummaryByBaseCatalog = new WeakMap<
+  object,
+  CanonicalLevelCatalogSummary
+>();
 
 export interface LevelCatalogAuthorityPolicy {
   readonly levelDataSource: 'validated-project-catalog-only';
@@ -50,9 +70,9 @@ export interface LevelCatalogAuthorityPolicy {
 }
 
 export interface LevelCatalogEntryIdentity {
-  readonly levelIndex: number;
+  readonly levelIndex: LevelIndex;
   readonly levelId: ConfiguredLevelId;
-  readonly revision: number;
+  readonly revision: typeof LEVEL_DEFINITION_REVISION;
   readonly levelDefinitionDigestAlgorithm: typeof LEVEL_DEFINITION_DIGEST_ALGORITHM;
   readonly levelDefinitionDigest: LevelDefinitionDigest;
 }
@@ -76,9 +96,9 @@ export interface LevelCatalogContract extends LevelCatalogIdentity {
 }
 
 export interface ResolvedLevelSnapshotIdentity extends LevelCatalogIdentity {
-  readonly levelIndex: number;
+  readonly levelIndex: LevelIndex;
   readonly levelId: ConfiguredLevelId;
-  readonly levelRevision: number;
+  readonly levelRevision: typeof LEVEL_DEFINITION_REVISION;
   readonly levelDefinitionDigestAlgorithm: typeof LEVEL_DEFINITION_DIGEST_ALGORITHM;
   readonly levelDefinitionDigest: LevelDefinitionDigest;
 }
@@ -97,37 +117,29 @@ export interface ResolvedLevelSnapshot<TDefinition extends object> {
   readonly definition: DeepReadonly<TDefinition>;
 }
 
-export interface LevelNotFoundError {
-  readonly code: 'level-not-found';
-  readonly levelIndex: number;
-  readonly message: string;
-}
-
-export interface InvalidLevelConfigError {
-  readonly code: 'invalid-level-config';
-  readonly invariant: string;
-  readonly message: string;
-  readonly levelIndex?: number;
-  readonly path?: string;
-  readonly cause?: unknown;
-}
-
-export interface LevelConfigIntegrityError {
-  readonly code: 'level-config-integrity';
-  readonly reference: string;
-  readonly message: string;
-  readonly expectedDigest?: string;
-  readonly actualDigest?: string;
-  readonly cause?: unknown;
-}
+export type LevelNotFoundError = LevelNotFoundRunError;
+export type InvalidLevelConfigError = InvalidLevelConfigRunError;
+export type LevelConfigIntegrityError = LevelConfigIntegrityRunError;
 
 export type LevelCatalogError =
   | LevelNotFoundError
   | InvalidLevelConfigError
   | LevelConfigIntegrityError;
 
-/** Game-local extension because the pinned game-kit BaseRunError has no config errors. */
-export type ScrewPuzzleBaseRunError = BaseRunError | LevelCatalogError;
+/** Compatibility name retained without creating a second error authority. */
+export type ScrewPuzzleBaseRunError = BaseRunError;
+
+/**
+ * Output-relevant facts copied after deterministic construction from the
+ * detached frozen Base snapshot. They are captured before interaction and are
+ * never reconstructed from terminal output.
+ */
+export interface SeededRunStartFacts {
+  readonly phaseCount: number;
+  readonly paletteInventory: readonly Readonly<PaletteScrewInventoryExpectation>[];
+}
+
+export type RunStartValidationContextError = LevelCatalogError;
 
 /**
  * Stage 2 implements this against an injected, already packaged catalog. This
@@ -176,7 +188,9 @@ export function createLevelCatalogContract(
 
   const authorityPolicy = canonicalAuthorityPolicy(value.authorityPolicy);
   if (!authorityPolicy.ok) return authorityPolicy;
-  if (!Array.isArray(value.entries) || value.entries.length !== CONFIGURED_LEVEL_IDS.length) {
+  if (!Array.isArray(value.entries)
+    || !hasExactArrayElements(value.entries)
+    || value.entries.length !== CONFIGURED_LEVEL_IDS.length) {
     return invalidConfig('catalog-entry-count', 'Catalog must contain exactly ten entry identities.');
   }
   const actualLevelDefinitionDigests = canonicalActualLevelDefinitionDigests(
@@ -198,17 +212,26 @@ export function createLevelCatalogContract(
         `entries/${index}`,
       );
     }
-    if (entry.levelIndex !== index || entry.levelId !== CONFIGURED_LEVEL_IDS[index]) {
-      return invalidConfig('catalog-entry-identity', `Entry ${index} must be ${CONFIGURED_LEVEL_IDS[index]}.`, index, `entries/${index}`);
+    const levelIndex = createLevelIndex(index);
+    if (!levelIndex.ok) {
+      return invalidConfig('catalog-entry-index', levelIndex.error.message);
     }
-    if (!Number.isSafeInteger(entry.revision) || (entry.revision as number) < 1) {
-      return invalidConfig('catalog-entry-revision', 'Entry revision must be a positive safe integer.', index, `entries/${index}/revision`);
+    if (entry.levelIndex !== index || entry.levelId !== CONFIGURED_LEVEL_IDS[index]) {
+      return invalidConfig('catalog-entry-identity', `Entry ${index} must be ${CONFIGURED_LEVEL_IDS[index]}.`, levelIndex.value, `entries/${index}`);
+    }
+    if (entry.revision !== LEVEL_DEFINITION_REVISION) {
+      return invalidConfig(
+        'catalog-entry-revision',
+        `Entry revision must be ${LEVEL_DEFINITION_REVISION}.`,
+        levelIndex.value,
+        `entries/${index}/revision`,
+      );
     }
     if (entry.levelDefinitionDigestAlgorithm !== LEVEL_DEFINITION_DIGEST_ALGORITHM) {
       return invalidConfig(
         'catalog-entry-level-definition-digest-algorithm',
         `Manifest entry ${index} must use ${LEVEL_DEFINITION_DIGEST_ALGORITHM}.`,
-        index,
+        levelIndex.value,
         `entries/${index}/levelDefinitionDigestAlgorithm`,
       );
     }
@@ -228,15 +251,33 @@ export function createLevelCatalogContract(
       );
     }
     entries.push(Object.freeze({
-      levelIndex: index,
+      levelIndex: levelIndex.value,
       levelId: CONFIGURED_LEVEL_IDS[index],
-      revision: entry.revision as number,
+      revision: LEVEL_DEFINITION_REVISION,
       levelDefinitionDigestAlgorithm: LEVEL_DEFINITION_DIGEST_ALGORITHM,
       levelDefinitionDigest: entry.levelDefinitionDigest as LevelDefinitionDigest,
     }));
   }
 
-  return success(Object.freeze({
+  const canonicalSummary = createLevelCatalogSummary({
+    catalogId: LEVEL_CATALOG_ID,
+    configVersion: LEVEL_CATALOG_CONFIG_VERSION,
+    catalogDigestAlgorithm: LEVEL_CATALOG_DIGEST_ALGORITHM,
+    catalogDigest: value.catalogDigest,
+    entries: entries.map((entry) => ({
+      levelIndex: entry.levelIndex,
+      levelId: entry.levelId,
+      displayNumber: entry.levelIndex + 1,
+      revision: entry.revision,
+      levelDefinitionDigestAlgorithm: entry.levelDefinitionDigestAlgorithm,
+      levelDefinitionDigest: entry.levelDefinitionDigest,
+    })),
+  }, exactPackagedBytesDigest, actualExactPackagedLevelDefinitionDigests);
+  if (!canonicalSummary.ok) {
+    return fromNeutralCatalogError(canonicalSummary.error);
+  }
+
+  const catalog = Object.freeze({
     catalogId: LEVEL_CATALOG_ID,
     configVersion: LEVEL_CATALOG_CONFIG_VERSION,
     status: LEVEL_CATALOG_STATUS,
@@ -244,7 +285,9 @@ export function createLevelCatalogContract(
     catalogDigest: value.catalogDigest as LevelCatalogDigest,
     authorityPolicy: authorityPolicy.value,
     entries: Object.freeze(entries),
-  }));
+  });
+  canonicalSummaryByBaseCatalog.set(catalog, canonicalSummary.value);
+  return success(catalog);
 }
 
 /** Exact lookup only: no modulo, default, generation, screenshot, or output fallback. */
@@ -252,17 +295,41 @@ export function resolveLevelSnapshotIdentity(
   catalog: Readonly<LevelCatalogContract>,
   levelIndex: unknown,
 ): Result<Readonly<ResolvedLevelSnapshotIdentity>, LevelCatalogError> {
-  if (!Number.isSafeInteger(levelIndex) || (levelIndex as number) < 0) {
-    return invalidConfig('level-index-domain', 'levelIndex must be a non-negative safe integer.');
+  const canonicalSummary = canonicalSummaryByBaseCatalog.get(catalog);
+  if (!canonicalSummary) {
+    return invalidConfig(
+      'catalog-canonical-proof',
+      'Catalog lookup requires the verified result of createLevelCatalogContract().',
+    );
   }
-  const numericIndex = levelIndex as number;
-  const entry = catalog.entries.find((candidate) => candidate.levelIndex === numericIndex);
-  if (!entry) {
+  const validatedLevelIndex = createLevelIndex(levelIndex);
+  if (!validatedLevelIndex.ok) {
+    return invalidConfig('level-index-domain', validatedLevelIndex.error.message);
+  }
+  const availability = getLevelCatalogAvailability(
+    canonicalSummary,
+    validatedLevelIndex.value,
+  );
+  if (availability.kind !== 'available') {
     return failure(Object.freeze({
       code: 'level-not-found',
-      levelIndex: numericIndex,
-      message: `No exact configured level exists at index ${numericIndex}.`,
+      levelIndex: validatedLevelIndex.value,
+      message: `No exact configured level exists at index ${validatedLevelIndex.value}.`,
     }));
+  }
+  const entry = catalog.entries[validatedLevelIndex.value];
+  if (!entry
+    || entry.levelIndex !== availability.entry.levelIndex
+    || entry.levelId !== availability.entry.levelId
+    || entry.revision !== availability.entry.revision
+    || entry.levelDefinitionDigestAlgorithm
+      !== availability.entry.levelDefinitionDigestAlgorithm
+    || entry.levelDefinitionDigest !== availability.entry.levelDefinitionDigest) {
+    return invalidConfig(
+      'catalog-neutral-identity',
+      'Base catalog entry must exactly match the verified canonical neutral identity.',
+      validatedLevelIndex.value,
+    );
   }
   return success(Object.freeze({
     catalogId: catalog.catalogId,
@@ -279,6 +346,83 @@ export function resolveLevelSnapshotIdentity(
 }
 
 /**
+ * Bridges a verified Base catalog, its resolved snapshot identity and seeded
+ * run-start accounting into the canonical neutral output-validation context.
+ * The returned context contains only nine identity fields, phase count and
+ * ordered palette totals; private definitions and geometry never cross it.
+ */
+export function createRunOutputValidationContextFromSnapshot(
+  catalog: Readonly<LevelCatalogContract>,
+  snapshotIdentity: unknown,
+  seededRunStartFacts: unknown,
+): Result<
+  CanonicalScrewPuzzleRunOutputValidationContext,
+  LevelCatalogError
+> {
+  const canonicalSummary = canonicalSummaryByBaseCatalog.get(catalog);
+  if (!canonicalSummary) {
+    return invalidConfig(
+      'catalog-canonical-proof',
+      'Run-start validation requires the verified result of createLevelCatalogContract().',
+    );
+  }
+
+  const identityKeys = [
+    'catalogId', 'configVersion', 'status', 'catalogDigestAlgorithm',
+    'catalogDigest', 'levelIndex', 'levelId', 'levelRevision',
+    'levelDefinitionDigestAlgorithm', 'levelDefinitionDigest',
+  ] as const;
+  if (!isRecord(snapshotIdentity) || !hasExactOwnKeys(snapshotIdentity, identityKeys)) {
+    return invalidConfig(
+      'run-start-snapshot-identity-shape',
+      `Resolved snapshot identity must contain exactly: ${identityKeys.join(', ')}.`,
+    );
+  }
+
+  const expectedIdentity = resolveLevelSnapshotIdentity(
+    catalog,
+    snapshotIdentity.levelIndex,
+  );
+  if (!expectedIdentity.ok) return expectedIdentity;
+  for (const key of identityKeys) {
+    if (snapshotIdentity[key] !== expectedIdentity.value[key]) {
+      return invalidConfig(
+        'run-start-snapshot-identity',
+        `Resolved snapshot identity field ${key} does not match the verified catalog.`,
+        expectedIdentity.value.levelIndex,
+        `identity/${key}`,
+      );
+    }
+  }
+
+  const runStartKeys = ['phaseCount', 'paletteInventory'] as const;
+  if (!isRecord(seededRunStartFacts)
+    || !hasExactOwnKeys(seededRunStartFacts, runStartKeys)) {
+    return invalidConfig(
+      'seeded-run-start-facts-shape',
+      `Seeded run-start facts must contain exactly: ${runStartKeys.join(', ')}.`,
+      expectedIdentity.value.levelIndex,
+    );
+  }
+
+  const context = createScrewPuzzleRunOutputValidationContext(canonicalSummary, {
+    levelIndex: expectedIdentity.value.levelIndex,
+    phaseCount: seededRunStartFacts.phaseCount,
+    paletteInventory: seededRunStartFacts.paletteInventory,
+  });
+  if (!context.ok) {
+    return invalidConfig(
+      `seeded-run-start-${context.error.invariant}`,
+      context.error.message,
+      expectedIdentity.value.levelIndex,
+      `seededRunStartFacts/${context.error.invariant}`,
+      context.error,
+    );
+  }
+  return context;
+}
+
+/**
  * The trusted catalog manifest binds an expected digest to every entry and is
  * itself covered by catalogDigest. Independently, the outer package adapter
  * hashes each individual packaged level-definition resource before parsing and
@@ -290,7 +434,9 @@ export function resolveLevelSnapshotIdentity(
 function canonicalActualLevelDefinitionDigests(
   value: unknown,
 ): Result<readonly Readonly<ExactPackagedLevelDefinitionDigestRecord>[], LevelCatalogError> {
-  if (!Array.isArray(value) || value.length !== CONFIGURED_LEVEL_IDS.length) {
+  if (!Array.isArray(value)
+    || !hasExactArrayElements(value)
+    || value.length !== CONFIGURED_LEVEL_IDS.length) {
     return invalidConfig(
       'level-definition-digest-count',
       'The package adapter must supply exactly ten level-definition digest records.',
@@ -298,6 +444,10 @@ function canonicalActualLevelDefinitionDigests(
   }
   const records: Readonly<ExactPackagedLevelDefinitionDigestRecord>[] = [];
   for (let index = 0; index < CONFIGURED_LEVEL_IDS.length; index += 1) {
+    const levelIndex = createLevelIndex(index);
+    if (!levelIndex.ok) {
+      return invalidConfig('level-definition-digest-index', levelIndex.error.message);
+    }
     const record = value[index];
     const keys = [
       'levelIndex', 'levelId', 'levelDefinitionDigestAlgorithm',
@@ -307,7 +457,7 @@ function canonicalActualLevelDefinitionDigests(
       return invalidConfig(
         'level-definition-digest-shape',
         `Digest record ${index} must contain exactly: ${keys.join(', ')}.`,
-        index,
+        levelIndex.value,
         `levelDefinitionDigests/${index}`,
       );
     }
@@ -315,7 +465,7 @@ function canonicalActualLevelDefinitionDigests(
       return invalidConfig(
         'level-definition-digest-identity',
         `Digest record ${index} must identify ${CONFIGURED_LEVEL_IDS[index]} in exact order.`,
-        index,
+        levelIndex.value,
         `levelDefinitionDigests/${index}`,
       );
     }
@@ -323,7 +473,7 @@ function canonicalActualLevelDefinitionDigests(
       return invalidConfig(
         'level-definition-digest-algorithm',
         `Digest record ${index} must use ${LEVEL_DEFINITION_DIGEST_ALGORITHM}.`,
-        index,
+        levelIndex.value,
         `levelDefinitionDigests/${index}/levelDefinitionDigestAlgorithm`,
       );
     }
@@ -334,13 +484,32 @@ function canonicalActualLevelDefinitionDigests(
       );
     }
     records.push(Object.freeze({
-      levelIndex: index,
+      levelIndex: levelIndex.value,
       levelId: CONFIGURED_LEVEL_IDS[index],
       levelDefinitionDigestAlgorithm: LEVEL_DEFINITION_DIGEST_ALGORITHM,
       levelDefinitionDigest: record.levelDefinitionDigest as LevelDefinitionDigest,
     }));
   }
   return success(Object.freeze(records));
+}
+
+function fromNeutralCatalogError(
+  error: LevelCatalogContractError,
+): Result<never, LevelCatalogError> {
+  if (error.code === 'level-catalog-integrity') {
+    return integrityError(
+      error.reference,
+      error.message,
+      error.expectedDigest,
+      error.actualDigest,
+    );
+  }
+  return invalidConfig(
+    `neutral-${error.invariant}`,
+    error.message,
+    error.entryIndex,
+    error.path,
+  );
 }
 
 function canonicalAuthorityPolicy(
@@ -378,11 +547,13 @@ function invalidConfig(
   message: string,
   levelIndex?: number,
   path?: string,
+  cause?: unknown,
 ): Result<never, LevelCatalogError> {
   return failure(Object.freeze({
     code: 'invalid-level-config', invariant, message,
-    ...(levelIndex === undefined ? {} : { levelIndex }),
+    ...(levelIndex === undefined ? {} : { levelIndex: levelIndex as LevelIndex }),
     ...(path === undefined ? {} : { path }),
+    ...(cause === undefined ? {} : { cause }),
   }));
 }
 
@@ -419,4 +590,13 @@ function hasExactOwnKeys(value: object, expected: readonly string[]): boolean {
   const keys = Reflect.ownKeys(value);
   return keys.length === expected.length
     && keys.every((key) => typeof key === 'string' && expected.includes(key));
+}
+
+function hasExactArrayElements(value: readonly unknown[]): boolean {
+  const keys = Reflect.ownKeys(value);
+  if (keys.length !== value.length + 1 || !keys.includes('length')) return false;
+  for (let index = 0; index < value.length; index += 1) {
+    if (!keys.includes(String(index))) return false;
+  }
+  return true;
 }

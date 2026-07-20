@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "base-layer",
   "agentId": "base-layer-agent",
-  "runtimeStatus": "running",
-  "activeTaskId": "stage1-freeze-config-driven-base-contract",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
   "lastHydratedTaskId": "stage1-freeze-config-driven-base-contract",
-  "lastHydratedAt": "2026-07-20T07:27:45.609Z"
+  "lastHydratedAt": "2026-07-20T07:29:27.431Z"
 }
