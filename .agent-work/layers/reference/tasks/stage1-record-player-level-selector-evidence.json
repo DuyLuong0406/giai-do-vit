@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-player-level-selector-evidence",
+  "layerId": "reference",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record developer-authoritative level-selector and progression presentation evidence",
+  "acceptanceIds": [
+    "REF-SELECTOR-STATE-001",
+    "REF-SELECTOR-STATE-002",
+    "REF-SELECTOR-STATE-003",
+    "REF-SELECTOR-BOUNDARY-001",
+    "REF-SELECTOR-DEFER-001"
+  ],
+  "plannedWritePaths": [
+    "docs/reference/evidence/user-selector-progression-20260721",
+    "docs/reference/UI-FLOW.md",
+    "docs/reference/META.md",
+    "docs/reference/gearbox/PREPARATION.md",
+    "docs/reference/gearbox/POST.md",
+    "docs/reference/retention/level-progression/BEHAVIOR.md",
+    "docs/reference/retention/level-progression/USER-FLOW.md",
+    "docs/reference/retention/level-progression/VISUAL-AUDIT.md",
+    "docs/reference/REVIEW-GUIDE.md"
+  ],
+  "contextPackIds": [
+    "reference",
+    "stage1-player-level-selector-evidence"
+  ],
+  "tokenBudget": 40000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-rebase-reference-after-supplement-withdrawal"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json",
+    "docs/reference/evidence/user-selector-progression-20260721/manifest.json",
+    "docs/reference/evidence/user-selector-progression-20260721/README.md",
+    "docs/reference/REVIEW-GUIDE.md"
+  ]
+}

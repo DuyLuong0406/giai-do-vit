@@ -3,7 +3,7 @@
   "id": "stage1-replace-finite-catalog-gearbox-contract",
   "layerId": "gearbox",
   "kind": "corrective",
-  "status": "blocked",
+  "status": "invalidated",
   "title": "Replace Gearbox with finite catalog-aware Preparation and Post contracts",
   "acceptanceIds": [
     "PRE-CON-001",
@@ -13,8 +13,6 @@
     "PRE-FIN-003",
     "POST-CON-001",
     "POST-CON-002",
-    "POST-CON-003",
-    "POST-CON-004",
     "POST-FIN-001",
     "POST-FIN-002",
     "POST-FIN-003"
@@ -30,24 +28,42 @@
   ],
   "contextPackIds": [
     "gearbox",
-    "stage1-finite-gearbox-input",
-    "corrective-stage1-replace-finite-catalog-gearbox-contract"
+    "stage1-finite-gearbox-input"
   ],
   "tokenBudget": 90000,
   "dependencies": {
     "taskIds": [
-      "stage1-freeze-gearbox-contract",
-      "stage1-freeze-config-driven-base-contract",
-      "stage1-replace-config-driven-neutral-run-contract"
+      "stage1-refreeze-base-contract-after-reference-rebase",
+      "stage1-refreeze-neutral-run-after-reference-rebase",
+      "stage1-reconcile-meta-after-reference-rebase",
+      "stage1-freeze-finite-progression-neutral-contract",
+      "stage1-record-neutral-finite-progression-learning"
     ],
     "requestIds": [
-      "stage1-finite-level-progression-contract-20260720"
+      "stage1-refreeze-minimal-finite-gearbox-contract-20260721"
     ]
   },
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "causedByTaskId": "stage1-freeze-gearbox-contract",
-  "failureEvidencePath": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md"
+  "failureEvidencePath": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
+  "completionEvidencePaths": [
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/LAB.md",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage1/finite-contract-traces.test.ts",
+    ".agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json",
+    ".agent-work/layers/project/receipts/stage1-record-minimal-finite-gearbox-learning-20260721.json"
+  ],
+  "invalidation": {
+    "failureId": "stage1-selector-progression-ownership-correction-20260721",
+    "summary": "New developer screenshots prove selector browsing and Challenge authorization belong to Gearbox while private state and transitions belong to retention progression. The prior Gearbox output used the withdrawn scalar resolver and zero Post effects, so it must be corrected through the same stable owner.",
+    "evidencePath": ".agent-work/failures/stage1-player-level-selector-evidence-20260721.md",
+    "invalidatedAt": "2026-07-21T09:00:27.249Z"
+  }
 }

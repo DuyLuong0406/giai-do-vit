@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-refrozen-base-contract-framework-learning-20260720",
+  "sourceLayerId": "base-layer",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage1-refreeze-base-contract-after-reference-rebase",
+  "title": "Record framework learning from corrected Stage 1 Base refreeze",
+  "requestedBehavior": "Add a project-owned learning checkpoint for the independently audited Base contract refreeze; preserve evidence-backed practices and record any reusable framework gap without authorizing framework mutation.",
+  "requestedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "A new checkpoint names the current Base task and audited receipt",
+    "Existing learning entries are reused or updated without unsupported duplication",
+    "No framework mutation or Gate 1/Stage 2/runtime approval is claimed"
+  ],
+  "evidencePaths": [
+    ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    "assets/app/gameplay/contracts/level-catalog.ts",
+    "test/base-layer/stage1/level-catalog-contract.test.ts"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-record-refrozen-base-contract-learning",
+  "receiptPath": ".agent-work/layers/project/receipts/stage1-record-refrozen-base-contract-learning-20260720.json"
+}

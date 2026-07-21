@@ -16,9 +16,10 @@ The candidate identity is:
 - canonical digest
   `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`.
 
-It is authoring evidence only. Approval and a project-owned import/build step
-must produce a separately validated runtime catalog before Stage 2 gameplay can
-load it.
+Corrected Gate 0 approves this exact candidate as Stage 1 refreeze input without
+rewriting those factual fields. A later project-owned import/build step,
+runtime validation and explicit later-gate authority must still produce a
+separately validated runtime catalog before gameplay can load it.
 
 ## Required settings for one entry
 
@@ -125,6 +126,6 @@ false.
 ## Change policy
 
 Any change to identity, mapping, geometry, mechanic profile, media, duration or
-digest requires a new version, affected level revision, full validation and
-Gate 0 review. Player-visible changes also require a new QC preflight and Chrome
+digest requires a new version, affected level revision, full validation and a
+new Gate 0 review. Player-visible changes also require a new QC preflight and Chrome
 comparison. Approval never turns a screenshot or earlier output into config.

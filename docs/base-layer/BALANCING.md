@@ -4,7 +4,9 @@
 
 The ten first-clear values are a **provisional, unmeasured tuning hypothesis**.
 They help test the product intent of approximately thirty minutes; they are not
-runtime limits and cannot cause pass or failure. Gate 0 review may revise them.
+runtime limits and cannot cause pass or failure. Corrected Gate 0 approved this
+curve only as the Stage 1 contract baseline; changing it now requires a new
+catalog version/revision and later evidence.
 
 ## Fixed source-aligned values
 

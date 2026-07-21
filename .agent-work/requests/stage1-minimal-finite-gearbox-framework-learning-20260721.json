@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-minimal-finite-gearbox-framework-learning-20260721",
+  "sourceLayerId": "gearbox",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage1-replace-finite-catalog-gearbox-contract",
+  "title": "Record framework learning from minimal finite Gearbox refreeze",
+  "requestedBehavior": "Add a project-owned learning checkpoint for the independently audited minimal two-phase Gearbox corrective; reuse existing entries where supported; record finite resolver entry gating and double envelope validation practices without authorizing framework mutation or opening Gate 1 Stage 2 runtime or retention.",
+  "requestedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "A unique checkpoint names the current Gearbox task and audited receipt",
+    "Existing learning entries are reused or updated without unsupported duplication",
+    "No framework mutation Gate 1 Stage 2 runtime or retention approval is claimed"
+  ],
+  "evidencePaths": [
+    ".agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage1/finite-contract-traces.test.ts"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-record-minimal-finite-gearbox-learning",
+  "receiptPath": ".agent-work/layers/project/receipts/stage1-record-minimal-finite-gearbox-learning-20260721.json"
+}

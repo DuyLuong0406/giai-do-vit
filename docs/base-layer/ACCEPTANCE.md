@@ -2,10 +2,11 @@
 
 ## Disposition
 
-The source-aligned Base design/config package is **FIX_READY for independent
-Gate 0 review**. It is not developer approved, runtime approved, implemented,
-playable, balance-accepted or visually accepted. Stage 1 remains paused and
-later gates remain closed.
+The corrected Gate 0 design baseline is developer approved at commit
+`ccef8ae43a765806a73e9452bdc178aad60ad9df`. This Base-owned Stage 1 contract
+refreeze is **FIX_READY for independent review**. It is not a Gate 1 approval,
+runtime catalog, gameplay implementation, playable slice, measured balance
+result or visual acceptance; Gate 1, Stage 2 and runtime remain closed.
 
 Machine validation currently proves:
 
@@ -21,10 +22,18 @@ Machine validation currently proves:
 - deterministic complete-triple construction for 10 boards × 3 seeds;
 - deterministic target-color queue, initial-box and replacement derivation for
   those same 30 board/seed cases;
+- compiled-source shuffle parity: one draw/swap per hole including the final
+  `index=0`, `swapIndex=0` no-op, total draws `tripleCount + holeCount`, and
+  unchanged assignment/queue fixtures for seeds `0`, `0x12345678` and
+  `0xdeadbeef`;
 - exact source identities/ownership and ordered five-cue Base media selection;
 - four semantic corruption probes fail closed;
 - forbidden construction sources and retired mechanic/config fields absent;
 - candidate media runtime paths null and runtime approval false.
+- 11 focused Base contract tests covering workflow/catalog separation,
+  canonical digest semantics, exact immutable input, all 30 board/seed
+  deterministic constructions, factual pass/failure, typed no-output errors
+  and independence from parked Neutral WIP.
 
 These checks validate design data and deterministic inventory only. They do not
 prove legal tap-order solvability, production resources, Cocos behavior, game
@@ -32,25 +41,25 @@ feel or duration.
 
 ## Acceptance index
 
-| ID | Gate 0 condition | Machine/document evidence | Status |
+| ID | Stage 1 Base refreeze condition | Machine/document evidence | Status |
 | --- | --- | --- | --- |
-| `BL-GD-001` | Define the source-aligned player promise, tap/coverage/box/tray loop, settled terminals, presentation and ownership without image-derived mechanics. | [GD.md](GD.md), [MECHANICS.md](MECHANICS.md), catalog profile checks. | **FIX_READY / RUNTIME DEFERRED** |
-| `BL-CONFIG-001` | Provide a closed versioned schema and exactly ten explicit candidate entries with no missing-entry substitute. | schema, catalog, three AJV closed-shape probes. | **PASS — CANDIDATE DATA** |
-| `BL-CONFIG-002` | Resolve exact entry, canonical digest, source hash/counts, complete geometry, profiles and media before interaction; forbid screenshots/OCR/scene/output/formula/default construction. | [LEVEL-CONFIG.md](LEVEL-CONFIG.md), validator authority checks. | **PASS — AUTHORING VALIDATION / RUNTIME DEFERRED** |
-| `BL-ELEMENT-001` | Map every Base element to config or runtime-only state and route non-Base elements to their owners. | [ELEMENTS.md](ELEMENTS.md), [CONFIG-CENSUS.md](CONFIG-CENSUS.md). | **FIX_READY / RUNTIME DEFERRED** |
-| `BL-LEVEL-001` | State exact unique/configured totals and ten complete-board mappings, including explicit repeats. | [LEVEL-CATALOG.md](LEVEL-CATALOG.md), 8 source hash checks and exact total assertions. | **PASS — CANDIDATE DATA** |
-| `BL-LEVEL-002` | Every entry carries identity/revision/provenance/source/hash/counts/full geometry/profiles/destination/coverage/motion/progress/terminal/tutorial/assets/audio/duration. | Closed schema required-field checks and semantic reference closure. | **PASS — CANDIDATE DATA** |
-| `BL-DURATION-001` | Record the ten-value 1,800-second hypothesis as provisional only; acceptance requires ≥5 qualified players ×3 seeds and 27–33-minute measured result. | [BALANCING.md](BALANCING.md), tuning assertions. | **PROTOCOL FIX_READY / MEASUREMENT DEFERRED** |
-| `BL-CON-001` | Accept only immutable `levelIndex` and `randomSeed`. | [INPUT-OUTPUT.md](INPUT-OUTPUT.md), future scenario below. | **ORACLE FIX_READY / TYPE + RUNTIME DEFERRED** |
-| `BL-CON-002` | Exact lookup and fail closed for missing/invalid/integrity-failed config. | authority/schema/digest/hash checks; future scenario below. | **AUTHORING PASS / TYPE + RUNTIME DEFERRED** |
-| `BL-CON-003` | Deterministic whole-board complete-triple state and target-color queue from the five source colors and injected seed. | 30 board plus 30 queue checks; future scenario below. | **INVENTORY PASS / SOLVER + RUNTIME DEFERRED** |
-| `BL-CON-004` | Settle exactly one factual pass after the full board and all transactions clear. | terminal profile and future scenario below. | **ORACLE FIX_READY / RUNTIME DEFERRED** |
-| `BL-CON-005` | Settle failure only after five temporary commits with no reservation/drain and screws remaining. | destination/terminal profiles and future scenario below. | **ORACLE FIX_READY / RUNTIME DEFERRED** |
-| `BL-CON-006` | Preserve covered rejection, exclusive reservation, commit/rollback, queued box completion/replacement, exact source motion/cues, compatible drain, progress and plate lifecycle. | [MECHANICS.md](MECHANICS.md), exact profile assertions. | **ORACLE FIX_READY / RUNTIME + QC DEFERRED** |
-| `BL-CON-007` | Dismiss exit and resume the same immutable run. | future scenario below. | **ORACLE FIX_READY / RUNTIME DEFERRED** |
-| `BL-CON-008` | Confirm exit as typed cancellation with cleanup and no normal output. | future scenario below. | **ORACLE FIX_READY / RUNTIME DEFERRED** |
-| `BL-CON-009` | Fail closed for input/config/integrity/runtime errors and never let duration values end a run. | [INPUT-OUTPUT.md](INPUT-OUTPUT.md), catalog time-limit assertions. | **ORACLE FIX_READY / RUNTIME DEFERRED** |
-| `BL-CON-010` | Execute Base without concrete Gearbox, retention, storage, reward or platform services. | [TECH.md](TECH.md), [LAB.md](LAB.md), future module test. | **ORACLE FIX_READY / MODULE TEST DEFERRED** |
+| `BL-GD-001` | Freeze the source-aligned player promise, tap/coverage/box/tray loop, terminals, presentation and ownership without image-derived mechanics. | [GD.md](GD.md), [MECHANICS.md](MECHANICS.md), exact catalog profiles. | **BASELINE PASS / RUNTIME DEFERRED** |
+| `BL-CONFIG-001` | Keep the closed v2 schema and exactly ten explicit candidate entries with no substitute. | byte-identical schema/catalog plus AJV closed-shape probes. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-CONFIG-002` | Resolve exact entry and canonical digest, retain source hashes/counts/geometry/profiles/media, and forbid every fallback source. | [LEVEL-CONFIG.md](LEVEL-CONFIG.md), catalog validator and focused mutation tests. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-ELEMENT-001` | Map Base elements to config/runtime facts and route non-Base elements to owners. | [ELEMENTS.md](ELEMENTS.md), [CONFIG-CENSUS.md](CONFIG-CENSUS.md). | **BASELINE PASS / RUNTIME DEFERRED** |
+| `BL-LEVEL-001` | Keep exact unique/configured totals and ten mappings, including explicit repeats. | [LEVEL-CATALOG.md](LEVEL-CATALOG.md), exact TS entry assertions and source hashes. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-LEVEL-002` | Preserve revision-3 identity, source/proposal provenance, complete source board, profiles/media and provisional duration. | schema closure plus TS snapshot/provenance assertions. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-DURATION-001` | Preserve the ten-value 1,800-second hypothesis as provisional/non-terminal and require later measured evidence. | [BALANCING.md](BALANCING.md), catalog and TS assertions. | **CONTRACT PASS / MEASUREMENT DEFERRED** |
+| `BL-CON-001` | Accept only immutable `levelIndex` and `randomSeed`. | exact-key/domain/freeze focused tests. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-CON-002` | Exact lookup and typed fail-closed missing/invalid/integrity behavior. | canonical digest, semantic/array drift, shape and missing-index tests. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-CON-003` | Deterministic whole-board triples, source-parity shuffle draws, assignments and derived queue from the five colors/injected seed. | 30 repeat board/queue checks, inclusive-loop oracle, terminal-no-op proof and pinned trace digests for three seeds. | **CONTRACT PASS / SOLVER + RUNTIME DEFERRED** |
+| `BL-CON-004` | Validate one settled factual pass after all screws/transactions clear. | pass output/conservation/identity tests. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-CON-005` | Validate settled failure only with five temporary commits and screws remaining. | failure/conservation/settlement negative tests. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-CON-006` | Preserve source transaction/motion/cue/progress/plate obligations. | [MECHANICS.md](MECHANICS.md), catalog profile assertions; behavior remains later work. | **ORACLE PASS / RUNTIME + QC DEFERRED** |
+| `BL-CON-007` | Dismiss exit and resume the same immutable run. | typed non-terminal boundary and future scenario. | **BOUNDARY PASS / RUNTIME DEFERRED** |
+| `BL-CON-008` | Confirm exit as typed cancellation after idempotent cleanup with no output. | focused cancellation/error-output parity test. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-CON-009` | Fail closed for all typed input/config/integrity/runtime errors; duration cannot terminate. | six error-code paths, exact output validator and time-limit assertions. | **CONTRACT PASS / RUNTIME DEFERRED** |
+| `BL-CON-010` | Remain independent of concrete Gearbox, retention, storage, reward and platform services. | import/stale-symbol scan and [TECH.md](TECH.md). | **MODULE BOUNDARY PASS / RUNTIME DEFERRED** |
 
 ## Machine acceptance checks
 
@@ -86,9 +95,13 @@ failures/retries/cancellations and measured 1,620–1,980-second acceptance.
 
 The palette must be exactly yellow/green/pink/orange/brown. Match size is three;
 generation covers the whole board; Fisher–Yates and reverse traversal are
-required. For each entry and each declared seed, two builds must produce
-identical traces, consume the expected draws, assign every hole once and leave
-every per-color total divisible by three. Reverse assigned traversal emits a
+required. The shuffle visits indices `holeCount - 1` through `0`, consumes
+exactly `holeCount` draws/swaps and ends with `index=0`, `swapIndex=0`; total
+construction draws are `tripleCount + holeCount`. For each entry and each
+declared seed, two builds must produce identical traces, assign every hole once
+and leave every per-color total divisible by three. The terminal draw must not
+change assignments or the queue, and no later construction step may consume
+randomness. Reverse assigned traversal emits a
 target color on each color occurrence 1, 4, 7 and so on. The queue must contain
 `holeCount / 3` entries with each color repeated `colorCount / 3` times; its
 first three values initialize active boxes and its remainder drives serialized-
@@ -105,7 +118,7 @@ or Base cue set must fail closed.
 
 ## Future runtime scenarios
 
-### `BL-CON-001/002/009` — public start boundary
+### Public start boundary
 
 - **Input:** valid boundaries plus missing/extra keys, bad scalar domains,
   missing index, wrong digest/hash/count/profile/media and unapproved runtime
@@ -114,16 +127,19 @@ or Base cue set must fail closed.
 - **Oracle:** valid input freezes one exact full board; every invalid case
   returns its stable typed error with zero scene mutation or substitute layout.
 
-### `BL-CON-003` — deterministic builder
+### Deterministic builder
 
 - **Input:** every entry with all three declared seeds, repeated twice.
 - **Action:** build complete triples, seeded shuffle, reverse assignment and
   the occurrence-derived target queue; initialize serialized boxes.
-- **Oracle:** identical traces/digests for repeats; all holes assigned once;
+- **Oracle:** identical traces/digests for repeats; exactly one shuffle
+  draw/swap per hole with final `0 <-> 0`; total draws equal
+  `tripleCount + holeCount`; assignments/queues stay pinned for seeds `0`,
+  `0x12345678` and `0xdeadbeef`; all holes are assigned once;
   color totals divisible by three; exact queue multiplicity/initial/replacement
   partitions; no clock/storage/portal/random global read.
 
-### `BL-CON-004/005/006` — transactions and terminals
+### Transactions and terminals
 
 - **Input:** covered/exposed screws, matching/nonmatching destinations, a box
   with two commits, compatible tray content, final-clear state and four-then-
@@ -136,7 +152,7 @@ or Base cue set must fail closed.
   only; one terminal after all work settles; late callbacks inert; no
   Post-owned output fields.
 
-### `BL-CON-007/008` — cancellation
+### Cancellation
 
 - **Input:** interactive immutable run with cleanup spies.
 - **Action:** dismiss once, continue legally, then confirm exit and deliver late
@@ -144,7 +160,7 @@ or Base cue set must fail closed.
 - **Oracle:** dismissal resumes the same state; confirmation returns one typed
   cancellation, no normal output, idempotent cleanup and no downstream action.
 
-### `BL-CON-010` — independence
+### Independence
 
 - **Input:** Base domain/config plus fake Cocos-facing adapters only.
 - **Action:** execute load, tap transactions, pass, failure, cancel and errors.
@@ -158,6 +174,7 @@ Run from the game Git root:
 ```powershell
 node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
 node --test --test-isolation=none .agent-work\layers\base-layer\scratch\level-catalog.test.mjs
+node tools\run-typescript.mjs --test test\base-layer\stage1\level-catalog-contract.test.ts
 node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
 node tools\agent-workspace.mjs validate --project . --json
 ```
@@ -181,6 +198,7 @@ qualifiedPlayers=5; seedsPerPlayer=3; seededBoardChecks=30
 seededTargetQueueChecks=30; baseAudioCueCount=5; semanticNegativeProbes=4
 semanticAssertions=964
 privateTest=1 passed / 0 failed
+stage1BaseContractTest=11 passed / 0 failed
 ```
 
 ## Quality boundary and gate disposition
@@ -189,6 +207,9 @@ External Reference/QC evidence remains comparison-only and production resource
 preflight remains blocked. No player-visible task or machine quality PASS is
 created here.
 
-The Base worker returns **FIX_READY**, does not complete lifecycle, does not
-stage/commit, and does not approve Gate 0. The next decision is developer Gate
-0 review of the corrected layered baseline.
+The Base worker returns **FIX_READY**, does not complete lifecycle, stage or
+commit, and does not approve Gate 1. Before Base lifecycle completion, the
+orchestrator must route the coherent-deliverable project-learning checkpoint to
+the stable project agent. Neutral contract refreeze is the next Stage 1 owner;
+the next unopened gate remains Gate 1 after the full ordered chain and
+independent coherence review.

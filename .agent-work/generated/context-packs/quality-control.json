@@ -14,16 +14,16 @@
       "path": "docs/project/QUALITY-POLICY.md",
       "purpose": "Project-owned QC policy, creativity setting and evidence requirements.",
       "required": true,
-      "sha256": "735b99f04f5c0f6781221cd9507989e88bbc1f86c9f45a23cc4e6678de65e4db",
-      "tokenEstimate": 440
+      "sha256": "1187c2189f1799452ece9ad66d5784cfb61b19567bd2ed579164a287e25d7bac",
+      "tokenEstimate": 448
     },
     {
       "path": "docs/project/ACCEPTANCE.md",
       "purpose": "Cross-layer acceptance IDs checked by QC.",
       "required": true,
-      "sha256": "93031805d295b9f793a732903743e362938d38a17467633b3fb9e559a46a4235",
-      "tokenEstimate": 2272
+      "sha256": "ece883b96ad530d97be10e9f2e2079d23080107467eef61470473b91c9426366",
+      "tokenEstimate": 5639
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.234Z"
+  "generatedAt": "2026-07-21T14:05:07.323Z"
 }

@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-20T23:10:14.864+07:00"
+  lastUpdatedAt: "2026-07-21T20:04:00.1967764+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -183,19 +183,18 @@ checkpoints:
       - FW-CAP-003
       - FW-PROC-005
     rationale: >-
-      Accepted request `stage1-meta-feature-deferrals-20260720` shows two
-      reusable contract risks. An unbounded public unlock frontier can
-      manufacture absent levels when an exact catalog ends, and silently
-      normalizing an undecided negative/unsafe legacy value to zero can install
-      and rewrite user state before product policy is approved. The project now
-      keeps a private version-1 compatibility cursor behind a finite public
-      `0..9`/campaign-completion view and returns typed
-      `legacy-policy-deferred` with zero state, storage or capability effects for
-      negative, unsafe or non-finite truthy parsed values. Economy, energy,
-      shop, badge, result, map and first-clear-handoff behavior remain deferred
-      fidelity obligations with future owners. This checkpoint records contract
-      learning only; it does not approve Gate 1, open Stage 2/runtime/QC, create
-      a framework request or authorize framework mutation.
+      Historical checkpoint preserved for invalidated task
+      `stage1-record-meta-feature-deferrals`. Its accepted request exposed two
+      reusable risks: an unbounded frontier can manufacture absent catalog
+      levels, and an undecided legacy interpretation can mutate user state
+      before product policy exists. Its concrete private/public cursor,
+      high-value projection, parsing, save-version and deferred-feature claims
+      consumed withdrawn authority and are explicitly superseded as current
+      product policy by corrective task
+      `stage1-reconcile-meta-after-reference-rebase`. The entry links remain as
+      historical root-cause provenance only. This checkpoint does not approve
+      Gate 1, open Stage 2/runtime/QC, create a framework request or authorize
+      framework mutation.
   - id: gate-0-reference-withdrawal-20260720
     kind: task
     stageOrGate: Gate 0 reference authority withdrawal correction
@@ -257,6 +256,318 @@ checkpoints:
       rollback and catalog-audit learning already exist as `FW-PROC-006` and
       `FW-PROC-004`, so this checkpoint creates no duplicate entry, framework
       request or framework mutation authority.
+  - id: stage1-base-contract-refreeze-20260720
+    kind: task
+    stageOrGate: Stage 1 corrected Base contract refreeze
+    taskId: stage1-record-refrozen-base-contract-learning
+    reviewedAt: "2026-07-21T00:14:45.019+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-BASE-REFREEZE-001` records accepted request
+      `.agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json`
+      (`de04926d03d2e317aa3186b78d194a32695960fba085c6c0357ce55cda0c4fb9`)
+      from Base task `stage1-refreeze-base-contract-after-reference-rebase` and
+      its independently audited receipt
+      `.agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json`
+      (`6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7`).
+      The audit passed with zero remaining findings after exact regressions made
+      completed boxes derive from complete per-color three-screw groups, required
+      exactly three active target colors while the replacement queue is nonempty,
+      and capped partial target-color groups by active target-box capacity. Native
+      and fallback focused contract runs each passed 11 of 11 tests. This evidence
+      extends existing contract-coherence practice `FW-PROC-003`; it does not
+      create a duplicate entry, complete the Base lifecycle, approve Gate 1, open
+      Stage 2, runtime or player-visible work, create a framework request, or
+      authorize framework mutation.
+  - id: stage1-neutral-run-contract-refreeze-20260720
+    kind: task
+    stageOrGate: Stage 1 corrected Neutral shared run/catalog refreeze
+    taskId: stage1-record-refrozen-neutral-run-learning
+    reviewedAt: "2026-07-21T06:47:15.209+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-NEUTRAL-RUN-REFREEZE-001` records accepted request
+      `.agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json`
+      (`a382a716026f73fd7610028877ec8632f7a3fedbf74a3dc9694c3832707fa2c5`)
+      from Neutral task `stage1-refreeze-neutral-run-after-reference-rebase`
+      and its independently audited receipt
+      `.agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json`
+      (`a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810`).
+      The audit passed with zero remaining findings after mechanical shared-
+      contract parity against the completed Base v2/revision-3 catalog, direct
+      Result and six-group output/error boundaries, seed-reproduced inventory
+      and all three destination-accounting regressions. Native and fallback
+      runs each report 12 active passes, six parked progression skips and zero
+      failures; the unchanged Base suite remains 11 of 11. Progression remains
+      unapproved, skipped and non-current. This evidence extends existing
+      contract-coherence and WIP-preservation practice `FW-PROC-003`; it does
+      not create a duplicate entry, complete the Neutral lifecycle, approve
+      Gate 1, open Stage 2, runtime or player-visible work, create a framework
+      request, or authorize framework mutation.
+  - id: stage1-meta-reconciled-after-reference-rebase-20260721
+    kind: task
+    stageOrGate: Stage 1 corrected finite-product meta decision boundary
+    taskId: stage1-reconcile-meta-after-reference-rebase
+    reviewedAt: "2026-07-21T08:56:42.217+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-005
+      - FW-PROC-006
+    rationale: >-
+      Acceptance `PRJ-FL-S1-META-001` reconciles the invalidated historical meta
+      record against corrected Gate 0 and the completed Base/Neutral receipts.
+      At that checkpoint, authority required only a later catalog-backed
+      progression capability for exact indices `0..9` plus explicit end-of-
+      catalog completion and approved no view/cursor/unlock/save/migration
+      shape. The parked progression source and six skipped tests remain
+      unapproved. All
+      legacy interpretation/migration is held fail-closed before state, storage,
+      capability or product effects, and withdrawn-supplement meta claims are
+      historical rather than future fidelity obligations. This checkpoint
+      corrects and reuses existing finite-catalog, legacy-policy and authority-
+      withdrawal root causes; it creates no duplicate entry, framework request
+      or framework mutation authority. Gate 1, Stage 2, runtime and player-
+      visible production remain closed. The 2026-07-21 selector/session decision
+      now supersedes this checkpoint's product authority while preserving it as
+      learning history.
+  - id: stage1-neutral-finite-progression-contract-20260721
+    kind: task
+    stageOrGate: Stage 1 Neutral finite-progression shared contract
+    taskId: stage1-record-neutral-finite-progression-learning
+    reviewedAt: "2026-07-21T10:27:50.726+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-NEUTRAL-FINITE-PROGRESSION-001` records accepted
+      request
+      `.agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json`
+      (`7e84b94bf7d5446d91d83838a1ee4aa70cca4298bf76bcc9b4f684c10f16ed88`)
+      from Neutral task `stage1-freeze-finite-progression-neutral-contract` and
+      its independently audited receipt
+      `.agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json`
+      (`18df3ef170e4e3b22a995d940f49360bb42cc1d322eddd677a7531292662c4b0`).
+      The audit passed with zero findings; native and tsx focused runs each
+      passed all 18 active tests with zero skips or failures, and the unchanged
+      Base suite passed 11 of 11. The replacement contract proves only an exact-
+      key, catalog-backed resolver for configured indices `0..9` plus the
+      index-free `catalog-completed` value; absent scalars remain unchanged in
+      typed errors and are never normalized. This checkpoint reuses the existing
+      finite-catalog capability and corrective contract-audit entries rather than
+      creating a duplicate. It creates no framework request or mutation authority
+      and approves no concrete progression state, transition, save, compatibility,
+      Gearbox, retention or runtime policy. Gate 1, Stage 2 and player-visible
+      production remain closed, and no task lifecycle completion is claimed.
+      The later selector evidence marks this completed Neutral task for
+      revalidation; its catalog-only resolver remains historical prerequisite
+      evidence, not the corrected state-query/pass-command contract.
+  - id: stage1-minimal-finite-gearbox-contract-20260721
+    kind: task
+    stageOrGate: Stage 1 minimal finite Gearbox contract refreeze
+    taskId: stage1-record-minimal-finite-gearbox-learning
+    reviewedAt: "2026-07-21T13:52:31.191+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-GEARBOX-FINITE-001` records accepted request
+      `.agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json`
+      (`a58680bb1ccd022eb5b15ea67a0555e43fd7bbc8d97a243148b50ad2a23bcd15`)
+      from Gearbox task `stage1-replace-finite-catalog-gearbox-contract` and
+      its audited receipt
+      `.agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json`
+      (`07a77c0d186a896f930605d9077d01fd4fc0f98631706f77f5556f33e9e8177c`).
+      The persisted independent audit by `/root/gearbox_contract_audit` passed
+      with zero remaining findings; the focused Gearbox suite passed 10 of 10,
+      the current Neutral suite 18 of 18 and the unchanged Base suite 11 of 11.
+      Only a catalog-proven `configured-level` result from the injected finite
+      resolver may authorize run identity, seed, immutable two-key Base input
+      and a Base call; terminal or malformed values, own-key extras and absent
+      indices `10` and `51` stop before construction. Preparation validates a
+      successful Base output while creating the canonical envelope, and Post
+      independently revalidates its exact five-key shape and facts; invalid
+      successful output and forged envelopes therefore stop before Post entry,
+      while canonical pass and failure facts remain unchanged with zero
+      downstream effects. This checkpoint reuses the finite-catalog capability
+      and corrective contract-audit entries without duplication. It creates no
+      framework request or mutation authority, approves no Gate 1, Stage 2,
+      runtime or retention work, and claims no task lifecycle completion. The
+      later selector evidence marks this completed zero-downstream-effect
+      Gearbox task for revalidation; it is not current selector/Post acceptance.
+  - id: stage1-selector-progression-authority-20260721
+    kind: task
+    stageOrGate: Stage 1 selector and session-progression authority correction
+    taskId: stage1-reconcile-selector-progression-authority
+    reviewedAt: "2026-07-21T15:06:01.456+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-SELECTOR-PROGRESSION-001` records the accepted
+      developer-authoritative Reference handoff
+      `.agent-work/requests/stage1-player-selector-project-decision-20260721.json`
+      and its selector receipt
+      `.agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json`.
+      Current Project authority now separates Gearbox Preparation's selector,
+      Challenge and final pre-Base query from the retention feature's private
+      session states `locked | playable | completed-replayable`, keeps Base
+      unchanged, and permits only Gearbox Post to submit canonical pass. It
+      freezes exact next-configured advance, final catalog completion with all
+      entries replayable and no advance for completed replay or non-pass paths.
+      The prior meta decision remains byte-identical superseded history, while
+      downstream finite-resolver and zero-effect Gearbox completions require
+      revalidation in the order Neutral contract, independent session feature,
+      Gearbox and cross-owner audit/Base regression. Persistence, default
+      initialization, storage/migration, command ledger, reward/`X2`, runtime
+      details and QC remain unapproved. This checkpoint extends the existing
+      finite-catalog capability and corrective-revalidation entries without a
+      duplicate, framework request or mutation authority. Gate 1, Stage 2,
+      runtime and player-visible production remain closed.
+  - id: stage1-player-level-access-contract-20260721
+    kind: task
+    stageOrGate: Stage 1 Neutral player-level access contract
+    taskId: stage1-record-player-level-access-learning
+    reviewedAt: "2026-07-21T15:51:09.236+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-PLAYER-LEVEL-ACCESS-001` records accepted learning
+      request
+      `.agent-work/requests/stage1-player-level-access-framework-learning-20260721.json`
+      (`8296d151f857c12fc89fa368de61f78aa9a9570afde358691a65eb8f391d2505`)
+      and the independently audited Neutral receipt
+      `.agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json`
+      (`185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6`).
+      Neutral focused evidence passes 18 of 18 with zero skips/failures and the
+      unchanged Base suite passes 11 of 11. Exact output hashes are source
+      `34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea`,
+      contract docs
+      `f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc`
+      and focused test
+      `aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d`.
+      The useful pattern keeps exact per-level typed state and passed-level
+      receipts in Neutral while private session state, transition execution,
+      default initialization and durability stay with later owners or remain
+      deferred. `runId` is correlation only; no ledger or durable idempotency is
+      inferred. Removing the old resolver is an intentional compatibility break,
+      so affected retention and Gearbox work must be corrected through their
+      stable owners instead of silently promoted. This checkpoint reuses and
+      extends `FW-CAP-003` and `FW-PROC-003`; it creates no duplicate entry,
+      action or framework request and grants no framework mutation, Gate 1,
+      Stage 2, runtime or player-visible authority.
+  - id: stage1-session-progression-contract-20260721
+    kind: task
+    stageOrGate: Stage 1 independent session level-progression contract
+    taskId: stage1-record-session-progression-learning
+    reviewedAt: "2026-07-21T16:38:16.631+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-SESSION-PROGRESSION-001` records accepted learning
+      request
+      `.agent-work/requests/stage1-session-progression-framework-learning-20260721.json`
+      (`226942e428e0210044597dff7a2e60fa4410e438effa0be8e3aad5b34dea2641`)
+      and the independently audited retention receipt
+      `.agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json`
+      (`ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d`).
+      Exact anchors are Neutral source
+      `34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea`,
+      retention acceptance docs
+      `6a5a0dbcae2039d23503e69082a0e2c4b45e8948e6e5003445bab9c509387a50`,
+      the active session test
+      `872589b5686c234db769bd91dda6516e3322206e70e29a86c4c79a3de87e08f7`
+      and accepted feature request
+      `41ae0feea71c6e49bfbe85506550840ee32e48ab292ea2e7eaefb1c645fef714`.
+      Post-correction discovery finds only that approved retention test and
+      passes 8 of 8 under both native and tsx execution; Neutral remains 18 of
+      18 and unchanged Base remains 11 of 11. The contract projects exact
+      configured `locked | playable | completed` facts from an explicit private
+      session fixture and serializes passed-level transitions so overlapping
+      calls yield one advance/completion then replay, never double advance.
+      Production initialization, persistence/durability, save/migration,
+      ledger, reward/`X2`, UI, Gearbox, Base runtime and player-visible QC stay
+      explicitly deferred. Independent discovery audit found and, through
+      accepted corrective request
+      `stage1-remove-stale-progression-policy-test-20260721`, removed the
+      obsolete active finite-progression policy test whose save/schema/ledger/
+      `C_Screw` assertions contradicted those deferrals. This checkpoint reuses
+      and extends `FW-CAP-003` and `FW-PROC-003`; it creates no duplicate entry,
+      action or framework request and grants no framework mutation, Gate 1,
+      Stage 2, production feature or runtime authority.
+  - id: stage1-project-ctrl002-awaiting-gearbox-20260721
+    kind: task
+    stageOrGate: Stage 1 Project revalidation before Gearbox
+    taskId: stage1-prepare-gate1-candidate
+    reviewedAt: "2026-07-21T19:18:59.938+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-004
+    rationale: >-
+      Acceptance `PRJ-FL-GATE1-CANDIDATE-001` records the control-plane lesson
+      from independent QC cycle 1 without misreporting its semantic PASS as a
+      Gate 1 PASS. The cycle-1 report
+      `docs/quality/stage1-headless-gate1-coherence/REPORT.md`
+      (`9950cb9fd758bd17803a2be58885a330649e6b92371c46d916728c20144dc9ca`)
+      returned `FIX_REQUIRED` because current manifests retained stale
+      revalidation links even though Base 11/11, Neutral 18/18, session 8/8 and
+      Gearbox 10/10 passed under native and tsx. Stable Neutral then resolved
+      `QC-S1-CTRL-001` through receipt
+      `.agent-work/layers/neutral-contracts/receipts/stage1-revalidate-neutral-run-after-base-shuffle-parity-20260721.json`
+      (`23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837`),
+      directly consuming the Base shuffle correction. The current Project task
+      resolves `QC-S1-CTRL-002` by depending on corrected Base and revalidated
+      Neutral, preserving the selector decision byte-exact and issuing only a
+      conditional handoff. Gearbox `QC-S1-CTRL-003`, a later final Project
+      freeze and independent QC cycle 2 remain required. This checkpoint reuses
+      the existing corrective-revalidation and independent semantic-audit
+      practices in `FW-PROC-003` and `FW-PROC-004`; it creates no duplicate
+      entry, action, framework request or framework mutation authority, and it
+      approves no Gate 1, Stage 2, runtime or player-visible work.
+  - id: stage1-final-gate1-candidate-awaiting-qc-20260721
+    kind: task
+    stageOrGate: Stage 1 final Gate 1 candidate freeze awaiting independent QC
+    taskId: stage1-freeze-final-gate1-candidate
+    reviewedAt: "2026-07-21T20:04:00.1967764+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-004
+    rationale: >-
+      Acceptance `PRJ-FL-FINAL-GATE1-CANDIDATE-001` records the stable Project
+      freeze after every current Stage 1 owner/control revalidation completed.
+      The exact current receipts are Base
+      `c5eaf1d49f29a9976375ee6c344103f47a78353c494eb3ed869f52184cb1fa1f`,
+      Neutral
+      `23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837`,
+      prior Project
+      `c2f61a0dfb890d2e61384845fc0f4fe82ffbfeacdfb91ad4fb3c30cf0455095c`,
+      session progression
+      `ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d`
+      and Gearbox
+      `f8d34599f464f3899ef422c2bb0eb15c984d60f14c5e511ef2deb5fe239b9a2e`.
+      Native and tsx each pass Base 11/11, Neutral 18/18, session 8/8 and
+      Gearbox 10/10, totaling 47/47. Cycle 1 remains immutable
+      `FIX_REQUIRED`; its three controls have later owner resolutions and the
+      frozen candidate is `AWAITING_FINAL_QC` at planned report path
+      `docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md`. This
+      checkpoint reuses the existing corrective-revalidation and
+      independent semantic-audit practices in `FW-PROC-003` and
+      `FW-PROC-004`; it creates no duplicate entry, action or framework
+      request, authorizes no framework mutation, does not approve Gate 1 and
+      does not open Stage 2, runtime or player-visible production.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -507,7 +818,82 @@ entries:
       targeted Base and progression revalidations. Gearbox hydrated the entire
       corrected evidence chain and specified zero downstream effects for that
       invalid envelope. The focused test runner reports 11 passing tests and the
-      historical payload now fails with invariant `removed-accounting`.
+      historical payload now fails with invariant `removed-accounting`. During
+      the corrected post-reference Base refreeze, an independent audit then found
+      three more adversarial destination-accounting gaps. The corrected contract
+      now derives completed target boxes from complete three-screw groups in the
+      per-color matched facts, requires exactly three active target colors whenever
+      the replacement queue remains nonempty, and rejects partial target-color
+      groups beyond active target-box capacity. Exact regressions reject these
+      cases with `destination-completed-box-accounting`,
+      `destination-queue-replacement-accounting` and
+      `destination-active-color-capacity`; native and fallback focused runs each
+      report 11 passing tests and the independent audit has zero remaining
+      findings. The current Neutral refreeze then proved mechanical parity with
+      that completed Base authority: the full-catalog v2/revision-3 identity,
+      constants, arrays and canonical digest align; the exact seed reproduces
+      frozen-start inventory; direct Result carries only the six factual output
+      groups or one of six typed errors; and the same three destination
+      regressions reach their named invariants. Its independent audit reports
+      zero remaining findings, native and fallback runs each report 12 active
+      passes plus six parked skips and zero failures, and the unchanged Base
+      suite remains 11 of 11. The owner preserved progression source bytes and
+      all six progression test bodies as explicit `test.skip` evidence while
+      excluding them from the active tally, so historical WIP remained
+      reviewable without becoming current authority. The succeeding finite-
+      progression correction then explicitly superseded the rejected cursor/save
+      request instead of trimming it in place. Its replacement shared contract
+      exposes only one frozen, side-effect-free `resolve` query, revalidates exact
+      own keys at the capability boundary and asks the injected catalog for exact
+      availability. Provider throws and malformed facts fail closed; configured
+      indices `0..9` resolve, while `10`, `51` and the maximum safe integer remain
+      unchanged in typed `level-not-configured` errors. Its independent audit has
+      zero findings, native and tsx runs each report 18 active passes with zero
+      skips or failures, and the unchanged Base suite remains 11 of 11. Gearbox
+      corrective task `stage1-replace-finite-catalog-gearbox-contract` then
+      consumed that resolver as its only configured-entry authority: run
+      identity, seed, immutable two-key Base input and the Base call occur only
+      after `configured-level` proof;
+      terminal or malformed values, own-key extras and absent indices `10` and
+      `51` stop before construction. Preparation validates successful Base
+      output when it creates the canonical envelope, and Post independently
+      revalidates the exact five-key envelope. Base errors, cancellation,
+      invalid successful output and forged envelopes therefore stop before Post,
+      while canonical pass and failure facts remain unchanged with zero
+      downstream effects. The persisted independent Gearbox audit reports zero
+      findings; the focused Gearbox, Neutral and Base suites pass 10 of 10, 18
+      of 18 and 11 of 11 respectively. New developer-authoritative selector
+      evidence then changed the product boundary after those audited
+      completions: locked must disable Challenge and make zero Base calls,
+      playable and completed entries remain enabled, Preparation owns selector
+      presentation and a final query, the progression feature owns private
+      session state, and Post alone submits canonical pass. The workspace
+      preserved the prior Project meta document and downstream receipts,
+      invalidated/superseded their authority through linked evidence, marked the
+      affected Neutral and Gearbox tasks for revalidation, and restored the
+      owner order before implementation. This is another application of the
+      same preserve-invalidate-rehydrate-audit practice rather than a new root
+      cause. The following Neutral corrective then replaced the catalog-only
+      resolver with the exact two-method player-level access boundary:
+      per-level `locked | playable | completed` state plus passed-level
+      `advanced | catalog-completed | replay` receipt. Its independent evidence
+      passes 18 of 18 Neutral tests and the unchanged Base suite remains 11 of
+      11. The removed resolver/types are an intentional compatibility break;
+      downstream retention and Gearbox must rehydrate and correct their own
+      outputs rather than inherit an apparently compatible surface. This again
+      validates the existing corrective owner-routing practice, not a distinct
+      root cause. The independent retention follow-up then proved why a
+      discovery-level audit must accompany focused owner tests: although the new
+      session contract passed, the active Stage 1 glob still contained an
+      obsolete finite-progression policy test asserting deferred save/schema,
+      command-ledger, persistence, migration and `C_Screw` behavior. An accepted
+      corrective removed only that stale active artifact while preserving its
+      byte/hash evidence in the owner receipt. Post-fix native and tsx discovery
+      each find one approved file and pass 8 of 8; the current Neutral and
+      unchanged Base regressions pass 18 of 18 and 11 of 11. This is the same
+      independent audit, explicit correction and downstream revalidation
+      practice, now applied to test-discovery authority rather than a new root
+      cause.
     evidencePaths:
       - .agent-work/failures/stage1-neutral-run-output-removed-accounting.md
       - .agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json
@@ -515,7 +901,40 @@ entries:
       - .agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json
       - .agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json
       - test/contracts/stage1-contracts.test.ts
-    stageObserved: Stage 1 contract freeze
+      - .agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json
+      - .agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json
+      - docs/base-layer/REVIEW-GUIDE.md
+      - assets/app/gameplay/contracts/level-catalog.ts
+      - test/base-layer/stage1/level-catalog-contract.test.ts
+      - .agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json
+      - assets/app/contracts/base-run.ts
+      - assets/app/contracts/level-catalog.ts
+      - docs/contracts/STAGE-1-CONTRACTS.md
+      - .agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json
+      - assets/app/contracts/level-progression.ts
+      - .agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json
+      - .agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json
+      - docs/gearbox/ACCEPTANCE.md
+      - test/gearbox/stage1/finite-contract-traces.test.ts
+      - .agent-work/failures/stage1-player-level-selector-evidence-20260721.md
+      - .agent-work/requests/stage1-player-selector-project-decision-20260721.json
+      - .agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json
+      - docs/reference/evidence/user-selector-progression-20260721/manifest.json
+      - docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md
+      - .agent-work/layers/neutral-contracts/tasks/stage1-freeze-finite-progression-neutral-contract.json
+      - .agent-work/layers/gearbox/tasks/stage1-replace-finite-catalog-gearbox-contract.json
+      - .agent-work/requests/stage1-player-selector-progression-neutral-contract-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json
+      - .agent-work/requests/stage1-player-level-access-framework-learning-20260721.json
+      - .agent-work/requests/stage1-session-level-progression-contract-20260721.json
+      - .agent-work/requests/stage1-remove-stale-progression-policy-test-20260721.json
+      - .agent-work/requests/stage1-session-progression-framework-learning-20260721.json
+      - .agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json
+      - docs/retention/level-progression/ACCEPTANCE.md
+      - test/retention/level-progression/stage1/session-progression-contract.test.ts
+    stageObserved: Stage 1 contract freeze, selector authority and session-progression correction
     impact: high
     recurrenceRisk: high
     recommendation: >-
@@ -525,7 +944,42 @@ entries:
       revalidate only downstream owners that consumed the changed fact, and
       require later owners to hydrate the corrective receipts before work.
       Report the original failure, corrected invariant and remaining developer
-      decisions in the gate Review Guide.
+      decisions in the gate Review Guide. For destination accounting, retain
+      adversarial fixtures that independently derive completed boxes from
+      per-color complete triples, require three active target colors while a
+      replacement queue is nonempty, and cap partial target-color groups by
+      active target-box capacity. Require a shared-contract owner to prove
+      mechanical parity with the exact current upstream hashes, constants and
+      executable adversarial invariants. When downstream WIP shares an evidence
+      file, preserve its source hash and test bodies but register them as skipped,
+      exclude them from the current acceptance tally, and require their stable
+      owner to rehydrate and authorize them in a later task. When a rejected
+      contract request is replaced, preserve it as drift evidence and create an
+      explicitly accepted superseding request rather than silently narrowing the
+      rejected artifact. Bind the replacement to exact output hashes, independently
+      audit its exclusions, and require both TypeScript execution paths to pass
+      with no parked skips before that replacement becomes current acceptance.
+      At the coordinator boundary, require configured resolver proof before any
+      run construction or Base invocation, validate successful Base output when
+      forming the canonical completion envelope, then independently revalidate
+      exact envelope keys and facts at Post entry. Preserve zero-effect fixtures
+      for Base errors, cancellation, invalid successful output and forged or
+      mismatched envelopes. When later developer evidence changes an already
+      audited product boundary, preserve the old outputs, mark every affected
+      downstream task for revalidation, establish the corrected owner order and
+      require fresh hydration. For selector flows, audit presentation-time
+      versus final pre-Base query, locked zero-call behavior, private feature-
+      state ownership, pass-only Post submission and the unchanged Base suite.
+      When a corrective intentionally removes a consumed contract surface,
+      record the break explicitly, mark downstream consumers for revalidation
+      and route each stable owner after new hydration; a passing upstream suite
+      must never be treated as proof that stale consumers still compile or
+      preserve the new semantics. Audit the complete owner test-discovery glob,
+      not only the new focused file. If a superseded active test asserts revoked
+      or deferred policy, preserve its exact path/hash in corrective evidence,
+      remove it from the active discovery tree only through an accepted owner-
+      routed correction, then rerun discovery under every supported TypeScript
+      path plus the exact affected upstream regressions.
     affectedFrameworkAreas:
       - Stage-gate contract review
       - Corrective task and downstream revalidation workflow
@@ -662,39 +1116,133 @@ entries:
       actionIds: []
   - id: FW-CAP-003
     category: add-missing
-    title: Finite catalogs need separate private compatibility cursors and public playable completion views
+    title: Finite catalogs need catalog-backed progression and explicit completion without absent levels
     observation: >-
       The effective historical progression contract exposed an unbounded
       `highestUnlockedLevelIndex`, treated every lower scalar as playable and
       advanced final configured level 9 to public index 10. It also preserved a
-      legacy cursor 51 as display level 52. That behavior conflicts with the
-      replacement catalog, whose exact playable domain is `0..9`. Corrective
-      progression evidence and project decision
-      `STAGE-1-META-DECISIONS-20260720` separate the private version-1
-      `progressionCursor` from the public view. Public output is now limited to
-      `highestPlayableUnlockedLevelIndex: 0..9` plus
-      `campaignStatus: in-progress | catalog-completed`; safe raw cursors
-      `10`, `12`, `16` and `51` stay unchanged and project to index 9 plus
-      completion. The focused Phase-A suite passes 13 tests, including final
-      clear without index 10 and high-cursor preservation. Runtime and owner
-      completion remain outside this project decision.
+      legacy scalar 51 as display level 52. That behavior conflicts with the
+      current exact catalog domain `0..9`. An invalidated corrective draft then
+      proposed a particular private cursor, public projection and high-value
+      compatibility policy; reference authority withdrawal removed those
+      product specifics from current authority. Corrective Project evidence now
+      requires only injected exact catalog availability, configured indices
+      `0..9` and completion without an absent next level. The succeeding Neutral
+      correction implements exactly that shared minimum as two exact variants:
+      catalog-proven `configured-level` and index-free `catalog-completed`. The
+      frozen resolver revalidates exact own keys, preserves absent scalar values
+      in typed failures, performs no frontier/modulo/clamp/projection/default
+      normalization and fails closed when its catalog provider throws or returns
+      malformed facts. It deliberately defines no concrete progression owner,
+      public view, private state, transition, unlock/first-clear receipt, save,
+      compatibility or migration policy. The rejected cursor/save request and
+      parked implementation remain historical drift evidence and were explicitly
+      superseded rather than trimmed into acceptance. Downstream Gearbox
+      corrective task `stage1-replace-finite-catalog-gearbox-contract` proves
+      the corresponding consumer boundary: scalar validity alone never
+      authorizes Base entry. Only the injected resolver's catalog-proven
+      `configured-level` result permits run identity, seed, immutable two-key
+      input construction and a Base call; terminal or malformed values, own-key
+      extras and absent indices `10` and `51` stop before those effects. Its
+      persisted independent audit reports zero findings, with 10 of 10 Gearbox
+      traces, 18 of 18 Neutral regressions and 11 of 11 unchanged Base
+      regressions passing. The newer developer selector evidence supplies the
+      previously deferred project-specific session policy: each configured
+      entry is privately `locked`, `playable` or `completed-replayable`; current
+      passes advance exactly the next configured entry; final index `9`
+      completes the catalog with all entries replayable; completed replay and
+      all non-pass paths do not advance. It also separates configured-catalog
+      proof from session state: Preparation owns selector presentation and a
+      final query, the feature owns state, Post alone submits pass, and Base is
+      unchanged. This session authority still approves no default initial state,
+      persistence, migration, command ledger or reward behavior, so the prior
+      resolver and zero-effect Gearbox require owner-routed correction rather
+      than silent extension. The corrected Neutral contract now demonstrates
+      the minimum reusable separation: `getLevelState` returns one exact frozen
+      per-level state, while `recordPassedLevel` returns one exact frozen
+      `advanced`, `catalog-completed` or `replay` receipt. No receipt exposes a
+      next index, `runId` is correlation only, and the contract exports neither
+      private session state nor durability. Its focused suite passes 18 of 18
+      and the unchanged Base suite passes 11 of 11. The independent retention
+      owner now demonstrates the corresponding private boundary without a
+      concrete Base: construction requires an explicit validated in-progress or
+      catalog-completed fixture, per-level queries project only exact configured
+      `locked | playable | completed` facts, and one serialized command tail
+      keeps state read, receipt validation and commit atomic. Overlapping passes
+      for the same current level therefore produce one `advanced` or
+      `catalog-completed` receipt followed by `replay`, never two advances.
+      Native and tsx discovery each pass the sole approved retention file 8 of
+      8, while Neutral remains 18 of 18 and Base 11 of 11. The feature exports
+      no production default, durability, save/migration, ledger, reward/`X2`, UI,
+      Gearbox or Base-runtime policy, completing the intended separation between
+      Neutral typed shapes, private session execution and still-deferred durable
+      ownership.
     evidencePaths:
       - .agent-work/failures/stage1-finite-level-progression-drift-20260720.md
-      - .agent-work/requests/stage1-meta-feature-deferrals-20260720.json
       - docs/project/STAGE-1-META-DECISIONS-20260720.md
+      - docs/project/ACCEPTANCE.md
+      - docs/base-layer/INPUT-OUTPUT.md
+      - docs/contracts/STAGE-1-CONTRACTS.md
+      - .agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json
+      - .agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json
+      - assets/app/contracts/level-progression.ts
+      - test/contracts/stage1-contracts.test.ts
+      - .agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json
+      - .agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json
+      - docs/gearbox/ACCEPTANCE.md
+      - test/gearbox/stage1/finite-contract-traces.test.ts
+      - .agent-work/failures/stage1-player-level-selector-evidence-20260721.md
+      - .agent-work/requests/stage1-player-selector-project-decision-20260721.json
+      - .agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json
+      - docs/reference/evidence/user-selector-progression-20260721/manifest.json
+      - docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md
+      - .agent-work/requests/stage1-player-selector-progression-neutral-contract-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json
+      - .agent-work/requests/stage1-player-level-access-framework-learning-20260721.json
+      - .agent-work/requests/stage1-session-level-progression-contract-20260721.json
+      - .agent-work/requests/stage1-session-progression-framework-learning-20260721.json
+      - .agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json
+      - docs/retention/level-progression/DATA.md
+      - docs/retention/level-progression/CONTRACT.md
       - docs/retention/level-progression/ACCEPTANCE.md
-      - test/retention/level-progression/stage1/finite-progression-contract.test.ts
-    stageObserved: Stage 1 finite progression contract revalidation
+      - test/retention/level-progression/stage1/session-progression-contract.test.ts
+    stageObserved: Stage 1 finite progression, Gearbox and selector/session contract authority
     impact: high
     recurrenceRisk: high
     recommendation: >-
       Add a finite-catalog progression pattern to retention guidance and
-      templates. Require a catalog-backed playable view separate from any raw
-      persisted compatibility cursor, an explicit catalog-completed state, a
-      final-clear effect that cannot name an absent next level, and fixtures for
-      valid high cursors that prove projection does not rewrite private state.
-      Keep catalog availability as an injected typed fact rather than deriving
-      it from the frontier.
+      templates. Require catalog availability as an injected typed fact, forbid
+      scalar-frontier/modulo/clamp/projection fallbacks, require an explicit
+      completion meaning that cannot name an absent level, and separate that
+      generic finite invariant from project-specific public/private state,
+      unlock, save and migration policy. Require exact-own-key revalidation at
+      both factory and capability boundaries, preserve unconfigured scalars in
+      typed errors and fail closed on thrown or malformed catalog facts. Preserved
+      WIP must remain excluded from acceptance until its stable owner rehydrates
+      and replaces or explicitly reconciles it. Require each downstream
+      coordinator to resolve catalog availability before constructing run
+      identity, seed or input and before invoking Base; scalar validity alone is
+      never configured availability, and terminal, malformed or unconfigured
+      outcomes must stop with zero construction and zero Base calls. When new
+      developer evidence changes a product boundary after audited completion,
+      keep the old documents/receipts byte-stable, mark every affected
+      downstream task for revalidation, re-establish one explicit owner order
+      and require each stable owner to hydrate the new authority. For selector
+      flows, audit presentation-time query versus final pre-command query,
+      locked zero-call behavior, private-state ownership and pass-only Post
+      submission alongside the unchanged Base regression. Keep three boundaries
+      explicit in templates: exact catalog availability, Neutral per-level typed
+      state/pass-receipt shapes, and feature-owned private session/durability.
+      Require frozen exact outputs, no inferred next index and an explicit
+      statement when a correlation ID does not authorize a ledger or durable
+      idempotency policy. For the private session layer, require an explicit
+      validated fixture rather than an inferred production default, project
+      exact configured per-level states, and serialize state-read, receipt
+      validation and commit so overlapping same-level commands cannot advance
+      twice. Keep production initialization, persistence, rewards and UI behind
+      later separately approved owner tasks.
     affectedFrameworkAreas:
       - Retention progression contract guidance and templates
       - Finite catalog capability integration
@@ -714,36 +1262,33 @@ entries:
       actionIds: []
   - id: FW-PROC-005
     category: process
-    title: Fail-closed legacy migration deferral prevents unapproved user-data normalization
+    title: A fail-closed legacy policy hold prevents unapproved user-state effects
     observation: >-
-      Reference evidence preserves no-radix `parseInt(value) || 0`: missing,
-      empty, nonnumeric and parsed zero become zero, while nonnegative safe
-      parsed values remain exact. The historical progression proposal went
-      further and mapped negative, unsafe or non-finite truthy parsed values to
-      zero, installed owner state and wrote the version-1 slot even though that
-      product policy was explicitly undecided. The corrective evidence and
-      project decision now return typed `legacy-policy-deferred` for those
-      values with no state install, versioned/raw write, raw deletion or
-      mutation, ready capability or product mapping. Slot version remains 1
-      because no runtime/persisted version-1 product has shipped; inventing
-      version 2 would create fictional migration history. Focused tests prove
-      all mutation counters remain zero.
+      Historical evidence observed legacy parsing, while invalidated progression
+      proposals added defaulting, raw-cursor, high-value projection, save-slot
+      and migration behavior before current product authority existed. Those
+      concrete policies are not current. The corrected Project decision approves
+      no parsing/default mapping, cursor preservation, slot/version or migration
+      rule. Until a stable owner receives a separately approved policy, every
+      legacy interpretation/import path is held before owner-state installation,
+      storage write/rewrite/delete, capability publication or product mapping.
+      This is a Project decision hold, not a frozen runtime error code or schema.
     evidencePaths:
       - .agent-work/failures/stage1-finite-level-progression-drift-20260720.md
-      - .agent-work/requests/stage1-meta-feature-deferrals-20260720.json
       - docs/project/STAGE-1-META-DECISIONS-20260720.md
-      - docs/retention/level-progression/ACCEPTANCE.md
-      - test/retention/level-progression/stage1/finite-progression-contract.test.ts
-    stageObserved: Stage 1 legacy progression policy decision
+      - docs/project/ACCEPTANCE.md
+      - docs/project/STAGE-1-PLAN.md
+      - .agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md
+    stageObserved: Stage 1 legacy-policy correction after reference rebase
     impact: high
     recurrenceRisk: high
     recommendation: >-
-      Require retention migration guidance to separate observed parsing from
-      product normalization policy. When a parsed value is outside approved
-      semantics, return a typed deferred-policy result before owner-state
-      installation, storage writes/deletes or capability publication. Require
-      executable zero-side-effect fixtures and forbid schema-version bumps that
-      are not anchored to an actually shipped persisted version.
+      Require retention migration guidance to separate observed legacy bytes or
+      parsing from approved product interpretation. With no approved policy,
+      stop before owner-state installation, storage writes/deletes, capability
+      publication or product mapping. Only the later stable owner may choose a
+      typed result and schema/migration behavior, backed by zero-side-effect
+      rejection fixtures and actual shipped-version evidence.
     affectedFrameworkAreas:
       - Retention migration and persistence guidance
       - Legacy import fixtures and zero-effect acceptance

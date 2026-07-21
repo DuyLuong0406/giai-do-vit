@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-correct-base-shuffle-draw-source-parity",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task stage1-correct-base-shuffle-draw-source-parity.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 620,
+  "dependsOn": [],
+  "generatedAt": "2026-07-21T10:36:11.579Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/stage1-base-shuffle-draw-source-parity-20260721.md",
+      "purpose": "Failure stage1-base-shuffle-draw-source-parity-20260721: Compiled C_Customs consumes the final i=0 Fisher-Yates draw/swap; Base trace incorrectly records N-1.",
+      "required": true,
+      "sha256": "d595e8bf0bfefd37239cdd4ba13d2c2b2a822fbb59743b2621af519428885d7b",
+      "tokenEstimate": 620
+    }
+  ]
+}

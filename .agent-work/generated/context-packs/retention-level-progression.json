@@ -15,58 +15,58 @@
       "path": "docs/retention/level-progression/GD.md",
       "purpose": "Player purpose, rules, lifecycle and exclusions.",
       "required": true,
-      "sha256": "b8a8c500b598d7e65e0fc7d344418a011201fa6690db858728df07094b87d85b",
-      "tokenEstimate": 1149
+      "sha256": "73bdc88c16505ca6f19eb07a57af5584fe6454989ca82d17b8a0a55fe53cbb84",
+      "tokenEstimate": 1002
     },
     {
       "path": "docs/retention/level-progression/BALANCING.md",
       "purpose": "Fixed compatibility constants and explicit no-tuning decision.",
       "required": true,
-      "sha256": "e5ca7eebcb230dae52eb68d9edd633f0cf085dce7fef16ac85724f1a79042319",
-      "tokenEstimate": 481
+      "sha256": "94d610665150fd7a9f0a5050db3581ed092fcef0cce5da1bb82592c52f7d0132",
+      "tokenEstimate": 472
     },
     {
       "path": "docs/retention/level-progression/DATA.md",
-      "purpose": "Private v1 state, slot and legacy bootstrap semantics.",
+      "purpose": "Explicit private session fixture, state projection and deferred durability policy.",
       "required": true,
-      "sha256": "62208e1d1bf4fd946ef77393e9de925dc4f95146d61306d25cebd81dbe693849",
-      "tokenEstimate": 1363
+      "sha256": "d543f4ba645589083b2edad33e5b7b37aed2e50630ce4d127f9eb32119d24850",
+      "tokenEstimate": 806
     },
     {
       "path": "docs/retention/level-progression/CONTRACT.md",
-      "purpose": "Neutral query, command, save, dependency and retry interpretation.",
+      "purpose": "Neutral query and command interpretation plus serialized session transitions and exclusions.",
       "required": true,
-      "sha256": "86f0ee6fa578434f8cef78fe3e9e0c366c4a489525f5dc9f69cd7897917ec3e0",
-      "tokenEstimate": 1435
+      "sha256": "2504faa4674bd087d6cfaa0e011f447060e3cb80ce068e30ec069a7c358ad50b",
+      "tokenEstimate": 1190
     },
     {
       "path": "docs/retention/level-progression/MOCKS.md",
-      "purpose": "Versioned, legacy, storage, command and Lab fixtures.",
+      "purpose": "Explicit in-progress and catalog-completed session fixtures and independent mocks.",
       "required": true,
-      "sha256": "d2df965617bf495ccfa6aa8d23bffdd966096975a67c2f655be7d4bb1e1f0aaf",
-      "tokenEstimate": 1183
+      "sha256": "49a6ce04d59f93e0ef766f75dca6436742de6f033e8fb54eb6a4e0b9aeabf44e",
+      "tokenEstimate": 880
     },
     {
       "path": "docs/retention/level-progression/ACCEPTANCE.md",
-      "purpose": "RET-CON-001 acceptance matrix and planned executable evidence.",
+      "purpose": "RET-SESSION-001 through RET-SESSION-008 evidence and Review Guide.",
       "required": true,
-      "sha256": "f572dd2dc1475d6570008c0fb01dd2d9a147018eb7b1f2f78ccf64a67af6fca2",
-      "tokenEstimate": 1464
+      "sha256": "6a5a0dbcae2039d23503e69082a0e2c4b45e8948e6e5003445bab9c509387a50",
+      "tokenEstimate": 1509
     },
     {
       "path": "docs/retention/level-progression/UI-UX.md",
       "purpose": "Typed visible-state boundary and future QC obligations.",
       "required": true,
-      "sha256": "86107fd9df14ff10e4837db9f1bc8c361fe31d41d46c70d5b3565623b8f87871",
-      "tokenEstimate": 837
+      "sha256": "e2ca77fd32e60a2330abc7a5c5722257937ec9ac902b9140f719c3ae45023c3d",
+      "tokenEstimate": 674
     },
     {
       "path": "docs/retention/level-progression/ELEMENTS.md",
       "purpose": "Semantic element inventory and concrete presentation ownership.",
       "required": true,
-      "sha256": "b8e51bef3b3d3c42c9fdc306966f2faa00ed6cb6adef93564cc32c9346457fd5",
-      "tokenEstimate": 675
+      "sha256": "b07675f52dad63d952a0e6f4c25faeed409281361bc326be98ec608b22ea8a23",
+      "tokenEstimate": 612
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.237Z"
+  "generatedAt": "2026-07-21T09:32:26.230Z"
 }

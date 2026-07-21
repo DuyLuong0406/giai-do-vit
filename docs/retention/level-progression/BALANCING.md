@@ -1,36 +1,37 @@
-# Level progression - finite balancing constants
+# Level progression - session constants
 
-## Balance-surface decision
+## No tunable balance surface
 
-This feature has no tunable balance surface. It owns no difficulty, duration,
-reward, energy, cost, expiry or progression table. The 30-minute ten-level curve
-is Base-owned balancing and does not change unlock semantics.
+The session progression feature owns no difficulty, duration, timer, reward,
+energy, price, expiry or content table. The provisional thirty-minute content
+curve is Base/project balancing and cannot alter access-state semantics.
 
-## Fixed contract values
+## Fixed Stage 1 invariants
 
-| Item | Value | Rule |
-| --- | ---: | --- |
-| Initial private cursor | `0` | Fresh compatible state makes configured level 1 current. |
-| Configured playable indices | `0..9` | Comes from the canonical catalog; never extended arithmetically. |
-| Non-final advance | `+1` | Applies only to first clears `0..8`; newly unlocked remains `1..9`. |
-| Final completion transition | private `9 -> 10` | Records campaign completion; does not make index `10` playable. |
-| Completed public highest | `9` | Exact last catalog entry for every raw cursor `>=10`. |
-| Save slot version | `1` | Technical schema identity; no v2 is invented before a shipped v1. |
-| Raw compatibility cursor | any non-negative safe integer | Preserved privately; values `10/12/16/51` project to completed campaign. |
+| Item | Fixed value | Meaning |
+| --- | --- | --- |
+| Configured domain | indices `0..9` | Comes only from the canonical catalog. |
+| In-progress fixture | one configured current index | Lower is completed, equal is playable, higher is locked. |
+| Non-final pass | one catalog step | Current playable `0..8` advances exactly once to the next configured entry. |
+| Final pass | `catalog-completed` | Current playable `9` makes all configured levels completed/replayable. |
+| Replay | zero advance | Passing any completed configured level preserves state. |
+| Locked/unconfigured/invalid | zero mutation | A typed error is returned. |
 
-`LevelIndex` scalar validation is not catalog availability. A non-negative safe
-`10` or `51` can be preserved as private compatibility data while remaining
-unconfigured and impossible to start.
+Catalog order is authoritative. There is no modulo, clamp, projection,
+source-layout repeat formula or generated fallback. No public result or private
+state represents index `10` as a configured level.
 
 ## Explicit non-values
 
-- The dormant handoff literal `2` is not currency, an unlock count or a reward.
-- `+50`, wallet balance, energy, shop price, hard-level badge and map-node
-  values are deferred and not progression balance.
-- Reference milestone thresholds `5, 10, 20, 30, 40, 60` have no approved
-  claim/reset/state contract.
-- Catalog layout, duration, screw inventory and difficulty metadata are
-  Base-owned and never copied into progression state.
+- No initial index is selected for production. Tests inject `0`, `5`, `9` or a
+  catalog-completed fixture explicitly.
+- `runId` is correlation only; it is not a balance value or ledger key.
+- `X2`, the historical opaque value `2`, wallet amounts and rewards are not
+  progression constants.
+- Save slot/version, raw legacy cursor values and migration mappings are not
+  part of this contract.
+- Catalog duration, geometry, colors and screw counts remain Base-owned.
 
-Changing catalog bounds, initial cursor, advance/final rules or compatibility
-projection changes the Stage 1 contract and requires owner/coherence review.
+Changing the catalog domain or the one-step/final/replay semantics changes the
+Stage 1 contract and requires owner-routed review. Selecting production
+initialization or persistence requires a separate Project decision and task.

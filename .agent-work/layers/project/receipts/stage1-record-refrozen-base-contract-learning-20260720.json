@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-refrozen-base-contract-learning-20260720-receipt",
+  "targetTaskId": "stage1-record-refrozen-base-contract-learning",
+  "producedAt": "2026-07-21T00:15:41.373+07:00",
+  "status": "ready-for-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "acceptanceIds": [
+    "PRJ-FL-S1-BASE-REFREEZE-001"
+  ],
+  "source": {
+    "requestId": "stage1-refrozen-base-contract-framework-learning-20260720",
+    "requestPath": ".agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json",
+    "requestBytes": 1267,
+    "requestSha256": "de04926d03d2e317aa3186b78d194a32695960fba085c6c0357ce55cda0c4fb9",
+    "sourceTaskId": "stage1-refreeze-base-contract-after-reference-rebase",
+    "auditedReceiptPath": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+    "auditedReceiptBytes": 19340,
+    "auditedReceiptSha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7",
+    "auditedReceiptHandoffStatus": "FIX_READY",
+    "independentAuditStatus": "PASS",
+    "independentAuditRemainingFindings": 0
+  },
+  "checkpoint": {
+    "id": "stage1-base-contract-refreeze-20260720",
+    "kind": "task",
+    "stageOrGate": "Stage 1 corrected Base contract refreeze",
+    "taskId": "stage1-record-refrozen-base-contract-learning",
+    "outcome": "entries-recorded",
+    "entryIds": [
+      "FW-PROC-003"
+    ],
+    "existingEntryReused": true,
+    "duplicateEntryCreated": false
+  },
+  "learning": {
+    "entryId": "FW-PROC-003",
+    "category": "keep-good",
+    "projectStatus": "open",
+    "frameworkDisposition": "pending",
+    "resolvedAdversarialDestinationAccountingGaps": [
+      {
+        "invariant": "destination-completed-box-accounting",
+        "finding": "Completed target boxes must equal the sum of complete three-screw groups across per-color matched facts."
+      },
+      {
+        "invariant": "destination-queue-replacement-accounting",
+        "finding": "A nonempty replacement queue requires exactly three active target colors after settlement."
+      },
+      {
+        "invariant": "destination-active-color-capacity",
+        "finding": "Partial target-color groups cannot exceed the derived active target-box capacity."
+      }
+    ],
+    "practiceDisposition": "The three findings extend the existing independent contract-coherence and exact-regression practice in FW-PROC-003; they do not support a duplicate entry.",
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false,
+    "frameworkMutationPerformed": false
+  },
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-refrozen-base-contract-learning-20260720.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 46530,
+      "sha256": "68947cefd88345a4defaddc32c42d6a8b021921138ebdcb8e5118cd42041333e"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": ".agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json",
+      "bytes": 1267,
+      "sha256": "de04926d03d2e317aa3186b78d194a32695960fba085c6c0357ce55cda0c4fb9"
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+      "bytes": 19340,
+      "sha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7"
+    },
+    {
+      "path": "docs/base-layer/REVIEW-GUIDE.md",
+      "bytes": 8766,
+      "sha256": "26dffc615031b35aafd16326342635bd8401208e4d25a9017e398a43e8847dbd"
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "bytes": 56605,
+      "sha256": "84e17f9896d2e44d31674d5a3e19c2b3b2889868f5fabd7542746fe0e403b7ce"
+    },
+    {
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "bytes": 26240,
+      "sha256": "d2915a7b309b2a83d973943fed8f548b13aecfe60931b5b8d6bf0497788dc02d"
+    }
+  ],
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-record-refrozen-base-contract-learning --json",
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage1-approved-gate0-base-handoff",
+      "stage1-refrozen-base-contract-learning-evidence"
+    ],
+    "readOrderEntries": 17,
+    "readEveryEntryCompletelyInOrder": true,
+    "tokenEstimate": 58057,
+    "tokenBudget": 70000,
+    "activeTaskManifestRead": true,
+    "projectAgentRecordRead": true
+  },
+  "baseEvidence": {
+    "codeSha256": "84e17f9896d2e44d31674d5a3e19c2b3b2889868f5fabd7542746fe0e403b7ce",
+    "testSha256": "d2915a7b309b2a83d973943fed8f548b13aecfe60931b5b8d6bf0497788dc02d",
+    "catalogValidator": "PASS; 964 assertions.",
+    "privateTest": "PASS; 1 of 1.",
+    "focusedNativeContractTest": "PASS; 11 of 11.",
+    "focusedFallbackContractTest": "PASS; 11 of 11.",
+    "independentAudit": "PASS; zero remaining findings."
+  },
+  "verification": [
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-base-contract-refreeze-20260720",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=13; entries=11; actions=0; pendingEntries=11."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- docs/project/FRAMEWORK-IMPROVEMENTS.yaml .agent-work/layers/project/receipts/stage1-record-refrozen-base-contract-learning-20260720.json",
+      "exitCode": 0,
+      "result": "PASS; no tracked-diff whitespace errors."
+    },
+    {
+      "command": "PowerShell JSON parse, checkpoint/acceptance uniqueness, evidence SHA-256 and lifecycle-state coherence audit",
+      "exitCode": 0,
+      "result": "PASS; receipt JSON parsed; YAML=46,530 bytes and SHA-256 68947cefd88345a4defaddc32c42d6a8b021921138ebdcb8e5118cd42041333e; checkpoint and entry definitions were unique; request=accepted; Base audit=PASS with zero remaining findings; task=active; agent=running."
+    },
+    {
+      "command": "git status --short -- <owned outputs and exact lifecycle/evidence inputs>",
+      "exitCode": 0,
+      "result": "Owned output scope contains the modified ledger and new private receipt. The agent record remains modified by mandatory task activation/hydration at active/running; the task manifest, accepted request and audited Base receipt remain upstream untracked inputs. No lifecycle completion was run."
+    },
+    {
+      "command": "PowerShell tab/trailing-whitespace scan and receipt JSON parse",
+      "exitCode": 0,
+      "result": "PASS; ledger and private receipt contain no tabs or trailing whitespace, and the receipt parses as JSON."
+    }
+  ],
+  "stageControl": {
+    "correctedGate0": "APPROVED",
+    "stage1": "ACTIVE_ORDERED_CONTRACT_REFREEZE_ONLY",
+    "gate1": "CLOSED",
+    "stage2": "CLOSED",
+    "runtimeGameplay": "CLOSED",
+    "playerVisibleProduction": "CLOSED",
+    "baseLifecycleCompletedByWorker": false,
+    "nextUnopenedGate": "Gate 1"
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "taskManifestEdited": false,
+    "requestLifecycleEdited": false,
+    "agentLifecycleCompletionEdited": false,
+    "requiredHydrationRecordedActiveTask": true,
+    "contextPacksRepinned": false,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "plannedProjectOutputEdited": true,
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage1-record-refrozen-base-contract-learning-20260720.json",
+    "baseOutputEdited": false,
+    "foreignLayerEdited": false,
+    "generatedContextPacksEdited": false,
+    "frameworkRepositoryEdited": false,
+    "gameKitEdited": false
+  },
+  "knownLimitations": [
+    "This checkpoint records audited Stage 1 Base contract learning only; it does not complete the Base task lifecycle.",
+    "Gate 1, Stage 2, runtime gameplay, solver, resources, Cocos Browser Preview, player-visible QC and web packaging remain closed or out of scope.",
+    "No framework-change request exists and no framework mutation is authorized."
+  ],
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Audit checkpoint stage1-base-contract-refreeze-20260720 and receipt hashes, then perform any lifecycle or context-pack routing outside this worker scope.",
+    "doNotInfer": "No Gate 1 approval, Stage 2/runtime/player-visible authority, Base lifecycle completion, framework request, framework mutation, stage, commit or context repin action is granted by this worker receipt."
+  }
+}

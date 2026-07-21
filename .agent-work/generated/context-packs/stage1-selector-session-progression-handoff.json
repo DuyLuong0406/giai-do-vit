@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-selector-session-progression-handoff",
+  "ownerLayerId": "retention-level-progression",
+  "purpose": "Current Project, Reference and Neutral authority for the independent session level-progression contract after selector ownership was assigned to Gearbox.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 18000,
+  "dependsOn": [
+    "retention-level-progression",
+    "neutral-contracts",
+    "stage1-selector-project-to-neutral"
+  ],
+  "generatedAt": "2026-07-21T14:05:09.359Z",
+  "entries": [
+    {
+      "path": "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+      "purpose": "Current ownership, session transition, deferral and gate authority.",
+      "required": true,
+      "sha256": "91dec6e7e4c40993125c4d9036443526fcb02abcd96ae5cc2e29f8135d702704",
+      "tokenEstimate": 2319
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage1-reconcile-selector-progression-authority-20260721.json",
+      "purpose": "Independently audited Project decision receipt.",
+      "required": true,
+      "sha256": "532c9f26d56082d68d2748eb5dbf740a99b4b8422a980800c06d7d042c3163b6",
+      "tokenEstimate": 3254
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "purpose": "Accepted Neutral level-state query and passed-level command boundary.",
+      "required": true,
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+      "tokenEstimate": 2730
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+      "purpose": "Independently audited Neutral acceptance and regression evidence.",
+      "required": true,
+      "sha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6",
+      "tokenEstimate": 3409
+    },
+    {
+      "path": ".agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json",
+      "purpose": "Locked, playable and completed selector evidence plus explicit non-authorizations.",
+      "required": true,
+      "sha256": "1accab90b82380ba58b0e229c074752cf045866795cd2c4c7874843580ca0cc3",
+      "tokenEstimate": 2654
+    },
+    {
+      "path": ".agent-work/requests/stage1-session-level-progression-contract-20260721.json",
+      "purpose": "Accepted Project-to-Retention scope and acceptance criteria.",
+      "required": true,
+      "sha256": "41ae0feea71c6e49bfbe85506550840ee32e48ab292ea2e7eaefb1c645fef714",
+      "tokenEstimate": 700
+    }
+  ]
+}

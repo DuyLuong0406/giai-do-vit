@@ -23,11 +23,12 @@
     "docs/retention/level-progression/CONTRACT.md",
     "docs/retention/level-progression/DATA.md",
     "docs/retention/level-progression/ACCEPTANCE.md",
-    "test/retention/level-progression/stage1/finite-progression-contract.test.ts",
+    ".agent-work/layers/retention-level-progression/tasks/stage1-replace-finite-level-progression-contract.json",
     ".agent-work/requests/stage1-finite-level-progression-contract-20260720.json",
     "docs/gearbox/ACCEPTANCE.md",
     ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md"
   ],
-  "status": "accepted",
-  "targetTaskId": "stage1-freeze-finite-progression-neutral-contract"
+  "status": "rejected",
+  "targetTaskId": "stage1-freeze-finite-progression-neutral-contract",
+  "rejectionReason": "Superseded as current authority by stage1-finite-progression-neutral-refreeze-20260721 after the independently audited Project meta correction rejected its concrete cursor, unlock, save-slot/version and migration policy. The historical request is retained only as drift evidence."
 }

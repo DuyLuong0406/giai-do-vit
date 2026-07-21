@@ -19,15 +19,15 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Replacement Stage 1 owner order, dependencies and Gate 1 evidence plan.",
       "required": true,
-      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
-      "tokenEstimate": 2076
+      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa",
+      "tokenEstimate": 1914
     },
     {
       "path": "docs/project/REVIEW-GUIDE.md",
       "purpose": "Developer review order, verification commands, limitations and next unopened gate for the replacement baseline.",
       "required": true,
-      "sha256": "132d34c69851ae7af75c6e8531d499bccb3bf11041aeacfff72245e76af0a45e",
-      "tokenEstimate": 2838
+      "sha256": "c96e4334a96889d4147448e3433170b7efedbb37a807da32e907c2cba10742a5",
+      "tokenEstimate": 1956
     },
     {
       "path": ".agent-work/layers/project/tasks/stage0-reopen-project-after-reference-withdrawal.json",
@@ -44,5 +44,5 @@
       "tokenEstimate": 4021
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.274Z"
+  "generatedAt": "2026-07-21T14:05:08.246Z"
 }

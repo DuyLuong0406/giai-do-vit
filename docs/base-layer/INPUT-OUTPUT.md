@@ -1,15 +1,24 @@
 # Giải Đố Vít — Base Layer input/output boundary
 
-## Current status
+## Current authority
 
-This is the proposed source-aligned boundary for Gate 0 review. It does not
-claim that existing Stage 1 TypeScript is current. Stage 1 is paused and its
-neutral/Base contracts must be revalidated by their stable owners only after
-the developer approves the corrected Gate 0 baseline.
+Corrected Gate 0 is approved at commit
+`ccef8ae43a765806a73e9452bdc178aad60ad9df` and Stage 1 is active only for
+ordered contract refreeze. The current Base-owned boundary is implemented in
+[`assets/app/gameplay/contracts/level-catalog.ts`](../../assets/app/gameplay/contracts/level-catalog.ts)
+and verified by
+[`test/base-layer/stage1/level-catalog-contract.test.ts`](../../test/base-layer/stage1/level-catalog-contract.test.ts).
 
-## Immutable RunInput
+Workflow approval does not rewrite catalog facts: the artifact remains
+`2.0.0-gate0-candidate-source-aligned`,
+`status=candidate-awaiting-gate0-approval` and `runtimeApproved=false`.
+Gate 1, Stage 2, runtime gameplay and player-visible production are closed.
+The Base module does not import either parked Neutral contract; the Neutral
+owner must independently refreeze the shared authority from this Base receipt.
 
-The cross-layer intent remains exactly:
+## Immutable `RunInput`
+
+The accepted request is exactly:
 
 ```ts
 interface ScrewPuzzleRunInput {
@@ -18,100 +27,147 @@ interface ScrewPuzzleRunInput {
 }
 ```
 
-There is no level ID, layout, geometry, target-box state, tutorial state,
-duration, reward, first-clear, progression, screenshot or earlier output field.
-Preparation selects an allowed index and injects a seed; Base validates both
-again. Production may generate a fresh random seed outside Base.
+`createScrewPuzzleRunInput` rejects missing, extra or malformed fields and
+returns a detached frozen object. There is no level ID, layout, geometry,
+target-box state, tutorial state, duration, reward, first-clear, progression,
+screenshot or earlier output field. Preparation selects an allowed index and
+injects a seed; production randomness is generated outside Base.
 
-## Derived board input
+## Catalog resolution and provenance
 
-```text
-RunInput.levelIndex
-  -> exact candidate catalog entry
-  -> approval/digest/schema/hash/count/reference validation
-  -> complete source-layout expansion
-  -> detached immutable full-board snapshot
-```
+`createLevelCatalogContract`:
 
-Indices `0..9` resolve exactly `level-01..level-10`. Index 8 is the explicit
-`Customs3` repeat and index 9 is the explicit `Customs4` repeat. Any other or
-missing index fails before interaction. The resolver cannot execute the source
-runtime repeat formula or construct a replacement from images, scene state or
-previous output.
+1. requires the exact v2 top-level shape and candidate/runtime-false identity;
+2. removes only the root `catalogDigest` member, recursively sorts object keys,
+   preserves array order and hashes the canonical UTF-8 JSON through an
+   injected Cocos-safe SHA-256 function;
+3. requires digest
+   `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`;
+4. verifies exact source/configured totals, source hashes, revision 3,
+   provenance, durations, null runtime paths and five Base cues; and
+5. detaches and freezes all ten definitions.
 
-## Seeded construction
+Formatting, newline and object-key order changes do not alter the canonical
+digest. Semantic values and array order do. Source-layout SHA-256 values remain
+exact-byte evidence hashes.
 
-Base creates one Mulberry32 stream from `randomSeed`, builds complete triples
-for the whole board, applies Fisher–Yates and assigns through reverse runtime
-hole traversal. In that traversal, each color's occurrences 1, 4, 7 and so on
-emit its ordered target-box queue entries. The first three entries initialize
-active boxes in serialized order; the remainder drives replacement in that
-same order. Same request, catalog digest and runtime version must reproduce the
-same draw count, triple choices, swaps, assignments, target queue, initial box
-colors and initial-state digest. Seeded determinism is a project normalization;
-it preserves source palette and ordering semantics.
+`resolveLevelSnapshot` maps indices `0..9` exactly to
+`level-01..level-10` / `Customs1..8,Customs3,Customs4`. Each identity carries
+both source authority (`inferred-compiled-build-static`) and project proposal
+facts (`source-aligned-project-candidate`, direct or explicit repeat). Any
+other index returns `level-not-found` before interaction. Images, scene state,
+previous output, formulas and generated defaults cannot supply a definition.
 
-## Typed non-terminal errors
+## Deterministic start facts
 
-| Error | Required behavior |
+`createSeededRunStartFacts` uses one Mulberry32 stream from `randomSeed`,
+chooses one configured color per complete triple, runs Fisher–Yates over the
+whole board and assigns through reverse runtime hole order. Per-color
+occurrences 1, 4, 7… emit the target-color queue; its first three values
+initialize serialized boxes and the remainder is the replacement queue.
+
+The shuffle matches the compiled-source inclusive loop: for `N = holeCount`,
+indices `N - 1` through `0` each consume one draw and record one swap. The last
+step is necessarily `index=0`, `swapIndex=0`, so it changes neither the
+assignment sequence nor the queue, and no later construction operation reads
+the stream. Consequently `trace.swapCount = holeCount` and
+`trace.drawCount = tripleCount + holeCount`.
+
+The frozen start facts contain:
+
+- total and per-color screw inventory;
+- reverse-order hole/color assignments;
+- full target queue, first-three active colors and replacement remainder; and
+- PRNG draw/swap counts plus canonical assignment, queue and initial-state
+  digests.
+
+The same input, catalog digest and contract version must reproduce every value.
+This is deterministic inventory evidence, not a solver or legal-play proof.
+
+## Typed errors
+
+| Code | Required behavior |
 | --- | --- |
-| `invalid-input` | Reject malformed/missing/extra request data before repository access or scene mutation. |
+| `invalid-input` | Reject malformed/missing/extra request data before catalog access or mutation. |
 | `level-not-found` | Reject an index with no exact explicit entry. |
-| `invalid-level-config` | Reject closed-schema or semantic failure with stable invariant/path information. |
-| `level-config-integrity` | Reject catalog/source digest mismatch or unresolved approved runtime resource. |
+| `invalid-level-config` | Reject closed-shape or semantic failure with stable invariant/path information. |
+| `level-config-integrity` | Reject canonical catalog or source integrity drift. |
 | `cancelled` | Confirmed exit after idempotent cleanup; no normal output. |
-| `runtime-error` | Unexpected Base-owned fault after applicable cleanup; no normal output. |
+| `runtime-error` | Base-owned construction/output invariant failure after applicable cleanup; no normal output. |
 
-Dismissed exit confirmation returns no value and resumes the same immutable
-run.
+A dismissed exit confirmation produces no terminal value and resumes the same
+immutable run. Confirmed exit is created by `createCancelledRunError` with
+`reason=confirmed-exit` and `cleanup=settled-idempotent`.
 
-## Factual RunOutput proposal
+## Factual `RunOutput`
 
-The eventual neutral contract must model facts from the frozen start identity
-and settled terminal only. Exact type names remain Stage 1 owner work.
+The Base validator accepts only this six-group terminal object:
+
+```ts
+interface ScrewPuzzleRunOutput {
+  readonly outcome:
+    | { readonly kind: 'passed'; readonly reason: 'board-cleared' }
+    | {
+        readonly kind: 'failed';
+        readonly reason: 'temporary-tray-settled-full';
+      };
+  readonly resolvedLevel: ResolvedLevelSnapshotIdentity;
+  readonly board: ScrewPuzzleBoardFacts;
+  readonly byColor: readonly ScrewPuzzleColorFacts[];
+  readonly destination: ScrewPuzzleDestinationFacts;
+  readonly settlement: ScrewPuzzleSettlementFacts;
+}
+```
 
 | Fact group | Required meaning |
 | --- | --- |
-| Outcome | passed because the board cleared, or failed because the temporary tray settled full; cancellation is not an outcome |
-| Identity | level index/ID/revision, catalog ID/version/digest and source-layout ID/hash copied from the frozen start |
-| Board counts | total, matched/removed and remaining screws; total plates/holes/triples |
-| Color facts | dynamic record for the five configured colors with total/matched/remaining counts |
-| Destination facts | completed target boxes, committed target-box screws and committed temporary screws |
-| Settlement | zero outstanding reservations, transfers, replacement/drain work and pending terminal transaction |
+| Outcome | Board-cleared pass or settled-full-tray failure; cancellation is not an outcome. |
+| Identity | Candidate/catalog identity, level/revision, source/proposal provenance, source-layout hash/counts and provisional non-terminal duration copied from the frozen start. |
+| Board | Plates; total, removed, matched, temporary and remaining screws. |
+| Color | Five canonical rows with total/matched/temporary/remaining conservation against seeded inventory. |
+| Destination | Completed boxes, target-box commits, temporary-tray commits and remaining target queue. |
+| Settlement | Zero reservations, transfers, replacements, drains and pending terminal transactions. |
 
-Normal output must not contain a level definition, geometry, scene node,
-screenshot/OCR value, next-level selection, first-clear/replay decision, `X2`,
-reward, save result, progression mutation, platform handoff or route/result-screen
+`validateScrewPuzzleRunOutput` binds all facts to one verified
+input/snapshot/start tuple, checks exact keys and conservation, and returns a
+detached recursively frozen result.
+
+Normal output cannot contain a level definition, geometry, scene node,
+screenshot/OCR value, next-level choice, first-clear/replay decision, `X2`,
+reward, save result, progression mutation, platform handoff or route/result
 instruction.
 
 ## Terminal invariants
 
 ### Pass
 
-- every configured screw is accounted for and all remaining color counts are
-  nonpositive;
-- no temporary or target-box reservation/transfer/replacement/drain remains;
-- terminal identity matches the frozen start catalog and source-layout hashes;
-- exactly one detached immutable factual result wins.
+- every configured screw is committed to a target box;
+- the board, temporary tray and target queue are empty;
+- completed target boxes equal the configured triple count;
+- identity matches the frozen start; and
+- every transaction counter is zero.
 
 ### Failure
 
 - exactly five temporary slots are committed;
-- no outstanding reservation or compatible drain can resolve them;
-- configured screws remain;
-- all counters conserve inventory;
-- no progression, reward or routing decision is present.
+- configured screws remain on the board;
+- no reservation, transfer, replacement, compatible drain or terminal
+  transaction remains;
+- global/color/destination counters conserve inventory; and
+- no progression, reward or routing decision exists.
 
-### Common
+### Error/output parity
 
-- all counters are non-negative safe integers;
-- global counts equal the sum of color/destination counts;
-- one screw is in exactly one authoritative state;
-- output is detached/frozen and terminal settles at most once.
+`BaseRunCompletion` is `Result<RunOutput, BaseRunError>`. A normal completion
+has only `value`; invalid input/config/integrity, cancellation and runtime
+failure have only `error`. The test suite rejects an error object as output and
+rejects every extra downstream-decision field.
 
 ## Ownership after Base
 
-Gearbox Post interprets the factual result and owns victory/failure panels,
+Gearbox Post interprets factual results and owns victory/failure presentation,
 first-clear `X2`, reward handoff and navigation. Retention owns unlock and
-persistence. Neither owner may rewrite the completed Base snapshot or use output
-as a later level definition.
+persistence. Neither may rewrite a completed Base snapshot or use output as a
+later level definition. Neutral next owns refreezing one shared cross-layer
+input/output/error authority; this Base task does not edit or validate the
+parked Neutral WIP.

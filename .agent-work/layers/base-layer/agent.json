@@ -4,6 +4,6 @@
   "agentId": "base-layer-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage0-rebase-source-aligned-base-design",
-  "lastHydratedAt": "2026-07-20T11:43:28.648Z"
+  "lastHydratedTaskId": "stage1-correct-base-shuffle-draw-source-parity",
+  "lastHydratedAt": "2026-07-21T10:40:33.495Z"
 }

@@ -2,18 +2,19 @@
 
 ## Stage boundary
 
-This document describes a Gate 0 candidate only. The catalog is not runtime
-approved, Stage 1 remains paused, and Stage 2 implementation is closed. Existing
-Stage 1 TypeScript contracts/tests reflect a superseded baseline and are not
-modified or claimed current by this task.
+Corrected Gate 0 is approved at commit
+`ccef8ae43a765806a73e9452bdc178aad60ad9df`. Stage 1 is active only for the
+ordered contract refreeze; Gate 1, Stage 2, runtime gameplay and player-visible
+production remain closed. The catalog artifact remains
+`candidate-awaiting-gate0-approval` with `runtimeApproved=false`.
 
-## Proposed component boundary
+## Contract component boundary
 
 ```text
 BaseLayer.run(input)
   -> validate exact two-field request
   -> LevelCatalogRepository.resolveExact(levelIndex)
-      -> verify candidate approval state when activation is later authorized
+      -> keep workflow approval separate from candidate/runtime facts
       -> verify catalog canonical digest
       -> verify source-layout bytes/hash/identity/counts
       -> copy every source layer, plate, transform and hole
@@ -25,10 +26,13 @@ BaseLayer.run(input)
   -> factual terminal output or typed error
 ```
 
-All dependencies are constructor-injected in the composition root. Base may use
-neutral run/error primitives after their owner revalidates them, but it cannot
-query FeatureRegistry, storage, progression, wallet, Gearbox or platform
-services during a run.
+The current Base-owned contract is
+[`assets/app/gameplay/contracts/level-catalog.ts`](../../assets/app/gameplay/contracts/level-catalog.ts).
+It imports only the game-kit `Result` type, does not consume the parked Neutral
+files, and freezes the Base handoff that Neutral will independently refreeze
+next. Runtime dependencies remain constructor-injected in the composition
+root. Base cannot query FeatureRegistry, storage, progression, wallet, Gearbox
+or platform services during a run.
 
 ## Exact repository behavior
 
@@ -74,13 +78,18 @@ For the same input, catalog digest and runtime version:
 3. create one Mulberry32 stream from `randomSeed`;
 4. choose one palette value per board triple and append three equal values;
 5. apply Fisher–Yates to the whole inventory;
+   the compiled-source loop covers indices `holeCount - 1` through `0`, so it
+   consumes exactly `holeCount` draws/swaps and ends with a deterministic
+   `0 <-> 0` no-op;
 6. assign through reverse runtime hole traversal while emitting a target color
    on each color's 1st, 4th, 7th and later every-third occurrence;
 7. assert a `holeCount / 3` target queue with per-color multiplicity
    `colorCount / 3`;
 8. shift its first three values into active boxes in serialized order and keep
    the remainder for replacements in that same order;
-9. capture the draw/color/swap/assignment/queue trace and initial-state digest;
+9. capture `tripleCount + holeCount` total draws, `holeCount` swaps and the
+   color/assignment/queue trace plus initial-state digest; the terminal no-op
+   cannot change assignments or queues and no later step consumes randomness;
 10. initialize five temporary slots, progress, plate state and presentation;
     then enable tap input.
 
@@ -126,5 +135,6 @@ critical gameplay command.
 - measured duration evidence under the approved five-player/three-seed
   protocol.
 
-Until those obligations and Gate 0/Gate 1 approvals pass, the JSON remains
-authoring evidence and must not be loaded by production gameplay.
+Until the ordered Stage 1 owner chain, Gate 1 approval and later runtime
+resource/QC gates pass, the JSON remains authoring evidence and must not be
+loaded by production gameplay.

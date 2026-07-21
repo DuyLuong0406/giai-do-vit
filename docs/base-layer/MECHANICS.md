@@ -2,10 +2,11 @@
 
 ## Authority
 
-These mechanics are the source-aligned Gate 0 candidate encoded by
+These mechanics are the corrected-Gate-0-approved design baseline encoded by
 [`config/level-catalog.proposed.json`](config/level-catalog.proposed.json).
-They are not implemented or runtime approved. Source behavior is retained;
-seed injection and exact config lookup are explicit project normalizations.
+The artifact remains a candidate and is not runtime approved or implemented.
+Source behavior is retained; seed injection and exact config lookup are
+explicit project normalizations.
 
 ## Mechanic catalog
 
@@ -27,6 +28,14 @@ seed injection and exact config lookup are explicit project normalizations.
 The source selects one of five colors once per triple, appends three equal
 values, globally applies Fisher–Yates, then assigns the shuffled list through
 reverse hole traversal. Every board has a hole count divisible by three.
+
+For an inventory of `N = holeCount` values, the compiled-source shuffle visits
+indices `N - 1` through `0` inclusive. It therefore consumes exactly `N`
+shuffle draws and records `N` swaps. The terminal `index=0` draw can only
+select `swapIndex=0`, so it is an observable `0 <-> 0` no-op: assignments and
+the derived target-color queue remain byte-for-byte unchanged, and no later
+construction step consumes the random stream. Total construction draws are
+therefore exactly `tripleCount + holeCount`.
 
 The project replaces the source's unobservable `Math.random()` dependency with
 `mulberry32-v1-project-normalization` seeded by `RunInput.randomSeed`. This does

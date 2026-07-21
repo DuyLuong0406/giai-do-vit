@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-reconcile-selector-progression-authority",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage1-reconcile-selector-progression-authority.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1200,
+  "dependsOn": [],
+  "generatedAt": "2026-07-21T07:43:04.060Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage1-player-level-selector-evidence-20260721.md",
+      "purpose": "Failure S1-SELECTOR-AUTHORITY-20260721: Developer evidence now requires Gearbox level selection with locked/playable/completed progression states, invalidating the prior meta deferral.",
+      "required": true,
+      "sha256": "dad959ef2416af3ebd7e236cc07e49278bbef760b4b1b77ff17939091e4387d2",
+      "tokenEstimate": 858
+    }
+  ]
+}

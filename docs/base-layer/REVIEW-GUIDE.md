@@ -1,146 +1,185 @@
-# Review Guide — source-aligned Base Gate 0 candidate
+# Review Guide — Corrective Stage 1 Base shuffle source parity
 
 ## Objective and expected end state
 
-Review the corrected Base design as a candidate derived from current source and
-portrait evidence. The expected end state is:
+Review the corrective Base-owned `BL-CON-003` change against compiled
+`C_Customs.shuffle` and the corrected-Gate-0-approved baseline at commit
+`ccef8ae43a765806a73e9452bdc178aad60ad9df`. The testable end state is:
 
-- ten exact complete-board entries and no missing-entry substitute;
-- Levels 1–8 map to `Customs1..8`, Level 9 to `Customs3`, Level 10 to
-  `Customs4`;
-- source tap/coverage/three-box/five-tray/replacement/drain/progress/plate rules
-  replace the withdrawn target-only mechanic set;
-- portrait 720×1280, Vietnamese, source media identities and external-only
-  quality mappings are explicit;
-- the 1,800-second curve is provisional and cannot end gameplay;
-- catalog status remains candidate, runtime approval remains false, Stage 1 is
-  paused and later gates are closed;
-- the worker handoff is `FIX_READY`, not lifecycle completion or gate approval.
+- catalog schema/data stay byte-identical to the approved
+  `2.0.0-gate0-candidate-source-aligned` candidate;
+- workflow state is corrected Gate 0 **APPROVED** and Stage 1
+  **ACTIVE — CONTRACT REFREEZE ONLY**, while catalog facts remain
+  `status=candidate-awaiting-gate0-approval` and `runtimeApproved=false`;
+- one Base-owned module validates the canonical catalog digest, exact ten
+  revision-3 entries, source-versus-proposal provenance, immutable two-key
+  input, deterministic whole-board start facts, factual pass/fail output and
+  typed no-output errors;
+- Base imports no parked Neutral authority and no withdrawn multi-step,
+  holding-area or target-only semantics survive;
+- the shuffle consumes `holeCount` draws/swaps, including the final
+  `index=0`, `swapIndex=0` no-op, so total construction draws are exactly
+  `tripleCount + holeCount`;
+- assignments, target queues and pinned digests remain unchanged for seeds
+  `0`, `0x12345678` and `0xdeadbeef`, with no later RNG consumption;
+- the exact ten-level catalog, logical palette IDs and all public Base/Neutral
+  contracts stay unchanged; only `BL-CON-003` is corrected; and
+- the worker handoff is `FIX_READY` with Gate 1, Stage 2, runtime and
+  player-visible work still closed.
 
 ## Critical decisions and risks
 
-1. Ten catalog entries reuse eight authored layouts. Configured occurrences
-   total 132 plates/498 holes/166 triples; unique source content remains
-   104/393/131.
-2. Each entry is one entire source board. Partial boards and staged board
-   subdivisions are removed.
-3. Exact lookup fails closed. Images, OCR, captured scene state, previous output,
-   source runtime formula and generated defaults cannot construct a level.
-4. Seed injection is a project normalization for determinism; production may
-   generate a new uint32 seed before forming `RunInput`.
-5. Deterministic complete triples do not prove a legal tap order under coverage,
-   active box colors and five temporary slots.
-6. Target colors are not independently randomized: reverse assigned traversal
-   emits on each color occurrence 1, 4, 7…, the first three queue values
-   initialize serialized boxes and the remainder drives replacements.
-7. The exact Base cue set is background, booster-collect, fly-back,
-   treasure-click and ban; win/lose remain Gearbox Post-owned. Full-box static
-   motion constants are exact QC targets but not visual acceptance.
-8. Candidate asset/audio runtime paths are null. A later approved import and
-   resource preflight are required.
-9. First-clear `X2`, result panels, rewards, progression, persistence and
-   navigation are Post/retention concerns, never Base fields.
-10. External portrait evidence is partial: Level 5 has no gameplay image and
-   Levels 6–10 have no portrait gameplay targets.
-11. Duration acceptance requires actual cohort evidence; an exact 1,800-second
-   sum is not a playtest.
+1. Workflow approval and artifact lifecycle are separate facts. Corrected Gate
+   0 permits this refreeze but cannot silently promote a candidate to runtime.
+2. The exact order is `level-01..10` →
+   `Customs1..8,Customs3,Customs4`. The final two are explicit catalog objects,
+   not a runtime repeat formula.
+3. Configured totals are 132 plates/498 holes/166 triples; unique source totals
+   remain 8 layouts/104 plates/393 holes/131 triples.
+4. Catalog digesting removes only the root `catalogDigest`, recursively sorts
+   object keys and preserves array order. Formatting/key order are irrelevant;
+   semantic and array-order drift fail. Source-layout hashes still bind exact
+   evidence bytes.
+5. `RunInput` has exactly `levelIndex` and `randomSeed`. Production seed
+   generation happens before input creation; no config or downstream decision
+   crosses the request.
+6. Compiled `C_Customs.shuffle` visits `N - 1` through `0`. The last draw is
+   always a `0 <-> 0` no-op but remains part of the observable PRNG/swap trace.
+   Mulberry32, logical palette IDs, reverse traversal and occurrence 1,4,7…
+   queue derivation otherwise remain unchanged. This proves inventory/source
+   parity, not legal tap order or solvability.
+7. Normal output contains only frozen identity, board/color/destination and
+   settled transaction facts. Cancellation and five other error families carry
+   no output. Reward, first-clear `X2`, save, progression, routing and result UI
+   remain downstream.
+8. This Base module is an ordered handoff, not the final neutral cross-layer
+   authority. The stable Neutral owner must refreeze that authority separately
+   from the Base receipt; the three parked Neutral WIP files remain non-current.
+9. Runtime resources, Cocos behavior, player-visible fidelity and measured
+   duration remain unproved. Passing headless tests cannot open Stage 2.
 
 ## Ordered review path
 
-Review in decision order rather than implementation order:
+Review in decision order, not implementation order:
 
-1. [ACCEPTANCE.md](ACCEPTANCE.md) — verify `FIX_READY` scope, all `BL-*`
-   conditions, machine evidence and deferred runtime/QC.
-2. [LEVEL-CATALOG.md](LEVEL-CATALOG.md) and the
-   [candidate JSON](config/level-catalog.proposed.json) — confirm exact ten
-   mappings, counts, hashes, explicit repeats, status and duration values.
-3. [level-config.schema.json](config/level-config.schema.json) and
-   [LEVEL-CONFIG.md](LEVEL-CONFIG.md) — confirm every required field is closed,
-   complete-board-only and fail-closed.
-4. [GD.md](GD.md), [MECHANICS.md](MECHANICS.md) and
-   [BALANCING.md](BALANCING.md) — confirm source mechanics and provisional
-   tuning protocol.
-5. [DATA.md](DATA.md), [INPUT-OUTPUT.md](INPUT-OUTPUT.md) and
-   [TECH.md](TECH.md) — confirm data ownership, deterministic seed, factual
-   output, shipping-resource boundary and paused Stage 1.
-6. [ELEMENTS.md](ELEMENTS.md), [UI-UX.md](UI-UX.md) and [LAB.md](LAB.md) —
-   confirm element/config ownership, portrait presentation, external QC mapping
-   and future production-API scenarios.
-7. Private validator, test and receipt under
-   `.agent-work/layers/base-layer/` — confirm current hashes/results and no
-   lifecycle, commit, gate or framework mutation.
+1. [Corrective failure evidence](../../.agent-work/layers/base-layer/failures/stage1-base-shuffle-draw-source-parity-20260721.md),
+   [Corrected Gate 0 approval](../project/GATE-0-CORRECTED-APPROVAL-20260720.md)
+   and [Stage 1 plan](../project/STAGE-1-PLAN.md) — confirm exact commit,
+   owner order and closed later gates.
+2. [ACCEPTANCE.md](ACCEPTANCE.md) — confirm `BL-CON-003` now records the
+   inclusive source loop while all other acceptance disposition is unchanged.
+3. [`level-catalog.ts`](../../assets/app/gameplay/contracts/level-catalog.ts) —
+   confirm the only behavior change is `index >= 0` and `swapCount=N`; catalog,
+   input/output/error behavior and Base-only imports stay intact.
+4. [Focused contract test](../../test/base-layer/stage1/level-catalog-contract.test.ts)
+   — confirm all ten levels × three seeds prove `N` shuffle draws/swaps,
+   terminal `0 <-> 0`, source-oracle sequence parity, pinned Level 8 digests
+   and unchanged pass/failure/cancel coverage.
+5. [LEVEL-CATALOG.md](LEVEL-CATALOG.md),
+   [LEVEL-CONFIG.md](LEVEL-CONFIG.md), the
+   [schema](config/level-config.schema.json) and
+   [candidate JSON](config/level-catalog.proposed.json) — confirm exact identity,
+   mappings, hashes, counts, provenance, null runtime paths and provisional
+   duration.
+6. [INPUT-OUTPUT.md](INPUT-OUTPUT.md), [DATA.md](DATA.md) and
+   [TECH.md](TECH.md) — confirm ownership, immutable boundaries, no Neutral WIP
+   dependency and no runtime authorization.
+7. [GD.md](GD.md), [MECHANICS.md](MECHANICS.md),
+   [BALANCING.md](BALANCING.md), [ELEMENTS.md](ELEMENTS.md),
+   [UI-UX.md](UI-UX.md) and [LAB.md](LAB.md) — confirm player promise and
+   future runtime/QC oracles remain aligned without claiming implementation.
+8. Private Base receipt — confirm hashes, exact verification results,
+   repository isolation, active lifecycle, `FIX_READY` status and explicit
+   project-learning handoff.
 
-Raw reference packages, generated Cocos caches, vendor bundles and superseded
-Stage 1 implementation files do not need deep review and must remain unchanged.
+Raw reference inputs, generated context packs/Cocos caches, copied game-kit
+code and the three parked Neutral/progression WIP files do not need deep review
+and must remain unchanged by this worker.
 
-## Verification commands
+## Verification commands and expected results
 
 Run from the game Git root:
 
 ```powershell
 node .agent-work\layers\base-layer\scratch\validate-level-catalog.mjs
 node --test --test-isolation=none .agent-work\layers\base-layer\scratch\level-catalog.test.mjs
+$env:COCOS_TYPESCRIPT_RUNTIME = 'native'
+node tools\run-typescript.mjs --test test\base-layer\stage1\level-catalog-contract.test.ts
+$env:COCOS_TYPESCRIPT_RUNTIME = 'tsx'
+node tools\run-typescript.mjs --test test\base-layer\stage1\level-catalog-contract.test.ts
+node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
+node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
+node tools\run-typescript.mjs --test test\retention\level-progression\stage1\session-progression-contract.test.ts
+npm.cmd run example
 node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
 node tools\agent-workspace.mjs validate --project . --json
-git diff --check -- docs/base-layer .agent-work/layers/base-layer
-git diff --name-only -- docs/base-layer .agent-work/layers/base-layer
+git -c core.safecrlf=false diff --check -- assets/app/gameplay/contracts/level-catalog.ts test/base-layer/stage1/level-catalog-contract.test.ts docs/base-layer .agent-work/layers/base-layer
 ```
 
 Expected:
 
-- validator `valid=true`, strict AJV closed-shape PASS, candidate/runtime-false
-  lifecycle, schema SHA `79c16dbbdfaecd91db5f918e1ece6d8823abed018c4d5009cb8de855307e3ab3`,
-  catalog file SHA `3bab8442e93b2bdcbffa2e7c0e3388b7849ffec82051a5ee3bc422e6afd90050`,
-  digest `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`,
-  10 boards, 8 source layouts, 132/498/166 configured totals, 1,800 seconds,
-  30 seeded board checks, 30 target-queue checks, five Base cues, four semantic
-  negative probes and 964 semantic assertions;
-- private test `1 passed / 0 failed`;
+- catalog validator `valid=true`, 964 assertions, canonical digest
+  `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`,
+  10 boards, configured 132/498/166, source 8/104/393/131, 30 board checks,
+  30 queue checks, five Base cues and four negative probes;
+- private catalog test `1 passed / 0 failed`;
+- focused TypeScript contract test `11 passed / 0 failed` under both native
+  transform-types and the tsx fallback;
+- downstream Neutral `18/18`, Gearbox `10/10`, progression `8/8`, and example
+  integration PASS without contract/catalog changes;
 - layered docs PASS;
-- workspace `valid=true`, zero errors; active-output context warnings may remain
-  until the orchestrator refreshes generated packs;
-- no whitespace errors;
-- exactly the 16 planned Base outputs plus private Base validator/test/receipt
-  changes from this worker, ignoring pre-existing orchestrator-owned task files.
+- workspace `valid=true` with zero errors; orchestrator-owned active-output
+  repin warnings may remain while the task is active;
+- no whitespace errors; and
+- no changes outside task-owned Base paths/private Base state, apart from
+  pre-existing orchestrator bookkeeping and parked foreign WIP.
 
-Also verify local links in all Base Markdown and scan the 16 planned outputs for
-retired catalog identity, withdrawn target namespaces, target-only mechanics,
-old counts and non-null runtime paths. Expected: zero active stale matches.
+Also scan task-owned Base output for the superseded catalog version/revision,
+withdrawn multi-step and holding-area semantics, packaged-byte catalog hashing,
+synthetic per-entry digests and imports from the parked shared-contract folder.
+Expected: zero active stale matches.
 
 ## Manual review scenarios
 
-1. Remove `level-09` and confirm index 8 fails rather than deriving a board.
-2. Mutate one source geometry byte/count/hash and confirm pre-interaction
-   integrity failure.
-3. Add an unknown property at catalog, level and nested source-layout scope and
-   confirm AJV rejection.
-4. Run every entry twice for each declared seed and compare draw/swap/assignment
-   traces, derived target queues, initial serialized box colors, replacement
-   remainders and initial-state digests.
-5. Inspect catalog keys and confirm external quality IDs, Post-owned result
-   fields and unapproved runtime paths are absent.
-6. Confirm the duration values appear only as provisional measurement targets
-   and cannot produce a terminal state.
-7. Mutate source display identity, asset identity, audio UUID and the five-cue
-   set; confirm each candidate fails closed.
-8. Confirm full-box shake `[4,-8,4]` uses `[.05,.1,.05]` s ×3, departure
-   y 0→500/.3 s, .1 s wait, replacement y 500→0/.1 s and .1 s activation.
+1. Reformat/reorder object keys and confirm the canonical digest is unchanged;
+   change a duration or swap two levels and confirm integrity failure.
+2. Add a third input field, omit a key or pass a non-uint32 seed; confirm
+   `invalid-input` before lookup.
+3. Resolve index 10 and confirm `level-not-found` with no substitute.
+4. Run every level twice for each declared seed; confirm total draws equal
+   `tripleCount + holeCount`, shuffle swaps equal `holeCount`, the final step is
+   `0 <-> 0`, and assignments/queues/digests remain pinned.
+5. Add reward/progression/route data to a pass; confirm exact output-shape
+   rejection.
+6. Change a failure from five to four tray commits or leave a reservation
+   active; confirm terminal rejection.
+7. Confirm exit and verify `cancelled` plus idempotent-cleanup facts with no
+   normal output.
 
 ## Known limitations and out-of-scope work
 
-- No Base runtime, Cocos scene, implemented Lab, solver/legal replay, Browser
-  Preview capture or standalone build is produced.
-- No production scene/prefab/resource/import inventory or runtime catalog exists.
-- Cocos 2-to-3 contacts, plate physics, motion, simultaneous reservations,
-  audio mix, performance and responsive behavior remain Stage 2 evidence work.
-- No measured five-player/three-seed duration cohort exists.
-- Portrait coverage is partial and cannot authorize missing geometry or assets.
-- Existing Stage 1 neutral/Base contracts are superseded pending stable-owner
-  revalidation after Gate 0 approval.
+- No runtime Base, Cocos scene, production Lab, resource import, Browser Preview
+  capture or standalone build is produced.
+- No Neutral shared-contract refreeze or cross-owner coherence result exists
+  yet; parked WIP is neither validated nor revived.
+- No solver/legal replay proves that all seeded boards are playable.
+- No five-player × three-seed measured duration cohort exists.
+- Candidate asset/audio runtime paths remain null; Resource Report and
+  independent Chrome QC remain later work.
+- Cocos contacts, plate physics, motion, simultaneous reservations, audio,
+  responsive layout and game feel remain Stage 2/QC evidence work.
+- The audited source-enum-to-visual-frame binding remains a Stage 2 runtime
+  resource concern; this correction does not rename or reorder logical palette
+  IDs.
+- The schema and candidate JSON are intentionally unchanged because the
+  corrected Gate 0 baseline already approved their exact bytes.
 
 ## Handoff and next gate
 
-The worker creates no stage commit, does not mark the task complete and does not
-approve a gate. The private receipt records current output hashes and
-verification. The next unopened decision is corrected developer **Gate 0**;
-Stage 1 may resume only after that approval and coordinated context refresh.
+The stage commit is **pending orchestrator review**. This worker does not stage,
+commit, complete the task, refresh context packs or activate Neutral. The
+orchestrator must first route the coherent-deliverable framework-learning
+checkpoint to the stable project agent, then accept this Base receipt and route
+the stable Neutral owner. The next unopened gate is **Gate 1**, which remains
+closed until the full Base → Neutral → Gearbox → finite-progression chain,
+independent coherence evidence and explicit developer approval exist.

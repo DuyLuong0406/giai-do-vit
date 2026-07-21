@@ -1,60 +1,54 @@
-# Level progression - finite UI/UX boundary
+# Level progression - selector consumer boundary
 
-## Current presentation status
+## Presentation ownership
 
-The corrective Stage 1 task is headless. It defines consumer facts only and
-owns no presenter, Cocos node, prefab, sprite, label, button, animation, audio
-or route. Map nodes/locks/`PLAY`, hard badges and result presentation remain
-project-deferred, so this document is not approval to implement them.
+This retention feature has no presenter, Cocos node, prefab, sprite, label,
+button, animation, audio, hitbox or route. Gearbox Preparation owns the player-
+visible selector and consumes the feature's typed per-level query.
 
-## Typed facts available to a future consumer
+Neutral uses `completed`; Project/player meaning is
+`completed-replayable`.
 
-| Typed fact | Meaning | Consumer owner |
+## Typed state mapping for Gearbox
+
+| Feature query fact | Gearbox-owned visible meaning | Challenge/Base rule |
 | --- | --- | --- |
-| `highestPlayableUnlockedLevelIndex` | Exact configured selector start in `0..9`. | Gearbox Preparation |
-| `campaignStatus: in-progress` | One current first-clear level remains. | Gearbox trace/copy only unless presentation is approved |
-| `campaignStatus: catalog-completed` | All ten configured levels are replayable. | Gearbox trace/copy only unless presentation is approved |
-| level state `locked` | Start is forbidden. | Gearbox Preparation |
-| `current-first-clear` | Configured Start is allowed; receipt later decides actual first clear. | Gearbox Preparation |
-| `cleared-replayable` | Configured replay Start is allowed. | Gearbox Preparation |
-| receipt `advanced` | Non-final first clear committed; named next level is `1..9`. | Gearbox Post after save |
-| receipt `catalog-completed` | Final level first clear committed; no level `10`. | Gearbox Post after save |
-| receipt `replay` | No unlock/completion transition. | Gearbox Post after save |
+| `locked` | locked callout such as the supplied **Chưa mở khóa** target and disabled styling | Challenge disabled; final check must cause zero Base calls |
+| `playable` | current/playable level such as supplied displayed Level 6 target | Challenge enabled after Gearbox's final same-index query |
+| `completed` | completed/replayable callout such as supplied **Đã vượt ải** Level 1 target | Challenge enabled after the same final query |
 
-The receipt is authoritative. Preparation state can become stale during a run
-and may not choose a result, reward or route.
+The active-index-5 fixture reproduces the three semantic targets together:
+display Level 1 is completed, Level 6 is playable and Level 7 is locked.
+Exact Vietnamese typography, assets, layout and copy rendering remain a future
+Gearbox/QC responsibility.
 
-## Headless baseline flow
+A query made while rendering can become stale. Gearbox Preparation must query
+again when Challenge is invoked. That orchestration rule is outside this
+feature; the feature only returns the current session fact.
 
-1. Integration initializes a valid v1 profile before exposing a ready Gearbox.
-2. Preparation obtains the finite view and canonical catalog entries only.
-3. It may start only `current-first-clear` or `cleared-replayable` configured
-   levels; locked/not-configured stops before Base.
-4. Base failure/cancel/error makes no progression call.
-5. Passed Post calls progression, then the required save.
-6. Save failure is retryable and cannot publish completed success.
-7. The baseline performs no handoff, reward, navigation or result-UI action.
+## Command facts available to future Post
 
-Raw cursor values such as `10` or `51` never display level 11/52. They project
-to configured level 10 (index `9`) plus completed campaign.
+| Receipt | Session meaning |
+| --- | --- |
+| `advanced` | passed current index `0..8`; re-query reveals cleared level completed and exact next catalog entry playable |
+| `catalog-completed` | passed current index `9`; re-query reveals every configured entry completed/replayable |
+| `replay` | passed an already completed level; query states do not advance |
 
-## Loading and deferred legacy state
+The receipt contains no next index, route, result-screen instruction or reward.
+Gearbox Post must use the command `Result` and later re-query facts; it may not
+read private session state.
 
-The public view exists only after valid initialization. A safe missing or
-nonnumeric legacy value may create the normal cursor-0 profile after save.
-Negative/unsafe/non-finite legacy data yields `legacy-policy-deferred`: keep the
-selector unready, expose diagnostics to integration/Lab and do not silently
-show a fresh profile. The raw value is untouched.
+## Visible `X2` boundary
 
-## Future visible work and QC
+The selector evidence shows an `X2` panel in locked, playable and completed
+samples. This feature therefore provides no eligibility, grant, currency,
+wallet or first-clear rule for it. `X2` is visible Gearbox evidence only and
+does not appear in the capability.
 
-If the project later approves selector/map/result presentation, its owner must
-prepare a QC Target Output Pack and Resource Report before implementation, then
-capture actual Cocos Browser Preview in Google Chrome at the approved landscape
-`960 x 540` scenario with responsive safe-area variants. Static PNGs are target
-evidence, not runtime config or approval of mechanics.
+## Future player-visible work
 
-Potential future states are fresh level 1, locked next entry, non-final unlock,
-final completion, completed replay and unchanged selection after failure/cancel.
-Exact copy, art, hit targets, motion, audio and route timing stay outside this
-retention domain.
+Any selector implementation requires its own player-visible task, QC Target
+Output Pack and Resource Report before production. Acceptance must use actual
+Cocos Browser Preview captured in Google Chrome. These still images are targets
+only; they do not establish input handling, responsive layout, timing, motion,
+audio, persistence or pixel tolerances.

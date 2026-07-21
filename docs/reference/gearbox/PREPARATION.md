@@ -1,38 +1,66 @@
 # Gearbox Preparation reference
 
-Status: compiled-static ownership model plus Chrome-observed selector/launch states; Gate 0 approval is pending.
+Status: developer-authoritative selector-state evidence frozen for downstream
+contract reconciliation; no runtime implementation or player-visible PASS is
+authorized by this document.
 
-## Purpose and boundary
+## Purpose and ownership boundary
 
-Preparation owns level selection and construction of immutable Base Layer run input. It does not mutate progression and does not interpret a run result.
+Preparation owns the level-selector presentation, left/right browsing intent,
+selected-level label and illustrated preview, challenge enablement, final
+availability check, and construction of the immutable Base run input. It
+queries the level-progression capability but does not own or directly mutate
+private campaign/progression facts. It does not interpret a completed run.
 
-## Observed sequence
+Base starts only after an enabled challenge is revalidated. Base owns no lock,
+completion, replay, selector, reward, or progression state. The selector stills
+do not decide whether or how progression is persisted.
 
-1. Read scalar local-storage key `C_Screw` with `parseInt(value) || 0`. `null`, NaN/nonnumeric text and `"0"` become 0; negative values and numeric-prefix strings are not sanitized.
+## Developer-authoritative selector states — 2026-07-21
+
+| Evidence | Selected label and visible state | Required Preparation behavior |
+| --- | --- | --- |
+| `USER-SELECTOR-STATE-001` | `Cấp độ 7`, `Chưa mở khóa`, grey `Thử thách`, both arrows | Present locked/disabled; challenge cannot invoke Base. |
+| `USER-SELECTOR-STATE-002` | `Cấp độ 6`, green `Thử thách`, both arrows | Present current/playable; enabled challenge may invoke Base after a final availability check. |
+| `USER-SELECTOR-STATE-003` | `Cấp độ 1`, `Đã vượt ải`, green `Thử thách`, right arrow only | Present completed/replayable; enabled challenge may invoke a replay Base run after the same check. |
+
+All three show an illustrated board preview and `X2` first-clear panel. The
+preview and label change are part of selector presentation, but the stills do
+not define preview-to-config construction, arrow hitboxes, pressed states, or
+browse/start animation. `X2` is visible reference only and cannot affect
+challenge enablement by inference.
+
+Preparation may browse/classify only exact configured project indices `0..9`.
+An absent catalog entry must fail closed before Base; it cannot be synthesized
+from a screenshot, preview, prior output, modulo, clamp, or generated default.
+
+## Original compiled-build sequence
+
+The original build provides compatibility evidence for this sequence:
+
+1. Read scalar local-storage key `C_Screw` with `parseInt(value) || 0`.
 2. Initialize the selector at that index.
-3. Arrow handlers browse within zero-based indices 0…50, but initialization is not clamped. Progression may initialize index 51 after clearing index 50, exposing display level 52; the up-arrow handler then cannot increment further.
-4. A level can start only when `selectedIndex <= highestUnlockedIndex`; later indices show the locked state.
-5. Resolve layout: indices 0…7 use `Customs1`…`Customs8`; indices greater than 7 use zero-based `customsList[index % 7 + 1]`. Therefore displayed levels 9–15 use `Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2`, then repeat.
-6. Instantiate the layout, generate the five screw colors in triples, shuffle them globally with `Math.random`, and initialize three target boxes plus the five-slot temporary tray.
-7. Start the Base Layer with the selected zero-based index and resolved layout identity.
+3. Browse with arrows and compare the selection to the highest unlocked index.
+4. Show locked presentation for later indices; start only an unlocked level.
+5. Resolve a source layout, construct colors/boxes/tray, and enter gameplay.
 
-## Run-input evidence contract
+The original arrow range `0..50`, unbounded initialization, and modulo layout
+repeat are source-build facts only. They do not override the current finite
+configured project boundary `0..9` or authorize a fallback.
 
-Stage 1 should formalize an immutable typed input containing at least:
+## Run-input evidence boundary
 
-- selected zero-based level index and one-based display number;
-- resolved authored layout ID;
-- replay/first-clear context derived from the progression query;
-- a random source or generated color assignment, so tests can reproduce the compiled build's distribution.
+This evidence adds no field to the current immutable Base input. Preparation
+must translate the selected allowed catalog entry into the separately approved
+Neutral/Base contract and must not pass selector UI, completion, replay,
+reward, or private progression facts into Base. Deterministic randomness remains an
+existing Base contract concern, not a selector screenshot claim.
 
-The compiled build has no exposed deterministic seed. Exact fidelity therefore means preserving the observed distribution and shuffle procedure, not reproducing a particular unseen random sequence.
+## Presentation gaps
 
-For the future project, every playable selection must resolve through approved config before Base starts. Direct intent is approximately ten config-loaded levels, but Reference does not approve an exact count, IDs, ordering, source-layout reuse, geometry, or catalog digest. Missing config cannot fall back to screenshot tracing, prior output, generated geometry, or an implicit modulo repeat.
-
-## Presentation and unavailable paths
-
-The selector presents title, current level, arrows, start/locked state, first-clear reward `X2` and instruction copy. `REF-RT-001/002` observe readable 720×1280 selector presentation, locked level 2 and browse bounds at display levels 1 and 51. `REF-RT-003` observes clean launched boards for levels 1 and 2.
-
-`USER-PORTRAIT-001`, `006`, and `010` visibly sample the same selector family for labels 3–5. They are visual/QC-only: they do not prove selection inputs, unlock queries, start behavior, reward availability, level-definition resolution, or an approved catalog mapping.
-
-Initialized index 51/display level 52, malformed storage, exact pressed/hit states, font identity, transition timing and responsive placement remain unobserved. Standalone Cocos must make unavailable platform services explicit; observed VNG game-info errors did not prevent selection or run start.
+The normalized files and hashes are in
+[user-selector-progression-20260721](../evidence/user-selector-progression-20260721/README.md).
+Exact pressed/disabled hit behavior, preview data source, responsive placement,
+font identity, transition timing, audio, and Cocos Browser Preview parity have
+not been measured. These require later producer implementation and independent
+QC; the three stills are not a runtime PASS.

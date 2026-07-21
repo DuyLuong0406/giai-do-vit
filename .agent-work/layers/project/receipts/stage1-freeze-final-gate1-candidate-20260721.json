@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage1-freeze-final-gate1-candidate-20260721",
+  "taskId": "stage1-freeze-final-gate1-candidate",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-21T20:33:44.3410081+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_DEVELOPER_GATE1_DECISION",
+  "candidateState": "READY_FOR_DEVELOPER_GATE1_DECISION",
+  "objective": "Freeze the exact final Stage 1 public candidate, preserve its eight byte identities through independent QC cycle 2, and hand the QC-PASS candidate to the developer without approving Gate 1 or opening Stage 2.",
+  "acceptanceIds": [
+    "PRJ-S1-FINAL-CANDIDATE-001",
+    "PRJ-S1-FINAL-OWNER-CHAIN-001",
+    "PRJ-S1-FINAL-TEST-EVIDENCE-001",
+    "PRJ-S1-FINAL-QC-BOUNDARY-001",
+    "PRJ-S2-FINAL-READINESS-BOUNDARY-001",
+    "PRJ-FL-FINAL-GATE1-CANDIDATE-001"
+  ],
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-S1-FINAL-CANDIDATE-001",
+      "result": "PASS",
+      "evidence": "Eight public Project outputs were frozen once, independently matched byte-for-byte by QC cycle 2, and were not edited after PUBLIC FREEZE. QC cycle 2 PASS makes this exact candidate ready for a developer Gate 1 decision."
+    },
+    {
+      "id": "PRJ-S1-FINAL-OWNER-CHAIN-001",
+      "result": "PASS",
+      "evidence": "All six declared direct dependencies are completed and current-ready with needsRevalidation=false; current Base, Neutral, Project, session progression and Gearbox authority hashes are bound below."
+    },
+    {
+      "id": "PRJ-S1-FINAL-TEST-EVIDENCE-001",
+      "result": "PASS",
+      "evidence": "Base 11/11, Neutral 18/18, session progression 8/8 and Gearbox 10/10 pass under both native transform-types and tsx: 47/47 per runtime with zero failures and zero skips."
+    },
+    {
+      "id": "PRJ-S1-FINAL-QC-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "Independent headless QC cycle 2 reports PASS at the exact bound report and receipt hashes. That PASS authorizes only developer decision readiness; it does not approve Gate 1, complete this task, open Stage 2, or accept player-visible runtime output."
+    },
+    {
+      "id": "PRJ-S2-FINAL-READINESS-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "No important Base art or geometry is missing for later planning, and exact runtime palette/Customs8/layer facts are preserved below; production solver, replay artifacts, resources, runtime integration and player-visible QC remain Stage 2 work."
+    },
+    {
+      "id": "PRJ-FL-FINAL-GATE1-CANDIDATE-001",
+      "result": "PASS",
+      "evidence": "Checkpoint stage1-final-gate1-candidate-awaiting-qc-20260721 validates with 22 checkpoints, 11 entries, 0 actions and 11 pending entries; it reuses FW-PROC-003 and FW-PROC-004 and grants no framework mutation authority."
+    }
+  ],
+  "hydration": {
+    "initialContextPackCount": 15,
+    "initialReadOrderEntryCount": 54,
+    "initialReadOrderCompletedInExactOrder": true,
+    "tokenEstimate": 121676,
+    "tokenBudget": 200000,
+    "postFreezeQcEvidenceReadCompletelyBeforeReceipt": [
+      "docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md",
+      ".agent-work/layers/quality-control/receipts/stage1-audit-headless-gate1-coherence-cycle2-20260721.json"
+    ]
+  },
+  "taskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage1-freeze-final-gate1-candidate.json",
+    "sha256": "2459c203a6cdb5b680c68277d5fac319296851a9b5914fbc9bf6ec6d9e08a5f9",
+    "statusAtReceiptWrite": "active",
+    "needsRevalidationAtReceiptWrite": false
+  },
+  "directDependencies": [
+    {
+      "taskId": "stage1-correct-base-shuffle-draw-source-parity",
+      "taskSha256": "ff1a10906835965d4e805a649702173d462143512a777e0edf4237ff341ae449",
+      "receiptSha256": "c5eaf1d49f29a9976375ee6c344103f47a78353c494eb3ed869f52184cb1fa1f",
+      "state": "completed-current-ready"
+    },
+    {
+      "taskId": "stage1-revalidate-neutral-run-after-base-shuffle-parity",
+      "taskSha256": "4bf1c1a0e011972c5c6840080c9dfa3c24e4a4740efc04845ad81773798e06e9",
+      "receiptSha256": "23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837",
+      "state": "completed-current-ready"
+    },
+    {
+      "taskId": "stage1-prepare-gate1-candidate",
+      "taskSha256": "97676bb360036cfcc4e9134c9b2a5f894b2518ae12437d9b550ce7beceb09378",
+      "receiptSha256": "c2f61a0dfb890d2e61384845fc0f4fe82ffbfeacdfb91ad4fb3c30cf0455095c",
+      "state": "completed-current-ready"
+    },
+    {
+      "taskId": "stage1-revalidate-gearbox-after-base-shuffle-parity",
+      "taskSha256": "b028a4c4d1eb47f1f2120bd37e34c2e7e4853326edcc257e6b8288214976317f",
+      "receiptSha256": "f8d34599f464f3899ef422c2bb0eb15c984d60f14c5e511ef2deb5fe239b9a2e",
+      "state": "completed-current-ready"
+    },
+    {
+      "taskId": "stage1-refreeze-session-level-progression-from-selector-evidence",
+      "taskSha256": "d827f686f4082d810c8192aea4d6bb1264e31a050b6e0a7d693a1f784dc19aa5",
+      "receiptSha256": "ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d",
+      "state": "completed-current-ready"
+    },
+    {
+      "taskId": "stage1-audit-headless-gate1-coherence",
+      "taskSha256": "04d00f983696664721503cff4c583b4f581644dbb29be53feb70c64bb701ed14",
+      "receiptSha256": "adb76b064f83a67e9cbb95ffe56493050f09f8dc7f4a9ad32b21b526c887ca1a",
+      "state": "completed-historical-cycle1-evidence",
+      "historicalDisposition": "FIX_REQUIRED",
+      "historicalReportSha256": "9950cb9fd758bd17803a2be58885a330649e6b92371c46d916728c20144dc9ca",
+      "allFindingsResolvedByLaterOwnerReceipts": true,
+      "historicalEvidenceRewritten": false
+    }
+  ],
+  "additionalCurrentAuthority": {
+    "neutralPlayerAccessTaskSha256": "90106e5826bd2cdabdeabae039dbd65169a011fcaf1252875be07c4034dbf0f8",
+    "neutralPlayerAccessReceiptSha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6",
+    "selectorDecisionPath": "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+    "selectorDecisionSha256": "91dec6e7e4c40993125c4d9036443526fcb02abcd96ae5cc2e29f8135d702704"
+  },
+  "independentQcCycle2": {
+    "taskId": "stage1-audit-headless-gate1-coherence-cycle2",
+    "status": "PASS",
+    "reportPath": "docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md",
+    "reportBytes": 13283,
+    "reportSha256": "5124ab6a4fa1d0d32805b13ff940b576ce1ee0d807e6aab6495176d31ee3e3cd",
+    "receiptPath": ".agent-work/layers/quality-control/receipts/stage1-audit-headless-gate1-coherence-cycle2-20260721.json",
+    "receiptBytes": 13781,
+    "receiptSha256": "e20961a3e7f889a4c154407e689e81426876bf06350f34d2b8b75104239216e9",
+    "acceptanceResult": "PASS 6/6; FIX_REQUIRED 0",
+    "newFindings": 0,
+    "frozenBytesChangedDuringAudit": false,
+    "semanticMeaning": "The exact frozen candidate is ready for a developer Gate 1 decision.",
+    "doesNotMean": "Gate 1 approval, task completion, Stage 2 opening, player-visible PASS, runtime acceptance, standalone-web acceptance, Git authorization or framework mutation authorization."
+  },
+  "outputs": [
+    {
+      "path": "docs/project/SCOPE.md",
+      "bytes": 14800,
+      "sha256": "3f64afb619edc29c6116c564c1e80eebd6fef37613c778b448771b8306032662"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "bytes": 11584,
+      "sha256": "3e3b9ee42c7075962ca6767213d52973e8dd01e814b6ba261077c41b0f517df7"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 22554,
+      "sha256": "ece883b96ad530d97be10e9f2e2079d23080107467eef61470473b91c9426366"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "bytes": 7655,
+      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa"
+    },
+    {
+      "path": "docs/project/GATE-1-CANDIDATE-20260721.md",
+      "bytes": 8101,
+      "sha256": "1037ea6e093e0f1f5d44ae2d43741805f94f6bc379ba7685c07e5ec748bf7572"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 7821,
+      "sha256": "c96e4334a96889d4147448e3433170b7efedbb37a807da32e907c2cba10742a5"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 80672,
+      "sha256": "4cdd0427051e65c9a412d48866d25e1f1de66916f77b14eb2b6ca166f5f20ea1"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 6403,
+      "sha256": "1321226fd4c78b35cdd791a7db9cac740ce42a441c8890f4ad032c99d6357462"
+    }
+  ],
+  "testMatrix": [
+    {
+      "suite": "Base",
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "native": "PASS 11/11",
+      "tsx": "PASS 11/11"
+    },
+    {
+      "suite": "Neutral",
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "native": "PASS 18/18",
+      "tsx": "PASS 18/18"
+    },
+    {
+      "suite": "session-progression",
+      "path": "test/retention/level-progression/stage1/session-progression-contract.test.ts",
+      "native": "PASS 8/8",
+      "tsx": "PASS 8/8"
+    },
+    {
+      "suite": "Gearbox",
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "native": "PASS 10/10",
+      "tsx": "PASS 10/10"
+    }
+  ],
+  "verification": {
+    "nativeTotal": "PASS 47/47; failed=0; skipped=0",
+    "tsxTotal": "PASS 47/47; failed=0; skipped=0",
+    "example": "PASS; score=100, targetReached=true, actions=3, battlePassProgress=100, claimedTier=1, softCoins=250",
+    "layeredDocs": "PASS; one retention feature folder",
+    "frameworkLearning": "PASS; checkpoint=stage1-final-gate1-candidate-awaiting-qc-20260721; checkpoints=22; entries=11; actions=0; pendingEntries=11",
+    "workspaceFullBeforeQcCompletion": "PASS; valid=true; errors=0; warnings are expected active-output warnings for the intentionally active Project freeze task",
+    "strictUtf8": "PASS 8/8; no BOM or mojibake markers",
+    "localMarkdownLinks": "PASS; 47 links, 0 missing",
+    "directDependencyAudit": "PASS 6/6; exact task hashes and current lifecycle states matched",
+    "publicFreezeHashAudit": "PASS 8/8 before QC, during independent QC, and immediately before receipt creation",
+    "diffCheck": "PASS; no whitespace errors before receipt creation"
+  },
+  "frameworkLearning": {
+    "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "sha256": "4cdd0427051e65c9a412d48866d25e1f1de66916f77b14eb2b6ca166f5f20ea1",
+    "checkpointId": "stage1-final-gate1-candidate-awaiting-qc-20260721",
+    "checkpointCount": 22,
+    "entryCount": 11,
+    "actionCount": 0,
+    "pendingEntryCount": 11,
+    "reusedEntryIds": [
+      "FW-PROC-003",
+      "FW-PROC-004"
+    ],
+    "newEntries": 0,
+    "newActions": 0,
+    "newFrameworkRequests": 0,
+    "frameworkMutationAuthorized": false
+  },
+  "stage2PlanningBoundary": {
+    "importantBaseArtOrGeometryMissing": false,
+    "runtimeColorVisuals": {
+      "0": "pink",
+      "1": "yellow",
+      "2": "orange",
+      "3": "green",
+      "4": "brown"
+    },
+    "customs8RootX": -26,
+    "visibleInclusive": "top..top-3 = 4 layers",
+    "dynamicInclusive": "top..top-1 = 2 layers",
+    "readOnlyConservativeSolverWitnesses": "30/30 planning evidence only",
+    "productionSolverImplemented": false,
+    "productionReplayArtifactsExist": false,
+    "playerVisibleQcCompleted": false,
+    "interpretation": "These are preserved Stage 2 planning facts only. Production solver, replay artifacts, resource/runtime integration and Cocos Browser Preview QC remain Stage 2 obligations."
+  },
+  "boundaries": {
+    "exactFrozenCandidateReadyForDeveloperDecision": true,
+    "publicCandidateStateBeforeQc": "AWAITING_FINAL_QC",
+    "publicCandidateEditedAfterFreeze": false,
+    "gate1Approved": false,
+    "stage2Opened": false,
+    "runtimeAccepted": false,
+    "playerVisiblePassClaimed": false,
+    "cocosBrowserPreviewCaptured": false,
+    "googleChromeEvidenceCaptured": false,
+    "standaloneWebAccepted": false,
+    "stageCommitCreated": false,
+    "frameworkMutationAuthorized": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtReceiptWrite": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "receiptWrittenWhileTaskActive": true,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stageOpenedByWorker": false,
+    "completionRequiresExplicitDeveloperGate1Decision": true,
+    "lifecycleOwner": "orchestrator"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "onlyPrivateProjectReceiptChangedAfterPublicFreeze": true,
+    "publicProjectOutputChangedAfterFreeze": false,
+    "otherLayerOutputChangedByProjectAgent": false,
+    "frameworkWritePerformed": false,
+    "rawReferenceChanged": false,
+    "gitLifecycleChanged": false
+  },
+  "handoff": {
+    "disposition": "READY_FOR_DEVELOPER_GATE1_DECISION",
+    "nextOwner": "developer through orchestrator",
+    "nextAction": "Review the exact eight frozen hashes together with the independent QC cycle 2 PASS report and receipt, then explicitly approve or reject Gate 1. Only explicit approval permits the orchestrator to repin active-output context, complete this Project task, create the Stage 1 commit and open Stage 2.",
+    "nextUnopenedGate": "Gate 1",
+    "doNotInfer": "This PASS receipt does not itself approve Gate 1, complete the Project task, authorize a commit, open Stage 2, accept runtime or player-visible output, accept standalone web, authorize framework mutation or replace later Cocos Browser Preview QC."
+  }
+}

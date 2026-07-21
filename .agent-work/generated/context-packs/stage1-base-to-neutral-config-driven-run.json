@@ -2,70 +2,70 @@
   "schemaVersion": 1,
   "id": "stage1-base-to-neutral-config-driven-run",
   "ownerLayerId": "orchestrator",
-  "purpose": "Approved Base-to-neutral handoff for replacing the stale source-layout run contract with the exact ten-level config-driven boundary.",
+  "purpose": "Current completed Base-to-Neutral handoff for freezing shared catalog, immutable run and typed failure contracts against the corrected Gate 0 baseline; excludes all parked Neutral WIP and reverse Neutral-to-Base evidence.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 40000,
+  "maxTokens": 55000,
   "dependsOn": [
     "stage1-approved-gate0-base-handoff"
   ],
   "entries": [
     {
-      "path": "docs/project/GATE-0-APPROVAL-20260720.md",
-      "purpose": "Exact developer decision and closed Gate 1, Stage 2 and runtime boundaries.",
-      "required": true,
-      "sha256": "9987a2b1c4f66d0165d6ce788e7cb4ff68c2f1b328588ded2ced470f5c6c81b9",
-      "tokenEstimate": 1360
-    },
-    {
-      "path": "docs/project/STAGE-1-PLAN.md",
-      "purpose": "Mandatory owner order and neutral contract exit criteria.",
-      "required": true,
-      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
-      "tokenEstimate": 2076
-    },
-    {
       "path": "docs/base-layer/INPUT-OUTPUT.md",
-      "purpose": "Base-owned exact input, resolved identity, digest, dynamic accounting and terminal semantics.",
+      "purpose": "Current Base-owned immutable input intent, factual output, cancellation and pre-interaction typed failure boundary.",
       "required": true,
-      "sha256": "845e8687f4e6750c772949271a8ff80a05bb14251c4087e69c64915818aab853",
-      "tokenEstimate": 1280
+      "sha256": "0cbce2cde8bdeb74074e0fcc9dafdc5e817d2f3ca48d4fc9af393be060dfccaf",
+      "tokenEstimate": 1969
     },
     {
       "path": "docs/base-layer/LEVEL-CONFIG.md",
-      "purpose": "Exact lookup, packaged snapshot and forbidden fallback rules.",
+      "purpose": "Current exact lookup, packaged identity, integrity validation and forbidden-fallback contract without transferring geometry ownership to Neutral.",
       "required": true,
-      "sha256": "8b737a4519d9c233047d03755080717b32157f0771da290c820e8b15b47437f0",
-      "tokenEstimate": 1656
+      "sha256": "33a5a285c9ffed9201157da3b991535fe289d765257f99136b96fb0a17783235",
+      "tokenEstimate": 1689
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "purpose": "Current Base contract acceptance and negative/error scenarios that Neutral must preserve.",
+      "required": true,
+      "sha256": "9e0c837db2540bdd85e8ae16e8ecd3df4c5cc93bcdce585f61a47288f9151b44",
+      "tokenEstimate": 3255
     },
     {
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
-      "purpose": "Base-private repository identity and expected-versus-actual exact-byte digest contract.",
+      "purpose": "Current Base-private catalog repository and integrity boundary used only to align the shared Neutral surface.",
       "required": true,
-      "sha256": "8e5c6a9487f94717429c0c8a97d9e7cb20cf2ec0703ac515c94278518ce003d1",
-      "tokenEstimate": 5696
+      "sha256": "b3c9715ea4ecf210327ad4444622ffae4ae5112732805d8875f844ca1d90d5ba",
+      "tokenEstimate": 14168
     },
     {
       "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
-      "purpose": "Executable Base evidence for exact ten-level resolution, integrity drift and isolation.",
+      "purpose": "Executable evidence for the completed Base boundary, exact catalog identity and fail-closed behavior.",
       "required": true,
-      "sha256": "79aa4c093dac2932649b1d7c3d2d08cd42791b1177794853054e5c753dd9d06b",
-      "tokenEstimate": 6756
+      "sha256": "da01405037afc8a8331d6692a7c94d3a1bb5852ba4b73d4bd67723800dd0d93b",
+      "tokenEstimate": 7939
     },
     {
-      "path": ".agent-work/requests/stage1-config-driven-run-contract-20260720.json",
-      "purpose": "Cross-layer behavior, target paths and acceptance requested by the active Base task.",
+      "path": "docs/base-layer/REVIEW-GUIDE.md",
+      "purpose": "Current Base decisions, verification order, limitations and explicit downstream handoff.",
       "required": true,
-      "sha256": "872dbf58950c6db7414e2173603da32a6c8919a38a5aa1efd7f5aee1baffa833",
-      "tokenEstimate": 1183
+      "sha256": "bad315578e29c5b590c0ff4fb4a1a5b46e500511d3429b6d81b29f63d14a6dbd",
+      "tokenEstimate": 2607
     },
     {
-      "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json",
-      "purpose": "Audited Base handoff, verification, output hashes and deferred revalidation work.",
+      "path": ".agent-work/layers/base-layer/tasks/stage1-refreeze-base-contract-after-reference-rebase.json",
+      "purpose": "Completed current Base lifecycle and declared acceptance scope.",
       "required": true,
-      "sha256": "7605afffd0a2b17947f4dba33780c0447cf8b79c71c07f7c993c5498a8fdb407",
-      "tokenEstimate": 2058
+      "sha256": "634701b0d519056450ed83a45bd1d994f36c44f62ff99f897cefa11dd2d3bb43",
+      "tokenEstimate": 701
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+      "purpose": "Current Base output hashes, verification evidence, limitations and Neutral handoff authority.",
+      "required": true,
+      "sha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7",
+      "tokenEstimate": 4835
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.259Z"
+  "generatedAt": "2026-07-21T10:57:17.096Z"
 }

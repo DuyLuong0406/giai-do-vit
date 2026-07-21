@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 16000,
   "dependsOn": [],
-  "generatedAt": "2026-07-20T16:30:02.243Z",
+  "generatedAt": "2026-07-21T07:50:55.171Z",
   "entries": [
     {
       "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
@@ -62,8 +62,8 @@
       "path": "inputs/game-reference/manifest.yaml",
       "purpose": "Original source/playable package authority retained by the developer.",
       "required": true,
-      "sha256": "e4f276b8ef025f073f4f7dda6573dfa41768151301e19bb2f16d3b4f7d485831",
-      "tokenEstimate": 331
+      "sha256": "ecc31a6e58bd0f2462793855b8b9f0c8af98a0490d2705b573932efa2cf1e334",
+      "tokenEstimate": 344
     }
   ]
 }

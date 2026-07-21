@@ -5,7 +5,7 @@
   "purpose": "Base Layer mechanics, balancing, data, presentation, Lab and acceptance.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 24000,
+  "maxTokens": 30000,
   "dependsOn": [
     "project-core",
     "reference"
@@ -15,43 +15,43 @@
       "path": "docs/base-layer/GD.md",
       "purpose": "Player fantasy and gameplay flow.",
       "required": true,
-      "sha256": "c069ed81502c9c3a23674852ecfeeb51e0cf7d33f7f633e9e73ec934f411c163",
-      "tokenEstimate": 1760
+      "sha256": "be09c6cd2f48f56676eeb32fc04eed9fd70931be31246bbe3efb68593cce1e74",
+      "tokenEstimate": 1803
     },
     {
       "path": "docs/base-layer/MECHANICS.md",
       "purpose": "Approved mechanic contracts and provenance.",
       "required": true,
-      "sha256": "b919d6b53bb755a4303c6d846563d284989a85e3dab5d7b3a341207e9bac927e",
-      "tokenEstimate": 1711
+      "sha256": "e42ffa552345ec4c6c224428338cac54805231473541aae079eff9a0092d107c",
+      "tokenEstimate": 1847
     },
     {
       "path": "docs/base-layer/BALANCING.md",
       "purpose": "Approved tunable values and tables.",
       "required": true,
-      "sha256": "04928ae4dd48318d2cd89ec79b0ba63523216a939ac61e35a49b24c6ee2030e8",
-      "tokenEstimate": 1039
+      "sha256": "fdd3b238dd1225a319f137c8ea18ff40b62a51625e97e6c78180728910a485e0",
+      "tokenEstimate": 1069
     },
     {
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Immutable run input and factual output.",
       "required": true,
-      "sha256": "845e8687f4e6750c772949271a8ff80a05bb14251c4087e69c64915818aab853",
-      "tokenEstimate": 1280
+      "sha256": "0cbce2cde8bdeb74074e0fcc9dafdc5e817d2f3ca48d4fc9af393be060dfccaf",
+      "tokenEstimate": 1969
     },
     {
       "path": "docs/base-layer/DATA.md",
       "purpose": "Run-local state and configuration ownership.",
       "required": true,
-      "sha256": "e080b42227bafeeebdfc96b9b1fc42f4627b00a1a755a8686d0907668eb0ed60",
-      "tokenEstimate": 1538
+      "sha256": "69d8bd61a7f15f8786bf50e8f417f4b8b511b1b3207373a6a750d932a64705d6",
+      "tokenEstimate": 1690
     },
     {
       "path": "docs/base-layer/TECH.md",
       "purpose": "Runtime algorithm and adapter constraints.",
       "required": true,
-      "sha256": "f790afe9bebcffde6afafbc198243e5c188aac7f991e51cea8e76800dc4a123d",
-      "tokenEstimate": 1483
+      "sha256": "3bc9869ccf626ca7a9ebbe615d17fbf445ad4de4f31d28adf626ebe739237d3a",
+      "tokenEstimate": 1639
     },
     {
       "path": "docs/base-layer/UI-UX.md",
@@ -71,16 +71,16 @@
       "path": "docs/base-layer/LAB.md",
       "purpose": "Independent Lab scenarios and evidence surfaces.",
       "required": true,
-      "sha256": "faf7fdb4dfec0448972394f74493550f0251816a65b8c8ba4f6fa96c4eadf2d6",
-      "tokenEstimate": 1401
+      "sha256": "60f41a1bc6221d89d8aa092e182aaf1f073425377d62635d7e01622cca0dfec1",
+      "tokenEstimate": 1466
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Base Layer acceptance IDs.",
       "required": true,
-      "sha256": "00e3563c8837bce815ef98ec65ad0d1fd3153e4c7bd5a2daba65b282869a1493",
-      "tokenEstimate": 2973
+      "sha256": "9e0c837db2540bdd85e8ae16e8ecd3df4c5cc93bcdce585f61a47288f9151b44",
+      "tokenEstimate": 3255
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.219Z"
+  "generatedAt": "2026-07-21T10:57:16.684Z"
 }

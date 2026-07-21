@@ -15,8 +15,8 @@
       "path": ".agent-work/requests/stage1-finite-level-progression-contract-20260720.json",
       "purpose": "Routed Gearbox-to-progression observable contract request.",
       "required": true,
-      "sha256": "9c317742230f210534e44cbe85afad6bd683ab752bb23a2fa8429fafc885ec6b",
-      "tokenEstimate": 691
+      "sha256": "f91d95f6e5e52eea74b9c25c45a31b72cdc7516de63579132a0d43ce614f5630",
+      "tokenEstimate": 755
     },
     {
       "path": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
@@ -29,37 +29,37 @@
       "path": ".agent-work/layers/gearbox/tasks/stage1-replace-finite-catalog-gearbox-contract.json",
       "purpose": "Blocked finite Gearbox consumer task and acceptance surface.",
       "required": true,
-      "sha256": "5c3563d6a70493e7046d0e913ebebbcf2a14ac9f5e83e3c43b9a52860c2f2137",
-      "tokenEstimate": 360
+      "sha256": "eba8980ecc6b5702948cf0bb161e362bea043cec26ae2c999c5b7cbc6c894c5e",
+      "tokenEstimate": 634
     },
     {
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Current project-owned Stage 1 work order and closed later gates.",
       "required": true,
-      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
-      "tokenEstimate": 2076
+      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa",
+      "tokenEstimate": 1914
     },
     {
       "path": "assets/app/contracts/level-catalog.ts",
       "purpose": "Canonical exact ten-level availability authority.",
       "required": true,
-      "sha256": "43c782608a5b735c36e7c669a133a04364cf58d9180387dc4e219ef4e2912339",
-      "tokenEstimate": 3509
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "tokenEstimate": 6113
     },
     {
       "path": "docs/gearbox/PREPARATION.md",
       "purpose": "Finite selector and start-state consumer draft.",
       "required": true,
-      "sha256": "e1c1100ab6b2eedfca13fcf3dc982257386f118f15275fd8bffeccf7b5857e03",
-      "tokenEstimate": 1620
+      "sha256": "b76dd4b82fad3c8ca9563f4913ca4caf837d7e1dbb172225ad4f461d3f0abb1b",
+      "tokenEstimate": 940
     },
     {
       "path": "docs/gearbox/ACCEPTANCE.md",
       "purpose": "Exact progression behavior required by Gearbox acceptance traces.",
       "required": true,
-      "sha256": "deef78d07dfe1c4f9eb6889e9a18a86ed4019159852ea1f42e46e14a39c724c1",
-      "tokenEstimate": 2640
+      "sha256": "8c54b2177f8bb4466b6f35fbf1ca8006f0d52ad28332019af469083ad8051dc9",
+      "tokenEstimate": 1363
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.267Z"
+  "generatedAt": "2026-07-21T14:05:08.011Z"
 }

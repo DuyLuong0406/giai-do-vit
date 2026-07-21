@@ -32,6 +32,7 @@
     "docs/gearbox/ACCEPTANCE.md",
     "test/gearbox/stage1/finite-contract-traces.test.ts"
   ],
-  "status": "accepted",
-  "targetTaskId": "stage1-replace-finite-level-progression-contract"
+  "status": "rejected",
+  "targetTaskId": "stage1-replace-finite-level-progression-contract",
+  "rejectionReason": "Superseded by the corrected Project meta authority and the minimal finite Neutral resolver; the request freezes cursor, unlock, first-clear, replay, idempotency, save and migration policy that is not authorized for current Stage 1."
 }

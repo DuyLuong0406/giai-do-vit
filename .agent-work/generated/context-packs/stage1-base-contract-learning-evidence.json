@@ -5,7 +5,7 @@
   "purpose": "Audited Base contract evidence for the project-owned Stage 1 framework-learning checkpoint.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 25000,
+  "maxTokens": 40000,
   "dependsOn": [
     "project-core",
     "stage1-base-to-neutral-config-driven-run"
@@ -15,8 +15,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
       "required": true,
-      "sha256": "0cdc2d7743e533d0cc8f0b2a3159f292bc2ca3e2b6326fbbabbb8ef6b7ab7cb0",
-      "tokenEstimate": 10883
+      "sha256": "4cdd0427051e65c9a412d48866d25e1f1de66916f77b14eb2b6ca166f5f20ea1",
+      "tokenEstimate": 20168
     },
     {
       "path": ".agent-work/requests/stage1-base-contract-framework-learning-20260720.json",
@@ -36,16 +36,16 @@
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
       "purpose": "Concrete local Base error extension and digest integrity boundary.",
       "required": true,
-      "sha256": "8e5c6a9487f94717429c0c8a97d9e7cb20cf2ec0703ac515c94278518ce003d1",
-      "tokenEstimate": 5696
+      "sha256": "b3c9715ea4ecf210327ad4444622ffae4ae5112732805d8875f844ca1d90d5ba",
+      "tokenEstimate": 14168
     },
     {
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Owning explanation of the pinned framework error gap and local compatibility pattern.",
       "required": true,
-      "sha256": "845e8687f4e6750c772949271a8ff80a05bb14251c4087e69c64915818aab853",
-      "tokenEstimate": 1280
+      "sha256": "0cbce2cde8bdeb74074e0fcc9dafdc5e817d2f3ca48d4fc9af393be060dfccaf",
+      "tokenEstimate": 1969
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.252Z"
+  "generatedAt": "2026-07-21T14:05:07.559Z"
 }

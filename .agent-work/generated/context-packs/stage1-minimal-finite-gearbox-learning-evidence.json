@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-minimal-finite-gearbox-learning-evidence",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Current independently audited minimal finite Gearbox evidence for the mandatory project-owned Stage 1 framework-learning checkpoint.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 70000,
+  "dependsOn": [
+    "project-core",
+    "framework-learning"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "purpose": "Current project-owned learning ledger and existing checkpoint or entry IDs.",
+      "required": true,
+      "sha256": "4cdd0427051e65c9a412d48866d25e1f1de66916f77b14eb2b6ca166f5f20ea1",
+      "tokenEstimate": 20168
+    },
+    {
+      "path": ".agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json",
+      "purpose": "Accepted Gearbox-to-project learning request and explicit non-authorization boundary.",
+      "required": true,
+      "sha256": "994a1b356d3a6c361d8e9145b721b33588495709cea0956d5ca7f029c54dc111",
+      "tokenEstimate": 357
+    },
+    {
+      "path": ".agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json",
+      "purpose": "Current minimal Gearbox verification receipt and independent audit handoff.",
+      "required": true,
+      "sha256": "07a77c0d186a896f930605d9077d01fd4fc0f98631706f77f5556f33e9e8177c",
+      "tokenEstimate": 2338
+    },
+    {
+      "path": "docs/gearbox/ACCEPTANCE.md",
+      "purpose": "Current ten Gearbox acceptance scenarios and Review Guide.",
+      "required": true,
+      "sha256": "8c54b2177f8bb4466b6f35fbf1ca8006f0d52ad28332019af469083ad8051dc9",
+      "tokenEstimate": 1363
+    },
+    {
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "purpose": "Executable two-phase finite Gearbox evidence with zero downstream effects.",
+      "required": true,
+      "sha256": "664a4eea189b40e9cd7c6823ee41af762d45dcbf7b2101edfb61fc69020b9f13",
+      "tokenEstimate": 9768
+    }
+  ],
+  "generatedAt": "2026-07-21T14:05:08.778Z"
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-neutral-finite-progression-learning-evidence",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Current independently audited finite Neutral progression evidence for the mandatory project-owned Stage 1 framework-learning checkpoint.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 70000,
+  "dependsOn": [
+    "project-core",
+    "framework-learning"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "purpose": "Current project-owned learning ledger and existing checkpoint or entry IDs.",
+      "required": true,
+      "sha256": "4cdd0427051e65c9a412d48866d25e1f1de66916f77b14eb2b6ca166f5f20ea1",
+      "tokenEstimate": 20168
+    },
+    {
+      "path": ".agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json",
+      "purpose": "Accepted Neutral-to-project learning request and explicit non-authorization boundary.",
+      "required": true,
+      "sha256": "2c878e5c4c249ff82bcc7ef398e065ffd35423946d9b1976b5b655f37011f513",
+      "tokenEstimate": 358
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json",
+      "purpose": "Finite progression verification receipt including current independent PASS and learning handoff.",
+      "required": true,
+      "sha256": "18df3ef170e4e3b22a995d940f49360bb42cc1d322eddd677a7531292662c4b0",
+      "tokenEstimate": 3499
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "purpose": "Minimal finite catalog-backed Neutral progression contract.",
+      "required": true,
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+      "tokenEstimate": 2730
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "purpose": "Current shared contract decisions and Review Guide boundary.",
+      "required": true,
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc",
+      "tokenEstimate": 4720
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "purpose": "Executable evidence for all eighteen current Neutral acceptance IDs with no progression skips.",
+      "required": true,
+      "sha256": "aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d",
+      "tokenEstimate": 10597
+    }
+  ],
+  "generatedAt": "2026-07-21T14:05:08.952Z"
+}

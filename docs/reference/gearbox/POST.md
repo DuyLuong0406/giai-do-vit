@@ -1,6 +1,8 @@
 # Gearbox Post reference
 
-Status: compiled-static ownership model plus Chrome-observed first-clear, replay, failure and exit routes; Gate 0 approval is pending.
+Status: original compiled/static and Chrome-observed result compatibility plus
+the 2026-07-21 developer selector/progression boundary; no runtime
+implementation or player-visible PASS is authorized here.
 
 ## Input
 
@@ -11,6 +13,20 @@ Post consumes a factual Base Layer outcome only:
 - `cancelled`: the player confirms exit.
 
 Base Layer does not grant rewards or mutate progression.
+
+## Current project boundary from the selector evidence
+
+The new evidence records selector states before a run; it does not show a Post
+transition or prove a completed run. After the shared contracts are separately
+frozen, Post may submit a factual `passed` run to the typed progression command.
+A `failed` or `cancelled` run does not advance campaign progress. Post must use
+the command result for critical correctness; a notification cannot substitute
+for the progression commit.
+
+The selector's completed/replayable state is queried and presented by
+Preparation. Post does not own private progression facts, and Base receives
+none of them. The new stills do not prove storage durability or a persistence
+contract.
 
 ## Passed — first clear
 
@@ -37,6 +53,12 @@ Failure shows the lose presentation and audio. `C_FailedView.onTouchEnd` dispatc
 Confirming the exit modal ends the run and returns to selection. Cancelling the modal resumes the same run. Neither path mutates progression.
 
 ## Evidence gaps
+
+`USER-SELECTOR-STATE-001..003` show `X2` on locked, current/playable,
+and completed/replayable selector frames. In particular, the completed Level 1
+frame still shows the panel. The new images therefore establish no reward
+eligibility, currency, grant amount, wallet, transaction, save order,
+serialization, or migration behavior. They also establish no result route.
 
 Runtime reconciliation:
 

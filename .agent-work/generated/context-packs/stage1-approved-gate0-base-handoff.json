@@ -2,40 +2,40 @@
   "schemaVersion": 1,
   "id": "stage1-approved-gate0-base-handoff",
   "ownerLayerId": "orchestrator",
-  "purpose": "Compact approved replacement Gate 0 handoff for the Base owner starting current Stage 1 contract work.",
+  "purpose": "Compact corrected Gate 0 handoff for the Base owner starting current Stage 1 contract refreeze.",
   "state": "pinned",
   "immutableToWorkers": true,
   "maxTokens": 12000,
   "dependsOn": [],
   "entries": [
     {
-      "path": "docs/project/GATE-0-APPROVAL-20260720.md",
-      "purpose": "Exact developer approval, approved baseline commit and closed downstream gate boundaries.",
+      "path": "docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md",
+      "purpose": "Exact corrected Gate 0 approval, approved baseline commit and closed downstream gate boundaries.",
       "required": true,
-      "sha256": "9987a2b1c4f66d0165d6ce788e7cb4ff68c2f1b328588ded2ced470f5c6c81b9",
-      "tokenEstimate": 1360
+      "sha256": "601b81d788982be1b834a6e3edc6cd07b0672949d59589dc1588b92bbce0889e",
+      "tokenEstimate": 1191
     },
     {
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Active owner order and required Base/config contract exit evidence.",
       "required": true,
-      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
-      "tokenEstimate": 2076
+      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa",
+      "tokenEstimate": 1914
     },
     {
-      "path": ".agent-work/layers/project/receipts/stage1-activate-approved-replacement-gate0-20260720.json",
-      "purpose": "Lifecycle and verification receipt proving Gate 0 approval and Stage 1 activation.",
+      "path": ".agent-work/layers/project/receipts/stage1-record-corrected-gate0-approval-20260720.json",
+      "purpose": "Lifecycle and verification receipt proving corrected Gate 0 approval and ordered Stage 1 activation.",
       "required": true,
-      "sha256": "43c665890eceeeed3e65693477d7a7604125a0fc61129f53cdd8f0bd880ace1f",
-      "tokenEstimate": 2459
+      "sha256": "ab37f023f50c501c53e539095e5d10f4538c5a48660273a0f0fba12ff39ae4d6",
+      "tokenEstimate": 3102
     },
     {
-      "path": ".agent-work/layers/base-layer/receipts/stage0-normalize-config-driven-base-design-20260720.json",
-      "purpose": "Completed Base design/config decisions, validation evidence and known proof gaps entering Stage 1.",
+      "path": ".agent-work/layers/base-layer/receipts/stage0-rebase-source-aligned-base-design-20260720.json",
+      "purpose": "Current corrected Base design/config decisions, validation evidence and known proof gaps entering Stage 1.",
       "required": true,
-      "sha256": "57844cb28626050314894ab84d8960830891712efb12aea3f1710024e87828ed",
-      "tokenEstimate": 3859
+      "sha256": "9b62bd97c7e9f9f66d0c9fe5001ea7b7e3c5b90c1eda8ab4de967d63245c4c85",
+      "tokenEstimate": 1778
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.250Z"
+  "generatedAt": "2026-07-21T14:05:07.449Z"
 }

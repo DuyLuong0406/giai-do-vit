@@ -19,11 +19,16 @@ step must later copy complete validated definitions into project-owned runtime
 resources. Shipping code cannot read `docs`, `.agent-work`, `inputs`, target
 images or an external framework checkout.
 
+Corrected Gate 0 approves this chain as Stage 1 design authority, not as a
+runtime resource. The current Base-owned TypeScript boundary is
+[`assets/app/gameplay/contracts/level-catalog.ts`](../../assets/app/gameplay/contracts/level-catalog.ts);
+it does not import the parked Neutral definitions.
+
 ## Read-only configuration model
 
 | Object | Owned content | Validation boundary |
 | --- | --- | --- |
-| Catalog identity | schema/version/status, `runtimeApproved`, canonical digest | Candidate status and digest must match exact bytes under the declared canonicalization rule. |
+| Catalog identity | schema/version/status, `runtimeApproved`, canonical digest | Candidate facts and semantic payload must match under the declared canonicalization rule; source-layout hashes separately bind exact evidence bytes. |
 | Authority policy | exact lookup, fail-closed rules, forbidden construction sources, seed injection policy | No missing-entry substitute or output/image-derived repair. |
 | Source summary | 8 layouts, 104 plates, 393 holes, 131 triples | Must match immutable source census. |
 | Configured summary | 10 boards, 132 plates, 498 holes, 166 triples | Must equal the sum of the ten entries. |
@@ -59,7 +64,7 @@ An active run retains the identity it started with.
 | --- | --- | --- |
 | Lifecycle | loading, interactive, exit-confirmation, settling, passed, failed, cancelled, errored | Terminal winner and cleanup state. |
 | Identity | input, catalog version/digest, level ID/revision, source-layout hash | Cannot be caller-enriched after start. |
-| Random stream | seed, state, draw count, triple choices, swaps, reverse assignments and derived target-color queue | No clock, storage or portal input; box colors use no second random source. |
+| Random stream | seed, state, `tripleCount + holeCount` draws, one triple choice per triple, `holeCount` shuffle swaps including terminal `0 <-> 0`, reverse assignments and derived target-color queue | No clock, storage or portal input; box colors use no second random source, and no construction randomness follows the terminal no-op. |
 | Board | layers, plate transforms/bodies, holes, coverage contacts, screw presence/color | Scene nodes are projections. |
 | Target boxes | first three derived queue colors in serialized order, slots, reservations, commits and remaining replacement queue | Occupancy is never authored level data. |
 | Temporary tray | five slot reservations/commits and drain scan cursor | Never persisted as catalog content. |
@@ -74,8 +79,10 @@ An active run retains the identity it started with.
 3. Every entry includes its entire selected source layout exactly once.
 4. Source hash, identity, layers, plate count, hole count and triple count agree.
 5. Whole-board color generation creates complete triples for all holes and is
-   deterministic for a fixed seed; its assigned traversal emits one target
-   queue value on each color occurrence 1, 4, 7 and so on.
+   deterministic for a fixed seed; the shuffle consumes one draw/swap for each
+   hole including the final `index=0`, `swapIndex=0` no-op, and its assigned
+   traversal emits one target queue value on each color occurrence 1, 4, 7 and
+   so on.
 6. One accepted screw owns one exclusive destination reservation and commits or
    rolls back once.
 7. A box completes at exactly three committed screws; replacement and temporary

@@ -2,10 +2,10 @@
 
 ## Status
 
-This document specifies the future BaseLayerLab. No Lab, Cocos scene or
-playable slice is implemented by this Gate 0 correction. The future Lab must
-call the same production `BaseLayer.run` and exact catalog repository used by
-the game.
+This document specifies the future BaseLayerLab. The Stage 1 refreeze provides
+headless contract/determinism tests only; no Lab, Cocos scene or playable slice
+is implemented. The future Lab must call the same production `BaseLayer.run`
+and exact catalog repository used by the game.
 
 ## Editable request
 
@@ -60,8 +60,10 @@ passed into the repository or `run()`.
 
 ## Live state
 
-Show lifecycle, random draw count, board/layer/plate/hole identities, assigned
-colors, per-color occurrence counters, derived target queue, active box
+Show lifecycle, total random draw count (`tripleCount + holeCount`), shuffle
+swap count (`holeCount`), terminal `index=0`/`swapIndex=0` no-op,
+board/layer/plate/hole identities, assigned colors, per-color occurrence
+counters, derived target queue, active box
 colors/slots/reservations, five temporary slots, replacement/drain queues,
 coverage contacts, active transfers, progress counts, plate body state and
 terminal guard. Scene nodes are projections and cannot be edited to force a
@@ -73,7 +75,7 @@ domain result.
 | --- | --- | --- |
 | `BL-LAB-LOAD-ALL` | Resolve all ten indices and inspect complete source hash/count/profile/media closure. | `BL-CONFIG-001`, `BL-CONFIG-002`, `BL-LEVEL-001`, `BL-LEVEL-002` |
 | `BL-LAB-LOAD-ERROR` | Extra request field, missing index, wrong catalog digest, wrong source hash/count and unresolved media all fail before interaction. | `BL-CON-001`, `BL-CON-002`, `BL-CON-009` |
-| `BL-LAB-DETERMINISM` | Run every entry twice for each declared seed and compare draw/swap/assignment/target-queue/start digests. | `BL-CON-003` |
+| `BL-LAB-DETERMINISM` | Run every entry twice for each declared seed; compare draw/swap/assignment/target-queue/start digests; prove one shuffle draw/swap per hole, terminal `0 <-> 0`, and no assignment/queue change from that no-op. | `BL-CON-003` |
 | `BL-LAB-COVERED` | Tap a covered screw and inspect unchanged puzzle accounting plus rejection feedback. | `BL-CON-006` |
 | `BL-LAB-BOX-DRAIN` | Commit a target triple; verify shake `[4,-8,4]` over `[.05,.1,.05]` s ×3, departure y 0→500/.3 s, .1 s wait, replacement y 500→0/.1 s, .1 s activation and cues; consume the next queued color in serialized box order; drain a compatible temporary screw. | `BL-GD-001`, `BL-ELEMENT-001`, `BL-CON-006` |
 | `BL-LAB-PASS` | Settle the final required box and verify one factual pass with no Post-owned fields. | `BL-CON-004` |

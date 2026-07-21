@@ -1,14 +1,43 @@
 # Level progression user flow
 
-1. Launch reads progression and opens selection at the highest unlocked level.
-2. Left/right arrow handlers browse indices 0…50; initialization/progression is not clamped.
-3. Start is available only for unlocked selections; later selections show locked state.
-4. A first clear advances exactly one index and the result screen advertises `X2`.
-5. Continue returns to selection at the newly unlocked level.
-6. A replay clear returns without advancement or first-clear reward.
-7. Failure action and confirmed exit return to selection without advancement. Normal failure opens selection at `C_Game.curIndex`/highest unlocked, not a direct retry.
-8. Clearing index 50 persists index 51 and returns to a selector state that statically permits display level 52.
+## Developer-authoritative selector flow
 
-Runtime observes fresh-session selector level 1, locked level 2, browse bound level 51, in-session first-clear unlock of level 2, replay without the first-clear panel, and failure/exit returning without a visible advance. No storage was inspected or modified: reload persistence, malformed/negative/numeric-prefix parsing and initialized index 51/display level 52 remain static-only. There is no player-facing reset flow.
+1. Gearbox Preparation reads the approved progression capability and opens a
+   configured selector state.
+2. Left/right browsing changes the ephemeral selected configured level and
+   refreshes its level label, illustrated preview, and progression
+   presentation. Browsing alone does not mutate private progression facts.
+3. A locked selection shows `Chưa mở khóa` and a disabled `Thử thách`; pressing
+   the disabled action must not enter Base (`USER-SELECTOR-STATE-001`).
+4. A current/playable selection shows an enabled green `Thử thách`; after a
+   final availability check, Preparation may start Base
+   (`USER-SELECTOR-STATE-002`).
+5. A completed selection shows `Đã vượt ải` and an enabled green `Thử thách`;
+   after the same check, Preparation may start a replay run
+   (`USER-SELECTOR-STATE-003`).
+6. After shared contracts are frozen, Post may submit a factual passed run to
+   the progression command. Failed and cancelled runs do not advance progress.
+7. Only configured indices `0..9` participate. Browsing and progression never
+   synthesize an absent level.
 
-The portrait selector/result images labeled levels 3–5 are visual samples only. Because they contain no ordered actions or storage inspection, they cannot extend this user flow or prove unlock, continue, save, reward, or replay behavior.
+The images show selected labels, previews, and arrow surfaces. Level 1 shows
+only the right arrow at the sampled lower bound; Levels 6 and 7 show both. They
+do not prove click handling, exact browse bounds, animation, concurrency, or
+responsive behavior; those require actual Cocos Preview tests.
+
+Every new frame shows the `X2` panel, including locked and completed states.
+That is visible reference only and does not enter this flow as an economy,
+grant, save, or migration operation.
+
+The stills do not establish storage durability; persistence requirements,
+schema, slot/version, save order, recovery, and migration remain separately
+owned Project/implementation decisions.
+
+## Original-build compatibility flow
+
+The compiled build initializes from a scalar highest-unlocked index, lets
+arrows browse `0..50`, enables start only at or below that index, advances one
+index on first clear, and returns without advancement on replay/failure/exit.
+Its unclamped index-51 behavior and permissive parser remain source
+compatibility evidence only and do not override the finite project boundary or
+freeze project persistence.

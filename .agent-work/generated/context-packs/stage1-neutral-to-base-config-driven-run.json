@@ -5,7 +5,7 @@
   "purpose": "Audited Neutral-to-Base handoff for final Base revalidation against the exact ten-level catalog, frozen-start output context, canonical Base completion and five-key envelope.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 40000,
+  "maxTokens": 55000,
   "dependsOn": [
     "stage1-base-to-neutral-config-driven-run"
   ],
@@ -14,29 +14,29 @@
       "path": "assets/app/contracts/level-catalog.ts",
       "purpose": "Neutral canonical ten-level identity, availability and exact-byte digest proof consumed by Base.",
       "required": true,
-      "sha256": "43c782608a5b735c36e7c669a133a04364cf58d9180387dc4e219ef4e2912339",
-      "tokenEstimate": 3509
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "tokenEstimate": 6113
     },
     {
       "path": "assets/app/contracts/base-run.ts",
       "purpose": "Neutral RunInput, snapshot-bound output context, canonical completion, terminal invariants and envelope contract.",
       "required": true,
-      "sha256": "5df451355c7a404eb77e197779f2bcf69c56248f17e86712f6ccc73696aa08f6",
-      "tokenEstimate": 8693
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397",
+      "tokenEstimate": 7442
     },
     {
       "path": "docs/contracts/STAGE-1-CONTRACTS.md",
       "purpose": "Owning contract specification, lifecycle matrix, review guide and deferred downstream boundaries.",
       "required": true,
-      "sha256": "589775515565c9500f36f5951e260999721301de7eff61890755fdf8bd84b455",
-      "tokenEstimate": 4829
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc",
+      "tokenEstimate": 4720
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
       "purpose": "Executable Neutral acceptance and regression evidence, including rejection of the frozen-snapshot exploit.",
       "required": true,
-      "sha256": "f175cda6ea15612de8d391b82ef7b8b3ad925e6402ef53ed5fcd56df8445ea23",
-      "tokenEstimate": 10001
+      "sha256": "aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d",
+      "tokenEstimate": 10597
     },
     {
       "path": ".agent-work/requests/stage1-config-driven-run-contract-20260720.json",
@@ -53,5 +53,5 @@
       "tokenEstimate": 2746
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.290Z"
+  "generatedAt": "2026-07-21T12:11:46.241Z"
 }

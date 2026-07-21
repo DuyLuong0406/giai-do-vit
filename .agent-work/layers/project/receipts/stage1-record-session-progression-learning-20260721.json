@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-session-progression-learning-20260721-receipt",
+  "targetTaskId": "stage1-record-session-progression-learning",
+  "producedAt": "2026-07-21T16:40:42.699+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "enabling-only",
+  "acceptanceIds": [
+    "PRJ-FL-S1-SESSION-PROGRESSION-001"
+  ],
+  "acceptanceResult": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "result": "PASS"
+  },
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-FL-S1-SESSION-PROGRESSION-001",
+      "result": "PASS",
+      "evidence": "Exactly one non-final checkpoint stage1-session-progression-contract-20260721 reuses and extends FW-CAP-003 and FW-PROC-003. It records the exact typed session projection, serialized no-double-advance transition, explicit persistence/reward/UI deferrals, full native/tsx retention discovery 8/8 plus Neutral 18/18 and Base 11/11, and the accepted removal of the obsolete active finite-progression policy test. No entry, action, framework request or mutation authority was created."
+    }
+  ],
+  "authority": {
+    "activeTaskManifestPath": ".agent-work/layers/project/tasks/stage1-record-session-progression-learning.json",
+    "activeTaskManifestSha256": "9055cf39f34897758d0bbf4adc0463a98a59493e0093186b26d3c560c019d91c",
+    "acceptedLearningRequestPath": ".agent-work/requests/stage1-session-progression-framework-learning-20260721.json",
+    "acceptedLearningRequestSha256": "226942e428e0210044597dff7a2e60fa4410e438effa0be8e3aad5b34dea2641",
+    "projectDecisionPath": "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+    "projectDecisionSha256": "91dec6e7e4c40993125c4d9036443526fcb02abcd96ae5cc2e29f8135d702704",
+    "neutralContractPath": "assets/app/contracts/level-progression.ts",
+    "neutralContractSha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+    "neutralReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+    "neutralReceiptSha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6",
+    "acceptedFeatureRequestPath": ".agent-work/requests/stage1-session-level-progression-contract-20260721.json",
+    "acceptedFeatureRequestSha256": "41ae0feea71c6e49bfbe85506550840ee32e48ab292ea2e7eaefb1c645fef714",
+    "acceptedCorrectiveRequestPath": ".agent-work/requests/stage1-remove-stale-progression-policy-test-20260721.json",
+    "acceptedCorrectiveRequestSha256": "4252d3e9ce1321681da68fc10a5641945632886fa32278195b48a96737bb281c",
+    "retentionReceiptPath": ".agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json",
+    "retentionReceiptSha256": "ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d",
+    "retentionAcceptancePath": "docs/retention/level-progression/ACCEPTANCE.md",
+    "retentionAcceptanceSha256": "6a5a0dbcae2039d23503e69082a0e2c4b45e8948e6e5003445bab9c509387a50",
+    "sessionTestPath": "test/retention/level-progression/stage1/session-progression-contract.test.ts",
+    "sessionTestSha256": "872589b5686c234db769bd91dda6516e3322206e70e29a86c4c79a3de87e08f7"
+  },
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-record-session-progression-learning --json",
+    "contextPackCount": 9,
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "neutral-contracts",
+      "retention-level-progression",
+      "stage1-player-level-selector-evidence",
+      "stage1-selector-reference-handoff",
+      "stage1-selector-project-to-neutral",
+      "stage1-selector-session-progression-handoff",
+      "stage1-session-progression-learning-evidence"
+    ],
+    "readOrderEntries": 34,
+    "readEveryEntryCompletelyInOrderBeforeEditing": true,
+    "activeTaskManifestReadAfterHydration": true,
+    "acceptedLearningRequestRead": true,
+    "tokenEstimate": 85677,
+    "tokenBudget": 100000,
+    "readOrderPaths": [
+      "AGENTS.md",
+      "docs/project/SCOPE.md",
+      "docs/project/ARCHITECTURE.md",
+      "docs/project/ACCEPTANCE.md",
+      "docs/project/QUALITY-POLICY.md",
+      "docs/project/FRAMEWORK-BOUNDARY.md",
+      "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      ".agents/skills/develop-game-in-stages/references/project-framework-learning.md",
+      "assets/app/contracts/level-catalog.ts",
+      "assets/app/contracts/base-run.ts",
+      "assets/app/contracts/level-progression.ts",
+      "assets/app/contracts/first-clear-handoff.ts",
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      "docs/retention/level-progression/GD.md",
+      "docs/retention/level-progression/BALANCING.md",
+      "docs/retention/level-progression/DATA.md",
+      "docs/retention/level-progression/CONTRACT.md",
+      "docs/retention/level-progression/MOCKS.md",
+      "docs/retention/level-progression/ACCEPTANCE.md",
+      "docs/retention/level-progression/UI-UX.md",
+      "docs/retention/level-progression/ELEMENTS.md",
+      ".agent-work/failures/stage1-player-level-selector-evidence-20260721.md",
+      ".agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json",
+      "docs/reference/evidence/user-selector-progression-20260721/manifest.json",
+      "docs/reference/REVIEW-GUIDE.md",
+      ".agent-work/requests/stage1-player-selector-project-decision-20260721.json",
+      "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+      ".agent-work/layers/project/receipts/stage1-reconcile-selector-progression-authority-20260721.json",
+      ".agent-work/requests/stage1-player-selector-progression-neutral-contract-20260721.json",
+      ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+      ".agent-work/requests/stage1-session-level-progression-contract-20260721.json",
+      ".agent-work/requests/stage1-session-progression-framework-learning-20260721.json",
+      ".agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json",
+      "test/retention/level-progression/stage1/session-progression-contract.test.ts"
+    ],
+    "skillsApplied": [
+      ".agents/skills/develop-game-in-stages/SKILL.md"
+    ]
+  },
+  "auditedFeatureEvidence": {
+    "evidenceSource": "Exact-hash retention owner receipt; Project writer did not claim a new feature-test run.",
+    "retentionDiscovery": [
+      {
+        "runtime": "native-transform-types",
+        "discoveredFiles": 1,
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "runtime": "tsx",
+        "discoveredFiles": 1,
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "neutralRegression": {
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unchangedBaseRegression": {
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "postFixDiscoveredFiles": [
+      "test/retention/level-progression/stage1/session-progression-contract.test.ts"
+    ],
+    "obsoletePolicyArtifact": {
+      "path": "test/retention/level-progression/stage1/finite-progression-contract.test.ts",
+      "beforeDeletionBytes": 22056,
+      "beforeDeletionSha256": "2cddf32002e25b016912b8a40b287c1d77e7adbd2490450d163b3ad7c24a4351",
+      "existsAfterCorrection": false,
+      "removalAuthority": "accepted request stage1-remove-stale-progression-policy-test-20260721",
+      "finding": "The obsolete active test asserted deferred save/schema, command-ledger, persistence, migration and C_Screw policies and conflicted with the accepted session boundary."
+    }
+  },
+  "recordedLearning": {
+    "reusedEntryIds": [
+      "FW-CAP-003",
+      "FW-PROC-003"
+    ],
+    "typedProjection": "An explicit feature-owned in-progress/current or catalog-completed fixture projects exact configured locked, playable or completed states through the Neutral two-method capability.",
+    "serializedTransition": "One private command tail serializes state read, transition selection, receipt validation and commit; overlapping same-current-level passes yield one advanced or catalog-completed effect followed by replay, never double advance.",
+    "correlationBoundary": "runId is copied into the receipt for correlation only and authorizes no ledger, durable deduplication or idempotency policy.",
+    "explicitDeferrals": [
+      "production default initial state",
+      "persistence, reload durability, save coordination, slot, schema, version, order and recovery",
+      "legacy C_Screw interpretation or migration",
+      "command ledger, durable history, deduplication or idempotency beyond private session-state stability",
+      "reward eligibility, economy, wallet or X2 grant behavior",
+      "selector UI, Gearbox correction, Base runtime, Cocos scene, production Lab and player-visible QC"
+    ],
+    "auditPattern": "Run the complete owner discovery glob as well as the focused file; preserve exact evidence for an obsolete policy test, remove it from active discovery only through accepted owner routing, then re-run supported TypeScript paths and affected upstream regressions."
+  },
+  "learningCheckpoint": {
+    "id": "stage1-session-progression-contract-20260721",
+    "kind": "task",
+    "result": "PASS",
+    "entryIds": [
+      "FW-CAP-003",
+      "FW-PROC-003"
+    ],
+    "preTaskLedgerSha256": "32551c333fcd710c0b23e96c31577e9d3e09d545398f8867b6f619075ce10249",
+    "postTaskLedgerSha256": "290a73225d30230a29f9244e4c205baf1b05d10cd379395c3c64aa138e516396",
+    "checkpointCount": 20,
+    "entryCount": 11,
+    "actionCount": 0,
+    "pendingEntryCount": 11,
+    "checkpointIdOccurrences": 1,
+    "newEntryCreated": false,
+    "newActionCreated": false,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false,
+    "gate1Approved": false,
+    "stage2Opened": false,
+    "runtimeClaimed": false
+  },
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-session-progression-learning-20260721.json",
+    ".agent-work/layers/project/agent.json"
+  ],
+  "verification": [
+    {
+      "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-record-session-progression-learning --json",
+      "exitCode": 0,
+      "result": "PASS; nine context packs; 34 ordered entries; 85,677 estimated tokens within the 100,000-token task budget; every entry read fully in order before editing."
+    },
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-session-progression-contract-20260721",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=20; entries=11; actions=0; pendingEntries=11."
+    },
+    {
+      "command": "rg --files test/retention/level-progression/stage1 plus obsolete-path existence check",
+      "exitCode": 0,
+      "result": "PASS; exactly session-progression-contract.test.ts is discovered and finite-progression-contract.test.ts is absent."
+    },
+    {
+      "command": "PowerShell SHA-256 and checkpoint-ID audit",
+      "exitCode": 0,
+      "result": "PASS; all cited upstream hashes match; the new checkpoint ID occurs exactly once; ledger post-task SHA-256 is 290a73225d30230a29f9244e4c205baf1b05d10cd379395c3c64aa138e516396."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- docs/project/FRAMEWORK-IMPROVEMENTS.yaml plus PowerShell receipt trailing-whitespace audit",
+      "exitCode": 0,
+      "result": "PASS; ledger diff has no whitespace errors and the untracked receipt has zero trailing-whitespace lines."
+    }
+  ],
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "taskAuthoredOnlyProjectLedgerAndPrivateProjectReceipt": true,
+    "hydrationMetadataUpdatedByTool": ".agent-work/layers/project/agent.json",
+    "frameworkWritePerformed": false,
+    "foreignLayerWrite": false,
+    "gitLifecycleChanged": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "downstreamOwnerActivatedByWorker": false,
+    "gate1ClaimedByWorker": false,
+    "stage2OpenedByWorker": false
+  },
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Audit the exact ledger and receipt hashes, accept lifecycle only if satisfied, then route the next corrected owner without inferring Gate 1, Stage 2 or runtime authority.",
+    "doNotInfer": "No task completion, Git lifecycle, framework request/mutation, Gate 1 approval, Stage 2 opening, production retention implementation, persistence, reward, UI, runtime or player-visible PASS is granted by this receipt."
+  }
+}

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stage1-finite-progression-neutral-request",
   "ownerLayerId": "orchestrator",
-  "purpose": "Finite progression request, project defer decision and blocked consumer evidence for the Neutral contract owner.",
+  "purpose": "Current Project-authorized finite-domain request, completed Neutral run authority and historical drift evidence for revalidating the parked progression WIP without importing concrete retention policy.",
   "state": "pinned",
   "immutableToWorkers": true,
   "maxTokens": 24000,
@@ -12,68 +12,47 @@
   ],
   "entries": [
     {
-      "path": ".agent-work/requests/stage1-finite-progression-neutral-contract-20260720.json",
-      "purpose": "Routed progression-to-Neutral request and exact acceptance surface.",
+      "path": ".agent-work/requests/stage1-finite-progression-neutral-refreeze-20260721.json",
+      "purpose": "Current minimal Project-to-Neutral request: exact configured domain and terminal completion only, with concrete owner policy explicitly excluded.",
       "required": true,
-      "sha256": "a731e42de520dbe1749616d81029c3db4d59fc90d503cdcce03272df0e53f7f1",
-      "tokenEstimate": 644
-    },
-    {
-      "path": ".agent-work/layers/retention-level-progression/tasks/stage1-replace-finite-level-progression-contract.json",
-      "purpose": "Blocked progression owner task that will consume the canonical contract.",
-      "required": true,
-      "sha256": "24fe4cbdfb4b619483621649f40117239bb286e3b1c7d16f49603b7708316a90",
-      "tokenEstimate": 465
-    },
-    {
-      "path": "docs/retention/level-progression/CONTRACT.md",
-      "purpose": "Finite progression command, query, receipt and save semantics drafted by the owning feature.",
-      "required": true,
-      "sha256": "86f0ee6fa578434f8cef78fe3e9e0c366c4a489525f5dc9f69cd7897917ec3e0",
-      "tokenEstimate": 1435
-    },
-    {
-      "path": "docs/retention/level-progression/DATA.md",
-      "purpose": "Private cursor and version-one persistence semantics that must not leak into Neutral types.",
-      "required": true,
-      "sha256": "62208e1d1bf4fd946ef77393e9de925dc4f95146d61306d25cebd81dbe693849",
-      "tokenEstimate": 1363
-    },
-    {
-      "path": "docs/retention/level-progression/MOCKS.md",
-      "purpose": "Required finite and compatibility scenarios for public contract consumers.",
-      "required": true,
-      "sha256": "d2df965617bf495ccfa6aa8d23bffdd966096975a67c2f655be7d4bb1e1f0aaf",
-      "tokenEstimate": 1183
-    },
-    {
-      "path": "docs/retention/level-progression/ACCEPTANCE.md",
-      "purpose": "Feature-owned finite progression acceptance criteria.",
-      "required": true,
-      "sha256": "f572dd2dc1475d6570008c0fb01dd2d9a147018eb7b1f2f78ccf64a67af6fca2",
-      "tokenEstimate": 1464
-    },
-    {
-      "path": ".agent-work/requests/stage1-meta-feature-deferrals-20260720.json",
-      "purpose": "Completed project decision request proving deferred features remain outside the contract.",
-      "required": true,
-      "sha256": "afdb178f07abd22b6ff1e6097f99319b5dfa3b55829e119214f17abd9b79153c",
-      "tokenEstimate": 597
+      "sha256": "d3fa54ecb0b06d97012e946ec6f1795bb2a27676fa2a62400fb339968731a5ab",
+      "tokenEstimate": 527
     },
     {
       "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
-      "purpose": "Project authority for finite projection, safe compatibility and fail-closed deferrals.",
+      "purpose": "Current Project authority enabling only a minimal finite shared capability and deferring all concrete cursor, unlock, save and migration policy.",
       "required": true,
-      "sha256": "1e396902806b83e2f8766e17ada4f1b36faef18b11b6e5ce3a5f8a401910a10d",
-      "tokenEstimate": 1494
+      "sha256": "7eb84cc1c407531e9d4923abb9053ec8064a606a4b5ab15bc07133cdc158088c",
+      "tokenEstimate": 1730
     },
     {
-      "path": ".agent-work/layers/project/receipts/stage1-record-meta-feature-deferrals-20260720.json",
-      "purpose": "Audited project-owner receipt for the decisions consumed here.",
+      "path": ".agent-work/layers/project/receipts/stage1-reconcile-meta-after-reference-rebase-20260720.json",
+      "purpose": "Independent-PASS Project receipt, output hashes, acceptance mapping and sole enabled next action.",
       "required": true,
-      "sha256": "a6adaa8e4c005fb572623e92c0e04845b6a241ac749e7b52629eb4282bb9f164",
-      "tokenEstimate": 2664
+      "sha256": "dbb0a6c9da5b0fc1923ea398ec8ad0feab7a1f5de55ac18ade06dd54aedb3cf7",
+      "tokenEstimate": 3354
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "purpose": "Completed Neutral run/catalog parity, tests and explicit parked-progression boundary that must remain green.",
+      "required": true,
+      "sha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810",
+      "tokenEstimate": 3807
+    },
+    {
+      "path": ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
+      "purpose": "Historical finite-frontier and unsafe-policy drift to remove from the parked WIP.",
+      "required": true,
+      "sha256": "45a2b5cec3f8105beb197aec6ca02b6548350326ebf6eec7a7b8bcd2446e66c7",
+      "tokenEstimate": 1101
+    },
+    {
+      "path": ".agent-work/requests/stage1-finite-progression-neutral-contract-20260720.json",
+      "purpose": "Superseded historical request retained only to identify and remove its now-unapproved concrete cursor, unlock, save and migration semantics.",
+      "required": true,
+      "sha256": "ba532b2134791bb775abaf485f771893ae5dcf751ecddcf225af0e70beab3f6a",
+      "tokenEstimate": 728
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.271Z"
+  "generatedAt": "2026-07-21T14:05:08.126Z"
 }

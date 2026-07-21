@@ -1,45 +1,48 @@
-# Level progression - finite semantic elements
+# Level progression - semantic elements
 
 ## Ownership decision
 
-This feature owns semantic facts only. The current headless contract creates no
-concrete Cocos element. Any future selector/map/result element belongs to its
-approved presentation owner and must consume the neutral facts without reading
-private state.
+The feature owns semantic state and transition facts only. The Stage 1
+headless contract creates no concrete Cocos element. Gearbox owns every future
+selector element and maps it from the Neutral capability.
 
 ## Semantic inventory
 
-| Semantic element | Typed source | Allowed value | Owner |
+| Semantic element | Typed source | Exact value | Owner/consumer |
 | --- | --- | --- | --- |
-| Highest playable configured marker | `LevelProgressionView.highestPlayableUnlockedLevelIndex` | exact `0..9` | Progression fact; Gearbox consumer |
-| Campaign status | `LevelProgressionView.campaignStatus` | `in-progress` / `catalog-completed` | Progression fact; Gearbox consumer |
-| Locked configured entry | `getLevelState().kind` | `locked` | Progression fact; Gearbox Preparation |
-| Current first-clear entry | `getLevelState().kind` | `current-first-clear` | Progression fact; Gearbox Preparation |
-| Cleared replayable entry | `getLevelState().kind` | `cleared-replayable` | Progression fact; Gearbox Preparation |
-| Non-final first-clear receipt | `effect = advanced` | level `0..8`, next `1..9` | Progression command; Gearbox Post |
-| Final completion receipt | `effect = catalog-completed` | level `9`, no next index | Progression command; Gearbox Post |
-| Replay receipt | `effect = replay` | configured `0..9` | Progression command; Gearbox Post |
-| Required-save fact | command result `save` | exact logical slot | Progression contract; Gearbox/integration |
-| Deferred legacy diagnostic | `legacy-policy-deferred` | headless issue/cause only | Progression/integration Lab |
-| Raw cursor and ledger | private v1 state | never player-visible | Progression only |
+| Locked configured level | `getLevelState().kind` | `locked` | Progression fact; Gearbox Preparation consumer |
+| Current playable configured level | `getLevelState().kind` | `playable` | Progression fact; Gearbox Preparation consumer |
+| Completed replayable configured level | `getLevelState().kind` | `completed` | Progression fact; Gearbox Preparation consumer |
+| Non-final pass | command receipt | `effect = advanced`, index `0..8` | Progression command; future Gearbox Post consumer |
+| Final pass | command receipt | `effect = catalog-completed`, index `9` | Progression command; future Gearbox Post consumer |
+| Completed pass | command receipt | `effect = replay`, configured `0..9` | Progression command; future Gearbox Post consumer |
+| Correlation identity | state-independent receipt field | exact validated `runId` | Trace correlation only |
+| Private session state | feature-owned union | in-progress/current or catalog-completed | Retention feature only |
 
-## Explicitly absent elements
+All public state and receipt objects are detached, frozen and exact-shape.
+There is no public aggregate campaign view, cursor, frontier, newly playable
+index or mutable state reference.
 
-No map node, `PLAY` button, lock badge, hard badge, `Epic!`, emoji/rays, `+50`,
-coin/wallet, energy, shop/navigation, first-clear handoff or display-level-52
-element is authorized by this feature. Reference media for those families stays
-evidence-only until the project owner approves a feature/presentation contract.
+## Gearbox-owned future elements
 
-The raw `C_Screw` key and private cursor are data, not labels or selector IDs.
-Scalar `10/51` cannot appear as catalog-backed visual entries.
+These player-visible surfaces are explicitly outside this layer:
 
-## Future Lab/QC boundary
+- left/right browsing controls;
+- selected-level label and illustrated board preview;
+- locked/current/completed callout;
+- enabled/disabled Challenge button;
+- visible `X2` panel;
+- result panel, Continue action and navigation.
 
-A later feature Lab may show developer-only text for public view, a detached
-private snapshot, command receipt, save report and legacy diagnostic in an
-isolated Lab Profile. These inspectors are not production UI.
+They may consume semantic facts but may not read or mutate the private state.
 
-If visible progression is approved later, the presentation owner must map only
-the semantic inventory above, pass resource preflight, and obtain independent
-Chrome QC from Cocos Browser Preview. This retention module must still run with
-no presenter.
+## Explicitly absent feature elements
+
+No save indicator, slot/schema label, migration control, legacy `C_Screw`
+inspector, command ledger, reward, wallet, currency, energy, shop, map, badge,
+event/handoff, Base control, Gearbox phase, Cocos scene or production Lab is
+authorized by this feature contract.
+
+Indices `10`, `51` and every absent catalog value cannot become semantic or
+visual configured-level elements. Static selector images never supply runtime
+config or private state.

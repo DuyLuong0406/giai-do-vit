@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-final-gate1-candidate",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Freeze the final Stage 1 Gate 1 candidate for independent QC cycle 2",
+  "acceptanceIds": [
+    "PRJ-S1-FINAL-CANDIDATE-001",
+    "PRJ-S1-FINAL-OWNER-CHAIN-001",
+    "PRJ-S1-FINAL-TEST-EVIDENCE-001",
+    "PRJ-S1-FINAL-QC-BOUNDARY-001",
+    "PRJ-S2-FINAL-READINESS-BOUNDARY-001",
+    "PRJ-FL-FINAL-GATE1-CANDIDATE-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/GATE-1-CANDIDATE-20260721.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "quality-control",
+    "base-layer",
+    "neutral-contracts",
+    "retention-level-progression",
+    "gearbox",
+    "stage1-selector-gearbox-handoff",
+    "corrective-stage1-correct-selector-progression-flow",
+    "corrective-stage1-correct-base-shuffle-draw-source-parity"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-correct-base-shuffle-draw-source-parity",
+      "stage1-revalidate-neutral-run-after-base-shuffle-parity",
+      "stage1-prepare-gate1-candidate",
+      "stage1-revalidate-gearbox-after-base-shuffle-parity",
+      "stage1-refreeze-session-level-progression-from-selector-evidence",
+      "stage1-audit-headless-gate1-coherence"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/project/receipts/stage1-freeze-final-gate1-candidate-20260721.json",
+    "docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md",
+    ".agent-work/layers/quality-control/receipts/stage1-audit-headless-gate1-coherence-cycle2-20260721.json"
+  ]
+}

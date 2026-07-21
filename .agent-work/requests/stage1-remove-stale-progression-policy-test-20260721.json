@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-remove-stale-progression-policy-test-20260721",
+  "sourceLayerId": "project",
+  "targetLayerId": "retention-level-progression",
+  "originatingTaskId": "stage1-reconcile-selector-progression-authority",
+  "title": "Remove stale progression persistence policy test from active Stage 1 tree",
+  "requestedBehavior": "Delete the obsolete test artifact test/retention/level-progression/stage1/finite-progression-contract.test.ts. It belongs to the blocked pre-correction design and actively asserts unapproved save slot schema commandLedger persistence migration and C_Screw policies while failing against the accepted Neutral capability. Keep only the approved session-progression contract test in the active Stage 1 retention tree. Re-run every retention Stage 1 test by discovery plus Neutral and Base regressions and update the current private receipt so no historical policy is presented as active behavior.",
+  "requestedPaths": [
+    "test/retention/level-progression/stage1/finite-progression-contract.test.ts"
+  ],
+  "acceptanceCriteria": [
+    "The obsolete finite progression policy test is absent from the active test tree",
+    "Retention Stage 1 test discovery passes with only approved session behavior",
+    "No save schema commandLedger persistence migration C_Screw reward UI Gearbox or Base policy remains active",
+    "Current private receipt records the deletion and post-fix verification"
+  ],
+  "evidencePaths": [
+    ".agent-work/layers/retention-level-progression/tasks/stage1-replace-finite-level-progression-contract.json",
+    "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+    ".agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json"
+  ],
+  "status": "accepted",
+  "targetTaskId": "stage1-refreeze-session-level-progression-from-selector-evidence"
+}

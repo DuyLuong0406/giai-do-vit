@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-refrozen-neutral-run-learning-evidence",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Current independently audited Neutral shared run/catalog evidence for the mandatory project-owned Stage 1 framework-learning checkpoint.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 70000,
+  "dependsOn": [
+    "project-core",
+    "framework-learning",
+    "stage1-base-to-neutral-config-driven-run"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
+      "required": true,
+      "sha256": "4cdd0427051e65c9a412d48866d25e1f1de66916f77b14eb2b6ca166f5f20ea1",
+      "tokenEstimate": 20168
+    },
+    {
+      "path": ".agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json",
+      "purpose": "Evidence-backed Neutral-to-project learning request and explicit non-authorization boundary.",
+      "required": true,
+      "sha256": "0ee07b3f4b6b798df268e771922f3127645408f2ebfcfb5bd3c66c2edfcc65ed",
+      "tokenEstimate": 372
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "purpose": "Current Neutral verification, independent PASS, shared parity, WIP preservation and project-learning handoff.",
+      "required": true,
+      "sha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810",
+      "tokenEstimate": 3807
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "purpose": "Neutral direct Result run contract, exact immutable input, factual output and typed failure boundary.",
+      "required": true,
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397",
+      "tokenEstimate": 7442
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "purpose": "Neutral finite catalog identity surface frozen against the completed Base v2/revision-3 authority.",
+      "required": true,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "tokenEstimate": 6113
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "purpose": "Shared contract decisions, explicit parked progression boundary and downstream handoff.",
+      "required": true,
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc",
+      "tokenEstimate": 4720
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "purpose": "Executable Neutral parity, immutability, typed failure and adversarial regression evidence; parked progression tests remain skipped.",
+      "required": true,
+      "sha256": "aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d",
+      "tokenEstimate": 10597
+    }
+  ],
+  "generatedAt": "2026-07-21T14:05:09.087Z"
+}

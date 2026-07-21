@@ -29,7 +29,7 @@
     ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
     "docs/retention/level-progression/DATA.md",
     "docs/retention/level-progression/ACCEPTANCE.md",
-    "test/retention/level-progression/stage1/finite-progression-contract.test.ts",
+    ".agent-work/layers/retention-level-progression/tasks/stage1-replace-finite-level-progression-contract.json",
     ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
     "docs/gearbox/ACCEPTANCE.md"
   ],

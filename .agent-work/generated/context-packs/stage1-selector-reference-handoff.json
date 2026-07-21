@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-selector-reference-handoff",
+  "ownerLayerId": "project",
+  "purpose": "Verified Reference handoff for the corrective Stage 1 selector/progression decision.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 6500,
+  "dependsOn": [
+    "stage1-player-level-selector-evidence"
+  ],
+  "generatedAt": "2026-07-21T07:50:55.704Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json",
+      "purpose": "Reference acceptance, hashes, limits, and downstream routing.",
+      "required": true,
+      "sha256": "1accab90b82380ba58b0e229c074752cf045866795cd2c4c7874843580ca0cc3",
+      "tokenEstimate": 2654
+    },
+    {
+      "path": "docs/reference/evidence/user-selector-progression-20260721/manifest.json",
+      "purpose": "Machine-readable locked, playable, and completed-replayable state evidence.",
+      "required": true,
+      "sha256": "defa174a43a8206f0ebab1540600eb7726734ebbcf0c616bc82aa96632c33c24",
+      "tokenEstimate": 1255
+    },
+    {
+      "path": "docs/reference/REVIEW-GUIDE.md",
+      "purpose": "Reference decision order, limitations, and closed-gate statement.",
+      "required": true,
+      "sha256": "0aec3f49c89867920fb70a624e23358b9ab419b43b9bfc666ed2db23e073bc32",
+      "tokenEstimate": 1066
+    },
+    {
+      "path": ".agent-work/requests/stage1-player-selector-project-decision-20260721.json",
+      "purpose": "Accepted Reference-to-Project request and exact requested behavior.",
+      "required": true,
+      "sha256": "f70d5396282c1a988f2a045c808aebc66908a8db454a6ca6447988a5fc185197",
+      "tokenEstimate": 497
+    }
+  ]
+}

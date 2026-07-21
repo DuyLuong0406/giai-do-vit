@@ -1,30 +1,43 @@
-# Giai Do Vit - approved corrected Gate 0 architecture
+# Giai Do Vit - Gate 1 candidate architecture
 
 ## Status
 
 This is the source-aligned architecture approved for corrected Gate 0 at full
-commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`. Stage 1 is active only for
-ordered contract refreeze; Gate 1, Stage 2 and runtime implementation are
-closed. The document allocates ownership and semantic boundaries only. It does
-not freeze a TypeScript contract or make the catalog runtime-approved.
+commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`. Base, Neutral, the Project
+selector authority, session progression and Gearbox are current, and all Stage
+1 owner/control revalidations are complete. The final Project candidate is
+frozen as `AWAITING_FINAL_QC`. Gate 1 is not approved, and Stage 2/runtime
+remain closed. The Project product authority remains
+[`STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md`](STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md):
+it freezes selector ownership and session progression meaning. Completed
+headless contracts do not make the catalog runtime-approved.
 
-Historical Stage 1 code, tests, contracts and receipts remain audit evidence.
-They consumed the withdrawn supplement baseline and are parked pending stable-
-owner revalidation. They are not current implementation or contract evidence.
+Historical Stage 1 code, tests, contracts and receipts that consumed withdrawn
+or superseded authority remain audit evidence only. Current corrective receipts
+replace their owned scopes without rewriting history. The superseded
+[`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md)
+remains byte-identical history, not current authority.
 
 ## Candidate composition
 
 ```text
 approved Gate 0 catalog design baseline
-  -> Preparation resolves exact levelIndex and injects randomSeed
-  -> immutable Base run input
-  -> independently runnable source-aligned Base puzzle
-  -> factual completed-run output
-  -> Gearbox Post result/persistence/progression commands
+  -> completed Base catalog/run contract
+  -> completed Neutral shared run/catalog contract
+  -> completed selector Reference evidence
+  -> completed Project selector/session-progression decision
+  -> completed Neutral state-query/pass-command contract
+  -> completed independent session progression contract model
+  -> completed Neutral revalidation against Base shuffle parity
+  -> completed Project selector-authority control-plane revalidation
+  -> completed Gearbox revalidation against corrected dependencies
+  -> current final Project candidate freeze (AWAITING_FINAL_QC)
+  -> required independent final QC PASS at the cycle-2 report path
+  -> explicit developer Gate 1 decision
 ```
 
-Today only the approved design baseline exists; no current runtime contract or
-implementation follows by inference. Its catalog identity is:
+The current contract evidence is headless only; no runtime implementation
+follows by inference. Its shared catalog identity is:
 
 - `configVersion = 2.0.0-gate0-candidate-source-aligned`;
 - canonical digest
@@ -32,10 +45,10 @@ implementation follows by inference. Its catalog identity is:
 - `status = candidate-awaiting-gate0-approval`;
 - `runtimeApproved = false`.
 
-The future composition root may register and inject capabilities only after
-their Stage 1 owners freeze them. It resolves dependencies once, injects them
-into owners and seals the registry before gameplay. No feature may use the
-registry as a global service locator.
+The later Stage 2 composition root may register and inject these frozen
+capabilities only after Gate 1 approval. It resolves dependencies once, injects
+the progression query/command into Gearbox and seals the registry before
+gameplay. No feature may use the registry as a global service locator.
 
 ## Catalog and run boundary
 
@@ -44,11 +57,9 @@ The candidate catalog owns ten explicit complete-board records for indices
 Configured totals are 132 plates, 498 holes and 166 triples. The eight unique
 source layouts total 104 plates, 393 holes and 131 triples.
 
-Candidate design intent for a future immutable run input is the pair
-`{ levelIndex, randomSeed }`. This is not yet an approved TypeScript type.
-Preparation will resolve the exact entry and pass a seed; Base will not select a
-level from mutable progression state, screenshots, scene contents or a prior
-run.
+The current immutable run input is exactly `{ levelIndex, randomSeed }`.
+Catalog lookup resolves the exact entry; Base cannot select a level from mutable
+progression state, screenshots, scene contents or a prior run.
 
 Catalog resolution is fail-closed before player interaction:
 
@@ -58,7 +69,7 @@ Catalog resolution is fail-closed before player interaction:
 - no screenshot, OCR or captured-scene construction;
 - no previous `RunOutput` or documentation/runtime file fallback;
 - integrity, schema and referenced-layout mismatch return a typed failure in
-  the future frozen contract rather than a partial board.
+  the current typed contract rather than a partial board.
 
 Runtime config and media paths are intentionally null in Gate 0. Production
 resources may be named only after an approved import and resource preflight.
@@ -86,46 +97,77 @@ win/lose result cues, save data, navigation, ads or analytics. The provisional
 duration values are measurement hypotheses and cannot create a runtime timer or
 terminal condition.
 
-## Gearbox ownership
+## Gearbox boundary
 
-The future Gearbox remains exactly two phases.
+Gearbox contains exactly two phases: Preparation and Post. The current
+corrected headless contract consumes the current Neutral and session-progression
+boundaries. The prior minimal zero-downstream-effect contract is superseded
+history and supplies no current authority.
 
 ### Preparation
 
-Preparation will query approved progression/catalog capabilities, validate
-entry conditions, build immutable run input, optionally present entry UI and
-start Base. It may generate a production random seed outside Base and inject it.
-No current Preparation contract is frozen.
+Preparation owns the selector presentation and coordination:
+
+- browse only configured catalog entries;
+- present the selected-level label and illustrated preview;
+- query the progression capability and present exactly `locked`, `playable` or
+  `completed-replayable`;
+- disable Challenge for `locked` and enable it for the other two states;
+- present `X2` visually without reward semantics; and
+- perform a final state query on Challenge before creating the exact immutable
+  Base input and calling Base.
+
+Only a successful final query for the same configured index in `playable` or
+`completed-replayable` permits Base. Locked, absent, malformed and failed
+results cause zero Base calls.
 
 ### Post
 
-Post will interpret factual Base output, invoke typed owner commands, save
-committed state and optionally show results. First-clear `X2`, win/lose result
-presentation and cues, navigation and progression effects belong here or in an
-injected retention owner. They cannot be added to Base output as UI or reward
-instructions.
+Post independently validates the canonical Base completion. Post alone may
+invoke the typed progression command, and only for factual `passed` output for
+the exact started configured level. Failure, cancellation, Base error, malformed
+output and mismatched/forged completion never invoke the command and never
+advance progression. Post does not mutate feature state directly.
 
 Critical operations use command results. `EventHub` is for post-commit,
 non-critical notifications only and is never awaited to make a command correct.
 
-## Neutral contracts and retention
+## Neutral contracts and session progression
 
-Neutral contracts are owned outside Base, Gearbox and concrete features. Any
-future shared input/output, capability or event identity must use typed exported
-tokens; raw strings are reserved for serialized/config IDs and wrapped by
-factories or constants.
+Neutral contracts are owned outside Base, Gearbox and concrete features. The
+current corrected Neutral contract exposes typed tokens/interfaces for:
 
-The only progression work in the active refreeze sequence is a finite catalog-
-backed level-progression contract after current Base, Neutral and Gearbox
-receipts exist. Its historical Stage 1 WIP is parked and needs owner
-revalidation against the corrected ten-board baseline. No
-public index beyond the approved catalog may be invented. Private persistence,
-migration policy and campaign-completion semantics must be re-frozen by that
-feature's stable owner.
+- a side-effect-free query that classifies one exact configured index as
+  `locked | playable | completed-replayable`; and
+- a command used only by Post to submit a canonical passed configured level and
+  return the session transition result.
 
-Economy, energy, shop, badge, map, reward wallet, ads, analytics and other meta
-features are not part of this candidate. Portrait result/selector pixels do not
-create their state or contracts.
+The Neutral layer owns no private campaign state and no persistence. It must
+retain catalog-backed exact availability, reject absent indices without modulo,
+clamp, projection or fallback, and encode final `catalog-completed` without an
+index `10`.
+
+The independent retention contract model owns the private session
+classification for all configured indices. Its frozen transition semantics are:
+
+- current playable pass at `0..8` completes that level and makes exactly the
+  next configured index playable;
+- current playable pass at `9` completes the catalog and makes every configured
+  level replayable;
+- completed replay does not advance; and
+- rejected, locked, failed, cancelled or invalid paths do not advance.
+
+The feature contract runs and is tested without a concrete Base. Gearbox calls
+it only through injected typed capabilities. No production default initial state,
+durability, slot/schema/order, migration/legacy `C_Screw` rule, command ledger
+or durable idempotency is approved. Stability beyond a replay-safe private
+session state remains deferred.
+
+Economy, energy, shop, badge, map, reward wallet, result routing, ads,
+analytics and other meta features are not part of this candidate. `X2` is a
+visible selector fact only; no grant behavior follows. Withdrawn supplement
+claims and portrait pixels do not create future obligations, state or
+contracts.
 
 ## Presentation and platform boundary
 
@@ -138,15 +180,21 @@ Current QC sources remain external comparison evidence:
 - `REF-RT-001..011` bounded visual/game-feel targets;
 - `REF-RT-012` console-only evidence;
 - `USER-PORTRAIT-001..011` bounded visible composition with partial Levels 3-5
-  coverage and no Level 5 gameplay frame.
+  coverage and no Level 5 gameplay frame; and
+- `USER-SELECTOR-STATE-001..003` bounded locked/playable/completed selector
+  states for Levels 7, 6 and 1.
 
-They never enter production config or ship as flattened UI. Platform, storage,
-audio and other vendors must later sit behind stable game-kit service contracts;
-vendor calls cannot leak into Base or feature domains.
+They never enter production config or ship as flattened UI. The selector stills
+do not prove browsing wrap/clamp, hitboxes, timing, animation, audio, responsive
+rules, rewards or persistence. Platform, storage, audio and other vendors must
+later sit behind stable game-kit service contracts; vendor calls cannot leak
+into Base or feature domains.
 
 Production resource preflight is `BLOCKED_NOT_STARTED`. No scenes, prefabs,
 fonts, production sprites, audio mappings or import settings are approved, and
-no machine quality check exists.
+no player-visible machine quality check exists. Read-only Stage 2 audits report
+no important missing Base art/geometry, but those reports are planning input,
+not imported resources or runtime acceptance.
 
 ## Repository and control-plane isolation
 
@@ -166,16 +214,26 @@ no machine quality check exists.
 
 ## Stage boundary and next architecture action
 
-No Stage 1 contract in the worktree is current. The corrected Gate 0 approval
-activates only this orchestrator-routed stable-owner order:
+Base, revalidated Neutral, the revalidated Project selector authority, session
+progression and revalidated Gearbox form the complete current Stage 1 owner
+chain. Both supported TypeScript paths pass Base `11/11`, Neutral `18/18`,
+session `8/8` and Gearbox `10/10`. QC cycle 1 independently passed semantics
+but returned control-plane `FIX_REQUIRED`; all three findings now have later
+current owner resolutions, while the historical cycle-1 disposition remains
+unchanged.
 
-1. refreeze Base contract from the approved candidate;
-2. refreeze the Neutral run contract against Base;
-3. freeze Gearbox Preparation/Post against those authorities;
-4. revalidate finite level progression against the approved catalog;
-5. run independent cross-owner coherence review before presenting Gate 1.
+The current six-task direct authority chain is completed and each manifest has
+`needsRevalidation=false`: Base corrective, Neutral revalidation, prior Project
+control-plane revalidation, Gearbox revalidation, session progression and QC
+cycle 1. Cycle 1 remains historical `FIX_REQUIRED`; its three findings are
+resolved by later owner receipts, not by rewriting that report. Older
+completed tasks whose flags remain historical/superseded are outside this
+current chain.
 
-The parked Stage 1 files are not current inputs unless their stable owner
-explicitly reconciles or replaces them in its own task. Gate 1 stays closed
-until the chain and independent review pass; Stage 2 runtime work remains
-closed until a later explicit Gate 1 approval.
+The next architecture action is independent final QC of the exact frozen
+Project snapshot. Its only planned authoritative result path is
+`docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md`. Gate 1 remains
+closed and becomes ready for an explicit developer decision only if that report
+is `PASS`. A later approval would open Stage 2 planning only; it would not make
+the catalog runtime-approved or grant visible PASS. Runtime, resource import
+and player-visible work remain closed.

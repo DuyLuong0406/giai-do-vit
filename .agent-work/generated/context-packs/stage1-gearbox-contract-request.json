@@ -24,22 +24,22 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Gate 1 decisions and ordered delivery plan.",
       "required": true,
-      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
-      "tokenEstimate": 2076
+      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa",
+      "tokenEstimate": 1914
     },
     {
       "path": "docs/reference/gearbox/PREPARATION.md",
       "purpose": "Reference selector, queries, seed and Base-start behavior.",
       "required": true,
-      "sha256": "96d3f42b1f2fe9711f7d9764c72a826ebf79090a60a0d6383d30b2e331f4bf04",
-      "tokenEstimate": 832
+      "sha256": "433854a87e4c30779523bc10d6157d20a89a89339e5881542cec2984420663b2",
+      "tokenEstimate": 914
     },
     {
       "path": "docs/reference/gearbox/POST.md",
       "purpose": "Reference pass, fail, replay and first-clear result behavior.",
       "required": true,
-      "sha256": "344f9c3ae368fbcf8da7053fc5e765746f566fda0626842b80a85baf691e2295",
-      "tokenEstimate": 752
+      "sha256": "42ed83d87cc06f819322e3d8258a84581d99b663cca6722d3ec439b7b8c368a4",
+      "tokenEstimate": 1041
     },
     {
       "path": "docs/reference/product/GAME-FLOW.md",
@@ -52,16 +52,16 @@
       "path": "docs/reference/UI-FLOW.md",
       "purpose": "Selector, modal and result transition evidence.",
       "required": true,
-      "sha256": "10c932994089f2972d5bee8dce92cdd889ea95892b6d3ed1b43a4b6a6955d687",
-      "tokenEstimate": 436
+      "sha256": "a9403aedba3bcd7af24a4ccc161b666fb773d875256d8730394bee0efb883bfc",
+      "tokenEstimate": 830
     },
     {
       "path": "docs/reference/retention/level-progression/BEHAVIOR.md",
       "purpose": "Progression query/command facts Gearbox coordinates without owning.",
       "required": true,
-      "sha256": "a8d9e1798325fe2098b2dffe41c0d3da0b647ca4b8f34356065facb13b94872b",
-      "tokenEstimate": 720
+      "sha256": "022133046e54fcb4cba5e390ccbb56c229de1904792ce6958a47c1f9ff985e6d",
+      "tokenEstimate": 919
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.282Z"
+  "generatedAt": "2026-07-21T14:05:08.481Z"
 }

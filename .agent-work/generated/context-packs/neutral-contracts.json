@@ -5,7 +5,7 @@
   "purpose": "Pinned project architecture plus the canonical Gate 1 run, progression and optional handoff contract surface for downstream layer owners.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 28000,
+  "maxTokens": 45000,
   "dependsOn": [
     "project-core"
   ],
@@ -14,29 +14,29 @@
       "path": "docs/project/ARCHITECTURE.md",
       "purpose": "Project-owned neutral contract and composition boundaries proposed for Gate 1 approval.",
       "required": true,
-      "sha256": "9f56a9ed472a19e70f8de847ee6c6fc3c20d42ba7629ae75176b6ca96eff5a74",
-      "tokenEstimate": 2031
+      "sha256": "3e3b9ee42c7075962ca6767213d52973e8dd01e814b6ba261077c41b0f517df7",
+      "tokenEstimate": 2896
     },
     {
       "path": "assets/app/contracts/level-catalog.ts",
       "purpose": "Canonical ten-level identity, availability and exact-byte digest proof contract.",
       "required": true,
-      "sha256": "43c782608a5b735c36e7c669a133a04364cf58d9180387dc4e219ef4e2912339",
-      "tokenEstimate": 3509
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "tokenEstimate": 6113
     },
     {
       "path": "assets/app/contracts/base-run.ts",
       "purpose": "Canonical typed Base run, error, seed, output and envelope contract.",
       "required": true,
-      "sha256": "5df451355c7a404eb77e197779f2bcf69c56248f17e86712f6ccc73696aa08f6",
-      "tokenEstimate": 8693
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397",
+      "tokenEstimate": 7442
     },
     {
       "path": "assets/app/contracts/level-progression.ts",
-      "purpose": "Canonical typed progression query, idempotent command, receipt and save contract.",
+      "purpose": "Canonical typed per-level state query and passed-level command with no private persistence policy.",
       "required": true,
-      "sha256": "b03e4cc0537a84a685998d9838575a55c3809b01c282b4fe2e7842c81b5dc61b",
-      "tokenEstimate": 984
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+      "tokenEstimate": 2730
     },
     {
       "path": "assets/app/contracts/first-clear-handoff.ts",
@@ -49,9 +49,9 @@
       "path": "docs/contracts/STAGE-1-CONTRACTS.md",
       "purpose": "Normative Gate 1 ownership, lifecycle, invariant and acceptance mapping.",
       "required": true,
-      "sha256": "589775515565c9500f36f5951e260999721301de7eff61890755fdf8bd84b455",
-      "tokenEstimate": 4829
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc",
+      "tokenEstimate": 4720
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.231Z"
+  "generatedAt": "2026-07-21T14:05:07.117Z"
 }

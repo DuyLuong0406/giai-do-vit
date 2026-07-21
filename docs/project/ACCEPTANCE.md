@@ -5,23 +5,64 @@
 | Boundary | State | Meaning |
 | --- | --- | --- |
 | Corrected Gate 0 | **APPROVED** | Exact developer sentence approves full commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`. |
-| Stage 1 | **ACTIVE - ORDERED CONTRACT REFREEZE ONLY** | Base -> Neutral -> Gearbox -> finite progression; historical WIP is not current evidence. |
-| Gate 1 | **CLOSED** | Requires current owner contracts, focused tests, independent coherence review and later explicit approval. |
+| Stage 1 | **FINAL CANDIDATE FROZEN - AWAITING FINAL QC** | All Stage 1 owner/control revalidations are complete; the stable Project snapshot is `AWAITING_FINAL_QC`. |
+| Gate 1 | **NOT APPROVED - CONDITIONALLY DECISION-READY ONLY AFTER FINAL QC PASS** | Requires independent PASS at `docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md`, then an explicit developer decision. |
 | Stage 2 | **CLOSED** | No runtime work is authorized. |
 | Runtime/gameplay implementation | **CLOSED** | Catalog reports `runtimeApproved=false`; Gate 0 approval does not override it. |
 
-Project-level PASS below means the headless document/evidence condition was
-met. Only the named approval record establishes corrected Gate 0 approval. No
-PASS here means a current Stage 1 contract freeze, resource preflight, legal-
-play proof, runtime authority or player-visible QC PASS.
+Project-level PASS below means the named headless document/evidence condition
+was met. Only the named approval record establishes corrected Gate 0 approval.
+Only separately identified owner receipts establish headless acceptance. The
+current Gearbox revalidation receipt establishes owner/control acceptance for
+its unchanged headless outputs; it does not establish final QC or Gate 1
+approval. Project reconciliation does not
+turn them into a production feature, resource preflight, runtime authority or
+player-visible QC PASS.
 
 ## Corrected approval and activation acceptance
 
 | ID | Result | Acceptance oracle |
 | --- | --- | --- |
 | `PRJ-G0-CORRECTED-APPROVAL-001` | **PASS** | [`GATE-0-CORRECTED-APPROVAL-20260720.md`](GATE-0-CORRECTED-APPROVAL-20260720.md) preserves the exact developer sentence, actual local persistence time and full approved baseline commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`. |
-| `PRJ-S1-CORRECTED-ACTIVATION-001` | **PASS** | Stage 1 is active only for Base -> Neutral -> Gearbox -> finite progression refreeze; Gate 1, Stage 2, runtime/player-visible work and parked WIP remain closed or non-current as applicable. |
+| `PRJ-S1-CORRECTED-ACTIVATION-001` | **PASS** | Corrected Gate 0 opened only ordered headless Stage 1. The newer selector correction now requires Reference -> Project -> Neutral -> session progression -> Gearbox -> audit/Base regression -> learning; Gate 1, Stage 2 and runtime/player-visible work remain closed. |
 | `PRJ-FL-G0-CORRECTED-APPROVAL-001` | **PASS** | Non-final checkpoint `gate-0-corrected-approved-20260720` records a decision-only transition, reuses existing learning, creates no new entry/request and authorizes no framework mutation. |
+
+## Current selector and session-progression acceptance
+
+Current authority:
+[`STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md`](STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md).
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-S1-SELECTOR-OWNERSHIP-001` | **PASS** | Gearbox Preparation owns configured-level browsing, selected label, board preview, state-dependent Challenge presentation and the final same-index query immediately before Base; locked/absent/malformed/failed results cause zero Base calls. |
+| `PRJ-S1-PROGRESSION-OWNERSHIP-001` | **PASS** | The independent retention feature alone owns and mutates private session states `locked | playable | completed-replayable`; Neutral owns only typed query/command contracts and Gearbox never writes feature state directly. |
+| `PRJ-S1-BASE-INDEPENDENCE-001` | **PASS** | Base remains unchanged and independently runnable with exact immutable `{ levelIndex, randomSeed }` input and factual output/errors; it owns no selector, lock, completion, replay or progression state. |
+| `PRJ-S1-POST-PASS-ONLY-001` | **PASS** | Gearbox Post alone submits the typed progression command, only after validating canonical factual `passed` output for the exact started configured level; failure, cancel, Base error and invalid/mismatched output submit nothing and never advance. |
+| `PRJ-S1-COMPLETED-REPLAYABLE-001` | **PASS** | Current playable pass at `0..8` advances exactly the next configured index; current playable pass at `9` yields `catalog-completed` with all configured levels replayable and no index `10`; completed replay never advances. |
+| `PRJ-S1-X2-VISIBLE-DEFER-001` | **PASS** | `X2` is authorized only as visible selector presentation. Reward/economy behavior, persistence/durability, default initial state, slot/schema/order, `C_Screw` migration, command ledger, runtime details and QC tolerances remain unapproved. |
+| `PRJ-S1-SELECTOR-CORRECTIVE-ORDER-001` | **PASS** | Mandatory order is Reference complete -> Project decision -> Neutral contract -> independent session progression feature -> Gearbox -> cross-owner audit plus unchanged Base regression -> learning checkpoint -> Gate 1 candidate; later gates remain closed. |
+| `PRJ-FL-S1-SELECTOR-PROGRESSION-001` | **PASS** | Non-final checkpoint `stage1-selector-progression-authority-20260721` extends existing finite-catalog and corrective-revalidation learning, creates no framework request and authorizes no framework mutation. |
+
+These eight results remain the enabling Project decision. The later corrected
+Neutral, session-progression and Gearbox owners have now supplied their own
+separate receipts; historical finite-resolver and minimal Gearbox outputs stay
+superseded audit evidence.
+
+## Superseded corrective Stage 1 meta acceptance
+
+[`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md)
+and the following results are byte-preserved historical evidence. The current
+selector/session decision supersedes their authority.
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-S1-META-DECISION-001` | **PASS / HISTORICAL SUPERSEDED** | The prior decision stopped at a later finite catalog capability and intentionally froze no concrete progression state; the newer developer selector evidence replaces that boundary. |
+| `PRJ-S1-META-DEFER-001` | **PASS / HISTORICAL SUPERSEDED** | Its broad deferral remains history; current authority now admits selector presentation and session progression while continuing the explicit economy/persistence exclusions. |
+| `PRJ-S1-NEGATIVE-LEGACY-DEFER-001` | **PASS / HISTORICAL COMPATIBLE** | Legacy parsing/migration still remains unapproved, but current authority comes from the selector/session decision. |
+| `PRJ-FL-S1-META-001` | **PASS / HISTORICAL** | The earlier checkpoint remains immutable learning history and grants no current authority or framework mutation. |
+
+These four historical results are excluded from the current task acceptance
+tally.
 
 ## Corrected Gate 0 acceptance
 
@@ -32,7 +73,7 @@ play proof, runtime authority or player-visible QC PASS.
 | `PRJ-G0-LEVELS-001` | **PASS** | Ten explicit complete boards map `C1..C8,C3,C4`; configured totals are 132 plates/498 holes/166 triples, separated from eight unique source layouts totaling 104/393/131. |
 | `PRJ-G0-DURATION-001` | **PASS** | Per-level values `75,105,200,175,150,175,235,310,200,175` sum to 1,800 seconds and are explicitly provisional/unmeasured, never a countdown; later 27-33 minute acceptance requires at least five qualified players x three seeds with failures/retries/cancellations retained. |
 | `PRJ-G0-TARGETS-001` | **PASS** | QC authority is exactly bounded to `REF-RT-001..011`, console-only `REF-RT-012` and `USER-PORTRAIT-001..011`; portrait gaps, viewport limits and blocked production preflight are explicit. |
-| `PRJ-G0-REVIEW-001` | **PASS** | The Project Review Guide now leads with the approval/activation objective, risks, decision-order files, exact verification commands, limitations, baseline commit and next unopened Gate 1. |
+| `PRJ-G0-REVIEW-001` | **PASS** | The current Project Review Guide preserves corrected Gate 0 authority while leading with the final Stage 1 candidate objective, risks, decision-order files, exact checks, limitations and next unopened Gate 1. |
 | `PRJ-FL-G0-CORRECTIVE-001` | **PASS / HISTORICAL** | Withdrawal checkpoint `gate-0-reference-withdrawal-20260720` and `FW-PROC-006` remain unchanged evidence of the rollback; no history is rewritten. |
 | `PRJ-FL-G0-REBASE-001` | **PASS / HISTORICAL PRE-APPROVAL** | Non-final checkpoint `gate-0-source-aligned-rebase-ready-20260720` records the completed pre-approval correction without duplicating a framework root cause, creating a framework request or authorizing mutation. |
 
@@ -43,19 +84,19 @@ Gate verdict: **APPROVED** against full commit
 
 | ID | Result | Acceptance oracle |
 | --- | --- | --- |
-| `PRJ-S1-SCOPE-001` | **PASS (scope control)** | Active Stage 1 scope is limited to ordered contract refreeze; no runtime or supplement-only feature work is opened. |
-| `PRJ-S1-ARCH-001` | **PASS (scope control)** | Stable owner order and Base/Neutral/Gearbox/progression boundaries are explicit; historical WIP is parked and requires owner revalidation. |
-| `PRJ-S1-ACCEPT-001` | **PASS (scope control)** | Gate 1 requires current owner receipts, focused tests and independent coherence review; no prior Stage 1 evidence is promoted. |
-| `PRJ-S1-PLAN-001` | **PASS (historical activation prerequisite)** | The plan correctly held work until explicit corrected Gate 0 approval and now governs the active Base -> Neutral -> Gearbox -> progression sequence. |
+| `PRJ-S1-SCOPE-001` | **PASS (scope control)** | Stage 1 stayed headless and owner-routed; no runtime or supplement-only feature work opened. |
+| `PRJ-S1-ARCH-001` | **PASS (scope control)** | Base, Neutral, session progression and Gearbox remain separate owner-scoped modules with typed boundaries. |
+| `PRJ-S1-ACCEPT-001` | **PASS (scope control)** | Gate 1 still requires persisted independent coherence evidence and explicit developer approval; historical outputs are not promoted. |
+| `PRJ-S1-PLAN-001` | **PASS (work control)** | The ordered Reference -> Project -> Neutral -> session feature -> Gearbox route was enforced; all owner/control corrections are complete and the frozen candidate now waits only on independent final QC. |
 
-These four results remain work-control constraints. **No current Stage 1
-contract or implementation is accepted by activation alone.**
+These four results remain work-control constraints. **Project authority does
+not substitute for a downstream owner receipt.**
 
 ## Owning evidence index
 
 ### Reference
 
-Receipt:
+Corrected Gate 0 receipt:
 `.agent-work/layers/reference/receipts/stage0-rebase-reference-after-supplement-withdrawal-20260720.json`
 (`ready-for-review`). It establishes:
 
@@ -70,6 +111,13 @@ Receipt:
 Detailed Reference acceptance remains in
 [`../reference/INTAKE.md`](../reference/INTAKE.md) and
 [`../reference/REFERENCE-ANALYSIS.md`](../reference/REFERENCE-ANALYSIS.md).
+
+Selector receipt:
+`.agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json`
+(`FIX_READY`). It establishes three byte-stable state samples, Gearbox
+Preparation ownership, private progression-state ownership, locked/no-Base and
+enabled playable/replay behavior, while explicitly deferring storage and `X2`
+semantics. Its five Reference acceptance IDs pass.
 
 ### Quality control
 
@@ -90,21 +138,113 @@ and its Resource Report.
 
 ### Base Layer
 
-Receipt:
-`.agent-work/layers/base-layer/receipts/stage0-rebase-source-aligned-base-design-20260720.json`
-(`FIX_READY`). It establishes the candidate catalog/mechanics and reports:
+Current receipts:
+`.agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json`
+and
+`.agent-work/layers/base-layer/receipts/stage1-correct-base-shuffle-draw-source-parity-20260721.json`
+(SHA-256
+`c5eaf1d49f29a9976375ee6c344103f47a78353c494eb3ed869f52184cb1fa1f`).
+Together they establish:
 
 - strict schema/digest validation;
 - 10 boards / 8 source layouts / configured 132/498/166;
-- 30 seeded board checks and 30 seeded target-queue checks;
-- five Base audio cues, four negative probes and 964 semantic assertions;
-- private test `1 passed / 0 failed`;
+- immutable two-key input, exact lookup, factual six-group output and six typed
+  no-output error families;
+- 30 seeded board checks, 30 target-queue checks, the inclusive source shuffle
+  loop through index `0`, and three destination-accounting regressions;
+- focused tests `11 passed / 0 failed`;
 - no runtime, solver, production resources, Chrome evidence or cohort;
-- the receipt's then-current Stage 1 pause is historical; activation does not
-  promote its proposed contract content.
+- no reward, unlock, persistence, route or result instruction in Base output.
 
 Detailed Base acceptance remains in
 [`../base-layer/ACCEPTANCE.md`](../base-layer/ACCEPTANCE.md).
+
+### Neutral run/catalog and player-level access contracts
+
+Current receipts are the shared run/catalog refreeze, its Base-shuffle
+revalidation
+`.agent-work/layers/neutral-contracts/receipts/stage1-revalidate-neutral-run-after-base-shuffle-parity-20260721.json`
+(SHA-256
+`23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837`),
+plus
+`.agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json`
+(SHA-256
+`185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6`).
+They establish:
+
+- mechanical parity with Base v2/revision-3 catalog/run authority;
+- direct `Result`, exact six-group output/error boundaries and exact catalog
+  identity;
+- exact two-method `getLevelState`/`recordPassedLevel` access contract;
+- configured indices `0..9`, exact locked/playable/completed states and
+  advanced/catalog-completed/replay receipts; and
+- focused tests `18 passed / 0 skipped / 0 failed` under native and `tsx`.
+
+Detailed Neutral review evidence remains in
+[`../contracts/STAGE-1-CONTRACTS.md`](../contracts/STAGE-1-CONTRACTS.md).
+
+The earlier catalog-only finite resolver remains preserved history and is not
+current acceptance for the corrected selector/session chain.
+
+### Independent session progression
+
+Current receipt:
+`.agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json`
+at SHA-256
+`ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d`.
+It establishes the explicit private session fixture, exact per-level projection,
+one-step/final/replay transitions, serialized no-double-advance behavior and
+the absence of persistence/reward/UI/Base leakage. The current active discovery
+contains one approved test file and passes `8/8` under native and `tsx`.
+
+### Corrected and revalidated Gearbox
+
+The semantic corrective receipt remains preserved at
+`.agent-work/layers/gearbox/receipts/stage1-correct-selector-progression-flow-20260721.json`
+(SHA-256
+`5fd6cdff16a2d04fe071f10a5ec240e8bbe4fe9cf9914a4412bad36344fd998c`).
+Current owner/control authority is the later revalidation receipt
+`.agent-work/layers/gearbox/receipts/stage1-revalidate-gearbox-after-base-shuffle-parity-20260721.json`
+at SHA-256
+`f8d34599f464f3899ef422c2bb0eb15c984d60f14c5e511ef2deb5fe239b9a2e`.
+It establishes exactly Preparation/Post, configured browse with zero Base
+calls, final same-index authorization, canonical envelope validation and
+pass-only `recordPassedLevel`; all seven public outputs remain byte-identical,
+the focused suite passes `10/10` under native and `tsx`, and
+`QC-S1-CTRL-003` is resolved. The current revalidation task and authoritative
+corrective task both have `needsRevalidation=false`.
+
+## Historical predecessor Project CTRL-002 handoff acceptance
+
+These PASS results describe the completed point-in-time Project handoff in
+receipt SHA-256
+`c2f61a0dfb890d2e61384845fc0f4fe82ffbfeacdfb91ad4fb3c30cf0455095c`.
+They are preserved history now superseded by the final freeze below. They do
+**not** state that final QC passed, that Gate 1 is approved or that Stage 2 is
+open.
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-S1-GATE1-CANDIDATE-001` | **PASS (historical conditional handoff)** | The predecessor receipt binds the then-current hashes and `AWAITING_GEARBOX_REVALIDATION` state; the shared candidate document is intentionally superseded by the final freeze. |
+| `PRJ-S1-GATE1-OWNER-CHAIN-001` | **PASS (historical through Project)** | At that checkpoint Base corrective and Neutral revalidation were current, selector authority was revalidated, session progression was current and Gearbox `QC-S1-CTRL-003` remained open. |
+| `PRJ-S1-GATE1-TEST-EVIDENCE-001` | **PASS (headless)** | QC cycle 1 and the Neutral corrective independently report native and `tsx` Base `11/11`, Neutral `18/18`, session `8/8`, Gearbox `10/10`; cycle 1 disposition remains `FIX_REQUIRED`, not Gate 1 PASS. |
+| `PRJ-S2-READINESS-BOUNDARY-001` | **PASS (planning boundary)** | Stage 2 facts are recorded as read-only planning evidence, with production resources/replay/runtime/QC still unopened. |
+| `PRJ-FL-GATE1-CANDIDATE-001` | **PASS (non-final checkpoint)** | Checkpoint `stage1-project-ctrl002-awaiting-gearbox-20260721` reuses `FW-PROC-003` and `FW-PROC-004`, creates no duplicate entry/action/request and authorizes no framework mutation. |
+
+## Final Gate 1 candidate freeze acceptance
+
+These Project PASS results establish a stable headless candidate only. The
+candidate state is `AWAITING_FINAL_QC`; final QC and developer Gate 1 approval
+remain separate decisions, and Stage 2 remains closed.
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-S1-FINAL-CANDIDATE-001` | **PASS (stable Project freeze)** | [`GATE-1-CANDIDATE-20260721.md`](GATE-1-CANDIDATE-20260721.md) binds the exact completed owner/control chain and leads with `AWAITING_FINAL_QC`, without preclaiming QC or Gate 1 approval. |
+| `PRJ-S1-FINAL-OWNER-CHAIN-001` | **PASS** | The six direct dependencies are completed and `needsRevalidation=false`: Base corrective, Neutral revalidation, predecessor Project revalidation, Gearbox revalidation, session progression and QC cycle 1; historical/superseded flags outside this chain are explicitly excluded. |
+| `PRJ-S1-FINAL-TEST-EVIDENCE-001` | **PASS (headless)** | Native and `tsx` each pass Base `11/11`, Neutral `18/18`, session `8/8` and Gearbox `10/10`, total `47/47` with zero failures/skips; `npm.cmd run example` passes. |
+| `PRJ-S1-FINAL-QC-BOUNDARY-001` | **PASS (handoff boundary)** | Cycle 1 remains historical `FIX_REQUIRED`; only a future `PASS` at `docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md` may make this candidate ready for an explicit developer Gate 1 decision. |
+| `PRJ-S2-FINAL-READINESS-BOUNDARY-001` | **PASS (planning boundary)** | No important Base art/geometry is reported missing, while the exact color mapping, `Customs8 x=-26`, four-layer visible window and two-layer dynamic window remain Stage 2 planning facts; production solver/replay/resources/runtime/QC are unopened. |
+| `PRJ-FL-FINAL-GATE1-CANDIDATE-001` | **PASS (non-final checkpoint)** | Checkpoint `stage1-final-gate1-candidate-awaiting-qc-20260721` reuses `FW-PROC-003` and `FW-PROC-004`, creates no duplicate entry/action/request and grants no framework mutation authority. |
 
 ## Required source-aligned boundary checks
 
@@ -122,26 +262,59 @@ output:
   runtime level construction;
 - treats 1,800 seconds as measured, a countdown or proof of 27-33 minutes;
 - calls evidence-integrity PASS a production resource or player-visible PASS;
-- treats historical Neutral/Base/Gearbox/progression WIP as current contracts.
+- treats historical Neutral/Base/Gearbox/progression WIP as current contracts;
+- treats preserved progression source/test bodies as an approved view, cursor,
+  unlock, save or migration policy;
+- maps an unconfigured index with modulo, clamp, projection or fallback;
+- assigns selector browsing/preview/label/Challenge/final re-query outside
+  Gearbox Preparation or lets locked state call Base;
+- assigns private session state outside the progression feature or lets Base or
+  Gearbox mutate it directly;
+- advances anywhere except canonical current playable pass, advances a
+  completed replay, or manufactures a level after final index `9`;
+- lets any phase other than Gearbox Post submit the pass command, or submits it
+  for failure/cancel/error/invalid output;
+- treats visible `X2` as reward/economy authority;
+- approves persistence/durability, a default initial state, command ledger,
+  legacy parsing/default-zero/high-cursor behavior, slot/schema/order or
+  migration; or
+- carries withdrawn-supplement meta claims forward as fidelity obligations.
 
-## Active refreeze and later-gate conditions
+## Final Gate 1 candidate and later-gate conditions
 
-The corrected Gate 0 approval activates only the orchestrator-routed Base,
-Neutral, Gearbox and finite-progression refreeze sequence. Gate 1 remains
-closed until all current owner receipts, focused tests and an independent
-cross-owner coherence audit are present and explicitly approved.
+The current Stage 1 chain is complete through Gearbox and the final Project
+freeze: corrected Base, revalidated Neutral, the revalidated Project decision,
+independent session progression and revalidated Gearbox all have current
+evidence. Current native and `tsx` runs each pass Base `11/11`, Neutral
+`18/18`, session `8/8` and Gearbox `10/10`; `npm.cmd run example` also passes.
+
+QC cycle 1 report SHA-256
+`9950cb9fd758bd17803a2be58885a330649e6b92371c46d916728c20144dc9ca`
+and receipt SHA-256
+`adb76b064f83a67e9cbb95ffe56493050f09f8dc7f4a9ad32b21b526c887ca1a`
+remain historical `FIX_REQUIRED`: semantic/tests PASS, control plane blocked at
+that checkpoint. All three control findings have later current owner
+resolutions, but cycle 1 is never rewritten to PASS. The final candidate is
+`AWAITING_FINAL_QC`. Gate 1 remains unapproved and becomes ready to present for
+an explicit developer decision only if
+`docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md` exists with
+`PASS`.
 
 Stage 2 additionally requires approved runtime resources, solver/legal replay,
 production APIs/Lab, task-specific QC preflight and later Gate 1 approval.
 
 ## Known open evidence
 
-- no current TypeScript contract freeze;
-- no legal-play solver/replay proof;
+- no approved production default initial state, durability, legacy
+  interpretation, save-slot/schema/order or migration policy;
+- no command ledger/durable idempotency and no reward/economy/`X2` behavior;
+- no production legal-replay artifacts or runtime replay loader; the reported
+  `30/30` conservative read-only witnesses are not Stage 2 acceptance;
 - no production scene/prefab/font/audio/import inventory;
 - no Cocos Browser Preview or Google Chrome comparison;
 - no measured five-player/three-seed duration cohort;
 - no formal visual, motion, audio, physics, responsive or performance tolerance.
 
-The next unopened gate is **Gate 1**. It is not approved or ready merely because
-Stage 1 activation has been recorded.
+The next unopened gate is **Gate 1**. Owner/control revalidation and the Project
+freeze are complete; independent final QC and an explicit developer decision
+are still required. Stage 2 remains closed.

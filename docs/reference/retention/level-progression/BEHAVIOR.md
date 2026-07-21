@@ -1,46 +1,71 @@
 # Level progression behavior
 
-Classification: simple retention feature. Provenance: `inferred (compiled-build static)`.
+Classification: independent simple retention feature. This document separates
+developer-authoritative project semantics from original compiled-build
+compatibility evidence.
 
-## Owned state
+## Current project semantic boundary — 2026-07-21
 
-The feature owns one persistent scalar: highest unlocked zero-based level index under local-storage key `C_Screw`. First clear calls `localStorage.setItem("C_Screw", number)`, which stores the number as a decimal string. Startup reads `parseInt(value) || 0` with no radix or validation:
+The feature owns its private campaign/progression facts. Through the separately
+approved typed progression capability, it must be able to supply the semantic
+information Gearbox Preparation needs to present a configured selection as:
 
-- `null`, empty/nonnumeric text, NaN and parsed numeric 0 resolve to 0;
-- a negative integer remains negative because it is truthy;
+| Semantic state | Developer evidence | Player-visible consequence |
+| --- | --- | --- |
+| locked | `USER-SELECTOR-STATE-001`, Level 7 | `Chưa mở khóa`; challenge disabled; no Base start |
+| current/playable | `USER-SELECTOR-STATE-002`, Level 6 | challenge enabled; Base may start after Preparation rechecks |
+| completed/replayable | `USER-SELECTOR-STATE-003`, Level 1 | `Đã vượt ải`; challenge enabled for replay |
+
+The semantic labels above freeze presentation meaning, not a TypeScript enum,
+public view shape, private cursor representation, unlock algorithm, save
+slot/version, serialized schema, or migration policy. Those exact contracts
+remain owned by the routed Neutral and retention tasks.
+
+Only exact configured project indices `0..9` may be classified. Missing or
+invalid catalog entries fail closed; progression may not manufacture them with
+modulo, clamp, projection, screenshot data, previous output, or defaults.
+
+Browsing changes Preparation's ephemeral selected level; it does not mutate
+private progression facts. After contracts are frozen, Gearbox Post may submit a
+factual passed run through a typed progression command. Failed and cancelled
+runs do not advance progress. Base never reads or mutates this state.
+
+The new selector evidence does not prove storage durability. Whether and how
+the facts persist, including storage schema, slot/version, save order, recovery,
+and migration, remains a separate Project/implementation decision.
+
+## Original compiled-build compatibility evidence
+
+The source build stores one scalar highest-unlocked zero-based index under
+local-storage key `C_Screw`. Startup uses `parseInt(value) || 0`:
+
+- absent, empty/nonnumeric text, NaN, and parsed zero resolve to 0;
+- a negative integer remains negative;
 - a numeric prefix such as `"12abc"` becomes 12;
-- no object/envelope is involved.
+- the value is stored as decimal text with no object envelope.
 
-Arrow handlers browse indices 0…50, but selector initialization and stored progression are not clamped. Clearing index 50 writes `"51"`; `initView(51)` statically enables start for display level 52.
+Its arrows browse indices `0..50`, but initialization is not clamped; clearing
+index 50 can store 51 and statically expose display level 52. These are
+original-build facts only. They do not authorize the project's storage shape,
+legacy parser behavior, out-of-catalog levels, or migration policy.
 
-## Queries
+Original source milestones `C_CustomsReward` at 5, 10, 20, 30, 40, and 60
+remain catalogued static evidence only; no reachable claim UI or persistent
+claim state was established.
 
-- highest unlocked index;
-- whether a selected index is unlocked;
-- whether a passed selected index is a first clear.
+## `X2` limitation
 
-## Commands
+All three new selector screenshots visibly include the first-clear `X2` panel,
+including locked Level 7 and completed/replayable Level 1. This proves a
+presentation element, not reward eligibility, currency, grant amount, wallet,
+transaction, save, or migration behavior. Progression owns no economy by
+inference.
 
-- record a first clear idempotently;
-- reset/import only in development tooling, not player UI.
+## Evidence status and gaps
 
-Recording a replay clear is a no-op. State is committed before a post-commit progression notification is emitted. External reward notification is not progression state and must not be required for a successful save.
-
-## Observed milestones
-
-`C_CustomsReward` contains thresholds 5, 10, 20, 30, 40 and 60, each with value 2. Static evidence does not establish a reachable claim UI or persistent claim state, so these values are catalogued but are not an approved feature contract.
-
-## Acceptance evidence status
-
-| Case | Status |
-| --- | --- |
-| fresh captured session opens display level 1 | observed in `REF-RT-001/002` without direct storage inspection |
-| first clear unlocks exactly the next index | observed in-session in `REF-RT-008` |
-| first-clear unlock survives reload | constrained-unobservable; no storage inspection/mutation/reload probe |
-| replay earlier level does not show first-clear reward/advance visible selector | observed in `REF-RT-009`; event/storage mutation not instrumented |
-| failure/cancel do not advance visible selector | observed routes in `REF-RT-010/011`; storage not instrumented |
-| parser cases for absent/nonnumeric/zero/negative/numeric-prefix | static-only exact compatibility tests |
-| clear index 50 writes 51 and initialized index 51 shows/starts level 52 | static-only; no runtime injection |
-| event/storage failures cannot duplicate progression | implementation contract/test; reference did not exercise failures |
-
-`USER-PORTRAIT-001`, `006`, and `010` visibly label selectors 3–5, while `005`, `009`, and `011` show first-clear `X2` panels. They are not storage/event traces and do not establish that those labels are unlocked, that progression advanced, that `X2` was granted, or that a future project catalog contains those exact entries.
+The original runtime observes a fresh selector, an in-session next-level
+unlock, replay without the first-clear result panel, and failure/exit routes
+without visible advance. Storage was not inspected, so reload persistence,
+malformed parsing, and event/save order remain unobserved. The new evidence
+adds the three developer-defined selector states, but still does not supply a
+storage trace, mutation trace, exact capability shape, or persistence test.

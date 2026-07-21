@@ -4,6 +4,6 @@
   "agentId": "retention-level-progression-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-replace-finite-level-progression-contract",
-  "lastHydratedAt": "2026-07-20T08:34:58.832Z"
+  "lastHydratedTaskId": "stage1-refreeze-session-level-progression-from-selector-evidence",
+  "lastHydratedAt": "2026-07-21T09:18:59.513Z"
 }

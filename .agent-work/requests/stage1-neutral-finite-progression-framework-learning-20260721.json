@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-neutral-finite-progression-framework-learning-20260721",
+  "sourceLayerId": "neutral-contracts",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage1-freeze-finite-progression-neutral-contract",
+  "title": "Record framework learning from finite progression refreeze",
+  "requestedBehavior": "Add a project-owned learning checkpoint for the independently audited minimal finite progression contract; reuse existing entries when supported; do not authorize framework mutation or open Gate 1 runtime Gearbox or retention.",
+  "requestedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "A unique checkpoint names the current Neutral task and audited receipt",
+    "Existing learning entries are reused or updated without unsupported duplication",
+    "No framework mutation Gate 1 Stage 2 runtime Gearbox or retention approval is claimed"
+  ],
+  "evidencePaths": [
+    ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json",
+    "assets/app/contracts/level-progression.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-record-neutral-finite-progression-learning",
+  "receiptPath": ".agent-work/layers/project/receipts/stage1-record-neutral-finite-progression-learning-20260721.json"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-player-level-access-learning-evidence",
+  "ownerLayerId": "project",
+  "purpose": "Audited Neutral player-level access output for the mandatory Project learning checkpoint.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 9000,
+  "dependsOn": [
+    "framework-learning",
+    "stage1-selector-project-to-neutral"
+  ],
+  "generatedAt": "2026-07-21T12:11:46.301Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+      "purpose": "Independent Neutral acceptance, regressions, limitations, and handoff.",
+      "required": true,
+      "sha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6",
+      "tokenEstimate": 3409
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "purpose": "Current typed contract boundary and Review Guide.",
+      "required": true,
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc",
+      "tokenEstimate": 4720
+    },
+    {
+      "path": ".agent-work/requests/stage1-player-level-access-framework-learning-20260721.json",
+      "purpose": "Accepted Neutral-to-Project learning request.",
+      "required": true,
+      "sha256": "8296d151f857c12fc89fa368de61f78aa9a9570afde358691a65eb8f391d2505",
+      "tokenEstimate": 370
+    }
+  ]
+}

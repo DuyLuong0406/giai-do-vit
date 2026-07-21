@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-revalidate-gearbox-after-base-shuffle-parity",
+  "layerId": "gearbox",
+  "kind": "revalidation",
+  "status": "completed",
+  "title": "Revalidate Gearbox selector and Post handoff after Base shuffle source-parity correction",
+  "acceptanceIds": [
+    "QC-S1-CTRL-003",
+    "PRE-CON-001",
+    "PRE-CON-002",
+    "PRE-FIN-001",
+    "PRE-FIN-002",
+    "PRE-FIN-003",
+    "POST-CON-001",
+    "POST-CON-002",
+    "POST-FIN-001",
+    "POST-FIN-002",
+    "POST-FIN-003"
+  ],
+  "plannedWritePaths": [
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/LAB.md",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage1/finite-contract-traces.test.ts"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "gearbox",
+    "neutral-contracts",
+    "base-layer",
+    "retention-level-progression",
+    "corrective-stage1-correct-base-shuffle-draw-source-parity",
+    "stage1-selector-gearbox-handoff"
+  ],
+  "tokenBudget": 180000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-correct-base-shuffle-draw-source-parity",
+      "stage1-revalidate-neutral-run-after-base-shuffle-parity",
+      "stage1-prepare-gate1-candidate",
+      "stage1-refreeze-session-level-progression-from-selector-evidence",
+      "stage1-correct-selector-progression-flow"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/gearbox/receipts/stage1-revalidate-gearbox-after-base-shuffle-parity-20260721.json"
+  ]
+}

@@ -7,17 +7,19 @@ complements the immutable source census at
 [`docs/reference/base-layer/CONFIG-CENSUS.md`](../reference/base-layer/CONFIG-CENSUS.md)
 without relabelling compiled evidence as original authoring source.
 
-The current catalog is a Gate 0 candidate. It is complete enough for design
-validation but intentionally lacks approved runtime resource paths.
+The current catalog remains a candidate artifact and intentionally lacks
+approved runtime resource paths. Corrected Gate 0 approves its exact identity
+as Stage 1 design input only; it does not promote the artifact to runtime data.
 
 ## Authority precedence
 
-1. A future developer-approved, packaged project-owned Base catalog.
-2. Typed project profiles and media mappings referenced by that catalog.
-3. Content-addressed source geometry during authoring/import only.
-4. Immutable `RunInput` for exact index and injected seed.
-5. Runtime state and factual output, with zero authoring precedence.
-6. External reference/QC imagery, with zero construction precedence.
+1. The corrected-Gate-0-approved candidate identity for Stage 1 contract work.
+2. A future separately approved, packaged project-owned runtime Base catalog.
+3. Typed project profiles and media mappings referenced by that catalog.
+4. Content-addressed source geometry during authoring/import only.
+5. Immutable `RunInput` for exact index and injected seed.
+6. Runtime state and factual output, with zero authoring precedence.
+7. External reference/QC imagery, with zero construction precedence.
 
 ## Complete candidate surface
 

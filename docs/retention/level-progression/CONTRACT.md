@@ -1,148 +1,117 @@
-# Level progression - finite public contract request
+# Level progression - independent session contract
 
-## Authority and blocking state
+## Authority and shared boundary
 
-This feature document owns progression semantics. The canonical cross-layer
-types must be delivered by `neutral-contracts-agent` in
-`assets/app/contracts/level-progression.ts`; this layer does not edit that file
-or create a second shipping interface. The current executable test uses a local
-consumer projection only and the progression task remains blocked until the
-Neutral receipt exists.
+The canonical shared interface is owned by Neutral in
+`assets/app/contracts/level-progression.ts`. This feature consumes that file
+directly and defines no parallel shipping interface.
 
-Public token remains `LEVEL_PROGRESSION`
-(`giai-do-vit.level-progression`). Slot ID and version remain unchanged at
-`giai-do-vit.level-progression` / `1`.
-
-## Requested neutral query surface
+The public token remains `LEVEL_PROGRESSION`
+(`giai-do-vit.level-progression`). Its surface is exactly:
 
 ```ts
-interface LevelProgressionView {
-  readonly highestPlayableUnlockedLevelIndex: LevelIndex; // exact 0..9
-  readonly campaignStatus: 'in-progress' | 'catalog-completed';
-}
-
-type LevelProgressionLevelState =
-  | { readonly kind: 'locked'; readonly levelIndex: LevelIndex }
-  | { readonly kind: 'current-first-clear'; readonly levelIndex: LevelIndex }
-  | { readonly kind: 'cleared-replayable'; readonly levelIndex: LevelIndex };
-
 interface LevelProgressionCapability {
-  getView(): Readonly<LevelProgressionView>;
   getLevelState(
     levelIndex: LevelIndex,
-  ): Result<Readonly<LevelProgressionLevelState>, LevelProgressionQueryError>;
+  ): Result<LevelProgressionLevelState, LevelProgressionQueryError>;
+
   recordPassedLevel(
     runId: RunId,
     levelIndex: LevelIndex,
-  ): Promise<Result<RecordPassedLevelResult, LevelProgressionCommandError>>;
+  ): Promise<Result<RecordPassedLevelReceipt,
+                    LevelProgressionCommandError>>;
 }
 ```
 
-`getView()` contains exactly the two shown fields. `getLevelState()` accepts
-only a configured index and returns typed `level-not-configured` otherwise.
-Both queries are detached, frozen and side-effect free: no state mutation,
-storage, event, Base call, raw cursor or ledger exposure.
+Neutral owns the token, types, runtime validators and exact catalog proof.
+This feature owns the private session state and transition implementation.
 
-Projection from private state is exact:
+## Query contract
 
-| Private cursor | Public highest | Status | Configured level states |
-| ---: | ---: | --- | --- |
-| `0..9` | same cursor | `in-progress` | lower = replayable, equal = current first clear, higher = locked |
-| `>=10` | `9` | `catalog-completed` | all `0..9` = replayable |
-
-## Requested receipts
+`getLevelState()` first calls `validateGetLevelStateInput()` against the
+injected canonical catalog. It then projects one exact state:
 
 ```ts
-type RecordPassedLevelReceipt =
-  | {
-      readonly effect: 'advanced';
-      readonly firstClear: true;
-      readonly runId: RunId;
-      readonly levelIndex: LevelIndex; // 0..8
-      readonly newlyUnlockedLevelIndex: LevelIndex; // 1..9
-    }
-  | {
-      readonly effect: 'catalog-completed';
-      readonly firstClear: true;
-      readonly runId: RunId;
-      readonly levelIndex: LevelIndex; // exactly 9
-    }
-  | {
-      readonly effect: 'replay';
-      readonly firstClear: false;
-      readonly runId: RunId;
-      readonly levelIndex: LevelIndex; // configured 0..9
-    };
+{ kind: 'locked',    levelIndex: ConfiguredLevelIndex }
+{ kind: 'playable',  levelIndex: ConfiguredLevelIndex }
+{ kind: 'completed', levelIndex: ConfiguredLevelIndex }
 ```
 
-Receipts expose no previous/current raw cursor. `catalog-completed` has no
-`newlyUnlockedLevelIndex`; scalar index `10` is never a receipt-created level.
-`RecordPassedLevelResult` retains committed/duplicate execution,
-`ownerStateChanged`, exact stored receipt and the required-save descriptor.
+Neutral `completed` is the Project's `completed-replayable` meaning. It is not
+a launch terminal. The query is synchronous and side-effect free, and its
+result is passed through `validateLevelProgressionLevelState()` so the returned
+object is detached, frozen and has exactly two own keys.
 
-## Command ordering and eligibility
+There is no aggregate `getView()`, public frontier, raw cursor or default
+selection query.
 
-`recordPassedLevel()` is the only mutation command. It must validate runtime
-values despite TypeScript brands and linearize overlapping calls.
+## Passed-level command contract
 
-1. Validate primitive `runId`, then scalar `LevelIndex`. Invalid values return
-   `invalid-command` before ledger access.
-2. Look up the durable ledger by valid `runId`.
-3. Same run and same level returns the exact stored receipt as `duplicate`, no
-   mutation, save required.
-4. Same run and different level returns `idempotency-conflict` before catalog
-   availability. Thus attempted `10` or `51` is still a conflict.
-5. For a new run only, require exact catalog availability; otherwise return
-   `level-not-configured`.
-6. If cursor is `0..9` and the configured candidate is greater, return
-   `level-locked`.
-7. Candidate equal cursor `0..8` commits `advanced`, cursor `+1` and one ledger
-   record.
-8. Candidate/cursor both `9` commits `catalog-completed`, private cursor `10`
-   and one ledger record.
-9. A lower configured candidate, or any configured candidate with cursor
-   `>=10`, commits `replay` and preserves the raw cursor.
+`recordPassedLevel()` is a critical command. The contract model queues calls
+and evaluates each command serially:
 
-A draft/state validation failure returns `state-error`; no partial state is
-committed. New command errors contain no save descriptor.
+1. `validateRecordPassedLevelInput()` validates `runId`, scalar index and exact
+   configured availability;
+2. a configured index greater than the current playable index returns
+   `level-locked` with no mutation;
+3. a completed index returns `replay` and preserves state;
+4. current playable `0..8` returns `advanced` and changes the private current
+   index to the exact next configured index;
+5. current playable `9` returns `catalog-completed` and changes the private
+   state to catalog-completed; and
+6. the candidate receipt passes `validateRecordPassedLevelReceipt()` before
+   the private state replacement commits.
 
-## Required save semantics
+The receipt contains exactly `effect`, `runId`, and `levelIndex`. It contains no
+next index, owner-state snapshot, save requirement or reward. Consumers must
+query the capability again to observe the resulting per-level states.
 
-Every committed or duplicate success carries:
+`runId` is correlation only. This feature does not look it up, reject reuse,
+return a stored receipt or persist it. If the same level is submitted again
+after an advance, current session state makes that call a `replay`.
 
-```ts
-save: {
-  required: true,
-  slotId: LEVEL_PROGRESSION_SAVE_SLOT_ID,
-  reason: 'persist-command-ledger-and-frontier'
-}
-```
+## Concurrency rule
 
-Gearbox Post calls the command before `SaveCoordinator.saveAll()` and verifies
-the named slot. Command success alone is not Post success. A failed save is
-retryable using the same run/envelope; the retry returns the stored receipt and
-requests save again. Conflict, malformed, locked, not-configured and
-legacy-policy-deferred branches require no save.
+Overlapping commands share one private serialization tail. The queue orders
+state read, transition selection, receipt validation and commit as one critical
+section. It performs no external I/O and awaits no event inside that section.
 
-## Errors, dependencies and events
+Consequently, overlapping calls for one current playable level cannot both
+return `advanced` or both return `catalog-completed`: the first changes state
+and the next observes `completed` and returns `replay`.
 
-The public command error union must distinguish:
+A later production implementation must preserve this atomic behavior with the
+game-kit feature-state primitive. This Stage 1 task does not create that
+runtime implementation.
 
-- `invalid-command` (`runId` or `levelIndex`);
-- `idempotency-conflict` with original/attempted scalar indices;
-- `level-not-configured`;
-- `level-locked`;
-- `state-error`.
+## Typed error behavior
 
-Required implementation dependencies are neutral `LevelIndex`, `RunId`,
-catalog availability, `FeatureState`, save binding/coordinator contracts and an
-injected raw-key bootstrap adapter. A diagnostic sink is optional.
+The feature returns the existing Neutral errors:
 
-Forbidden dependencies are concrete Base/Gearbox implementations, a service
-locator, selector/map/result presenters, economy/reward/wallet, energy, shop,
-navigation and `FIRST_CLEAR_HANDOFF`. The historical handoff contract/value `2`
-remains dormant provenance and is never injected or called.
+- `invalid-level-progression-query` for invalid query input;
+- `invalid-record-passed-level-command` for invalid positional command input;
+- `level-not-configured` for every absent catalog index;
+- `level-locked` for a configured future level;
+- `level-progression-contract-error` for catalog/provider, state-shape or
+  receipt invariant failures.
 
-No public progression event is defined in Stage 1. Critical completion uses the
-command `Result` followed by required save; an event may never substitute for
-either.
+Every error path preserves the prior private state and returns no receipt.
+Exceptions from catalog providers are converted by the Neutral validators.
+
+## Dependency and isolation boundary
+
+Required dependencies are only:
+
+- `LevelCatalogCapability`;
+- Neutral level/run scalar factories and progression validators;
+- Neutral `Result`; and
+- an explicit session fixture supplied before initialization.
+
+The model has no concrete Base or Gearbox dependency. It does not validate a
+Base envelope; future Gearbox Post owns canonical-pass validation and is the
+only authorized command caller.
+
+Forbidden Stage 1 dependencies and exports include storage, save coordination,
+slot/schema/version, migration, `C_Screw`, raw cursor, command ledger, durable
+deduplication, EventHub, first-clear handoff, reward/economy/`X2`, selector UI,
+navigation, Cocos scenes, production Lab and platform services.

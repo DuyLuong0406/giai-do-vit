@@ -3,7 +3,7 @@
   "id": "stage1-refreeze-base-contract-after-reference-rebase",
   "layerId": "base-layer",
   "kind": "corrective",
-  "status": "ready",
+  "status": "invalidated",
   "title": "Refreeze the Base contract after the corrected Gate 0 catalog",
   "acceptanceIds": [
     "BL-GD-001",
@@ -49,19 +49,16 @@
     "base-contract",
     "stage0-base-config-baseline",
     "stage0-reference-config-baseline",
-    "neutral-contracts",
     "stage1-approved-gate0-base-handoff",
-    "stage1-neutral-to-base-config-driven-run",
     "corrective-stage1-refreeze-base-contract-after-reference-rebase"
   ],
   "tokenBudget": 150000,
   "dependencies": {
     "taskIds": [
-      "stage1-activate-approved-replacement-gate0",
-      "stage0-normalize-config-driven-base-design",
-      "stage0-correct-level-config-baseline",
-      "stage0-catalog-level-targets",
-      "stage1-freeze-config-driven-base-contract"
+      "stage1-record-corrected-gate0-approval",
+      "stage0-rebase-source-aligned-base-design",
+      "stage0-rebase-reference-after-supplement-withdrawal",
+      "stage0-rebase-qc-targets-to-current-evidence"
     ],
     "requestIds": []
   },
@@ -70,5 +67,17 @@
   },
   "needsRevalidation": false,
   "causedByTaskId": "stage1-freeze-config-driven-base-contract",
-  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md"
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "completionEvidencePaths": [
+    ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "test/base-layer/stage1/level-catalog-contract.test.ts"
+  ],
+  "invalidation": {
+    "failureId": "stage1-base-shuffle-draw-source-parity-20260721",
+    "summary": "Compiled C_Customs consumes the final i=0 Fisher-Yates draw/swap; Base trace incorrectly records N-1.",
+    "evidencePath": ".agent-work/layers/base-layer/failures/stage1-base-shuffle-draw-source-parity-20260721.md",
+    "invalidatedAt": "2026-07-21T10:36:11.582Z"
+  }
 }

@@ -1,28 +1,129 @@
-# Giai Do Vit - approved corrected Gate 0 scope
+# Giai Do Vit - Stage 1 final Gate 1 candidate scope
 
 ## Current stage state
 
 | Boundary | Current state |
 | --- | --- |
 | Corrected Gate 0 | **APPROVED** at `ccef8ae43a765806a73e9452bdc178aad60ad9df` |
-| Stage 1 | **ACTIVE - ORDERED CONTRACT REFREEZE ONLY** |
-| Gate 1 | **CLOSED** |
+| Stage 1 | **FINAL CANDIDATE FROZEN - AWAITING FINAL QC** |
+| Base contract and shuffle-parity correction | **COMPLETED - CURRENT HEADLESS CONTRACT** |
+| Neutral run/catalog and player-level access | **REVALIDATED - CURRENT HEADLESS CONTRACTS** |
+| Selector/progression decision | **REVALIDATED BY CURRENT PROJECT TASK** |
+| Session progression contract model | **COMPLETED - CURRENT HEADLESS OWNER EVIDENCE** |
+| Corrected Gearbox selector/Post contract | **REVALIDATED - CURRENT HEADLESS OWNER EVIDENCE** |
+| Prior finite resolver/minimal Gearbox work | **SUPERSEDED HISTORY** |
+| Independent Gate 1 coherence evidence | **CYCLE 1 HISTORICAL FIX_REQUIRED; FINAL QC NOT YET RUN** |
+| Final Gate 1 candidate | **AWAITING_FINAL_QC** |
+| Gate 1 | **NOT APPROVED - READY FOR DECISION ONLY AFTER FINAL QC PASS** |
 | Stage 2 | **CLOSED** |
 | Runtime/gameplay implementation | **CLOSED** |
+| Player-visible production | **CLOSED** |
 
 This document defines the source-aligned Gate 0 baseline approved by the exact
 developer decision in
 [`GATE-0-CORRECTED-APPROVAL-20260720.md`](GATE-0-CORRECTED-APPROVAL-20260720.md).
 The catalog artifact deliberately remains `runtimeApproved=false`; approval
-opens only ordered Stage 1 contract refreeze. No current TypeScript contract,
-Cocos scene, production resource path or player-visible output is accepted by
-this scope.
+opened only the ordered Stage 1 contract freeze. Current Base and Neutral
+authority now consume the shuffle-parity correction, the selector decision is
+revalidated, and the independent session progression model remains current.
+The corrected two-phase Gearbox behavior has now been revalidated against the
+current Base, Neutral, Project and session-progression chain. All current
+Stage 1 owner/control revalidations are complete. The stable Project candidate
+is frozen as `AWAITING_FINAL_QC`; none of that approves Gate 1, a Cocos scene,
+production resources, runtime gameplay or visible output.
 
 The historical replacement Gate 0 approval at commit
 `e5a2543e94b8f0280d21ae821a60a69c37292784` remains preserved in
 [`GATE-0-APPROVAL-20260720.md`](GATE-0-APPROVAL-20260720.md), but it is
 superseded as current authority. Nothing here rewrites that decision, validates
 parked WIP or revives supplement-derived Stage 1 work.
+
+The earlier
+[`STAGE-1-META-DECISIONS-20260720.md`](STAGE-1-META-DECISIONS-20260720.md)
+is also superseded as current authority by the selector/progression decision.
+It remains byte-identical historical evidence.
+
+## Current Stage 1 authority
+
+The current exact-hash owner chain is:
+
+- Base refreeze receipt
+  `.agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json`
+  at SHA-256
+  `6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7`,
+  followed by the inclusive source-shuffle corrective receipt
+  `.agent-work/layers/base-layer/receipts/stage1-correct-base-shuffle-draw-source-parity-20260721.json`
+  at SHA-256
+  `c5eaf1d49f29a9976375ee6c344103f47a78353c494eb3ed869f52184cb1fa1f`;
+- Neutral player-level access receipt
+  `.agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json`
+  at SHA-256
+  `185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6`;
+- Neutral run/catalog revalidation receipt
+  `.agent-work/layers/neutral-contracts/receipts/stage1-revalidate-neutral-run-after-base-shuffle-parity-20260721.json`
+  at SHA-256
+  `23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837`;
+- session progression receipt
+  `.agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json`
+  at SHA-256
+  `ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d`;
+- prior Project control-plane revalidation receipt
+  `.agent-work/layers/project/receipts/stage1-prepare-gate1-candidate-20260721.json`
+  at SHA-256
+  `c2f61a0dfb890d2e61384845fc0f4fe82ffbfeacdfb91ad4fb3c30cf0455095c`;
+- Gearbox revalidation receipt
+  `.agent-work/layers/gearbox/receipts/stage1-revalidate-gearbox-after-base-shuffle-parity-20260721.json`
+  at SHA-256
+  `f8d34599f464f3899ef422c2bb0eb15c984d60f14c5e511ef2deb5fe239b9a2e`,
+  which resolves `QC-S1-CTRL-003` with all seven public outputs unchanged and
+  `10/10` Gearbox traces under both supported TypeScript paths;
+- Project session-learning receipt
+  `.agent-work/layers/project/receipts/stage1-record-session-progression-learning-20260721.json`
+  at SHA-256
+  `eab5bbd5af688ac62d8169ec1a74d33f5d1434808de5326eee7e51f77ead8bc1`;
+  and
+- developer-authoritative selector evidence for locked Level 7, playable Level
+  6 and completed/replayable Level 1, normalized in
+  [`../reference/evidence/user-selector-progression-20260721/manifest.json`](../reference/evidence/user-selector-progression-20260721/manifest.json).
+
+The current native and `tsx` fallback runs each pass Base `11/11`, Neutral
+`18/18`, session progression `8/8` and Gearbox `10/10`, for `47/47` checks per
+runtime. `npm.cmd run example` also passes. QC cycle 1 independently confirmed
+those semantics but returned historical `FIX_REQUIRED` for control-plane
+findings `QC-S1-CTRL-001..003`. Neutral, Project and Gearbox have now resolved
+all three through current owner-routed tasks whose authoritative manifests are
+`completed` with `needsRevalidation=false`. Cycle 1 is not retroactively
+upgraded. Independent final QC must audit this frozen snapshot at
+`docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md`.
+
+Several older completed tasks still carry historical or superseded
+`needsRevalidation=true` flags, including earlier Project learning, finite
+Neutral/Gearbox learning, the Stage 0 QC whitespace correction and provider-
+archive verification. They are outside the current Gate 1 authority chain and
+do not contradict the current six direct dependencies, all of which are
+completed and current-ready.
+
+Current Project authority freezes these headless product meanings:
+
+- Gearbox Preparation owns selector browsing, selected label, board preview,
+  state-dependent Challenge presentation and the final pre-Base state query;
+- the independent progression feature owns private session states exactly
+  `locked | playable | completed-replayable`;
+- locked is disabled and causes zero Base calls; playable and
+  completed-replayable are enabled after a final successful query;
+- Gearbox Post alone submits a progression command, and only for canonical
+  factual Base pass;
+- passing the current playable index `0..8` advances exactly the next configured
+  catalog index; passing current index `9` completes the catalog with every
+  configured level replayable and no index `10`;
+- completed replay, failure, cancellation and invalid completion never advance;
+  and
+- Base remains unchanged and independent with exact input
+  `{ levelIndex, randomSeed }`.
+
+This is session authority only. It approves no persistence/durability, default
+initial state, save slot/schema/order, legacy `C_Screw` migration, command
+ledger, reward/economy/`X2` behavior, runtime selector details or QC tolerance.
 
 ## Product objective
 
@@ -90,8 +191,10 @@ facts and must never be conflated.
   five-slot temporary tray, including reservation, replacement and compatible
   tray-drain behavior.
 - Base produces factual pass/fail/cancel information only. Result screens,
-  first-clear `X2`, rewards, navigation and progression mutation do not belong
-  to Base.
+  unlocks, first-clear handoffs, rewards, navigation, persistence and
+  progression mutation are excluded. The separate session progression feature
+  may later mutate only its private state under the current Project decision;
+  none of that authority enters Base.
 - The exact Base audio set is background, booster-collect, fly-back,
   treasure-click and ban. Win and lose cues belong to future Gearbox Post.
 
@@ -106,13 +209,16 @@ Current QC authority is limited to:
 
 - `REF-RT-001..011` as bounded original-runtime visual/game-feel evidence;
 - `REF-RT-012` as console-only, `visualTarget=false` evidence;
-- `USER-PORTRAIT-001..011` as bounded visible-composition evidence.
+- `USER-PORTRAIT-001..011` as bounded visible-composition evidence; and
+- `USER-SELECTOR-STATE-001..003` as bounded selector-state evidence for locked,
+  playable and completed/replayable presentation.
 
 Portrait coverage is partial: Level 3 has selector/gameplay/result samples,
 Level 4 has selector/gameplay/result samples, and Level 5 has selector/result
-but no gameplay image. Levels 1-2 and 6-10 have no portrait targets. Pixels do
-not define executable config, exact complete geometry, production assets,
-transactions, persistence, missing compositions or numeric tolerances.
+but no gameplay image. The newer selector set adds state samples at Levels 7,
+6 and 1, but no runtime behavior proof. Pixels do not define executable config,
+exact complete geometry, production assets, transactions, persistence, missing
+compositions or numeric tolerances.
 
 Production resource preflight is `BLOCKED_NOT_STARTED`; no machine quality
 check or player-visible PASS exists. Every later visible slice still requires a
@@ -142,22 +248,34 @@ The requested final outputs remain, only after all later gates pass:
 
 ## Explicitly unopened work
 
-- Gate 1 approval, Stage 2 and any Stage 1 work outside the ordered Base ->
-  Neutral -> Gearbox -> finite progression contract refreeze;
+- Gate 1 approval, Stage 2 and any work not separately routed to its stable
+  owner against current upstream receipts;
 - promotion or direct continuation of parked historical Stage 1 WIP;
+- production default initial progression state, durability, persistence,
+  command ledger/idempotency beyond private session state, save ordering, save
+  slot/schema/version, migration or legacy `C_Screw` parsing;
 - Cocos runtime, production Lab, scenes, prefabs and asset imports;
-- solver or deterministic legal-replay proof for all boards/seeds;
+- production solver/replay artifacts and runtime replay loading; the reported
+  `30/30` conservative read-only witnesses are Stage 2 planning evidence only;
 - measured duration cohort and numeric player-visible tolerances;
 - responsive layout, physics/contact behavior, audio mix and performance QC;
-- rewards, economy, energy, shop, ads, analytics, ranking or remote services;
+- reward eligibility, `X2` grants, economy, energy, shop, ads, analytics,
+  ranking or remote services;
+- browse wrap/clamp, selector hitboxes/timing, animations, audio and responsive
+  runtime behavior;
 - any supplement-only landscape, seven-slot/two-lock rack, drag rotation,
   display timer, numeric lock, phase-dot, English-copy, hard-badge, `Epic!`,
   `+50`, map, energy or shop obligation.
 
 ## Next action and unopened gate
 
-The orchestrator must refresh affected context and route the stable Base owner
-first. Neutral follows the current Base receipt, then Gearbox, then finite level
-progression, followed by independent cross-owner coherence review. The next
-unopened gate is **Gate 1**. It stays closed until that evidence is complete and
-the developer explicitly approves it; Stage 2 and runtime remain closed.
+The next owner is the stable quality-control agent. It must hydrate and audit
+this frozen snapshot, then persist its independent result at
+`docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md`. Only an exact
+`PASS` in that report makes the candidate ready to present for an explicit
+developer Gate 1 decision; any finding returns to its stable owner. The Project
+freeze itself does not preclaim that result.
+
+The next unopened gate is **Gate 1**. It remains unapproved, and Stage 2,
+runtime and player-visible production remain closed. Old task/request,
+source/test bodies and receipts do not resume by inference.

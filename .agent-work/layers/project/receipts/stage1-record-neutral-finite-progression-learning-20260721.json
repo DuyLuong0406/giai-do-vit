@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-neutral-finite-progression-learning-20260721-receipt",
+  "targetTaskId": "stage1-record-neutral-finite-progression-learning",
+  "producedAt": "2026-07-21T12:25:31.118+07:00",
+  "status": "ready-for-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "headless",
+  "acceptanceIds": [
+    "PRJ-FL-S1-NEUTRAL-FINITE-PROGRESSION-001"
+  ],
+  "source": {
+    "requestId": "stage1-neutral-finite-progression-framework-learning-20260721",
+    "requestPath": ".agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json",
+    "requestStatus": "accepted",
+    "requestBytes": 1308,
+    "requestSha256": "7e84b94bf7d5446d91d83838a1ee4aa70cca4298bf76bcc9b4f684c10f16ed88",
+    "sourceTaskId": "stage1-freeze-finite-progression-neutral-contract",
+    "auditedReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json",
+    "auditedReceiptBytes": 13994,
+    "auditedReceiptSha256": "18df3ef170e4e3b22a995d940f49360bb42cc1d322eddd677a7531292662c4b0",
+    "auditedReceiptStatus": "ready-for-orchestrator-review",
+    "auditedReceiptHandoffStatus": "FIX_READY",
+    "independentAuditStatus": "PASS",
+    "independentAuditRemainingFindings": 0
+  },
+  "checkpoint": {
+    "id": "stage1-neutral-finite-progression-contract-20260721",
+    "kind": "task",
+    "stageOrGate": "Stage 1 Neutral finite-progression shared contract",
+    "taskId": "stage1-record-neutral-finite-progression-learning",
+    "outcome": "entries-recorded",
+    "entryIds": [
+      "FW-CAP-003",
+      "FW-PROC-003"
+    ],
+    "existingEntriesReused": true,
+    "duplicateEntryCreated": false
+  },
+  "learning": {
+    "existingEntriesUpdated": [
+      {
+        "id": "FW-CAP-003",
+        "category": "add-missing",
+        "supportedReusableOutcome": "Finite shared domains should resolve only catalog-proven configured values or an explicit index-free completion value, with no scalar-frontier normalization or premature owner policy."
+      },
+      {
+        "id": "FW-PROC-003",
+        "category": "keep-good",
+        "supportedReusableOutcome": "A rejected policy-heavy contract should remain drift evidence and be replaced by an explicitly accepted, independently audited request with exact hashes and no skipped acceptance tests."
+      }
+    ],
+    "supportedReusablePractices": [
+      "Inject the typed catalog capability and revalidate exact own keys at both factory and capability boundaries.",
+      "Preserve unconfigured scalar values in typed errors and fail closed on thrown or malformed catalog facts.",
+      "Use a minimal side-effect-free value resolver to establish shared finite-domain coherence without freezing state, transitions, persistence or compatibility policy.",
+      "Explicitly supersede rejected contract requests instead of silently trimming them into acceptance."
+    ],
+    "rootCauseDisposition": "The evidence strengthens existing finite-catalog capability gap FW-CAP-003 and corrective contract-audit practice FW-PROC-003; it does not support a duplicate learning entry.",
+    "checkpointCount": 16,
+    "entryCount": 11,
+    "actionCount": 0,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false,
+    "frameworkMutationPerformed": false
+  },
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-neutral-finite-progression-learning-20260721.json"
+  ],
+  "preTaskOutputHashes": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 51128,
+      "sha256": "8629f96abe89f6fa866dd21ed3891c126f6f502502b398084f026a592e964b73"
+    }
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 55370,
+      "sha256": "764ec760fd8320bd28efa8a1f6329d4904ff59ed5a14dca68cb7a3c9195b6aa3"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": ".agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json",
+      "bytes": 1308,
+      "sha256": "7e84b94bf7d5446d91d83838a1ee4aa70cca4298bf76bcc9b4f684c10f16ed88"
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json",
+      "bytes": 13994,
+      "sha256": "18df3ef170e4e3b22a995d940f49360bb42cc1d322eddd677a7531292662c4b0"
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "bytes": 6830,
+      "sha256": "535822171fca1d76bac90c704e7a84fc598d764b2528609aba3ddd72c0ce091c"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "bytes": 16917,
+      "sha256": "23323dd1c679420b3ccfc3d22c8a4cde8e8afe063df1d972f72f7030ec40d32b"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "bytes": 37867,
+      "sha256": "2e7173532b9dbac2636535d4227bdbe38e5c613abea688ade5ce91a641afd2e9"
+    }
+  ],
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-record-neutral-finite-progression-learning --json",
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage1-neutral-finite-progression-learning-evidence"
+    ],
+    "readOrderEntries": 13,
+    "readEveryEntryCompletelyInOrder": true,
+    "rehydratedAfterInterruption": true,
+    "tokenEstimate": 44619,
+    "tokenBudget": 100000,
+    "activeTaskManifestRead": true,
+    "projectAgentRecordRead": true,
+    "currentLedgerOutputDiffersFromPinnedPreTaskHashOnly": true
+  },
+  "finiteProgressionEvidence": {
+    "activeAcceptanceIds": 18,
+    "activePassed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "finiteProgressionPassed": 6,
+    "focusedNativeResult": "PASS; 18 passed, 0 failed, 0 skipped.",
+    "focusedTsxResult": "PASS; 18 passed, 0 failed, 0 skipped.",
+    "unchangedBaseSuite": "PASS; 11 passed, 0 failed, 0 skipped.",
+    "independentAudit": "PASS; zero remaining findings.",
+    "contractBoundary": {
+      "configuredIndices": "0..9 only through injected catalog availability",
+      "completion": "exact one-key catalog-completed value with no levelIndex or nextLevelIndex",
+      "unconfiguredValuesPreserved": [
+        10,
+        51,
+        9007199254740991
+      ],
+      "normalizationAllowed": false,
+      "capabilityToken": "giai-do-vit.level-progression",
+      "capabilityMethods": [
+        "resolve"
+      ],
+      "sideEffectFree": true,
+      "exactOwnKeyRevalidation": true,
+      "providerFailureFailsClosed": true
+    },
+    "explicitlyNotAuthorized": [
+      "public view, cursor or private owner state",
+      "transition, unlock, clear, first-clear or replay policy",
+      "command, receipt, run identity, idempotency or ordering",
+      "save requirement, slot, version, compatibility or migration",
+      "reward, economy, map, result, route or handoff",
+      "Gearbox, concrete retention or runtime behavior"
+    ]
+  },
+  "verification": [
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-neutral-finite-progression-contract-20260721",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=16; entries=11; actions=0; pendingEntries=11."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "PASS; valid=true; errors=0; expected active-output context repin warnings only."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- docs/project/FRAMEWORK-IMPROVEMENTS.yaml .agent-work/layers/project/receipts/stage1-record-neutral-finite-progression-learning-20260721.json",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors."
+    },
+    {
+      "command": "PowerShell JSON parse, exact checkpoint/entry uniqueness, acceptance, lifecycle and SHA-256 parity audit",
+      "exitCode": 0,
+      "result": "PASS; receipt parses; checkpoint is unique; FW-CAP-003 and FW-PROC-003 remain unique; request and evidence hashes match; Project task remains active and project-agent remains running."
+    }
+  ],
+  "stageControl": {
+    "correctedGate0": "APPROVED",
+    "stage1": "ACTIVE_ORDERED_CONTRACT_REFREEZE_ONLY",
+    "gate1": "CLOSED",
+    "stage2": "CLOSED",
+    "runtimeGameplay": "CLOSED",
+    "playerVisibleProduction": "CLOSED",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "taskLifecycle": {
+    "projectTaskStatusAtHandoff": "active",
+    "projectAgentRuntimeStatusAtHandoff": "running",
+    "neutralSourceTaskStatusObserved": "active",
+    "taskManifestEdited": false,
+    "requestLifecycleEdited": false,
+    "agentLifecycleCompletionEdited": false,
+    "contextPacksRepinnedByWorker": false,
+    "downstreamOwnerActivatedByWorker": false,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "plannedProjectOutputEdited": true,
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage1-record-neutral-finite-progression-learning-20260721.json",
+    "neutralOutputEdited": false,
+    "baseOutputEdited": false,
+    "retentionOutputEdited": false,
+    "foreignLayerEdited": false,
+    "generatedContextPacksEditedByWorker": false,
+    "frameworkRepositoryEdited": false,
+    "gameKitEdited": false,
+    "gitLifecycleEdited": false
+  },
+  "knownLimitations": [
+    "This checkpoint records audited headless Neutral shared-contract learning only; it does not complete either active task lifecycle.",
+    "The resolver does not decide when or why catalog completion occurs and defines no concrete progression owner state, transition, persistence or compatibility policy.",
+    "No Gearbox, retention implementation, Base runtime, Cocos scene, Browser Preview, player-visible QC or standalone web build is authorized or produced.",
+    "The catalog remains runtimeApproved=false and the 1,800-second curve remains provisional and unmeasured.",
+    "Active-output context packs require later orchestrator-owned repinning before lifecycle completion."
+  ],
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Independently review checkpoint stage1-neutral-finite-progression-contract-20260721 and this receipt, then perform any lifecycle or context-pack routing outside this worker scope.",
+    "doNotInfer": "No Gate 1 approval, Stage 2/runtime/player-visible authority, concrete progression/Gearbox/retention policy, task lifecycle completion, context-pack repin, Git action, framework request or framework mutation is granted by this receipt."
+  }
+}

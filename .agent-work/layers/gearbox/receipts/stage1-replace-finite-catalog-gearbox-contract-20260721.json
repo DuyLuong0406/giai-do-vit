@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-replace-finite-catalog-gearbox-contract-20260721-receipt",
+  "requestId": "stage1-refreeze-minimal-finite-gearbox-contract-20260721",
+  "targetTaskId": "stage1-replace-finite-catalog-gearbox-contract",
+  "producedAt": "2026-07-21T06:34:48.4490957Z",
+  "status": "FIX_READY",
+  "authority": {
+    "correctedGate0BaselineCommit": "ccef8ae43a765806a73e9452bdc178aad60ad9df",
+    "requestPath": ".agent-work/requests/stage1-refreeze-minimal-finite-gearbox-contract-20260721.json",
+    "requestSha256": "0da7c7c9f2aa04c1a50485c0b14f6f53830b9e0cdcdf12cc61220ba767579102",
+    "requestStatus": "accepted",
+    "historicalFailurePath": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
+    "historicalFailureIsDriftEvidenceOnly": true,
+    "gate1": "closed",
+    "stage2": "closed"
+  },
+  "acceptanceIds": [
+    "PRE-CON-001",
+    "PRE-CON-002",
+    "PRE-FIN-001",
+    "PRE-FIN-002",
+    "PRE-FIN-003",
+    "POST-CON-001",
+    "POST-CON-002",
+    "POST-FIN-001",
+    "POST-FIN-002",
+    "POST-FIN-003"
+  ],
+  "changedPaths": [
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/LAB.md",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage1/finite-contract-traces.test.ts"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/gearbox/FLOW.md",
+      "bytes": 3686,
+      "sha256": "43c4dfc4529bb9eb3ae3423afc812ac46ec9ea55e81641a753bec0647bc1b627"
+    },
+    {
+      "path": "docs/gearbox/PREPARATION.md",
+      "bytes": 3098,
+      "sha256": "84d62640f7632c0809b4b11d683ee8c2d8c50d4954894a3603d329e4c92e183f"
+    },
+    {
+      "path": "docs/gearbox/POST.md",
+      "bytes": 2236,
+      "sha256": "95128809ddcd89dfedc8f0f2e49ced424000ee45837b3cb27765992f8dee1ac5"
+    },
+    {
+      "path": "docs/gearbox/DATA.md",
+      "bytes": 2759,
+      "sha256": "320017ff7fd79e5445a1521a300e7a953ac02c520e8c77f8fbc838538e19f330"
+    },
+    {
+      "path": "docs/gearbox/LAB.md",
+      "bytes": 3029,
+      "sha256": "b83cf7f28d095cc5e4d9585535ca4ca4881c295ef9eed532df34fcc298ae9cb6"
+    },
+    {
+      "path": "docs/gearbox/ACCEPTANCE.md",
+      "bytes": 4960,
+      "sha256": "40d5f67bb9af763b4faf7c51dcd2e7acc09daa11cba2e50e8239f62717eb0178"
+    },
+    {
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "bytes": 23816,
+      "sha256": "7a971e14dbd84be2b2fd98ab634d4037071d6172114dadd69e4192674e296f95"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project D:\\workspace\\cocos-games\\giai-do-vit --task stage1-replace-finite-catalog-gearbox-contract --json",
+    "tokenEstimate": 48331,
+    "tokenBudget": 90000,
+    "readOrderCount": 23,
+    "readEveryEntryInOrder": true,
+    "architectureAndSkillRulesReread": true
+  },
+  "contractDecisions": [
+    "Gearbox has exactly two headless phases: Preparation and Post; Base remains the independent boundary between them.",
+    "Preparation validates LevelProgressionRequest and uses only the injected side-effect-free finite resolver as configured-level authority.",
+    "Only catalog-proven indices 0 through 9 create a run identity, seed, immutable two-key Base input, and one Base call.",
+    "Catalog completion, malformed or extra-field values, and unconfigured indices 10 and 51 stop before run construction and Base.",
+    "Every Base error, cancellation, invalid successful output, and invalid envelope stops before Post entry.",
+    "Post accepts only the canonical five-key completed envelope and preserves either factual board-cleared pass or settled-full-tray failure output unchanged.",
+    "Post exposes no downstream collaborator and every accepted trace records zero downstream effects."
+  ],
+  "acceptanceMap": [
+    {
+      "id": "PRE-CON-001",
+      "result": "passed",
+      "test": "PRE-CON-001 exposes exactly Preparation and Post"
+    },
+    {
+      "id": "PRE-CON-002",
+      "result": "passed",
+      "test": "PRE-CON-002 validates, resolves, constructs Base input, and creates only a canonical envelope"
+    },
+    {
+      "id": "PRE-FIN-001",
+      "result": "passed",
+      "test": "PRE-FIN-001 configured indices 0 and 9 each create one run and invoke Base once"
+    },
+    {
+      "id": "PRE-FIN-002",
+      "result": "passed",
+      "test": "PRE-FIN-002 terminal, malformed, extra-field, 10, and 51 stop before run construction and Base"
+    },
+    {
+      "id": "PRE-FIN-003",
+      "result": "passed",
+      "test": "PRE-FIN-003 Base error, cancellation, and invalid output never enter Post"
+    },
+    {
+      "id": "POST-CON-001",
+      "result": "passed",
+      "test": "POST-CON-001 accepts only the exact canonical five-key envelope"
+    },
+    {
+      "id": "POST-CON-002",
+      "result": "passed",
+      "test": "POST-CON-002 preserves factual output with zero downstream effects"
+    },
+    {
+      "id": "POST-FIN-001",
+      "result": "passed",
+      "test": "POST-FIN-001 preserves canonical board-cleared pass facts"
+    },
+    {
+      "id": "POST-FIN-002",
+      "result": "passed",
+      "test": "POST-FIN-002 preserves canonical settled-full-tray failure facts"
+    },
+    {
+      "id": "POST-FIN-003",
+      "result": "passed",
+      "test": "POST-FIN-003 forged envelopes fail closed before Post entry"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/gearbox/stage1/finite-contract-traces.test.ts",
+      "exitCode": 0,
+      "result": "10 tests passed, 0 failed, 0 cancelled, 0 skipped."
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "Neutral regression passed 18 of 18 with no failures or skips."
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/base-layer/stage1/level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "Base regression passed 11 of 11 with no failures or skips."
+    },
+    {
+      "command": "npm.cmd run example",
+      "exitCode": 0,
+      "result": "The framework example completed successfully."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one feature folder was validated."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Workspace validation passed with zero errors and eight expected active-output warnings pending orchestrator completion and repin."
+    },
+    {
+      "command": "withdrawn-term and inactive-acceptance scan over the seven declared public outputs",
+      "exitCode": 0,
+      "result": "No withdrawn term and no POST-CON-003 or POST-CON-004 occurrence was found."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check over the seven declared public outputs",
+      "exitCode": 0,
+      "result": "No whitespace errors."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/gearbox/ACCEPTANCE.md#review-guide",
+    "expectedEndState": "Exactly two finite headless phases, configured indices 0 through 9 only, fail-closed invalid boundaries, unchanged factual Post output, and zero downstream effects.",
+    "stageCommit": "none; the orchestrator owns commit actions after independent audit",
+    "nextUnopenedGate": "Gate 1 remains closed"
+  },
+  "projectLearningHandoff": {
+    "required": true,
+    "targetLayerId": "project",
+    "targetWriterAgentId": "project-agent",
+    "checkpointId": "stage1-minimal-finite-gearbox-contract-20260721",
+    "status": "pending-orchestrator-route",
+    "evidencePaths": [
+      "docs/gearbox/ACCEPTANCE.md",
+      "test/gearbox/stage1/finite-contract-traces.test.ts",
+      ".agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json"
+    ],
+    "observations": [
+      "Preserve the finite resolver boundary: scalar validity alone must never authorize Base entry.",
+      "Preserve double envelope validation so invalid successful output and forged completion both fail before Post entry.",
+      "Keep future Gearbox additions out of Stage 1 until a later approved request supplies their owning contracts."
+    ],
+    "frameworkRequestNeeded": false
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "independentAudit": {
+      "status": "PASS",
+      "auditorId": "/root/gearbox_contract_audit",
+      "completedAt": "2026-07-21T06:47:32.4190863Z",
+      "remainingFindings": 0,
+      "result": "Read-only audit passed: Gearbox native and tsx 10/10, Neutral 18/18, Base 11/11; exact two-phase and finite-entry boundaries, five-key envelope, factual output preservation, zero downstream effects, forbidden-policy scan, seven output hashes, and diff were all clean; the auditor made no edits."
+    }
+  },
+  "taskLifecycle": {
+    "taskCompletedByWorker": false,
+    "requestCompletedByWorker": false,
+    "gateApprovedByWorker": false,
+    "workerState": "FIX_READY"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "writesLimitedToSevenDeclaredOutputsAndThisPrivateReceipt": true,
+    "externalFrameworkMutation": false,
+    "gitMutation": false
+  }
+}

@@ -3,7 +3,7 @@
   "id": "stage1-refreeze-neutral-run-after-reference-rebase",
   "layerId": "neutral-contracts",
   "kind": "corrective",
-  "status": "ready",
+  "status": "completed",
   "title": "Refreeze Neutral catalog and Base-run contracts after reference rebase",
   "acceptanceIds": [
     "NC-CATALOG-001",
@@ -27,8 +27,6 @@
   ],
   "contextPackIds": [
     "project-core",
-    "neutral-contracts",
-    "stage1-approved-gate0-base-handoff",
     "stage1-base-to-neutral-config-driven-run",
     "corrective-stage1-replace-config-driven-neutral-run-contract",
     "corrective-stage1-refreeze-neutral-run-after-reference-rebase"
@@ -36,9 +34,8 @@
   "tokenBudget": 80000,
   "dependencies": {
     "taskIds": [
-      "stage1-correct-neutral-output-accounting",
-      "stage1-freeze-config-driven-base-contract",
-      "stage1-replace-config-driven-neutral-run-contract"
+      "stage1-record-corrected-gate0-approval",
+      "stage1-refreeze-base-contract-after-reference-rebase"
     ],
     "requestIds": []
   },
@@ -47,5 +44,12 @@
   },
   "needsRevalidation": false,
   "causedByTaskId": "stage1-replace-config-driven-neutral-run-contract",
-  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md"
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "completionEvidencePaths": [
+    ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-catalog.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ]
 }

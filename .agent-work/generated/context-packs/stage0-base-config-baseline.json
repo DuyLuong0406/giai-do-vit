@@ -5,7 +5,7 @@
   "purpose": "Pinned replacement Gate 0 LevelConfig contract, ten-level catalog and Base review evidence.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 35000,
+  "maxTokens": 40000,
   "dependsOn": [
     "base-layer",
     "stage0-reference-config-baseline"
@@ -15,22 +15,22 @@
       "path": "docs/base-layer/LEVEL-CONFIG.md",
       "purpose": "Normative level settings, immutable load path and semantic validation contract.",
       "required": true,
-      "sha256": "8b737a4519d9c233047d03755080717b32157f0771da290c820e8b15b47437f0",
-      "tokenEstimate": 1656
+      "sha256": "33a5a285c9ffed9201157da3b991535fe289d765257f99136b96fb0a17783235",
+      "tokenEstimate": 1689
     },
     {
       "path": "docs/base-layer/LEVEL-CATALOG.md",
       "purpose": "Human-readable ten-level catalog, source mapping, duration curve and readiness gaps.",
       "required": true,
-      "sha256": "2994d98fa9473becf9ca31636af5c269b27583de83e7b70a5e7c12959491f316",
-      "tokenEstimate": 1507
+      "sha256": "f123f751311c4be5a0dfd75bd8da9717537d57a2a2e48e3c6d10e11c33ed9da4",
+      "tokenEstimate": 1627
     },
     {
       "path": "docs/base-layer/CONFIG-CENSUS.md",
       "purpose": "Project-owned config surfaces, element ownership and source-versus-proposal classification.",
       "required": true,
-      "sha256": "79ea10c9b299cda383177ef78af4fde17a480b59bd6fe98a185faa0f74dcfeff",
-      "tokenEstimate": 1678
+      "sha256": "37fddd5cba4fd205a82da1f0a5006a36fcb01df4883dc526fabdff20cdd0ca27",
+      "tokenEstimate": 1722
     },
     {
       "path": "docs/base-layer/config/level-config.schema.json",
@@ -50,9 +50,9 @@
       "path": "docs/base-layer/REVIEW-GUIDE.md",
       "purpose": "Ordered review path, validator commands, risks and next unopened gate.",
       "required": true,
-      "sha256": "f894fb3ec7929dc3a47e9d155485968e8591925dc8659b130063a99f6a4b64a5",
-      "tokenEstimate": 1926
+      "sha256": "bad315578e29c5b590c0ff4fb4a1a5b46e500511d3429b6d81b29f63d14a6dbd",
+      "tokenEstimate": 2607
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.239Z"
+  "generatedAt": "2026-07-21T10:57:16.790Z"
 }

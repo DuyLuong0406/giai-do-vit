@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import {
+  createBaseRuntimeError,
+  createCancelledRunError,
   createLevelIndex,
   createMulberry32Random,
-  createPaletteId,
   createRunId,
   createRunSeed,
-  createScrewPuzzleBaseRunCompletion,
   createScrewPuzzleCompletedRun,
   createScrewPuzzleRunInput,
   createScrewPuzzleRunOutputValidationContext,
@@ -16,49 +17,51 @@ import {
   RUN_SEED_SOURCE,
   validateScrewPuzzleRunOutput,
   type BaseRunError,
-  type LevelIndex,
-  type RunId,
-  type ScrewPuzzleBaseRunError,
-  type ScrewPuzzleBaseLayer,
   type CanonicalScrewPuzzleRunOutputValidationContext,
-  type RunOutputValidationContextContractError,
+  type LevelIndex,
+  type ScrewPuzzleBaseLayer,
 } from '../../assets/app/contracts/base-run.ts';
 import {
+  CONFIGURED_FIRST_CLEAR_SECONDS,
   CONFIGURED_LEVEL_IDS,
+  CONFIGURED_PALETTE_IDS,
+  CONFIGURED_SOURCE_LAYOUT_IDS,
   createLevelCatalogSummary,
   getLevelCatalogAvailability,
   LEVEL_CATALOG,
+  LEVEL_CATALOG_CANONICAL_DIGEST,
   LEVEL_CATALOG_CONFIG_VERSION,
   LEVEL_CATALOG_DIGEST_ALGORITHM,
   LEVEL_CATALOG_ID,
-  LEVEL_DEFINITION_DIGEST_ALGORITHM,
+  LEVEL_CATALOG_RUNTIME_APPROVED,
+  LEVEL_CATALOG_SCHEMA_VERSION,
+  LEVEL_CATALOG_STATUS,
   LEVEL_DEFINITION_REVISION,
+  type CanonicalLevelCatalogSummary,
   type LevelCatalogCapability,
   type LevelCatalogContractError,
-  type CanonicalLevelCatalogSummary,
 } from '../../assets/app/contracts/level-catalog.ts';
+
 import {
-  didSaveRequiredLevelProgression,
   LEVEL_PROGRESSION,
-  LEVEL_PROGRESSION_SAVE_SLOT_ID,
+  validateGetLevelStateInput,
+  validateLevelProgressionLevelState,
+  validateRecordPassedLevelInput,
+  validateRecordPassedLevelReceipt,
   type LevelProgressionCapability,
   type LevelProgressionCommandError,
-  type RecordPassedLevelReceipt,
-  type RecordPassedLevelResult,
+  type LevelProgressionContractError,
+  type LevelProgressionQueryError,
 } from '../../assets/app/contracts/level-progression.ts';
-import {
-  createFirstClearHandoffRequest,
-  FIRST_CLEAR_HANDOFF,
-  FIRST_CLEAR_HANDOFF_VALUE,
-  type FirstClearHandoffReceipt,
-} from '../../assets/app/contracts/first-clear-handoff.ts';
 
-const levelDefinitionBytes = CONFIGURED_LEVEL_IDS.map((levelId, levelIndex) =>
-  Buffer.from(`{"levelId":"${levelId}","levelIndex":${levelIndex}}`, 'utf8'));
-const manifestBytes = Buffer.from(JSON.stringify(manifestPayload()), 'utf8');
-const catalogDigest = sha256(manifestBytes);
 
-test('NC-CATALOG-001 owns scalar LevelIndex and exact frozen ten-entry availability', () => {
+const catalogSourceUrl = new URL(
+  '../../docs/base-layer/config/level-catalog.proposed.json',
+  import.meta.url,
+);
+const catalogSourceText = readFileSync(catalogSourceUrl, 'utf8');
+
+test('NC-CATALOG-001 freezes exact v2/revision-3 identity and dense availability', () => {
   for (const valid of [0, 9, 10, 51, Number.MAX_SAFE_INTEGER]) {
     assert.equal(createLevelIndex(valid).ok, true);
   }
@@ -67,921 +70,1065 @@ test('NC-CATALOG-001 owns scalar LevelIndex and exact frozen ten-entry availabil
   }
 
   const summary = approvedCatalogSummary();
+  assert.equal(summary.schemaVersion, LEVEL_CATALOG_SCHEMA_VERSION);
   assert.equal(summary.catalogId, LEVEL_CATALOG_ID);
   assert.equal(summary.configVersion, LEVEL_CATALOG_CONFIG_VERSION);
+  assert.equal(summary.status, LEVEL_CATALOG_STATUS);
+  assert.equal(summary.runtimeApproved, LEVEL_CATALOG_RUNTIME_APPROVED);
+  assert.equal(summary.catalogDigestAlgorithm, LEVEL_CATALOG_DIGEST_ALGORITHM);
+  assert.equal(summary.catalogDigest, LEVEL_CATALOG_CANONICAL_DIGEST);
   assert.equal(summary.entries.length, 10);
+  assert.deepEqual(
+    summary.entries.map((entry) => entry.levelId),
+    CONFIGURED_LEVEL_IDS,
+  );
+  assert.deepEqual(
+    summary.entries.map((entry) => entry.sourceLayoutId),
+    CONFIGURED_SOURCE_LAYOUT_IDS,
+  );
+  assert.deepEqual(
+    summary.entries.map((entry) => entry.expectedFirstClearSeconds),
+    CONFIGURED_FIRST_CLEAR_SECONDS,
+  );
+  assert.equal(summary.entries.every((entry) => entry.revision === 3), true);
+  assert.equal(summary.entries[8].entryKind, 'explicit-repeat');
+  assert.equal(summary.entries[8].reusesLevelId, 'level-03');
+  assert.equal(summary.entries[9].reusesLevelId, 'level-04');
+  assert.deepEqual(summary.sourceSummary, {
+    uniqueAuthoredLayoutCount: 8,
+    uniqueAuthoredPlateCount: 104,
+    uniqueAuthoredHoleCount: 393,
+    uniqueAuthoredTripleCount: 131,
+  });
+  assert.deepEqual(summary.configuredSummary, {
+    explicitLevelCount: 10,
+    boardCount: 10,
+    configuredPlateCount: 132,
+    configuredHoleCount: 498,
+    configuredTripleCount: 166,
+  });
   assert.equal(Object.isFrozen(summary), true);
   assert.equal(Object.isFrozen(summary.entries), true);
   assert.equal(summary.entries.every(Object.isFrozen), true);
-  assert.deepEqual(
-    summary.entries.map((entry) => [entry.levelIndex, entry.levelId, entry.displayNumber, entry.revision]),
-    CONFIGURED_LEVEL_IDS.map((levelId, index) => [index, levelId, index + 1, 2]),
-  );
 
-  for (let index = 0; index < 10; index += 1) {
-    const available = getLevelCatalogAvailability(summary, levelIndex(index));
-    assert.equal(available.kind, 'available');
-    if (available.kind === 'available') {
-      assert.equal(available.entry.levelId, CONFIGURED_LEVEL_IDS[index]);
-      assert.equal(Object.isFrozen(available), true);
+  for (let value = 0; value < 10; value += 1) {
+    const availability = getLevelCatalogAvailability(summary, levelIndex(value));
+    assert.equal(availability.kind, 'available');
+    if (availability.kind === 'available') {
+      assert.equal(availability.entry.levelId, CONFIGURED_LEVEL_IDS[value]);
     }
   }
-  for (const index of [10, 51]) {
-    const scalar = levelIndex(index);
-    const unavailable = getLevelCatalogAvailability(summary, scalar);
-    assert.deepEqual(unavailable, { kind: 'not-configured', levelIndex: scalar });
-    assert.equal(Object.isFrozen(unavailable), true);
+  for (const value of [10, 51]) {
+    const scalar = levelIndex(value);
+    assert.deepEqual(
+      getLevelCatalogAvailability(summary, scalar),
+      { kind: 'not-configured', levelIndex: scalar },
+    );
   }
 
   const capability: LevelCatalogCapability = {
     getSummary: () => summary,
-    getAvailability: (index) => getLevelCatalogAvailability(summary, index),
+    getAvailability: (candidate) =>
+      getLevelCatalogAvailability(summary, candidate),
   };
   assert.equal(LEVEL_CATALOG.debugName, 'giai-do-vit.level-catalog');
   assert.equal(capability.getAvailability(levelIndex(9)).kind, 'available');
-  assert.equal('levelDefinition' in summary, false);
-  assert.equal('repository' in summary, false);
-  assert.equal('timer' in summary, false);
-  assert.equal('progression' in summary, false);
-});
 
-test('NC-CATALOG-002 binds exact manifest and independently hashed resource bytes', () => {
-  const summary = approvedCatalogSummary();
-  assert.equal(summary.catalogDigest, catalogDigest);
-  assert.equal(summary.catalogDigestAlgorithm, LEVEL_CATALOG_DIGEST_ALGORITHM);
-  assert.equal(summary.entries[0].levelDefinitionDigest, sha256(levelDefinitionBytes[0]));
-
-  const changedManifestDigest = sha256(Buffer.concat([manifestBytes, Buffer.from('\n')]));
-  assertCatalogError(
-    createLevelCatalogSummary(summaryDescriptor(), changedManifestDigest, actualDigestRecords()),
-    'level-catalog-integrity',
-  );
-
-  const mutatedBytes = Buffer.from(levelDefinitionBytes[0]);
-  mutatedBytes[0] ^= 1;
-  const mutatedRecords = actualDigestRecords();
-  mutatedRecords[0].levelDefinitionDigest = sha256(mutatedBytes);
-  assertCatalogError(
-    createLevelCatalogSummary(summaryDescriptor(), catalogDigest, mutatedRecords),
-    'level-catalog-integrity',
-  );
-
-  const newlineRecords = actualDigestRecords();
-  newlineRecords[0].levelDefinitionDigest = sha256(
-    Buffer.concat([levelDefinitionBytes[0], Buffer.from('\n')]),
-  );
-  assertCatalogError(
-    createLevelCatalogSummary(summaryDescriptor(), catalogDigest, newlineRecords),
-    'level-catalog-integrity',
-  );
-
-  const swapped = actualDigestRecords();
-  [swapped[0], swapped[1]] = [swapped[1], swapped[0]];
-  assertCatalogError(
-    createLevelCatalogSummary(summaryDescriptor(), catalogDigest, swapped),
-    'invalid-level-catalog-summary',
-  );
-});
-
-test('NC-CATALOG-002 rejects hidden/symbol extras and every fallback authority', () => {
-  const hiddenEntry = summaryDescriptor();
-  Object.defineProperty(hiddenEntry.entries[0], 'geometry', { value: {}, enumerable: false });
-  assertCatalogError(
-    createLevelCatalogSummary(hiddenEntry, catalogDigest, actualDigestRecords()),
-    'invalid-level-catalog-summary',
-  );
-
-  const symbolSummary = summaryDescriptor() as Record<PropertyKey, unknown>;
-  symbolSummary[Symbol('scene')] = true;
-  assertCatalogError(
-    createLevelCatalogSummary(symbolSummary, catalogDigest, actualDigestRecords()),
-    'invalid-level-catalog-summary',
-  );
-
-  const arrayExtra = summaryDescriptor();
-  Object.defineProperty(arrayExtra.entries, 'fallback', { value: 'level-01' });
-  assertCatalogError(
-    createLevelCatalogSummary(arrayExtra, catalogDigest, actualDigestRecords()),
-    'invalid-level-catalog-summary',
-  );
-
+  const serialized = JSON.stringify(summary);
   for (const forbidden of [
-    'moduloFallback', 'defaultLevelId', 'generatedLevel', 'screenshotPixels',
-    'ocr', 'sceneCapture', 'previousRunOutput',
+    '"definition"', '"geometry"', '"runtimePath"', '"registries"',
+    '"tuningHypothesis"', '"profiles"', '"media"',
   ]) {
-    const candidate = { ...summaryDescriptor(), [forbidden]: true };
-    assertCatalogError(
-      createLevelCatalogSummary(candidate, catalogDigest, actualDigestRecords()),
-      'invalid-level-catalog-summary',
-    );
+    assert.equal(serialized.includes(forbidden), false);
   }
 });
 
-test('NC-RUN-001 freezes input with exactly levelIndex and randomSeed', () => {
-  const input = mustValue(createScrewPuzzleRunInput({ levelIndex: 0, randomSeed: 0 }));
-  assert.deepEqual(Reflect.ownKeys(input), ['levelIndex', 'randomSeed']);
+test('NC-CATALOG-002 verifies the full catalog canonical digest semantics', () => {
+  const source = catalogCandidate();
+  const summary = mustValue(createLevelCatalogSummary(source, sha256Text));
+  assert.equal(summary.catalogDigest, LEVEL_CATALOG_CANONICAL_DIGEST);
+
+  const reformatted = JSON.parse(JSON.stringify(source, null, 2));
+  assert.equal(createLevelCatalogSummary(reformatted, sha256Text).ok, true);
+
+  const reordered = reverseObjectKeyOrder(source);
+  assert.equal(createLevelCatalogSummary(reordered, sha256Text).ok, true);
+
+  const semanticDrift = catalogCandidate();
+  semanticDrift.levels[0].balance.expectedFirstClearSeconds = 76;
+  assertCatalogError(
+    createLevelCatalogSummary(semanticDrift, sha256Text),
+    'level-config-integrity',
+    'catalog-canonical-json',
+  );
+
+  const orderedDrift = catalogCandidate();
+  [orderedDrift.levels[0], orderedDrift.levels[1]] =
+    [orderedDrift.levels[1], orderedDrift.levels[0]];
+  assertCatalogError(
+    createLevelCatalogSummary(orderedDrift, sha256Text),
+    'level-config-integrity',
+    'catalog-canonical-json',
+  );
+
+  const extra = catalogCandidate();
+  extra.generatedDefault = true;
+  assertCatalogError(
+    createLevelCatalogSummary(extra, sha256Text),
+    'invalid-level-config',
+    'catalog-shape',
+  );
+
+  const hidden = catalogCandidate();
+  Object.defineProperty(hidden, 'fallback', { value: true, enumerable: false });
+  assertCatalogError(
+    createLevelCatalogSummary(hidden, sha256Text),
+    'invalid-level-config',
+    'catalog-shape',
+  );
+
+  const symbol = catalogCandidate();
+  symbol[Symbol('runtime')] = true;
+  assertCatalogError(
+    createLevelCatalogSummary(symbol, sha256Text),
+    'invalid-level-config',
+    'catalog-shape',
+  );
+});
+
+test('NC-RUN-001 accepts only exact detached frozen input scalars', () => {
+  const source = { levelIndex: 0, randomSeed: 0xffff_ffff };
+  const input = mustValue(createScrewPuzzleRunInput(source));
+  source.levelIndex = 9;
+  assert.deepEqual(input, { levelIndex: 0, randomSeed: 0xffff_ffff });
   assert.equal(Object.isFrozen(input), true);
 
-  assert.equal(createScrewPuzzleRunInput({ levelIndex: 0 }).ok, false);
-  assert.equal(createScrewPuzzleRunInput({ levelIndex: 0, randomSeed: 1, levelId: 'level-01' }).ok, false);
-  assert.equal(createScrewPuzzleRunInput({ levelIndex: 0, randomSeed: 1, catalog: {} }).ok, false);
-  assert.equal(createScrewPuzzleRunInput({ levelIndex: 0, randomSeed: 1, firstClear: true }).ok, false);
+  for (const invalid of [
+    {}, { levelIndex: 0 }, { randomSeed: 0 },
+    { levelIndex: -1, randomSeed: 0 },
+    { levelIndex: 0.5, randomSeed: 0 },
+    { levelIndex: 0, randomSeed: -1 },
+    { levelIndex: 0, randomSeed: 0x1_0000_0000 },
+    { levelIndex: 0, randomSeed: 0, reward: 50 },
+  ]) {
+    assert.equal(createScrewPuzzleRunInput(invalid).ok, false);
+  }
 
-  const symbolExtra = { levelIndex: 0, randomSeed: 1 } as Record<PropertyKey, unknown>;
-  symbolExtra[Symbol('retention')] = true;
-  assert.equal(createScrewPuzzleRunInput(symbolExtra).ok, false);
-
-  const hiddenExtra = { levelIndex: 0, randomSeed: 1 };
-  Object.defineProperty(hiddenExtra, 'reward', { value: 50, enumerable: false });
-  assert.equal(createScrewPuzzleRunInput(hiddenExtra).ok, false);
+  const hidden = { levelIndex: 0, randomSeed: 1 };
+  Object.defineProperty(hidden, 'config', { value: {}, enumerable: false });
+  assert.equal(createScrewPuzzleRunInput(hidden).ok, false);
+  const symbol = { levelIndex: 0, randomSeed: 1 };
+  symbol[Symbol('route')] = true;
+  assert.equal(createScrewPuzzleRunInput(symbol).ok, false);
 });
 
-test('NC-RUN-002 validates scalars, Base errors and canonical success completion', async () => {
-  for (const valid of [0, 1, 10, 51, Number.MAX_SAFE_INTEGER]) {
-    assert.equal(createLevelIndex(valid).ok, true);
-  }
-  for (const valid of [0, 1, 0xffff_ffff]) {
-    assert.equal(createRunSeed(valid).ok, true);
-  }
-  for (const invalid of [-1, 1.5, 0x1_0000_0000, Number.NaN, '1']) {
-    assert.equal(createRunSeed(invalid).ok, false);
-  }
-
-  const errors: readonly BaseRunError[] = [
-    { code: 'level-not-found', levelIndex: levelIndex(10), message: 'not configured' },
-    { code: 'invalid-level-config', invariant: 'schema', message: 'invalid' },
-    { code: 'level-config-integrity', reference: 'level-01', message: 'digest drift' },
+test('NC-RUN-002 exposes only the six exact Base error alternatives and direct success', async () => {
+  const errorCodes: BaseRunError['code'][] = [
+    'invalid-input',
+    'level-not-found',
+    'invalid-level-config',
+    'level-config-integrity',
+    'cancelled',
+    'runtime-error',
   ];
-  const compatibilityAlias: ScrewPuzzleBaseRunError = errors[0];
-  assert.deepEqual(errors.map((error) => error.code), [
-    'level-not-found', 'invalid-level-config', 'level-config-integrity',
+  assert.deepEqual(errorCodes, [
+    'invalid-input',
+    'level-not-found',
+    'invalid-level-config',
+    'level-config-integrity',
+    'cancelled',
+    'runtime-error',
   ]);
-  assert.equal(compatibilityAlias.code, 'level-not-found');
-
-  const stablePaletteIds = ['yellow', 'teal-2', 'palette.v2', 'group:blue', 'snake_case'];
-  assert.equal(stablePaletteIds.every((value) => createPaletteId(value).ok), true);
-  for (const invalid of ['', ' teal', 'teal ', 'te al', 'teal\n', '\u0000teal', 'tÃ©al']) {
-    assert.equal(createPaletteId(invalid).ok, false);
-  }
-
-  const failingBase: ScrewPuzzleBaseLayer = {
-    async run() {
-      return { ok: false, error: errors[0] };
-    },
-  };
-  const failed = await failingBase.run(
-    mustValue(createScrewPuzzleRunInput({ levelIndex: 10, randomSeed: 1 })),
-  );
-  assert.equal(failed.ok, false);
-  if (!failed.ok) assert.equal(failed.error.code, 'level-not-found');
 
   const context = approvedOutputContext();
-  const completion = mustValue(createScrewPuzzleBaseRunCompletion({
-    output: passedOutput(),
-    outputValidationContext: context,
-  }));
-  const successfulBase: ScrewPuzzleBaseLayer = {
+  const output = mustValue(validateScrewPuzzleRunOutput(
+    passedOutput(context),
+    context,
+  ));
+  const layer: ScrewPuzzleBaseLayer = {
     async run() {
-      return { ok: true, value: completion };
+      return { ok: true, value: output };
     },
   };
-  const passed = await successfulBase.run(
-    mustValue(createScrewPuzzleRunInput({ levelIndex: 0, randomSeed: 1 })),
-  );
-  assert.equal(passed.ok, true);
-  if (passed.ok) {
-    assert.equal(passed.value, completion);
-    assert.deepEqual(
-      Reflect.ownKeys(passed.value),
-      ['output', 'outputValidationContext'],
-    );
-    assert.equal(Object.isFrozen(passed.value), true);
+  const completion = await layer.run(context.input);
+  assert.equal(completion.ok, true);
+  if (completion.ok) {
+    assert.deepEqual(Reflect.ownKeys(completion.value), [
+      'outcome', 'resolvedLevel', 'board', 'byColor', 'destination', 'settlement',
+    ]);
+    assert.equal('outputValidationContext' in completion.value, false);
+    assert.equal('output' in completion.value, false);
   }
+
+  const failedLayer: ScrewPuzzleBaseLayer = {
+    async run() {
+      return {
+        ok: false,
+        error: createBaseRuntimeError('mock', 'Mock Base failure.'),
+      };
+    },
+  };
+  const failure = await failedLayer.run(context.input);
+  assert.equal(failure.ok, false);
+  if (!failure.ok) assert.equal(failure.error.code, 'runtime-error');
 });
 
-test('NC-RUN-003 freezes mulberry32-v1 identity and deterministic draws', () => {
-  assert.equal(RUN_RANDOM_ALGORITHM, 'mulberry32-v1');
+test('NC-RUN-003 pins the one deterministic project-normalized random stream', () => {
+  assert.equal(
+    RUN_RANDOM_ALGORITHM,
+    'mulberry32-v1-project-normalization',
+  );
   assert.equal(RUN_SEED_SOURCE.debugName, 'giai-do-vit.run-seed-source');
+  assert.equal(createRunSeed(0).ok, true);
+  assert.equal(createRunSeed(0xffff_ffff).ok, true);
+  assert.equal(createRunSeed(-1).ok, false);
 
-  const first = mustValue(createMulberry32Random(0));
-  const second = mustValue(createMulberry32Random(0));
-  const expectedUint32 = [1144304738, 1416247, 958946056, 627933444, 2007157716];
-  assert.equal(first.algorithm, RUN_RANDOM_ALGORITHM);
-  assert.deepEqual(expectedUint32.map(() => first.nextUint32()), expectedUint32);
-  assert.deepEqual(expectedUint32.map(() => second.nextUint32()), expectedUint32);
-  assert.equal(first.draws, expectedUint32.length);
-
-  const floats = mustValue(createMulberry32Random(0xffff_ffff));
-  for (let index = 0; index < 64; index += 1) {
-    const draw = floats.nextFloat();
-    assert.ok(draw >= 0 && draw < 1);
-  }
-  assert.equal(createMulberry32Random(0x1_0000_0000).ok, false);
+  const left = mustValue(createMulberry32Random(0x1234_5678));
+  const right = mustValue(createMulberry32Random(0x1234_5678));
+  const different = mustValue(createMulberry32Random(0x1234_5679));
+  const leftDraws = Array.from({ length: 8 }, () => left.nextUint32());
+  const rightDraws = Array.from({ length: 8 }, () => right.nextUint32());
+  const differentDraws = Array.from({ length: 8 }, () => different.nextUint32());
+  assert.deepEqual(leftDraws, [
+    455919406, 4042750857, 4036713555, 1004527575,
+    3885174651, 3342903291, 1200158424, 1464636653,
+  ]);
+  assert.deepEqual(leftDraws, rightDraws);
+  assert.notDeepEqual(leftDraws, differentDraws);
+  assert.equal(left.draws, 8);
+  assert.equal(Object.isFrozen(left), true);
 });
 
-test('NC-RUN-004 canonicalizes an exact frozen-start validation context', () => {
+test('NC-RUN-004 binds output proof to exact catalog/input/start inventory', () => {
   const summary = approvedCatalogSummary();
+  const input = approvedInput();
   const context = mustValue(createScrewPuzzleRunOutputValidationContext(
-    summary, outputContextCandidate(),
+    summary,
+    input,
+    { colorInventory: uniformColorInventory() },
   ));
+  assert.equal(context.input, input);
+  assert.equal(context.resolvedLevel.levelId, 'level-01');
+  assert.equal(context.resolvedLevel.levelRevision, LEVEL_DEFINITION_REVISION);
+  assert.equal(context.resolvedLevel.expectedPlateCount, 4);
+  assert.equal(context.resolvedLevel.expectedHoleCount, 15);
+  assert.equal(context.startFacts.totalScrewCount, 15);
   assert.deepEqual(
-    Reflect.ownKeys(context),
-    ['resolvedLevel', 'phaseCount', 'paletteInventory'],
-  );
-  assert.equal(context.resolvedLevel.catalogDigest, catalogDigest);
-  assert.equal(context.resolvedLevel.levelDefinitionDigest, sha256(levelDefinitionBytes[0]));
-  assert.equal(context.phaseCount, 2);
-  assert.deepEqual(
-    context.paletteInventory.map((row) => [row.paletteId, row.totalScrewCount]),
-    [['yellow', 9], ['teal', 6], ['violet', 3]],
+    context.startFacts.colorInventory.map((row) => row.paletteId),
+    CONFIGURED_PALETTE_IDS,
   );
   assert.equal(Object.isFrozen(context), true);
   assert.equal(Object.isFrozen(context.resolvedLevel), true);
-  assert.equal(Object.isFrozen(context.paletteInventory), true);
-  assert.equal(context.paletteInventory.every(Object.isFrozen), true);
+  assert.equal(Object.isFrozen(context.startFacts.colorInventory), true);
 
-  const structuralSummaryClone = structuredClone(summary) as unknown as CanonicalLevelCatalogSummary;
-  assertContextError(createScrewPuzzleRunOutputValidationContext(
-    structuralSummaryClone, outputContextCandidate(),
-  ), 'catalog-summary');
-
-  const hidden = outputContextCandidate();
-  Object.defineProperty(hidden, 'geometry', { value: {}, enumerable: false });
-  assertContextError(createScrewPuzzleRunOutputValidationContext(
-    summary, hidden,
-  ), 'context-shape');
-
-  const symbolRow = outputContextCandidate();
-  (symbolRow.paletteInventory[0] as Record<PropertyKey, unknown>)[Symbol('configured')] = true;
-  assertContextError(createScrewPuzzleRunOutputValidationContext(
-    summary, symbolRow,
-  ), 'palette-inventory-row-shape');
-
-  const arrayExtra = outputContextCandidate();
-  Object.defineProperty(arrayExtra.paletteInventory, 'defaultPalette', { value: 'yellow' });
-  assertContextError(createScrewPuzzleRunOutputValidationContext(
-    summary, arrayExtra,
-  ), 'palette-inventory-shape');
-
-  assertContextError(createScrewPuzzleRunOutputValidationContext(
-    summary, { ...outputContextCandidate(), levelIndex: 10 },
-  ), 'level-availability');
-
-  const invalidConfiguredTotal = outputContextCandidate();
-  invalidConfiguredTotal.paletteInventory[0].totalScrewCount = 10;
-  assertContextError(createScrewPuzzleRunOutputValidationContext(
-    summary, invalidConfiguredTotal,
-  ), 'palette-inventory-total');
-});
-
-test('NC-RUN-004 accepts exact detached pass/fail facts with dynamic palettes', () => {
-  const context = approvedOutputContext();
-  const mutablePass = passedOutput();
-  const passed = mustValue(validateScrewPuzzleRunOutput(mutablePass, context));
-  const failed = mustValue(validateScrewPuzzleRunOutput(failedOutput(), context));
-
-  mutablePass.byPalette[0].paletteId = 'mutated';
-  mutablePass.resolvedLevel.levelId = 'level-10';
-  assert.equal(passed.outcome.reason, 'all-phases-cleared');
-  assert.equal(failed.outcome.reason, 'rack-full');
-  assert.deepEqual(passed.byPalette.map((row) => row.paletteId), ['yellow', 'teal', 'violet']);
-  assert.equal(passed.resolvedLevel.levelId, 'level-01');
-  assert.equal(Object.isFrozen(passed), true);
-  assert.equal(Object.isFrozen(passed.outcome), true);
-  assert.equal(Object.isFrozen(passed.resolvedLevel), true);
-  assert.equal(Object.isFrozen(passed.byPalette), true);
-  assert.equal(passed.byPalette.every(Object.isFrozen), true);
-});
-
-test('NC-RUN-004 canonicalizes only an exact immutable Base success wrapper', () => {
-  const context = approvedOutputContext();
-  const mutableOutput = passedOutput();
-  const completion = mustValue(createScrewPuzzleBaseRunCompletion({
-    output: mutableOutput,
-    outputValidationContext: context,
+  const differentSeedInput = mustValue(createScrewPuzzleRunInput({
+    levelIndex: 0,
+    randomSeed: 0x1234_5678,
   }));
+  assertContextError(createScrewPuzzleRunOutputValidationContext(
+    summary,
+    differentSeedInput,
+    { colorInventory: uniformColorInventory() },
+  ), 'output-context-seed-inventory');
 
-  mutableOutput.resolvedLevel.levelId = 'level-10';
-  mutableOutput.byPalette[0].paletteId = 'mutated';
-  assert.deepEqual(
-    Reflect.ownKeys(completion),
-    ['output', 'outputValidationContext'],
+  const summaryClone = JSON.parse(JSON.stringify(summary));
+  assertContextError(createScrewPuzzleRunOutputValidationContext(
+    summaryClone,
+    input,
+    { colorInventory: uniformColorInventory() },
+  ), 'catalog-verification');
+  assertContextError(createScrewPuzzleRunOutputValidationContext(
+    summary,
+    { ...input },
+    { colorInventory: uniformColorInventory() },
+  ), 'run-input-verification');
+
+  const missingInput = mustValue(createScrewPuzzleRunInput({
+    levelIndex: 10,
+    randomSeed: 7,
+  }));
+  const missing = createScrewPuzzleRunOutputValidationContext(
+    summary,
+    missingInput,
+    { colorInventory: uniformColorInventory() },
   );
-  assert.equal(completion.output.resolvedLevel.levelId, 'level-01');
-  assert.equal(completion.output.byPalette[0].paletteId, 'yellow');
-  assert.equal(completion.outputValidationContext, context);
-  assert.equal(Object.isFrozen(completion), true);
-  assert.equal(Object.isFrozen(completion.output), true);
+  assert.equal(missing.ok, false);
+  if (!missing.ok) assert.equal(missing.error.code, 'level-not-found');
 
-  const hidden = { output: passedOutput(), outputValidationContext: context };
-  Object.defineProperty(hidden, 'reward', { value: 50, enumerable: false });
-  assert.equal(createScrewPuzzleBaseRunCompletion(hidden).ok, false);
-
-  const symbol = { output: passedOutput(), outputValidationContext: context };
-  (symbol as Record<PropertyKey, unknown>)[Symbol('handoff')] = true;
-  assert.equal(createScrewPuzzleBaseRunCompletion(symbol).ok, false);
-
-  assert.equal(createScrewPuzzleBaseRunCompletion({
-    output: passedOutput(),
-    outputValidationContext: context,
-    firstClear: true,
-  }).ok, false);
-
-  const contextClone = structuredClone(context) as CanonicalScrewPuzzleRunOutputValidationContext;
-  assert.equal(createScrewPuzzleBaseRunCompletion({
-    output: passedOutput(),
-    outputValidationContext: contextClone,
-  }).ok, false);
+  const invented = uniformColorInventory();
+  invented[4].paletteId = 'invented';
+  assertContextError(createScrewPuzzleRunOutputValidationContext(
+    summary,
+    input,
+    { colorInventory: invented },
+  ), 'output-context-color-inventory');
 });
 
-test('NC-RUN-004 binds identity, phase count and exact palette inventory', () => {
+test('NC-RUN-005 validates exact six-group pass facts and frozen-start conservation', () => {
   const context = approvedOutputContext();
-
-  const fakeCatalogDigest = passedOutput();
-  fakeCatalogDigest.resolvedLevel.catalogDigest = '0'.repeat(64);
-  assertOutputInvariant(fakeCatalogDigest, 'resolved-level-expectation', context);
-
-  const fakeDefinitionDigest = passedOutput();
-  fakeDefinitionDigest.resolvedLevel.levelDefinitionDigest = 'f'.repeat(64);
-  assertOutputInvariant(fakeDefinitionDigest, 'resolved-level-expectation', context);
-
-  const fakePhase = passedOutput();
-  fakePhase.phaseCount = 1;
-  fakePhase.completedPhaseCount = 1;
-  assertOutputInvariant(fakePhase, 'phase-expectation', context);
-
-  const inventedPalette = passedOutput();
-  inventedPalette.byPalette[1].paletteId = 'invented-palette';
-  assertOutputInvariant(inventedPalette, 'palette-expectation-identity', context);
-
-  const reordered = passedOutput();
-  [reordered.byPalette[0], reordered.byPalette[1]] = [
-    reordered.byPalette[1], reordered.byPalette[0],
-  ];
-  assertOutputInvariant(reordered, 'palette-expectation-identity', context);
-
-  const duplicate = passedOutput();
-  duplicate.byPalette[1].paletteId = duplicate.byPalette[0].paletteId;
-  assertOutputInvariant(duplicate, 'palette-duplicate', context);
-
-  const missing = passedOutput();
-  missing.byPalette.pop();
-  assertOutputInvariant(missing, 'palette-shape', context);
-
-  const extra = passedOutput();
-  extra.byPalette.push({
-    paletteId: 'blue',
-    totalScrewCount: 3,
-    matchedScrewCount: 3,
-    rackCommittedScrewCount: 0,
-    remainingScrewCount: 0,
+  const mutableSource = passedOutput(context);
+  const result = validateScrewPuzzleRunOutput(mutableSource, context);
+  assert.equal(result.ok, true);
+  if (!result.ok) assert.fail(result.error.message);
+  assert.deepEqual(Reflect.ownKeys(result.value), [
+    'outcome', 'resolvedLevel', 'board', 'byColor', 'destination', 'settlement',
+  ]);
+  assert.deepEqual(result.value.outcome, {
+    kind: 'passed',
+    reason: 'board-cleared',
   });
-  assertOutputInvariant(extra, 'palette-shape', context);
+  assert.equal(result.value.byColor.length, 5);
+  assert.equal(result.value.board.totalPlateCount, 4);
+  assert.equal(result.value.board.totalScrewCount, 15);
+  assert.equal(result.value.destination.completedTargetBoxCount, 5);
+  assertDeepFrozen(result.value);
 
-  const totalDrift = passedOutput();
-  totalDrift.byPalette[0].totalScrewCount = 12;
-  totalDrift.byPalette[0].matchedScrewCount = 12;
-  totalDrift.totalScrewCount = 21;
-  totalDrift.matchedScrewCount = 21;
-  totalDrift.removedScrewCount = 21;
-  assertOutputInvariant(totalDrift, 'palette-expectation-total', context);
+  mutableSource.board.matchedScrewCount = 0;
+  mutableSource.byColor[0].matchedScrewCount = 0;
+  mutableSource.resolvedLevel.levelId = 'level-10';
+  assert.equal(result.value.board.matchedScrewCount, 15);
+  assert.equal(result.value.byColor[0].matchedScrewCount, 3);
+  assert.equal(result.value.resolvedLevel.levelId, 'level-01');
 
-  const exploit = onePhaseInventedPaletteExploit();
-  assert.equal(validateScrewPuzzleRunOutput(exploit, context).ok, false);
-  assert.equal(createScrewPuzzleCompletedRun({
-    runId: 'exploit-run',
-    input: { levelIndex: 0, randomSeed: 1 },
-    output: exploit,
-    startedAtMs: 0,
-    endedAtMs: 1,
-  }, context).ok, false);
-});
+  const forged = passedOutput(context);
+  forged.board.totalScrewCount = 30;
+  forged.board.removedScrewCount = 30;
+  forged.board.matchedScrewCount = 30;
+  forged.byColor = forged.byColor.map((row) => ({
+    ...row,
+    totalScrewCount: 6,
+    matchedScrewCount: 6,
+  }));
+  forged.destination.targetBoxCommittedScrewCount = 30;
+  forged.destination.completedTargetBoxCount = 10;
+  assertOutputInvariant(forged, 'board-accounting', context);
 
-test('NC-RUN-005 keeps cancellation/config/runtime errors outside output and envelope', () => {
-  const context = approvedOutputContext();
-  const cancelled: BaseRunError = { code: 'cancelled', message: 'Player confirmed exit.' };
-  const notFound: ScrewPuzzleBaseRunError = {
-    code: 'level-not-found',
-    levelIndex: levelIndex(51),
-    message: 'No configured entry.',
+  const identityDrift = passedOutput(context);
+  identityDrift.resolvedLevel = {
+    ...identityDrift.resolvedLevel,
+    runtimeApproved: true,
   };
-  assert.equal(validateScrewPuzzleRunOutput(cancelled, context).ok, false);
-  assert.equal(validateScrewPuzzleRunOutput(notFound, context).ok, false);
-  assert.equal(createScrewPuzzleCompletedRun({
-    runId: 'run-error',
-    input: { levelIndex: 0, randomSeed: 1 },
-    output: notFound,
-    startedAtMs: 0,
-    endedAtMs: 1,
-  }, context).ok, false);
-
-  assert.equal(validateScrewPuzzleRunOutput({
-    ...passedOutput(),
-    outcome: { kind: 'cancelled', reason: 'player-exit' },
-  }, context).ok, false);
-  assert.equal(validateScrewPuzzleRunOutput({
-    ...passedOutput(),
-    outcome: { kind: 'failed', reason: 'timeout' },
-  }, context).ok, false);
+  assertOutputInvariant(identityDrift, 'resolved-level-identity', context);
 });
 
-test('NC-RUN-006 freezes only five envelope keys and matches input/output level', () => {
-  const context = approvedOutputContext();
-  const validatedOutput = mustValue(validateScrewPuzzleRunOutput(passedOutput(), context));
-  const detachedOutput = structuredClone(validatedOutput);
+test('NC-RUN-006 keeps the five-key envelope metadata-only and seed-bound', () => {
+  const context = approvedOutputContext(0x1234_5678);
+  const output = passedOutput(context);
   const envelope = mustValue(createScrewPuzzleCompletedRun({
     runId: 'run-001',
-    input: { levelIndex: 0, randomSeed: 42 },
-    output: detachedOutput,
-    startedAtMs: 10,
-    endedAtMs: 20,
+    input: { ...context.input },
+    output,
+    startedAtMs: 100,
+    endedAtMs: 200,
   }, context));
-  assert.deepEqual(
-    Reflect.ownKeys(envelope),
-    ['runId', 'input', 'output', 'startedAtMs', 'endedAtMs'],
-  );
+  assert.deepEqual(Reflect.ownKeys(envelope), [
+    'runId', 'input', 'output', 'startedAtMs', 'endedAtMs',
+  ]);
   assert.equal(Object.isFrozen(envelope), true);
-  assert.equal(Object.isFrozen(envelope.input), true);
-  assert.equal(Object.isFrozen(envelope.output), true);
-  assert.equal(createRunId('run-001').ok, true);
-  assert.equal(createRunId('   ').ok, false);
-  assert.equal(createScrewPuzzleCompletedRun({ ...envelope, firstClear: true }, context).ok, false);
-  assert.equal(createScrewPuzzleCompletedRun({ ...envelope, endedAtMs: 9 }, context).ok, false);
+  assert.equal(envelope.input.randomSeed, 0x1234_5678);
+  assert.equal('reward' in envelope, false);
+  assert.equal('progression' in envelope, false);
+  assert.equal('outputValidationContext' in envelope, false);
 
-  const levelMismatch = createScrewPuzzleCompletedRun({
+  const seedDrift = createScrewPuzzleCompletedRun({
     ...envelope,
-    input: { levelIndex: 1, randomSeed: 42 },
+    input: { levelIndex: 0, randomSeed: 0x1234_5679 },
   }, context);
-  assert.equal(levelMismatch.ok, false);
-  if (!levelMismatch.ok) assert.equal(levelMismatch.error.field, 'input-output');
-
-  const hidden = { ...envelope };
-  Object.defineProperty(hidden, 'save', { value: true, enumerable: false });
-  assert.equal(createScrewPuzzleCompletedRun(hidden, context).ok, false);
-});
-
-test('NC-RUN-007 enforces global, per-palette and top-level conservation', () => {
-  assertOutputInvariant({ ...failedOutput(), totalScrewCount: 19 }, 'total-conservation');
-  assertOutputInvariant({ ...failedOutput(), removedScrewCount: 13 }, 'removed-conservation');
-
-  const rowConservation = failedOutput();
-  rowConservation.byPalette[0].remainingScrewCount = 2;
-  assertOutputInvariant(rowConservation, 'palette-conservation');
-
-  const paletteSums = failedOutput();
-  paletteSums.byPalette[0].matchedScrewCount = 3;
-  paletteSums.byPalette[0].remainingScrewCount = 4;
-  assertOutputInvariant(paletteSums, 'palette-global-sums');
-
-  const matchedTriples = failedOutput();
-  matchedTriples.byPalette[0].matchedScrewCount = 5;
-  matchedTriples.byPalette[0].remainingScrewCount = 2;
-  assertOutputInvariant(matchedTriples, 'palette-triples');
-
-  const duplicate = failedOutput();
-  duplicate.byPalette[1].paletteId = 'yellow';
-  assertOutputInvariant(duplicate, 'palette-duplicate');
-
-  const negative = failedOutput();
-  negative.byPalette[0].rackCommittedScrewCount = -1;
-  assertOutputInvariant(negative, 'palette-counter-domain');
-
-  assertOutputInvariant({ ...failedOutput(), completedPhaseCount: 3 }, 'completed-phase-range');
-  assertOutputInvariant({ ...failedOutput(), activeTransferCount: 1 }, 'terminal-settled');
-  assertOutputInvariant({ ...failedOutput(), activeTripleRemovalCount: 1 }, 'terminal-settled');
-  assertOutputInvariant({ ...failedOutput(), outstandingReservationCount: 1 }, 'terminal-settled');
-});
-
-test('NC-RUN-008 requires every phase and screw settled for pass', () => {
-  assertOutputInvariant({ ...passedOutput(), completedPhaseCount: 1 }, 'passed-terminal');
-  assertOutputInvariant({ ...failedOutput(), outcome: passedOutcome() }, 'passed-terminal');
-
-  const identityMismatch = passedOutput();
-  identityMismatch.resolvedLevel.levelId = 'level-02';
-  assertOutputInvariant(identityMismatch, 'resolved-level-identity');
-
-  const hiddenResolved = passedOutput();
-  Object.defineProperty(hiddenResolved.resolvedLevel, 'levelDefinition', {
-    value: {}, enumerable: false,
-  });
-  assertOutputInvariant(hiddenResolved, 'resolved-level-shape');
-});
-
-test('NC-RUN-009 requires strict incomplete-phase rack-full failure facts', () => {
-  assertOutputInvariant({ ...failedOutput(), completedPhaseCount: 2 }, 'failed-phase');
-
-  const fourRack = failureWithFourRackScrews();
-  assertOutputInvariant(fourRack, 'failed-rack');
-
-  const zeroRemaining = failedOutput();
-  zeroRemaining.remainingScrewCount = 0;
-  assert.equal(validateScrewPuzzleRunOutput(zeroRemaining, approvedOutputContext()).ok, false);
-
-  const pendingTriple = failedOutput();
-  pendingTriple.byPalette[0].rackCommittedScrewCount = 3;
-  pendingTriple.byPalette[0].remainingScrewCount = 0;
-  pendingTriple.byPalette[1].rackCommittedScrewCount = 1;
-  pendingTriple.byPalette[1].remainingScrewCount = 2;
-  pendingTriple.byPalette[2].rackCommittedScrewCount = 1;
-  pendingTriple.byPalette[2].remainingScrewCount = 2;
-  assertOutputInvariant(pendingTriple, 'failed-rack-palette');
-
-  const settled = mustValue(validateScrewPuzzleRunOutput(
-    failedOutput(), approvedOutputContext(),
-  ));
-  assert.equal(settled.rackCommittedScrewCount, 5);
-  assert.equal(settled.remainingScrewCount > 0, true);
-  assert.equal(settled.completedPhaseCount < settled.phaseCount, true);
-  assert.equal(settled.byPalette.every((row) => row.rackCommittedScrewCount < 3), true);
-});
-
-test('NC-RUN-010 rejects old source fields/reasons and all foreign decisions', async () => {
-  const contractModule = await import('../../assets/app/contracts/base-run.ts');
-  for (const removedSymbol of [
-    'AUTHORED_LAYOUT_IDS', 'SCREW_COLORS', 'AuthoredLayoutId', 'RemainingByColor',
-  ]) {
-    assert.equal(removedSymbol in contractModule, false);
+  assert.equal(seedDrift.ok, false);
+  if (!seedDrift.ok) {
+    assert.equal(seedDrift.error.invariant, 'input-context-identity');
   }
 
-  const oldOutput = {
-    outcome: { kind: 'passed', reason: 'all-screws-cleared' },
-    resolvedLayoutId: 'Customs1',
-    totalScrewCount: 15,
-    removedScrewCount: 15,
-    completedTargetBoxCount: 5,
-    remainingByColor: { yellow: 0, green: 0, pink: 0, orange: 0, brown: 0 },
-    temporaryTrayCommittedCount: 0,
+  assert.equal(createScrewPuzzleCompletedRun({
+    ...envelope,
+    reward: 50,
+  }, context).ok, false);
+  assert.equal(createScrewPuzzleCompletedRun({
+    ...envelope,
+    endedAtMs: 99,
+  }, context).ok, false);
+
+  const cancellation = mustValue(createCancelledRunError(context));
+  assert.deepEqual(cancellation, {
+    code: 'cancelled',
+    reason: 'confirmed-exit',
+    levelIndex: 0,
+    levelId: 'level-01',
+    cleanup: 'settled-idempotent',
+    message: 'Run cancelled after idempotent Base cleanup; no normal output exists.',
+  });
+  assert.equal('output' in cancellation, false);
+  const cancellationAsOutput = validateScrewPuzzleRunOutput(
+    cancellation,
+    context,
+  );
+  assert.equal(cancellationAsOutput.ok, false);
+  const cancellationEnvelope = createScrewPuzzleCompletedRun({
+    ...envelope,
+    output: cancellation,
+  }, context);
+  assert.equal(cancellationEnvelope.ok, false);
+  if (!cancellationEnvelope.ok) {
+    assert.equal(cancellationEnvelope.error.invariant, 'output');
+  }
+});
+
+test('NC-RUN-007 accepts only settled-full five-slot temporary-tray failure', () => {
+  const context = approvedOutputContext();
+  const failure = validateScrewPuzzleRunOutput(failedOutput(context), context);
+  assert.equal(failure.ok, true);
+  if (!failure.ok) assert.fail(failure.error.message);
+  assert.deepEqual(failure.value.outcome, {
+    kind: 'failed',
+    reason: 'temporary-tray-settled-full',
+  });
+  assert.equal(failure.value.board.temporaryTrayScrewCount, 5);
+  assert.equal(failure.value.board.remainingScrewCount > 0, true);
+  assert.equal(failure.value.destination.temporaryTrayCommittedScrewCount, 5);
+
+  const four = failedOutput(context);
+  four.board.removedScrewCount = 7;
+  four.board.temporaryTrayScrewCount = 4;
+  four.board.remainingScrewCount = 8;
+  four.byColor[1] = {
+    ...four.byColor[1],
+    temporaryTrayScrewCount: 1,
+    remainingScrewCount: 2,
+  };
+  four.destination.temporaryTrayCommittedScrewCount = 4;
+  assertOutputInvariant(four, 'failed-terminal', context);
+});
+
+test('NC-RUN-008 requires every terminal settlement counter to be zero', () => {
+  const context = approvedOutputContext();
+  const output = failedOutput(context);
+  assert.equal(validateScrewPuzzleRunOutput(output, context).ok, true);
+  assert.deepEqual(output.settlement, {
     outstandingReservationCount: 0,
     activeTransferCount: 0,
-  };
-  assertOutputInvariant(oldOutput, 'output-shape');
-  assertOutputInvariant({
-    ...failedOutput(),
-    outcome: { kind: 'failed', reason: 'temporary-tray-full' },
-  }, 'outcome-kind');
+    activeReplacementCount: 0,
+    activeDrainCount: 0,
+    pendingTerminalTransactionCount: 0,
+  });
 
-  for (const [field, foreignValue] of [
-    ['levelDefinition', {}], ['phases', []], ['geometry', {}], ['reward', 50],
-    ['firstClear', true], ['nextLevelIndex', 1], ['save', true],
-    ['navigation', 'map'], ['actionCount', 3], ['rotationCount', 1], ['lockCount', 1],
+  const unsettled = failedOutput(context);
+  unsettled.settlement.activeReplacementCount = 1;
+  assertOutputInvariant(unsettled, 'terminal-settlement', context);
+
+  const hidden = failedOutput(context);
+  Object.defineProperty(hidden.settlement, 'pendingAnimationCount', {
+    value: 0,
+    enumerable: false,
+  });
+  assertOutputInvariant(hidden, 'terminal-settlement', context);
+});
+
+test('NC-RUN-009 enforces completed-box, queue-replacement and active-color invariants', () => {
+  const context = approvedOutputContext();
+
+  const completedBoxDrift = failedOutput(context);
+  completedBoxDrift.destination.completedTargetBoxCount = 0;
+  completedBoxDrift.destination.remainingTargetColorQueueCount = 2;
+  assertOutputInvariant(
+    completedBoxDrift,
+    'destination-completed-box-accounting',
+    context,
+  );
+
+  const replacementDrift = failedOutput(context);
+  replacementDrift.destination.remainingTargetColorQueueCount = 2;
+  assertOutputInvariant(
+    replacementDrift,
+    'destination-queue-replacement-accounting',
+    context,
+  );
+
+  assertOutputInvariant(
+    fourPartialColorFailure(context),
+    'destination-active-color-capacity',
+    context,
+  );
+});
+
+test('NC-RUN-010 removes stale phase/rack APIs without downstream leakage', async () => {
+  const runModule = await import('../../assets/app/contracts/base-run.ts');
+  const catalogModule = await import('../../assets/app/contracts/level-catalog.ts');
+  for (const forbiddenExport of [
+    'createPaletteId',
+    'createScrewPuzzleBaseRunCompletion',
+    'LEVEL_DEFINITION_DIGEST_ALGORITHM',
+  ]) {
+    assert.equal(forbiddenExport in runModule, false);
+    assert.equal(forbiddenExport in catalogModule, false);
+  }
+
+  const context = approvedOutputContext();
+  for (const [field, value] of [
+    ['reward', 50],
+    ['progression', { next: 1 }],
+    ['save', { required: true }],
+    ['route', 'map'],
+    ['trace', { draws: 1 }],
+    ['runtimeApprovalClaim', true],
   ] as const) {
-    assertOutputInvariant({ ...passedOutput(), [field]: foreignValue }, 'output-shape');
+    const foreign = passedOutput(context);
+    foreign[field] = value;
+    assertOutputInvariant(foreign, 'output-shape', context);
+  }
+  for (const [field, value] of [
+    ['geometry', { plates: [] }],
+    ['levelDefinition', { id: 'forbidden' }],
+  ] as const) {
+    const foreign = passedOutput(context);
+    foreign.resolvedLevel[field] = value;
+    assertOutputInvariant(foreign, 'resolved-level-identity', context);
   }
 
-  const symbolOutput = passedOutput() as Record<PropertyKey, unknown>;
-  symbolOutput[Symbol('wallet')] = 50;
-  assertOutputInvariant(symbolOutput, 'output-shape');
+  const runSource = readFileSync(
+    new URL('../../assets/app/contracts/base-run.ts', import.meta.url),
+    'utf8',
+  );
+  const catalogSource = readFileSync(
+    new URL('../../assets/app/contracts/level-catalog.ts', import.meta.url),
+    'utf8',
+  );
+  for (const stale of [
+    'phaseCount', 'completedPhaseCount', 'rackCommittedScrewCount',
+    'byPalette', 'all-phases-cleared', 'rack-full',
+    'createScrewPuzzleBaseRunCompletion',
+  ]) {
+    assert.equal(runSource.includes(stale), false);
+  }
+  for (const stale of [
+    '1.0.1-gate0-approved', 'sha256-exact-packaged-bytes-v1',
+    'LEVEL_DEFINITION_DIGEST_ALGORITHM',
+  ]) {
+    assert.equal(catalogSource.includes(stale), false);
+  }
 
-  const hiddenPalette = passedOutput();
-  Object.defineProperty(hiddenPalette.byPalette[0], 'reward', { value: 50 });
-  assertOutputInvariant(hiddenPalette, 'palette-row-shape');
-
-  const arrayExtra = passedOutput();
-  Object.defineProperty(arrayExtra.byPalette, 'fixedColors', { value: true });
-  assertOutputInvariant(arrayExtra, 'palette-shape');
 });
 
-test('NC-PROG-001 preserved queries compile through the LevelIndex re-export', () => {
-  const level0 = levelIndex(0);
-  const mock: LevelProgressionCapability = {
-    getView: () => Object.freeze({ highestUnlockedLevelIndex: level0 }),
-    isLevelUnlocked: (candidate) => candidate <= level0,
-    isFirstClear: (candidate) => candidate === level0,
-    async recordPassedLevel(runId, candidate) {
-      return { ok: true, value: advancedResult(runId, candidate, levelIndex(1)) };
+test('NC-PROG-FIN-001 validates exact locked, playable, and completed states', () => {
+  const catalog = approvedCatalogCapability();
+  const cases = [
+    { kind: 'completed', levelIndex: 0 },
+    { kind: 'playable', levelIndex: 5 },
+    { kind: 'locked', levelIndex: 6 },
+  ] as const;
+
+  for (const candidate of cases) {
+    const state = mustValue(validateLevelProgressionLevelState(candidate, catalog));
+    assert.deepEqual(Reflect.ownKeys(state), ['kind', 'levelIndex']);
+    assert.deepEqual(state, candidate);
+    assert.notEqual(state, candidate);
+    assert.equal(Object.isFrozen(state), true);
+  }
+});
+
+test('NC-PROG-FIN-002 enforces exact catalog boundaries and typed query errors', () => {
+  const catalog = approvedCatalogCapability();
+  for (let value = 0; value < 10; value += 1) {
+    assert.equal(mustValue(validateGetLevelStateInput(value, catalog)), value);
+  }
+
+  for (const value of [10, 51, Number.MAX_SAFE_INTEGER]) {
+    const result = validateGetLevelStateInput(value, catalog);
+    assertProgressionQueryError(result, 'level-not-configured');
+    if (!result.ok && result.error.code === 'level-not-configured') {
+      assert.equal(result.error.levelIndex, value);
+      assert.equal(Object.isFrozen(result.error), true);
+    }
+  }
+
+  for (const value of [-1, 1.5, Number.MAX_SAFE_INTEGER + 1, NaN, Infinity, '1']) {
+    const result = validateGetLevelStateInput(value, catalog);
+    assertProgressionQueryError(result, 'invalid-level-progression-query');
+    if (!result.ok && result.error.code === 'invalid-level-progression-query') {
+      assert.equal(result.error.field, 'levelIndex');
+    }
+  }
+
+  const summary = approvedCatalogSummary();
+  const throwing = Object.freeze({
+    getSummary: () => summary,
+    getAvailability() {
+      throw new Error('provider unavailable');
     },
-  };
-  assert.equal(LEVEL_PROGRESSION.debugName, 'giai-do-vit.level-progression');
-  assert.equal(mock.getView().highestUnlockedLevelIndex, 0);
-  assert.equal(mock.isLevelUnlocked(level0), true);
-  assert.equal(mock.isFirstClear(level0), true);
+  }) as LevelCatalogCapability;
+  assertProgressionContractError(
+    validateGetLevelStateInput(0, throwing),
+    'catalog-availability',
+  );
+
+  const malformed = Object.freeze({
+    getSummary: () => summary,
+    getAvailability: () => ({ kind: 'available', entry: { levelIndex: 0 } }),
+  }) as unknown as LevelCatalogCapability;
+  assertProgressionContractError(
+    validateGetLevelStateInput(0, malformed),
+    'catalog-availability',
+  );
+
+  const mismatched = Object.freeze({
+    getSummary: () => summary,
+    getAvailability: (candidate: LevelIndex) => ({
+      kind: 'not-configured',
+      levelIndex: candidate,
+    }),
+  }) as LevelCatalogCapability;
+  assertProgressionContractError(
+    validateGetLevelStateInput(0, mismatched),
+    'catalog-availability',
+  );
 });
 
-test('NC-PROG-002 preserved evidence distinguishes advanced, replay, duplicate and conflict', () => {
-  const runId = runIdentity('run-progress-1');
-  const level0 = levelIndex(0);
-  const level1 = levelIndex(1);
-  const advanced = advancedResult(runId, level0, level1);
-  const replay = replayResult(runIdentity('run-replay-1'), level0, level1);
-  const duplicate: RecordPassedLevelResult = {
-    ...advanced,
-    execution: 'duplicate',
-    ownerStateChanged: false,
-  };
-  const conflict: LevelProgressionCommandError = {
-    code: 'idempotency-conflict',
-    runId,
-    originalLevelIndex: level0,
-    attemptedLevelIndex: level1,
-    message: 'runId was already committed for another level.',
-  };
+test('NC-PROG-FIN-003 validates pass arguments and rejects a locked level', async () => {
+  const catalog = approvedCatalogCapability();
+  const valid = mustValue(validateRecordPassedLevelInput('run-006', 6, catalog));
+  assert.deepEqual(valid, { runId: 'run-006', levelIndex: 6 });
+  assert.equal(Object.isFrozen(valid), true);
 
-  assert.equal(advanced.receipt.effect, 'advanced');
-  assert.equal(advanced.receipt.firstClear, true);
-  assert.equal(replay.receipt.effect, 'replay');
-  assert.equal(replay.receipt.firstClear, false);
-  assert.strictEqual(duplicate.receipt, advanced.receipt);
-  assert.equal(duplicate.execution, 'duplicate');
-  assert.equal(duplicate.ownerStateChanged, false);
-  assert.equal(conflict.code, 'idempotency-conflict');
-  assert.equal('save' in conflict, false);
+  for (const runIdValue of ['', '   ', 42, null]) {
+    const result = validateRecordPassedLevelInput(runIdValue, 6, catalog);
+    assertProgressionCommandError(result, 'invalid-record-passed-level-command');
+    if (!result.ok && result.error.code === 'invalid-record-passed-level-command') {
+      assert.equal(result.error.field, 'runId');
+    }
+  }
+  for (const levelIndexValue of [-1, 1.5, Infinity, '6']) {
+    const result = validateRecordPassedLevelInput('run-006', levelIndexValue, catalog);
+    assertProgressionCommandError(result, 'invalid-record-passed-level-command');
+    if (!result.ok && result.error.code === 'invalid-record-passed-level-command') {
+      assert.equal(result.error.field, 'levelIndex');
+    }
+  }
+  assertProgressionCommandError(
+    validateRecordPassedLevelInput('run-010', 10, catalog),
+    'level-not-configured',
+  );
+
+  const capability: LevelProgressionCapability = Object.freeze({
+    getLevelState(levelIndexValue) {
+      const input = validateGetLevelStateInput(levelIndexValue, catalog);
+      if (!input.ok) return input;
+      return validateLevelProgressionLevelState({
+        kind: 'locked',
+        levelIndex: input.value,
+      }, catalog);
+    },
+    async recordPassedLevel(runIdValue, levelIndexValue) {
+      const input = validateRecordPassedLevelInput(
+        runIdValue,
+        levelIndexValue,
+        catalog,
+      );
+      if (!input.ok) return input;
+      return {
+        ok: false,
+        error: Object.freeze({
+          code: 'level-locked',
+          levelIndex: input.value.levelIndex,
+          message: `Level ${input.value.levelIndex} is locked.`,
+        }),
+      };
+    },
+  });
+  const locked = await capability.recordPassedLevel(
+    mustValue(createRunId('run-locked')),
+    levelIndex(6),
+  );
+  assertProgressionCommandError(locked, 'level-locked');
+  assert.equal(Object.isFrozen(locked.ok ? undefined : locked.error), true);
 });
 
-test('NC-PROG-003 preserved evidence requires save for first clear, replay and duplicate', () => {
-  const advanced = advancedResult(runIdentity('run-a'), levelIndex(0), levelIndex(1));
-  const replay = replayResult(runIdentity('run-r'), levelIndex(0), levelIndex(1));
-  const duplicate: RecordPassedLevelResult = {
-    ...replay,
-    execution: 'duplicate',
-    ownerStateChanged: false,
-  };
-
-  for (const result of [advanced, replay, duplicate]) {
-    assert.equal(result.save.required, true);
-    assert.equal(result.save.slotId, LEVEL_PROGRESSION_SAVE_SLOT_ID);
-    assert.equal(didSaveRequiredLevelProgression(result, {
-      succeeded: [LEVEL_PROGRESSION_SAVE_SLOT_ID],
-      issues: [],
-    }), true);
-    assert.equal(didSaveRequiredLevelProgression(result, {
-      succeeded: [],
-      issues: [{
-        slotId: LEVEL_PROGRESSION_SAVE_SLOT_ID,
-        operation: 'save',
-        message: 'Storage write failed.',
-      }],
-    }), false);
-    assert.equal(didSaveRequiredLevelProgression(result, {
-      succeeded: [LEVEL_PROGRESSION_SAVE_SLOT_ID],
-      issues: [{
-        slotId: LEVEL_PROGRESSION_SAVE_SLOT_ID,
-        operation: 'save',
-        message: 'Contradictory report must fail closed.',
-      }],
-    }), false);
+test('NC-PROG-FIN-004 validates advanced, catalog-completed, and replay receipts', () => {
+  const catalog = approvedCatalogCapability();
+  for (const candidate of [
+    { effect: 'advanced', runId: 'run-a0', levelIndex: 0 },
+    { effect: 'advanced', runId: 'run-a8', levelIndex: 8 },
+    { effect: 'catalog-completed', runId: 'run-c9', levelIndex: 9 },
+    { effect: 'replay', runId: 'run-r0', levelIndex: 0 },
+    { effect: 'replay', runId: 'run-r9', levelIndex: 9 },
+  ] as const) {
+    const receipt = mustValue(validateRecordPassedLevelReceipt(candidate, catalog));
+    assert.deepEqual(receipt, candidate);
+    assert.deepEqual(Reflect.ownKeys(receipt), ['effect', 'runId', 'levelIndex']);
+    assert.equal(Object.isFrozen(receipt), true);
+    assert.equal('nextLevelIndex' in receipt, false);
   }
 
-  assert.equal(replay.receipt.currentHighestUnlockedLevelIndex, 1);
-  assert.equal(replay.ownerStateChanged, true);
-  assert.equal(duplicate.ownerStateChanged, false);
+  for (const candidate of [
+    { effect: 'advanced', runId: 'run-a9', levelIndex: 9 },
+    { effect: 'catalog-completed', runId: 'run-c8', levelIndex: 8 },
+  ] as const) {
+    assertProgressionContractError(
+      validateRecordPassedLevelReceipt(candidate, catalog),
+      'record-passed-level-receipt',
+    );
+  }
+  assertProgressionCommandError(
+    validateRecordPassedLevelReceipt({
+      effect: 'replay', runId: 'run-r10', levelIndex: 10,
+    }, catalog),
+    'level-not-configured',
+  );
 });
 
-test('NC-PROG-004 preserved evidence keeps exact opaque literal-2 handoff behavior', () => {
-  const request = createFirstClearHandoffRequest(
-    runIdentity('run-handoff-1'),
-    levelIndex(7),
-  );
-  const accepted: FirstClearHandoffReceipt = {
-    idempotencyId: request.idempotencyId,
-    status: 'accepted',
+test('NC-PROG-FIN-005 rejects extras and returns detached frozen exact shapes', () => {
+  const catalog = approvedCatalogCapability();
+  const mutableState: Record<PropertyKey, unknown> = {
+    kind: 'playable', levelIndex: 5,
   };
-  const duplicate: FirstClearHandoffReceipt = {
-    idempotencyId: request.idempotencyId,
-    status: 'duplicate',
-  };
+  const state = mustValue(validateLevelProgressionLevelState(mutableState, catalog));
+  mutableState.kind = 'locked';
+  assert.deepEqual(state, { kind: 'playable', levelIndex: 5 });
+  assert.equal(Object.isFrozen(state), true);
 
-  assert.equal(FIRST_CLEAR_HANDOFF_VALUE, 2);
-  assert.equal(request.value, 2);
-  assert.equal(request.idempotencyId, 'first-clear:run-handoff-1');
-  assert.deepEqual(
-    Reflect.ownKeys(request),
-    ['runId', 'levelIndex', 'idempotencyId', 'value'],
-  );
-  assert.equal(Object.isFrozen(request), true);
-  assert.equal(accepted.status, 'accepted');
-  assert.equal(duplicate.status, 'duplicate');
-  assert.equal(FIRST_CLEAR_HANDOFF.debugName, 'giai-do-vit.first-clear-handoff');
+  const mutableReceipt: Record<PropertyKey, unknown> = {
+    effect: 'replay', runId: 'run-detached', levelIndex: 0,
+  };
+  const receipt = mustValue(validateRecordPassedLevelReceipt(mutableReceipt, catalog));
+  mutableReceipt.effect = 'advanced';
+  assert.deepEqual(receipt, {
+    effect: 'replay', runId: 'run-detached', levelIndex: 0,
+  });
+  assert.equal(Object.isFrozen(receipt), true);
+
+  const stateExtras: Record<PropertyKey, unknown>[] = [
+    { kind: 'locked', levelIndex: 6, extra: true },
+  ];
+  const hiddenState: Record<PropertyKey, unknown> = {
+    kind: 'locked', levelIndex: 6,
+  };
+  Object.defineProperty(hiddenState, 'hidden', { value: true, enumerable: false });
+  stateExtras.push(hiddenState);
+  const symbolState: Record<PropertyKey, unknown> = {
+    kind: 'locked', levelIndex: 6,
+  };
+  symbolState[Symbol('extra')] = true;
+  stateExtras.push(symbolState);
+
+  const receiptExtras: Record<PropertyKey, unknown>[] = [
+    { effect: 'replay', runId: 'run-extra', levelIndex: 0, extra: true },
+  ];
+  const hiddenReceipt: Record<PropertyKey, unknown> = {
+    effect: 'replay', runId: 'run-extra', levelIndex: 0,
+  };
+  Object.defineProperty(hiddenReceipt, 'hidden', { value: true, enumerable: false });
+  receiptExtras.push(hiddenReceipt);
+  const symbolReceipt: Record<PropertyKey, unknown> = {
+    effect: 'replay', runId: 'run-extra', levelIndex: 0,
+  };
+  symbolReceipt[Symbol('extra')] = true;
+  receiptExtras.push(symbolReceipt);
+
+  for (const candidate of stateExtras) {
+    assertProgressionContractError(
+      validateLevelProgressionLevelState(candidate, catalog),
+      'level-state',
+    );
+  }
+  for (const candidate of receiptExtras) {
+    assertProgressionContractError(
+      validateRecordPassedLevelReceipt(candidate, catalog),
+      'record-passed-level-receipt',
+    );
+  }
 });
 
-function passedOutcome() {
-  return { kind: 'passed' as const, reason: 'all-phases-cleared' as const };
-}
+test('NC-PROG-FIN-006 exposes exactly the two-method capability without deferred policy', async () => {
+  const catalog = approvedCatalogCapability();
+  const capability: LevelProgressionCapability = Object.freeze({
+    getLevelState(levelIndexValue) {
+      const input = validateGetLevelStateInput(levelIndexValue, catalog);
+      if (!input.ok) return input;
+      return validateLevelProgressionLevelState({
+        kind: 'completed', levelIndex: input.value,
+      }, catalog);
+    },
+    async recordPassedLevel(runIdValue, levelIndexValue) {
+      const input = validateRecordPassedLevelInput(
+        runIdValue,
+        levelIndexValue,
+        catalog,
+      );
+      if (!input.ok) return input;
+      return validateRecordPassedLevelReceipt({
+        effect: 'replay',
+        runId: input.value.runId,
+        levelIndex: input.value.levelIndex,
+      }, catalog);
+    },
+  });
+  assert.deepEqual(Reflect.ownKeys(capability), [
+    'getLevelState', 'recordPassedLevel',
+  ]);
+  assert.equal(Object.isFrozen(capability), true);
+  assert.equal(LEVEL_PROGRESSION.debugName, 'giai-do-vit.level-progression');
 
-function resolvedLevel(level = 0) {
-  return {
-    levelIndex: level,
-    levelId: CONFIGURED_LEVEL_IDS[level],
-    levelRevision: LEVEL_DEFINITION_REVISION,
-    catalogId: LEVEL_CATALOG_ID,
-    configVersion: LEVEL_CATALOG_CONFIG_VERSION,
-    catalogDigestAlgorithm: LEVEL_CATALOG_DIGEST_ALGORITHM,
-    catalogDigest,
-    levelDefinitionDigestAlgorithm: LEVEL_DEFINITION_DIGEST_ALGORITHM,
-    levelDefinitionDigest: sha256(levelDefinitionBytes[level]),
-  };
-}
+  const progressionModule = await import('../../assets/app/contracts/level-progression.ts');
+  assert.deepEqual(Object.keys(progressionModule).sort(), [
+    'LEVEL_PROGRESSION',
+    'validateGetLevelStateInput',
+    'validateLevelProgressionLevelState',
+    'validateRecordPassedLevelInput',
+    'validateRecordPassedLevelReceipt',
+  ]);
 
-interface MutableResolvedLevelFixture {
-  levelIndex: number;
-  levelId: string;
-  levelRevision: number;
-  catalogId: string;
-  configVersion: string;
-  catalogDigestAlgorithm: string;
-  catalogDigest: string;
-  levelDefinitionDigestAlgorithm: string;
-  levelDefinitionDigest: string;
-}
+  const progressionSource = readFileSync(
+    new URL('../../assets/app/contracts/level-progression.ts', import.meta.url),
+    'utf8',
+  );
+  for (const forbidden of [
+    'createLevelProgressionRequest',
+    'createCatalogBackedLevelProgressionCapability',
+    'highestPlayableUnlockedLevelIndex',
+    'highestUnlockedLevelIndex',
+    'progressionCursor',
+    'nextLevelIndex',
+    'idempotency',
+    'SaveCoordinator',
+    'SAVE_SLOT',
+    'migration',
+    'C_Screw',
+    'reward',
+    'FIRST_CLEAR_HANDOFF',
+  ]) {
+    assert.equal(progressionSource.includes(forbidden), false);
+  }
+});
 
-interface MutablePaletteAccountingFixture {
-  paletteId: string;
-  totalScrewCount: number;
-  matchedScrewCount: number;
-  rackCommittedScrewCount: number;
-  remainingScrewCount: number;
-}
-
-interface MutableRunOutputFixture {
-  outcome: {
-    kind: 'passed' | 'failed';
-    reason: 'all-phases-cleared' | 'rack-full';
-  };
-  resolvedLevel: MutableResolvedLevelFixture;
-  phaseCount: number;
-  completedPhaseCount: number;
-  totalScrewCount: number;
-  removedScrewCount: number;
-  matchedScrewCount: number;
-  rackCommittedScrewCount: number;
-  remainingScrewCount: number;
-  byPalette: MutablePaletteAccountingFixture[];
-  outstandingReservationCount: number;
-  activeTransferCount: number;
-  activeTripleRemovalCount: number;
-}
-
-interface MutableOutputContextCandidate {
-  levelIndex: number;
-  phaseCount: number;
-  paletteInventory: Array<{
-    paletteId: string;
-    totalScrewCount: number;
+interface MutableCatalogCandidate extends Record<PropertyKey, unknown> {
+  levels: Array<{
+    balance: { expectedFirstClearSeconds: number };
   }>;
 }
 
-function outputContextCandidate(): MutableOutputContextCandidate {
-  return {
-    levelIndex: 0,
-    phaseCount: 2,
-    paletteInventory: [
-      { paletteId: 'yellow', totalScrewCount: 9 },
-      { paletteId: 'teal', totalScrewCount: 6 },
-      { paletteId: 'violet', totalScrewCount: 3 },
-    ],
-  };
+interface MutableInventoryRow {
+  paletteId: string;
+  totalScrewCount: number;
 }
 
-function passedOutput(): MutableRunOutputFixture {
-  return {
-    outcome: passedOutcome(),
-    resolvedLevel: resolvedLevel(),
-    phaseCount: 2,
-    completedPhaseCount: 2,
-    totalScrewCount: 18,
-    removedScrewCount: 18,
-    matchedScrewCount: 18,
-    rackCommittedScrewCount: 0,
-    remainingScrewCount: 0,
-    byPalette: [
-      { paletteId: 'yellow', totalScrewCount: 9, matchedScrewCount: 9, rackCommittedScrewCount: 0, remainingScrewCount: 0 },
-      { paletteId: 'teal', totalScrewCount: 6, matchedScrewCount: 6, rackCommittedScrewCount: 0, remainingScrewCount: 0 },
-      { paletteId: 'violet', totalScrewCount: 3, matchedScrewCount: 3, rackCommittedScrewCount: 0, remainingScrewCount: 0 },
-    ],
-    outstandingReservationCount: 0,
-    activeTransferCount: 0,
-    activeTripleRemovalCount: 0,
-  };
+interface MutableColorRow extends MutableInventoryRow {
+  matchedScrewCount: number;
+  temporaryTrayScrewCount: number;
+  remainingScrewCount: number;
 }
 
-function failedOutput(): MutableRunOutputFixture {
-  return {
-    outcome: { kind: 'failed', reason: 'rack-full' },
-    resolvedLevel: resolvedLevel(),
-    phaseCount: 2,
-    completedPhaseCount: 1,
-    totalScrewCount: 18,
-    removedScrewCount: 14,
-    matchedScrewCount: 9,
-    rackCommittedScrewCount: 5,
-    remainingScrewCount: 4,
-    byPalette: [
-      { paletteId: 'yellow', totalScrewCount: 9, matchedScrewCount: 6, rackCommittedScrewCount: 2, remainingScrewCount: 1 },
-      { paletteId: 'teal', totalScrewCount: 6, matchedScrewCount: 3, rackCommittedScrewCount: 2, remainingScrewCount: 1 },
-      { paletteId: 'violet', totalScrewCount: 3, matchedScrewCount: 0, rackCommittedScrewCount: 1, remainingScrewCount: 2 },
-    ],
-    outstandingReservationCount: 0,
-    activeTransferCount: 0,
-    activeTripleRemovalCount: 0,
+interface MutableRunOutputFixture extends Record<string, unknown> {
+  outcome: { kind: string; reason: string };
+  resolvedLevel: Record<PropertyKey, unknown>;
+  board: {
+    totalPlateCount: number;
+    totalScrewCount: number;
+    removedScrewCount: number;
+    matchedScrewCount: number;
+    temporaryTrayScrewCount: number;
+    remainingScrewCount: number;
   };
+  byColor: MutableColorRow[];
+  destination: {
+    completedTargetBoxCount: number;
+    targetBoxCommittedScrewCount: number;
+    temporaryTrayCommittedScrewCount: number;
+    remainingTargetColorQueueCount: number;
+  };
+  settlement: MutableSettlementFixture;
 }
 
-function failureWithFourRackScrews(): MutableRunOutputFixture {
-  return {
-    ...failedOutput(),
-    removedScrewCount: 13,
-    rackCommittedScrewCount: 4,
-    remainingScrewCount: 5,
-    byPalette: [
-      { paletteId: 'yellow', totalScrewCount: 9, matchedScrewCount: 6, rackCommittedScrewCount: 2, remainingScrewCount: 1 },
-      { paletteId: 'teal', totalScrewCount: 6, matchedScrewCount: 3, rackCommittedScrewCount: 1, remainingScrewCount: 2 },
-      { paletteId: 'violet', totalScrewCount: 3, matchedScrewCount: 0, rackCommittedScrewCount: 1, remainingScrewCount: 2 },
-    ],
-  };
+interface MutableSettlementFixture extends Record<string, number> {
+  outstandingReservationCount: number;
+  activeTransferCount: number;
+  activeReplacementCount: number;
+  activeDrainCount: number;
+  pendingTerminalTransactionCount: number;
 }
 
-function onePhaseInventedPaletteExploit(): MutableRunOutputFixture {
-  return {
-    outcome: passedOutcome(),
-    resolvedLevel: {
-      ...resolvedLevel(),
-      catalogDigest: '0'.repeat(64),
-      levelDefinitionDigest: 'f'.repeat(64),
-    },
-    phaseCount: 1,
-    completedPhaseCount: 1,
-    totalScrewCount: 3,
-    removedScrewCount: 3,
-    matchedScrewCount: 3,
-    rackCommittedScrewCount: 0,
-    remainingScrewCount: 0,
-    byPalette: [{
-      paletteId: 'invented-palette',
-      totalScrewCount: 3,
-      matchedScrewCount: 3,
-      rackCommittedScrewCount: 0,
-      remainingScrewCount: 0,
-    }],
-    outstandingReservationCount: 0,
-    activeTransferCount: 0,
-    activeTripleRemovalCount: 0,
-  };
-}
-
-function manifestPayload() {
-  return {
-    catalogId: LEVEL_CATALOG_ID,
-    configVersion: LEVEL_CATALOG_CONFIG_VERSION,
-    catalogDigestAlgorithm: LEVEL_CATALOG_DIGEST_ALGORITHM,
-    entries: CONFIGURED_LEVEL_IDS.map((levelId, levelIndex) => ({
-      levelIndex,
-      levelId,
-      displayNumber: levelIndex + 1,
-      revision: LEVEL_DEFINITION_REVISION,
-      levelDefinitionDigestAlgorithm: LEVEL_DEFINITION_DIGEST_ALGORITHM,
-      levelDefinitionDigest: sha256(levelDefinitionBytes[levelIndex]),
-    })),
-  };
-}
-
-function summaryDescriptor() {
-  const manifest = manifestPayload();
-  return {
-    ...manifest,
-    catalogDigest,
-    entries: manifest.entries.map((entry) => ({ ...entry })),
-  };
-}
-
-function actualDigestRecords() {
-  return CONFIGURED_LEVEL_IDS.map((levelId, levelIndex) => ({
-    levelIndex,
-    levelId,
-    levelDefinitionDigestAlgorithm: LEVEL_DEFINITION_DIGEST_ALGORITHM as string,
-    levelDefinitionDigest: sha256(levelDefinitionBytes[levelIndex]),
-  }));
+function catalogCandidate(): MutableCatalogCandidate {
+  return JSON.parse(catalogSourceText) as MutableCatalogCandidate;
 }
 
 function approvedCatalogSummary(): CanonicalLevelCatalogSummary {
-  return mustValue(createLevelCatalogSummary(
-    summaryDescriptor(), catalogDigest, actualDigestRecords(),
+  return mustValue(createLevelCatalogSummary(catalogCandidate(), sha256Text));
+}
+
+function approvedCatalogCapability(
+  availabilityCalls: number[] = [],
+): LevelCatalogCapability {
+  const summary = approvedCatalogSummary();
+  return Object.freeze({
+    getSummary: () => summary,
+    getAvailability(levelIndexValue) {
+      availabilityCalls.push(levelIndexValue);
+      return getLevelCatalogAvailability(summary, levelIndexValue);
+    },
+  });
+}
+
+function approvedInput(seed = 18) {
+  return mustValue(createScrewPuzzleRunInput({ levelIndex: 0, randomSeed: seed }));
+}
+
+function uniformColorInventory(): MutableInventoryRow[] {
+  return CONFIGURED_PALETTE_IDS.map((paletteId) => ({
+    paletteId,
+    totalScrewCount: 3,
+  }));
+}
+
+function seededColorInventory(seed: number): MutableInventoryRow[] {
+  const totals = new Map<string, number>();
+  for (const paletteId of CONFIGURED_PALETTE_IDS) totals.set(paletteId, 0);
+  const stream = mustValue(createMulberry32Random(seed));
+  for (let tripleIndex = 0; tripleIndex < 5; tripleIndex += 1) {
+    const paletteId = CONFIGURED_PALETTE_IDS[
+      Math.floor(stream.nextFloat() * CONFIGURED_PALETTE_IDS.length)
+    ];
+    totals.set(paletteId, (totals.get(paletteId) ?? 0) + 3);
+  }
+  return CONFIGURED_PALETTE_IDS.map((paletteId) => ({
+    paletteId,
+    totalScrewCount: totals.get(paletteId),
+  }));
+}
+
+function approvedOutputContext(
+  seed = 18,
+): CanonicalScrewPuzzleRunOutputValidationContext {
+  return mustValue(createScrewPuzzleRunOutputValidationContext(
+    approvedCatalogSummary(),
+    approvedInput(seed),
+    { colorInventory: seededColorInventory(seed) },
   ));
 }
 
-function approvedOutputContext(): CanonicalScrewPuzzleRunOutputValidationContext {
-  return mustValue(createScrewPuzzleRunOutputValidationContext(
-    approvedCatalogSummary(),
-    outputContextCandidate(),
-  ));
+function passedOutput(
+  context: CanonicalScrewPuzzleRunOutputValidationContext,
+): MutableRunOutputFixture {
+  return {
+    outcome: { kind: 'passed', reason: 'board-cleared' },
+    resolvedLevel: { ...context.resolvedLevel },
+    board: {
+      totalPlateCount: 4,
+      totalScrewCount: 15,
+      removedScrewCount: 15,
+      matchedScrewCount: 15,
+      temporaryTrayScrewCount: 0,
+      remainingScrewCount: 0,
+    },
+    byColor: context.startFacts.colorInventory.map((row) => ({
+      paletteId: row.paletteId,
+      totalScrewCount: row.totalScrewCount,
+      matchedScrewCount: row.totalScrewCount,
+      temporaryTrayScrewCount: 0,
+      remainingScrewCount: 0,
+    })),
+    destination: {
+      completedTargetBoxCount: 5,
+      targetBoxCommittedScrewCount: 15,
+      temporaryTrayCommittedScrewCount: 0,
+      remainingTargetColorQueueCount: 0,
+    },
+    settlement: zeroSettlement(),
+  };
+}
+
+function failedOutput(
+  context: CanonicalScrewPuzzleRunOutputValidationContext,
+): MutableRunOutputFixture {
+  return {
+    outcome: { kind: 'failed', reason: 'temporary-tray-settled-full' },
+    resolvedLevel: { ...context.resolvedLevel },
+    board: {
+      totalPlateCount: 4,
+      totalScrewCount: 15,
+      removedScrewCount: 8,
+      matchedScrewCount: 3,
+      temporaryTrayScrewCount: 5,
+      remainingScrewCount: 7,
+    },
+    byColor: [
+      { paletteId: 'yellow', totalScrewCount: 3, matchedScrewCount: 3, temporaryTrayScrewCount: 0, remainingScrewCount: 0 },
+      { paletteId: 'green', totalScrewCount: 3, matchedScrewCount: 0, temporaryTrayScrewCount: 2, remainingScrewCount: 1 },
+      { paletteId: 'pink', totalScrewCount: 3, matchedScrewCount: 0, temporaryTrayScrewCount: 2, remainingScrewCount: 1 },
+      { paletteId: 'orange', totalScrewCount: 3, matchedScrewCount: 0, temporaryTrayScrewCount: 1, remainingScrewCount: 2 },
+      { paletteId: 'brown', totalScrewCount: 3, matchedScrewCount: 0, temporaryTrayScrewCount: 0, remainingScrewCount: 3 },
+    ],
+    destination: {
+      completedTargetBoxCount: 1,
+      targetBoxCommittedScrewCount: 3,
+      temporaryTrayCommittedScrewCount: 5,
+      remainingTargetColorQueueCount: 1,
+    },
+    settlement: zeroSettlement(),
+  };
+}
+
+function fourPartialColorFailure(
+  context: CanonicalScrewPuzzleRunOutputValidationContext,
+): MutableRunOutputFixture {
+  return {
+    outcome: { kind: 'failed', reason: 'temporary-tray-settled-full' },
+    resolvedLevel: { ...context.resolvedLevel },
+    board: {
+      totalPlateCount: 4,
+      totalScrewCount: 15,
+      removedScrewCount: 9,
+      matchedScrewCount: 4,
+      temporaryTrayScrewCount: 5,
+      remainingScrewCount: 6,
+    },
+    byColor: [
+      { paletteId: 'yellow', totalScrewCount: 3, matchedScrewCount: 1, temporaryTrayScrewCount: 1, remainingScrewCount: 1 },
+      { paletteId: 'green', totalScrewCount: 3, matchedScrewCount: 1, temporaryTrayScrewCount: 1, remainingScrewCount: 1 },
+      { paletteId: 'pink', totalScrewCount: 3, matchedScrewCount: 1, temporaryTrayScrewCount: 1, remainingScrewCount: 1 },
+      { paletteId: 'orange', totalScrewCount: 3, matchedScrewCount: 1, temporaryTrayScrewCount: 1, remainingScrewCount: 1 },
+      { paletteId: 'brown', totalScrewCount: 3, matchedScrewCount: 0, temporaryTrayScrewCount: 1, remainingScrewCount: 2 },
+    ],
+    destination: {
+      completedTargetBoxCount: 0,
+      targetBoxCommittedScrewCount: 4,
+      temporaryTrayCommittedScrewCount: 5,
+      remainingTargetColorQueueCount: 2,
+    },
+    settlement: zeroSettlement(),
+  };
+}
+
+function zeroSettlement(): MutableSettlementFixture {
+  return {
+    outstandingReservationCount: 0,
+    activeTransferCount: 0,
+    activeReplacementCount: 0,
+    activeDrainCount: 0,
+    pendingTerminalTransactionCount: 0,
+  };
 }
 
 function assertCatalogError<T>(
   result: { readonly ok: true; readonly value: T }
     | { readonly ok: false; readonly error: LevelCatalogContractError },
   code: LevelCatalogContractError['code'],
+  detail: string,
 ): void {
   assert.equal(result.ok, false);
-  if (result.ok) assert.fail(`Expected ${code}, received success.`);
+  if (result.ok) assert.fail('Expected catalog failure.');
   assert.equal(result.error.code, code);
+  if (result.error.code === 'invalid-level-config') {
+    assert.equal(result.error.invariant, detail);
+  } else {
+    assert.equal(result.error.reference, detail);
+  }
 }
 
 function assertContextError<T>(
   result: { readonly ok: true; readonly value: T }
-    | { readonly ok: false; readonly error: RunOutputValidationContextContractError },
+    | { readonly ok: false; readonly error: BaseRunError },
   invariant: string,
 ): void {
   assert.equal(result.ok, false);
-  if (result.ok) assert.fail(`Expected context invariant ${invariant} to fail.`);
-  assert.equal(result.error.invariant, invariant);
+  if (result.ok) assert.fail('Expected context failure.');
+  assert.equal('invariant' in result.error && result.error.invariant, invariant);
 }
 
 function assertOutputInvariant(
@@ -991,76 +1138,86 @@ function assertOutputInvariant(
 ): void {
   const result = validateScrewPuzzleRunOutput(value, context);
   assert.equal(result.ok, false);
-  if (result.ok) assert.fail(`Expected invariant ${invariant} to fail.`);
-  assert.equal(result.error.invariant, invariant);
+  if (result.ok) assert.fail('Expected output invariant failure.');
+  assert.equal(result.error.code, 'runtime-error');
+  if (result.error.code === 'runtime-error') {
+    assert.equal(result.error.invariant, invariant);
+  }
+}
+
+function assertDeepFrozen(value: unknown): void {
+  if (typeof value !== 'object' || value === null) return;
+  assert.equal(Object.isFrozen(value), true);
+  for (const key of Reflect.ownKeys(value)) {
+    assertDeepFrozen((value as Record<PropertyKey, unknown>)[key]);
+  }
+}
+
+function reverseObjectKeyOrder(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(reverseObjectKeyOrder);
+  if (!isObjectRecord(value)) return value;
+  return Object.fromEntries(
+    Object.entries(value).reverse().map(([key, child]) => [
+      key,
+      reverseObjectKeyOrder(child),
+    ]),
+  );
+}
+
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function levelIndex(value: number): LevelIndex {
   return mustValue(createLevelIndex(value));
 }
 
-function runIdentity(value: string): RunId {
-  return mustValue(createRunId(value));
+function assertProgressionQueryError<T>(
+  result: { readonly ok: true; readonly value: T }
+    | { readonly ok: false; readonly error: LevelProgressionQueryError },
+  code: LevelProgressionQueryError['code'],
+): void {
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected a level progression query failure.');
+  assert.equal(result.error.code, code);
 }
 
-function saveRequirement() {
-  return Object.freeze({
-    required: true as const,
-    slotId: LEVEL_PROGRESSION_SAVE_SLOT_ID,
-    reason: 'persist-command-ledger-and-frontier' as const,
-  });
+function assertProgressionCommandError<T>(
+  result: { readonly ok: true; readonly value: T }
+    | { readonly ok: false; readonly error: LevelProgressionCommandError },
+  code: LevelProgressionCommandError['code'],
+): void {
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected a level progression command failure.');
+  assert.equal(result.error.code, code);
 }
 
-function advancedResult(
-  runId: RunId,
-  levelIndexValue: LevelIndex,
-  currentHighestUnlockedLevelIndex: LevelIndex,
-): RecordPassedLevelResult {
-  const receipt: RecordPassedLevelReceipt = Object.freeze({
-    effect: 'advanced',
-    firstClear: true,
-    runId,
-    levelIndex: levelIndexValue,
-    previousHighestUnlockedLevelIndex: levelIndexValue,
-    currentHighestUnlockedLevelIndex,
-  });
-  return Object.freeze({
-    receipt,
-    execution: 'committed',
-    ownerStateChanged: true,
-    save: saveRequirement(),
-  });
+function assertProgressionContractError<T>(
+  result: { readonly ok: true; readonly value: T }
+    | {
+      readonly ok: false;
+      readonly error: LevelProgressionQueryError | LevelProgressionCommandError;
+    },
+  invariant: LevelProgressionContractError['invariant'],
+): void {
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected a level progression contract failure.');
+  assert.equal(result.error.code, 'level-progression-contract-error');
+  if (result.error.code === 'level-progression-contract-error') {
+    assert.equal(result.error.invariant, invariant);
+  }
 }
 
-function replayResult(
-  runId: RunId,
-  levelIndexValue: LevelIndex,
-  highestUnlockedLevelIndex: LevelIndex,
-): RecordPassedLevelResult {
-  const receipt: RecordPassedLevelReceipt = Object.freeze({
-    effect: 'replay',
-    firstClear: false,
-    runId,
-    levelIndex: levelIndexValue,
-    previousHighestUnlockedLevelIndex: highestUnlockedLevelIndex,
-    currentHighestUnlockedLevelIndex: highestUnlockedLevelIndex,
-  });
-  return Object.freeze({
-    receipt,
-    execution: 'committed',
-    ownerStateChanged: true,
-    save: saveRequirement(),
-  });
-}
-
-function sha256(value: NodeJS.ArrayBufferView): string {
-  return createHash('sha256').update(value).digest('hex');
+function sha256Text(value: string): string {
+  return createHash('sha256').update(value, 'utf8').digest('hex');
 }
 
 function mustValue<T, E>(
   result: { readonly ok: true; readonly value: T }
     | { readonly ok: false; readonly error: E },
 ): T {
-  if (!result.ok) assert.fail(`Expected success, received ${JSON.stringify(result.error)}.`);
+  if (!result.ok) {
+    assert.fail('Expected success, received ' + JSON.stringify(result.error) + '.');
+  }
   return result.value;
 }

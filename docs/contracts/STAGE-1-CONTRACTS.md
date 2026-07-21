@@ -1,375 +1,403 @@
-# Stage 1 neutral catalog and Base-run contracts
+# Stage 1 neutral catalog, Base-run and player-level access contracts
 
 ## Authority and task boundary
 
-This document is the neutral-contract owner output for corrective task
-`stage1-replace-config-driven-neutral-run-contract` and accepted request
-`stage1-config-driven-run-contract-20260720`. It replaces the invalidated
-`Customs1..8`, target-box and temporary-tray boundary with the developer-approved
-replacement Gate 0 catalog semantics.
+This is the current Neutral-owner contract refreeze for corrective task
+`stage1-refreeze-player-level-access-contract`. It preserves the completed
+run/catalog freeze from `stage1-refreeze-neutral-run-after-reference-rebase`
+and follows accepted Project request
+`stage1-player-selector-progression-neutral-contract-20260721`. The superseded
+catalog-only resolver and rejected cursor/save request remain historical drift
+evidence only; neither is a current launch or progression authority.
 
-The task is headless contract work only. It does not implement Base gameplay,
-Gearbox, progression, persistence, Cocos scenes or player-visible output. Gate 1,
-Stage 2 and runtime implementation remain closed.
+The catalog artifact itself deliberately remains
+`candidate-awaiting-gate0-approval` with `runtimeApproved: false`; workflow
+approval does not rewrite those source facts or grant runtime approval.
+
+This task is headless contract work only. It does not implement gameplay,
+Gearbox, a concrete progression feature, persistence, compatibility bootstrap,
+Cocos scenes or any player-visible output. Gate 1, Stage 2, runtime gameplay
+and player-visible production remain closed.
 
 ## Ownership boundary
 
 | Surface | Neutral contract owns | Neutral contract does not own |
 | --- | --- | --- |
-| Catalog | Scalar level identity, immutable catalog identity/availability summary and typed query token | Repository, loading, `LevelDefinition`, geometry, palette configuration, timer, balance, assets or provenance |
-| Base run | Exact input, deterministic seed primitive, frozen-start output validation context, canonical Base success wrapper, factual terminal output, typed error union and completed envelope | Board simulation, trace, rewards, progression, save, result UI or route |
-| Downstream artifacts | Import compatibility through the `LevelIndex` re-export | Current finite progression policy or approval of the opaque first-clear handoff |
+| Catalog | Scalar level identity, immutable output-relevant catalog summary, exact availability and typed query token | Repository, loading, definitions, geometry payloads, runtime paths, asset import or approval |
+| Base run | Exact input, deterministic seed primitive, separate validation proof, direct Result success/error boundary, factual output and metadata-only completed envelope | Simulation, trace, rewards, progression, save, result UI or routing |
+| Player-level access | Exact configured-index validation, typed per-level state query, passed-level command signature, exact transition receipts, typed failures and one capability token | Private state or transition implementation, canonical-pass validation, selector UI, persistence, migration, reward or Base implementation |
 
 No runtime path reads `docs`, `inputs`, screenshots, OCR, captured scenes,
 previous output or an external framework checkout.
 
 ## Neutral catalog surface
 
-### `NC-CATALOG-001` - scalar identity and exact availability
+### `NC-CATALOG-001` — exact v2 identity and availability
 
-`LevelIndex` is owned by `assets/app/contracts/level-catalog.ts`. It is a branded
-non-negative safe integer. Scalar validity is deliberately independent of
-catalog availability: indices `10` and `51` are valid scalar values but are not
-configured in this catalog.
+`LevelIndex` is a branded non-negative safe integer. Scalar validity is
+separate from availability: `10` and `51` are valid scalar values, but the
+catalog has no entries at those indices.
 
-`LevelCatalogSummary` contains exactly:
+The canonical summary freezes these exact facts:
 
-- catalog ID `giai-do-vit.base-levels`;
-- config version `1.0.1-gate0-approved`;
-- exact-byte catalog digest algorithm and digest;
-- a dense immutable ten-entry list in exact order `0..9`.
+- schema version `2`, catalog ID `giai-do-vit.base-levels`;
+- config version `2.0.0-gate0-candidate-source-aligned`;
+- status `candidate-awaiting-gate0-approval`, `runtimeApproved: false`;
+- revision `3` and dense IDs `level-01..level-10`;
+- source layouts `Customs1..Customs8, Customs3, Customs4`;
+- levels 9 and 10 are explicit repeats of `level-03` and `level-04`;
+- source totals: 8 layouts, 104 plates, 393 holes, 131 triples;
+- configured totals: 10 boards, 132 plates, 498 holes, 166 triples;
+- provisional first-clear seconds
+  `[75,105,200,175,150,175,235,310,200,175]`, total 1,800;
+- no runtime time limit.
 
-Each entry contains only `levelIndex`, `levelId`, `displayNumber`, revision and
-the exact-byte definition digest identity. The identities are exactly
-`level-01..level-10`, display numbers `1..10`, revision `2`.
+Each entry exposes only identity, provenance, source content identity, expected
+counts and provisional duration. It does not expose a definition, geometry,
+registry, media payload or runtime path. `LevelCatalogCapability` exposes only
+`getSummary()` and exact `getAvailability(levelIndex)` through token
+`giai-do-vit.level-catalog`. There is no modulo lookup, generated default or
+fallback entry.
 
-`LevelCatalogCapability` exposes only `getSummary()` and
-`getAvailability(levelIndex)`. The exported token is
-`giai-do-vit.level-catalog`. Availability is either `available` with one frozen
-entry or `not-configured` with the original scalar index. There is no modulo,
-default or generated entry.
+Only the object returned by `createLevelCatalogSummary()` is canonical
+process-local evidence. A structural clone or type assertion cannot authorize
+an output-validation context.
 
-Only a summary returned by `createLevelCatalogSummary()` is canonical runtime
-evidence. A structural clone or type assertion cannot authorize a Base output
-validation context. This proof remains process-local and does not make the
-summary a repository or expose private definitions.
+### `NC-CATALOG-002` — full-catalog canonical integrity
 
-The summary carries no level definition, repository, geometry, phase data,
-palette configuration, timer, reward, progression, unlock, map or navigation
-data.
-
-### `NC-CATALOG-002` - exact-byte integrity boundary
-
-`createLevelCatalogSummary()` is a pure canonicalizer after trusted outer
-adapters perform byte I/O:
+The approved digest algorithm is
+`sha256-canonical-json-without-catalogDigest-v1`, with value:
 
 ```text
-exact packaged manifest bytes
-  -> SHA-256 before parsing, no newline normalization/reserialization
-  -> digest carried beside the manifest summary
-
-each complete packaged level-definition resource
-  -> independent SHA-256 before parsing
-  -> exact ordered actual-digest record 0..9
-
-manifest-bound expected definition digest
-  == independently computed actual resource digest
-  -> frozen availability entry
+757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52
 ```
 
-The catalog digest is not embedded in the byte sequence it hashes. Manifest and
-level resources are separate, so neither digest is self-referential. Shape,
-order, ID, algorithm and lowercase SHA-256 syntax are exact. Mutation, an added
-newline, a missing/misaligned record, hidden/symbol property or expected/actual
-mismatch fails closed before an availability summary is returned.
+The digest binds the full Base catalog, not the reduced Neutral summary:
 
-This surface proves identity and availability; the Base-private repository
-still owns schema/semantic validation and the detached definition snapshot.
+```text
+full candidate catalog
+  -> remove only root catalogDigest
+  -> recursively sort object keys
+  -> preserve array order
+  -> canonical JSON UTF-8
+  -> SHA-256
+```
 
-## Base run input and deterministic stream
+Formatting and object-key order do not change the digest. Semantic changes and
+array-order changes do. Hidden/symbol properties, non-JSON values, sparse
+arrays, extra root fields, an invalid provider result or any digest mismatch
+fail closed. The summary merely projects verified output-relevant identity; it
+does not claim that hashing the projection proves full-catalog integrity.
 
-### `NC-RUN-001` - exact immutable input
+## Base run boundary
 
-`ScrewPuzzleRunInput` has exactly two readonly fields:
+### `NC-RUN-001` — exact immutable input
 
-| Field | Runtime domain | Meaning |
+`ScrewPuzzleRunInput` contains exactly:
+
+| Field | Domain | Meaning |
 | --- | --- | --- |
-| `levelIndex` | non-negative safe integer | Exact catalog lookup key; not permission to generate a level |
-| `randomSeed` | uint32 `0..4294967295` | Initial state of the deterministic Base random stream |
+| `levelIndex` | non-negative safe integer | Exact catalog lookup key |
+| `randomSeed` | uint32 `0..4294967295` | Initial deterministic Base stream state |
 
-`createScrewPuzzleRunInput()` rejects missing, extra, hidden and symbol keys and
-returns a detached frozen copy. Catalog/config/geometry, display, first-clear,
-reward, progression and route facts are forbidden input fields.
+The factory rejects missing, extra, hidden and symbol fields, then returns a
+detached frozen value. Config, geometry, display, reward, progression and route
+facts are forbidden input fields.
 
-### `NC-RUN-002` - validation and game-local Base errors
+### `NC-RUN-002` — direct Result and stable errors
 
-Preparation validates before invoking Base, and Base validates again before
-repository access or scene mutation. The exported game-local `BaseRunError`
-extends the pinned game-kit error union with:
+`ScrewPuzzleBaseLayer.run(input)` returns the direct type:
 
-- `level-not-found`;
-- `invalid-level-config`;
-- `level-config-integrity`.
+```text
+Promise<Result<Readonly<ScrewPuzzleRunOutput>, BaseRunError>>
+```
 
-`ScrewPuzzleBaseRunError` is an alias of that complete union.
-`ScrewPuzzleBaseLayer.run()` returns
-`Promise<Result<ScrewPuzzleBaseRunCompletion, BaseRunError>>`. The canonical
-completion has exactly `output` and `outputValidationContext`; it is produced by
-`createScrewPuzzleBaseRunCompletion()`, which revalidates and detaches output,
-requires the canonical context, freezes the wrapper and rejects enumerable,
-hidden, symbol and foreign keys. This project-local interface fixes the narrow
-pinned generic without editing `assets/game-kit` or the external framework.
-Input rejection still uses the pinned `invalid-input` member. Every config error
-occurs before interaction and creates no output or completed envelope.
+A success is the six-group factual output itself. The invalidated two-key
+`{ output, outputValidationContext }` wrapper does not exist. The exact error
+alternatives are:
 
-Palette IDs in factual output are stable serialized ASCII identifiers matching
-`[A-Za-z0-9][A-Za-z0-9._:-]*`; whitespace, controls and locale-dependent text
-are rejected.
-
-### `NC-RUN-003` - deterministic random identity
-
-`RUN_RANDOM_ALGORITHM` remains `mulberry32-v1`. The one stream exposes known
-uint32 draws, `[0,1)` floats and a draw count. Base uses the stream continuously
-through configured phase order and must not read clock, storage, portal state or
-`Math.random()` for gameplay. Production obtains a seed from the injected
-`giai-do-vit.run-seed-source` capability; tests/labs use fixed seeds.
-
-## Factual terminal output
-
-### `NC-RUN-004` - exact detached facts
-
-Before interaction, Base creates one immutable output-validation context from:
-
-- a canonical exact-byte catalog summary; and
-- exact output-relevant facts copied from the detached frozen level snapshot:
-  `levelIndex`, positive `phaseCount`, and a dense ordered palette inventory of
-  `{ paletteId, totalScrewCount }` rows.
-
-The returned context contains exactly `resolvedLevel`, `phaseCount` and
-`paletteInventory`. Resolved catalog and definition digests are derived from the
-canonical summary, never accepted from Base output. The context is separate from
-both `RunInput` and `RunOutput`; it contains no definition, geometry, phase
-objects, mechanics, rewards, progression or route state. The context factory
-rejects cloned catalog evidence, unavailable levels, hidden/symbol/array extras,
-duplicate palettes, invalid totals and any aggregate overflow.
-
-`ScrewPuzzleRunOutput` has exactly these recursively validated fields:
-
-| Field | Fact |
+| Code | Required facts |
 | --- | --- |
-| `outcome` | `passed/all-phases-cleared` or `failed/rack-full` |
-| `resolvedLevel` | executed level index/ID/revision plus catalog ID/version/digest and level-definition digest, including both exact-byte algorithms |
-| `phaseCount`, `completedPhaseCount` | configured and completed phase facts |
-| `totalScrewCount` | all screws in the executed immutable snapshot |
-| `matchedScrewCount` | screws committed into removed triples |
-| `rackCommittedScrewCount` | removed-from-board screws settled in the playable rack |
-| `remainingScrewCount` | screws still on the board |
-| `removedScrewCount` | factual removed-from-board count |
-| `byPalette[]` | one dynamic row per configured palette ID with total/matched/rack/remaining counts |
-| three transient counters | outstanding reservations, active transfers and active triple removals |
+| `invalid-input` | `invariant`, `message`, optional `path` |
+| `level-not-found` | `levelIndex`, `message` |
+| `invalid-level-config` | `invariant`, `message`, optional `path` |
+| `level-config-integrity` | `reference`, `message`, optional expected/actual digest |
+| `cancelled` | confirmed exit, level identity, settled-idempotent cleanup, message |
+| `runtime-error` | `invariant`, `message`, optional `path` |
 
-The palette list is dynamic and unique; it is not a fixed yellow/green/pink/
-orange/brown object. A catalog may expose `teal` or another stable ID without a
-neutral-contract change.
+Cancellation and errors are Result alternatives and never carry normal output
+or a completed envelope.
 
-The validator detaches and freezes outcome, resolved identity, palette rows,
-the palette array and the output. Every object and array rejects enumerable,
-non-enumerable and symbol extras.
+### `NC-RUN-003` — deterministic random primitive
 
-`validateScrewPuzzleRunOutput(raw, context)` requires that same canonical
-frozen-start context. In addition to internal conservation, output must match the
-context's exact resolved identity and both exact-byte digests, configured phase
-count, palette row count/order/IDs and every configured palette total. An
-internally consistent one-phase, three-screw, invented-palette output with fake
-`00...`/`ff...` digests therefore fails closed. Missing, extra, reordered or
-duplicate palettes and per-palette total drift also fail closed.
+The only exposed algorithm ID is
+`mulberry32-v1-project-normalization`. Equal seeds produce equal streams;
+production adapters inject seeds through `giai-do-vit.run-seed-source`. Base
+does not read the clock or `Math.random()`.
 
-`createScrewPuzzleBaseRunCompletion()` is the only success-wrapper
-canonicalizer. It accepts exactly two own keys, revalidates even a detached output
-against the supplied canonical context, then returns a frozen wrapper containing
-the newly detached output and that context. It does not use output object identity
-as proof.
+### `NC-RUN-004` — separate frozen-start proof
 
-### `NC-RUN-005` - cancellation/error lifecycle
+Output validation takes a separate canonical context created from one canonical
+catalog summary, one verified input and the exact frozen-start five-color
+inventory. The context derives the resolved identity from exact catalog lookup
+and binds totals to the entry's hole/triple counts. A cloned summary, cloned
+unverified input, unavailable index, invented color, reordered inventory or
+non-triple count fails closed.
 
-Confirmed exit is `BaseRunError { code: 'cancelled' }`, never an outcome.
-Dismissed exit resumes the same run and returns no value. Missing/invalid/
-integrity-failed config and unexpected runtime faults return typed errors with no
-normal output or envelope. The display timer remains nonterminal; there is no
-normal `timeout` outcome.
+The context is validator/envelope proof only. It is not part of Base success.
 
-### `NC-RUN-006` - exact completed envelope
+### `NC-RUN-005` — exact six-group factual output
 
-`ScrewPuzzleCompletedRun` narrows the pinned generic envelope to exactly five
-keys: `runId`, `input`, `output`, `startedAtMs`, `endedAtMs`.
+`ScrewPuzzleRunOutput` contains exactly:
 
-`createScrewPuzzleCompletedRun()` validates every nested contract, a non-blank
-run ID, non-negative finite timestamps and `endedAtMs >= startedAtMs`. It also
-requires `output.resolvedLevel.levelIndex === input.levelIndex`; mismatch is the
-dedicated envelope field `input-output`. Errors/cancellation never form an
-envelope. It takes the explicit same canonical frozen-start context and
-revalidates structurally detached output, so valid clones work while forged facts
-do not. Retention, reward, save and route additions are rejected.
+1. `outcome`
+2. `resolvedLevel`
+3. `board`
+4. `byColor`
+5. `destination`
+6. `settlement`
 
-### `NC-RUN-007` - conservation and settlement
+Outcomes are only `passed / board-cleared` and
+`failed / temporary-tray-settled-full`.
 
-All counters are non-negative safe integers. `phaseCount` and total screws are
-positive; completed phases stay within `0..phaseCount`. Every terminal satisfies:
+`resolvedLevel` carries exact v2/revision-3 catalog identity plus level/source
+identity, counts and duration facts. It carries no definition, geometry or
+runtime path.
+
+`board` contains exactly total plates, total screws, removed, matched,
+temporary-tray and remaining screw counts. `byColor` has exactly five rows in
+this order: `yellow`, `green`, `pink`, `orange`, `brown`. Each row contains
+total, matched, temporary-tray and remaining counts.
+
+`destination` contains exactly completed target boxes, target-box committed
+screws, temporary-tray committed screws and remaining target-color queue count.
+`settlement` contains exactly five zero counters: outstanding reservations,
+active transfers, active replacements, active drains and pending terminal
+transactions.
+
+### `NC-RUN-006` — metadata-only completed envelope
+
+After a successful Base result, Preparation may build a frozen `CompletedRun`
+with exactly `runId`, `input`, `output`, `startedAtMs`, `endedAtMs`. Timestamps
+are metadata and cannot affect gameplay facts. The envelope must match the
+validation context on both `levelIndex` and `randomSeed`; same level with a
+different seed fails.
+
+### `NC-RUN-007` — factual failure
+
+Failure exists only when exactly five temporary screws are settled and board
+screws remain. Four temporary screws, an empty remaining board, an unsettled
+transfer or a synthetic timeout is not the configured failure.
+
+### `NC-RUN-008` — terminal settlement
+
+Every reservation, transfer, target-box replacement, tray drain and terminal
+transaction must be zero before either pass or failure is returned.
+
+### `NC-RUN-009` — conservation and destination invariants
+
+The validator enforces:
 
 ```text
-totalScrewCount
-  = matchedScrewCount + rackCommittedScrewCount + remainingScrewCount
+removed = matched + temporaryTray
+total = removed + remaining
 
-removedScrewCount
-  = matchedScrewCount + rackCommittedScrewCount
+for each color:
+  startTotal = matched + temporaryTray + remaining
+
+sum(color columns) = matching board columns
+targetBoxCommitted = matched
+temporaryTrayCommitted = temporaryTray
+completedTargetBoxes = sum(floor(colorMatched / 3))
+
+activeTargetColors = expectedTriples - completedBoxes - remainingQueue
+remainingQueue > 0 => activeTargetColors = 3
+partialColorGroups <= activeTargetColors
 ```
 
-Every palette row satisfies the first equation, and column sums across all rows
-equal all four global palette-accounted counters. Palette IDs are unique. Each
-palette total and matched count is divisible by match size `3`; palette rack and
-remaining counts individually need not be divisible by three.
+The three destination regressions have distinct stable invariants:
 
-At terminal, outstanding reservation, active transfer and active triple-removal
-counts are all zero. Unsafe aggregate overflow fails closed.
+- `destination-completed-box-accounting`;
+- `destination-queue-replacement-accounting`;
+- `destination-active-color-capacity`.
 
-### `NC-RUN-008` - pass invariant
+A pass requires all screws matched, empty tray/queue and every target box
+completed. A failure requires the exact five-slot temporary-tray condition.
 
-A pass requires all of the following:
+### `NC-RUN-010` — isolation
 
-- `completedPhaseCount === phaseCount`;
-- `matchedScrewCount === totalScrewCount`;
-- `removedScrewCount === totalScrewCount`;
-- rack-committed and remaining counts are zero;
-- all common conservation and settlement invariants pass;
-- resolved identity is one exact `0..9` / `level-01..level-10` revision-2 entry.
+The public contract has no phase/rack vocabulary or APIs, no
+`all-phases-cleared`/`rack-full`, no per-definition digest surface, no revision
+2 or `1.0.1` compatibility alias, no timeout terminal, and no reward,
+progression, save, route, UI or diagnostic trace in output.
 
-### `NC-RUN-009` - rack-full failure invariant
+## Player-level access and passed-level boundary
 
-A normal failure requires all of the following:
+`ConfiguredLevelIndex` is produced only after a scalar `LevelIndex` is proven
+available through the injected canonical `LevelCatalogCapability`. The exact
+configured domain remains `0..9`. Scalar-valid `10`, `51` and every other
+absent index return `level-not-configured` with the attempted value unchanged.
+There is no modulo, clamp, wrap, projection, source-layout repetition or
+generated fallback.
 
-- `completedPhaseCount < phaseCount`;
-- exactly five rack-committed screws;
-- `remainingScrewCount > 0`;
-- every palette row has fewer than three rack-committed screws, proving no
-  committed triple remains pending;
-- all common conservation and settlement invariants pass.
+`LevelProgressionCapability` exposes exactly these two methods through token
+`giai-do-vit.level-progression`:
 
-### `NC-RUN-010` - factual isolation
+```ts
+getLevelState(levelIndex: LevelIndex)
+recordPassedLevel(runId: RunId, levelIndex: LevelIndex)
+```
 
-The invalidated source symbols and fields are removed without aliases:
-`AUTHORED_LAYOUT_IDS`, `SCREW_COLORS`, `resolvedLayoutId`,
-`completedTargetBoxCount`, `remainingByColor` and
-`temporaryTrayCommittedCount`. Reasons `all-screws-cleared` and
-`temporary-tray-full` are invalid.
+The query result contains exactly `kind` and `levelIndex`, is detached and
+frozen, and uses exactly these kinds:
 
-Normal output also rejects `LevelDefinition`, phase geometry/config, screenshots,
-prior output, action/rotation/lock diagnostics, first-clear/unlock/next-level
-decisions, rewards, `+50`, wallet/coin/energy/shop state, saves, platform handoff,
-result presentation and navigation. Optional action/rotation/lock counters belong
-in a detached Base trace if later approved.
+- `locked`: Challenge cannot start Base;
+- `playable`: Challenge may start a first-clear run after Gearbox's final
+  same-index query; and
+- `completed`: the Project's `completed-replayable` meaning; Challenge may
+  start a replay after the same final query.
 
-## Lifecycle matrix
+`recordPassedLevel` is a critical command returning
+`Promise<Result<Receipt, Error>>`. Gearbox Post is its only authorized caller
+and invokes it only after validating a canonical factual pass for the exact
+started configured index. The Neutral contract does not receive or validate a
+Base envelope and does not implement feature state. `runId` is correlation
+only; it establishes no command ledger, deduplication or durable idempotency.
 
-| Boundary | Result | Downstream rule |
-| --- | --- | --- |
-| valid input + exact config | interactive run | no terminal yet |
-| scalar-valid but unavailable index | `level-not-found` | no board, envelope or Post |
-| invalid/integrity-failed config | typed config error | no board, envelope or Post |
-| final phase settled | factual pass | Preparation may create the five-key envelope |
-| rack settled full | factual failure | Post may interpret failure; no automatic progression/reward |
-| exit dismissed | same run resumes | no result |
-| exit confirmed | `cancelled` error | no output/envelope/Post |
-| display timer reaches zero | same run continues | no timeout output |
-| unexpected Base fault | `runtime-error` | cleanup and no false terminal |
+The command receipt contains exactly `effect`, `runId` and `levelIndex`, is
+detached and frozen, and uses these exact effects:
 
-## Preserved downstream artifacts
+- `advanced` only for a passed playable index `0..8`;
+- `catalog-completed` only for a passed playable index `9`; and
+- `replay` for a passed completed index `0..9`.
 
-`assets/app/contracts/level-progression.ts` and
-`assets/app/contracts/first-clear-handoff.ts` are intentionally unchanged. They
-compile through the `LevelIndex` re-export from `base-run.ts`, preserving the
-historical audit trail while their owners revalidate later in the mandatory
-Stage 1 order.
+No receipt contains a next index. `catalog-completed` is a command effect, not
+a Preparation launch terminal, and no index `10` can be returned.
 
-This neutral task does not approve a high unlock frontier, map behavior, the
-opaque handoff value `2`, economy semantics or an active Post flow. The finite
-ten-level progression contract and every meta-feature approve/defer decision
-remain downstream owner work.
+The query error union distinguishes invalid positional input,
+`level-not-configured`, and `level-progression-contract-error`. The command
+error union distinguishes invalid `runId`/`levelIndex`,
+`level-not-configured`, `level-locked`, and contract/provider failure.
 
-The unchanged regression contract remains executable while awaiting those
-owners:
+The four public runtime validators are
+`validateGetLevelStateInput`, `validateRecordPassedLevelInput`,
+`validateLevelProgressionLevelState`, and
+`validateRecordPassedLevelReceipt`. They require a canonical summary plus an
+exact matching availability fact. Provider throws, malformed availability,
+summary/availability mismatch, partial entries and hidden/symbol extras fail
+closed as typed results. State and receipt exactness uses `Reflect.ownKeys`.
 
-- `NC-PROG-001`: `LevelProgressionCapability` exposes readonly frontier,
-  unlock and first-clear queries plus the typed
-  `giai-do-vit.level-progression` token. No private state reference is exposed.
-- `NC-PROG-002`: `recordPassedLevel(runId, levelIndex)` distinguishes first-clear
-  `advanced`, `replay`, exact duplicate and same-run/different-level conflict.
-  The first successful call commits an idempotency-ledger record; an exact retry
-  returns the stored receipt without another owner mutation.
-- `NC-PROG-003`: every successful advanced, replay or duplicate result requires
-  a save of slot `giai-do-vit.level-progression`. The helper accepts only a
-  report containing that successful slot with no matching save issue; missing,
-  failed or contradictory reports fail closed.
-- `NC-PROG-004`: the optional historical handoff request remains a frozen exact
-  four-key value with deterministic `first-clear:<runId>` identity and opaque
-  literal `2`; `accepted` and `duplicate` receipts remain distinct. Its code is
-  preserved, but replacement Gate 0 did not authorize calling it in the active
-  flow or assigning economy meaning to the value.
+### `NC-PROG-FIN-001` — exact query state union
+
+Only detached frozen `{ kind, levelIndex }` values are accepted for configured
+indices. `locked`, `playable` and `completed` are all exercised; `completed`
+means replayable rather than launch-terminal.
+
+### `NC-PROG-FIN-002` — exact catalog and query-error boundary
+
+Every index `0..9` validates. Scalar-valid `10`, `51` and max-safe remain
+exact unconfigured failures. Invalid primitives, provider throws, partial
+availability and summary/availability mismatch return typed failures.
+
+### `NC-PROG-FIN-003` — positional command validation and locked rejection
+
+Command validation checks `runId`, then `levelIndex`, then exact availability.
+Invalid fields are identified without throwing. A locked configured level
+returns `level-locked` and no transition receipt.
+
+### `NC-PROG-FIN-004` — exact effect matrix without level 10
+
+`advanced` validates only at `0..8`, `catalog-completed` only at `9`, and
+`replay` at `0..9`. Crossed pairs fail closed, index `10` remains
+unconfigured, and no receipt has a next index.
+
+### `NC-PROG-FIN-005` — detached frozen exact shapes
+
+Valid states and receipts are detached and frozen. Enumerable,
+non-enumerable and symbol extras fail closed for both shapes.
+
+### `NC-PROG-FIN-006` — exact two-method isolation
+
+The capability surface is exactly `getLevelState` and `recordPassedLevel`.
+The old request/value factory and catalog-backed `resolve` implementation are
+intentionally removed. Neutral exports no private state, aggregate view,
+cursor/frontier, default session, save/persistence/migration, legacy
+`C_Screw`, reward/economy/`X2`, UI, concrete Base, handoff or idempotency
+policy.
 
 ## Acceptance and executable evidence
 
+The active acceptance set is exactly these 18 IDs:
+
 | ID | Focused evidence |
 | --- | --- |
-| `NC-CATALOG-001` | scalar-valid versus catalog-available distinction, exact 10 identities/display/revision, frozen capability summary, indices 10/51 unavailable |
-| `NC-CATALOG-002` | exact manifest digest, manifest-bound expected versus independent actual resource digests, mutation/newline/order/extra/fallback rejection |
-| `NC-RUN-001` | exact frozen two-key input and hidden/symbol/foreign-field rejection |
-| `NC-RUN-002` | scalar boundaries, stable palette IDs, complete local Base error union and canonical-completion `ScrewPuzzleBaseLayer` |
-| `NC-RUN-003` | algorithm ID, known vector, equal-seed trace, float range and seed token |
-| `NC-RUN-004` | canonical catalog-derived context; exact identity/digest, phase and palette binding; detached/frozen pass/fail; exact two-key Base wrapper; forged one-phase/three-screw exploit and hidden/symbol/foreign wrapper rejection |
-| `NC-RUN-005` | cancellation/config/runtime errors and timeout rejected as output/envelope |
-| `NC-RUN-006` | exact five keys, timestamps, nested freeze and input/output level mismatch |
-| `NC-RUN-007` | global/row/column equations, divisibility, uniqueness, domains and all transient counters |
-| `NC-RUN-008` | all-phase/all-matched pass and exact resolved identity |
-| `NC-RUN-009` | strict incomplete phase, five-rack, positive remaining and per-palette rack `<3` |
-| `NC-RUN-010` | removed symbols/reasons/fields plus config/reward/progression/save/route/diagnostic isolation |
-| `NC-PROG-001..004` (preserved) | original query, idempotency/conflict, save success/failure/contradiction and exact opaque handoff regressions remain green without code changes |
+| `NC-CATALOG-001` | exact v2/revision-3 identity, mappings/totals, freeze and exact 0..9 versus 10/51 availability |
+| `NC-CATALOG-002` | full-catalog canonical digest; formatting/key-order stability; semantic/array-order/extra/hidden/symbol rejection |
+| `NC-RUN-001` | exact detached frozen input and scalar/extra/hidden/symbol rejection |
+| `NC-RUN-002` | exact six-code error union and direct Result output success |
+| `NC-RUN-003` | normalized PRNG ID, equal-seed trace and seed capability |
+| `NC-RUN-004` | canonical catalog/input/start proof and exact identity/inventory binding |
+| `NC-RUN-005` | exact six-group pass, recursive freeze and frozen-start conservation |
+| `NC-RUN-006` | exact five-key metadata envelope and level/seed binding; cancellation stays outside output |
+| `NC-RUN-007` | exact settled-full five-slot temporary-tray failure |
+| `NC-RUN-008` | all five settlement counters zero |
+| `NC-RUN-009` | conservation plus three exact destination regression invariants |
+| `NC-RUN-010` | stale API/vocabulary removal without downstream leakage |
+| `NC-PROG-FIN-001` | exact detached frozen `locked`, `playable`, `completed` per-level states |
+| `NC-PROG-FIN-002` | exact 0..9 catalog/query boundary; invalid, unconfigured, throwing, malformed and mismatched provider failures |
+| `NC-PROG-FIN-003` | positional run/index validation plus typed locked-level rejection |
+| `NC-PROG-FIN-004` | exact `advanced`, `catalog-completed`, `replay` effect/index matrix with no level 10 or next index |
+| `NC-PROG-FIN-005` | detached frozen state/receipt shapes and enumerable/hidden/symbol extra rejection |
+| `NC-PROG-FIN-006` | exact two-method capability and removal of old resolver plus deferred-policy exports |
 
 Run from the game Git root:
 
 ```powershell
 node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
+$env:COCOS_TYPESCRIPT_RUNTIME='tsx'; node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
+node tools\run-typescript.mjs --test test\base-layer\stage1\level-catalog-contract.test.ts
+node tools\agent-workspace.mjs validate --project . --json
 ```
 
-Expected: all focused neutral tests pass without a concrete Base repository,
-gameplay implementation, Gearbox, progression feature, storage adapter or
-platform SDK.
+Expected neutral result under both TypeScript execution paths: 18 active PASS,
+0 SKIP, 0 FAIL. The unchanged Base-owner suite must remain 11/11 PASS.
+Workspace validation must report zero errors.
 
 ## Review guide
 
-Objective: verify a minimal config-driven neutral boundary for ten exact levels.
-The expected end state is generic scalar identity, separately proven catalog
-availability/integrity, exact two-field run input, a separate canonical
-frozen-start validation context, exact immutable Base success wrapper, factual
-settled terminal accounting, typed pre-interaction errors and a five-key
-identity-consistent envelope.
+Objective: confirm one config-driven Neutral boundary that preserves completed
+Base v2/revision-3 parity and exposes only the minimum player-level state query
+and passed-level command needed by the current Project decision. Gate 1,
+runtime and downstream implementations remain closed.
 
 Review in this order:
 
-1. This document: confirm ownership, equations, terminal rules and unopened
-   downstream scope.
-2. `assets/app/contracts/level-catalog.ts`: confirm exact-byte trust boundary,
-   ten-entry summary, unavailable facts and absence of private definitions.
-3. `assets/app/contracts/base-run.ts`: confirm complete local error/interface,
-   canonical context and two-key Base completion, exact output shape, dynamic
-   palettes, configured-fact binding, conservation and envelope agreement.
-4. `test/contracts/stage1-contracts.test.ts`: run the focused command and confirm
-   every `NC-CATALOG-*`, `NC-RUN-*` and preserved `NC-PROG-*` row above passes,
-   including the one-phase/fake-digest exploit and wrapper-extra cases.
+1. This document and accepted request
+   `stage1-player-selector-progression-neutral-contract-20260721`: confirm the
+   18-ID scope, exact two-method boundary, correlation-only `runId`, deferrals
+   and closed gates.
+2. `assets/app/contracts/level-catalog.ts`: confirm full-catalog digest semantics,
+   exact mappings/totals and definition/geometry/runtime-path isolation.
+3. `assets/app/contracts/base-run.ts`: confirm exact input/errors/six groups,
+   separate proof, destination invariants and seed-bound envelope.
+4. `assets/app/contracts/level-progression.ts`: confirm exact state/receipt
+   shapes, positional validation, catalog/provider failure handling, effect
+   matrix and two-method token surface with no private owner policy.
+5. `test/contracts/stage1-contracts.test.ts`: run both focused commands and
+   confirm exactly 18 PASS, 0 SKIP and 0 FAIL, including the three named Base
+   destination failures and all six current player-level access cases.
+6. Base-owner contract/test/receipt: confirm their recorded hashes remain
+   unchanged and the Base suite still passes.
 
-Critical risks are confusing scalar validity with availability, hashing parsed
-JSON instead of exact bytes, trusting internally consistent output without the
-frozen-start snapshot context, accepting mutable/foreign success-wrapper fields,
-accepting a pending palette triple as rack-full, returning config/cancel as
-output, or leaking retention/config decisions into the terminal. The Base-private
-repository, Gearbox, finite progression, meta features, Cocos runtime,
-solver/legal replay and player-visible QC remain unopened. No worker commit or
-Gate 1 approval is claimed.
+Critical risks are hashing the reduced projection instead of the full catalog,
+confusing scalar validity with availability, trusting internally consistent but
+forged totals, returning cancellation as output, reviving the success wrapper,
+mapping an absent index to completion, confusing completed replay with catalog
+completion, treating `runId` as durable deduplication, or reintroducing the
+rejected cursor/save/reward policy. Known limitations are deliberate: there is
+no concrete progression owner/state, default session, Base runtime, simulation,
+Gearbox correction, persistence, Cocos preview or player-visible QC. Generated,
+vendor and cache files do not need deep review. The old resolver break is
+intentional and requires downstream Gearbox/retention revalidation. No worker
+commit, Gate 1 approval or later-stage opening is claimed; Gate 1 remains the
+next unopened gate.

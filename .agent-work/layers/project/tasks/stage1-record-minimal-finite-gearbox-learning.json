@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-minimal-finite-gearbox-learning",
+  "layerId": "project",
+  "kind": "revalidation",
+  "status": "completed",
+  "title": "Record project learning from the minimal finite Gearbox refreeze",
+  "acceptanceIds": [
+    "PRJ-FL-S1-GEARBOX-FINITE-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "stage1-minimal-finite-gearbox-learning-evidence"
+  ],
+  "tokenBudget": 100000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-neutral-finite-progression-learning",
+      "stage1-reconcile-meta-after-reference-rebase"
+    ],
+    "requestIds": [
+      "stage1-minimal-finite-gearbox-framework-learning-20260721"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-minimal-finite-gearbox-learning-20260721.json"
+  ]
+}

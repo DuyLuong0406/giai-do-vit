@@ -4,6 +4,6 @@
   "agentId": "reference-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage0-rebase-reference-after-supplement-withdrawal",
-  "lastHydratedAt": "2026-07-20T10:46:18.959Z"
+  "lastHydratedTaskId": "stage1-record-player-level-selector-evidence",
+  "lastHydratedAt": "2026-07-21T07:43:13.297Z"
 }

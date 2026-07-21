@@ -2,51 +2,70 @@
   "schemaVersion": 1,
   "id": "stage1-finite-gearbox-input",
   "ownerLayerId": "orchestrator",
-  "purpose": "Approved finite catalog, Base completion and current Neutral evidence for the Gearbox corrective.",
+  "purpose": "Current corrected Gate 0, Project meta, Base, Neutral run and finite progression authority for the minimal two-phase Gearbox corrective.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 12000,
+  "maxTokens": 45000,
   "dependsOn": [
-    "project-core",
-    "neutral-contracts",
-    "base-contract"
+    "corrective-stage1-replace-finite-catalog-gearbox-contract"
   ],
   "entries": [
     {
-      "path": "docs/project/GATE-0-APPROVAL-20260720.md",
-      "purpose": "Developer approval that activates replacement Stage 1 while Gate 1 remains closed.",
+      "path": "docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md",
+      "purpose": "Current developer-approved corrected Gate 0 identity while Gate 1 remains closed.",
       "required": true,
-      "sha256": "9987a2b1c4f66d0165d6ce788e7cb4ff68c2f1b328588ded2ced470f5c6c81b9",
-      "tokenEstimate": 1360
+      "sha256": "601b81d788982be1b834a6e3edc6cd07b0672949d59589dc1588b92bbce0889e",
+      "tokenEstimate": 1191
     },
     {
-      "path": "docs/project/STAGE-1-PLAN.md",
-      "purpose": "Current project-owned Stage 1 work order and boundaries.",
+      "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+      "purpose": "Current finite-product authority and explicit policy exclusions.",
       "required": true,
-      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
-      "tokenEstimate": 2076
+      "sha256": "7eb84cc1c407531e9d4923abb9053ec8064a606a4b5ab15bc07133cdc158088c",
+      "tokenEstimate": 1730
     },
     {
-      "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
-      "purpose": "Completed exact ten-level Base contract lifecycle.",
+      "path": ".agent-work/layers/project/receipts/stage1-reconcile-meta-after-reference-rebase-20260720.json",
+      "purpose": "Audited Project meta correction and downstream boundary.",
       "required": true,
-      "sha256": "ab2544804f00516d6e6b4cd68f4afe93d50d78bc845c35b62965f2b1d5ff2b14",
-      "tokenEstimate": 717
+      "sha256": "dbb0a6c9da5b0fc1923ea398ec8ad0feab7a1f5de55ac18ade06dd54aedb3cf7",
+      "tokenEstimate": 3354
     },
     {
-      "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json",
-      "purpose": "Final audited Base catalog/context bridge evidence.",
+      "path": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+      "purpose": "Current independently audited Base contract evidence.",
       "required": true,
-      "sha256": "4702a2c85001d0cacaed72f20e436990144e975d4fcf699b3601db543d117fc1",
-      "tokenEstimate": 3364
+      "sha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7",
+      "tokenEstimate": 4835
     },
     {
-      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json",
-      "purpose": "Current canonical Neutral catalog/run/output contract receipt.",
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "purpose": "Current independently audited Neutral run and catalog evidence.",
       "required": true,
-      "sha256": "3a414eac0b1c87d5e89c97fcb8344d7497ed723c9fb447429c985992b37e4e46",
-      "tokenEstimate": 2746
+      "sha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810",
+      "tokenEstimate": 3807
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "purpose": "Current minimal side-effect-free finite progression resolver consumed by Preparation.",
+      "required": true,
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+      "tokenEstimate": 2730
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json",
+      "purpose": "Current finite progression verification and independent PASS evidence.",
+      "required": true,
+      "sha256": "18df3ef170e4e3b22a995d940f49360bb42cc1d322eddd677a7531292662c4b0",
+      "tokenEstimate": 3499
+    },
+    {
+      "path": ".agent-work/requests/stage1-refreeze-minimal-finite-gearbox-contract-20260721.json",
+      "purpose": "Accepted current Project-to-Gearbox request with the exact zero-command and zero-save boundary.",
+      "required": true,
+      "sha256": "6ae82f52b6a5e63b313c8339a94d42ebb73d277f55e7d2aeec178e2b02f05158",
+      "tokenEstimate": 589
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.262Z"
+  "generatedAt": "2026-07-21T14:05:07.884Z"
 }

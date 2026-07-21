@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-audit-headless-gate1-coherence",
+  "layerId": "quality-control",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Independently audit headless Gate 1 contract coherence",
+  "acceptanceIds": [
+    "QC-S1-AUTHORITY-001",
+    "QC-S1-HASH-001",
+    "QC-S1-SEMANTICS-001",
+    "QC-S1-TESTS-001",
+    "QC-S1-BOUNDARY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/stage1-headless-gate1-coherence"
+  ],
+  "contextPackIds": [
+    "quality-control",
+    "base-layer",
+    "neutral-contracts",
+    "retention-level-progression",
+    "gearbox",
+    "stage1-gate1-owner-evidence",
+    "stage1-selector-gearbox-handoff",
+    "corrective-stage1-correct-base-shuffle-draw-source-parity",
+    "corrective-stage1-correct-selector-progression-flow"
+  ],
+  "tokenBudget": 180000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-corrected-gate0-approval",
+      "stage1-correct-base-shuffle-draw-source-parity",
+      "stage1-refreeze-neutral-run-after-reference-rebase",
+      "stage1-refreeze-player-level-access-contract",
+      "stage1-refreeze-session-level-progression-from-selector-evidence",
+      "stage1-correct-selector-progression-flow",
+      "stage1-reconcile-selector-progression-authority"
+    ],
+    "requestIds": [
+      "stage1-session-level-progression-contract-20260721",
+      "stage1-selector-challenge-gearbox-contract-20260721"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/quality-control/receipts/stage1-audit-headless-gate1-coherence-20260721.json",
+    "docs/quality/stage1-headless-gate1-coherence/REPORT.md"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-audit-headless-gate1-coherence-cycle2",
+  "layerId": "quality-control",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Independently audit the frozen Stage 1 Gate 1 candidate in headless QC cycle 2",
+  "acceptanceIds": [
+    "QC-S1-C2-AUTHORITY-001",
+    "QC-S1-C2-HASH-001",
+    "QC-S1-C2-SEMANTICS-001",
+    "QC-S1-C2-TESTS-001",
+    "QC-S1-C2-INTEGRITY-001",
+    "QC-S1-C2-BOUNDARY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/stage1-headless-gate1-coherence-cycle2"
+  ],
+  "contextPackIds": [
+    "quality-control",
+    "project-core",
+    "framework-learning",
+    "base-layer",
+    "neutral-contracts",
+    "retention-level-progression",
+    "gearbox",
+    "stage1-gate1-owner-evidence",
+    "stage1-selector-gearbox-handoff",
+    "corrective-stage1-correct-base-shuffle-draw-source-parity",
+    "corrective-stage1-correct-selector-progression-flow"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-correct-base-shuffle-draw-source-parity",
+      "stage1-revalidate-neutral-run-after-base-shuffle-parity",
+      "stage1-refreeze-player-level-access-contract",
+      "stage1-refreeze-session-level-progression-from-selector-evidence",
+      "stage1-revalidate-gearbox-after-base-shuffle-parity",
+      "stage1-audit-headless-gate1-coherence",
+      "stage1-freeze-final-gate1-candidate"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md",
+    ".agent-work/layers/quality-control/receipts/stage1-audit-headless-gate1-coherence-cycle2-20260721.json"
+  ]
+}

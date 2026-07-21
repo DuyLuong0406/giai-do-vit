@@ -5,7 +5,7 @@
   "purpose": "Pinned Stage 1 owner requests, task lifecycles, receipts, executable contract evidence and project drafts required for project-agent Gate 1 finalization.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 45000,
+  "maxTokens": 65000,
   "dependsOn": [
     "stage1-upstream-revalidation-evidence"
   ],
@@ -14,15 +14,15 @@
       "path": "package.json",
       "purpose": "Actual supported project scripts; prevents documenting a nonexistent npm test command.",
       "required": true,
-      "sha256": "75064b7ccaa947244769e107666e755498f762ce6123015e2f3a94cf50e1123d",
-      "tokenEstimate": 310
+      "sha256": "4c19fdf0bd3ffbe280faf92f8a82a4c8aa9ff2996739e428592a348f380bafc6",
+      "tokenEstimate": 317
     },
     {
       "path": "docs/README.md",
       "purpose": "Current layered documentation reading map.",
       "required": true,
-      "sha256": "5c4e4def9040c1927d1a1b71eacceeb96b531c9dadf2b32d87e8c2ce6b0d2b9c",
-      "tokenEstimate": 1343
+      "sha256": "1321226fd4c78b35cdd791a7db9cac740ce42a441c8890f4ad032c99d6357462",
+      "tokenEstimate": 1601
     },
     {
       "path": "docs/project/KPI.md",
@@ -35,22 +35,22 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Project-owned Gate 1 decisions, verification and Review Guide draft.",
       "required": true,
-      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
-      "tokenEstimate": 2076
+      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa",
+      "tokenEstimate": 1914
     },
     {
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
       "required": true,
-      "sha256": "0cdc2d7743e533d0cc8f0b2a3159f292bc2ca3e2b6326fbbabbb8ef6b7ab7cb0",
-      "tokenEstimate": 10883
+      "sha256": "4cdd0427051e65c9a412d48866d25e1f1de66916f77b14eb2b6ca166f5f20ea1",
+      "tokenEstimate": 20168
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
       "purpose": "Executable neutral contract evidence including the corrected removed-accounting regression.",
       "required": true,
-      "sha256": "f175cda6ea15612de8d391b82ef7b8b3ad925e6402ef53ed5fcd56df8445ea23",
-      "tokenEstimate": 10001
+      "sha256": "aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d",
+      "tokenEstimate": 10597
     },
     {
       "path": ".agent-work/requests/stage1-freeze-neutral-contracts-20260717.json",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.279Z"
+  "generatedAt": "2026-07-21T14:05:08.360Z"
 }

@@ -15,23 +15,23 @@
       "path": "docs/retention/level-progression/CONTRACT.md",
       "purpose": "Command, receipt, save and retry semantics consumed by Post.",
       "required": true,
-      "sha256": "86f0ee6fa578434f8cef78fe3e9e0c366c4a489525f5dc9f69cd7897917ec3e0",
-      "tokenEstimate": 1435
+      "sha256": "2504faa4674bd087d6cfaa0e011f447060e3cb80ce068e30ec069a7c358ad50b",
+      "tokenEstimate": 1190
     },
     {
       "path": "docs/retention/level-progression/DATA.md",
       "purpose": "Private ownership and persistence boundary consumed by integration planning.",
       "required": true,
-      "sha256": "62208e1d1bf4fd946ef77393e9de925dc4f95146d61306d25cebd81dbe693849",
-      "tokenEstimate": 1363
+      "sha256": "d543f4ba645589083b2edad33e5b7b37aed2e50630ce4d127f9eb32119d24850",
+      "tokenEstimate": 806
     },
     {
       "path": "docs/retention/level-progression/ACCEPTANCE.md",
       "purpose": "Downstream acceptance IDs and edge-case evidence map.",
       "required": true,
-      "sha256": "f572dd2dc1475d6570008c0fb01dd2d9a147018eb7b1f2f78ccf64a67af6fca2",
-      "tokenEstimate": 1464
+      "sha256": "6a5a0dbcae2039d23503e69082a0e2c4b45e8948e6e5003445bab9c509387a50",
+      "tokenEstimate": 1509
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.229Z"
+  "generatedAt": "2026-07-21T09:29:59.291Z"
 }

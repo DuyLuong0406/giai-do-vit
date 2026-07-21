@@ -17,6 +17,10 @@ validated by the closed schema at
 - Candidate configured content: 10 explicit boards, 132 plate occurrences,
   498 holes, 166 triples.
 
+Corrected Gate 0 approves this exact identity as the Stage 1 design input at
+commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`. That workflow decision does
+not mutate the catalog's candidate status or grant runtime approval.
+
 Every entry is exactly one complete source board. Missing data fails before
 interaction; runtime formulas and generated defaults are forbidden.
 
@@ -104,6 +108,9 @@ player × three-seed protocol and an aggregate result within 27–33 minutes.
 | Semantic corruption probes | PASS — 4 fail-closed mutations rejected |
 | Forbidden construction sources and unapproved runtime paths | PASS |
 | Measured solvability, duration, Cocos resources and visual feel | NOT STARTED |
-| Developer Gate 0 approval | PENDING |
+| Corrected Gate 0 workflow approval | PASS — exact baseline enables Stage 1 contract refreeze only |
+| Base Stage 1 contract parity | PASS — focused v2/revision-3 contract tests |
+| Gate 1 / Stage 2 / runtime approval | CLOSED |
 
-Therefore the catalog is `FIX_READY` for Gate 0 review, not runtime use.
+Therefore the catalog is approved as the exact Stage 1 design input while
+remaining candidate authoring data, not a runtime catalog.

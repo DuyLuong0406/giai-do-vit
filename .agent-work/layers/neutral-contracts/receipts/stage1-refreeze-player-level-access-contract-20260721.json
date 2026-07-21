@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-refreeze-player-level-access-contract-20260721-receipt",
+  "targetTaskId": "stage1-refreeze-player-level-access-contract",
+  "producedAt": "2026-07-21T15:39:20.5906403+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "headless",
+  "acceptanceIds": [
+    "NC-CATALOG-001",
+    "NC-CATALOG-002",
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-RUN-007",
+    "NC-RUN-008",
+    "NC-RUN-009",
+    "NC-RUN-010",
+    "NC-PROG-FIN-001",
+    "NC-PROG-FIN-002",
+    "NC-PROG-FIN-003",
+    "NC-PROG-FIN-004",
+    "NC-PROG-FIN-005",
+    "NC-PROG-FIN-006"
+  ],
+  "acceptanceResult": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "result": "PASS"
+  },
+  "acceptanceOutcomes": [
+    {
+      "id": "NC-CATALOG-001",
+      "result": "PASS",
+      "evidence": "Unchanged exact v2/revision-3 catalog identity, configured 0..9 availability and 10/51 absence regression passed."
+    },
+    {
+      "id": "NC-CATALOG-002",
+      "result": "PASS",
+      "evidence": "Unchanged full-catalog canonical digest and malformed/semantic drift regressions passed."
+    },
+    {
+      "id": "NC-RUN-001",
+      "result": "PASS",
+      "evidence": "Unchanged exact detached frozen Base input regression passed."
+    },
+    {
+      "id": "NC-RUN-002",
+      "result": "PASS",
+      "evidence": "Unchanged direct Result and exact six Base error alternatives regression passed."
+    },
+    {
+      "id": "NC-RUN-003",
+      "result": "PASS",
+      "evidence": "Unchanged deterministic project-normalized random-stream regression passed."
+    },
+    {
+      "id": "NC-RUN-004",
+      "result": "PASS",
+      "evidence": "Unchanged canonical catalog/input/start output-proof regression passed."
+    },
+    {
+      "id": "NC-RUN-005",
+      "result": "PASS",
+      "evidence": "Unchanged exact six-group factual pass and conservation regression passed."
+    },
+    {
+      "id": "NC-RUN-006",
+      "result": "PASS",
+      "evidence": "Unchanged metadata-only seed-bound completed-envelope regression passed."
+    },
+    {
+      "id": "NC-RUN-007",
+      "result": "PASS",
+      "evidence": "Unchanged settled-full five-slot failure regression passed."
+    },
+    {
+      "id": "NC-RUN-008",
+      "result": "PASS",
+      "evidence": "Unchanged five-zero terminal-settlement regression passed."
+    },
+    {
+      "id": "NC-RUN-009",
+      "result": "PASS",
+      "evidence": "Unchanged conservation and three destination-invariant regressions passed."
+    },
+    {
+      "id": "NC-RUN-010",
+      "result": "PASS",
+      "evidence": "Unchanged stale Base API and downstream-leakage isolation regression passed."
+    },
+    {
+      "id": "NC-PROG-FIN-001",
+      "result": "PASS",
+      "evidence": "Exact detached frozen locked, playable and completed per-level states validate only for configured catalog indices."
+    },
+    {
+      "id": "NC-PROG-FIN-002",
+      "result": "PASS",
+      "evidence": "Indices 0..9 validate; 10, 51 and max-safe stay unconfigured; invalid input, provider throw, malformed availability and mismatch return typed failures."
+    },
+    {
+      "id": "NC-PROG-FIN-003",
+      "result": "PASS",
+      "evidence": "Positional runId then levelIndex validation is typed, exact availability is required and a configured locked level returns level-locked without a receipt."
+    },
+    {
+      "id": "NC-PROG-FIN-004",
+      "result": "PASS",
+      "evidence": "advanced is limited to 0..8, catalog-completed to 9, replay to 0..9, crossed pairs fail, and neither level 10 nor a next index is exposed."
+    },
+    {
+      "id": "NC-PROG-FIN-005",
+      "result": "PASS",
+      "evidence": "State and receipt outputs are detached/frozen exact shapes; enumerable, non-enumerable and symbol extras fail closed."
+    },
+    {
+      "id": "NC-PROG-FIN-006",
+      "result": "PASS",
+      "evidence": "Capability exposes exactly getLevelState and recordPassedLevel; old resolver and deferred private-state/save/migration/reward surfaces are absent."
+    }
+  ],
+  "authority": {
+    "requestPath": ".agent-work/requests/stage1-player-selector-progression-neutral-contract-20260721.json",
+    "requestSha256": "1fcf8480a52db36431a48790053dc91dd0ba2661c44e2a2fe26dedced59d794f",
+    "projectReceiptPath": ".agent-work/layers/project/receipts/stage1-reconcile-selector-progression-authority-20260721.json",
+    "projectReceiptSha256": "532c9f26d56082d68d2748eb5dbf740a99b4b8422a980800c06d7d042c3163b6",
+    "catalogDomain": "exact configured indices 0..9",
+    "runIdMeaning": "correlation-only; no command ledger or durable idempotency authority",
+    "catalogCompletedMeaning": "passed-level command effect at configured index 9; never a launch terminal and never index 10"
+  },
+  "hydration": {
+    "recordedWithoutLifecycleWrite": true,
+    "contextPackOrder": [
+      "project-core",
+      "neutral-contracts",
+      "corrective-stage1-refreeze-player-level-access-contract",
+      "stage1-player-level-selector-evidence",
+      "stage1-selector-reference-handoff",
+      "stage1-selector-project-to-neutral"
+    ],
+    "readOrderEntries": 19,
+    "readEveryEntryCompletelyInOrderBeforeEditing": true,
+    "tokenEstimate": 46368,
+    "tokenBudget": 70000,
+    "skillsApplied": [
+      ".agents/skills/develop-game-in-stages/SKILL.md"
+    ]
+  },
+  "changedPaths": [
+    "assets/app/contracts/level-progression.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts",
+    ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "bytes": 10917,
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "bytes": 18880,
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "bytes": 42388,
+      "sha256": "aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d"
+    }
+  ],
+  "unchangedAnchors": [
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb"
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397"
+    },
+    {
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "sha256": "d2915a7b309b2a83d973943fed8f548b13aecfe60931b5b8d6bf0497788dc02d"
+    },
+    {
+      "scope": "NC-CATALOG-001..002 and NC-RUN-001..010 test-body slice",
+      "beforeSha256": "b5622e7f60bde0fc4dd13a8344d97bbafebfb1684f2a789b7cf05e0ca5d472f6",
+      "afterSha256": "b5622e7f60bde0fc4dd13a8344d97bbafebfb1684f2a789b7cf05e0ca5d472f6",
+      "byteLength": 19322,
+      "byteIdentical": true
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "executor": "orchestrator approved rerun",
+      "exitCode": 0,
+      "result": "PASS; tests=18; passed=18; failed=0; skipped=0."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "executor": "orchestrator approved rerun",
+      "exitCode": 0,
+      "result": "PASS; tests=11; passed=11; failed=0."
+    },
+    {
+      "command": "npm run example",
+      "executor": "orchestrator approved rerun",
+      "exitCode": 0,
+      "result": "PASS."
+    },
+    {
+      "command": "node --no-warnings --experimental-transform-types test\\contracts\\stage1-contracts.test.ts",
+      "executor": "neutral-contracts-agent same-process fallback",
+      "exitCode": 0,
+      "result": "PASS; tests=18; passed=18; failed=0; skipped=0."
+    },
+    {
+      "command": "node --no-warnings --experimental-transform-types test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "executor": "neutral-contracts-agent same-process fallback",
+      "exitCode": 0,
+      "result": "PASS; tests=11; passed=11; failed=0."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; one retention feature folder validated."
+    },
+    {
+      "command": "PowerShell NC-CATALOG/NC-RUN test-body SHA-256 before/after audit",
+      "exitCode": 0,
+      "result": "PASS; 19,322-byte slice remained byte-identical at b5622e7f60bde0fc4dd13a8344d97bbafebfb1684f2a789b7cf05e0ca5d472f6."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- assets/app/contracts/level-progression.ts docs/contracts/STAGE-1-CONTRACTS.md test/contracts/stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors; line-ending notices only."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --json",
+      "exitCode": 1,
+      "result": "CONTROL_PLANE_RERUN_REQUIRED; worker sandbox denied cache write to .agent-work/cache/file-hashes.json with EPERM. Product acceptance was unaffected; orchestrator owns the rerun."
+    }
+  ],
+  "reviewGuide": {
+    "objective": "Review the corrected Neutral player-level access contract while preserving the current catalog/Base run boundary byte-for-byte at the acceptance-test body level.",
+    "expectedEndState": "Exactly 18 acceptance IDs pass; LEVEL_PROGRESSION has only getLevelState and recordPassedLevel; outputs are exact/frozen; catalog domain is 0..9; no deferred owner policy leaks into Neutral.",
+    "criticalDecisions": [
+      "completed is the per-level replayable query state; catalog-completed is only the final passed-level effect at index 9",
+      "runId is correlation only and cannot be interpreted as a durable ledger or idempotency policy",
+      "advanced deliberately carries no next index; consumers re-query exact per-level state",
+      "old resolver imports break intentionally and downstream Gearbox/retention outputs require owner-routed revalidation"
+    ],
+    "orderedReviewPath": [
+      {
+        "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+        "confirm": "authority, 18/18 evidence, exact hashes, checks, limitations and downstream handoff"
+      },
+      {
+        "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+        "confirm": "query/command semantics, exact error/effect matrix, ownership and explicit deferrals"
+      },
+      {
+        "path": "assets/app/contracts/level-progression.ts",
+        "confirm": "two-method capability, runtime validators, exact own-key enforcement and fail-closed catalog/provider checks"
+      },
+      {
+        "path": "test/contracts/stage1-contracts.test.ts",
+        "confirm": "12 unchanged regressions plus exactly six corrected progression cases"
+      },
+      {
+        "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+        "confirm": "unchanged Base suite remains 11/11 PASS"
+      }
+    ],
+    "knownLimitations": [
+      "No concrete progression state or transition implementation is included.",
+      "No production default session, persistence, save, migration or legacy C_Screw behavior is selected.",
+      "No canonical Base-pass validation is implemented here; Gearbox Post owns that future check.",
+      "No selector UI, reward, X2 economy, Cocos runtime or player-visible QC is opened.",
+      "Worker workspace validation needs an orchestrator rerun because only its cache write was sandbox-blocked."
+    ],
+    "stageCommit": "pending-orchestrator-review",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "downstreamHandoff": {
+    "status": "ready-after-orchestrator-acceptance",
+    "nextOwner": "retention-level-progression-agent",
+    "nextWork": "Implement and test only private session states/transitions against this query/command contract, without selecting persistence or a default initial state.",
+    "followingOwner": "gearbox-agent",
+    "intentionalCompatibilityBreak": "createLevelProgressionRequest, LevelProgressionRequest, LevelProgressionValue, createCatalogBackedLevelProgressionCapability and resolve are removed; historical Gearbox and progression work must not be promoted without corrective owner revalidation."
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "wroteOnlyPlannedNeutralOutputsAndPrivateNeutralReceipt": true,
+    "frameworkWritePerformed": false,
+    "foreignLayerWrite": false,
+    "gitLifecycleChanged": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "downstreamOwnerActivatedByWorker": false,
+    "gate1ClaimedByWorker": false,
+    "stage2OpenedByWorker": false
+  },
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Validate receipt hashes, rerun workspace validation with cache-write authority, accept task lifecycle, refresh downstream context and route the stable retention-level-progression owner.",
+    "doNotInfer": "No task completion, concrete progression state, persistence, Gearbox correction, Gate 1 approval, runtime, player-visible PASS, framework request or framework mutation is granted by this receipt."
+  }
+}

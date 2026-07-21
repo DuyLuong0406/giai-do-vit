@@ -2,12 +2,15 @@
 
 ## Current decision status
 
-This is a **source-aligned Gate 0 candidate**, not an approved runtime design.
-The catalog status is `candidate-awaiting-gate0-approval`, Stage 1 remains
-paused, and no Cocos implementation or player-visible acceptance is claimed.
+The source-aligned design baseline is **corrected Gate 0 approved** at commit
+`ccef8ae43a765806a73e9452bdc178aad60ad9df`, and Stage 1 is active only for
+the ordered contract refreeze. The machine catalog deliberately retains its
+factual `candidate-awaiting-gate0-approval` status and
+`runtimeApproved=false`; Gate 1, Stage 2, runtime gameplay and player-visible
+production remain closed.
 
-The candidate keeps the immutable compiled build as its mechanic and content
-anchor while applying only two project normalizations:
+The approved design baseline keeps the immutable compiled build as its mechanic
+and content anchor while applying only two project normalizations:
 
 - every playable entry is an explicit, validated catalog object; and
 - random color generation receives an injected seed so tests and replays are

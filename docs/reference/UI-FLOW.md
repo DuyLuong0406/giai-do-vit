@@ -1,5 +1,41 @@
 # UI flow compatibility index
 
+## Current developer-authoritative selector-state freeze
+
+The 2026-07-21 evidence set
+[user-selector-progression-20260721](evidence/user-selector-progression-20260721/README.md)
+freezes these player-facing selector states:
+
+```text
+level selection (Gearbox Preparation)
+  -> browse left/right across configured levels
+      -> update selected-level label, illustrated preview, and state
+          -> locked
+              -> grey/disabled Thử thách
+              -> no Base invocation
+          -> current/playable
+              -> green/enabled Thử thách
+              -> final availability check -> Base run
+          -> completed/replayable
+              -> Đã vượt ải + green/enabled Thử thách
+              -> final availability check -> Base replay run
+```
+
+The three stable records are `USER-SELECTOR-STATE-001` (locked Level 7),
+`USER-SELECTOR-STATE-002` (current/playable Level 6), and
+`USER-SELECTOR-STATE-003` (completed/replayable Level 1). The Level 1 sample
+shows only the right arrow; Levels 6 and 7 show both arrows. This records the
+visible sampled bounds, not exact hitboxes, animation, or timing.
+
+Preparation owns browsing, label/preview presentation, button enablement, and
+the final pre-Base check. Private campaign/progression facts belong to the
+independent level-progression capability. Base receives an approved immutable
+run input
+only after the selected configured level is allowed; it owns no selector or
+progression state.
+
+## Original-build end-to-end compatibility flow
+
 ```text
 loading splash
   -> level selection
@@ -13,15 +49,30 @@ loading splash
       -> close/end game
 ```
 
-The flow is reconstructed from compiled scene/prefab data and module calls, then reconciled with Chrome evidence for loading/selector, first clear, replay, failure-to-highest-unlocked selector and exit cancel/confirm. The observed VNG game-info SDK error did not block the core flow. Exact storage/event order and other portal failure variants remain static or unobserved; see [product/RUNTIME-CHECKPOINTS.md](product/RUNTIME-CHECKPOINTS.md).
+This compatibility flow is reconstructed from compiled scene/prefab data and
+module calls, then reconciled with Chrome evidence for loading/selector, first
+clear, replay, failure-to-highest-unlocked selector, and exit cancel/confirm.
+Exact storage/event order and other portal failure variants remain static or
+unobserved; see
+[product/RUNTIME-CHECKPOINTS.md](product/RUNTIME-CHECKPOINTS.md).
 
-The user portrait set adds only sampled visual states: selectors for levels 3–5, gameplay snapshots for levels 3–4, and first-clear result frames for levels 3–5. It does not prove any arrow/start/continue transition, unlock, reward transaction, or level-5 gameplay path. `USER-PORTRAIT-004` contains browser chrome and requires a recorded QC crop. See [portrait evidence](evidence/user-portrait-targets-20260720/README.md).
+Earlier `USER-PORTRAIT-*` images remain sampled visual states only. The new
+developer instruction adds the three selector-state meanings above, but the
+still images still do not prove actual button input, navigation timing, save
+order, or a reward transaction. `X2` is visible in all three new states,
+including completed/replayable Level 1, so it cannot establish eligibility or
+grant behavior.
 
-Layer ownership:
+Layer ownership remains:
 
-- Preparation: level selection, lock check and immutable level choice.
+- Preparation: selector UI, browsing, availability query/check, and immutable
+  level choice.
 - Base Layer: puzzle board from run start to factual pass/fail/cancel output.
-- Post: first-clear/replay/failure result routing, save and optional reward handoff.
-- Retention: highest unlocked level only.
+- Post: result interpretation and any separately approved progression/platform
+  commands.
+- Retention: private campaign/progression facts exposed through a typed
+  level-progression capability.
 
-See [product/GAME-FLOW.md](product/GAME-FLOW.md), [gearbox/PREPARATION.md](gearbox/PREPARATION.md) and [gearbox/POST.md](gearbox/POST.md).
+See [gearbox/PREPARATION.md](gearbox/PREPARATION.md),
+[gearbox/POST.md](gearbox/POST.md), and
+[retention/level-progression/USER-FLOW.md](retention/level-progression/USER-FLOW.md).

@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-reconcile-meta-after-reference-rebase-20260720-receipt",
+  "targetTaskId": "stage1-reconcile-meta-after-reference-rebase",
+  "producedAt": "2026-07-21T08:59:37.314+07:00",
+  "status": "ready-for-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "enabling-only",
+  "acceptanceIds": [
+    "PRJ-S1-META-DECISION-001",
+    "PRJ-S1-META-DEFER-001",
+    "PRJ-S1-NEGATIVE-LEGACY-DEFER-001",
+    "PRJ-FL-S1-META-001"
+  ],
+  "changedPaths": [
+    "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+      "bytes": 6919,
+      "sha256": "7eb84cc1c407531e9d4923abb9053ec8064a606a4b5ab15bc07133cdc158088c"
+    },
+    {
+      "path": "docs/project/SCOPE.md",
+      "bytes": 10007,
+      "sha256": "0d67cf5726650fe9417a75b3eac88051e8ec51fcd43066b61750d7110dd210c4"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "bytes": 9073,
+      "sha256": "4c7a98649d2bb96c915e8e514bec9da93c496fd49dcdcb4ae715bfffa2920bbe"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 12469,
+      "sha256": "c2bb54303203543fb2898578d23503f09112ad6d0ac3655e3c624469326769e5"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "bytes": 9337,
+      "sha256": "f038b1f2dca54ab4f805ecffff75743ccb724f05929a0bf9a3262034156ff4bc"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 10905,
+      "sha256": "45fd913a7aba226a9b657e8447ab2d43c10ef6a90b52f67142cc4121f7bdeeb8"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 51128,
+      "sha256": "8629f96abe89f6fa866dd21ed3891c126f6f502502b398084f026a592e964b73"
+    }
+  ],
+  "preTaskOutputHashes": [
+    {
+      "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+      "sha256": "1e396902806b83e2f8766e17ada4f1b36faef18b11b6e5ce3a5f8a401910a10d"
+    },
+    {
+      "path": "docs/project/SCOPE.md",
+      "sha256": "0ca9b1d5937d09e508a3a6483bdcfaa16193c0f167fbf070a4b3f7db789ba57b"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "sha256": "9f56a9ed472a19e70f8de847ee6c6fc3c20d42ba7629ae75176b6ca96eff5a74"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "sha256": "93031805d295b9f793a732903743e362938d38a17467633b3fb9e559a46a4235"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "sha256": "132d34c69851ae7af75c6e8531d499bccb3bf11041aeacfff72245e76af0a45e"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "sha256": "0a27cb69b33739c255a1e39741c9f51690296c24d2abe8985fdd7f1e35f37d22"
+    }
+  ],
+  "baselineAuthority": {
+    "correctedGate0ApprovalId": "PRJ-G0-CORRECTED-APPROVAL-001",
+    "approvedBaselineCommit": "ccef8ae43a765806a73e9452bdc178aad60ad9df",
+    "repositoryHeadAtHandoff": "603b97bc81d5b5470a88d20309aacc028d42063a",
+    "branch": "codex/giai-do-vit-staged-port",
+    "workflowState": {
+      "correctedGate0": "APPROVED",
+      "stage1": "ACTIVE_ORDERED_CONTRACT_REFREEZE_ONLY",
+      "gate1": "CLOSED",
+      "stage2": "CLOSED",
+      "runtimeGameplay": "CLOSED",
+      "playerVisibleProduction": "CLOSED"
+    },
+    "catalog": {
+      "configVersion": "2.0.0-gate0-candidate-source-aligned",
+      "status": "candidate-awaiting-gate0-approval",
+      "runtimeApproved": false,
+      "canonicalDigest": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52",
+      "exactPlayableIndices": "0..9",
+      "exactLevelIds": "level-01..level-10",
+      "configuredBoards": 10,
+      "provisionalTotalFirstClearSeconds": 1800
+    }
+  },
+  "currentUpstreamEvidence": {
+    "base": {
+      "taskId": "stage1-refreeze-base-contract-after-reference-rebase",
+      "taskStatus": "completed",
+      "receiptPath": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+      "receiptSha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7",
+      "independentAudit": "PASS",
+      "focusedTests": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "neutralRunCatalog": {
+      "taskId": "stage1-refreeze-neutral-run-after-reference-rebase",
+      "taskStatus": "completed",
+      "receiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "receiptSha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810",
+      "independentAudit": "PASS",
+      "focusedTests": {
+        "activePassed": 12,
+        "failed": 0,
+        "parkedSkipped": 6,
+        "parkedCountedAsCurrentPass": false
+      }
+    }
+  },
+  "finiteProductDecision": {
+    "authorizedForLaterOwner": [
+      "catalog-backed playable availability for exact indices 0..9",
+      "explicit end-of-catalog completion without an absent next level",
+      "typed injected catalog availability",
+      "fail-closed unconfigured values"
+    ],
+    "forbiddenFallbacks": [
+      "modulo",
+      "clamp",
+      "high-value projection",
+      "source runtime repeat formula",
+      "generated or default level",
+      "screenshot or OCR",
+      "captured scene",
+      "previous output"
+    ],
+    "notFrozen": [
+      "public view shape",
+      "private progression state or cursor",
+      "unlock, first-clear or replay rules",
+      "idempotency or save ordering",
+      "save slot or version",
+      "legacy parsing or migration",
+      "runtime error code",
+      "Gearbox or retention behavior"
+    ]
+  },
+  "parkedProgressionWip": {
+    "status": "PARKED_UNAPPROVED_NON_CURRENT",
+    "sourcePath": "assets/app/contracts/level-progression.ts",
+    "sourceSha256": "98a43c69f385a0e1b779cf2ed75ae0ef9ef5669e0538b0ccf64c5df15c511c69",
+    "sourceModifiedByProjectWorker": false,
+    "testPath": "test/contracts/stage1-contracts.test.ts",
+    "preservedTestIds": [
+      "NC-PROG-FIN-001",
+      "NC-PROG-FIN-002",
+      "NC-PROG-FIN-003",
+      "NC-PROG-FIN-004",
+      "NC-PROG-FIN-005",
+      "NC-PROG-FIN-006"
+    ],
+    "registration": "test.skip",
+    "executed": false,
+    "countedAsCurrentPass": false,
+    "approvalGranted": false
+  },
+  "legacyPolicyHold": {
+    "parsingOrDefaultPolicyApproved": false,
+    "rawCursorOrHighValueProjectionApproved": false,
+    "saveSlotVersionOrMigrationApproved": false,
+    "runtimeErrorTypeFrozen": false,
+    "requiredZeroEffects": [
+      "no owner-state installation",
+      "no storage write, rewrite or deletion",
+      "no ready capability publication",
+      "no campaign, level, reward or other product mapping"
+    ]
+  },
+  "unsupportedMeta": {
+    "outsideCurrentCandidate": [
+      "reward and economy",
+      "energy",
+      "shop",
+      "difficulty badge",
+      "result celebration",
+      "map, lock and PLAY routing",
+      "first-clear handoff",
+      "ads, analytics and remote services"
+    ],
+    "withdrawnSupplementIsFutureFidelityAuthority": false,
+    "placeholderBehaviorAllowed": false
+  },
+  "supersededHistory": {
+    "invalidatedTaskId": "stage1-record-meta-feature-deferrals",
+    "historicalRequestPath": ".agent-work/requests/stage1-meta-feature-deferrals-20260720.json",
+    "historicalReceiptPath": ".agent-work/layers/project/receipts/stage1-record-meta-feature-deferrals-20260720.json",
+    "preserved": true,
+    "currentAuthority": false,
+    "modifiedByThisWorker": false
+  },
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-reconcile-meta-after-reference-rebase --json",
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage1-approved-gate0-base-handoff",
+      "stage1-base-to-neutral-config-driven-run",
+      "stage1-meta-feature-defer-request",
+      "corrective-stage1-reconcile-meta-after-reference-rebase"
+    ],
+    "readOrderEntries": 26,
+    "readEveryEntryCompletelyInOrder": true,
+    "activeTaskManifestRead": true,
+    "projectAgentRecordRead": true,
+    "tokenBudget": 110000
+  },
+  "frameworkLearning": {
+    "checkpointId": "stage1-meta-reconciled-after-reference-rebase-20260721",
+    "acceptanceId": "PRJ-FL-S1-META-001",
+    "outcome": "entries-recorded",
+    "checkpointCount": 15,
+    "entryCount": 11,
+    "existingEntriesReused": [
+      "FW-CAP-003",
+      "FW-PROC-005",
+      "FW-PROC-006"
+    ],
+    "historicalConcreteAuthorityNeutralized": true,
+    "duplicateEntryCreated": false,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false
+  },
+  "verification": [
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-meta-reconciled-after-reference-rebase-20260721",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=15; entries=11; actions=0; pendingEntries=11."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "PASS after sandbox spawn retry with approved execution; tests=11; passed=11; failed=0; skipped=0."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "PASS after sandbox spawn retry with approved execution; tests=18; active passed=12; parked skipped=6; failed=0."
+    },
+    {
+      "command": "PowerShell local Markdown link, upstream hash and parked-skip audit",
+      "exitCode": 0,
+      "result": "PASS; six Project Markdown files; missing links=0; Base/Neutral receipt and progression source hashes exact; progression test.skip registrations=6."
+    },
+    {
+      "command": "PowerShell exact task acceptance-ID count audit",
+      "exitCode": 0,
+      "result": "PASS; all 4 acceptance IDs occur exactly once in docs/project/ACCEPTANCE.md."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- seven planned Project outputs",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "PASS after approved cache write; valid=true; errors=0; warnings=23 expected active-output repin notices; activeTasks=1; frameworkRequests=0."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/project/REVIEW-GUIDE.md",
+    "objective": "Review the corrected finite-product meta authority without promoting parked progression policy or opening later owners.",
+    "stageCommit": "pending-orchestrator-review",
+    "nextOwner": "orchestrator-then-stable-neutral-contract-owner-after-lifecycle-and-context-correction",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "knownLimitations": [
+    "No current finite progression, Gearbox or concrete retention contract exists.",
+    "No legacy interpretation, persistence schema, save-slot/version or migration policy is approved.",
+    "No runtime Base, Cocos scene, production Lab, resource import, Browser Preview or standalone build is authorized or produced.",
+    "No legal-play solver/replay or measured five-player by three-seed duration cohort exists.",
+    "No production Resource Report, Google Chrome comparison or player-visible PASS exists.",
+    "Orchestrator-owned active-output context-pack repin warnings remain while this task is active."
+  ],
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "plannedProjectOutputsOnly": true,
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage1-reconcile-meta-after-reference-rebase-20260720.json",
+    "frameworkWritePerformed": false,
+    "rawReferencePackageMutation": false,
+    "foreignLayerWrite": false,
+    "parkedProgressionWipEdited": false,
+    "generatedContextPacksEditedByWorker": false,
+    "runtimeOrPlayerVisibleFilesEdited": false,
+    "frameworkRequestCreated": false,
+    "externalFrameworkDependencyOrMutation": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "downstreamOwnerActivatedByWorker": false,
+    "gate1ClaimedByWorker": false,
+    "stage2OpenedByWorker": false
+  },
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Run independent review, accept this corrective receipt, correct invalidated/blocked Neutral task dependencies, refresh context and route the stable Neutral-contract owner for the finite ten-level shared capability.",
+    "doNotInfer": "No progression/Gearbox/retention contract approval, Gate 1 approval, Stage 2/runtime authority, player-visible QC PASS, lifecycle completion, stage/commit action, context-pack refresh or framework mutation is granted by this worker receipt."
+  }
+}

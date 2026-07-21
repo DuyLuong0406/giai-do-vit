@@ -4,6 +4,6 @@
   "agentId": "gearbox-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-replace-finite-catalog-gearbox-contract",
-  "lastHydratedAt": "2026-07-20T08:18:24.240Z"
+  "lastHydratedTaskId": "stage1-revalidate-gearbox-after-base-shuffle-parity",
+  "lastHydratedAt": "2026-07-21T12:39:23.120Z"
 }

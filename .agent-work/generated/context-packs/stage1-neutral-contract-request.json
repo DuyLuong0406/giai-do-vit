@@ -22,8 +22,8 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Gate 1 decisions and ordered delivery plan.",
       "required": true,
-      "sha256": "934f432331efbc7d2fc018412c9cc1c7f578ddd6e0d322e31f96e1bbd2b8f4a0",
-      "tokenEstimate": 2076
+      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa",
+      "tokenEstimate": 1914
     },
     {
       "path": "docs/reference/base-layer/BEHAVIOR.md",
@@ -36,51 +36,51 @@
       "path": "docs/reference/gearbox/PREPARATION.md",
       "purpose": "Reference Preparation queries and run-input evidence.",
       "required": true,
-      "sha256": "96d3f42b1f2fe9711f7d9764c72a826ebf79090a60a0d6383d30b2e331f4bf04",
-      "tokenEstimate": 832
+      "sha256": "433854a87e4c30779523bc10d6157d20a89a89339e5881542cec2984420663b2",
+      "tokenEstimate": 914
     },
     {
       "path": "docs/reference/gearbox/POST.md",
       "purpose": "Reference Post outcomes and first-clear handoff evidence.",
       "required": true,
-      "sha256": "344f9c3ae368fbcf8da7053fc5e765746f566fda0626842b80a85baf691e2295",
-      "tokenEstimate": 752
+      "sha256": "42ed83d87cc06f819322e3d8258a84581d99b663cca6722d3ec439b7b8c368a4",
+      "tokenEstimate": 1041
     },
     {
       "path": "docs/reference/retention/level-progression/BEHAVIOR.md",
       "purpose": "Reference progression behavior and legacy-state evidence.",
       "required": true,
-      "sha256": "a8d9e1798325fe2098b2dffe41c0d3da0b647ca4b8f34356065facb13b94872b",
-      "tokenEstimate": 720
+      "sha256": "022133046e54fcb4cba5e390ccbb56c229de1904792ce6958a47c1f9ff985e6d",
+      "tokenEstimate": 919
     },
     {
       "path": "assets/game-kit/src/core/Gearbox.ts",
       "purpose": "Pinned Base/Gearbox result and run-envelope types to extend without duplication.",
       "required": true,
-      "sha256": "dd88e4a6a753936e25f806167ea8ab22266ee1ee0ed1bd3ff9af5a51284db2b5",
-      "tokenEstimate": 749
+      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
+      "tokenEstimate": 775
     },
     {
       "path": "assets/game-kit/src/core/result.ts",
       "purpose": "Pinned Result type for typed command outcomes.",
       "required": true,
-      "sha256": "9a0e4391015fad58c4e3bd34a1280497e7d33d6d01c3ff97abba119e57b715e1",
-      "tokenEstimate": 114
+      "sha256": "e7f343ee27a6afc5947fb375a90bb1d714e6ef71397b1106f5e1d340fcf48b46",
+      "tokenEstimate": 119
     },
     {
       "path": "assets/game-kit/src/core/tokens.ts",
       "purpose": "Pinned capability and event token factories.",
       "required": true,
-      "sha256": "97b8ea0bdbb0b2f9b44f00437fdf2a4a6a123ec06ca0ffe02a25222fa8463d14",
-      "tokenEstimate": 141
+      "sha256": "614237a6ead54139d39d399fb10958dce465a5336dd79fd693136850d9626291",
+      "tokenEstimate": 146
     },
     {
       "path": "assets/game-kit/src/core/SaveCoordinator.ts",
       "purpose": "Pinned save-slot boundary that progression contracts must use.",
       "required": true,
-      "sha256": "e4031aa4687866170e8eeb18ff5f82fbe65e689f0ddd6ad57108b8c3d5142253",
-      "tokenEstimate": 1119
+      "sha256": "657589de8406b579e41409f009ec89161e2b20042e8b988220f2bdac8c17d889",
+      "tokenEstimate": 1156
     }
   ],
-  "generatedAt": "2026-07-20T16:30:02.288Z"
+  "generatedAt": "2026-07-21T14:05:08.869Z"
 }
