@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-gate1-approval-and-open-stage2",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record developer Gate 1 approval and open Stage 2 Base Layer",
+  "acceptanceIds": [
+    "PRJ-G1-APPROVAL-001",
+    "PRJ-G1-FROZEN-EVIDENCE-001",
+    "PRJ-S2-OPEN-BOUNDARY-001",
+    "PRJ-S2-BASE-HANDOFF-001",
+    "PRJ-FL-G1-APPROVAL-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/GATE-1-APPROVAL-20260721.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "quality-control",
+    "base-layer",
+    "stage1-gate1-owner-evidence",
+    "corrective-stage1-correct-base-shuffle-draw-source-parity"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-freeze-final-gate1-candidate",
+      "stage1-audit-headless-gate1-coherence-cycle2"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/GATE-1-APPROVAL-20260721.md",
+    "docs/project/STAGE-2-PLAN.md",
+    ".agent-work/layers/project/receipts/stage1-record-gate1-approval-and-open-stage2-20260721.json"
+  ]
+}

@@ -5,7 +5,7 @@
   "purpose": "Repository rules and approved project-wide constraints required by every task.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 17000,
+  "maxTokens": 18000,
   "dependsOn": [],
   "entries": [
     {
@@ -19,22 +19,22 @@
       "path": "docs/project/SCOPE.md",
       "purpose": "Approved product scope and fidelity mode.",
       "required": true,
-      "sha256": "3f64afb619edc29c6116c564c1e80eebd6fef37613c778b448771b8306032662",
-      "tokenEstimate": 3700
+      "sha256": "d4d0c27f2b76a1f2308a58293f1362aada1fa06e39a25c302f7a809cff76f59e",
+      "tokenEstimate": 3800
     },
     {
       "path": "docs/project/ARCHITECTURE.md",
       "purpose": "Project-owned layer and ownership boundaries.",
       "required": true,
-      "sha256": "3e3b9ee42c7075962ca6767213d52973e8dd01e814b6ba261077c41b0f517df7",
-      "tokenEstimate": 2896
+      "sha256": "40ce920743cb1a546f0b823fea513435b26ba974b0abc50b0f76d1e9bab55766",
+      "tokenEstimate": 3514
     },
     {
       "path": "docs/project/ACCEPTANCE.md",
       "purpose": "Cross-layer acceptance index.",
       "required": true,
-      "sha256": "ece883b96ad530d97be10e9f2e2079d23080107467eef61470473b91c9426366",
-      "tokenEstimate": 5639
+      "sha256": "733aef94736927f4b57fdef7160502cf725689e3ae43fd7ee155960d78f04357",
+      "tokenEstimate": 6317
     },
     {
       "path": "docs/project/QUALITY-POLICY.md",
@@ -51,5 +51,5 @@
       "tokenEstimate": 470
     }
   ],
-  "generatedAt": "2026-07-21T14:05:07.215Z"
+  "generatedAt": "2026-07-21T14:37:41.002Z"
 }

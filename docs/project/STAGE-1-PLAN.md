@@ -1,15 +1,18 @@
-# Giai Do Vit - final Stage 1 Gate 1 candidate freeze
+# Giai Do Vit - closed Stage 1 Gate 1 freeze record
 
 ## Current state
 
-Corrected Gate 0 remains approved at full commit
-`ccef8ae43a765806a73e9452bdc178aad60ad9df`. All Stage 1 owner and
-control-plane revalidations are complete. The Project-owned candidate is frozen
-as **`AWAITING_FINAL_QC`**.
+Stage 1 is closed and frozen at commit
+`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. Independent cycle-2 QC passed
+the exact public freeze, and the developer approved Gate 1 with the sentence
+`Phê duyệt Gate 1, bắt đầu Stage 2`; see
+[`GATE-1-APPROVAL-20260721.md`](GATE-1-APPROVAL-20260721.md).
 
-Gate 1 is **not approved**. Stage 2, runtime/gameplay implementation and all
-player-visible production remain closed. The catalog continues to report
-`runtimeApproved=false`.
+The pre-decision sections below preserve the truthful Stage 1 freeze sequence.
+They are historical evidence, not current gate state. Current Stage 2 work is
+owned by [`STAGE-2-PLAN.md`](STAGE-2-PLAN.md). The frozen catalog still reports
+`runtimeApproved=false` until Stage 2 produces an independently accepted
+production replacement.
 
 | Boundary | State |
 | --- | --- |
@@ -19,10 +22,10 @@ player-visible production remain closed. The catalog continues to report
 | Session progression contract | completed/current; `needsRevalidation=false` |
 | Gearbox selector/Post revalidation | completed/current; `needsRevalidation=false` |
 | QC cycle 1 | historical `FIX_REQUIRED`; semantics/tests PASS; findings later resolved |
-| Final Project candidate | `AWAITING_FINAL_QC` |
-| Final independent QC | not yet run; planned report path fixed below |
-| Gate 1 | not approved; no decision requested yet |
-| Stage 2 | closed |
+| Final Project candidate | frozen at the approved Stage 1 commit |
+| Final independent QC | cycle 2 **PASS 6/6; FIX_REQUIRED 0** |
+| Gate 1 | **APPROVED** |
+| Stage 2 | **OPEN FOR BASE LAYER AND QC PREFLIGHT ONLY** |
 
 The immutable product decision remains
 [`STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md`](STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md).
@@ -100,7 +103,7 @@ The final freeze also requires UTF-8 decoding, local Markdown links, the six
 new acceptance IDs, dependency status/hash and exact eight-file output-hash
 audits to pass.
 
-## Stage 2 planning boundary
+## Stage 2 handoff boundary
 
 Read-only preparation reports no important missing Base art or geometry. The
 following exact source facts are preserved for later Stage 2 Base/QC work:
@@ -112,11 +115,14 @@ following exact source facts are preserved for later Stage 2 Base/QC work:
 - dynamic window inclusive `top..top-1`, therefore up to two layer indices;
 - read-only conservative solver witnesses: `30/30`.
 
-These are planning facts only. Production solver/replay artifacts, runtime
-replay loading, game-owned resource packaging, Cocos scenes/prefabs, production
-Lab and task-specific player-visible QC remain Stage 2 work and are unopened.
+These are approved Stage 2 inputs, not accepted outputs. Production
+solver/replay artifacts, runtime replay loading, game-owned resource packaging,
+Cocos scenes/prefabs, the dockable Base Lab and task-specific player-visible QC
+remain Stage 2 obligations. The Base producer stays blocked until the
+orchestrator grants exact `extensions/base-layer-lab` ownership and independent
+QC preflight `qc-stage2-base-layer-ten-levels` passes.
 
-## Freeze and handoff sequence
+## Historical freeze and handoff sequence
 
 1. Project freezes exactly the eight declared public documentation outputs and
    publishes their SHA-256 values to the orchestrator.
@@ -131,5 +137,6 @@ Lab and task-specific player-visible QC remain Stage 2 work and are unopened.
 5. After QC PASS hashes are supplied, Project may write its private final
    receipt only; the frozen public files remain unchanged.
 
-No test, task completion or document auto-approves Gate 1. The next unopened
-gate remains Gate 1, and Stage 2 remains closed.
+Those five steps completed without rewriting frozen evidence. The explicit
+developer sentence, not any test or task completion, approved Gate 1. The next
+unopened gate is **Gate 2**; current execution follows `STAGE-2-PLAN.md`.

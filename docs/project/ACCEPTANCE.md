@@ -5,19 +5,34 @@
 | Boundary | State | Meaning |
 | --- | --- | --- |
 | Corrected Gate 0 | **APPROVED** | Exact developer sentence approves full commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`. |
-| Stage 1 | **FINAL CANDIDATE FROZEN - AWAITING FINAL QC** | All Stage 1 owner/control revalidations are complete; the stable Project snapshot is `AWAITING_FINAL_QC`. |
-| Gate 1 | **NOT APPROVED - CONDITIONALLY DECISION-READY ONLY AFTER FINAL QC PASS** | Requires independent PASS at `docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md`, then an explicit developer decision. |
-| Stage 2 | **CLOSED** | No runtime work is authorized. |
-| Runtime/gameplay implementation | **CLOSED** | Catalog reports `runtimeApproved=false`; Gate 0 approval does not override it. |
+| Stage 1 | **FROZEN AND COMMITTED** | Exact approved baseline is commit `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. |
+| Gate 1 | **APPROVED** | Exact developer sentence: `Phê duyệt Gate 1, bắt đầu Stage 2`. |
+| Stage 2 | **OPEN FOR BASE LAYER AND QC PREFLIGHT ONLY** | Base planning/control plane, a QC-only ten-level Browser Preview/web build artifact and independent QC may proceed after preflight; Gate 2 and later layers remain closed. |
+| Base producer activation | **BLOCKED** | Requires exact Lab ownership correction and `qc-stage2-base-layer-ten-levels` pre-implementation PASS. |
+| Gearbox/retention/integration implementation | **CLOSED** | No later-layer runtime authority follows from Gate 1 approval. |
 
 Project-level PASS below means the named headless document/evidence condition
 was met. Only the named approval record establishes corrected Gate 0 approval.
 Only separately identified owner receipts establish headless acceptance. The
 current Gearbox revalidation receipt establishes owner/control acceptance for
-its unchanged headless outputs; it does not establish final QC or Gate 1
-approval. Project reconciliation does not
-turn them into a production feature, resource preflight, runtime authority or
-player-visible QC PASS.
+its unchanged headless outputs. Independent cycle-2 QC and the exact developer
+sentence establish Gate 1 approval against the frozen commit only. Project
+reconciliation does not turn them into a Stage 2 production feature, resource
+preflight, runtime acceptance or player-visible QC PASS.
+
+## Gate 1 approval and Stage 2 opening acceptance
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-G1-APPROVAL-001` | **PASS** | [`GATE-1-APPROVAL-20260721.md`](GATE-1-APPROVAL-20260721.md) preserves the exact sentence `Phê duyệt Gate 1, bắt đầu Stage 2`, decision date, persistence time and full Stage 1 commit `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. |
+| `PRJ-G1-FROZEN-EVIDENCE-001` | **PASS** | The approval record binds all eight frozen public path/byte/SHA-256 triples, cycle-2 report `5124ab6a4fa1d0d32805b13ff940b576ce1ee0d807e6aab6495176d31ee3e3cd`, QC receipt `e20961a3e7f889a4c154407e689e81426876bf06350f34d2b8b75104239216e9` and Project freeze receipt `7f818bf4093f02a953c9a5a3954a68f72a2d4af5061c1f0f20f5862b463eb364`; the immutable candidate/evidence files remain byte-exact. |
+| `PRJ-S2-OPEN-BOUNDARY-001` | **PASS** | Only Stage 2 Base Layer planning/control plane, its QC-only ten-level Browser Preview/web build artifact and independent QC preflight are open. Gate 2+, Gearbox runtime, retention implementation, Integration gameplay/platform behavior, full-game `deliverables/web-standalone.zip` acceptance and framework mutation remain closed. |
+| `PRJ-S2-BASE-HANDOFF-001` | **PASS (activation blocked pending preflight)** | Before `stage2-implement-base-layer-ten-levels` activates, the orchestrator must add exact Base ownership for `extensions/base-layer-lab`, keep global Cocos settings outside Base, and obtain ready-for-implementation PASS for `qc-stage2-base-layer-ten-levels` under `docs/quality/stage2-implement-base-layer-ten-levels/`. |
+| `PRJ-FL-G1-APPROVAL-001` | **PASS (non-final checkpoint)** | Checkpoint `gate-1-approved-stage2-open-20260721` records the reusable unowned-Lab/global-settings gap as `FW-CAP-004`; it creates no framework request, action or mutation authority. |
+
+Gate verdict: **APPROVED** against full commit
+`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. The next unopened gate is
+**Gate 2**.
 
 ## Corrected approval and activation acceptance
 
@@ -86,7 +101,7 @@ Gate verdict: **APPROVED** against full commit
 | --- | --- | --- |
 | `PRJ-S1-SCOPE-001` | **PASS (scope control)** | Stage 1 stayed headless and owner-routed; no runtime or supplement-only feature work opened. |
 | `PRJ-S1-ARCH-001` | **PASS (scope control)** | Base, Neutral, session progression and Gearbox remain separate owner-scoped modules with typed boundaries. |
-| `PRJ-S1-ACCEPT-001` | **PASS (scope control)** | Gate 1 still requires persisted independent coherence evidence and explicit developer approval; historical outputs are not promoted. |
+| `PRJ-S1-ACCEPT-001` | **PASS (historical scope control)** | At the Stage 1 checkpoint, Gate 1 required persisted independent coherence evidence and explicit developer approval; both later occurred without promoting historical outputs. |
 | `PRJ-S1-PLAN-001` | **PASS (work control)** | The ordered Reference -> Project -> Neutral -> session feature -> Gearbox route was enforced; all owner/control corrections are complete and the frozen candidate now waits only on independent final QC. |
 
 These four results remain work-control constraints. **Project authority does
@@ -231,11 +246,13 @@ open.
 | `PRJ-S2-READINESS-BOUNDARY-001` | **PASS (planning boundary)** | Stage 2 facts are recorded as read-only planning evidence, with production resources/replay/runtime/QC still unopened. |
 | `PRJ-FL-GATE1-CANDIDATE-001` | **PASS (non-final checkpoint)** | Checkpoint `stage1-project-ctrl002-awaiting-gearbox-20260721` reuses `FW-PROC-003` and `FW-PROC-004`, creates no duplicate entry/action/request and authorizes no framework mutation. |
 
-## Final Gate 1 candidate freeze acceptance
+## Historical final Gate 1 candidate freeze acceptance
 
-These Project PASS results establish a stable headless candidate only. The
-candidate state is `AWAITING_FINAL_QC`; final QC and developer Gate 1 approval
-remain separate decisions, and Stage 2 remains closed.
+These Project PASS results establish the stable headless candidate as it stood
+before cycle-2 QC and the later developer decision. Its then-current state was
+`AWAITING_FINAL_QC`; the immutable artifacts preserve that truthful historical
+boundary. Current approval authority is the separate Gate 1 approval section
+above.
 
 | ID | Result | Acceptance oracle |
 | --- | --- | --- |
@@ -253,7 +270,7 @@ output:
 
 - describes the withdrawn supplement or its targets as current authority;
 - says the historical Gate 0 approval currently authorizes work;
-- treats approval as authority beyond ordered Stage 1 contract refreeze;
+- treats Gate 1 approval as authority beyond Stage 2 Base Layer/QC preflight;
 - reports a catalog identity other than the version/digest above;
 - replaces full boards with phases or reports old 122/462 totals;
 - adds landscape, drag/rotation, seven-slot/two-lock rack, display timer,
@@ -280,7 +297,7 @@ output:
   migration; or
 - carries withdrawn-supplement meta claims forward as fidelity obligations.
 
-## Final Gate 1 candidate and later-gate conditions
+## Approved Gate 1 baseline and Gate 2 conditions
 
 The current Stage 1 chain is complete through Gearbox and the final Project
 freeze: corrected Base, revalidated Neutral, the revalidated Project decision,
@@ -294,14 +311,17 @@ and receipt SHA-256
 `adb76b064f83a67e9cbb95ffe56493050f09f8dc7f4a9ad32b21b526c887ca1a`
 remain historical `FIX_REQUIRED`: semantic/tests PASS, control plane blocked at
 that checkpoint. All three control findings have later current owner
-resolutions, but cycle 1 is never rewritten to PASS. The final candidate is
-`AWAITING_FINAL_QC`. Gate 1 remains unapproved and becomes ready to present for
-an explicit developer decision only if
-`docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md` exists with
-`PASS`.
+resolutions, but cycle 1 is never rewritten to PASS. Independent cycle 2 then
+passed the unchanged candidate, and the developer approved Gate 1 against
+commit `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`.
 
-Stage 2 additionally requires approved runtime resources, solver/legal replay,
-production APIs/Lab, task-specific QC preflight and later Gate 1 approval.
+Gate 2 requires the complete independently runnable ten-level Base Layer,
+production solver/legal replay, production APIs and dockable Lab, approved
+runtime resources, task-specific QC preflight, actual Browser Preview evidence
+and independent player-visible PASS. It also requires a Base-only ten-level web
+build artifact smoke-tested for boot, level loading, input and terminal flow.
+That artifact is Stage 2 QC evidence, not the final full-game
+`deliverables/web-standalone.zip`. None is preaccepted by Gate 1.
 
 ## Known open evidence
 
@@ -315,6 +335,7 @@ production APIs/Lab, task-specific QC preflight and later Gate 1 approval.
 - no measured five-player/three-seed duration cohort;
 - no formal visual, motion, audio, physics, responsive or performance tolerance.
 
-The next unopened gate is **Gate 1**. Owner/control revalidation and the Project
-freeze are complete; independent final QC and an explicit developer decision
-are still required. Stage 2 remains closed.
+The next unopened gate is **Gate 2**. Stage 2 Base Layer and its QC preflight
+are open, but the producer remains blocked until exact Lab ownership and
+pre-implementation quality checks pass. Gearbox, retention and Integration
+implementation remain closed.

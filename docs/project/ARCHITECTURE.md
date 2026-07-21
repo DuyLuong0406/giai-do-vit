@@ -1,16 +1,19 @@
-# Giai Do Vit - Gate 1 candidate architecture
+# Giai Do Vit - Gate 1 approved, Stage 2 Base Layer architecture
 
 ## Status
 
-This is the source-aligned architecture approved for corrected Gate 0 at full
-commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`. Base, Neutral, the Project
-selector authority, session progression and Gearbox are current, and all Stage
-1 owner/control revalidations are complete. The final Project candidate is
-frozen as `AWAITING_FINAL_QC`. Gate 1 is not approved, and Stage 2/runtime
+This is the source-aligned architecture approved through Gate 1. The exact
+developer decision is persisted in
+[`GATE-1-APPROVAL-20260721.md`](GATE-1-APPROVAL-20260721.md) against frozen
+Stage 1 commit `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. Base, Neutral, the Project
+selector authority, session progression and Gearbox headless contracts are
+current. Stage 2 is open only for Base Layer and its independent QC preflight;
+Gate 2, Gearbox runtime, retention implementation and Integration implementation
 remain closed. The Project product authority remains
 [`STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md`](STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md):
 it freezes selector ownership and session progression meaning. Completed
-headless contracts do not make the catalog runtime-approved.
+headless contracts do not make the catalog runtime-approved, and Gate 1
+approval does not preapprove Stage 2 runtime output.
 
 Historical Stage 1 code, tests, contracts and receipts that consumed withdrawn
 or superseded authority remain audit evidence only. Current corrective receipts
@@ -31,9 +34,13 @@ approved Gate 0 catalog design baseline
   -> completed Neutral revalidation against Base shuffle parity
   -> completed Project selector-authority control-plane revalidation
   -> completed Gearbox revalidation against corrected dependencies
-  -> current final Project candidate freeze (AWAITING_FINAL_QC)
-  -> required independent final QC PASS at the cycle-2 report path
-  -> explicit developer Gate 1 decision
+  -> final Project candidate freeze
+  -> independent cycle-2 QC PASS 6/6
+  -> Stage 1 commit ba4a01108ec6bde3dc27d75dcf6785948abc1e8b
+  -> explicit developer Gate 1 approval
+  -> Stage 2 Base Layer ownership repair plus independent QC preflight
+  -> Base production flow slices and independent player-visible QC
+  -> unopened Gate 2
 ```
 
 The current contract evidence is headless only; no runtime implementation
@@ -45,10 +52,11 @@ follows by inference. Its shared catalog identity is:
 - `status = candidate-awaiting-gate0-approval`;
 - `runtimeApproved = false`.
 
-The later Stage 2 composition root may register and inject these frozen
-capabilities only after Gate 1 approval. It resolves dependencies once, injects
-the progression query/command into Gearbox and seals the registry before
-gameplay. No feature may use the registry as a global service locator.
+The Stage 2 Base Lab composition root resolves Base dependencies once and runs
+the same immutable production Base API without constructing Gearbox or a
+retention feature. The later full-game composition root may inject the frozen
+progression capability into Gearbox only after their independent gates open.
+No feature may use the registry as a global service locator.
 
 ## Catalog and run boundary
 
@@ -169,6 +177,36 @@ visible selector fact only; no grant behavior follows. Withdrawn supplement
 claims and portrait pixels do not create future obligations, state or
 contracts.
 
+## Stage 2 Base implementation boundary
+
+Stage 2 must keep the Base Layer independently runnable and deliver one ordered
+flow slice at a time. Authoritative gameplay state stays in the typed Base
+domain; Cocos components are input/view adapters only. A complete immutable
+`RunInput`, factual `RunOutput`, seed, replay checksum and performance facts
+must be observable through the same production API from the isolated Base Lab.
+
+The stable Base owner currently owns `assets/app/gameplay`, `docs/base-layer`
+and `test/base-layer`. The mandatory feature-owned dockable panel therefore
+requires the orchestrator to add exactly `extensions/base-layer-lab` before a
+producer task activates. Base may own that extension and its gameplay-local
+runtime adapter/fixtures. It must not own global Cocos project, Browser Preview
+or web-build settings.
+
+The project currently has no `project.json`, `settings`, `profiles` or
+`build-templates` source paths. If Stage 2 needs such global files, the
+orchestrator must first create a narrow Integration/project-setup task and grant
+only the exact paths that actually exist. That enabling task cannot implement
+Gearbox, retention or platform behavior by inference.
+
+Player-visible Base implementation is activation-blocked until stable QC
+creates a Target Output Pack, Resource Report and ready-for-implementation
+machine quality state for `qc-stage2-base-layer-ten-levels` under
+`docs/quality/stage2-implement-base-layer-ten-levels/`. Each completed visible
+slice then requires actual Cocos Browser Preview evidence captured in Google
+Chrome plus an independent comparison and `PASS`. Gate 2 additionally requires
+a smoke-tested Base-only ten-level web build artifact. It is Stage 2 evidence,
+not the final full-game `deliverables/web-standalone.zip` accepted at Gate 5.
+
 ## Presentation and platform boundary
 
 The source-aligned candidate view is portrait `720 x 1280`, Vietnamese, 60 FPS
@@ -190,11 +228,11 @@ rules, rewards or persistence. Platform, storage, audio and other vendors must
 later sit behind stable game-kit service contracts; vendor calls cannot leak
 into Base or feature domains.
 
-Production resource preflight is `BLOCKED_NOT_STARTED`. No scenes, prefabs,
-fonts, production sprites, audio mappings or import settings are approved, and
-no player-visible machine quality check exists. Read-only Stage 2 audits report
-no important missing Base art/geometry, but those reports are planning input,
-not imported resources or runtime acceptance.
+Production resource preflight for the Base task has not yet passed. No scenes,
+prefabs, fonts, production sprites, audio mappings or import settings are
+accepted, and no Stage 2 player-visible machine quality check exists. Read-only
+audits report no important missing Base art/geometry, but those reports are
+planning input, not imported resources or runtime acceptance.
 
 ## Repository and control-plane isolation
 
@@ -230,10 +268,14 @@ resolved by later owner receipts, not by rewriting that report. Older
 completed tasks whose flags remain historical/superseded are outside this
 current chain.
 
-The next architecture action is independent final QC of the exact frozen
-Project snapshot. Its only planned authoritative result path is
-`docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md`. Gate 1 remains
-closed and becomes ready for an explicit developer decision only if that report
-is `PASS`. A later approval would open Stage 2 planning only; it would not make
-the catalog runtime-approved or grant visible PASS. Runtime, resource import
-and player-visible work remain closed.
+Independent cycle-2 QC passed the exact frozen Stage 1 candidate, the developer
+approved Gate 1 and the baseline is committed at
+`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. The next architecture action is
+the orchestrator-owned Stage 2 preflight: grant Base its exact Lab-extension
+scope, assign any later global Cocos settings to a narrow
+Integration/project-setup task, and obtain independent QC resource readiness.
+
+Only after those controls pass may the stable Base owner activate
+`stage2-implement-base-layer-ten-levels`. Gate 2 remains closed until the full
+independent Base flow, solver/replay/runtime evidence and player-visible QC
+pass. Gearbox, retention and Integration behavior remain unopened.

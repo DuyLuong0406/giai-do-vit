@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-21T20:04:00.1967764+07:00"
+  lastUpdatedAt: "2026-07-21T21:19:24.2586031+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -568,6 +568,29 @@ checkpoints:
       `FW-PROC-004`; it creates no duplicate entry, action or framework
       request, authorizes no framework mutation, does not approve Gate 1 and
       does not open Stage 2, runtime or player-visible production.
+  - id: gate-1-approved-stage2-open-20260721
+    kind: gate
+    stageOrGate: Gate 1 approved; Stage 2 Base Layer and QC preflight open
+    taskId: stage1-record-gate1-approval-and-open-stage2
+    reviewedAt: "2026-07-21T21:19:24.2586031+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-004
+    rationale: >-
+      The exact developer decision `Phê duyệt Gate 1, bắt đầu Stage 2`
+      approves frozen Stage 1 commit
+      `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b` after independent cycle-2
+      headless QC PASS. Opening the required Base implementation exposed one
+      reusable generated-workspace mismatch: the Base skill and Lab standard
+      require a feature-owned dockable extension, but the generated Base owner
+      scopes include only gameplay, docs and tests; no owner has global Cocos
+      project/preview/build paths either. The Project task records the gap and
+      blocks producer activation. The orchestrator must grant only
+      `extensions/base-layer-lab`, route future global settings to a narrow
+      Integration/project-setup task and obtain QC Target Output/Resource
+      preflight first. This checkpoint creates no action or framework request,
+      changes no workspace scope, activates no producer and authorizes no
+      framework mutation. Gate 2 and later layers remain closed.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -1354,6 +1377,65 @@ entries:
       - .agents/skills/develop-game-in-stages/SKILL.md
       - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
       - tools/agent-workspace.mjs
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-CAP-004
+    category: add-missing
+    title: Generated layer scopes omit required feature Labs and global Cocos setup ownership
+    observation: >-
+      At the explicit Gate 1 to Stage 2 transition, the game-local
+      `implement-base-layer` skill required a project-owned dockable Base Layer
+      Lab and the Lab standard required feature-specific panel code inside a
+      feature-owned extension package. The generated workspace assigned the
+      stable Base owner only `assets/app/gameplay`, `docs/base-layer` and
+      `test/base-layer`; `extensions/base-layer-lab` was outside its scope and
+      every other layer scope. The repository also had no `project.json`,
+      `settings`, `profiles` or `build-templates` source paths, and no declared
+      owner for future project-wide Browser Preview/web-build settings. A
+      producer following the skill therefore could not satisfy its mandatory
+      Lab within declared ownership, while casually adding global settings to
+      Base would violate layer isolation. The Project task recorded the exact
+      gap, left workspace mutation to the orchestrator and blocked Base
+      activation until ownership and QC preflight are explicit.
+    evidencePaths:
+      - .agent-work/workspace.json
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/lab-standard.md
+      - docs/project/GATE-1-APPROVAL-20260721.md
+      - docs/project/STAGE-2-PLAN.md
+      - docs/project/ARCHITECTURE.md
+    stageObserved: Gate 1 approval and Stage 2 Base Layer preflight
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Make generated layer workspaces express their required feature-owned Lab
+      extension paths before producer activation. At minimum, give Base a
+      project-owned `extensions/base-layer-lab` scope or provide a validated
+      task-declared equivalent, and do the same consistently for other layers
+      whose skills mandate Labs. Separately define a narrow owner/task pattern
+      for global Cocos project, Browser Preview and web-build settings so those
+      files do not drift into a gameplay layer. Extend workspace/task validation
+      to compare planned write paths and skill-mandated deliverables with owned
+      scopes, failing activation when a required path is unowned. Preserve QC's
+      independent Target Output/Resource preflight as a separate activation
+      prerequisite rather than widening producer authority.
+    affectedFrameworkAreas:
+      - Generated workspace layer scopes
+      - Base Layer and other feature Lab scaffolding
+      - Cocos project/preview/build setup ownership
+      - Task activation and planned-write-path validation
+    candidateFrameworkPaths:
+      - templates/cocos-game/.agent-work/workspace.json
+      - tools/create-game.mjs
+      - tools/agent-workspace.mjs
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/lab-standard.md
     projectStatus: open
     frameworkDisposition:
       decision: pending

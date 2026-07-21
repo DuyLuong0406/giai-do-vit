@@ -36,8 +36,8 @@
       "path": "docs/project/STAGE-1-PLAN.md",
       "purpose": "Current project-owned Stage 1 work order and closed later gates.",
       "required": true,
-      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa",
-      "tokenEstimate": 1914
+      "sha256": "df9d97f3d7198fe4e743f63f2018f68ca67a2b952984097df8a4aea49aa4f0a7",
+      "tokenEstimate": 2056
     },
     {
       "path": "assets/app/contracts/level-catalog.ts",
@@ -61,5 +61,5 @@
       "tokenEstimate": 1363
     }
   ],
-  "generatedAt": "2026-07-21T14:05:08.011Z"
+  "generatedAt": "2026-07-21T14:37:41.668Z"
 }
