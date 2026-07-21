@@ -6,9 +6,11 @@ Gate 1 is approved against the frozen Stage 1 commit
 `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`, and Stage 2 is open only within
 the approved Base Layer and QC-preflight scope. The `S2-BL-00` headless domain
 checkpoint is implemented and independently re-reviewed. The catalog remains
-`candidate-awaiting-gate0-approval` with `runtimeApproved=false`; no Cocos
-presentation, resource activation, Lab, Browser Preview, QC or web-build claim
-is made by this checkpoint.
+`candidate-awaiting-gate0-approval` with `runtimeApproved=false`. A later
+Stage 2 enabling checkpoint now adds a separate QC-resource-preflight
+activation and a headless-safe Cocos-facing driver, without changing that
+catalog field. No Cocos Editor import metadata, prefab/animation reconstruction,
+scene, Lab, Browser Preview, visual QC, Gate 2 or web-build claim is made.
 
 ## Contract component boundary
 
@@ -18,6 +20,9 @@ GameBaseLayer.run(input)
   -> RuntimeLevelRepository.prepareForProduction(levelIndex)
       -> require a separate RuntimeCatalogActivation
       -> verify catalog canonical digest
+      -> bind the exact QC resource-preflight report/manifest fingerprints
+      -> hash every declared copied binary artifact from its actual bytes
+      -> require exact 15-ID / 29-artifact closure with no extra file
       -> verify source-layout bytes/hash/identity/counts
       -> copy every source layer, plate, transform and hole
       -> resolve profiles and media
@@ -58,13 +63,16 @@ Before any driver session is opened it verifies:
 - source asset/audio IDs and approved project runtime mappings;
 - whole-board triple divisibility and deterministic construction invariants.
 
-The current candidate intentionally keeps media runtime paths null. Production
-construction therefore also requires a separate `RuntimeCatalogActivation`
-that binds the canonical catalog digest, an approval identity and exactly 15
-Base resource IDs to unique `db://assets/app/gameplay/` paths and lowercase
-SHA-256 values. No such activation exists yet. Headless tests use the explicit
-`createVerificationFixture` path and do not turn the candidate into an approved
-production catalog.
+The candidate intentionally keeps media runtime paths null. At the historical
+`S2-BL-00` domain checkpoint, no runtime activation existed and its headless
+tests used only the explicit `createVerificationFixture` path. The current
+resource/adapter checkpoint now supplies a separate schema-v2
+`RuntimeCatalogActivation` that binds the canonical catalog digest, QC resource
+preflight authority and exactly 15 Base resource IDs to 29 unique
+`db://assets/app/gameplay/` artifacts with lowercase SHA-256 values. That
+activation enables fail-closed production construction from the verified byte
+closure; it explicitly remains `not-yet-reviewed` for visual output and
+`not-approved` for Gate 2, so it is not production visual or gate approval.
 
 ## Authoring evidence versus shipping resources
 
@@ -128,26 +136,64 @@ pending lifecycle work.
 catalog snapshot before opening one injected driver session. Execution always
 flows through exactly-once driver cleanup before a normal output or typed
 cancellation is returned; a cleanup failure overrides cancellation as
-`runtime-error/base-driver-cleanup`, and the domain is aborted. Adapter-owned
-listeners, schedules, tweens, transient nodes, bodies and audio handles remain
-future Cocos responsibilities.
+`runtime-error/base-driver-cleanup`, and the domain is aborted. Concurrent
+cleanup calls for the same run share one teardown promise. The executable
+headless seam proves input/physics/schedule disposers, presentation unmount and
+audio stop run once after pending callbacks settle; concrete tweens, transient
+nodes, bodies and audio handles remain Cocos Integration responsibilities.
 
 Per-frame/contact traffic stays inside Base. EventHub is not used to complete a
 critical gameplay command.
 
-## Future Cocos 3.8.8 adapters
+## Cocos 3.8.8 adapter boundary
 
-- Input adapter translates pointer/touch taps into domain commands and owns no
-  rules.
-- Presentation adapter projects immutable config and domain state into source
-  art, Vietnamese labels, target boxes, tray, progress and tutorial nodes.
-- Physics adapter ports higher-layer coverage and plate lifecycle semantically;
-  obsolete Cocos 2 APIs are not copied.
-- Audio adapter resolves exactly the five Base gameplay cue IDs behind an
-  injected service; the win/lose result cues remain outside Base.
-- Lab adapter invokes the same repository and production Base API.
+- `CocosBaseRunDriver` now coordinates injected input, presentation,
+  scheduling, physics and audio ports around the public run-scoped session.
+- Input translates tap/cancel callbacks into domain commands and owns no rule.
+  `CocosTouchEndInputPort` is the isolated engine-only wrapper: its explicitly
+  injected hole/cancel nodes bind `Node.EventType.TOUCH_END`, while the pure
+  binding core proves balanced handler/disposer behavior without loading `cc`.
+- Presentation receives immutable snapshots plus source timing values and
+  explicit phase calls. The driver orders transfer lift/rotate -> fly cue ->
+  flight/settle, full-box shake -> booster cue -> departure/replacement, and
+  drain lift -> fly cue -> flight/settle; it never writes domain state.
+- Scheduling owns the exact one-second maintenance cadence. Physics forwards
+  stable contact identities and live full transforms semantically. The driver
+  reference-counts each `(holeId, plateId)` contact set, so only first enter and
+  last exit reach the domain; the domain alone enforces strictly-higher layers.
+- Audio resolves exactly the five Base gameplay cue IDs; win/lose cues remain
+  Gearbox Post-owned.
+- A future Lab presentation must invoke the same repository and production
+  Base API; no runnable BaseLayerLab is claimed by this checkpoint.
 
-## Evidence at this domain checkpoint
+The orchestration file and input-binding core deliberately have no `cc` import,
+so their command ordering, cue counts, contact reference counts, cancellation
+and cleanup are headlessly executable. The thin `CocosTouchEndInputPort` is
+verified by source scan plus that pure seam; it is not runtime-executed by Node.
+Other concrete `cc` components, generated importer metadata, reconstructed
+prefabs/animation and scene wiring are outside this Base checkpoint.
+
+## Stage 2 resource and adapter checkpoint
+
+- The QC Resource Manifest/Report is the sole resource authority.
+- The project owns byte-identical copies of all 22 Base PNG/SpriteFrame native
+  files and five Base audio files, plus the exact serialized source pack and
+  bundle config that contain all 15 Base prefab identities and the one Base
+  animation identity.
+- `runtime-activation.v2.json` maps all 15 catalog-required Base IDs to 29
+  unique project resource files. Repository creation recomputes SHA-256 from
+  every supplied `Uint8Array`, rejects missing/tampered/extra files, and binds
+  the exact catalog canonical digest and QC-preflight fingerprints.
+- The activation explicitly records `not-yet-reviewed` visual status and
+  `not-approved` Gate 2 status. It is implementation enablement only.
+- Headless adapter tests cover full pass, contact rejection, transfer rollback,
+  lifecycle failure, one-second maintenance, explicit transfer/replacement/
+  drain phase order and cue counts, stable-contact reference counting,
+  concurrent cleanup and inert late callbacks through the public Base session.
+  They assert timing constants and call order, not elapsed Cocos animation,
+  physics feel, rendered projection or audible playback.
+
+## Evidence at the earlier domain checkpoint (historical)
 
 Passed headlessly:
 
@@ -161,7 +207,7 @@ Passed headlessly:
   including lone-surrogate replacement, and forbidden production-source scan;
 - unchanged Stage 1 regression suite and independent corrective re-review.
 
-Still required before production activation or Gate 2:
+Still required at that earlier checkpoint before production activation or Gate 2:
 
 - AJV and semantic validation of the packaged runtime catalog;
 - Base independence/module-boundary tests;

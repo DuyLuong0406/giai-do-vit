@@ -3,12 +3,15 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   RuntimeLevelRepository,
+  type RuntimeCatalogActivation,
   type RuntimeConfigBundle,
 } from '../../../assets/app/gameplay/config/runtime-config.ts';
 import { CONFIGURED_PALETTE_IDS } from '../../../assets/app/gameplay/contracts/level-catalog.ts';
-import { sha256Utf8 } from '../../../assets/app/gameplay/crypto/sha256.ts';
+import { sha256Bytes, sha256Utf8 } from '../../../assets/app/gameplay/crypto/sha256.ts';
 
 const ROOT = 'assets/app/gameplay/config';
+const ACTIVATION_PATH = `${ROOT}/runtime-activation.v2.json`;
+const QC_ROOT = 'docs/quality/stage2-implement-base-layer-ten-levels';
 const SEEDS = [0, 0x1234_5678, 0xdead_beef] as const;
 
 test('portable SHA-256 matches UTF-8 standard vectors', () => {
@@ -23,6 +26,13 @@ test('portable SHA-256 matches UTF-8 standard vectors', () => {
   assert.equal(
     sha256Utf8('Giải đố vít 🔩'),
     'b73b1527839c41daaa66b32118c6d3d22bc94badc7faaf747b64df50b57b6676',
+  );
+});
+
+test('portable SHA-256 hashes packaged binary bytes', () => {
+  assert.equal(
+    sha256Bytes(Uint8Array.from([0x61, 0x62, 0x63])),
+    'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
   );
 });
 
@@ -60,6 +70,148 @@ test('unapproved authoring candidate cannot create a production repository', () 
   if (result.error.code === 'invalid-level-config') {
     assert.equal(result.error.invariant, 'runtime-activation-missing');
   }
+});
+
+test('QC-bound activation verifies every copied resource byte before production use', () => {
+  const repository = mustValue(RuntimeLevelRepository.create(loadProductionBundle()));
+  assert.deepEqual(repository.runtimeActivation, {
+    qualityCheckId: 'qc-stage2-base-layer-ten-levels',
+    resourceDisposition: 'PASS_RESOURCE_PREFLIGHT',
+    visualReviewStatus: 'not-yet-reviewed',
+    gate2Status: 'not-approved',
+    catalogDigest: '757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52',
+    resourceCount: 15,
+    artifactCount: 29,
+  });
+  const prepared = mustValue(repository.prepareForProduction({ levelIndex: 0, randomSeed: 0 }));
+  assert.equal(prepared.snapshot.identity.levelId, 'level-01');
+});
+
+test('activation artifact closure is exactly the QC-approved Base source inventory', () => {
+  const activation = loadActivation();
+  const resourceManifestBytes = new Uint8Array(readFileSync(`${QC_ROOT}/RESOURCE-MANIFEST.json`));
+  const resourceReportBytes = new Uint8Array(readFileSync(`${QC_ROOT}/RESOURCE-REPORT.md`));
+  assert.equal(
+    sha256Bytes(resourceManifestBytes),
+    activation.approval.resourceManifestSha256,
+  );
+  assert.equal(
+    sha256Bytes(resourceReportBytes),
+    activation.approval.resourceReportSha256,
+  );
+
+  const manifest = JSON.parse(new TextDecoder().decode(resourceManifestBytes)) as {
+    readonly authority: {
+      readonly serializedMainPackSha256: string;
+      readonly mainConfigSha256: string;
+    };
+    readonly sprites: readonly ResourceManifestRow[];
+    readonly audio: readonly ResourceManifestRow[];
+    readonly prefabs: readonly ResourceManifestRow[];
+    readonly animations: readonly ResourceManifestRow[];
+  };
+  const expected = new Map<string, string>();
+  for (const row of [...manifest.sprites, ...manifest.audio]) {
+    if (row.owner !== 'base-layer' || row.plannedRuntimePath === null) continue;
+    expected.set(`db://${row.plannedRuntimePath}`, row.sha256);
+  }
+  expected.set(
+    'db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json',
+    manifest.authority.serializedMainPackSha256,
+  );
+  expected.set(
+    'db://assets/app/gameplay/resources/source/serialized/config.5c69d.json',
+    manifest.authority.mainConfigSha256,
+  );
+
+  const serializedPack = readFileSync(
+    'assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json',
+    'utf8',
+  );
+  const serializedConfig = readFileSync(
+    'assets/app/gameplay/resources/source/serialized/config.5c69d.json',
+    'utf8',
+  );
+  const baseSprites = manifest.sprites.filter((row) => row.owner === 'base-layer');
+  const basePrefabs = manifest.prefabs.filter((row) => row.owner === 'base-layer');
+  const baseAnimations = manifest.animations.filter((row) => row.owner === 'base-layer');
+  assert.equal(baseSprites.length, 22);
+  assert.equal(basePrefabs.length, 15);
+  assert.equal(baseAnimations.length, 1);
+  for (const row of [...baseSprites, ...basePrefabs, ...baseAnimations]) {
+    assert.ok(row.assetUuid);
+    assert.equal(serializedPack.includes(row.assetUuid), true, row.assetUuid);
+    assert.equal(serializedConfig.includes(row.assetUuid), true, row.assetUuid);
+    if (row.textureUuid) {
+      assert.equal(serializedPack.includes(row.textureUuid), true, row.textureUuid);
+      assert.equal(serializedConfig.includes(row.textureUuid), true, row.textureUuid);
+    }
+  }
+
+  const actual = new Map<string, string>();
+  for (const resource of activation.resources) {
+    for (const artifact of resource.artifacts) {
+      const prior = actual.get(artifact.runtimePath);
+      assert.ok(prior === undefined || prior === artifact.contentSha256);
+      actual.set(artifact.runtimePath, artifact.contentSha256);
+    }
+  }
+  assert.equal(expected.size, 29);
+  assert.deepEqual([...actual].sort(), [...expected].sort());
+  for (const [runtimePath, expectedDigest] of expected) {
+    assert.equal(
+      sha256Bytes(new Uint8Array(readFileSync(filePathForRuntimeResource(runtimePath)))),
+      expectedDigest,
+      runtimePath,
+    );
+  }
+});
+
+test('production activation fails closed on absent, drifted, or undeclared resource bytes', () => {
+  const good = loadProductionBundle();
+  const noBytes = RuntimeLevelRepository.create({
+    catalog: good.catalog,
+    sourceLayouts: good.sourceLayouts,
+    activation: good.activation,
+  });
+  assertInvalidInvariant(noBytes, 'runtime-activation-resource-bytes');
+
+  const firstAsset = good.resourceAssets?.[0];
+  assert.ok(firstAsset);
+  const driftedBytes = new Uint8Array(firstAsset.bytes);
+  driftedBytes[0] ^= 0xff;
+  const drifted = RuntimeLevelRepository.create({
+    ...good,
+    resourceAssets: Object.freeze([
+      Object.freeze({ path: firstAsset.path, bytes: driftedBytes }),
+      ...(good.resourceAssets?.slice(1) ?? []),
+    ]),
+  });
+  assert.equal(drifted.ok, false);
+  if (drifted.ok) assert.fail('Expected resource byte integrity failure.');
+  assert.equal(drifted.error.code, 'level-config-integrity');
+
+  const activation = loadActivation();
+  const falseVisualClaim = RuntimeLevelRepository.create({
+    ...good,
+    activation: {
+      ...activation,
+      approval: { ...activation.approval, visualReviewStatus: 'passed' },
+    } as unknown as RuntimeCatalogActivation,
+  });
+  assertInvalidInvariant(falseVisualClaim, 'runtime-activation-qc-preflight');
+
+  const undeclared = RuntimeLevelRepository.create({
+    ...good,
+    resourceAssets: Object.freeze([
+      ...(good.resourceAssets ?? []),
+      Object.freeze({
+        path: 'db://assets/app/gameplay/resources/source/undeclared.bin',
+        bytes: Uint8Array.of(1),
+      }),
+    ]),
+  });
+  assertInvalidInvariant(undeclared, 'runtime-activation-artifact-closure');
 });
 
 test('runtime package validates exact catalog/layout bytes and prepares all 10x3 boards', () => {
@@ -139,6 +291,38 @@ function loadBundle(): RuntimeConfigBundle {
   });
 }
 
+function loadProductionBundle(): RuntimeConfigBundle {
+  const activation = loadActivation();
+  const paths = [...new Set(activation.resources.flatMap(
+    (resource) => resource.artifacts.map((artifact) => artifact.runtimePath),
+  ))].sort();
+  return Object.freeze({
+    ...loadBundle(),
+    activation,
+    resourceAssets: Object.freeze(paths.map((path) => Object.freeze({
+      path,
+      bytes: new Uint8Array(readFileSync(filePathForRuntimeResource(path))),
+    }))),
+  });
+}
+
+function loadActivation(): RuntimeCatalogActivation {
+  return JSON.parse(readFileSync(ACTIVATION_PATH, 'utf8')) as RuntimeCatalogActivation;
+}
+
+function filePathForRuntimeResource(runtimePath: string): string {
+  assert.match(runtimePath, /^db:\/\/assets\/app\/gameplay\/resources\//);
+  return runtimePath.slice('db://'.length);
+}
+
+interface ResourceManifestRow {
+  readonly owner: string;
+  readonly plannedRuntimePath: string | null;
+  readonly sha256: string;
+  readonly assetUuid?: string;
+  readonly textureUuid?: string;
+}
+
 function textAsset(path: string) {
   return Object.freeze({ path, text: readFileSync(path, 'utf8') });
 }
@@ -157,6 +341,18 @@ function assertErrorInvariant(
   if (result.ok) assert.fail(`Expected ${invariant}.`);
   assert.equal(result.error.code, 'runtime-error');
   if (result.error.code === 'runtime-error') {
+    assert.equal(result.error.invariant, invariant);
+  }
+}
+
+function assertInvalidInvariant(
+  result: ReturnType<typeof RuntimeLevelRepository.create>,
+  invariant: string,
+): void {
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail(`Expected ${invariant}.`);
+  assert.equal(result.error.code, 'invalid-level-config');
+  if (result.error.code === 'invalid-level-config') {
     assert.equal(result.error.invariant, invariant);
   }
 }

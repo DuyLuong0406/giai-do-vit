@@ -4,12 +4,13 @@
 
 This document still specifies a future BaseLayerLab. Stage 2 now provides the
 production-facing `GameBaseLayer`, runtime repository, domain, solver and replay
-APIs and verifies them headlessly. `extensions/base-layer-lab`, a Cocos scene
-and a playable slice are not implemented, and no Lab, visual or QC PASS is
-claimed. The future Lab must call the same `GameBaseLayer.run` and exact runtime
-repository used by production composition.
+APIs, the QC-resource-preflight activation and `CocosBaseRunDriver` port
+orchestration, and verifies them headlessly. `extensions/base-layer-lab`, a
+Cocos scene and a playable slice are not implemented, and no Lab, visual or QC
+PASS is claimed. The future Lab must call the same `GameBaseLayer.run`, exact
+runtime repository and adapter bundle used by production composition.
 
-## Available domain checkpoint API
+## Available production and adapter API
 
 The implemented domain surface available to a later adapter includes:
 
@@ -21,10 +22,12 @@ The implemented domain surface available to a later adapter includes:
   `secured -> released -> falling -> removed` lifecycle;
 - `tapAndSettleLifecycle()` and `legalTapIds()` for solver/replay verification.
 
-These are production domain APIs, not Lab-only shortcuts. A later Cocos/Lab
-adapter owns scheduling and projection only. In particular, it must schedule
-the one-second plate-maintenance cadence; the domain owns the callback
-semantics and strict `localY < -900` removal rule, not a wall clock.
+These are production domain APIs, not Lab-only shortcuts. The implemented
+`CocosBaseRunDriver` owns orchestration through injected input, presentation,
+scheduling, physics and audio ports. The scheduling port supplies the exact
+one-second plate-maintenance cadence; the domain still owns callback semantics
+and strict `localY < -900` removal, not a wall clock. The Lab must implement
+the same ports rather than bypassing them.
 
 ## Editable request
 

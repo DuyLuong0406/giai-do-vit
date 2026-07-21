@@ -3,7 +3,11 @@
  * It intentionally depends on no browser, Node, Cocos, clock, or random API.
  */
 export function sha256Utf8(value: string): string {
-  const bytes = utf8(value);
+  return sha256Bytes(utf8(value));
+}
+
+/** Hashes immutable packaged resource bytes without Node, browser, or Cocos APIs. */
+export function sha256Bytes(bytes: Uint8Array): string {
   const bitLength = bytes.length * 8;
   const paddedLength = ((bytes.length + 9 + 63) >>> 6) << 6;
   const message = new Uint8Array(paddedLength);

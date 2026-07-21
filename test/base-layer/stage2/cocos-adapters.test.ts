@@ -1,0 +1,1003 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import {
+  GameBaseLayer,
+  type BaseRunSession,
+} from '../../../assets/app/gameplay/GameBaseLayer.ts';
+import {
+  RuntimeLevelRepository,
+  type PreparedRuntimeLevel,
+  type RuntimeBoardDefinition,
+  type RuntimeCatalogActivation,
+  type RuntimeConfigBundle,
+} from '../../../assets/app/gameplay/config/runtime-config.ts';
+import type {
+  PaletteId,
+  PaletteInventoryFact,
+  ScrewPuzzleRunInput,
+} from '../../../assets/app/gameplay/contracts/level-catalog.ts';
+import {
+  ScrewPuzzleDomain,
+  type DomainSeed,
+  type DomainSnapshot,
+} from '../../../assets/app/gameplay/domain/ScrewPuzzleDomain.ts';
+import { solvePreparedRuntimeLevel } from '../../../assets/app/gameplay/domain/ScrewPuzzleSolver.ts';
+import type { Transform2 } from '../../../assets/app/gameplay/domain/geometry.ts';
+import {
+  CocosBaseRunDriver,
+  SOURCE_MOTION_TIMING,
+  type BaseAudioCueId,
+  type CocosAudioPort,
+  type CocosBaseRunPorts,
+  type CocosInputHandlers,
+  type CocosInputPort,
+  type CocosPhysicsEvent,
+  type CocosPhysicsPort,
+  type CocosPlateMotionSample,
+  type CocosPresentationPort,
+  type CocosSchedulingPort,
+  type DrainAnimationRequest,
+  type PresentationSyncReason,
+  type RejectionAnimationRequest,
+  type ReplacementAnimationRequest,
+  type TransferAnimationRequest,
+} from '../../../assets/app/gameplay/presentation/CocosBaseRunDriver.ts';
+import {
+  CocosTouchEndInputPortCore,
+  type TouchEndNodePort,
+} from '../../../assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts';
+
+const CONFIG_ROOT = 'assets/app/gameplay/config';
+const DRIVER_PATH = 'assets/app/gameplay/presentation/CocosBaseRunDriver.ts';
+const COCOS_INPUT_PATH = 'assets/app/gameplay/presentation/CocosTouchEndInputPort.ts';
+
+test('headless adapter core isolates Cocos and excludes non-Base feature imports', () => {
+  const source = readFileSync(DRIVER_PATH, 'utf8');
+  assert.equal(/from\s+['"]cc['"]/.test(source), false);
+  assert.equal(/audio\.(?:win|lose)/.test(source), false);
+  for (const forbidden of ['gearbox', 'retention', 'platform', 'storage', 'reward']) {
+    assert.equal(
+      new RegExp(`from\\s+['"][^'"]*${forbidden}`, 'i').test(source),
+      false,
+      forbidden,
+    );
+  }
+});
+
+test('Cocos input wrapper uses explicit TOUCH_END nodes and its pure seam disposes once', async () => {
+  const source = readFileSync(COCOS_INPUT_PATH, 'utf8');
+  assert.match(source, /from\s+['"]cc['"]/);
+  assert.match(source, /Node\.EventType\.TOUCH_END/);
+  assert.match(source, /node\.on\(/);
+  assert.match(source, /node\.off\(/);
+  assert.doesNotMatch(source, /getChildByName|find\(|querySelector|scene\.get/);
+
+  const holeA = new FakeTouchEndNode();
+  const holeB = new FakeTouchEndNode();
+  const cancel = new FakeTouchEndNode();
+  const taps: string[] = [];
+  let cancellations = 0;
+  const input = new CocosTouchEndInputPortCore({
+    holes: [
+      { holeId: 'hole-a', node: holeA },
+      { holeId: 'hole-b', node: holeB },
+    ],
+    cancelNode: cancel,
+  }, 'TOUCH_END');
+  const dispose = input.bind({
+    onTap: async (holeId) => { taps.push(holeId); },
+    onCancel: () => { cancellations += 1; },
+  });
+  assert.throws(() => input.bind({
+    onTap: async () => undefined,
+    onCancel: () => undefined,
+  }), /already bound/);
+
+  holeA.emit();
+  cancel.emit();
+  assert.deepEqual(taps, []);
+  assert.equal(cancellations, 0);
+  input.setEnabled(true);
+  holeB.emit();
+  holeA.emit();
+  cancel.emit();
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.deepEqual(taps, ['hole-b', 'hole-a']);
+  assert.equal(cancellations, 1);
+
+  dispose();
+  dispose();
+  holeA.emit();
+  cancel.emit();
+  for (const node of [holeA, holeB, cancel]) {
+    assert.equal(node.onCount, 1);
+    assert.equal(node.offCount, 1);
+    assert.equal(node.listenerCount, 0);
+  }
+  assert.deepEqual(taps, ['hole-b', 'hole-a']);
+  assert.equal(cancellations, 1);
+});
+
+test('source timing contract is immutable and schedules the one-second plate poll', async () => {
+  assert.equal(Object.isFrozen(SOURCE_MOTION_TIMING), true);
+  assert.equal(Object.isFrozen(SOURCE_MOTION_TIMING.transfer), true);
+  assert.equal(Object.isFrozen(SOURCE_MOTION_TIMING.coveredRejection.xOffsets), true);
+  assert.deepEqual(SOURCE_MOTION_TIMING, {
+    maintenancePollSeconds: 1,
+    transfer: {
+      liftRotateSeconds: 0.4,
+      liftScale: 1.5,
+      spinDegrees: 360,
+      translationDesignUnitsPerSecond: 2400,
+      settleSeconds: 0.2,
+    },
+    coveredRejection: {
+      xOffsets: [-3, 0, 3, 0],
+      segmentSeconds: 0.05,
+      repeatCount: 3,
+    },
+    fullBox: {
+      shakeOffsets: [4, -8, 4],
+      shakeSegmentSeconds: [0.05, 0.1, 0.05],
+      shakeRepeatCount: 3,
+      departureTargetY: 500,
+      departureSeconds: 0.3,
+      replacementDelaySeconds: 0.1,
+      replacementStartY: 500,
+      replacementEndY: 0,
+      replacementEnterSeconds: 0.1,
+      replacementActivationSeconds: 0.1,
+    },
+  });
+
+  const harness = await startHarness(0, 0);
+  assert.equal(harness.scheduler.intervalSeconds, 1);
+  harness.input.cancel();
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation.');
+  assert.equal(result.error.code, 'cancelled');
+});
+
+test('Cocos-facing ports drive a complete level through public Base callbacks', async () => {
+  const harness = await startHarness(0, 0);
+  const solution = mustValue(solvePreparedRuntimeLevel(harness.prepared));
+  for (const action of solution.artifact.actions) {
+    await harness.input.tap(action.holeId);
+    await harness.scheduler.tick();
+  }
+  const result = await harness.run;
+  assert.equal(result.ok, true);
+  if (!result.ok) assert.fail(`Expected pass: ${JSON.stringify(result.error)}`);
+  assert.equal(result.value.outcome.kind, 'passed');
+  assert.equal(harness.presentation.mountCount, 1);
+  assert.equal(harness.presentation.unmountCount, 1);
+  assert.equal(harness.presentation.transfers.length, solution.artifact.actions.length);
+  assert.equal(
+    harness.presentation.transferFlights.length,
+    harness.presentation.transfers.length,
+  );
+  assert.ok(harness.presentation.replacements.length > 0);
+  assert.equal(
+    harness.presentation.replacementTransitions.length,
+    harness.presentation.replacements.length,
+  );
+  assert.equal(harness.presentation.drainFlights.length, harness.presentation.drains.length);
+  assert.ok(harness.presentation.syncReasons.includes('maintenance'));
+  assert.ok(harness.presentation.syncReasons.includes('replacement-settled'));
+  assert.ok(harness.presentation.transfers.every(
+    (request) => request.timing === SOURCE_MOTION_TIMING.transfer,
+  ));
+  assert.ok(harness.presentation.replacements.every(
+    (request) => request.timing === SOURCE_MOTION_TIMING.fullBox,
+  ));
+  assert.equal(harness.input.bound, false);
+  assert.equal(harness.input.enabled, false);
+  assert.equal(harness.scheduler.disposed, true);
+  assert.equal(harness.physics.bound, false);
+  assert.equal(harness.audio.backgroundStarts, 1);
+  assert.equal(harness.audio.stopCount, 1);
+  assert.ok(harness.audio.cues.includes('audio.treasure-click'));
+  assert.ok(harness.audio.cues.includes('audio.fly-back'));
+  assert.ok(harness.audio.cues.includes('audio.booster-collect'));
+  assert.equal(
+    countCue(harness.audio.cues, 'audio.treasure-click'),
+    harness.presentation.transferFlights.length,
+  );
+  assert.equal(
+    countCue(harness.audio.cues, 'audio.fly-back'),
+    harness.presentation.transferFlights.length + harness.presentation.drainFlights.length,
+  );
+  assert.equal(
+    countCue(harness.audio.cues, 'audio.booster-collect'),
+    harness.presentation.replacementTransitions.length,
+  );
+  assert.equal((harness.audio.cues as string[]).includes('audio.win'), false);
+  assert.equal((harness.audio.cues as string[]).includes('audio.lose'), false);
+
+  for (const request of harness.presentation.transfers) {
+    assertContiguousSubsequence(harness.trace, [
+      'audio:audio.treasure-click',
+      `transfer:lift:${request.transfer.transactionId}`,
+      'audio:audio.fly-back',
+      `transfer:flight:${request.transfer.transactionId}`,
+    ]);
+  }
+  for (const request of harness.presentation.replacements) {
+    assertContiguousSubsequence(harness.trace, [
+      `replacement:shake:${request.action.transactionId}`,
+      'audio:audio.booster-collect',
+      `replacement:transition:${request.action.transactionId}`,
+    ]);
+  }
+  for (const request of harness.presentation.drains) {
+    assertContiguousSubsequence(harness.trace, [
+      `drain:lift:${request.action.transactionId}`,
+      'audio:audio.fly-back',
+      `drain:flight:${request.action.transactionId}`,
+    ]);
+  }
+});
+
+test('replacement drain runs lift then one fly cue then flight for each tray screw', async () => {
+  const level = mustValue(productionRepository().prepareForProduction(
+    Object.freeze({ levelIndex: 0, randomSeed: 0 }) as ScrewPuzzleRunInput,
+  ));
+  const trace: string[] = [];
+  const input = new FakeInputPort(trace);
+  const scheduler = new FakeSchedulingPort(trace);
+  const physics = new FakePhysicsPort(trace);
+  const presentation = new FakePresentationPort(trace);
+  const audio = new FakeAudioPort(trace);
+  const driver = new CocosBaseRunDriver({ input, scheduling: scheduler, physics, presentation, audio });
+  const session = createDomainSession(level, new ScrewPuzzleDomain(syntheticDrainSeed()));
+  const execution = driver.execute(session);
+  await waitFor(() => input.bound);
+
+  for (const holeId of ['hole-0', 'hole-1', 'hole-2', 'hole-3', 'hole-4']) {
+    await input.tap(holeId);
+  }
+  assert.equal(presentation.replacements.length, 1);
+  assert.equal(presentation.replacementTransitions.length, 1);
+  assert.equal(presentation.drains.length, 2);
+  assert.equal(presentation.drainFlights.length, 2);
+  assert.equal(countCue(audio.cues, 'audio.treasure-click'), 5);
+  assert.equal(countCue(audio.cues, 'audio.booster-collect'), 1);
+  assert.equal(countCue(audio.cues, 'audio.fly-back'), 7);
+  assert.equal((audio.cues as string[]).includes('audio.win'), false);
+  assert.equal((audio.cues as string[]).includes('audio.lose'), false);
+  const replacement = presentation.replacements[0];
+  assertContiguousSubsequence(trace, [
+    `replacement:shake:${replacement.action.transactionId}`,
+    'audio:audio.booster-collect',
+    `replacement:transition:${replacement.action.transactionId}`,
+  ]);
+  for (const request of presentation.drains) {
+    assertContiguousSubsequence(trace, [
+      `drain:lift:${request.action.transactionId}`,
+      'audio:audio.fly-back',
+      `drain:flight:${request.action.transactionId}`,
+    ]);
+  }
+
+  input.cancel();
+  const decision = await execution;
+  assert.equal(decision.ok, true);
+  if (!decision.ok) assert.fail(`Expected cancellation decision: ${decision.error.message}`);
+  await driver.cleanup(session);
+  assert.equal(presentation.unmountCount, 1);
+  assert.equal(audio.stopCount, 1);
+});
+
+test('coverage contacts reject without mutation, play ban, and cleanup on cancel', async () => {
+  const harness = await startHarness(1, 0);
+  const initial = harness.presentation.mountedSnapshot;
+  assert.ok(initial);
+  const topLayer = Math.max(...initial.plates.map((plate) => plate.layerIndex));
+  const lower = initial.plates.find((plate) => plate.layerIndex === topLayer - 1);
+  const higher = initial.plates.find((plate) => plate.layerIndex === topLayer);
+  assert.ok(lower);
+  assert.ok(higher);
+  const hole = initial.holes.find((candidate) => candidate.plateId === lower.id);
+  assert.ok(hole);
+
+  await harness.physics.emit({
+    kind: 'coverage-contact',
+    holeId: hole.id,
+    plateId: higher.id,
+    contactId: 'higher-contact-a',
+    contact: true,
+  });
+  const checksumBefore = harness.physics.lastSnapshot?.checksum;
+  await harness.input.tap(hole.id);
+  assert.equal(harness.presentation.rejections.at(-1)?.reason, 'covered-by-higher-layer');
+  assert.equal(harness.physics.lastSnapshot?.checksum, checksumBefore);
+  assert.ok(harness.audio.cues.includes('audio.ban'));
+  assert.ok(harness.presentation.syncReasons.includes('coverage-contact'));
+
+  const moved: Transform2 = {
+    ...higher.transform,
+    x: higher.transform.x + 12,
+    y: higher.transform.y - 7,
+  };
+  await harness.physics.emit({
+    kind: 'plate-state',
+    plateId: higher.id,
+    transform: moved,
+    dynamic: true,
+  });
+  assert.ok(harness.presentation.syncReasons.includes('plate-state'));
+  assert.equal(
+    harness.physics.lastSnapshot?.plates.find((plate) => plate.id === higher.id)?.transform.x,
+    moved.x,
+  );
+
+  harness.input.cancel();
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation.');
+  assert.equal(result.error.code, 'cancelled');
+  assert.equal(harness.presentation.unmountCount, 1);
+  assert.equal(harness.audio.stopCount, 1);
+});
+
+test('coverage contacts are reference-counted by stable identity and preserve layer semantics', async () => {
+  const harness = await startHarness(1, 0);
+  const initial = harness.presentation.mountedSnapshot;
+  assert.ok(initial);
+  const lowestLayer = Math.min(...initial.plates.map((plate) => plate.layerIndex));
+  const highestLayer = Math.max(...initial.plates.map((plate) => plate.layerIndex));
+  const lowerPlate = initial.plates.find((plate) => plate.layerIndex === lowestLayer);
+  const higherPlate = initial.plates.find((plate) => plate.layerIndex === highestLayer);
+  const lowerHole = initial.holes.find((hole) => hole.plateId === lowerPlate?.id);
+  const higherHole = initial.holes.find((hole) => hole.plateId === higherPlate?.id);
+  assert.ok(lowerPlate);
+  assert.ok(higherPlate);
+  assert.ok(lowerHole);
+  assert.ok(higherHole);
+  const coverageSyncs = () => harness.presentation.syncReasons
+    .filter((reason) => reason === 'coverage-contact').length;
+  const baseline = coverageSyncs();
+
+  for (const event of [
+    {
+      kind: 'coverage-contact',
+      holeId: lowerHole.id,
+      plateId: lowerPlate.id,
+      contactId: 'same-a',
+      contact: true,
+    },
+    {
+      kind: 'coverage-contact',
+      holeId: lowerHole.id,
+      plateId: lowerPlate.id,
+      contactId: 'same-a',
+      contact: false,
+    },
+    {
+      kind: 'coverage-contact',
+      holeId: higherHole.id,
+      plateId: lowerPlate.id,
+      contactId: 'lower-a',
+      contact: true,
+    },
+    {
+      kind: 'coverage-contact',
+      holeId: higherHole.id,
+      plateId: lowerPlate.id,
+      contactId: 'lower-a',
+      contact: false,
+    },
+  ] as const) {
+    await harness.physics.emit(event);
+  }
+  assert.equal(coverageSyncs(), baseline, 'same/lower contacts remain domain-ignored');
+
+  const higherPair = {
+    kind: 'coverage-contact' as const,
+    holeId: lowerHole.id,
+    plateId: higherPlate.id,
+  };
+  await harness.physics.emit({ ...higherPair, contactId: '', contact: true });
+  await harness.physics.emit({ ...higherPair, contactId: 'contact-a', contact: true });
+  assert.equal(coverageSyncs(), baseline + 1);
+  await harness.physics.emit({ ...higherPair, contactId: 'contact-a', contact: true });
+  await harness.physics.emit({ ...higherPair, contactId: 'contact-b', contact: true });
+  await harness.physics.emit({ ...higherPair, contactId: 'unknown', contact: false });
+  await harness.physics.emit({ ...higherPair, contactId: 'contact-a', contact: false });
+  assert.equal(coverageSyncs(), baseline + 1, 'duplicate/unknown/partial exits are inert');
+  assert.ok(harness.physics.lastSnapshot?.holes
+    .find((hole) => hole.id === lowerHole.id)?.blockingPlateIds.includes(higherPlate.id));
+
+  await harness.physics.emit({ ...higherPair, contactId: 'contact-b', contact: false });
+  await harness.physics.emit({ ...higherPair, contactId: 'contact-b', contact: false });
+  assert.equal(coverageSyncs(), baseline + 2, 'only the last positive contact emits false');
+  assert.equal(harness.physics.lastSnapshot?.holes
+    .find((hole) => hole.id === lowerHole.id)?.blockingPlateIds.includes(higherPlate.id), false);
+
+  harness.input.cancel();
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation.');
+  assert.equal(result.error.code, 'cancelled');
+});
+
+test('concurrent cleanup shares one teardown and makes delayed or retired callbacks inert', async () => {
+  const prepared = mustValue(productionRepository().prepareForProduction(
+    Object.freeze({ levelIndex: 0, randomSeed: 0 }) as ScrewPuzzleRunInput,
+  ));
+  const solution = mustValue(solvePreparedRuntimeLevel(prepared));
+  const trace: string[] = [];
+  const input = new FakeInputPort(trace);
+  const scheduler = new FakeSchedulingPort(trace);
+  const physics = new FakePhysicsPort(trace);
+  const presentation = new FakePresentationPort(trace);
+  const audio = new FakeAudioPort(trace);
+  const liftGate = deferred<boolean>();
+  presentation.transferLiftGate = liftGate;
+  const driver = new CocosBaseRunDriver({ input, scheduling: scheduler, physics, presentation, audio });
+  const session = createDomainSession(prepared);
+  const execution = driver.execute(session);
+  await waitFor(() => input.bound);
+
+  const tap = input.tap(solution.artifact.actions[0].holeId);
+  await waitFor(() => trace.some((entry) => entry.startsWith('transfer:lift:')));
+  const lateInput = input.handlers;
+  const latePhysics = physics.listener;
+  const lateMaintenance = scheduler.callback;
+  assert.ok(lateInput);
+  assert.ok(latePhysics);
+  assert.ok(lateMaintenance);
+  input.cancel();
+  const decision = await execution;
+  assert.equal(decision.ok, true);
+  if (!decision.ok) assert.fail(`Expected cancellation decision: ${decision.error.message}`);
+  assert.equal(decision.value.kind, 'cancelled');
+
+  const cleanupA = driver.cleanup(session);
+  const cleanupB = driver.cleanup(session);
+  assert.strictEqual(cleanupA, cleanupB, 'concurrent callers receive the coalesced promise');
+  assert.equal(input.disposeCount, 1);
+  assert.equal(physics.disposeCount, 1);
+  assert.equal(scheduler.disposeCount, 1);
+  assert.equal(presentation.unmountCount, 0, 'teardown waits for the delayed operation');
+  assert.equal(audio.stopCount, 0, 'audio teardown waits for the delayed operation');
+
+  const traceAtCleanup = trace.length;
+  await lateInput.onTap(solution.artifact.actions[1].holeId);
+  await latePhysics({
+    kind: 'coverage-contact',
+    holeId: solution.artifact.actions[1].holeId,
+    plateId: prepared.board.plates[0].id,
+    contactId: 'late-contact',
+    contact: true,
+  });
+  await lateMaintenance();
+  assert.equal(trace.length, traceAtCleanup, 'retired callbacks are inert after cleanup starts');
+
+  liftGate.resolve(true);
+  await tap;
+  await Promise.all([cleanupA, cleanupB]);
+  assert.equal(presentation.transferFlights.length, 0);
+  assert.equal(countCue(audio.cues, 'audio.fly-back'), 0);
+  assert.equal(presentation.unmountCount, 1);
+  assert.equal(audio.stopCount, 1);
+  assert.equal(input.disposeCount, 1);
+  assert.equal(physics.disposeCount, 1);
+  assert.equal(scheduler.disposeCount, 1);
+  assertContiguousSubsequence(trace, ['presentation:unmount', 'audio:stop-all']);
+
+  await driver.cleanup(session);
+  assert.equal(presentation.unmountCount, 1);
+  assert.equal(audio.stopCount, 1);
+});
+
+test('failed transfer animation rolls back its reservation and remains cancellable', async () => {
+  const harness = await startHarness(0, 0);
+  const solution = mustValue(solvePreparedRuntimeLevel(harness.prepared));
+  const first = solution.artifact.actions[0];
+  harness.presentation.nextTransferFlightResult = false;
+  const initialChecksum = harness.presentation.mountedSnapshot?.checksum;
+  await harness.input.tap(first.holeId);
+  assert.equal(harness.presentation.syncReasons.at(-1), 'transfer-rolled-back');
+  assert.equal(harness.physics.lastSnapshot?.checksum, initialChecksum);
+  assert.equal(
+    harness.physics.lastSnapshot?.holes.find((hole) => hole.id === first.holeId)?.lifecycle,
+    'present',
+  );
+  harness.input.cancel();
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation.');
+  assert.equal(result.error.code, 'cancelled');
+});
+
+test('failed box lifecycle is a typed adapter error and still cleans every port', async () => {
+  const harness = await startHarness(0, 0);
+  const solution = mustValue(solvePreparedRuntimeLevel(harness.prepared));
+  harness.presentation.nextReplacementTransitionResult = false;
+  for (const action of solution.artifact.actions) {
+    if (!harness.input.enabled) break;
+    await harness.input.tap(action.holeId);
+    await harness.scheduler.tick();
+  }
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected lifecycle adapter failure.');
+  assert.equal(result.error.code, 'runtime-error');
+  if (result.error.code === 'runtime-error') {
+    assert.equal(result.error.invariant, 'base-adapter-replacement');
+  }
+  assert.equal(harness.presentation.unmountCount, 1);
+  assert.equal(harness.audio.stopCount, 1);
+  assert.equal(harness.scheduler.disposed, true);
+});
+
+async function startHarness(levelIndex: number, randomSeed: number) {
+  const repository = productionRepository();
+  const input = Object.freeze({ levelIndex, randomSeed }) as ScrewPuzzleRunInput;
+  const prepared = mustValue(repository.prepareForProduction(input));
+  const trace: string[] = [];
+  const inputPort = new FakeInputPort(trace);
+  const scheduler = new FakeSchedulingPort(trace);
+  const physics = new FakePhysicsPort(trace);
+  const presentation = new FakePresentationPort(trace);
+  const audio = new FakeAudioPort(trace);
+  const ports: CocosBaseRunPorts = {
+    input: inputPort,
+    scheduling: scheduler,
+    physics,
+    presentation,
+    audio,
+  };
+  const run = new GameBaseLayer(repository, new CocosBaseRunDriver(ports)).run(input);
+  await waitFor(() => inputPort.bound);
+  return {
+    prepared,
+    run,
+    input: inputPort,
+    scheduler,
+    physics,
+    presentation,
+    audio,
+    trace,
+  };
+}
+
+class FakeInputPort implements CocosInputPort {
+  handlers: Readonly<CocosInputHandlers> | null = null;
+  retiredHandlers: Readonly<CocosInputHandlers> | null = null;
+  enabled = false;
+  bound = false;
+  bindCount = 0;
+  disposeCount = 0;
+
+  constructor(private readonly trace: string[] = []) {}
+
+  bind(handlers: Readonly<CocosInputHandlers>): () => void {
+    assert.equal(this.bound, false);
+    this.handlers = handlers;
+    this.bound = true;
+    this.bindCount += 1;
+    this.trace.push('input:bind');
+    let disposed = false;
+    return () => {
+      if (disposed) return;
+      disposed = true;
+      this.retiredHandlers = this.handlers;
+      this.handlers = null;
+      this.bound = false;
+      this.disposeCount += 1;
+      this.trace.push('input:dispose');
+    };
+  }
+
+  setEnabled(enabled: boolean): void {
+    this.enabled = enabled;
+    this.trace.push(`input:enabled:${enabled}`);
+  }
+
+  async tap(holeId: string): Promise<void> {
+    assert.equal(this.enabled, true);
+    assert.ok(this.handlers);
+    await this.handlers.onTap(holeId);
+  }
+
+  cancel(): void {
+    assert.equal(this.enabled, true);
+    assert.ok(this.handlers);
+    this.handlers.onCancel();
+  }
+}
+
+class FakeSchedulingPort implements CocosSchedulingPort {
+  intervalSeconds: number | null = null;
+  callback: (() => Promise<void>) | null = null;
+  disposed = false;
+  disposeCount = 0;
+  retiredCallback: (() => Promise<void>) | null = null;
+
+  constructor(private readonly trace: string[] = []) {}
+
+  repeat(intervalSeconds: number, callback: () => Promise<void>): () => void {
+    this.intervalSeconds = intervalSeconds;
+    this.callback = callback;
+    this.disposed = false;
+    this.trace.push(`schedule:repeat:${intervalSeconds}`);
+    let disposed = false;
+    return () => {
+      if (disposed) return;
+      disposed = true;
+      this.retiredCallback = this.callback;
+      this.callback = null;
+      this.disposed = true;
+      this.disposeCount += 1;
+      this.trace.push('schedule:dispose');
+    };
+  }
+
+  async tick(): Promise<void> {
+    await this.callback?.();
+  }
+}
+
+class FakePhysicsPort implements CocosPhysicsPort {
+  listener: ((event: CocosPhysicsEvent) => Promise<void>) | null = null;
+  retiredListener: ((event: CocosPhysicsEvent) => Promise<void>) | null = null;
+  bound = false;
+  bindCount = 0;
+  disposeCount = 0;
+  lastSnapshot: Readonly<DomainSnapshot> | null = null;
+  samples: readonly Readonly<CocosPlateMotionSample>[] = Object.freeze([]);
+
+  constructor(private readonly trace: string[] = []) {}
+
+  bind(listener: (event: CocosPhysicsEvent) => Promise<void>): () => void {
+    this.listener = listener;
+    this.bound = true;
+    this.bindCount += 1;
+    this.trace.push('physics:bind');
+    let disposed = false;
+    return () => {
+      if (disposed) return;
+      disposed = true;
+      this.retiredListener = this.listener;
+      this.listener = null;
+      this.bound = false;
+      this.disposeCount += 1;
+      this.trace.push('physics:dispose');
+    };
+  }
+
+  async synchronize(snapshot: Readonly<DomainSnapshot>): Promise<void> {
+    this.lastSnapshot = snapshot;
+    this.trace.push('physics:synchronize');
+    this.samples = Object.freeze(snapshot.plates
+      .filter((plate) => plate.lifecycle === 'released' || plate.lifecycle === 'falling')
+      .map((plate) => Object.freeze({
+        plateId: plate.id,
+        transform: Object.freeze({ ...plate.transform, y: -901 }),
+        dynamic: true,
+      })));
+  }
+
+  samplePlateMotions(): readonly Readonly<CocosPlateMotionSample>[] {
+    return this.samples;
+  }
+
+  async emit(event: CocosPhysicsEvent): Promise<void> {
+    assert.ok(this.listener);
+    await this.listener(event);
+  }
+}
+
+class FakePresentationPort implements CocosPresentationPort {
+  mountCount = 0;
+  unmountCount = 0;
+  mountedSnapshot: Readonly<DomainSnapshot> | null = null;
+  syncReasons: PresentationSyncReason[] = [];
+  transfers: Readonly<TransferAnimationRequest>[] = [];
+  transferFlights: Readonly<TransferAnimationRequest>[] = [];
+  rejections: Readonly<RejectionAnimationRequest>[] = [];
+  replacements: Readonly<ReplacementAnimationRequest>[] = [];
+  replacementTransitions: Readonly<ReplacementAnimationRequest>[] = [];
+  drains: Readonly<DrainAnimationRequest>[] = [];
+  drainFlights: Readonly<DrainAnimationRequest>[] = [];
+  nextTransferLiftResult = true;
+  nextTransferFlightResult = true;
+  nextReplacementShakeResult = true;
+  nextReplacementTransitionResult = true;
+  transferLiftGate: Deferred<boolean> | null = null;
+
+  constructor(private readonly trace: string[] = []) {}
+
+  async mount(
+    _level: Parameters<CocosPresentationPort['mount']>[0],
+    snapshot: Readonly<DomainSnapshot>,
+  ): Promise<void> {
+    this.mountCount += 1;
+    this.mountedSnapshot = snapshot;
+    this.trace.push('presentation:mount');
+  }
+
+  async synchronize(
+    _snapshot: Readonly<DomainSnapshot>,
+    reason: PresentationSyncReason,
+  ): Promise<void> {
+    this.syncReasons.push(reason);
+    this.trace.push(`presentation:synchronize:${reason}`);
+  }
+
+  async animateTransferLift(
+    request: Readonly<TransferAnimationRequest>,
+  ): Promise<boolean> {
+    this.transfers.push(request);
+    this.trace.push(`transfer:lift:${request.transfer.transactionId}`);
+    if (this.transferLiftGate) return this.transferLiftGate.promise;
+    const result = this.nextTransferLiftResult;
+    this.nextTransferLiftResult = true;
+    return result;
+  }
+
+  async animateTransferFlight(
+    request: Readonly<TransferAnimationRequest>,
+  ): Promise<boolean> {
+    this.transferFlights.push(request);
+    this.trace.push(`transfer:flight:${request.transfer.transactionId}`);
+    const result = this.nextTransferFlightResult;
+    this.nextTransferFlightResult = true;
+    return result;
+  }
+
+  async animateRejection(request: Readonly<RejectionAnimationRequest>): Promise<void> {
+    this.rejections.push(request);
+    this.trace.push(`rejection:${request.holeId}:${request.reason}`);
+  }
+
+  async animateReplacementShake(
+    request: Readonly<ReplacementAnimationRequest>,
+  ): Promise<boolean> {
+    this.replacements.push(request);
+    this.trace.push(`replacement:shake:${request.action.transactionId}`);
+    const result = this.nextReplacementShakeResult;
+    this.nextReplacementShakeResult = true;
+    return result;
+  }
+
+  async animateReplacementTransition(
+    request: Readonly<ReplacementAnimationRequest>,
+  ): Promise<boolean> {
+    this.replacementTransitions.push(request);
+    this.trace.push(`replacement:transition:${request.action.transactionId}`);
+    const result = this.nextReplacementTransitionResult;
+    this.nextReplacementTransitionResult = true;
+    return result;
+  }
+
+  async animateDrainLift(request: Readonly<DrainAnimationRequest>): Promise<boolean> {
+    this.drains.push(request);
+    this.trace.push(`drain:lift:${request.action.transactionId}`);
+    return true;
+  }
+
+  async animateDrainFlight(request: Readonly<DrainAnimationRequest>): Promise<boolean> {
+    this.drainFlights.push(request);
+    this.trace.push(`drain:flight:${request.action.transactionId}`);
+    return true;
+  }
+
+  async unmount(): Promise<void> {
+    this.unmountCount += 1;
+    this.trace.push('presentation:unmount');
+  }
+}
+
+class FakeAudioPort implements CocosAudioPort {
+  backgroundStarts = 0;
+  stopCount = 0;
+  cues: Array<Exclude<BaseAudioCueId, 'audio.background'>> = [];
+
+  constructor(private readonly trace: string[] = []) {}
+
+  async startBackground(cueId: 'audio.background'): Promise<void> {
+    assert.equal(cueId, 'audio.background');
+    this.backgroundStarts += 1;
+    this.trace.push(`audio:${cueId}`);
+  }
+
+  async playCue(cueId: Exclude<BaseAudioCueId, 'audio.background'>): Promise<void> {
+    this.cues.push(cueId);
+    this.trace.push(`audio:${cueId}`);
+  }
+
+  async stopAll(): Promise<void> {
+    this.stopCount += 1;
+    this.trace.push('audio:stop-all');
+  }
+}
+
+class FakeTouchEndNode implements TouchEndNodePort {
+  readonly listeners = new Map<() => void, unknown>();
+  onCount = 0;
+  offCount = 0;
+
+  on(eventType: string, callback: () => void, target: unknown): void {
+    assert.equal(eventType, 'TOUCH_END');
+    assert.equal(this.listeners.has(callback), false);
+    this.listeners.set(callback, target);
+    this.onCount += 1;
+  }
+
+  off(eventType: string, callback: () => void, target: unknown): void {
+    assert.equal(eventType, 'TOUCH_END');
+    assert.equal(this.listeners.get(callback), target);
+    this.listeners.delete(callback);
+    this.offCount += 1;
+  }
+
+  emit(): void {
+    for (const callback of [...this.listeners.keys()]) callback();
+  }
+
+  get listenerCount(): number {
+    return this.listeners.size;
+  }
+}
+
+interface Deferred<T> {
+  readonly promise: Promise<T>;
+  readonly resolve: (value: T) => void;
+}
+
+function deferred<T>(): Deferred<T> {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((callback) => { resolve = callback; });
+  return Object.freeze({ promise, resolve });
+}
+
+function createDomainSession(
+  level: Readonly<PreparedRuntimeLevel>,
+  domain: ScrewPuzzleDomain = ScrewPuzzleDomain.fromPrepared(level),
+): Readonly<BaseRunSession> {
+  return Object.freeze({
+    level,
+    snapshot: () => domain.snapshot(),
+    beginTap: (holeId: string) => domain.beginTap(holeId),
+    settleTransfer: (transactionId: string, succeeded: boolean) =>
+      domain.settleTransfer(transactionId, succeeded),
+    pendingLifecycleActions: () => domain.pendingLifecycleActions(),
+    settleReplacement: (transactionId: string, succeeded: boolean) =>
+      domain.settleReplacement(transactionId, succeeded),
+    settleDrain: (transactionId: string, succeeded: boolean) =>
+      domain.settleDrain(transactionId, succeeded),
+    updateCoverageContact: (holeId: string, plateId: string, contact: boolean) =>
+      domain.updateCoverageContact(holeId, plateId, contact),
+    updatePlateTransform: (plateId: string, transform: Readonly<Transform2>) =>
+      domain.updatePlateTransform(plateId, transform),
+    updatePlateMotion: (plateId: string, localY: number, dynamic: boolean) =>
+      domain.updatePlateMotion(plateId, localY, dynamic),
+    settlePlateMaintenance: (plateId: string, localY: number) =>
+      domain.settlePlateMaintenance(plateId, localY),
+    tapAndSettleLifecycle: (holeId: string) => domain.tapAndSettleLifecycle(holeId),
+    legalTapIds: () => domain.legalTapIds(),
+  });
+}
+
+function syntheticDrainSeed(): Readonly<DomainSeed> {
+  const colors: readonly PaletteId[] = Object.freeze([
+    'green', 'green',
+    'yellow', 'yellow', 'yellow', 'yellow', 'yellow',
+    'yellow', 'yellow', 'yellow', 'yellow', 'yellow',
+  ]);
+  const targetColorQueue: readonly PaletteId[] = Object.freeze([
+    'yellow', 'yellow', 'yellow', 'green',
+  ]);
+  const holeIds = colors.map((_, index) => `hole-${index}`);
+  const board: RuntimeBoardDefinition = Object.freeze({
+    sourceLayoutId: 'SyntheticDrain',
+    sourceLayoutDigest: '0'.repeat(64),
+    rootOffsetX: 0,
+    layerCount: 1,
+    plates: Object.freeze([Object.freeze({
+      id: 'plate-0',
+      sourceFileId: 'synthetic-drain',
+      archetypeId: 'Plate_3H_1',
+      layerIndex: 0,
+      childOrder: 0,
+      transform: Object.freeze({
+        x: 0,
+        y: 0,
+        rotationDegrees: 0,
+        scaleX: 1,
+        scaleY: 1,
+      }),
+      holeIds: Object.freeze(holeIds),
+    })]),
+    holes: Object.freeze(colors.map((paletteId, holeIndex) => Object.freeze({
+      id: `hole-${holeIndex}`,
+      holeIndex,
+      plateId: 'plate-0',
+      layerIndex: 0,
+      localCenter: Object.freeze({ x: holeIndex * 60, y: 0 }),
+      paletteId,
+      blockingPlateIds: Object.freeze([]),
+    }))),
+  });
+  const totals = new Map<PaletteId, number>();
+  for (const color of colors) totals.set(color, (totals.get(color) ?? 0) + 1);
+  const palette: readonly PaletteId[] = ['yellow', 'green', 'pink', 'orange', 'brown'];
+  const colorInventory: readonly Readonly<PaletteInventoryFact>[] = Object.freeze(
+    palette.map((paletteId) => Object.freeze({
+      paletteId,
+      totalScrewCount: totals.get(paletteId) ?? 0,
+    })),
+  );
+  return Object.freeze({ board, targetColorQueue, colorInventory });
+}
+
+function countCue(
+  cues: readonly Exclude<BaseAudioCueId, 'audio.background'>[],
+  cue: Exclude<BaseAudioCueId, 'audio.background'>,
+): number {
+  return cues.filter((candidate) => candidate === cue).length;
+}
+
+function assertContiguousSubsequence(trace: readonly string[], expected: readonly string[]): void {
+  const start = trace.findIndex((entry, index) => expected.every(
+    (candidate, offset) => trace[index + offset] === candidate,
+  ));
+  assert.notEqual(
+    start,
+    -1,
+    `Missing contiguous sequence ${JSON.stringify(expected)} in ${JSON.stringify(trace)}`,
+  );
+}
+
+let cachedRepository: Readonly<RuntimeLevelRepository> | undefined;
+
+function productionRepository(): Readonly<RuntimeLevelRepository> {
+  cachedRepository ??= mustValue(RuntimeLevelRepository.create(loadProductionBundle()));
+  return cachedRepository;
+}
+
+function loadProductionBundle(): RuntimeConfigBundle {
+  const activation = JSON.parse(
+    readFileSync(`${CONFIG_ROOT}/runtime-activation.v2.json`, 'utf8'),
+  ) as RuntimeCatalogActivation;
+  const paths = [...new Set(activation.resources.flatMap(
+    (resource) => resource.artifacts.map((artifact) => artifact.runtimePath),
+  ))].sort();
+  return Object.freeze({
+    catalog: textAsset(`${CONFIG_ROOT}/level-catalog.v2.json`),
+    sourceLayouts: Object.freeze(Array.from(
+      { length: 8 },
+      (_, index) => textAsset(
+        `${CONFIG_ROOT}/source-layouts/level-${String(index + 1).padStart(2, '0')}.json`,
+      ),
+    )),
+    activation,
+    resourceAssets: Object.freeze(paths.map((path) => Object.freeze({
+      path,
+      bytes: new Uint8Array(readFileSync(path.slice('db://'.length))),
+    }))),
+  });
+}
+
+function textAsset(path: string) {
+  return Object.freeze({ path, text: readFileSync(path, 'utf8') });
+}
+
+async function waitFor(predicate: () => boolean): Promise<void> {
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    if (predicate()) return;
+    await new Promise<void>((resolve) => setImmediate(resolve));
+  }
+  assert.fail('Timed out waiting for adapter initialization.');
+}
+
+function mustValue<T, E>(result: { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: E }): T {
+  if (!result.ok) assert.fail(`Expected success: ${JSON.stringify(result.error)}`);
+  return result.value;
+}

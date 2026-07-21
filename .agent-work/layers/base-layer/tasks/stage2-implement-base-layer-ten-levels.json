@@ -31,10 +31,10 @@
     "extensions/base-layer-lab"
   ],
   "contextPackIds": [
-    "corrective-stage1-correct-base-shuffle-draw-source-parity",
     "stage2-base-production-design",
-    "stage2-base-production-contract-config",
-    "stage2-base-domain-output"
+    "stage2-base-domain-output",
+    "stage2-base-production-resource-target",
+    "stage2-cocos-project-setup"
   ],
   "tokenBudget": 200000,
   "dependencies": {

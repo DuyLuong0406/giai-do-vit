@@ -14,7 +14,7 @@ import {
   type SourceLayoutId,
   type ScrewPuzzleRunInput,
 } from '../contracts/level-catalog.ts';
-import { sha256Utf8 } from '../crypto/sha256.ts';
+import { sha256Bytes, sha256Utf8 } from '../crypto/sha256.ts';
 import {
   getPlateArchetypeByPrefabUuid,
   holeContactsPlateCoverage,
@@ -29,30 +29,59 @@ export interface PackagedTextAsset {
   readonly text: string;
 }
 
+export interface PackagedBinaryAsset {
+  readonly path: string;
+  readonly bytes: Uint8Array;
+}
+
 export interface RuntimeConfigBundle {
   readonly catalog: Readonly<PackagedTextAsset>;
   readonly sourceLayouts: readonly Readonly<PackagedTextAsset>[];
   readonly activation?: Readonly<RuntimeCatalogActivation>;
+  readonly resourceAssets?: readonly Readonly<PackagedBinaryAsset>[];
 }
 
-export interface RuntimeCatalogActivationResource {
-  readonly id: string;
+export interface RuntimeCatalogActivationArtifact {
   readonly runtimePath: string;
   readonly contentSha256: string;
 }
 
+export interface RuntimeCatalogActivationResource {
+  readonly id: string;
+  readonly artifacts: readonly Readonly<RuntimeCatalogActivationArtifact>[];
+}
+
+export interface RuntimeResourcePreflightApproval {
+  readonly qualityCheckId: 'qc-stage2-base-layer-ten-levels';
+  readonly qualityState: 'ready-for-implementation';
+  readonly resourceStatus: 'pass';
+  readonly resourceDisposition: 'PASS_RESOURCE_PREFLIGHT';
+  readonly resourceManifestPath:
+    'docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json';
+  readonly resourceManifestSha256: string;
+  readonly resourceReportPath:
+    'docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md';
+  readonly resourceReportSha256: string;
+  readonly visualReviewStatus: 'not-yet-reviewed';
+  readonly gate2Status: 'not-approved';
+}
+
 export interface RuntimeCatalogActivation {
-  readonly schemaVersion: 1;
-  readonly status: 'approved';
-  readonly approvalId: string;
+  readonly schemaVersion: 2;
+  readonly status: 'resource-preflight-approved';
+  readonly approval: Readonly<RuntimeResourcePreflightApproval>;
   readonly catalogDigest: string;
   readonly resources: readonly Readonly<RuntimeCatalogActivationResource>[];
 }
 
 export interface RuntimeActivationSummary {
-  readonly approvalId: string;
+  readonly qualityCheckId: 'qc-stage2-base-layer-ten-levels';
+  readonly resourceDisposition: 'PASS_RESOURCE_PREFLIGHT';
+  readonly visualReviewStatus: 'not-yet-reviewed';
+  readonly gate2Status: 'not-approved';
   readonly catalogDigest: string;
   readonly resourceCount: number;
+  readonly artifactCount: number;
 }
 
 export interface RuntimeHoleDefinition {
@@ -146,7 +175,11 @@ export class RuntimeLevelRepository {
     const contract = createLevelCatalogContract(catalogJson.value, sha256Utf8);
     if (!contract.ok) return contract;
     const activation = requireRuntimeActivation
-      ? validateRuntimeActivation(catalogJson.value, bundle.activation)
+      ? validateRuntimeActivation(
+        catalogJson.value,
+        bundle.activation,
+        bundle.resourceAssets,
+      )
       : success(null);
     if (!activation.ok) return activation;
 
@@ -287,6 +320,7 @@ export class RuntimeLevelRepository {
 function validateRuntimeActivation(
   catalogJson: unknown,
   value: unknown,
+  resourceAssets: readonly Readonly<PackagedBinaryAsset>[] | undefined,
 ): Result<Readonly<RuntimeActivationSummary>, BaseRunError> {
   if (value === undefined) {
     return failure(invalidConfig(
@@ -295,19 +329,24 @@ function validateRuntimeActivation(
       '/activation',
     ));
   }
-  const keys = ['schemaVersion', 'status', 'approvalId', 'catalogDigest', 'resources'];
+  const keys = ['schemaVersion', 'status', 'approval', 'catalogDigest', 'resources'];
   if (!isRecord(value)
     || !hasExactOwnKeys(value, keys)
-    || value.schemaVersion !== 1
-    || value.status !== 'approved'
-    || typeof value.approvalId !== 'string'
-    || value.approvalId.trim().length === 0
+    || value.schemaVersion !== 2
+    || value.status !== 'resource-preflight-approved'
     || typeof value.catalogDigest !== 'string'
     || !Array.isArray(value.resources)) {
     return failure(invalidConfig(
       'runtime-activation-shape',
-      'Runtime activation must be an exact approved manifest with an approval ID, catalog digest and resource mappings.',
+      'Runtime activation must be an exact resource-preflight manifest with QC evidence, catalog digest and resource mappings.',
       '/activation',
+    ));
+  }
+  if (!matchesResourcePreflightApproval(value.approval)) {
+    return failure(invalidConfig(
+      'runtime-activation-qc-preflight',
+      'Runtime activation must bind the exact Stage 2 QC resource-preflight evidence without claiming visual review or Gate 2.',
+      '/activation/approval',
     ));
   }
   if (!isRecord(catalogJson)
@@ -319,6 +358,8 @@ function validateRuntimeActivation(
       '/activation/catalogDigest',
     ));
   }
+  const packagedResources = indexPackagedResourceAssets(resourceAssets);
+  if (!packagedResources.ok) return packagedResources;
   const requiredResourceIds = requiredBaseResourceIds(catalogJson);
   if (!requiredResourceIds.ok) return requiredResourceIds;
   if (value.resources.length !== requiredResourceIds.value.length) {
@@ -329,24 +370,68 @@ function validateRuntimeActivation(
     ));
   }
   const seen = new Set<string>();
+  const declaredArtifacts = new Map<string, string>();
   for (let index = 0; index < value.resources.length; index += 1) {
     const resource = value.resources[index];
     if (!isRecord(resource)
-      || !hasExactOwnKeys(resource, ['id', 'runtimePath', 'contentSha256'])
+      || !hasExactOwnKeys(resource, ['id', 'artifacts'])
       || typeof resource.id !== 'string'
-      || typeof resource.runtimePath !== 'string'
-      || !resource.runtimePath.startsWith('db://assets/app/gameplay/')
-      || typeof resource.contentSha256 !== 'string'
-      || !/^[a-f0-9]{64}$/.test(resource.contentSha256)
+      || !Array.isArray(resource.artifacts)
+      || resource.artifacts.length === 0
       || !requiredResourceIds.value.includes(resource.id)
       || seen.has(resource.id)) {
       return failure(invalidConfig(
         'runtime-activation-resource',
-        'Every required Base resource must have one unique project-owned db:// runtime path and lowercase SHA-256.',
+        'Every required Base resource ID must have one non-empty artifact closure.',
         `/activation/resources/${index}`,
       ));
     }
     seen.add(resource.id);
+    const localPaths = new Set<string>();
+    for (let artifactIndex = 0; artifactIndex < resource.artifacts.length; artifactIndex += 1) {
+      const artifact = resource.artifacts[artifactIndex];
+      if (!isRecord(artifact)
+        || !hasExactOwnKeys(artifact, ['runtimePath', 'contentSha256'])
+        || typeof artifact.runtimePath !== 'string'
+        || !artifact.runtimePath.startsWith(RUNTIME_RESOURCE_PREFIX)
+        || typeof artifact.contentSha256 !== 'string'
+        || !SHA256_PATTERN.test(artifact.contentSha256)
+        || localPaths.has(artifact.runtimePath)) {
+        return failure(invalidConfig(
+          'runtime-activation-artifact',
+          'Every activation artifact must have one unique project resource path and lowercase SHA-256.',
+          `/activation/resources/${index}/artifacts/${artifactIndex}`,
+        ));
+      }
+      localPaths.add(artifact.runtimePath);
+      const priorDigest = declaredArtifacts.get(artifact.runtimePath);
+      if (priorDigest !== undefined && priorDigest !== artifact.contentSha256) {
+        return failure(invalidConfig(
+          'runtime-activation-artifact-conflict',
+          'A shared project resource path cannot declare conflicting digests.',
+          `/activation/resources/${index}/artifacts/${artifactIndex}`,
+        ));
+      }
+      declaredArtifacts.set(artifact.runtimePath, artifact.contentSha256);
+      const packaged = packagedResources.value.get(artifact.runtimePath);
+      if (!packaged) {
+        return failure(invalidConfig(
+          'runtime-activation-artifact-missing',
+          'An activation artifact is not present in the packaged Base resource bytes.',
+          artifact.runtimePath,
+        ));
+      }
+      const actualDigest = sha256Bytes(packaged.bytes);
+      if (actualDigest !== artifact.contentSha256) {
+        return failure(Object.freeze({
+          code: 'level-config-integrity' as const,
+          reference: artifact.runtimePath,
+          message: 'Packaged Base resource bytes do not match the resource-preflight activation digest.',
+          expectedDigest: artifact.contentSha256,
+          actualDigest,
+        }));
+      }
+    }
   }
   if (requiredResourceIds.value.some((id) => !seen.has(id))) {
     return failure(invalidConfig(
@@ -355,11 +440,82 @@ function validateRuntimeActivation(
       '/activation/resources',
     ));
   }
+  if (packagedResources.value.size !== declaredArtifacts.size
+    || [...packagedResources.value.keys()].some((path) => !declaredArtifacts.has(path))) {
+    return failure(invalidConfig(
+      'runtime-activation-artifact-closure',
+      'Packaged Base resource bytes must exactly match the activation artifact closure.',
+      '/resourceAssets',
+    ));
+  }
   return success(Object.freeze({
-    approvalId: value.approvalId,
+    qualityCheckId: STAGE2_RESOURCE_PREFLIGHT_APPROVAL.qualityCheckId,
+    resourceDisposition: STAGE2_RESOURCE_PREFLIGHT_APPROVAL.resourceDisposition,
+    visualReviewStatus: STAGE2_RESOURCE_PREFLIGHT_APPROVAL.visualReviewStatus,
+    gate2Status: STAGE2_RESOURCE_PREFLIGHT_APPROVAL.gate2Status,
     catalogDigest: value.catalogDigest,
     resourceCount: value.resources.length,
+    artifactCount: declaredArtifacts.size,
   }));
+}
+
+const RUNTIME_RESOURCE_PREFIX = 'db://assets/app/gameplay/resources/';
+const SHA256_PATTERN = /^[a-f0-9]{64}$/;
+
+const STAGE2_RESOURCE_PREFLIGHT_APPROVAL = Object.freeze({
+  qualityCheckId: 'qc-stage2-base-layer-ten-levels',
+  qualityState: 'ready-for-implementation',
+  resourceStatus: 'pass',
+  resourceDisposition: 'PASS_RESOURCE_PREFLIGHT',
+  resourceManifestPath:
+    'docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json',
+  resourceManifestSha256:
+    '42a8b6245aafa8a7048f0bb8e34e610ba9c08334af4359b67e421e3654e2e328',
+  resourceReportPath:
+    'docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md',
+  resourceReportSha256:
+    'bf7e598488b91408e5915bafd738d1ebf114b10b3febd1c3ae4732a6c92bdecf',
+  visualReviewStatus: 'not-yet-reviewed',
+  gate2Status: 'not-approved',
+} as const satisfies RuntimeResourcePreflightApproval);
+
+function matchesResourcePreflightApproval(value: unknown): boolean {
+  if (!isRecord(value)
+    || !hasExactOwnKeys(value, Object.keys(STAGE2_RESOURCE_PREFLIGHT_APPROVAL))) {
+    return false;
+  }
+  return Object.entries(STAGE2_RESOURCE_PREFLIGHT_APPROVAL).every(
+    ([key, expected]) => value[key] === expected,
+  );
+}
+
+function indexPackagedResourceAssets(
+  value: readonly Readonly<PackagedBinaryAsset>[] | undefined,
+): Result<ReadonlyMap<string, Readonly<PackagedBinaryAsset>>, BaseRunError> {
+  if (!Array.isArray(value) || value.length === 0) {
+    return failure(invalidConfig(
+      'runtime-activation-resource-bytes',
+      'Production activation requires the copied project resource bytes for integrity verification.',
+      '/resourceAssets',
+    ));
+  }
+  const indexed = new Map<string, Readonly<PackagedBinaryAsset>>();
+  for (let index = 0; index < value.length; index += 1) {
+    const asset = value[index];
+    if (!asset
+      || typeof asset.path !== 'string'
+      || !asset.path.startsWith(RUNTIME_RESOURCE_PREFIX)
+      || !(asset.bytes instanceof Uint8Array)
+      || indexed.has(asset.path)) {
+      return failure(invalidConfig(
+        'runtime-activation-resource-bytes',
+        'Packaged resource bytes require unique project resource paths and Uint8Array content.',
+        `/resourceAssets/${index}`,
+      ));
+    }
+    indexed.set(asset.path, asset);
+  }
+  return success(indexed);
 }
 
 function requiredBaseResourceIds(

@@ -1,0 +1,593 @@
+import type { Result } from '../../../game-kit/src/core/result.ts';
+import type {
+  BaseDriverDecision,
+  BaseDriverError,
+  BaseRunDriver,
+  BaseRunSession,
+} from '../GameBaseLayer.ts';
+import type { PreparedRuntimeLevel } from '../config/runtime-config.ts';
+import type {
+  BeginTapResult,
+  DomainSnapshot,
+  PendingLifecycleAction,
+  TapRejectionReason,
+} from '../domain/ScrewPuzzleDomain.ts';
+import type { Transform2 } from '../domain/geometry.ts';
+
+export type BaseAudioCueId =
+  | 'audio.background'
+  | 'audio.booster-collect'
+  | 'audio.fly-back'
+  | 'audio.treasure-click'
+  | 'audio.ban';
+
+export type PresentationSyncReason =
+  | 'transfer-committed'
+  | 'transfer-rolled-back'
+  | 'replacement-settled'
+  | 'drain-settled'
+  | 'coverage-contact'
+  | 'plate-state'
+  | 'maintenance';
+
+export interface SourceMotionTiming {
+  readonly maintenancePollSeconds: 1;
+  readonly transfer: Readonly<{
+    readonly liftRotateSeconds: 0.4;
+    readonly liftScale: 1.5;
+    readonly spinDegrees: 360;
+    readonly translationDesignUnitsPerSecond: 2400;
+    readonly settleSeconds: 0.2;
+  }>;
+  readonly coveredRejection: Readonly<{
+    readonly xOffsets: readonly [-3, 0, 3, 0];
+    readonly segmentSeconds: 0.05;
+    readonly repeatCount: 3;
+  }>;
+  readonly fullBox: Readonly<{
+    readonly shakeOffsets: readonly [4, -8, 4];
+    readonly shakeSegmentSeconds: readonly [0.05, 0.1, 0.05];
+    readonly shakeRepeatCount: 3;
+    readonly departureTargetY: 500;
+    readonly departureSeconds: 0.3;
+    readonly replacementDelaySeconds: 0.1;
+    readonly replacementStartY: 500;
+    readonly replacementEndY: 0;
+    readonly replacementEnterSeconds: 0.1;
+    readonly replacementActivationSeconds: 0.1;
+  }>;
+}
+
+export const SOURCE_MOTION_TIMING: Readonly<SourceMotionTiming> = deepFreeze({
+  maintenancePollSeconds: 1,
+  transfer: {
+    liftRotateSeconds: 0.4,
+    liftScale: 1.5,
+    spinDegrees: 360,
+    translationDesignUnitsPerSecond: 2400,
+    settleSeconds: 0.2,
+  },
+  coveredRejection: {
+    xOffsets: [-3, 0, 3, 0],
+    segmentSeconds: 0.05,
+    repeatCount: 3,
+  },
+  fullBox: {
+    shakeOffsets: [4, -8, 4],
+    shakeSegmentSeconds: [0.05, 0.1, 0.05],
+    shakeRepeatCount: 3,
+    departureTargetY: 500,
+    departureSeconds: 0.3,
+    replacementDelaySeconds: 0.1,
+    replacementStartY: 500,
+    replacementEndY: 0,
+    replacementEnterSeconds: 0.1,
+    replacementActivationSeconds: 0.1,
+  },
+});
+
+export interface CocosInputHandlers {
+  readonly onTap: (holeId: string) => Promise<void>;
+  readonly onCancel: () => void;
+}
+
+/** A Cocos implementation binds explicit serialized nodes; it never finds them by name. */
+export interface CocosInputPort {
+  bind(handlers: Readonly<CocosInputHandlers>): () => void;
+  setEnabled(enabled: boolean): void;
+}
+
+export interface CocosSchedulingPort {
+  repeat(
+    intervalSeconds: number,
+    callback: () => Promise<void>,
+  ): () => void;
+}
+
+export type CocosPhysicsEvent =
+  | Readonly<{
+    readonly kind: 'coverage-contact';
+    readonly holeId: string;
+    readonly plateId: string;
+    /** Stable engine-contact identity for balanced enter/exit reference counting. */
+    readonly contactId: string;
+    readonly contact: boolean;
+  }>
+  | Readonly<{
+    readonly kind: 'plate-state';
+    readonly plateId: string;
+    readonly transform: Readonly<Transform2>;
+    readonly dynamic: boolean;
+  }>;
+
+export interface CocosPlateMotionSample {
+  readonly plateId: string;
+  readonly transform: Readonly<Transform2>;
+  readonly dynamic: boolean;
+}
+
+export interface CocosPhysicsPort {
+  bind(listener: (event: CocosPhysicsEvent) => Promise<void>): () => void;
+  synchronize(snapshot: Readonly<DomainSnapshot>): Promise<void>;
+  samplePlateMotions(): readonly Readonly<CocosPlateMotionSample>[];
+}
+
+export interface TransferAnimationRequest {
+  readonly transfer: Readonly<Extract<BeginTapResult, { readonly kind: 'accepted' }>>;
+  readonly snapshot: Readonly<DomainSnapshot>;
+  readonly timing: Readonly<SourceMotionTiming['transfer']>;
+}
+
+export interface RejectionAnimationRequest {
+  readonly holeId: string;
+  readonly reason: TapRejectionReason;
+  readonly blockingPlateIds: readonly string[];
+  readonly timing: Readonly<SourceMotionTiming['coveredRejection']>;
+}
+
+export interface ReplacementAnimationRequest {
+  readonly action: Readonly<Extract<PendingLifecycleAction, { readonly kind: 'replacement' }>>;
+  readonly snapshot: Readonly<DomainSnapshot>;
+  readonly timing: Readonly<SourceMotionTiming['fullBox']>;
+}
+
+export interface DrainAnimationRequest {
+  readonly action: Readonly<Extract<PendingLifecycleAction, { readonly kind: 'drain' }>>;
+  readonly snapshot: Readonly<DomainSnapshot>;
+  readonly timing: Readonly<SourceMotionTiming['transfer']>;
+}
+
+export interface CocosPresentationPort {
+  mount(
+    level: Readonly<PreparedRuntimeLevel>,
+    snapshot: Readonly<DomainSnapshot>,
+  ): Promise<void>;
+  synchronize(
+    snapshot: Readonly<DomainSnapshot>,
+    reason: PresentationSyncReason,
+  ): Promise<void>;
+  animateTransferLift(request: Readonly<TransferAnimationRequest>): Promise<boolean>;
+  animateTransferFlight(request: Readonly<TransferAnimationRequest>): Promise<boolean>;
+  animateRejection(request: Readonly<RejectionAnimationRequest>): Promise<void>;
+  animateReplacementShake(request: Readonly<ReplacementAnimationRequest>): Promise<boolean>;
+  animateReplacementTransition(request: Readonly<ReplacementAnimationRequest>): Promise<boolean>;
+  animateDrainLift(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
+  animateDrainFlight(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
+  unmount(): Promise<void>;
+}
+
+export interface CocosAudioPort {
+  startBackground(cueId: 'audio.background'): Promise<void>;
+  playCue(cueId: Exclude<BaseAudioCueId, 'audio.background'>): Promise<void>;
+  stopAll(): Promise<void>;
+}
+
+export interface CocosBaseRunPorts {
+  readonly input: CocosInputPort;
+  readonly scheduling: CocosSchedulingPort;
+  readonly physics: CocosPhysicsPort;
+  readonly presentation: CocosPresentationPort;
+  readonly audio: CocosAudioPort;
+}
+
+interface ActiveRun {
+  readonly session: Readonly<BaseRunSession>;
+  readonly resolve: (
+    result: Result<BaseDriverDecision, BaseDriverError>,
+  ) => void;
+  readonly pending: Set<Promise<void>>;
+  readonly disposers: Array<() => void>;
+  readonly coverageContacts: Map<string, CoverageContactState>;
+  lifecycleTail: Promise<void>;
+  cleanupPromise: Promise<void> | null;
+  finished: boolean;
+}
+
+interface CoverageContactState {
+  readonly holeId: string;
+  readonly plateId: string;
+  readonly contactIds: Set<string>;
+}
+
+/**
+ * Production orchestration around the typed Base session. This file has no
+ * `cc` import; engine-only implementations are injected behind the five ports.
+ */
+export class CocosBaseRunDriver implements BaseRunDriver {
+  #active: ActiveRun | null = null;
+
+  constructor(
+    private readonly ports: Readonly<CocosBaseRunPorts>,
+    private readonly timing: Readonly<SourceMotionTiming> = SOURCE_MOTION_TIMING,
+  ) {}
+
+  async execute(
+    session: Readonly<BaseRunSession>,
+  ): Promise<Result<BaseDriverDecision, BaseDriverError>> {
+    if (this.#active) {
+      return failure(driverError(
+        'base-adapter-single-run',
+        'Cocos Base adapter already owns an active run.',
+      ));
+    }
+    let resolve!: ActiveRun['resolve'];
+    const completion = new Promise<Result<BaseDriverDecision, BaseDriverError>>(
+      (callback) => { resolve = callback; },
+    );
+    const active: ActiveRun = {
+      session,
+      resolve,
+      pending: new Set(),
+      disposers: [],
+      coverageContacts: new Map(),
+      lifecycleTail: Promise.resolve(),
+      cleanupPromise: null,
+      finished: false,
+    };
+    this.#active = active;
+    try {
+      const initial = session.snapshot();
+      await this.ports.presentation.mount(session.level, initial);
+      await this.ports.physics.synchronize(initial);
+      await this.ports.audio.startBackground('audio.background');
+      active.disposers.push(this.ports.input.bind({
+        onTap: (holeId) => this.#runGuarded(active, () => this.#handleTap(active, holeId)),
+        onCancel: () => this.#finish(active, { kind: 'cancelled' }),
+      }));
+      active.disposers.push(this.ports.physics.bind(
+        (event) => this.#runGuarded(active, () => this.#handlePhysics(active, event)),
+      ));
+      active.disposers.push(this.ports.scheduling.repeat(
+        this.timing.maintenancePollSeconds,
+        () => this.#runGuarded(active, () => this.#runMaintenance(active)),
+      ));
+      this.ports.input.setEnabled(true);
+      this.#finishIfTerminal(active);
+    } catch (cause) {
+      this.#fail(active, 'base-adapter-initialize', cause);
+    }
+    return completion;
+  }
+
+  cleanup(session: Readonly<BaseRunSession>): Promise<void> {
+    const active = this.#active;
+    if (!active || active.session !== session) return Promise.resolve();
+    active.cleanupPromise ??= this.#teardown(active);
+    return active.cleanupPromise;
+  }
+
+  async #teardown(active: ActiveRun): Promise<void> {
+    active.finished = true;
+    active.coverageContacts.clear();
+    let firstFailure: unknown;
+    try {
+      this.ports.input.setEnabled(false);
+    } catch (cause) {
+      firstFailure = cause;
+    }
+    for (const dispose of [...active.disposers].reverse()) {
+      try {
+        dispose();
+      } catch (cause) {
+        firstFailure ??= cause;
+      }
+    }
+    active.disposers.length = 0;
+    await Promise.allSettled([...active.pending]);
+    try {
+      await this.ports.presentation.unmount();
+    } catch (cause) {
+      firstFailure ??= cause;
+    }
+    try {
+      await this.ports.audio.stopAll();
+    } catch (cause) {
+      firstFailure ??= cause;
+    }
+    if (this.#active === active) this.#active = null;
+    if (firstFailure !== undefined) throw firstFailure;
+  }
+
+  async #handleTap(active: ActiveRun, holeId: string): Promise<void> {
+    if (active.finished) return;
+    const snapshot = active.session.snapshot();
+    const transfer = active.session.beginTap(holeId);
+    if (transfer.kind === 'rejected') {
+      if (transfer.reason === 'covered-by-higher-layer') {
+        await this.ports.audio.playCue('audio.ban');
+        if (active.finished) return;
+      }
+      await this.ports.presentation.animateRejection({
+        holeId: transfer.holeId,
+        reason: transfer.reason,
+        blockingPlateIds: transfer.blockingPlateIds ?? Object.freeze([]),
+        timing: this.timing.coveredRejection,
+      });
+      return;
+    }
+
+    await this.ports.audio.playCue('audio.treasure-click');
+    if (active.finished) return;
+    const request: Readonly<TransferAnimationRequest> = {
+      transfer,
+      snapshot,
+      timing: this.timing.transfer,
+    };
+    const lifted = await this.ports.presentation.animateTransferLift(request);
+    if (active.finished) return;
+    let succeeded = false;
+    if (lifted) {
+      await this.ports.audio.playCue('audio.fly-back');
+      if (active.finished) return;
+      succeeded = await this.ports.presentation.animateTransferFlight(request);
+    }
+    if (active.finished) return;
+    const settlement = active.session.settleTransfer(transfer.transactionId, succeeded);
+    await this.#synchronize(
+      active,
+      settlement.kind === 'committed' ? 'transfer-committed' : 'transfer-rolled-back',
+    );
+    if (settlement.kind === 'committed') await this.#pumpLifecycle(active);
+    this.#finishIfTerminal(active);
+  }
+
+  async #pumpLifecycle(active: ActiveRun): Promise<void> {
+    active.lifecycleTail = active.lifecycleTail.then(async () => {
+      while (!active.finished) {
+        const action = active.session.pendingLifecycleActions()[0];
+        if (!action) return;
+        if (action.kind === 'replacement') {
+          const request: Readonly<ReplacementAnimationRequest> = {
+            action,
+            snapshot: active.session.snapshot(),
+            timing: this.timing.fullBox,
+          };
+          const shaken = await this.ports.presentation.animateReplacementShake(request);
+          if (active.finished) return;
+          let succeeded = false;
+          if (shaken) {
+            await this.ports.audio.playCue('audio.booster-collect');
+            if (active.finished) return;
+            succeeded = await this.ports.presentation.animateReplacementTransition(request);
+          }
+          if (active.finished) return;
+          const settlement = active.session.settleReplacement(action.transactionId, succeeded);
+          await this.#synchronize(active, 'replacement-settled');
+          if (settlement.kind !== 'settled') {
+            throw new AdapterFault(
+              'base-adapter-replacement',
+              `Replacement ${action.transactionId} did not settle.`,
+            );
+          }
+        } else {
+          const request: Readonly<DrainAnimationRequest> = {
+            action,
+            snapshot: active.session.snapshot(),
+            timing: this.timing.transfer,
+          };
+          const lifted = await this.ports.presentation.animateDrainLift(request);
+          if (active.finished) return;
+          let succeeded = false;
+          if (lifted) {
+            await this.ports.audio.playCue('audio.fly-back');
+            if (active.finished) return;
+            succeeded = await this.ports.presentation.animateDrainFlight(request);
+          }
+          if (active.finished) return;
+          const settlement = active.session.settleDrain(action.transactionId, succeeded);
+          await this.#synchronize(active, 'drain-settled');
+          if (settlement.kind !== 'settled') {
+            throw new AdapterFault(
+              'base-adapter-drain',
+              `Drain ${action.transactionId} did not settle.`,
+            );
+          }
+        }
+      }
+    });
+    await active.lifecycleTail;
+  }
+
+  async #handlePhysics(active: ActiveRun, event: CocosPhysicsEvent): Promise<void> {
+    if (active.finished) return;
+    if (event.kind === 'coverage-contact') {
+      const result = this.#applyCoverageContact(active, event);
+      if (result.kind === 'updated') await this.#synchronize(active, 'coverage-contact');
+      return;
+    }
+    const transformUpdated = active.session.updatePlateTransform(
+      event.plateId,
+      event.transform,
+    );
+    const motionUpdated = active.session.updatePlateMotion(
+      event.plateId,
+      event.transform.y,
+      event.dynamic,
+    );
+    if (transformUpdated || motionUpdated) await this.#synchronize(active, 'plate-state');
+    this.#finishIfTerminal(active);
+  }
+
+  #applyCoverageContact(
+    active: ActiveRun,
+    event: Extract<CocosPhysicsEvent, { readonly kind: 'coverage-contact' }>,
+  ): ReturnType<BaseRunSession['updateCoverageContact']> {
+    if (event.contactId.length === 0) return ignoredCoverage(event);
+    const pairKey = JSON.stringify([event.holeId, event.plateId]);
+    if (event.contact) {
+      let state = active.coverageContacts.get(pairKey);
+      if (!state) {
+        state = {
+          holeId: event.holeId,
+          plateId: event.plateId,
+          contactIds: new Set(),
+        };
+        active.coverageContacts.set(pairKey, state);
+      }
+      if (state.contactIds.has(event.contactId)) return ignoredCoverage(event);
+      const isFirstContact = state.contactIds.size === 0;
+      state.contactIds.add(event.contactId);
+      if (!isFirstContact) return ignoredCoverage(event);
+      return active.session.updateCoverageContact(event.holeId, event.plateId, true);
+    }
+
+    const state = active.coverageContacts.get(pairKey);
+    if (!state || !state.contactIds.delete(event.contactId)) return ignoredCoverage(event);
+    if (state.contactIds.size > 0) return ignoredCoverage(event);
+    active.coverageContacts.delete(pairKey);
+    return active.session.updateCoverageContact(event.holeId, event.plateId, false);
+  }
+
+  async #runMaintenance(active: ActiveRun): Promise<void> {
+    if (active.finished) return;
+    let changed = false;
+    for (const sample of this.ports.physics.samplePlateMotions()) {
+      const transformUpdated = active.session.updatePlateTransform(
+        sample.plateId,
+        sample.transform,
+      );
+      const motionUpdated = active.session.updatePlateMotion(
+        sample.plateId,
+        sample.transform.y,
+        sample.dynamic,
+      );
+      const settlement = active.session.settlePlateMaintenance(
+        sample.plateId,
+        sample.transform.y,
+      );
+      changed ||= transformUpdated || motionUpdated || settlement === 'removed';
+    }
+    if (changed) await this.#synchronize(active, 'maintenance');
+    this.#finishIfTerminal(active);
+  }
+
+  async #synchronize(
+    active: ActiveRun,
+    reason: PresentationSyncReason,
+  ): Promise<void> {
+    const snapshot = active.session.snapshot();
+    await this.ports.physics.synchronize(snapshot);
+    if (active.finished) return;
+    await this.ports.presentation.synchronize(snapshot, reason);
+  }
+
+  #runGuarded(active: ActiveRun, operation: () => Promise<void>): Promise<void> {
+    if (active.finished) return Promise.resolve();
+    const pending = (async () => {
+      try {
+        await operation();
+      } catch (cause) {
+        const fault = cause instanceof AdapterFault ? cause : undefined;
+        this.#fail(active, fault?.invariant ?? 'base-adapter-runtime', cause);
+      }
+    })();
+    active.pending.add(pending);
+    void pending.finally(() => active.pending.delete(pending));
+    return pending;
+  }
+
+  #finishIfTerminal(active: ActiveRun): void {
+    const terminal = active.session.snapshot().terminal;
+    if (terminal === 'passed' || terminal === 'failed') {
+      this.#finish(active, { kind: 'settled' });
+    }
+  }
+
+  #finish(active: ActiveRun, decision: BaseDriverDecision): void {
+    if (active.finished) return;
+    try {
+      this.ports.input.setEnabled(false);
+    } catch (cause) {
+      this.#fail(active, 'base-adapter-input-disable', cause);
+      return;
+    }
+    active.finished = true;
+    active.resolve(success(Object.freeze(decision)));
+  }
+
+  #fail(active: ActiveRun, invariant: string, cause: unknown): void {
+    if (active.finished) return;
+    active.finished = true;
+    try {
+      this.ports.input.setEnabled(false);
+    } catch {
+      // The original adapter fault remains the stable failure reason.
+    }
+    active.resolve(failure(driverError(
+      invariant,
+      cause instanceof Error ? cause.message : String(cause),
+      cause,
+    )));
+  }
+}
+
+class AdapterFault extends Error {
+  constructor(
+    readonly invariant: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+function driverError(
+  invariant: string,
+  message: string,
+  cause?: unknown,
+): Readonly<BaseDriverError> {
+  return Object.freeze({
+    code: 'driver-error',
+    invariant,
+    message,
+    ...(cause === undefined ? {} : { cause }),
+  });
+}
+
+function success<T>(value: T): Result<T, never> {
+  return { ok: true, value };
+}
+
+function failure<E>(error: E): Result<never, E> {
+  return { ok: false, error };
+}
+
+function ignoredCoverage(
+  event: Extract<CocosPhysicsEvent, { readonly kind: 'coverage-contact' }>,
+): ReturnType<BaseRunSession['updateCoverageContact']> {
+  return Object.freeze({
+    kind: 'ignored',
+    holeId: event.holeId,
+    plateId: event.plateId,
+    contact: event.contact,
+  });
+}
+
+function deepFreeze<T>(value: T): Readonly<T> {
+  if (value !== null && typeof value === 'object') {
+    Object.freeze(value);
+    for (const child of Object.values(value as Record<string, unknown>)) {
+      deepFreeze(child);
+    }
+  }
+  return value;
+}

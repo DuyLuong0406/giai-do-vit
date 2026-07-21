@@ -5,22 +5,38 @@
 Gate 1 is developer approved against the frozen Stage 1 commit
 `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`, and Stage 2 is open within its
 approved Base Layer and QC-preflight scope. The `S2-BL-00` Base domain
-checkpoint has a final independent **PASS** after corrective re-review. This is
-a headless enabling/domain result only: it does not approve a production
-catalog activation, Cocos presentation/resources, BaseLayerLab, Browser
-Preview, player-visible QC, standalone web artifact, duration evidence or
-Gate 2.
+checkpoint retains its final independent **PASS** after corrective re-review.
+The later resource/adapter checkpoint has clean executable headless evidence:
+exact project resource bytes are bound to a separate QC-resource-preflight
+activation, and the Cocos-facing run driver is verified through injected fake
+engine ports. This document does not promote the current adapter corrective
+work to an independent review **PASS**; that re-review remains external.
+This does not approve Cocos Editor imports, reconstructed prefabs/animation,
+scene output, BaseLayerLab, Browser Preview, player-visible QC, standalone web,
+duration evidence or Gate 2.
 
 Current Stage 2 machine validation proves:
 
-- the complete Stage 1 plus Stage 2 Base suite passes **40/40**;
+- the complete Stage 1 plus Stage 2 Base suite passes **54/54**;
 - the focused solver/replay matrix passes **3/3**, solves all 30 level/seed
   cases, and reports `maximumExpanded=93`, `maximumBeam=1`;
 - the candidate catalog and eight source layouts load from exact project-owned
-  bytes, while production construction fails closed without a separate
-  activation manifest;
+  bytes; production construction requires the separate schema-v2 activation,
+  exact QC fingerprints and all 29 declared copied resource byte arrays;
+- all 22 Base PNG/SpriteFrame natives, five Base audio files, the serialized
+  15-prefab/one-animation source pack and bundle config match QC SHA-256;
+- every one of the 15 catalog media IDs has a non-empty artifact closure;
+  missing, tampered, conflicting, false-visual-claim and extra files fail
+  closed;
 - deterministic full-board construction, explicit transfer/replacement/drain
   lifecycles, live coverage, plate settlement and factual terminals are tested;
+- the Cocos-facing input/presentation/scheduling/physics/audio seams pass full
+  run, source timing-value and phase/cue-order assertions, stable-contact
+  reference counting, rollback, cancellation, lifecycle-error and concurrent
+  cleanup scenarios without importing `cc` into the headless orchestration;
+- the thin engine input wrapper is source-checked for explicit injected nodes
+  and `Node.EventType.TOUCH_END`; its balanced on/off behavior runs through a
+  pure seam, not through a live Cocos runtime;
 - replay identity, checksum and destination tampering fail closed;
 - the checksum binds full transforms, dynamic/local-y state, contacts and
   pending lifecycle work; all seven late callback categories are terminally
@@ -57,9 +73,10 @@ The frozen Stage 1 evidence retained below also proves:
   deterministic constructions, factual pass/failure, typed no-output errors
   and independence from parked Neutral WIP.
 
-Together these checks prove the headless domain checkpoint and its fail-closed
-activation boundary. They do not prove actual Cocos resources, presentation,
-game feel, measured duration, Browser Preview behavior or visual fidelity.
+Together these checks prove the headless domain and resource/adapter enabling
+checkpoints. They do not prove Creator-generated import metadata, reconstructed
+Cocos prefabs/animation, scene presentation, game feel, measured duration,
+Browser Preview behavior or visual fidelity.
 
 ## Frozen Stage 1 acceptance index
 
@@ -100,11 +117,39 @@ not promoted into resource, visual, Lab or Gate 2 acceptance.
 | Terminal integrity | Full-transform/dynamic/contact/lifecycle checksum binding and seven inert late-callback categories with unchanged terminal checksum. | **PASS (headless)** |
 | Cocos/Lab/visible output | Presentation, resource imports, physics/scheduling/audio adapters, Lab, Preview, Chrome captures, player-visible QC and web output are absent. | **NOT OPENED BY THIS CHECKPOINT** |
 
-## Independent corrective audit closure
+The table above is the point-in-time `S2-BL-00` record. Current incremental
+evidence is recorded separately so history is not rewritten.
+
+## Stage 2 resource/adapter checkpoint acceptance
+
+| Area | Current evidence | Disposition |
+| --- | --- | --- |
+| Project resource bytes | 22 Base PNGs, five audio files, exact serialized pack and bundle config copied under `assets/app/gameplay/resources/source`; 29/29 SHA-256 match QC authority. | **PASS (byte closure)** |
+| Serialized identities | Copied pack/config contain every QC-listed Base SpriteFrame/texture UUID, all 15 Base prefab UUIDs and the one Base animation UUID. | **PASS (source closure)** |
+| Resource activation | Schema-v2 activation binds catalog digest, exact QC manifest/report fingerprints, 15 catalog IDs and 29 unique actual byte arrays; negative matrix fails closed. | **PASS (resource preflight only)** |
+| Cocos-facing orchestration | Injected ports drive only the public Base session; tests prove explicit transfer/replacement/drain phase order and cue counts, first-enter/last-exit contact forwarding, same/lower-layer ignore semantics, and the one-second poll. | **PASS (headless seams; live engine unverified)** |
+| Input binding | `CocosTouchEndInputPort` imports `cc` only in the isolated engine file and binds explicitly injected nodes with `Node.EventType.TOUCH_END`; a pure core proves exact handler/disposer balance. | **PASS (source scan + pure seam; scene wiring unverified)** |
+| Lifecycle/cleanup | A delayed animation plus two concurrent callers proves one shared teardown promise, one disposer/unmount/stop sequence, and inert retired callbacks; pass, rollback, cancellation and replacement failure remain covered. | **PASS (headless seams)** |
+| Cocos Editor/visible output | No Creator launch, `/health`, asset refresh/import meta, prefab/animation reconstruction, scene/Lab mutation, Preview, Chrome capture or player-visible review occurred. | **NOT OPENED / REQUIRED LATER** |
+| Gate status | Activation states `visualReviewStatus=not-yet-reviewed` and `gate2Status=not-approved`; QC machine state remains resource preflight only. | **NO VISUAL PASS / GATE 2 NOT APPROVED** |
+
+## Current adapter corrective evidence (independent re-review pending)
+
+| Finding | Executable corrective evidence |
+| --- | --- |
+| Transfer/replacement/drain cues could run before their source midpoint. | Separate presentation phase calls place fly after lift/rotate and before flight/settle, and booster after shake and before departure/replacement. Trace assertions prove order and exact counts, including drains and absence of Base win/lose cues. |
+| Multiple engine contacts could clear coverage on the first exit. | Stable `contactId` sets forward only first enter and last exit per hole/plate pair; A/B, duplicate, unknown-exit and same/lower/higher cases are executable. |
+| Concurrent cleanup calls could repeat teardown or permit late effects. | Both callers receive one cleanup promise; delayed animation, retired input/physics/schedule callbacks, disposers, unmount and audio stop are asserted. |
+| No concrete Cocos `TOUCH_END` adapter existed. | The engine-only wrapper binds explicit node references with `Node.EventType.TOUCH_END`; the headless core proves exact on/off identity and idempotent disposal. |
+
+These rows are Base-worker evidence only. They do not replace independent QC
+or reviewer disposition and do not open Gate 2.
+
+## Earlier independent corrective audit closure
 
 | Finding | Closure verified by independent re-review |
 | --- | --- |
-| Candidate catalog was executable despite `runtimeApproved=false` and null media paths. | Production creation now requires separate `RuntimeCatalogActivation`; tests use the named verification fixture; no actual activation exists. |
+| Candidate catalog was executable despite `runtimeApproved=false` and null media paths. | Production creation requires separate `RuntimeCatalogActivation`; the later schema-v2 artifact accepts only the exact QC-preflight/catalog/resource-byte closure and explicitly denies visual/Gate 2 status. |
 | Cancellation could settle before driver cleanup, and cleanup failure could be hidden. | Execution flows through exactly-once cleanup before returning; cleanup failure overrides cancellation as `runtime-error/base-driver-cleanup` and aborts the domain. |
 | Replacement/drain were synchronous with no pending accounting. | Both expose pending actions and active counters; terminal settlement waits for them. |
 | Last-screw plate deletion was immediate. | Plates remain active/blocking through release and fall, and are removed only when maintenance observes strict `localY < -900`. |
@@ -168,11 +213,12 @@ The box-completion and accepted-screw cues are Base-owned; win/lose are
 Gearbox Post-owned. Mutated source display identity, asset identity, audio UUID
 or Base cue set must fail closed.
 
-## Domain scenarios and remaining adapter evidence
+## Domain and headless-adapter scenarios; remaining engine evidence
 
-The domain-side oracles below are implemented in the Stage 2 headless suite.
-Cocos adapter projection, timing, physical integration, audio and
-player-visible evidence remain future work.
+The domain oracles and the explicitly named orchestration seams below are
+implemented in the Stage 2 headless suite. Live Cocos projection, elapsed
+animation timing, physical integration, audible playback and player-visible
+evidence remain future Integration/QC work.
 
 ### Public start boundary
 
@@ -203,10 +249,10 @@ player-visible evidence remain future work.
 - **Action:** reject, reserve, transfer, commit/rollback, complete/replace/drain,
   settle pass/failure and deliver late callbacks.
 - **Oracle:** no mutation on rejection; exclusive reservations; exactly-once
-  transaction effects; exact full-box shake/departure/replacement/activation
-  targets and Base cues; serialized queue consumption; progress on full box
-  only; one terminal after all work settles; late callbacks inert; no
-  Post-owned output fields.
+  transaction effects; source timing constants and headless phase/cue order
+  for full-box and drain requests; serialized queue consumption; progress on
+  full box only; one terminal after all work settles; late callbacks inert;
+  no Post-owned output fields. Pixel motion and elapsed cadence are not proved.
 
 ### Cancellation
 
@@ -260,7 +306,7 @@ privateTest=1 passed / 0 failed
 stage1BaseContractTest=11 passed / 0 failed
 ```
 
-## Stage 2 domain checkpoint verification
+## Earlier Stage 2 domain checkpoint verification (historical)
 
 Run from the game Git root:
 
@@ -284,17 +330,38 @@ transform/dynamic/local-y checksum binding, confirms all seven late callback
 categories preserve the terminal checksum, scans forbidden production sources
 and reports no remaining domain findings.
 
+## Current resource/adapter checkpoint verification
+
+Run from the game Git root:
+
+```powershell
+node tools/run-typescript.mjs --test test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts
+node --import tsx --test test/base-layer/stage2/runtime-config.test.ts
+node --import tsx --test test/base-layer/stage2/cocos-adapters.test.ts
+node tools/agent-workspace.mjs validate --full
+git diff --check
+```
+
+Expected current results:
+
+- full suite: `54` passed, `0` failed;
+- resource/activation file: `9` passed, `0` failed;
+- adapter orchestration/input/contact file: `10` passed, `0` failed;
+- solver matrix remains all 30 level/seed cases with
+  `maximumExpanded=93`, `maximumBeam=1`;
+- workspace validation passes apart from explicitly reported active-output
+  repin warnings, and `git diff --check` emits no error.
+
 ## Quality boundary and gate disposition
 
-This domain-only task has no Resource Report, Cocos Browser Preview, Google
-Chrome capture, comparison report or player-visible QC disposition. External
-Reference/QC evidence remains comparison-only and no machine-quality PASS is
-created here.
+QC has a Resource Report and `ready-for-implementation` machine preflight, and
+the Base resource bytes/activation/adapters pass headlessly. There is still no
+Cocos Browser Preview, Google Chrome capture, target-versus-actual comparison,
+player-visible QC disposition or machine-quality `PASS` for the output.
 
-The Base worker freezes and reports the independently verified **PASS** for the
-`S2-BL-00` domain checkpoint only. The worker does not commit, approve
-production activation, complete all of Stage 2 or approve Gate 2. Presentation,
-resource import/activation, Cocos scheduling/physics/audio, BaseLayerLab,
-player-visible QC, measured duration and standalone web output remain outside
-this checkpoint. The orchestrator retains stage control; the next unopened gate
-is Gate 2.
+The Base worker reports this coherent enabling checkpoint and stops before all
+Cocos Editor/scene/Preview mutation. It does not commit, complete Stage 2 or
+approve Gate 2. Creator imports, reconstructed prefabs/animation, concrete
+scene presentation, BaseLayerLab, player-visible QC, measured duration and
+standalone web output remain required. The orchestrator retains stage control;
+the next unopened gate is Gate 2.
