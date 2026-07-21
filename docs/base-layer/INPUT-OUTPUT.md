@@ -2,19 +2,22 @@
 
 ## Current authority
 
-Corrected Gate 0 is approved at commit
-`ccef8ae43a765806a73e9452bdc178aad60ad9df` and Stage 1 is active only for
-ordered contract refreeze. The current Base-owned boundary is implemented in
+Gate 1 is approved against Stage 1 commit
+`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`, and Stage 2 Base work is open.
+The frozen Base-owned contract boundary is implemented in
 [`assets/app/gameplay/contracts/level-catalog.ts`](../../assets/app/gameplay/contracts/level-catalog.ts)
-and verified by
-[`test/base-layer/stage1/level-catalog-contract.test.ts`](../../test/base-layer/stage1/level-catalog-contract.test.ts).
+and the current production-facing run boundary is
+[`assets/app/gameplay/GameBaseLayer.ts`](../../assets/app/gameplay/GameBaseLayer.ts).
+Both the Stage 1 regression tests and current Stage 2 tests verify this
+checkpoint.
 
 Workflow approval does not rewrite catalog facts: the artifact remains
 `2.0.0-gate0-candidate-source-aligned`,
 `status=candidate-awaiting-gate0-approval` and `runtimeApproved=false`.
-Gate 1, Stage 2, runtime gameplay and player-visible production are closed.
-The Base module does not import either parked Neutral contract; the Neutral
-owner must independently refreeze the shared authority from this Base receipt.
+Production still fails closed without a separate runtime activation that binds
+the catalog digest and project-owned resources. The named verification fixture
+does not approve that activation. No player-visible production claim follows
+from the headless domain checkpoint.
 
 ## Immutable `RunInput`
 
@@ -82,7 +85,9 @@ The frozen start facts contain:
   digests.
 
 The same input, catalog digest and contract version must reproduce every value.
-This is deterministic inventory evidence, not a solver or legal-play proof.
+Stage 2 solver/replay verification now proves legal play for all 30 declared
+level/seed cases through public lifecycle APIs. It remains headless evidence,
+not Cocos adapter, game-feel or visual proof.
 
 ## Typed errors
 
@@ -92,8 +97,8 @@ This is deterministic inventory evidence, not a solver or legal-play proof.
 | `level-not-found` | Reject an index with no exact explicit entry. |
 | `invalid-level-config` | Reject closed-shape or semantic failure with stable invariant/path information. |
 | `level-config-integrity` | Reject canonical catalog or source integrity drift. |
-| `cancelled` | Confirmed exit after idempotent cleanup; no normal output. |
-| `runtime-error` | Base-owned construction/output invariant failure after applicable cleanup; no normal output. |
+| `cancelled` | Confirmed exit after exactly-once cleanup; no normal output. |
+| `runtime-error` | Base-owned construction/output/cleanup invariant failure after applicable cleanup; no normal output. |
 
 A dismissed exit confirmation produces no terminal value and resumes the same
 immutable run. Confirmed exit is created by `createCancelledRunError` with
@@ -145,7 +150,7 @@ instruction.
 - the board, temporary tray and target queue are empty;
 - completed target boxes equal the configured triple count;
 - identity matches the frozen start; and
-- every transaction counter is zero.
+- every transaction counter is zero and all plate settlement is complete.
 
 ### Failure
 
@@ -153,6 +158,7 @@ instruction.
 - configured screws remain on the board;
 - no reservation, transfer, replacement, compatible drain or terminal
   transaction remains;
+- no plate-settlement work remains;
 - global/color/destination counters conserve inventory; and
 - no progression, reward or routing decision exists.
 
@@ -168,6 +174,5 @@ rejects every extra downstream-decision field.
 Gearbox Post interprets factual results and owns victory/failure presentation,
 first-clear `X2`, reward handoff and navigation. Retention owns unlock and
 persistence. Neither may rewrite a completed Base snapshot or use output as a
-later level definition. Neutral next owns refreezing one shared cross-layer
-input/output/error authority; this Base task does not edit or validate the
-parked Neutral WIP.
+later level definition. The shared Neutral boundary remains frozen; this
+checkpoint neither edits it nor claims Gearbox/retention integration.

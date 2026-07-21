@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "provenance": "inferred-compiled-build-static",
+  "authorityBoundary": "Compiled playable-build evidence; not original authoring source.",
+  "source": {
+    "packPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+    "packSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca",
+    "bundleConfigPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+    "bundleConfigSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5",
+    "packId": "0fbac74ab"
+  },
+  "layout": {
+    "sourceDisplayLevel": 6,
+    "prefabName": "Customs6",
+    "packAssetIndex": 64,
+    "assetUuid": "b7cVqeTypD85NHOVpHuUuv",
+    "rootChildOrder": [
+      "layer1",
+      "layer2",
+      "layer3",
+      "layer4"
+    ],
+    "layerCount": 4,
+    "layerNamesInRuntimeOrder": [
+      "layer1",
+      "layer2",
+      "layer3",
+      "layer4"
+    ],
+    "plateCount": 13,
+    "holeCount": 48,
+    "tripleCount": 16,
+    "plateInstances": [
+      {
+        "instanceName": "Plate_3H_1",
+        "fileId": "d0fBn06TNHVqhDzgF61qwt",
+        "prefabUuid": "b4Bp8tLORLTofQnG0nO+J8",
+        "parentLayerName": "layer1",
+        "parentLayerOrder": 0,
+        "childOrder": 0,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": -269.287,
+            "y": 0,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -269.287,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_3H_2",
+        "fileId": "93jYl/hmBOp4R4DC0L77Yg",
+        "prefabUuid": "e5mL2qnXlM+bH3Xu2sz89m",
+        "parentLayerName": "layer1",
+        "parentLayerOrder": 0,
+        "childOrder": 1,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": 206.03,
+            "y": 0,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            206.03,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_4H_1",
+        "fileId": "4dUNx432tCL4/liF+xnuPl",
+        "prefabUuid": "a54lE2EwVPxI6mvN7mta4N",
+        "parentLayerName": "layer1",
+        "parentLayerOrder": 0,
+        "childOrder": 2,
+        "holeCapacity": 4,
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": -305.764,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            0,
+            -305.764,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_5H_1",
+        "fileId": "82KHgSRLFICIASgehe1sZU",
+        "prefabUuid": "5aJgF++lNFHqN7+mISpMRi",
+        "parentLayerName": "layer1",
+        "parentLayerOrder": 0,
+        "childOrder": 3,
+        "holeCapacity": 5,
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 315.334,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            0,
+            315.334,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_5H_1 copy",
+        "fileId": "f2AtH1ry1LM57tj5nZh+p9",
+        "prefabUuid": "5aJgF++lNFHqN7+mISpMRi",
+        "parentLayerName": "layer2",
+        "parentLayerOrder": 1,
+        "childOrder": 0,
+        "holeCapacity": 5,
+        "transform": {
+          "position": {
+            "x": 191.268,
+            "y": 10.339,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            191.268,
+            10.339,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_3H_2 copy",
+        "fileId": "b4entClWVGIJ5tiHHPVlic",
+        "prefabUuid": "e5mL2qnXlM+bH3Xu2sz89m",
+        "parentLayerName": "layer2",
+        "parentLayerOrder": 1,
+        "childOrder": 1,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": -210.824,
+            "y": 0,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -210.824,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_4H_1 copy",
+        "fileId": "769qM0UM1Jaq8bz7uV5Exw",
+        "prefabUuid": "a54lE2EwVPxI6mvN7mta4N",
+        "parentLayerName": "layer2",
+        "parentLayerOrder": 1,
+        "childOrder": 2,
+        "holeCapacity": 4,
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": -305.764,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            0,
+            -305.764,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_4H_1 copy",
+        "fileId": "80BS0t1ndD/6b8sCZRaprl",
+        "prefabUuid": "a54lE2EwVPxI6mvN7mta4N",
+        "parentLayerName": "layer3",
+        "parentLayerOrder": 2,
+        "childOrder": 0,
+        "holeCapacity": 4,
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 14.74,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            0,
+            14.74,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_3H_2 copy",
+        "fileId": "f44JZewuFJyY6ndYi+6PG+",
+        "prefabUuid": "e5mL2qnXlM+bH3Xu2sz89m",
+        "parentLayerName": "layer3",
+        "parentLayerOrder": 2,
+        "childOrder": 1,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": -16.255,
+            "y": 330.842,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -16.255,
+            330.842,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_3H_1 copy",
+        "fileId": "d7r1hZJedDD66iDmiHk3ZU",
+        "prefabUuid": "b4Bp8tLORLTofQnG0nO+J8",
+        "parentLayerName": "layer3",
+        "parentLayerOrder": 2,
+        "childOrder": 2,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": 87.403,
+            "y": -237.793,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            87.403,
+            -237.793,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_3H_1 copy",
+        "fileId": "38/kY/o1BNGLit5fZHF+7I",
+        "prefabUuid": "b4Bp8tLORLTofQnG0nO+J8",
+        "parentLayerName": "layer4",
+        "parentLayerOrder": 3,
+        "childOrder": 0,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": -150.39,
+            "y": -237.793,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -150.39,
+            -237.793,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_3H_2 copy",
+        "fileId": "59NNgeCtRLmI83VLVw5N+J",
+        "prefabUuid": "e5mL2qnXlM+bH3Xu2sz89m",
+        "parentLayerName": "layer4",
+        "parentLayerOrder": 3,
+        "childOrder": 1,
+        "holeCapacity": 3,
+        "transform": {
+          "position": {
+            "x": 179.275,
+            "y": 15.508,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            179.275,
+            15.508,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceName": "Plate_5H_1 copy",
+        "fileId": "d4adOF2jZElr73pkGtdN8y",
+        "prefabUuid": "5aJgF++lNFHqN7+mISpMRi",
+        "parentLayerName": "layer4",
+        "parentLayerOrder": 3,
+        "childOrder": 2,
+        "holeCapacity": 5,
+        "transform": {
+          "position": {
+            "x": -194.514,
+            "y": 10.339,
+            "z": 0
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "rotationZDegrees": 0,
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "raw": [
+            -194.514,
+            10.339,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "tutorialRoots": [],
+    "rootComponentTypes": [
+      "14bedIjE/VCo75Swb6wOuTV"
+    ]
+  }
+}

@@ -14,8 +14,8 @@
       "path": "assets/app/gameplay/GameBaseLayer.ts",
       "purpose": "Current BaseLayer production boundary skeleton to replace without changing cross-layer ownership.",
       "required": true,
-      "sha256": "b919ca5630a724603e91c10e8a9c0a336c0a7979da7d86d1066522261703892f",
-      "tokenEstimate": 166
+      "sha256": "4cf6920d7d85a9570cf23efb01a6ea709ac07388fcdd87e3dc6cb116f8b7e695",
+      "tokenEstimate": 1627
     },
     {
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
@@ -137,5 +137,5 @@
       "tokenEstimate": 5411
     }
   ],
-  "generatedAt": "2026-07-21T15:02:21.426Z"
+  "generatedAt": "2026-07-21T16:06:40.945Z"
 }

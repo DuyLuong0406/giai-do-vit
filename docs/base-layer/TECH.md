@@ -2,19 +2,21 @@
 
 ## Stage boundary
 
-Corrected Gate 0 is approved at commit
-`ccef8ae43a765806a73e9452bdc178aad60ad9df`. Stage 1 is active only for the
-ordered contract refreeze; Gate 1, Stage 2, runtime gameplay and player-visible
-production remain closed. The catalog artifact remains
-`candidate-awaiting-gate0-approval` with `runtimeApproved=false`.
+Gate 1 is approved against the frozen Stage 1 commit
+`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`, and Stage 2 is open only within
+the approved Base Layer and QC-preflight scope. The `S2-BL-00` headless domain
+checkpoint is implemented and independently re-reviewed. The catalog remains
+`candidate-awaiting-gate0-approval` with `runtimeApproved=false`; no Cocos
+presentation, resource activation, Lab, Browser Preview, QC or web-build claim
+is made by this checkpoint.
 
 ## Contract component boundary
 
 ```text
-BaseLayer.run(input)
+GameBaseLayer.run(input)
   -> validate exact two-field request
-  -> LevelCatalogRepository.resolveExact(levelIndex)
-      -> keep workflow approval separate from candidate/runtime facts
+  -> RuntimeLevelRepository.prepareForProduction(levelIndex)
+      -> require a separate RuntimeCatalogActivation
       -> verify catalog canonical digest
       -> verify source-layout bytes/hash/identity/counts
       -> copy every source layer, plate, transform and hole
@@ -22,27 +24,30 @@ BaseLayer.run(input)
       -> freeze immutable full-board snapshot
   -> WholeBoardColorBuilder(snapshot, injected seed)
   -> ScrewPuzzleDomain
-  -> Cocos input/presentation/physics/audio adapters
+  -> injected BaseRunDriver session
+  -> exactly-once driver cleanup
   -> factual terminal output or typed error
 ```
 
-The current Base-owned contract is
+The frozen Base-owned catalog contract is
 [`assets/app/gameplay/contracts/level-catalog.ts`](../../assets/app/gameplay/contracts/level-catalog.ts).
-It imports only the game-kit `Result` type, does not consume the parked Neutral
-files, and freezes the Base handoff that Neutral will independently refreeze
-next. Runtime dependencies remain constructor-injected in the composition
-root. Base cannot query FeatureRegistry, storage, progression, wallet, Gearbox
-or platform services during a run.
+The current Stage 2 implementation adds
+[`runtime-config.ts`](../../assets/app/gameplay/config/runtime-config.ts),
+[`GameBaseLayer.ts`](../../assets/app/gameplay/GameBaseLayer.ts), the portable
+SHA-256 implementation and the geometry, domain, solver and replay modules
+under `assets/app/gameplay`. Runtime dependencies remain constructor-injected
+in the composition root. Base cannot query FeatureRegistry, storage,
+progression, wallet, Gearbox or platform services during a run.
 
 ## Exact repository behavior
 
-The future repository accepts only an exact safe integer index. It returns one
+The runtime repository accepts only an exact safe integer index. It returns one
 detached immutable definition or a typed `level-not-found`,
 `invalid-level-config` or `level-config-integrity` error. It cannot use the
 source repeat formula, return a default, generate geometry, inspect a screenshot
 or scene, or read earlier output.
 
-Before any node/listener creation it verifies:
+Before any driver session is opened it verifies:
 
 - catalog ID, version, status, activation approval and canonical digest;
 - entry index, ID, revision and candidate provenance;
@@ -53,17 +58,23 @@ Before any node/listener creation it verifies:
 - source asset/audio IDs and approved project runtime mappings;
 - whole-board triple divisibility and deterministic construction invariants.
 
-The current authoring candidate intentionally keeps media runtime paths null.
-Activation must fail until an approved Stage 2 import creates project-owned
-resources and a new approved runtime catalog.
+The current candidate intentionally keeps media runtime paths null. Production
+construction therefore also requires a separate `RuntimeCatalogActivation`
+that binds the canonical catalog digest, an approval identity and exactly 15
+Base resource IDs to unique `db://assets/app/gameplay/` paths and lowercase
+SHA-256 values. No such activation exists yet. Headless tests use the explicit
+`createVerificationFixture` path and do not turn the candidate into an approved
+production catalog.
 
 ## Authoring evidence versus shipping resources
 
-Normalized geometry under `docs/reference/base-layer/source-layouts` is
-content-addressed authoring evidence. A later approved build step must verify
-those hashes and emit complete Base-owned definitions under the Cocos project.
-Shipping code cannot read `docs`, `.agent-work`, `inputs`, screenshots, OCR or
-an adjacent framework checkout.
+Normalized geometry under `docs/reference/base-layer/source-layouts` remains
+content-addressed authoring evidence. Stage 2 now includes exact project-owned
+copies under `assets/app/gameplay/config`, and the runtime repository verifies
+their bytes, hashes, identities and counts before parsing. Shipping code reads
+only those injected project-owned bytes; it cannot read `docs`, `.agent-work`,
+`inputs`, screenshots, OCR or an adjacent framework checkout. Packaged bytes
+alone do not constitute Cocos import/resource or visual approval.
 
 External quality checkpoint IDs remain in quality-owned mappings and never
 enter the emitted runtime definition.
@@ -100,15 +111,31 @@ never reads clock randomness directly.
 
 Coverage rejection, destination reservation, source removal, transfer,
 commit/rollback, box completion, replacement, temporary drain, plate
-maintenance and terminal settlement are explicit transactions. Late
-tween/physics/audio callbacks validate lifecycle and run identity before
-mutation. Cleanup owns input listeners, schedules, tweens, transient nodes,
-bodies and audio handles and is idempotent.
+maintenance and terminal settlement are explicit transactions. Replacement
+and drain use pending actions plus active counters. Plates move through
+`secured -> released -> falling -> removed`; removal requires maintenance to
+observe strict `localY < -900`. Live coverage is recomputed from full current
+transforms with inclusive world-space SAT and only strictly higher layers can
+cover a screw.
+
+Every transfer, replacement, drain, coverage-contact, plate-transform,
+plate-motion and plate-maintenance callback validates the active lifecycle.
+Those seven callback categories are inert after pass, failure or cancellation,
+and the terminal checksum binds transforms, dynamic/local-y state, contacts and
+pending lifecycle work.
+
+`GameBaseLayer` admits one active run. It validates and prepares the exact
+catalog snapshot before opening one injected driver session. Execution always
+flows through exactly-once driver cleanup before a normal output or typed
+cancellation is returned; a cleanup failure overrides cancellation as
+`runtime-error/base-driver-cleanup`, and the domain is aborted. Adapter-owned
+listeners, schedules, tweens, transient nodes, bodies and audio handles remain
+future Cocos responsibilities.
 
 Per-frame/contact traffic stays inside Base. EventHub is not used to complete a
 critical gameplay command.
 
-## Cocos 3.8.8 adapters
+## Future Cocos 3.8.8 adapters
 
 - Input adapter translates pointer/touch taps into domain commands and owns no
   rules.
@@ -120,21 +147,33 @@ critical gameplay command.
   injected service; the win/lose result cues remain outside Base.
 - Lab adapter invokes the same repository and production Base API.
 
-## Required evidence before runtime activation
+## Evidence at this domain checkpoint
+
+Passed headlessly:
+
+- exact packaged catalog/source bytes, canonical digest, hashes, identities,
+  counts and 10-index lookup;
+- all 30 level/seed preparations and legal solver/replay proofs;
+- coverage, transfer, rollback, replacement, drain, plate, terminal,
+  cancellation and cleanup ordering;
+- replay identity/checksum/destination tamper rejection;
+- production fail-closed behavior without activation, portable SHA-256 parity
+  including lone-surrogate replacement, and forbidden production-source scan;
+- unchanged Stage 1 regression suite and independent corrective re-review.
+
+Still required before production activation or Gate 2:
 
 - AJV and semantic validation of the packaged runtime catalog;
-- exact index/error and recursive immutability tests;
-- deterministic construction tests for all ten entries and declared seeds;
-- approved legal replay or solver proof for every entry/seed;
-- coverage, reservation, rollback, replacement, drain, pass/failure and cancel
-  transaction tests;
 - Base independence/module-boundary tests;
+- actual project-owned Cocos resource imports and an approved activation
+  manifest;
+- production presentation, input, physics, scheduling and audio adapters;
 - BaseLayerLab scenarios using production APIs;
 - task-specific Resource Report and Cocos Browser Preview/Chrome evidence for
   every visible slice;
 - measured duration evidence under the approved five-player/three-seed
   protocol.
 
-Until the ordered Stage 1 owner chain, Gate 1 approval and later runtime
-resource/QC gates pass, the JSON remains authoring evidence and must not be
-loaded by production gameplay.
+The candidate package is therefore verified domain input, not activated
+production content. Gate 2 remains unopened until the remaining adapter,
+resource, Lab, player-visible QC and integration evidence is complete.

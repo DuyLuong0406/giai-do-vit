@@ -2,10 +2,29 @@
 
 ## Status
 
-This document specifies the future BaseLayerLab. The Stage 1 refreeze provides
-headless contract/determinism tests only; no Lab, Cocos scene or playable slice
-is implemented. The future Lab must call the same production `BaseLayer.run`
-and exact catalog repository used by the game.
+This document still specifies a future BaseLayerLab. Stage 2 now provides the
+production-facing `GameBaseLayer`, runtime repository, domain, solver and replay
+APIs and verifies them headlessly. `extensions/base-layer-lab`, a Cocos scene
+and a playable slice are not implemented, and no Lab, visual or QC PASS is
+claimed. The future Lab must call the same `GameBaseLayer.run` and exact runtime
+repository used by production composition.
+
+## Available domain checkpoint API
+
+The implemented domain surface available to a later adapter includes:
+
+- immutable `snapshot()` state and deterministic state checksum;
+- `beginTap()` followed by explicit `settleTransfer()`;
+- `pendingLifecycleActions()`, `settleReplacement()` and `settleDrain()`;
+- `updateCoverageContact()` and `updatePlateTransform()` for current coverage;
+- `updatePlateMotion()` and `settlePlateMaintenance()` for the
+  `secured -> released -> falling -> removed` lifecycle;
+- `tapAndSettleLifecycle()` and `legalTapIds()` for solver/replay verification.
+
+These are production domain APIs, not Lab-only shortcuts. A later Cocos/Lab
+adapter owns scheduling and projection only. In particular, it must schedule
+the one-second plate-maintenance cadence; the domain owns the callback
+semantics and strict `localY < -900` removal rule, not a wall clock.
 
 ## Editable request
 
@@ -43,7 +62,7 @@ External quality checkpoint IDs may be shown in a separate comparison panel
 loaded from QC-owned metadata. They must be labelled external and cannot be
 passed into the repository or `run()`.
 
-## Controls
+## Future controls
 
 - **Validate**: run schema/digest/hash/count/reference checks without creating
   a board.
@@ -58,18 +77,24 @@ passed into the repository or `run()`.
 - **Copy evidence**: detach input, identities, output/error and trace JSON.
 - **Save/replay scenario**: namespaced LabProfiles only, never production data.
 
-## Live state
+## Future live state
 
 Show lifecycle, total random draw count (`tripleCount + holeCount`), shuffle
 swap count (`holeCount`), terminal `index=0`/`swapIndex=0` no-op,
 board/layer/plate/hole identities, assigned colors, per-color occurrence
 counters, derived target queue, active box
 colors/slots/reservations, five temporary slots, replacement/drain queues,
-coverage contacts, active transfers, progress counts, plate body state and
-terminal guard. Scene nodes are projections and cannot be edited to force a
-domain result.
+coverage contacts, full plate transforms, dynamic/local-y state, active
+transfers, pending replacement/drain actions, active replacement/drain
+counters, progress counts, plate lifecycle and terminal guard. The checksum
+must bind those facts. Scene nodes are projections and cannot be edited to
+force a domain result.
 
 ## Required scenarios
+
+All scenarios in this table remain Lab obligations. Corresponding headless
+domain tests are useful evidence but do not complete the Cocos Lab or its
+player-visible checks.
 
 | Scenario ID | Purpose | Acceptance |
 | --- | --- | --- |
@@ -86,7 +111,7 @@ domain result.
 
 ## Evidence output
 
-Every later scenario stores exact input, catalog file hash/canonical digest,
+Every future Lab scenario stores exact input, catalog file hash/canonical digest,
 source-layout hash, runtime version, immutable snapshot digest, PRNG trace,
 action trace, factual output or typed error and cleanup trace. Player-visible
 work also records the actual Cocos Browser Preview URL, Google Chrome metadata,
@@ -98,7 +123,7 @@ must exclude development time scale and satisfy the qualified-player protocol.
 
 ## Independence and cleanup
 
-The Lab composes Base domain/config/adapters and neutral primitives only. Stop,
+The future Lab composes Base domain/config/adapters and neutral primitives only. Stop,
 cancel and error dispose owned listeners, schedules, tweens, transient nodes,
 bodies and audio handles idempotently while preserving a detached inspection
 record. It has no save, progression, reward, result presentation or navigation

@@ -4,9 +4,15 @@
 
 These mechanics are the corrected-Gate-0-approved design baseline encoded by
 [`config/level-catalog.proposed.json`](config/level-catalog.proposed.json).
-The artifact remains a candidate and is not runtime approved or implemented.
-Source behavior is retained; seed injection and exact config lookup are
-explicit project normalizations.
+Gate 1 is approved and Stage 2 is open. The `S2-BL-00` checkpoint now
+implements the deterministic repository/domain/solver/replay boundary, while
+the authoring artifact remains `runtimeApproved=false`. Production execution
+requires a separate approved runtime-activation manifest; the authoring
+candidate is executable only through an explicitly named verification fixture.
+No Cocos presentation, motion, audio, Lab or player-visible QC PASS follows
+from this headless domain checkpoint. Source behavior is retained; seed
+injection, exact config lookup and reserve-before-source-removal are explicit
+project normalizations.
 
 ## Mechanic catalog
 
@@ -58,20 +64,29 @@ random stream or independently generated box color is allowed.
 For one exposed screw, Base performs this semantic transaction:
 
 1. verify lifecycle, screw presence and higher-layer coverage;
-2. find the first matching active box with a free unreserved slot, otherwise
-   the first free temporary slot;
-3. reserve that slot exclusively;
+2. require one free, unreserved temporary-tray slot before scanning matching
+   boxes; when the tray has no such slot, reject even a screw that matches an
+   active box (the compiled player-tap gate);
+3. choose the first matching active box with capacity, otherwise the already
+   identified first free temporary slot, then reserve it exclusively;
 4. remove the screw from its hole and begin the configured transfer;
 5. commit once, or restore both screw and reservation on transfer failure;
-6. if a box reaches three, settle its feedback, departure, progress update and
-   replacement;
-7. scan the temporary tray and move the first screw compatible with an active
-   box, repeating only through the source-defined queue behavior;
-8. settle coverage and plate lifecycle; then evaluate pass or failure.
+6. if a box reaches three, publish one explicit replacement action and keep
+   `activeReplacementCount` nonzero until its adapter callback settles;
+7. after replacement, publish at most one compatible tray-drain action in
+   box/slot scan order and keep `activeDrainCount` nonzero until callback
+   settlement, then repeat only through the source-defined queue behavior;
+8. apply live higher-layer contacts or recompute inclusive world-polygon
+   coverage after authoritative plate transforms; and
+9. settle released/falling plates through the strict maintenance boundary,
+   then evaluate pass or failure only after every transfer, replacement, drain,
+   reservation and plate-settlement counter is zero.
 
 A covered tap stops after the rejection feedback. A second action cannot claim
-an occupied reservation. Terminal evaluation waits for active transfers and
-reservations to reach zero.
+an occupied reservation. Replacement and drain are not synchronous domain
+side effects: presentation/physics adapters acknowledge them through typed,
+run-scoped callbacks. Every lifecycle callback is inert after pass, failure or
+cancellation.
 
 ## Destination lifecycle
 
@@ -117,9 +132,29 @@ formal tolerance by themselves.
 ## Plate lifecycle
 
 Layers within offset three of the current top remain visible. Layers within
-offset one become dynamic. Maintenance runs every second and removes a plate
-below local Y `-900`. Scene nodes project this state but do not own it. Porting
-must preserve behavior, not copy obsolete engine APIs.
+offset one become dynamic. A plate with no remaining screws transitions
+`secured -> released -> falling -> removed`; released/falling plates remain
+active, can still block coverage and prevent terminal output. The adapter owns
+the one-second maintenance schedule. Its callback retains a plate at exactly
+local Y `-900` and removes it only when local Y is strictly less than `-900`.
+Transform/contact updates are separate authoritative callbacks, so a
+maintenance poll alone does not invent a collision exit. Scene nodes project
+this state but do not own it. Porting must preserve behavior, not copy obsolete
+engine APIs.
+
+## Deterministic state and terminal guards
+
+The domain checksum binds terminal state, plate lifecycle, dynamic flag,
+maintenance local Y, full authoritative plate transform (`x`, `y`, rotation,
+`scaleX`, `scaleY`), hole lifecycle, live coverage, boxes, tray, queues,
+per-color matches and every pending transaction identity. Each solver action
+records the checksum before and after all explicit lifecycle callbacks settle.
+Injected solver timing is diagnostic only and is intentionally excluded.
+
+Transfer, replacement, drain, coverage-contact, plate-transform, plate-motion
+and plate-maintenance callbacks all check the running terminal guard before
+mutation. Independent corrective re-review proved all seven callback
+categories leave an already cancelled, passed or failed checksum unchanged.
 
 ## Ownership boundary
 

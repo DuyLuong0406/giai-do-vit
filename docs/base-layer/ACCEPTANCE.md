@@ -2,13 +2,35 @@
 
 ## Disposition
 
-The corrected Gate 0 design baseline is developer approved at commit
-`ccef8ae43a765806a73e9452bdc178aad60ad9df`. This Base-owned Stage 1 contract
-refreeze is **FIX_READY for independent review**. It is not a Gate 1 approval,
-runtime catalog, gameplay implementation, playable slice, measured balance
-result or visual acceptance; Gate 1, Stage 2 and runtime remain closed.
+Gate 1 is developer approved against the frozen Stage 1 commit
+`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`, and Stage 2 is open within its
+approved Base Layer and QC-preflight scope. The `S2-BL-00` Base domain
+checkpoint has a final independent **PASS** after corrective re-review. This is
+a headless enabling/domain result only: it does not approve a production
+catalog activation, Cocos presentation/resources, BaseLayerLab, Browser
+Preview, player-visible QC, standalone web artifact, duration evidence or
+Gate 2.
 
-Machine validation currently proves:
+Current Stage 2 machine validation proves:
+
+- the complete Stage 1 plus Stage 2 Base suite passes **40/40**;
+- the focused solver/replay matrix passes **3/3**, solves all 30 level/seed
+  cases, and reports `maximumExpanded=93`, `maximumBeam=1`;
+- the candidate catalog and eight source layouts load from exact project-owned
+  bytes, while production construction fails closed without a separate
+  activation manifest;
+- deterministic full-board construction, explicit transfer/replacement/drain
+  lifecycles, live coverage, plate settlement and factual terminals are tested;
+- replay identity, checksum and destination tampering fail closed;
+- the checksum binds full transforms, dynamic/local-y state, contacts and
+  pending lifecycle work; all seven late callback categories are terminally
+  inert;
+- portable SHA-256 matches the pinned lone-surrogate replacement digest
+  `83d544ccc223c057d2bf80d3f2a32982c32c3c0db8e2674820da5064783fb097`;
+- the forbidden production-source scan is clean, workspace validation passes
+  and `git diff --check` exits zero.
+
+The frozen Stage 1 evidence retained below also proves:
 
 - strict AJV draft 2020-12 PASS plus rejection of unknown top-level, level and
   nested fields;
@@ -35,11 +57,15 @@ Machine validation currently proves:
   deterministic constructions, factual pass/failure, typed no-output errors
   and independence from parked Neutral WIP.
 
-These checks validate design data and deterministic inventory only. They do not
-prove legal tap-order solvability, production resources, Cocos behavior, game
-feel or duration.
+Together these checks prove the headless domain checkpoint and its fail-closed
+activation boundary. They do not prove actual Cocos resources, presentation,
+game feel, measured duration, Browser Preview behavior or visual fidelity.
 
-## Acceptance index
+## Frozen Stage 1 acceptance index
+
+The statuses in this table are point-in-time Stage 1 baseline evidence. Current
+Stage 2 domain disposition is recorded separately below; historical rows are
+not promoted into resource, visual, Lab or Gate 2 acceptance.
 
 | ID | Stage 1 Base refreeze condition | Machine/document evidence | Status |
 | --- | --- | --- | --- |
@@ -60,6 +86,32 @@ feel or duration.
 | `BL-CON-008` | Confirm exit as typed cancellation after idempotent cleanup with no output. | focused cancellation/error-output parity test. | **CONTRACT PASS / RUNTIME DEFERRED** |
 | `BL-CON-009` | Fail closed for all typed input/config/integrity/runtime errors; duration cannot terminate. | six error-code paths, exact output validator and time-limit assertions. | **CONTRACT PASS / RUNTIME DEFERRED** |
 | `BL-CON-010` | Remain independent of concrete Gearbox, retention, storage, reward and platform services. | import/stale-symbol scan and [TECH.md](TECH.md). | **MODULE BOUNDARY PASS / RUNTIME DEFERRED** |
+
+## Stage 2 domain checkpoint acceptance
+
+| Area | Current evidence | Disposition |
+| --- | --- | --- |
+| Runtime package | Exact candidate catalog and eight source-layout byte copies; digest/hash/count/reference validation; exact lookup and 30 preparations. | **PASS (headless)** |
+| Activation boundary | Production constructor requires a separate digest/resource-bound activation; none exists. Verification fixture is explicit and test-only. | **PASS (fail closed) / ACTIVATION DEFERRED** |
+| Run orchestration | One active run, validation before one driver session, exactly-once cleanup before output/cancellation, cleanup error precedence and aborted-domain handling. | **PASS (headless)** |
+| Puzzle transactions | Tray-capacity gate, reservation-before-removal, explicit transfer/replacement/drain work, factual pass/failure and cancellation. | **PASS (headless)** |
+| Geometry and plates | Inclusive world-space SAT from live full transforms; strictly higher-layer coverage; `secured -> released -> falling -> removed` with strict `localY < -900`. | **PASS (headless)** |
+| Solver and replay | All 30 level/seed cases solved with public lifecycle APIs; replay identity/checksum/destination tampering rejected. | **PASS (headless)** |
+| Terminal integrity | Full-transform/dynamic/contact/lifecycle checksum binding and seven inert late-callback categories with unchanged terminal checksum. | **PASS (headless)** |
+| Cocos/Lab/visible output | Presentation, resource imports, physics/scheduling/audio adapters, Lab, Preview, Chrome captures, player-visible QC and web output are absent. | **NOT OPENED BY THIS CHECKPOINT** |
+
+## Independent corrective audit closure
+
+| Finding | Closure verified by independent re-review |
+| --- | --- |
+| Candidate catalog was executable despite `runtimeApproved=false` and null media paths. | Production creation now requires separate `RuntimeCatalogActivation`; tests use the named verification fixture; no actual activation exists. |
+| Cancellation could settle before driver cleanup, and cleanup failure could be hidden. | Execution flows through exactly-once cleanup before returning; cleanup failure overrides cancellation as `runtime-error/base-driver-cleanup` and aborts the domain. |
+| Replacement/drain were synchronous with no pending accounting. | Both expose pending actions and active counters; terminal settlement waits for them. |
+| Last-screw plate deletion was immediate. | Plates remain active/blocking through release and fall, and are removed only when maintenance observes strict `localY < -900`. |
+| Coverage was static. | Live contacts and full transforms drive inclusive world-space SAT with strictly higher-layer coverage only. |
+| Portable SHA-256 mishandled a lone UTF-16 surrogate. | UTF-8 encoding emits U+FFFD replacement bytes and matches the pinned digest. |
+| Late physics/lifecycle callbacks could mutate terminal states. | Transfer, replacement, drain, coverage-contact, plate-transform, plate-motion and plate-maintenance callbacks are terminally inert. |
+| Snapshot/checksum omitted x, rotation and scale. | Snapshot and checksum now bind x/y, rotation, scale, dynamic/local-y, contacts and pending lifecycle facts. |
 
 ## Machine acceptance checks
 
@@ -116,7 +168,11 @@ The box-completion and accepted-screw cues are Base-owned; win/lose are
 Gearbox Post-owned. Mutated source display identity, asset identity, audio UUID
 or Base cue set must fail closed.
 
-## Future runtime scenarios
+## Domain scenarios and remaining adapter evidence
+
+The domain-side oracles below are implemented in the Stage 2 headless suite.
+Cocos adapter projection, timing, physical integration, audio and
+player-visible evidence remain future work.
 
 ### Public start boundary
 
@@ -167,7 +223,10 @@ or Base cue set must fail closed.
 - **Oracle:** no concrete Gearbox, retention, storage, reward or platform
   lookup; focused behavior remains unchanged.
 
-## Current verification
+## Historical Stage 1 verification
+
+These commands and results are retained as the frozen Stage 1 record; they are
+not the current Stage 2 checkpoint command set.
 
 Run from the game Git root:
 
@@ -179,7 +238,7 @@ node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
 node tools\agent-workspace.mjs validate --project . --json
 ```
 
-Current catalog result:
+Historical Stage 1 catalog result:
 
 ```text
 valid=true
@@ -201,15 +260,41 @@ privateTest=1 passed / 0 failed
 stage1BaseContractTest=11 passed / 0 failed
 ```
 
+## Stage 2 domain checkpoint verification
+
+Run from the game Git root:
+
+```powershell
+node tools/run-typescript.mjs --test test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts
+node tools/run-typescript.mjs --test test/base-layer/stage2/solver-replay.test.ts
+node tools/agent-workspace.mjs validate --full
+git diff --check
+```
+
+Expected results:
+
+- full suite: `40` passed, `0` failed;
+- matrix-only file: `3` passed, `0` failed, with
+  `{ solved: 30, maximumExpanded: 93, maximumBeam: 1 }`;
+- full agent-workspace validation: `PASS`;
+- diff check: exit code `0` with no output.
+
+The independent final corrective re-review additionally probes complete
+transform/dynamic/local-y checksum binding, confirms all seven late callback
+categories preserve the terminal checksum, scans forbidden production sources
+and reports no remaining domain findings.
+
 ## Quality boundary and gate disposition
 
-External Reference/QC evidence remains comparison-only and production resource
-preflight remains blocked. No player-visible task or machine quality PASS is
+This domain-only task has no Resource Report, Cocos Browser Preview, Google
+Chrome capture, comparison report or player-visible QC disposition. External
+Reference/QC evidence remains comparison-only and no machine-quality PASS is
 created here.
 
-The Base worker returns **FIX_READY**, does not complete lifecycle, stage or
-commit, and does not approve Gate 1. Before Base lifecycle completion, the
-orchestrator must route the coherent-deliverable project-learning checkpoint to
-the stable project agent. Neutral contract refreeze is the next Stage 1 owner;
-the next unopened gate remains Gate 1 after the full ordered chain and
-independent coherence review.
+The Base worker freezes and reports the independently verified **PASS** for the
+`S2-BL-00` domain checkpoint only. The worker does not commit, approve
+production activation, complete all of Stage 2 or approve Gate 2. Presentation,
+resource import/activation, Cocos scheduling/physics/audio, BaseLayerLab,
+player-visible QC, measured duration and standalone web output remain outside
+this checkpoint. The orchestrator retains stage control; the next unopened gate
+is Gate 2.

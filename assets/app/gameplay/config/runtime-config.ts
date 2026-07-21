@@ -1,0 +1,651 @@
+import type { Result } from '../../../game-kit/src/core/result.ts';
+import {
+  createBaseRunOutputValidationContext,
+  createLevelCatalogContract,
+  createSeededRunStartFacts,
+  createScrewPuzzleRunInput,
+  resolveLevelSnapshot,
+  type BaseRunError,
+  type BaseRunOutputValidationContext,
+  type LevelCatalogContract,
+  type PaletteId,
+  type ResolvedLevelSnapshot,
+  type SeededRunStartFacts,
+  type SourceLayoutId,
+  type ScrewPuzzleRunInput,
+} from '../contracts/level-catalog.ts';
+import { sha256Utf8 } from '../crypto/sha256.ts';
+import {
+  getPlateArchetypeByPrefabUuid,
+  holeContactsPlateCoverage,
+  type PlateArchetype,
+  type PlateArchetypeId,
+  type Point2,
+  type Transform2,
+} from '../domain/geometry.ts';
+
+export interface PackagedTextAsset {
+  readonly path: string;
+  readonly text: string;
+}
+
+export interface RuntimeConfigBundle {
+  readonly catalog: Readonly<PackagedTextAsset>;
+  readonly sourceLayouts: readonly Readonly<PackagedTextAsset>[];
+  readonly activation?: Readonly<RuntimeCatalogActivation>;
+}
+
+export interface RuntimeCatalogActivationResource {
+  readonly id: string;
+  readonly runtimePath: string;
+  readonly contentSha256: string;
+}
+
+export interface RuntimeCatalogActivation {
+  readonly schemaVersion: 1;
+  readonly status: 'approved';
+  readonly approvalId: string;
+  readonly catalogDigest: string;
+  readonly resources: readonly Readonly<RuntimeCatalogActivationResource>[];
+}
+
+export interface RuntimeActivationSummary {
+  readonly approvalId: string;
+  readonly catalogDigest: string;
+  readonly resourceCount: number;
+}
+
+export interface RuntimeHoleDefinition {
+  readonly id: string;
+  readonly holeIndex: number;
+  readonly plateId: string;
+  readonly layerIndex: number;
+  readonly localCenter: Readonly<Point2>;
+  readonly paletteId: PaletteId;
+  readonly blockingPlateIds: readonly string[];
+}
+
+export interface RuntimePlateDefinition {
+  readonly id: string;
+  readonly sourceFileId: string;
+  readonly archetypeId: PlateArchetypeId;
+  readonly layerIndex: number;
+  readonly childOrder: number;
+  readonly transform: Readonly<Transform2>;
+  readonly holeIds: readonly string[];
+}
+
+export interface RuntimeBoardDefinition {
+  readonly sourceLayoutId: SourceLayoutId;
+  readonly sourceLayoutDigest: string;
+  readonly rootOffsetX: number;
+  readonly layerCount: number;
+  readonly plates: readonly Readonly<RuntimePlateDefinition>[];
+  readonly holes: readonly Readonly<RuntimeHoleDefinition>[];
+}
+
+export interface PreparedRuntimeLevel {
+  readonly input: Readonly<ScrewPuzzleRunInput>;
+  readonly snapshot: Readonly<ResolvedLevelSnapshot>;
+  readonly startFacts: Readonly<SeededRunStartFacts>;
+  readonly outputContext: Readonly<BaseRunOutputValidationContext>;
+  readonly board: Readonly<RuntimeBoardDefinition>;
+}
+
+interface ParsedLayout {
+  readonly sourceLayoutId: SourceLayoutId;
+  readonly sourceLayoutDigest: string;
+  readonly layerCount: number;
+  readonly rootOffsetX: number;
+  readonly plates: readonly Readonly<ParsedPlate>[];
+}
+
+interface ParsedPlate {
+  readonly id: string;
+  readonly sourceFileId: string;
+  readonly archetype: Readonly<PlateArchetype>;
+  readonly layerIndex: number;
+  readonly childOrder: number;
+  readonly transform: Readonly<Transform2>;
+}
+
+export class RuntimeLevelRepository {
+  readonly catalog: Readonly<LevelCatalogContract>;
+  readonly runtimeActivation: Readonly<RuntimeActivationSummary> | null;
+  readonly #layouts: ReadonlyMap<SourceLayoutId, Readonly<ParsedLayout>>;
+
+  private constructor(
+    catalog: Readonly<LevelCatalogContract>,
+    layouts: ReadonlyMap<SourceLayoutId, Readonly<ParsedLayout>>,
+    runtimeActivation: Readonly<RuntimeActivationSummary> | null,
+  ) {
+    this.catalog = catalog;
+    this.#layouts = layouts;
+    this.runtimeActivation = runtimeActivation;
+  }
+
+  static create(
+    bundle: Readonly<RuntimeConfigBundle>,
+  ): Result<Readonly<RuntimeLevelRepository>, BaseRunError> {
+    return RuntimeLevelRepository.#create(bundle, true);
+  }
+
+  /** Explicit evidence-only path; GameBaseLayer refuses this repository. */
+  static createVerificationFixture(
+    bundle: Readonly<RuntimeConfigBundle>,
+  ): Result<Readonly<RuntimeLevelRepository>, BaseRunError> {
+    return RuntimeLevelRepository.#create(bundle, false);
+  }
+
+  static #create(
+    bundle: Readonly<RuntimeConfigBundle>,
+    requireRuntimeActivation: boolean,
+  ): Result<Readonly<RuntimeLevelRepository>, BaseRunError> {
+    const catalogJson = parseJson(bundle.catalog, 'catalog-json');
+    if (!catalogJson.ok) return catalogJson;
+    const contract = createLevelCatalogContract(catalogJson.value, sha256Utf8);
+    if (!contract.ok) return contract;
+    const activation = requireRuntimeActivation
+      ? validateRuntimeActivation(catalogJson.value, bundle.activation)
+      : success(null);
+    if (!activation.ok) return activation;
+
+    const expectedByLayout = new Map<SourceLayoutId, {
+      readonly digest: string;
+      readonly layers: number;
+      readonly plates: number;
+      readonly holes: number;
+    }>();
+    for (const entry of contract.value.entries) {
+      const prior = expectedByLayout.get(entry.sourceLayoutId);
+      const expected = {
+        digest: entry.sourceLayoutSha256,
+        layers: entry.expectedLayerCount,
+        plates: entry.expectedPlateCount,
+        holes: entry.expectedHoleCount,
+      };
+      if (prior && JSON.stringify(prior) !== JSON.stringify(expected)) {
+        return failure(runtimeError(
+          'source-layout-repeat-identity',
+          `Repeated ${entry.sourceLayoutId} entries disagree.`,
+        ));
+      }
+      expectedByLayout.set(entry.sourceLayoutId, expected);
+    }
+    if (bundle.sourceLayouts.length !== expectedByLayout.size) {
+      return failure(runtimeError(
+        'source-layout-bundle-count',
+        `Expected ${expectedByLayout.size} packaged source layouts.`,
+      ));
+    }
+
+    const layouts = new Map<SourceLayoutId, Readonly<ParsedLayout>>();
+    for (const asset of bundle.sourceLayouts) {
+      const parsedJson = parseJson(asset, 'source-layout-json');
+      if (!parsedJson.ok) return parsedJson;
+      const sourceLayoutId = readSourceLayoutId(parsedJson.value);
+      if (!sourceLayoutId.ok) return sourceLayoutId;
+      if (layouts.has(sourceLayoutId.value)) {
+        return failure(runtimeError(
+          'source-layout-duplicate',
+          `Packaged layout ${sourceLayoutId.value} appears more than once.`,
+          asset.path,
+        ));
+      }
+      const expected = expectedByLayout.get(sourceLayoutId.value);
+      if (!expected) {
+        return failure(runtimeError(
+          'source-layout-unconfigured',
+          `Packaged layout ${sourceLayoutId.value} is not catalog-owned.`,
+          asset.path,
+        ));
+      }
+      const actualDigest = sha256Utf8(asset.text);
+      if (actualDigest !== expected.digest) {
+        return failure(Object.freeze({
+          code: 'level-config-integrity' as const,
+          reference: asset.path,
+          message: `Packaged ${sourceLayoutId.value} bytes do not match the approved source-layout digest.`,
+          expectedDigest: expected.digest,
+          actualDigest,
+        }));
+      }
+      const parsed = parseLayout(parsedJson.value, expected, actualDigest);
+      if (!parsed.ok) return parsed;
+      layouts.set(sourceLayoutId.value, parsed.value);
+    }
+    for (const sourceLayoutId of expectedByLayout.keys()) {
+      if (!layouts.has(sourceLayoutId)) {
+        return failure(runtimeError(
+          'source-layout-missing',
+          `Packaged layout ${sourceLayoutId} is missing.`,
+        ));
+      }
+    }
+    return success(Object.freeze(new RuntimeLevelRepository(
+      contract.value,
+      layouts,
+      activation.value,
+    )));
+  }
+
+  prepareForProduction(
+    value: unknown,
+  ): Result<Readonly<PreparedRuntimeLevel>, BaseRunError> {
+    if (!this.runtimeActivation) {
+      return failure(invalidConfig(
+        'runtime-activation-missing',
+        'Production Base runs require a separately approved runtime catalog activation with every Base resource path.',
+        '/activation',
+      ));
+    }
+    return this.#prepare(value);
+  }
+
+  prepareForVerification(
+    value: unknown,
+  ): Result<Readonly<PreparedRuntimeLevel>, BaseRunError> {
+    return this.#prepare(value);
+  }
+
+  #prepare(value: unknown): Result<Readonly<PreparedRuntimeLevel>, BaseRunError> {
+    const input = createScrewPuzzleRunInput(value);
+    if (!input.ok) return input;
+    const snapshot = resolveLevelSnapshot(this.catalog, input.value);
+    if (!snapshot.ok) return snapshot;
+    const startFacts = createSeededRunStartFacts(
+      input.value,
+      snapshot.value,
+      sha256Utf8,
+    );
+    if (!startFacts.ok) return startFacts;
+    const context = createBaseRunOutputValidationContext(
+      input.value,
+      snapshot.value,
+      startFacts.value,
+    );
+    if (!context.ok) return context;
+    const parsedLayout = this.#layouts.get(snapshot.value.identity.sourceLayoutId);
+    if (!parsedLayout) {
+      return failure(runtimeError(
+        'source-layout-resolution',
+        `No packaged layout exists for ${snapshot.value.identity.sourceLayoutId}.`,
+      ));
+    }
+    const board = buildRuntimeBoard(parsedLayout, startFacts.value);
+    if (!board.ok) return board;
+    return success(Object.freeze({
+      input: input.value,
+      snapshot: snapshot.value,
+      startFacts: startFacts.value,
+      outputContext: context.value,
+      board: board.value,
+    }));
+  }
+}
+
+function validateRuntimeActivation(
+  catalogJson: unknown,
+  value: unknown,
+): Result<Readonly<RuntimeActivationSummary>, BaseRunError> {
+  if (value === undefined) {
+    return failure(invalidConfig(
+      'runtime-activation-missing',
+      'The authoring candidate is verification-only until a separate runtime activation is approved.',
+      '/activation',
+    ));
+  }
+  const keys = ['schemaVersion', 'status', 'approvalId', 'catalogDigest', 'resources'];
+  if (!isRecord(value)
+    || !hasExactOwnKeys(value, keys)
+    || value.schemaVersion !== 1
+    || value.status !== 'approved'
+    || typeof value.approvalId !== 'string'
+    || value.approvalId.trim().length === 0
+    || typeof value.catalogDigest !== 'string'
+    || !Array.isArray(value.resources)) {
+    return failure(invalidConfig(
+      'runtime-activation-shape',
+      'Runtime activation must be an exact approved manifest with an approval ID, catalog digest and resource mappings.',
+      '/activation',
+    ));
+  }
+  if (!isRecord(catalogJson)
+    || !isRecord(catalogJson.catalogDigest)
+    || value.catalogDigest !== catalogJson.catalogDigest.value) {
+    return failure(invalidConfig(
+      'runtime-activation-catalog-digest',
+      'Runtime activation must bind the exact verified authoring catalog digest.',
+      '/activation/catalogDigest',
+    ));
+  }
+  const requiredResourceIds = requiredBaseResourceIds(catalogJson);
+  if (!requiredResourceIds.ok) return requiredResourceIds;
+  if (value.resources.length !== requiredResourceIds.value.length) {
+    return failure(invalidConfig(
+      'runtime-activation-resource-count',
+      `Runtime activation must map exactly ${requiredResourceIds.value.length} Base resources.`,
+      '/activation/resources',
+    ));
+  }
+  const seen = new Set<string>();
+  for (let index = 0; index < value.resources.length; index += 1) {
+    const resource = value.resources[index];
+    if (!isRecord(resource)
+      || !hasExactOwnKeys(resource, ['id', 'runtimePath', 'contentSha256'])
+      || typeof resource.id !== 'string'
+      || typeof resource.runtimePath !== 'string'
+      || !resource.runtimePath.startsWith('db://assets/app/gameplay/')
+      || typeof resource.contentSha256 !== 'string'
+      || !/^[a-f0-9]{64}$/.test(resource.contentSha256)
+      || !requiredResourceIds.value.includes(resource.id)
+      || seen.has(resource.id)) {
+      return failure(invalidConfig(
+        'runtime-activation-resource',
+        'Every required Base resource must have one unique project-owned db:// runtime path and lowercase SHA-256.',
+        `/activation/resources/${index}`,
+      ));
+    }
+    seen.add(resource.id);
+  }
+  if (requiredResourceIds.value.some((id) => !seen.has(id))) {
+    return failure(invalidConfig(
+      'runtime-activation-resource-closure',
+      'Runtime activation is missing one or more catalog-referenced Base resources.',
+      '/activation/resources',
+    ));
+  }
+  return success(Object.freeze({
+    approvalId: value.approvalId,
+    catalogDigest: value.catalogDigest,
+    resourceCount: value.resources.length,
+  }));
+}
+
+function requiredBaseResourceIds(
+  catalogJson: unknown,
+): Result<readonly string[], BaseRunError> {
+  if (!isRecord(catalogJson) || !Array.isArray(catalogJson.levels)
+    || catalogJson.levels.length === 0) {
+    return failure(invalidConfig(
+      'runtime-activation-catalog-media',
+      'Verified catalog must expose level media before runtime activation.',
+      '/levels',
+    ));
+  }
+  const ids = new Set<string>();
+  for (const level of catalogJson.levels) {
+    if (!isRecord(level) || !isRecord(level.media)
+      || !Array.isArray(level.media.assetIds)
+      || !Array.isArray(level.media.audioCueIds)
+      || ![...level.media.assetIds, ...level.media.audioCueIds].every(
+        (id) => typeof id === 'string',
+      )) {
+      return failure(invalidConfig(
+        'runtime-activation-catalog-media',
+        'Every catalog entry must expose Base asset/audio IDs.',
+        '/levels',
+      ));
+    }
+    for (const id of [...level.media.assetIds, ...level.media.audioCueIds]) {
+      ids.add(id as string);
+    }
+  }
+  return success(Object.freeze([...ids].sort()));
+}
+
+function buildRuntimeBoard(
+  layout: Readonly<ParsedLayout>,
+  startFacts: Readonly<SeededRunStartFacts>,
+): Result<Readonly<RuntimeBoardDefinition>, BaseRunError> {
+  const assignmentByHole = new Map(
+    startFacts.assignments.map((assignment) => [assignment.holeIndex, assignment.paletteId]),
+  );
+  const plateRows: Array<{
+    readonly parsed: Readonly<ParsedPlate>;
+    readonly holeIds: string[];
+  }> = [];
+  const holeDrafts: Array<{
+    readonly id: string;
+    readonly holeIndex: number;
+    readonly plateId: string;
+    readonly layerIndex: number;
+    readonly localCenter: Readonly<Point2>;
+    readonly paletteId: PaletteId;
+    readonly owner: Readonly<ParsedPlate>;
+  }> = [];
+  let holeIndex = 0;
+  for (const parsed of layout.plates) {
+    const holeIds: string[] = [];
+    parsed.archetype.holeCenters.forEach((localCenter, localIndex) => {
+      const paletteId = assignmentByHole.get(holeIndex);
+      if (!paletteId) return;
+      const id = `${parsed.id}:hole-${localIndex}`;
+      holeIds.push(id);
+      holeDrafts.push({
+        id,
+        holeIndex,
+        plateId: parsed.id,
+        layerIndex: parsed.layerIndex,
+        localCenter,
+        paletteId,
+        owner: parsed,
+      });
+      holeIndex += 1;
+    });
+    plateRows.push({ parsed, holeIds });
+  }
+  if (holeIndex !== startFacts.totalScrewCount
+    || assignmentByHole.size !== startFacts.totalScrewCount) {
+    return failure(runtimeError(
+      'runtime-hole-assignment-accounting',
+      'Runtime hole traversal must consume every deterministic color assignment exactly once.',
+    ));
+  }
+
+  const holes = holeDrafts.map((hole) => {
+    const blockingPlateIds = layout.plates
+      .filter((plate) => plate.layerIndex > hole.layerIndex)
+      .filter((plate) => holeContactsPlateCoverage(
+        hole.localCenter,
+        hole.owner.transform,
+        plate.archetype,
+        plate.transform,
+      ))
+      .map((plate) => plate.id);
+    return Object.freeze({
+      id: hole.id,
+      holeIndex: hole.holeIndex,
+      plateId: hole.plateId,
+      layerIndex: hole.layerIndex,
+      localCenter: hole.localCenter,
+      paletteId: hole.paletteId,
+      blockingPlateIds: Object.freeze(blockingPlateIds),
+    });
+  });
+  const plates = plateRows.map(({ parsed, holeIds }) => Object.freeze({
+    id: parsed.id,
+    sourceFileId: parsed.sourceFileId,
+    archetypeId: parsed.archetype.id,
+    layerIndex: parsed.layerIndex,
+    childOrder: parsed.childOrder,
+    transform: parsed.transform,
+    holeIds: Object.freeze(holeIds),
+  }));
+  return success(Object.freeze({
+    sourceLayoutId: layout.sourceLayoutId,
+    sourceLayoutDigest: layout.sourceLayoutDigest,
+    rootOffsetX: layout.rootOffsetX,
+    layerCount: layout.layerCount,
+    plates: Object.freeze(plates),
+    holes: Object.freeze(holes),
+  }));
+}
+
+function parseLayout(
+  value: unknown,
+  expected: Readonly<{
+    digest: string;
+    layers: number;
+    plates: number;
+    holes: number;
+  }>,
+  digest: string,
+): Result<Readonly<ParsedLayout>, BaseRunError> {
+  if (!isRecord(value) || !isRecord(value.layout)) {
+    return failure(runtimeError('source-layout-shape', 'Source layout must contain a layout object.'));
+  }
+  const layout = value.layout;
+  if (typeof layout.prefabName !== 'string'
+    || !Array.isArray(layout.layerNamesInRuntimeOrder)
+    || !Array.isArray(layout.plateInstances)
+    || layout.layerCount !== expected.layers
+    || layout.plateCount !== expected.plates
+    || layout.holeCount !== expected.holes
+    || layout.layerNamesInRuntimeOrder.length !== expected.layers
+    || layout.plateInstances.length !== expected.plates) {
+    return failure(runtimeError(
+      'source-layout-counts',
+      'Source layout identity and layer/plate/hole counts must match the catalog.',
+    ));
+  }
+  const sourceLayoutId = layout.prefabName as SourceLayoutId;
+  const rootOffsetX = sourceLayoutId === 'Customs8' ? -26 : 0;
+  const parsedPlates: ParsedPlate[] = [];
+  const occupiedOrders = new Set<string>();
+  for (const candidate of layout.plateInstances) {
+    if (!isRecord(candidate)
+      || typeof candidate.instanceName !== 'string'
+      || typeof candidate.fileId !== 'string'
+      || typeof candidate.prefabUuid !== 'string'
+      || !Number.isInteger(candidate.parentLayerOrder)
+      || !Number.isInteger(candidate.childOrder)
+      || typeof candidate.parentLayerName !== 'string'
+      || !isRecord(candidate.transform)
+      || !isRecord(candidate.transform.position)
+      || !isRecord(candidate.transform.scale)) {
+      return failure(runtimeError('source-plate-shape', 'Every source plate must contain a serialized identity and transform.'));
+    }
+    const archetype = getPlateArchetypeByPrefabUuid(candidate.prefabUuid);
+    if (!archetype || candidate.holeCapacity !== archetype.holeCenters.length) {
+      return failure(runtimeError(
+        'source-plate-archetype',
+        `Unsupported or capacity-drifted plate ${candidate.instanceName}.`,
+      ));
+    }
+    const layerIndex = candidate.parentLayerOrder as number;
+    const childOrder = candidate.childOrder as number;
+    if (layerIndex < 0 || layerIndex >= expected.layers
+      || layout.layerNamesInRuntimeOrder[layerIndex] !== candidate.parentLayerName
+      || childOrder < 0) {
+      return failure(runtimeError('source-plate-order', 'Serialized plate layer/sibling order is invalid.'));
+    }
+    const orderKey = `${layerIndex}:${childOrder}`;
+    if (occupiedOrders.has(orderKey)) {
+      return failure(runtimeError('source-plate-order', `Duplicate serialized plate order ${orderKey}.`));
+    }
+    occupiedOrders.add(orderKey);
+    const position = candidate.transform.position;
+    const scale = candidate.transform.scale;
+    const rotationDegrees = candidate.transform.rotationZDegrees;
+    if (![position.x, position.y, scale.x, scale.y, rotationDegrees].every(isFiniteNumber)
+      || scale.x === 0 || scale.y === 0) {
+      return failure(runtimeError('source-plate-transform', 'Plate transforms must be finite and non-degenerate.'));
+    }
+    const id = `${sourceLayoutId}:layer-${layerIndex}:plate-${childOrder}:${candidate.fileId}`;
+    parsedPlates.push(Object.freeze({
+      id,
+      sourceFileId: candidate.fileId,
+      archetype,
+      layerIndex,
+      childOrder,
+      transform: Object.freeze({
+        x: position.x as number,
+        y: position.y as number,
+        rotationDegrees: rotationDegrees as number,
+        scaleX: scale.x as number,
+        scaleY: scale.y as number,
+      }),
+    }));
+  }
+  parsedPlates.sort((first, second) =>
+    first.layerIndex - second.layerIndex || first.childOrder - second.childOrder);
+  const holeCount = parsedPlates.reduce(
+    (sum, plate) => sum + plate.archetype.holeCenters.length,
+    0,
+  );
+  if (holeCount !== expected.holes) {
+    return failure(runtimeError('source-layout-hole-count', 'Plate archetypes do not reproduce the catalog hole count.'));
+  }
+  return success(Object.freeze({
+    sourceLayoutId,
+    sourceLayoutDigest: digest,
+    layerCount: expected.layers,
+    rootOffsetX,
+    plates: Object.freeze(parsedPlates),
+  }));
+}
+
+function readSourceLayoutId(value: unknown): Result<SourceLayoutId, BaseRunError> {
+  if (!isRecord(value) || !isRecord(value.layout)
+    || typeof value.layout.prefabName !== 'string'
+    || !/^Customs[1-8]$/.test(value.layout.prefabName)) {
+    return failure(runtimeError('source-layout-identity', 'Packaged layout must identify Customs1 through Customs8.'));
+  }
+  return success(value.layout.prefabName as SourceLayoutId);
+}
+
+function parseJson(
+  asset: Readonly<PackagedTextAsset>,
+  invariant: string,
+): Result<unknown, BaseRunError> {
+  try {
+    return success(JSON.parse(asset.text) as unknown);
+  } catch (cause) {
+    return failure(runtimeError(
+      invariant,
+      `Could not parse ${asset.path}: ${cause instanceof Error ? cause.message : String(cause)}`,
+      asset.path,
+    ));
+  }
+}
+
+function runtimeError(invariant: string, message: string, path?: string) {
+  return Object.freeze({
+    code: 'runtime-error' as const,
+    invariant,
+    message,
+    ...(path === undefined ? {} : { path }),
+  });
+}
+
+function invalidConfig(invariant: string, message: string, path?: string) {
+  return Object.freeze({
+    code: 'invalid-level-config' as const,
+    invariant,
+    message,
+    ...(path === undefined ? {} : { path }),
+  });
+}
+
+function success<T>(value: T): Result<T, never> {
+  return { ok: true, value };
+}
+
+function failure<E>(error: E): Result<never, E> {
+  return { ok: false, error };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function hasExactOwnKeys(value: object, expected: readonly string[]): boolean {
+  const keys = Reflect.ownKeys(value);
+  return keys.length === expected.length
+    && keys.every((key) => typeof key === 'string' && expected.includes(key));
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}

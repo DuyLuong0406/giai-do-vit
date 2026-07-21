@@ -13,16 +13,35 @@ immutable RunInput { levelIndex, randomSeed }
   -> factual terminal output only
 ```
 
-The candidate catalog is the only level-construction authority. Documentation
-and normalized source-layout JSON are authoring evidence; an approved build
-step must later copy complete validated definitions into project-owned runtime
-resources. Shipping code cannot read `docs`, `.agent-work`, `inputs`, target
-images or an external framework checkout.
+The candidate catalog remains the only level-construction authority. Stage 2
+packages its exact catalog bytes and eight exact source-layout files under
+`assets/app/gameplay/config`, where the Base-owned repository validates and
+loads them without reading `docs`, `.agent-work`, `inputs`, target images or an
+external framework checkout. The candidate still has `runtimeApproved=false`:
+it is usable only through an explicit verification fixture unless a separate
+production activation manifest is supplied and validated.
 
-Corrected Gate 0 approves this chain as Stage 1 design authority, not as a
-runtime resource. The current Base-owned TypeScript boundary is
+Gate 1 approved this chain as the Stage 2 Base authority, not as production
+resource approval. The frozen Base-owned TypeScript boundary is
 [`assets/app/gameplay/contracts/level-catalog.ts`](../../assets/app/gameplay/contracts/level-catalog.ts);
 it does not import the parked Neutral definitions.
+
+## Stage 2 runtime package and activation boundary
+
+- [`assets/app/gameplay/config/level-catalog.v2.json`](../../assets/app/gameplay/config/level-catalog.v2.json)
+  is an exact project-owned copy of the approved candidate bytes.
+- `assets/app/gameplay/config/source-layouts/level-01.json` through
+  `level-08.json` are the eight exact project-owned source-layout copies.
+- `RuntimeLevelRepository.create` is the production constructor. It requires a
+  separate `RuntimeCatalogActivation`; no production activation manifest
+  currently exists.
+- `RuntimeLevelRepository.createVerificationFixture` is deliberately named and
+  restricted to headless verification of the candidate. It is not production
+  acceptance.
+- An activation must bind the canonical catalog digest, approval identity and
+  exactly 15 Base resource IDs to unique project-owned
+  `db://assets/app/gameplay/` paths with lowercase SHA-256 values. Validation of
+  that shape does not prove Cocos imports, visual authenticity or QC approval.
 
 ## Read-only configuration model
 
@@ -62,15 +81,15 @@ An active run retains the identity it started with.
 
 | State | Contents | Not configuration |
 | --- | --- | --- |
-| Lifecycle | loading, interactive, exit-confirmation, settling, passed, failed, cancelled, errored | Terminal winner and cleanup state. |
+| Lifecycle | running, passed, failed or cancelled; plate lifecycle is separately `secured`, `released`, `falling` or `removed` | Terminal winner, cleanup state and physical-settlement readiness. |
 | Identity | input, catalog version/digest, level ID/revision, source-layout hash | Cannot be caller-enriched after start. |
 | Random stream | seed, state, `tripleCount + holeCount` draws, one triple choice per triple, `holeCount` shuffle swaps including terminal `0 <-> 0`, reverse assignments and derived target-color queue | No clock, storage or portal input; box colors use no second random source, and no construction randomness follows the terminal no-op. |
-| Board | layers, plate transforms/bodies, holes, coverage contacts, screw presence/color | Scene nodes are projections. |
+| Board | layers, full plate transforms (`x`, `y`, rotation and scale), dynamic/local-y state, holes, live coverage contacts and screw presence/color | Scene nodes are projections; coverage is recomputed from current transforms. |
 | Target boxes | first three derived queue colors in serialized order, slots, reservations, commits and remaining replacement queue | Occupancy is never authored level data. |
 | Temporary tray | five slot reservations/commits and drain scan cursor | Never persisted as catalog content. |
-| Transfers | source/destination, motion state, commit or rollback | Late callbacks must verify lifecycle and run identity. |
+| Transfers | source/destination, motion state, commit or rollback, pending replacement/drain actions and active replacement/drain counters | Late callbacks must verify lifecycle and run identity. |
 | Progress | total/remaining counts, completed boxes, bar/label projection | Updates from committed full boxes only. |
-| Terminal facts | pass/fail accounting after all transactions settle | No result UI, reward, progression or route. |
+| Terminal facts | pass/fail accounting and checksum after transfers, replacements, drains and plates settle | No result UI, reward, progression or route. |
 
 ## Core invariants
 
@@ -88,10 +107,15 @@ An active run retains the identity it started with.
 7. A box completes at exactly three committed screws; replacement and temporary
    drain settle deterministically, with initialization/replacement owned by
    serialized box order.
-8. Pass/failure/cancel settles at most once with zero outstanding transfer or
-   reservation work.
+8. Pass/failure/cancel settles at most once with zero outstanding transfer,
+   reservation, replacement, drain or plate-settlement work.
 9. Normal output contains facts only; it cannot contain geometry, rewards,
    progression, persistence or navigation instructions.
+10. A released plate remains active and blocking through `falling`; removal
+    occurs only after maintenance observes strict `localY < -900`.
+11. The state checksum binds full transforms, plate dynamic/local-y state,
+    live contacts and pending lifecycle work. After any terminal state, all
+    seven late callback categories are inert and the checksum is unchanged.
 
 ## Exclusions
 
