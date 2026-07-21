@@ -5,7 +5,7 @@
   "purpose": "Audited Base contract evidence for the project-owned Stage 1 framework-learning checkpoint.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 40000,
+  "maxTokens": 46000,
   "dependsOn": [
     "project-core",
     "stage1-base-to-neutral-config-driven-run"
@@ -15,8 +15,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
       "required": true,
-      "sha256": "0ecc7817afd78afacca9fcf25bdb89265329b1a62e897aec1b4781fd2f0d527e",
-      "tokenEstimate": 21299
+      "sha256": "51134a99efd8441c1f33f944319353b75225c91b389fe2e3b807651ae7d7716c",
+      "tokenEstimate": 24119
     },
     {
       "path": ".agent-work/requests/stage1-base-contract-framework-learning-20260720.json",
@@ -43,9 +43,9 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Owning explanation of the pinned framework error gap and local compatibility pattern.",
       "required": true,
-      "sha256": "0cbce2cde8bdeb74074e0fcc9dafdc5e817d2f3ca48d4fc9af393be060dfccaf",
-      "tokenEstimate": 1969
+      "sha256": "007e7141efc9a923795b6ea125d1e3a78fd3178cee34ccf953f87e3d3fb5d003",
+      "tokenEstimate": 2041
     }
   ],
-  "generatedAt": "2026-07-21T14:37:41.315Z"
+  "generatedAt": "2026-07-21T16:39:24.747Z"
 }

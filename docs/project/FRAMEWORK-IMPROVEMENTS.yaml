@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-21T21:19:24.2586031+07:00"
+  lastUpdatedAt: "2026-07-21T23:31:28.3613465+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -591,6 +591,34 @@ checkpoints:
       preflight first. This checkpoint creates no action or framework request,
       changes no workspace scope, activates no producer and authorizes no
       framework mutation. Gate 2 and later layers remain closed.
+  - id: stage2-base-domain-verified-learning-20260721
+    kind: task
+    stageOrGate: Stage 2 Base Layer domain checkpoint after independent corrective re-review
+    taskId: stage2-record-base-domain-learning
+    reviewedAt: "2026-07-21T23:31:28.3613465+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-007
+      - FW-CAP-005
+    rationale: >-
+      Acceptance `PRJ-FL-S2-DOMAIN-001` binds this non-final learning
+      checkpoint to verified commit
+      `177e61bf35e40da07f535d9f82149e7b1c21f730` (`feat: implement
+      Stage 2 base domain`). The commit preserves a fail-closed production
+      activation boundary, live asynchronous lifecycle/terminal accounting and
+      checksum-bound legal solver/replay evidence while the complete Stage 1
+      plus Stage 2 Base suite passes 40 of 40 and all 30 level/seed witnesses
+      replay. Acceptance `PRJ-FL-S2-CORRECTIVE-001` records all eight findings
+      and their independent corrective closures by extending the established
+      audit/revalidation practice `FW-PROC-003` and adding the distinct
+      technical practice `FW-PROC-007`; no duplicate root-cause entry is
+      created. Acceptance `PRJ-FL-S2-PREVIEW-GAP-001` records `FW-CAP-005` and
+      the existing game-local request
+      `.agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json`.
+      That request remains `proposed`: this checkpoint grants no framework
+      approval or mutation, production catalog activation, Cocos/Lab or
+      player-visible QC acceptance, Gate 2 approval or final handoff.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -916,7 +944,17 @@ entries:
       unchanged Base regressions pass 18 of 18 and 11 of 11. This is the same
       independent audit, explicit correction and downstream revalidation
       practice, now applied to test-discovery authority rather than a new root
-      cause.
+      cause. Stage 2 then reused this same practice after the first runnable
+      Base domain checkpoint. Independent corrective re-review closed eight
+      adversarial gaps before the checkpoint was committed: unapproved
+      candidate activation, cancellation-before-cleanup, synchronous
+      replacement/drain accounting, immediate last-screw plate deletion,
+      static coverage, lone-surrogate SHA-256 encoding, terminally mutable late
+      callbacks and incomplete transform checksums. Each closure has a named
+      regression, the full Base suite passes 40 of 40, all 30 level/seed cases
+      replay, and the Review Guide preserves the headless-only boundary. This
+      extends the existing corrective-audit root cause rather than creating a
+      second process entry.
     evidencePaths:
       - .agent-work/failures/stage1-neutral-run-output-removed-accounting.md
       - .agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json
@@ -957,7 +995,12 @@ entries:
       - .agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json
       - docs/retention/level-progression/ACCEPTANCE.md
       - test/retention/level-progression/stage1/session-progression-contract.test.ts
-    stageObserved: Stage 1 contract freeze, selector authority and session-progression correction
+      - docs/base-layer/ACCEPTANCE.md
+      - docs/base-layer/STAGE2-DOMAIN-REVIEW-GUIDE.md
+      - test/base-layer/stage2/runtime-config.test.ts
+      - test/base-layer/stage2/domain-transactions.test.ts
+      - test/base-layer/stage2/game-base-layer.test.ts
+    stageObserved: Stage 1 contract corrections through the Stage 2 Base domain corrective re-review
     impact: high
     recurrenceRisk: high
     recommendation: >-
@@ -1002,12 +1045,20 @@ entries:
       or deferred policy, preserve its exact path/hash in corrective evidence,
       remove it from the active discovery tree only through an accepted owner-
       routed correction, then rerun discovery under every supported TypeScript
-      path plus the exact affected upstream regressions.
+      path plus the exact affected upstream regressions. Apply the same
+      independent re-review after a runnable Base domain checkpoint:
+      adversarially probe production candidate activation, cleanup precedence,
+      asynchronous lifecycle accounting, physical-removal semantics, live
+      transformed coverage, portable hashing, terminal callback inertness and
+      checksum completeness. Bind every closure to a named regression and
+      preserve the explicit boundary between a headless domain PASS and later
+      Cocos/player-visible acceptance.
     affectedFrameworkAreas:
       - Stage-gate contract review
       - Corrective task and downstream revalidation workflow
       - Context-pack dependency and hydration guidance
       - Completion Review Guide evidence
+      - Stage 2 Base domain corrective re-review
     candidateFrameworkPaths:
       - .agents/skills/develop-game-in-stages/SKILL.md
       - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
@@ -1436,6 +1487,144 @@ entries:
       - tools/agent-workspace.mjs
       - .agents/skills/implement-base-layer/SKILL.md
       - .agents/skills/develop-game-in-stages/references/lab-standard.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-PROC-007
+    category: keep-good
+    title: Fail-closed activation and checksum-bound lifecycle replay hardened the Base domain before presentation
+    observation: >-
+      Verified commit `177e61bf35e40da07f535d9f82149e7b1c21f730`
+      reached an independent headless PASS only after eight concrete defects
+      were closed. First, a candidate catalog could execute despite
+      `runtimeApproved=false` and null media paths; production now requires a
+      separate exact digest/resource-bound `RuntimeCatalogActivation`, while
+      verification uses an explicitly named fixture and grants no activation.
+      Second, cancellation could settle before cleanup and hide a cleanup
+      failure; one driver session now cleans up exactly once before output or
+      cancellation, and cleanup failure wins as a typed runtime error. Third,
+      replacement and drain were synchronous and uncounted; both now expose
+      pending lifecycle actions and active counters that gate terminal
+      settlement. Fourth, the last screw deleted a plate immediately; plates
+      remain active and blocking through release/fall and are removed only at
+      strict `localY < -900`. Fifth, coverage was static; inclusive world-space
+      contact now follows live x/y/rotation/non-uniform-scale transforms and
+      strictly higher layers. Sixth, portable SHA-256 encoded a lone UTF-16
+      surrogate incorrectly; UTF-8 replacement semantics are pinned by a
+      standard digest. Seventh, seven late transfer/lifecycle/physics callback
+      categories could mutate a terminal state; every category is now inert.
+      Eighth, snapshots/checksums omitted x, rotation and scale; checksums now
+      bind full transforms, dynamics/local-y, contacts and pending work. The
+      legal solver uses only public lifecycle APIs and emits identity,
+      destination and before/after-checksum records; replay revalidates every
+      action, terminal checksum and factual-output digest. The complete Base
+      suite passes 40 of 40 and all 30 configured level/seed witnesses replay,
+      but this evidence intentionally proves no production activation, Cocos
+      presentation, Lab, Browser Preview or player-visible QC.
+    evidencePaths:
+      - docs/base-layer/ACCEPTANCE.md
+      - docs/base-layer/STAGE2-DOMAIN-REVIEW-GUIDE.md
+      - assets/app/gameplay/GameBaseLayer.ts
+      - assets/app/gameplay/config/runtime-config.ts
+      - assets/app/gameplay/crypto/sha256.ts
+      - assets/app/gameplay/domain/geometry.ts
+      - assets/app/gameplay/domain/ScrewPuzzleDomain.ts
+      - assets/app/gameplay/domain/ScrewPuzzleSolver.ts
+      - assets/app/gameplay/domain/ScrewPuzzleReplay.ts
+      - test/base-layer/stage2/runtime-config.test.ts
+      - test/base-layer/stage2/domain-transactions.test.ts
+      - test/base-layer/stage2/solver-replay.test.ts
+      - test/base-layer/stage2/game-base-layer.test.ts
+    stageObserved: Stage 2 Base Layer domain checkpoint S2-BL-00
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve this as the default Base-domain implementation checklist. Keep
+      candidate verification construction visibly separate from production
+      activation, bind activation to exact catalog and resource identities and
+      fail before creating a driver/session on any mismatch. Reserve a
+      destination before source removal, represent adapter-delayed transfer,
+      replacement, drain and physical plate settlement as explicit idempotent
+      lifecycle work, and allow factual terminals only after every reservation
+      and callback settles. Include live full-transform coverage and physical
+      removal thresholds in the authoritative domain state. Make all late
+      callbacks terminally inert and checksum every fact that can affect a
+      later legal action or terminal result. Require portable UTF-8/hash vectors
+      and a deterministic legal solver artifact whose replay checks exact
+      catalog/start identity, destinations, before/after checksums, terminal and
+      output digest through public production APIs. Keep solver/headless PASS
+      separate from Cocos adapter, resource and player-visible QC acceptance,
+      and run the independent corrective practice in `FW-PROC-003` before
+      promoting either boundary.
+    affectedFrameworkAreas:
+      - Base Layer production activation guidance
+      - Asynchronous domain lifecycle and terminal integrity
+      - Deterministic solver and replay evidence
+      - Headless-to-player-visible stage handoff
+    candidateFrameworkPaths:
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-CAP-005
+    category: add-missing
+    title: Pinned Skills For Cocos cannot launch Browser Preview or report its current URL and readiness
+    observation: >-
+      The project-pinned Skills For Cocos extension version 1.3.0 authenticates
+      the active Cocos Creator project and exposes scene/build/screenshot
+      operations, but it has no project-safe operation to launch Browser
+      Preview or query the preview's current URL and readiness. Stage 2
+      player-visible QC explicitly requires the extension-reported URL and
+      forbids guessing a port, so the current package forces a qualified
+      Creator-GUI plus Chrome-current-tab fallback and cannot satisfy the
+      preferred reproducible control path by itself. The game-local request
+      `.agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json`
+      records the reusable gap with status `proposed`. It is evidence only: no
+      developer has approved a shared-framework change and no framework
+      mutation is authorized by this ledger checkpoint.
+    evidencePaths:
+      - .agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json
+      - docs/project/STAGE-2-PLAN.md
+      - docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md
+      - extensions/skills-for-cocos/cocos-skills~/SKILL.md
+      - extensions/skills-for-cocos/source/skills/SceneSkills.ts
+      - extensions/skills-for-cocos/source/skills/BuildSkills.ts
+      - extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts
+    stageObserved: Stage 2 Cocos project setup and Browser Preview QC preflight
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add authenticated, project-identity-bound operations that launch Browser
+      Preview for an explicitly selected saved scene and return the current URL
+      plus readiness/error state without a guessed port. The capability must
+      isolate concurrent Creator instances, preserve the existing access-token
+      boundary and report actionable timeout, scene-save, launch and readiness
+      failures. Keep Google Chrome responsible for player-visible capture and
+      comparison. Until an explicitly approved framework request is merged and
+      released, generated games must retain their pinned snapshot and use the
+      documented qualified fallback without weakening QC evidence rules.
+    affectedFrameworkAreas:
+      - Skills For Cocos Browser Preview control
+      - Multi-instance project identity and preview discovery
+      - Cocos Browser Preview QC evidence workflow
+    candidateFrameworkPaths:
+      - templates/cocos-game/extensions/skills-for-cocos/source/skills/SceneSkills.ts
+      - templates/cocos-game/extensions/skills-for-cocos/source/skills/BuildSkills.ts
+      - templates/cocos-game/extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts
+      - .agents/skills/verify-game-output-quality/SKILL.md
     projectStatus: open
     frameworkDisposition:
       decision: pending

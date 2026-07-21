@@ -15,8 +15,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint or entry IDs.",
       "required": true,
-      "sha256": "0ecc7817afd78afacca9fcf25bdb89265329b1a62e897aec1b4781fd2f0d527e",
-      "tokenEstimate": 21299
+      "sha256": "51134a99efd8441c1f33f944319353b75225c91b389fe2e3b807651ae7d7716c",
+      "tokenEstimate": 24119
     },
     {
       "path": ".agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json",
@@ -47,5 +47,5 @@
       "tokenEstimate": 9768
     }
   ],
-  "generatedAt": "2026-07-21T14:37:42.291Z"
+  "generatedAt": "2026-07-21T16:39:25.180Z"
 }
