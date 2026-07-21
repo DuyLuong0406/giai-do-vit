@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-gate1-approved-handoff",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Bind the exact Gate 1 approval, Stage 2 Base/QC opening plan, Project receipt and current ownership model for every Stage 2 producer or reviewer task.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 12000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/GATE-1-APPROVAL-20260721.md",
+      "purpose": "Exact developer Gate 1 approval bound to the frozen Stage 1 commit and evidence hashes.",
+      "required": true,
+      "sha256": "9dac296ac5a6a9215aeb39b52004f7066a28148525dbd0d5d016c9a2f78ac3f5",
+      "tokenEstimate": 1817
+    },
+    {
+      "path": "docs/project/STAGE-2-PLAN.md",
+      "purpose": "Current ordered Base Layer slices, ownership boundaries, Base-only web artifact requirement and Gate 2 acceptance plan.",
+      "required": true,
+      "sha256": "c697d3f46cfbbde5d07cec913d2674465071e28138345b6a00d760dedee1de97",
+      "tokenEstimate": 2430
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage1-record-gate1-approval-and-open-stage2-20260721.json",
+      "purpose": "Project handoff receipt proving Gate 1 lifecycle evidence and the still-closed later-layer boundaries.",
+      "required": true,
+      "sha256": "086773de47a5faaedb636694c1364040e30816e387a2b293802df85a20be51c2",
+      "tokenEstimate": 3347
+    },
+    {
+      "path": ".agent-work/workspace.json",
+      "purpose": "Current stable-writer and exact write-scope registry including project-owned BaseLayerLab ownership repair.",
+      "required": true,
+      "sha256": "5ae6d31f1d47fdc30004a652b45c1e6a453b3a76b042b770499c7f66ef606ed6",
+      "tokenEstimate": 791
+    }
+  ],
+  "generatedAt": "2026-07-21T14:40:40.865Z"
+}

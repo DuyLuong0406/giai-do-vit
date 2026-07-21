@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-base-production-contract-config",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Exact Stage 1 Base/Neutral source, runtime-catalog candidate, schema and all eight full source layouts required to implement the config-driven ten-level Stage 2 Base runtime.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 100000,
+  "dependsOn": [
+    "stage2-gate1-approved-handoff"
+  ],
+  "entries": [
+    {
+      "path": "assets/app/gameplay/GameBaseLayer.ts",
+      "purpose": "Current BaseLayer production boundary skeleton to replace without changing cross-layer ownership.",
+      "required": true,
+      "sha256": "b919ca5630a724603e91c10e8a9c0a336c0a7979da7d86d1066522261703892f",
+      "tokenEstimate": 166
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "purpose": "Frozen Base-owned catalog, deterministic construction and factual output validation implementation.",
+      "required": true,
+      "sha256": "b3c9715ea4ecf210327ad4444622ffae4ae5112732805d8875f844ca1d90d5ba",
+      "tokenEstimate": 14168
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "purpose": "Frozen Neutral Base run and error contract consumed by composition boundaries.",
+      "required": true,
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397",
+      "tokenEstimate": 7442
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "purpose": "Frozen Neutral ten-level catalog identity and exact lookup contract.",
+      "required": true,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "tokenEstimate": 6113
+    },
+    {
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "purpose": "Mandatory Stage 1 Base regression and deterministic parity oracle retained throughout Stage 2.",
+      "required": true,
+      "sha256": "da01405037afc8a8331d6692a7c94d3a1bb5852ba4b73d4bd67723800dd0d93b",
+      "tokenEstimate": 7939
+    },
+    {
+      "path": "docs/base-layer/config/level-config.schema.json",
+      "purpose": "Closed authoring-catalog schema that the runtime catalog migration must preserve semantically.",
+      "required": true,
+      "sha256": "79c16dbbdfaecd91db5f918e1ece6d8823abed018c4d5009cb8de855307e3ab3",
+      "tokenEstimate": 8183
+    },
+    {
+      "path": "docs/base-layer/config/level-catalog.proposed.json",
+      "purpose": "Exact ten-entry approved authoring input; runtime levels must be loaded from its explicit records, never output or fallback.",
+      "required": true,
+      "sha256": "3bab8442e93b2bdcbffa2e7c0e3388b7849ffec82051a5ee3bc422e6afd90050",
+      "tokenEstimate": 9737
+    },
+    {
+      "path": "docs/base-layer/LEVEL-CONFIG.md",
+      "purpose": "Catalog loading, validation, media and fail-closed requirements.",
+      "required": true,
+      "sha256": "33a5a285c9ffed9201157da3b991535fe289d765257f99136b96fb0a17783235",
+      "tokenEstimate": 1689
+    },
+    {
+      "path": "docs/base-layer/LEVEL-CATALOG.md",
+      "purpose": "Exact ten-level mapping, counts, evidence and activation boundary.",
+      "required": true,
+      "sha256": "f123f751311c4be5a0dfd75bd8da9717537d57a2a2e48e3c6d10e11c33ed9da4",
+      "tokenEstimate": 1627
+    },
+    {
+      "path": "docs/base-layer/CONFIG-CENSUS.md",
+      "purpose": "Complete config surface and source/runtime normalization obligations.",
+      "required": true,
+      "sha256": "37fddd5cba4fd205a82da1f0a5006a36fcb01df4883dc526fabdff20cdd0ca27",
+      "tokenEstimate": 1722
+    },
+    {
+      "path": "docs/reference/base-layer/source-layouts/level-01.json",
+      "purpose": "Full hashed Customs1 geometry.",
+      "required": true,
+      "sha256": "d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea",
+      "tokenEstimate": 2020
+    },
+    {
+      "path": "docs/reference/base-layer/source-layouts/level-02.json",
+      "purpose": "Full hashed Customs2 geometry.",
+      "required": true,
+      "sha256": "5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39",
+      "tokenEstimate": 1447
+    },
+    {
+      "path": "docs/reference/base-layer/source-layouts/level-03.json",
+      "purpose": "Full hashed Customs3 geometry, reused explicitly by Level 9.",
+      "required": true,
+      "sha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80",
+      "tokenEstimate": 4222
+    },
+    {
+      "path": "docs/reference/base-layer/source-layouts/level-04.json",
+      "purpose": "Full hashed Customs4 geometry, reused explicitly by Level 10.",
+      "required": true,
+      "sha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd",
+      "tokenEstimate": 3921
+    },
+    {
+      "path": "docs/reference/base-layer/source-layouts/level-05.json",
+      "purpose": "Full hashed Customs5 geometry.",
+      "required": true,
+      "sha256": "b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078",
+      "tokenEstimate": 2560
+    },
+    {
+      "path": "docs/reference/base-layer/source-layouts/level-06.json",
+      "purpose": "Full hashed Customs6 geometry.",
+      "required": true,
+      "sha256": "f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526",
+      "tokenEstimate": 3027
+    },
+    {
+      "path": "docs/reference/base-layer/source-layouts/level-07.json",
+      "purpose": "Full hashed Customs7 geometry.",
+      "required": true,
+      "sha256": "ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434",
+      "tokenEstimate": 4111
+    },
+    {
+      "path": "docs/reference/base-layer/source-layouts/level-08.json",
+      "purpose": "Full hashed Customs8 geometry including root x=-26 and maximum complexity.",
+      "required": true,
+      "sha256": "de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483",
+      "tokenEstimate": 5411
+    }
+  ],
+  "generatedAt": "2026-07-21T15:02:21.426Z"
+}

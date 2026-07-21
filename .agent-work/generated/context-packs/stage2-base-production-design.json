@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-base-production-design",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Approved Base Layer game design, mechanics, balancing, contracts, runtime architecture, presentation, Lab and acceptance criteria required for Stage 2 production.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 30000,
+  "dependsOn": [
+    "stage2-gate1-approved-handoff"
+  ],
+  "entries": [
+    {
+      "path": "docs/base-layer/GD.md",
+      "purpose": "Player fantasy and complete gameplay flow.",
+      "required": true,
+      "sha256": "be09c6cd2f48f56676eeb32fc04eed9fd70931be31246bbe3efb68593cce1e74",
+      "tokenEstimate": 1803
+    },
+    {
+      "path": "docs/base-layer/MECHANICS.md",
+      "purpose": "Approved mechanic contracts and source provenance.",
+      "required": true,
+      "sha256": "e42ffa552345ec4c6c224428338cac54805231473541aae079eff9a0092d107c",
+      "tokenEstimate": 1847
+    },
+    {
+      "path": "docs/base-layer/BALANCING.md",
+      "purpose": "Approved timings, capacities and ten-level duration target.",
+      "required": true,
+      "sha256": "fdd3b238dd1225a319f137c8ea18ff40b62a51625e97e6c78180728910a485e0",
+      "tokenEstimate": 1069
+    },
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "purpose": "Immutable run input and factual run output boundary.",
+      "required": true,
+      "sha256": "0cbce2cde8bdeb74074e0fcc9dafdc5e817d2f3ca48d4fc9af393be060dfccaf",
+      "tokenEstimate": 1969
+    },
+    {
+      "path": "docs/base-layer/DATA.md",
+      "purpose": "Run-local state, configuration ownership and validation.",
+      "required": true,
+      "sha256": "69d8bd61a7f15f8786bf50e8f417f4b8b511b1b3207373a6a750d932a64705d6",
+      "tokenEstimate": 1690
+    },
+    {
+      "path": "docs/base-layer/TECH.md",
+      "purpose": "Deterministic runtime, solver and Cocos adapter constraints.",
+      "required": true,
+      "sha256": "3bc9869ccf626ca7a9ebbe615d17fbf445ad4de4f31d28adf626ebe739237d3a",
+      "tokenEstimate": 1639
+    },
+    {
+      "path": "docs/base-layer/UI-UX.md",
+      "purpose": "Portrait gameplay composition, tap controls and feedback.",
+      "required": true,
+      "sha256": "0c834ea6e37ef616eb4e854af768657345c1d10da9b0c7c2d82bb31692baffbd",
+      "tokenEstimate": 1177
+    },
+    {
+      "path": "docs/base-layer/ELEMENTS.md",
+      "purpose": "Owned visual, audio and VFX element inventory.",
+      "required": true,
+      "sha256": "8910be1a04818f5758b5dd4c01ddd9f395ed024bde905f0e3c19627b7676e63c",
+      "tokenEstimate": 1576
+    },
+    {
+      "path": "docs/base-layer/LAB.md",
+      "purpose": "Independent BaseLayerLab scenarios and evidence controls.",
+      "required": true,
+      "sha256": "60f41a1bc6221d89d8aa092e182aaf1f073425377d62635d7e01622cca0dfec1",
+      "tokenEstimate": 1466
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "purpose": "Complete Stage 2 Base Layer acceptance matrix.",
+      "required": true,
+      "sha256": "9e0c837db2540bdd85e8ae16e8ecd3df4c5cc93bcdce585f61a47288f9151b44",
+      "tokenEstimate": 3255
+    }
+  ],
+  "generatedAt": "2026-07-21T15:03:57.509Z"
+}

@@ -4,8 +4,8 @@
   "agentId": "quality-control-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-audit-headless-gate1-coherence-cycle2",
+  "lastHydratedTaskId": "stage2-preflight-base-layer-ten-levels",
   "role": "Independent quality gate owner; prepares targets, audits resources, captures Chrome evidence and returns FIX_REQUIRED or PASS without editing producer-owned output.",
   "defaultCreativeFreedomPercent": 20,
-  "lastHydratedAt": "2026-07-21T13:20:05.308Z"
+  "lastHydratedAt": "2026-07-21T14:45:59.722Z"
 }

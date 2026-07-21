@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-base-production-resource-target",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Independent Stage 2 player-visible target, exhaustive supplied-resource mapping and approved reference evidence needed for exact Cocos presentation and later Chrome QC.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 100000,
+  "dependsOn": [
+    "stage2-gate1-approved-handoff"
+  ],
+  "entries": [
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
+      "purpose": "QC-owned player-visible target, flow slices, geometry, motion, evidence and forbidden deviations.",
+      "required": true,
+      "sha256": "b04e5e1c3e67b9be27e21879071454538379ba78581ba258226595e611e30a4a",
+      "tokenEstimate": 3249
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-MANIFEST.json",
+      "purpose": "Machine target profile, scenarios, seeds and exact runtime color binding.",
+      "required": true,
+      "sha256": "2f58f01facbc566eeba311d6367ea5b47ec67667915be2ab6e1f60a0ac5b7494",
+      "tokenEstimate": 1010
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md",
+      "purpose": "QC-owned art/audio/font/config readiness decision and source-to-Cocos path plan.",
+      "required": true,
+      "sha256": "bf7e598488b91408e5915bafd738d1ebf114b10b3febd1c3ae4732a6c92bdecf",
+      "tokenEstimate": 2933
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json",
+      "purpose": "Exhaustive 61 SpriteFrame, 7 audio, prefab, animation, geometry and ten-level machine inventory.",
+      "required": true,
+      "sha256": "42a8b6245aafa8a7048f0bb8e34e610ba9c08334af4359b67e421e3654e2e328",
+      "tokenEstimate": 34196
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/REVIEW-GUIDE.md",
+      "purpose": "Ordered preflight review path and exact verification commands.",
+      "required": true,
+      "sha256": "5a13c60208c8d3aef3d44a57b096c3c43abbcc5437202fdfdc8cf8f62c37f417",
+      "tokenEstimate": 1075
+    },
+    {
+      "path": ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+      "purpose": "Machine quality status proving resource preflight ready-for-implementation.",
+      "required": true,
+      "sha256": "952ed0d680c088688089dedcf92019f8937c3080da12d777237e9ab0003a5f79",
+      "tokenEstimate": 136
+    },
+    {
+      "path": "docs/reference/base-layer/ASSET-AUDIT.md",
+      "purpose": "Reference-owned sprite/audio source linkage and missing-resource boundary.",
+      "required": true,
+      "sha256": "810b26357ab8d84620cd1ad65f9042469fef7e116e0dfc22e4483063e428d94c",
+      "tokenEstimate": 1709
+    },
+    {
+      "path": "docs/reference/base-layer/VISUAL-AUDIT.md",
+      "purpose": "Reference composition, motion, typography and visual-risk evidence.",
+      "required": true,
+      "sha256": "ea6a84a904248133f60ac07fe5e1ef177960f717bf9c048d66ed26f511350e38",
+      "tokenEstimate": 1025
+    },
+    {
+      "path": "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+      "purpose": "Every Base element mapped to serialized prefab/config/runtime ownership.",
+      "required": true,
+      "sha256": "8120a3bdc4bce42e9152cb3831931f66fd0911b2a694da80a3ce3fa7342574f6",
+      "tokenEstimate": 2358
+    },
+    {
+      "path": "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+      "purpose": "Eight authored layouts, ten-level intent and source-evidence limitations.",
+      "required": true,
+      "sha256": "801e79acdb9678add063dea32ed7e504243020990fb8dc25f41a11ce0d760ec5",
+      "tokenEstimate": 1943
+    },
+    {
+      "path": "docs/reference/base-layer/source-config-census.json",
+      "purpose": "Machine-extracted controller, timing, destination, audio and physics constants.",
+      "required": true,
+      "sha256": "85c1a6387d1c0a6b9f4643bc939b07d686ff97412f74a86db92a39e779a59739",
+      "tokenEstimate": 1863
+    },
+    {
+      "path": "docs/reference/base-layer/source-layout-census.json",
+      "purpose": "Machine summary of source layout identities, counts and hashes.",
+      "required": true,
+      "sha256": "a2ebf52a6a7c1162162156bbe13da277da4dfb45e53370ba58880ae6fa58a484",
+      "tokenEstimate": 1201
+    },
+    {
+      "path": "docs/reference/product/RUNTIME-EVIDENCE.md",
+      "purpose": "Observed player-visible runtime checkpoints and bounded inference rules.",
+      "required": true,
+      "sha256": "8bc8c8295d0c9eb99954c2bd4a9fa57557c3227e600ff3d106b9fec2a31d13c3",
+      "tokenEstimate": 2185
+    },
+    {
+      "path": "docs/reference/evidence/runtime/capture-manifest.json",
+      "purpose": "Machine index for approved original runtime screenshots and scenarios.",
+      "required": true,
+      "sha256": "ee119ee7a8ae19c717f51052483d1413ae7c24e869eb123fda8808b096a5b50f",
+      "tokenEstimate": 897
+    },
+    {
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+      "purpose": "Machine index for developer-approved portrait comparison targets.",
+      "required": true,
+      "sha256": "d3d4a81f3d5e2d06d352e6781c49e7ce7375a4ccbeb63b6276fd5383dce14240",
+      "tokenEstimate": 2056
+    },
+    {
+      "path": "inputs/game-reference/manifest.yaml",
+      "purpose": "Canonical supplied package identity and declared entry points.",
+      "required": true,
+      "sha256": "ecc31a6e58bd0f2462793855b8b9f0c8af98a0490d2705b573932efa2cf1e334",
+      "tokenEstimate": 344
+    },
+    {
+      "path": "inputs/game-reference/rights/USAGE.md",
+      "purpose": "Supplied project-use rights statement.",
+      "required": true,
+      "sha256": "906f0b7450ef0955eaafa32f1d5a3382b389835710aa1182b0486b5d9c590615",
+      "tokenEstimate": 81
+    }
+  ],
+  "generatedAt": "2026-07-21T15:02:21.761Z"
+}

@@ -1,0 +1,4577 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+  "producerTaskId": "stage2-implement-base-layer-ten-levels",
+  "generatedAt": "2026-07-21",
+  "disposition": "PASS_RESOURCE_PREFLIGHT",
+  "importantMissing": [],
+  "synthesisAuthorized": false,
+  "authority": {
+    "canonicalInputRoot": "inputs/game-reference",
+    "canonicalPackageTreeSha256": "f50e0a1d3faca4e6417400bbbd147b58d3518ca09476a2689d8507f2378dff90",
+    "canonicalPackageFileCount": 102,
+    "playableTreeSha256": "4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3",
+    "artTreeSha256": "6bca6c682302f78092525968703b23be178a5eaf927a0398726c9ce29739d6d7",
+    "compiledBundleSha256": "3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907",
+    "serializedMainPackPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+    "serializedMainPackSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca",
+    "mainConfigPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+    "mainConfigSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5",
+    "providerArchiveZipSha256": "2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631",
+    "providerArchiveComparisonSetSha256": "46a3916d7a8b25936db181d2b7e24d9e0658667663af3068785d03e72fe656a0",
+    "excludedReference": {
+      "id": "game-reference-supplement-20260720",
+      "policy": "withdrawn-never-use-as-current-authority-or-runtime-input"
+    },
+    "userPortraitScreenshots": "qc-comparison-only-never-runtime-assets-or-config"
+  },
+  "counts": {
+    "sourcePng": 61,
+    "spriteFrames": 61,
+    "baseSpriteFrames": 22,
+    "deferredSpriteFrames": 39,
+    "serializedPrefabs": 21,
+    "basePrefabs": 15,
+    "deferredPrefabs": 6,
+    "animationClips": 2,
+    "baseAnimationClips": 1,
+    "audioClips": 7,
+    "baseAudioClips": 5,
+    "deferredAudioClips": 2,
+    "standaloneFontFiles": 0,
+    "configuredLevels": 10,
+    "uniqueSourceLayouts": 8
+  },
+  "sourceRuntimeColorBinding": [
+    {
+      "sourceEnumValue": 0,
+      "frozenLogicalPaletteId": "yellow",
+      "visualColor": "pink",
+      "screwAssetIndex": 70,
+      "targetBoxAssetIndex": 67
+    },
+    {
+      "sourceEnumValue": 1,
+      "frozenLogicalPaletteId": "green",
+      "visualColor": "yellow",
+      "screwAssetIndex": 73,
+      "targetBoxAssetIndex": 77
+    },
+    {
+      "sourceEnumValue": 2,
+      "frozenLogicalPaletteId": "pink",
+      "visualColor": "orange",
+      "screwAssetIndex": 69,
+      "targetBoxAssetIndex": 29
+    },
+    {
+      "sourceEnumValue": 3,
+      "frozenLogicalPaletteId": "orange",
+      "visualColor": "green",
+      "screwAssetIndex": 25,
+      "targetBoxAssetIndex": 27
+    },
+    {
+      "sourceEnumValue": 4,
+      "frozenLogicalPaletteId": "brown",
+      "visualColor": "brown",
+      "screwAssetIndex": 57,
+      "targetBoxAssetIndex": 39
+    }
+  ],
+  "font": {
+    "standaloneFilePresent": false,
+    "classification": "not-missing-source-uses-cocos-system-default-font",
+    "observedLabels": [
+      {
+        "text": "Cấp độ 1",
+        "fontSize": 30,
+        "horizontalAlign": "center"
+      },
+      {
+        "text": "Tiến độ 0%",
+        "fontSize": 30,
+        "horizontalAlign": "center",
+        "boldFlagObserved": true
+      }
+    ],
+    "productionContract": "use-Cocos-system-default-font-and-validate-Vietnamese-glyph-rasterization-in-Chrome"
+  },
+  "sprites": [
+    {
+      "assetIndex": 1,
+      "id": "sprite-frame-01",
+      "name": "yanhua4",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "0fXSN1cNFJG5+0r9M6R5lv",
+      "textureUuid": "1fMjuLK+RFRrknlY3u61XE",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/1f/1f323b8b-2be4-4546-b927-958deeeb55c4.9e29f.png",
+      "sha256": "a282d621a1be973f7c4644b2aa01e73536ee67be99cf3990cf415f1b63c001e6",
+      "bytes": 71194,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 51,
+          "y": 52,
+          "width": 229,
+          "height": 229
+        },
+        "offset": {
+          "x": -1,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 2,
+      "id": "sprite-frame-02",
+      "name": "caidai3",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "0fbvXB3r1J5a/5mCu2Ef02",
+      "textureUuid": "ecbePcMuxAJKecMnBt3XnV",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/ec/ec6de3dc-32ec-4024-a79c-32706ddd79d5.108f3.png",
+      "sha256": "5252b5927eb6682eaed9248d4c1239528357f234552b6484b14342056968958d",
+      "bytes": 22254,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 21,
+          "y": 20,
+          "width": 356,
+          "height": 195
+        },
+        "offset": {
+          "x": 0,
+          "y": -9.5
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 3,
+      "id": "sprite-frame-03",
+      "name": "di_8",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "149FcZnN1EGY90NaXTWVQh",
+      "textureUuid": "7cXZtlg/tOy6o3X7SdaXxQ",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/7c/7c5d9b65-83fb-4ecb-aa37-5fb49d697c50.0ea8d.png",
+      "sha256": "64e813cd9940295afa0dd97469215c1755d5afbd72384345c873065ca0c76ee3",
+      "bytes": 3546,
+      "canvas": {
+        "width": 156,
+        "height": 312,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 2,
+          "width": 154,
+          "height": 308
+        },
+        "offset": {
+          "x": -1,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 156,
+          "height": 312
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "plate-surface",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/7c5d9b65-83fb-4ecb-aa37-5fb49d697c50.0ea8d.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 4,
+      "id": "sprite-frame-04",
+      "name": "di_9",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "1dlGyalAZCL77lfJuGbmoQ",
+      "textureUuid": "beox6PYohANqwerOi/QHp0",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/be/bea31e8f-6288-4036-ac1e-ace8bf407a74.6623a.png",
+      "sha256": "33ea22b9f1f0a1b6e14d877a8f93f22700f7a77e92ccad8fa2e2827f9e9e47ea",
+      "bytes": 3397,
+      "canvas": {
+        "width": 156,
+        "height": 312,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 3,
+          "width": 153,
+          "height": 306
+        },
+        "offset": {
+          "x": -1.5,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 156,
+          "height": 312
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "plate-surface",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/bea31e8f-6288-4036-ac1e-ace8bf407a74.6623a.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 7,
+      "id": "sprite-frame-07",
+      "name": "yanhua3",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "21F53p9B1D15nQ0FmgMH2j",
+      "textureUuid": "08/YOpDyNMg6KGb1guw/a1",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/08/08fd83a9-0f23-4c83-a286-6f582ec3f6b5.aec02.png",
+      "sha256": "ad45c3d7a46ba8b15bb945cb380497bad63a3815e201e3df1b649c0e55df471b",
+      "bytes": 45983,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 71,
+          "y": 72,
+          "width": 189,
+          "height": 189
+        },
+        "offset": {
+          "x": -1,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 8,
+      "id": "sprite-frame-08",
+      "name": "di_6",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "21nOyc1AFGUqUvlp3lStCs",
+      "textureUuid": "75vt9W7iZChL4dnNtygFjZ",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/75/75bedf56-ee26-4284-be1d-9cdb728058d9.4f131.png",
+      "sha256": "98ec64b0493414f1d70fd2c68d957a663779ad4b3ce1824add1d4c1447e1d16f",
+      "bytes": 818,
+      "canvas": {
+        "width": 84,
+        "height": 240,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 240
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 84,
+          "height": 240
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "target-box-frame",
+      "sourceRuntimeVisualColor": "cyan-unassigned-fallback",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/75bedf56-ee26-4284-be1d-9cdb728058d9.4f131.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 9,
+      "id": "sprite-frame-09",
+      "name": "tb_3",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "22u0fYwb1Khreol2kbhTJY",
+      "textureUuid": "97RFGENOFApoeJel3Qh9Hp",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/97/97445184-34e1-40a6-8789-7a5dd087d1e9.f5772.png",
+      "sha256": "7c26a8bbda3cc5d1bac79bb6835e4e5489090da5bab62c7cd2884a7a24269acc",
+      "bytes": 6694,
+      "canvas": {
+        "width": 148,
+        "height": 122,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 1,
+          "y": 1,
+          "width": 146,
+          "height": 121
+        },
+        "offset": {
+          "x": 0,
+          "y": -0.5
+        },
+        "originalSize": {
+          "width": 148,
+          "height": 122
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 10,
+      "id": "sprite-frame-10",
+      "name": "caidai6",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "22vEkIMAdK/beuOUWVjjoE",
+      "textureUuid": "a24+aA94hHybKSZ0AKhtkZ",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/a2/a2e3e680-f788-47c9-b292-67400a86d919.a37c8.png",
+      "sha256": "e67665c3b1a0c8311cba6911ea18e60d897e2ab4d2d40cc4313bd7f738cb19dc",
+      "bytes": 13150,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 32,
+          "y": 50,
+          "width": 334,
+          "height": 166
+        },
+        "offset": {
+          "x": 0,
+          "y": -25
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 14,
+      "id": "sprite-frame-14",
+      "name": "win",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "26PA2LvvZAoa7lwz3zzDZs",
+      "textureUuid": "a0o91Rnl9FV7AHbqPu6/lU",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/a0/a0a3dd51-9e5f-4557-b007-6ea3eeebf954.37715.png",
+      "sha256": "8429d2602d4ef18727418b377fa12b3b1aef5f531b372919fb6484c59f9c9e2a",
+      "bytes": 7966,
+      "canvas": {
+        "width": 170,
+        "height": 170,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 170,
+          "height": 170
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 170,
+          "height": 170
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 15,
+      "id": "sprite-frame-15",
+      "name": "di_10",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "29ONEqAZlHrawzoYnE7h0P",
+      "textureUuid": "48PVTAVM1NQKigvdA2uCp7",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/48/483d54c0-54cd-4d40-a8a0-bdd036b82a7b.4030d.png",
+      "sha256": "e6d3e08663ed0a5c6d0437c583bfceea273c5bb16db9d369cd626ee1cf0259aa",
+      "bytes": 11003,
+      "canvas": {
+        "width": 142,
+        "height": 142,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 142,
+          "height": 142
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 142,
+          "height": 142
+        },
+        "capInsets": [
+          50,
+          54,
+          53,
+          59
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 16,
+      "id": "sprite-frame-16",
+      "name": "yanhua13",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "2c9KZpRS9Ck5iZicuuuMsv",
+      "textureUuid": "e1yg8+R9xIoaSIxiKTzDjW",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/e1/e1ca0f3e-47dc-48a1-a488-c62293cc38d6.eab58.png",
+      "sha256": "f3076d1132ec4ad1c4e399b041afc106a4a2da91762cfb99d28fb7223edc4510",
+      "bytes": 8153,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 23,
+          "y": 35,
+          "width": 287,
+          "height": 263
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 18,
+      "id": "sprite-frame-18",
+      "name": "ring",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "2dN0Xg4a9E3KHVak3LVHgV",
+      "textureUuid": "7cB9rmCyVPZo1lShFNcQKc",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/7c/7c07dae6-0b25-4f66-8d65-4a114d71029c.6b44a.png",
+      "sha256": "ebf2c3901fc5bf95d5795c07e97f971181e7e05d8fff3220131ec672fc1ac61b",
+      "bytes": 2102,
+      "canvas": {
+        "width": 106,
+        "height": 106,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 106,
+          "height": 106
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 106,
+          "height": 106
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 19,
+      "id": "sprite-frame-19",
+      "name": "yanhua11",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "2dZV8s8glKrogQUO2JGjWr",
+      "textureUuid": "f3lvrmcZtKSo67NbZeMCbU",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/f3/f396fae6-719b-4a4a-8ebb-35b65e3026d4.6bd8c.png",
+      "sha256": "9a69ae62215790f318321de5d5c3ee19776c69d48c844f807b33a0a9b43523df",
+      "bytes": 19305,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 22,
+          "y": 34,
+          "width": 290,
+          "height": 266
+        },
+        "offset": {
+          "x": 0.5,
+          "y": -0.5
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 21,
+      "id": "sprite-frame-21",
+      "name": "yanhua7",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "31pmoqoGtJQKwKNvWPbs1I",
+      "textureUuid": "3aicEz8z1FtpWBmxOr/8Z9",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/3a/3a89c133-f33d-45b6-9581-9b13abffc67d.2f683.png",
+      "sha256": "cac5064da605e4bba8714d2423f52c92dcd42540e8ee990495a7bbea79a5325b",
+      "bytes": 100943,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 25,
+          "y": 25,
+          "width": 283,
+          "height": 283
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 22,
+      "id": "sprite-frame-22",
+      "name": "di_9",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "35XIFA9ghBrZRKRjrbLA0y",
+      "textureUuid": "5bgbTwaaVNhpaC49uaELnV",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/5b/5b81b4f0-69a5-4d86-9682-e3db9a10b9d5.fe030.png",
+      "sha256": "1686442358c2a9b74addf8445b4783e013e80e715eb9ca96e04a0f46e0ee67b4",
+      "bytes": 9086,
+      "canvas": {
+        "width": 134,
+        "height": 134,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 134,
+          "height": 134
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 134,
+          "height": 134
+        },
+        "capInsets": [
+          47,
+          48,
+          46,
+          47
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 23,
+      "id": "sprite-frame-23",
+      "name": "caidai4",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "3776mdnzlB0bRRNMlo0w3u",
+      "textureUuid": "bfSUu2gCJOHaF+u/Tg4Jqc",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/bf/bf494bb6-8022-4e1d-a17e-bbf4e0e09a9c.9f2ab.png",
+      "sha256": "765e61fa2b5b309112e6f0f54d1e55b2b76b16437d2327f2087f81b15a7c13be",
+      "bytes": 19131,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 17,
+          "y": 29,
+          "width": 365,
+          "height": 187
+        },
+        "offset": {
+          "x": 0.5,
+          "y": -14.5
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 24,
+      "id": "sprite-frame-24",
+      "name": "di_11",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "3cuQS7Z5pNt5FLvlntH6Iw",
+      "textureUuid": "865cZE5mRJ8LhIRxnlib/w",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/86/86e5c644-e664-49f0-b848-4719e589bff0.424a4.png",
+      "sha256": "a922fda6040ddd6763a45a150ce2adb5b5f1b4d01e97d70f59e4d8ad1f86eb83",
+      "bytes": 2216,
+      "canvas": {
+        "width": 106,
+        "height": 184,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 1,
+          "width": 105,
+          "height": 182
+        },
+        "offset": {
+          "x": -0.5,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 106,
+          "height": 184
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "plate-surface",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/86e5c644-e664-49f0-b848-4719e589bff0.424a4.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 25,
+      "id": "sprite-frame-25",
+      "name": "pz_4",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "3c0Mub/AxNvIk7mfP1Mwwy",
+      "textureUuid": "02/BdJ4CpIn4ooMDaMEX8S",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/02/02fc1749-e02a-489f-8a28-30368c117f12.f44fd.png",
+      "sha256": "c5b782298a472d609158849a828d9e9b00cf8c427d08d6ad0c7f93e0050a8fe3",
+      "bytes": 7013,
+      "canvas": {
+        "width": 54,
+        "height": 54,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 54,
+          "height": 54
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 54,
+          "height": 54
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "screw-color",
+      "sourceRuntimeVisualColor": "green",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/02fc1749-e02a-489f-8a28-30368c117f12.f44fd.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 27,
+      "id": "sprite-frame-27",
+      "name": "di_4",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "43uzeE1BtMQL07uc/Y4k+X",
+      "textureUuid": "82MF27Dx5JhrN/SPdzU4UY",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/82/82305dbb-0f1e-4986-b37f-48f773538518.77a12.png",
+      "sha256": "2a2bde5941518542d8f430d1574c9d0b12a4579106d27f8906a2ae655999d002",
+      "bytes": 925,
+      "canvas": {
+        "width": 84,
+        "height": 240,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 240
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 84,
+          "height": 240
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "target-box-frame",
+      "sourceRuntimeVisualColor": "green",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/82305dbb-0f1e-4986-b37f-48f773538518.77a12.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 29,
+      "id": "sprite-frame-29",
+      "name": "di_3",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "47H/ZYT89JZ4WfhnTQFlNd",
+      "textureUuid": "1dIC87D+BNn568F989NfgD",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/1d/1d202f3b-0fe0-4d9f-9ebc-17df3d35f803.716fa.png",
+      "sha256": "e7d032ba4c6edf788d3fb6726ff10a22e3ed012366a62d106d810a6b7cc66a5d",
+      "bytes": 874,
+      "canvas": {
+        "width": 84,
+        "height": 240,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 240
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 84,
+          "height": 240
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "target-box-frame",
+      "sourceRuntimeVisualColor": "orange",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/1d202f3b-0fe0-4d9f-9ebc-17df3d35f803.716fa.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 30,
+      "id": "sprite-frame-30",
+      "name": "yanhua8",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "48EudmQrtEK6xcXvq5u2VD",
+      "textureUuid": "68lGEnGL9JlKeLjJe5RChJ",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/68/68946127-18bf-4994-a78b-8c97b9442849.18bd1.png",
+      "sha256": "1cafea2f045a51eab1b14858d54122c4d5c49ea8c5ee25debe759a34ea795e5c",
+      "bytes": 97315,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 26,
+          "y": 28,
+          "width": 284,
+          "height": 271
+        },
+        "offset": {
+          "x": 1.5,
+          "y": 3
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 31,
+      "id": "sprite-frame-31",
+      "name": "caidai1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "48gN/aSJxCHLpjpjrGUZOY",
+      "textureUuid": "d1XY6iDzJJvqDDTmDpkjl9",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/d1/d15d8ea2-0f32-49be-a0c3-4e60e992397d.1dcba.png",
+      "sha256": "471b77b3e7b31c1827b83aa823daff72c027bd5acb4c0bd4ad0b1b5820418e15",
+      "bytes": 5659,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 119,
+          "width": 398,
+          "height": 60
+        },
+        "offset": {
+          "x": 0,
+          "y": -41
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 33,
+      "id": "sprite-frame-33",
+      "name": "anniu_1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "4b2nLlSyxAy5NHC2s2rr6W",
+      "textureUuid": "dd5yO3T/VKMogCtU3182YL",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/dd/dde723b7-4ff5-4a32-8802-b54df5f3660b.c4b24.png",
+      "sha256": "3f1c6f2e32f05d8a92a8233eee1d3205a907894bba87d24d29d99118ad13d638",
+      "bytes": 5749,
+      "canvas": {
+        "width": 220,
+        "height": 88,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 219,
+          "height": 87
+        },
+        "offset": {
+          "x": -0.5,
+          "y": 0.5
+        },
+        "originalSize": {
+          "width": 220,
+          "height": 88
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 36,
+      "id": "sprite-frame-36",
+      "name": "caidai5",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "59+U3a7H1NAaAvARzVtnZ9",
+      "textureUuid": "b4gx/ESWlN1a0UK7bRhQPM",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/b4/b4831fc4-4969-4dd5-ad14-2bb6d18503cc.98f30.png",
+      "sha256": "f318f9c3a8b410ca41067c5b087d2d68a918126dfb2429ccb4e016a66d76aa49",
+      "bytes": 15813,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 14,
+          "y": 41,
+          "width": 372,
+          "height": 175
+        },
+        "offset": {
+          "x": 1,
+          "y": -20.5
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 38,
+      "id": "sprite-frame-38",
+      "name": "caidai9",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "5bzYz/vHJB9qIeTKS34MAx",
+      "textureUuid": "91HaQB0+lIIKZdxgbovC30",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/91/911da401-d3e9-4820-a65d-c606e8bc2df4.54e1b.png",
+      "sha256": "ba2ff597312d88de36811e3e5778a74af5e25d81f13d0bc5876177948901807c",
+      "bytes": 7687,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 36,
+          "y": 53,
+          "width": 314,
+          "height": 163
+        },
+        "offset": {
+          "x": -6,
+          "y": -26.5
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 39,
+      "id": "sprite-frame-39",
+      "name": "di_5",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "5dYjY2bkJDOpCnXrAWKrfi",
+      "textureUuid": "24m1TEiAdLsYL3Zue7B/dR",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/24/249b54c4-8807-4bb1-82f7-66e7bb07f751.d2997.png",
+      "sha256": "ed5f9f96835e1fb4d543aafb55dd4bb7e37044efbdfeced6bc551d4e8ba94f7f",
+      "bytes": 898,
+      "canvas": {
+        "width": 84,
+        "height": 240,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 240
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 84,
+          "height": 240
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "target-box-frame",
+      "sourceRuntimeVisualColor": "brown",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/249b54c4-8807-4bb1-82f7-66e7bb07f751.d2997.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 40,
+      "id": "sprite-frame-40",
+      "name": "yanhua10",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "6443VqNiVHLL2gYdjk4Duy",
+      "textureUuid": "2dBiUodDRKdbDDRkT79YQL",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/2d/2d062528-7434-4a75-b0c3-4644fbf5840b.ee5e8.png",
+      "sha256": "fed5557187285850ee67ee6582716eafaa534f321aba9d0ae0da884b9f8bfe1f",
+      "bytes": 21345,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 23,
+          "y": 32,
+          "width": 287,
+          "height": 267
+        },
+        "offset": {
+          "x": 0,
+          "y": 1
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 41,
+      "id": "sprite-frame-41",
+      "name": "shou_iconyd",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "67KHR9FcxHX4dPxdZDjZZ5",
+      "textureUuid": "3bd4Nw+dhFZJoOkxodHefE",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/3b/3b778370-f9d8-4564-9a0e-931a1d1de7c4.69869.png",
+      "sha256": "f5a75f5e43736c23a693db31928ff3c6216c0817f4553c8b05e99d94220afab1",
+      "bytes": 14954,
+      "canvas": {
+        "width": 153,
+        "height": 171,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 153,
+          "height": 171
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 153,
+          "height": 171
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "tutorial-hand",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/3b778370-f9d8-4564-9a0e-931a1d1de7c4.69869.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 42,
+      "id": "sprite-frame-42",
+      "name": "tu_1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "6dkBG6IZhKeIYG7iTN+0RV",
+      "textureUuid": "49OoifRJ9JULx9SpcKot60",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/49/493a889f-449f-4950-bc7d-4a970aa2deb4.9cb57.png",
+      "sha256": "060796fea76b60013b46e6043e3d8501a288536aa7619e833ff1d9473e994cc0",
+      "bytes": 21887,
+      "canvas": {
+        "width": 562,
+        "height": 414,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 2,
+          "y": 2,
+          "width": 558,
+          "height": 410
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 562,
+          "height": 414
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 43,
+      "id": "sprite-frame-43",
+      "name": "yanhua6",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "6eYd+C6DNA/5Zf+zsKM0BG",
+      "textureUuid": "a707wZAh1E76ffU0iqx+WX",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/a7/a7d3bc19-021d-44ef-a7df-5348aac7e597.ee0d0.png",
+      "sha256": "db995eacc3c100321509893ff97e4fb5ad8b6fbb858e4b24079fd31f88317e0a",
+      "bytes": 103350,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 23,
+          "y": 23,
+          "width": 286,
+          "height": 287
+        },
+        "offset": {
+          "x": -0.5,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 45,
+      "id": "sprite-frame-45",
+      "name": "yanhua5",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "71YzUokhFCsJ6GBCNR8pLK",
+      "textureUuid": "23LkHeyBdHfKAWmeQT5o9U",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/23/232e41de-c817-477c-a016-99e413e68f54.a792c.png",
+      "sha256": "19851a2ede042685d2e8cea58c0b87fbb356a1ddd14e6d51f30df3072cd631c4",
+      "bytes": 82940,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 60,
+          "y": 60,
+          "width": 215,
+          "height": 211
+        },
+        "offset": {
+          "x": 1,
+          "y": 1
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 46,
+      "id": "sprite-frame-46",
+      "name": "yanhua1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "78f2pc1wxPip6h4yCcvonP",
+      "textureUuid": "64awXMaCdKXoaj38YmGlTy",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/64/646b05cc-6827-4a5e-86a3-dfc6261a54f2.7c5c0.png",
+      "sha256": "8cc1cfffd1d490d3d56ab0255f2c26d36326888f087b219c942b91ce15266f4f",
+      "bytes": 9338,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 121,
+          "y": 122,
+          "width": 89,
+          "height": 89
+        },
+        "offset": {
+          "x": -1,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 47,
+      "id": "sprite-frame-47",
+      "name": "di_5",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "851EHuQD9KcKc8r5GtrHuC",
+      "textureUuid": "2ey7MPuYRJFrd8i0RV5nW/",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/2e/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+      "sha256": "a2e565bf1a229761c60163dd770370f68bdc4c94ea07e63b40f9b38513d36726",
+      "bytes": 334,
+      "canvas": {
+        "width": 6,
+        "height": 6,
+        "bitDepth": 1,
+        "colorType": 3,
+        "hasTransparencyChunk": false,
+        "alpha": "opaque"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 6
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 6,
+          "height": 6
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "background-primitive",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 48,
+      "id": "sprite-frame-48",
+      "name": "caidai7",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "8fsu1CBz5Lt4/J17waAtZw",
+      "textureUuid": "66C9D9J5tDDpUDp5dZGtHA",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/66/660bd0fd-279b-430e-9503-a797591ad1c0.162cd.png",
+      "sha256": "9d8e966446e6b544fb98752664ad04c8fa16325e7ddc8f68293f8a1f4022015d",
+      "bytes": 10844,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 40,
+          "y": 56,
+          "width": 322,
+          "height": 160
+        },
+        "offset": {
+          "x": 2,
+          "y": -28
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 51,
+      "id": "sprite-frame-51",
+      "name": "di_8",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "98SWCT4JxLKL9Eu+fL6Uh4",
+      "textureUuid": "630Y3YL7xLXJQmlEmYwfli",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/63/63d18dd8-2fbc-4b5c-9426-944998c1f962.a1344.png",
+      "sha256": "7b65df8196b9e9ddb9646997d99e1aa18f6d364b606cd419c4c56c2cfdbb7d47",
+      "bytes": 45158,
+      "canvas": {
+        "width": 630,
+        "height": 422,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 2,
+          "y": 13,
+          "width": 626,
+          "height": 409
+        },
+        "offset": {
+          "x": 0,
+          "y": -6.5
+        },
+        "originalSize": {
+          "width": 630,
+          "height": 422
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 54,
+      "id": "sprite-frame-54",
+      "name": "di_10",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "9cU30EgVdIaqIbfvWLRbkG",
+      "textureUuid": "b9w6uLn39M5YHmPrn3krfw",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/b9/b9c3ab8b-9f7f-4ce5-81e6-3eb9f792b7f0.11797.png",
+      "sha256": "2e182b5cd5f5c9f73419211806865a2604c117b254ccec718772693e28c61096",
+      "bytes": 3031,
+      "canvas": {
+        "width": 182,
+        "height": 276,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 2,
+          "width": 179,
+          "height": 272
+        },
+        "offset": {
+          "x": -1.5,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 182,
+          "height": 276
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "plate-surface",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/b9c3ab8b-9f7f-4ce5-81e6-3eb9f792b7f0.11797.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 55,
+      "id": "sprite-frame-55",
+      "name": "yanhua2",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "a34QD/7l9J0K4tPdvlCKPP",
+      "textureUuid": "c7oXrnzdRJE6LFelg85OsI",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/c7/c7a17ae7-cdd4-4913-a2c5-7a583ce4eb08.77a42.png",
+      "sha256": "eab1dfda7d85d34100c92f26291fec61763500eb544991ee32196663dc06a3b5",
+      "bytes": 25981,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 93,
+          "y": 94,
+          "width": 145,
+          "height": 145
+        },
+        "offset": {
+          "x": -1,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 57,
+      "id": "sprite-frame-57",
+      "name": "pz_5",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "a63uXaNZhJX7/isIlXVSyk",
+      "textureUuid": "80njo3FyJC7Yvets5lGMHf",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/80/809e3a37-1722-42ed-8bde-b6ce6518c1df.93b56.png",
+      "sha256": "d154acb13f1299649b62801381c244de49ffa24e317fe8cc2ab9d4ad5b584e04",
+      "bytes": 6868,
+      "canvas": {
+        "width": 54,
+        "height": 54,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 54,
+          "height": 54
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 54,
+          "height": 54
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "screw-color",
+      "sourceRuntimeVisualColor": "brown",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/809e3a37-1722-42ed-8bde-b6ce6518c1df.93b56.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 58,
+      "id": "sprite-frame-58",
+      "name": "di_2",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "a7V3ZKSQ5Nn76kmVROJGvG",
+      "textureUuid": "2bpp9XsZNIV4W27ty+tFD8",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/2b/2ba69f57-b193-4857-85b6-eedcbeb450fc.8bf88.png",
+      "sha256": "d6842ef74a988c1e543bc68dfe02155a91ae1d1b9ab5b1d7b88ebedcb7ac4bcc",
+      "bytes": 5109,
+      "canvas": {
+        "width": 178,
+        "height": 62,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 178,
+          "height": 62
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 178,
+          "height": 62
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 59,
+      "id": "sprite-frame-59",
+      "name": "di_6",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "aagmrjBhNNj45f3FaMh0BJ",
+      "textureUuid": "727BmaYw5FP7vxgVXZDR9W",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/72/72ec199a-630e-453f-bbf1-8155d90d1f56.c9190.png",
+      "sha256": "8f45c5c179861c76d6d1eede8e016495475eacd2e5dafe5221bad11d71582db0",
+      "bytes": 45487,
+      "canvas": {
+        "width": 630,
+        "height": 422,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 2,
+          "y": 13,
+          "width": 626,
+          "height": 409
+        },
+        "offset": {
+          "x": 0,
+          "y": -6.5
+        },
+        "originalSize": {
+          "width": 630,
+          "height": 422
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 60,
+      "id": "sprite-frame-60",
+      "name": "di_5",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "abxikOsdlJhIZqXtwzWANM",
+      "textureUuid": "a6MCPtsEdKRIzdhan5x0WZ",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/a6/a63023ed-b047-4a44-8cdd-85a9f9c74599.5762d.png",
+      "sha256": "78afd777a52717f964ad3aadf51859ba747805267c5b52ea9406646e112c9bbd",
+      "bytes": 8127,
+      "canvas": {
+        "width": 616,
+        "height": 268,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 616,
+          "height": 267
+        },
+        "offset": {
+          "x": 0,
+          "y": 0.5
+        },
+        "originalSize": {
+          "width": 616,
+          "height": 268
+        },
+        "capInsets": [
+          189,
+          94,
+          189,
+          101
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 61,
+      "id": "sprite-frame-61",
+      "name": "icon_9",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "afp9oE5K9D2IN7wBzcm+FF",
+      "textureUuid": "52AH/hhU5MB74CcVfqBzFW",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/52/52007fe1-854e-4c07-be02-7157ea073156.3b15d.png",
+      "sha256": "5e3ba18403e444149bf022afdef749389a54dd6cab35d89908b16c84b49afd31",
+      "bytes": 4480,
+      "canvas": {
+        "width": 40,
+        "height": 40,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 40,
+          "height": 40
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 40,
+          "height": 40
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "hole",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/52007fe1-854e-4c07-be02-7157ea073156.3b15d.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 62,
+      "id": "sprite-frame-62",
+      "name": "di_4",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "b2w2CkNN1InrJyAbbC1JoB",
+      "textureUuid": "fc5rjH0adDw4lGb+/x5dxk",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/fc/fce6b8c7-d1a7-43c3-8946-6feff1e5dc64.f878c.png",
+      "sha256": "cdf811060f7f71331ee4f3cddba28062c15a4da43c04ded43a7584b1eaaf4363",
+      "bytes": 334,
+      "canvas": {
+        "width": 6,
+        "height": 6,
+        "bitDepth": 1,
+        "colorType": 3,
+        "hasTransparencyChunk": false,
+        "alpha": "opaque"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 6
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 6,
+          "height": 6
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "background-primitive",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/fce6b8c7-d1a7-43c3-8946-6feff1e5dc64.f878c.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 66,
+      "id": "sprite-frame-66",
+      "name": "gb_1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "baYxMia89OD40xeAbiWAPJ",
+      "textureUuid": "63fVFRiZRHG5caxmRw6kq1",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/63/637d5151-8994-471b-971a-c66470ea4ab5.31fa5.png",
+      "sha256": "208aee8cf3386ad372f275fd08d5e84c137c844748c8bb531149dab8f513a315",
+      "bytes": 12106,
+      "canvas": {
+        "width": 70,
+        "height": 70,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 70,
+          "height": 70
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 70,
+          "height": 70
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "close-control",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/637d5151-8994-471b-971a-c66470ea4ab5.31fa5.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 67,
+      "id": "sprite-frame-67",
+      "name": "di_1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "bawm+LRWVMgbPNPX88G4zm",
+      "textureUuid": "f1QDpxS85DKIVb+gddJH8C",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/f1/f1403a71-4bce-4328-855b-fa075d247f02.7cbd4.png",
+      "sha256": "bd42a510cb2819af6d85a6c92b9699a5c9df628bec05bdb6a4c0cc36889d3a9d",
+      "bytes": 894,
+      "canvas": {
+        "width": 84,
+        "height": 240,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 240
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 84,
+          "height": 240
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "target-box-frame",
+      "sourceRuntimeVisualColor": "pink",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/f1403a71-4bce-4328-855b-fa075d247f02.7cbd4.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 69,
+      "id": "sprite-frame-69",
+      "name": "pz_3",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "bfEU4+zaRDZbPBwmKxCzzp",
+      "textureUuid": "40gjt86vhPYL+XbbbjZO+i",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/40/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c.png",
+      "sha256": "992217fae72ca3d8326d34b8f0f7f6bf89de1859cf1f91a34880b5e8add8e5e0",
+      "bytes": 6651,
+      "canvas": {
+        "width": 54,
+        "height": 54,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 54,
+          "height": 54
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 54,
+          "height": 54
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "screw-color",
+      "sourceRuntimeVisualColor": "orange",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 70,
+      "id": "sprite-frame-70",
+      "name": "pz_1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "c3fo3Hd39F/KElhaQCW02W",
+      "textureUuid": "efYcr8ibRDMKJUW3mnh6pz",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/ef/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc.png",
+      "sha256": "a734edd91e3b47e19f3a6248caa5ec996bac0430c979d481da3b17f6a1fc67ed",
+      "bytes": 6801,
+      "canvas": {
+        "width": 54,
+        "height": 54,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 54,
+          "height": 54
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 54,
+          "height": 54
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "screw-color",
+      "sourceRuntimeVisualColor": "pink",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 71,
+      "id": "sprite-frame-71",
+      "name": "caidai8",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "c7pXg/E7NLTpRrcpIgcQRC",
+      "textureUuid": "64OAvPjgNJTqYD+N7O3v8V",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/64/64380bcf-8e03-494e-a603-f8decedeff15.67206.png",
+      "sha256": "a77e60f7c64c2c73f6275cfb666a6302a8fcb6ef453bdf1ab587a7750027dcaa",
+      "bytes": 10298,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 39,
+          "y": 63,
+          "width": 311,
+          "height": 153
+        },
+        "offset": {
+          "x": -4.5,
+          "y": -31.5
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 72,
+      "id": "sprite-frame-72",
+      "name": "tb_1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "ca5ubddiJO65mcfyga866c",
+      "textureUuid": "baHvqMBQZKqa3LXMP8pIbt",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/ba/ba1efa8c-0506-4aa9-adcb-5cc3fca486ed.13e8b.png",
+      "sha256": "36c7d5dc491ec8232707e05cd3919c5356c081b770f815a88684726936761cd5",
+      "bytes": 6398,
+      "canvas": {
+        "width": 76,
+        "height": 72,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 75,
+          "height": 72
+        },
+        "offset": {
+          "x": -0.5,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 76,
+          "height": 72
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 73,
+      "id": "sprite-frame-73",
+      "name": "pz_2",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "cb6n6QKD5GB6i275o19y3N",
+      "textureUuid": "76k8PCO0JJnY6nUvHGDlD+",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/76/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49.png",
+      "sha256": "8bdbcb5ab2a787b2f7d2c31cf83ab3d1f2eaed9ed8fc2f586acbc60960ec17f9",
+      "bytes": 6678,
+      "canvas": {
+        "width": 54,
+        "height": 54,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 54,
+          "height": 54
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 54,
+          "height": 54
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "screw-color",
+      "sourceRuntimeVisualColor": "yellow",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 74,
+      "id": "sprite-frame-74",
+      "name": "yanhua12",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "d6BPFZMK5KZrkGNgxMOz5p",
+      "textureUuid": "b4OBU4duBOH4L2TzPX6k7b",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/b4/b4381538-76e0-4e1f-82f6-4f33d7ea4edb.0ec6d.png",
+      "sha256": "af43b7619629c590ce040c4f1026c5103f413028a853a08c53f58221c7cce9da",
+      "bytes": 10705,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 23,
+          "y": 34,
+          "width": 287,
+          "height": 265
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 77,
+      "id": "sprite-frame-77",
+      "name": "di_2",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "e0XnYp/YRHzZTKLlxytdiF",
+      "textureUuid": "d3MTpzO2RAzpGpsa1tmvGX",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/d3/d3313a73-3b64-40ce-91a9-b1ad6d9af197.d8081.png",
+      "sha256": "c274b86ea575b2aa00ecc87bbc679c6e8f85a611623e72df918f787d437c99de",
+      "bytes": 886,
+      "canvas": {
+        "width": 84,
+        "height": 240,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 84,
+          "height": 240
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 84,
+          "height": 240
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "target-box-frame",
+      "sourceRuntimeVisualColor": "yellow",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/d3313a73-3b64-40ce-91a9-b1ad6d9af197.d8081.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 78,
+      "id": "sprite-frame-78",
+      "name": "icon_2",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "e1DULPIV9JVpvVsme3Jxdp",
+      "textureUuid": "9cBQmXDyxHCaqRw0rP7H+x",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/9c/9c050997-0f2c-4709-aa91-c34acfec7fb1.38a71.png",
+      "sha256": "e94747459a140a4b2364627f938955522b0aebe65f87c69654cc21513d38820d",
+      "bytes": 15585,
+      "canvas": {
+        "width": 148,
+        "height": 96,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 96
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 148,
+          "height": 96
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "progress",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/9c050997-0f2c-4709-aa91-c34acfec7fb1.38a71.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 79,
+      "id": "sprite-frame-79",
+      "name": "quan",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "e2c/xwiwFJzrKipyeS5qHM",
+      "textureUuid": "bePQ1c07tMF5jB5/NLD5+R",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/be/be3d0d5c-d3bb-4c17-98c1-e7f34b0f9f91.997f5.png",
+      "sha256": "7f5ff108ed059d99cf990d097411e6a003e43b6ba3d19a98e65e860cf7d4eead",
+      "bytes": 1512,
+      "canvas": {
+        "width": 98,
+        "height": 98,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 98,
+          "height": 98
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 98,
+          "height": 98
+        },
+        "capInsets": [
+          46,
+          44,
+          47,
+          49
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 84,
+      "id": "sprite-frame-84",
+      "name": "yanhua9",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "edEMFNYW1PcJpVpb3vOOIJ",
+      "textureUuid": "f2vCRIkc1CU4uK999CXlWg",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/f2/f2bc2448-91cd-4253-8b8a-f7df425e55a0.69aea.png",
+      "sha256": "ef5c8ffcf92b9667f965476649de7cfc476c1ab55275c0a39dbd6676238a19c3",
+      "bytes": 89019,
+      "canvas": {
+        "width": 333,
+        "height": 333,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 21,
+          "y": 25,
+          "width": 292,
+          "height": 278
+        },
+        "offset": {
+          "x": 0.5,
+          "y": 2.5
+        },
+        "originalSize": {
+          "width": 333,
+          "height": 333
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 85,
+      "id": "sprite-frame-85",
+      "name": "jinbi",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "edeMHe17REMYjRjZrD0BLH",
+      "textureUuid": "c1FzUGjFpE9pgP+Nqr92Oh",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/c1/c1173506-8c5a-44f6-980f-f8daabf763a1.e47bb.png",
+      "sha256": "987ef04e7c30253f3078ca624f62c02fc347c18c4f6e06dc2c903bb578b74f9e",
+      "bytes": 6123,
+      "canvas": {
+        "width": 140,
+        "height": 140,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 10,
+          "y": 20,
+          "width": 122,
+          "height": 112
+        },
+        "offset": {
+          "x": 1,
+          "y": -6
+        },
+        "originalSize": {
+          "width": 140,
+          "height": 140
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 87,
+      "id": "sprite-frame-87",
+      "name": "di_3",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "eenrVt7GJBtrSlEBVgRu5j",
+      "textureUuid": "55gD8BXJdPLIzS+Nwzgmya",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/55/55803f01-5c97-4f2c-8cd2-f8dc33826c9a.690cb.png",
+      "sha256": "a97aa41c140f2d711ad73eb2996c66cf47049f495f27ca1209b9be76a49eb822",
+      "bytes": 4983,
+      "canvas": {
+        "width": 178,
+        "height": 62,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 178,
+          "height": 62
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 178,
+          "height": 62
+        },
+        "capInsets": [
+          36,
+          22,
+          40,
+          23
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-preparation",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 88,
+      "id": "sprite-frame-88",
+      "name": "anniu_2",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "f2V7UUHCxOsbOelQFI6t0r",
+      "textureUuid": "beGtfoC/BHx5QghluBo8F8",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/be/be1ad7e8-0bf0-47c7-9420-865b81a3c17c.25100.png",
+      "sha256": "a9783a05988e8646c20b56a2aa7211ab64478ded0fcd4767a8360001b11d6a8a",
+      "bytes": 5196,
+      "canvas": {
+        "width": 220,
+        "height": 88,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 1,
+          "y": 0,
+          "width": 218,
+          "height": 87
+        },
+        "offset": {
+          "x": 0,
+          "y": 0.5
+        },
+        "originalSize": {
+          "width": 220,
+          "height": 88
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 89,
+      "id": "sprite-frame-89",
+      "name": "di_1",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "f3omDDBXdCu7mvnJHdePs+",
+      "textureUuid": "58hi+OWYpIu5JjWURz2JtU",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/58/58862f8e-598a-48bb-9263-594473d89b54.e567d.png",
+      "sha256": "c243ea44daf85c9eb3960e47a8a3c629c80e0260233f2cc6683a4ec0650521c5",
+      "bytes": 13243,
+      "canvas": {
+        "width": 616,
+        "height": 436,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 616,
+          "height": 435
+        },
+        "offset": {
+          "x": 0,
+          "y": 0.5
+        },
+        "originalSize": {
+          "width": 616,
+          "height": 436
+        },
+        "capInsets": [
+          206,
+          157,
+          215,
+          98
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    },
+    {
+      "assetIndex": 90,
+      "id": "sprite-frame-90",
+      "name": "di_7",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "f4ohLrKxpKYqIQHKLbK8Ec",
+      "textureUuid": "59pbicq2FBQowHZpTDw+OQ",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/59/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238.png",
+      "sha256": "5ee8ac896e3feb96dc145871babcab4cf089c39c616a31449cfb685c58d178be",
+      "bytes": 774,
+      "canvas": {
+        "width": 53,
+        "height": 40,
+        "bitDepth": 8,
+        "colorType": 3,
+        "hasTransparencyChunk": true,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 53,
+          "height": 40
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "originalSize": {
+          "width": 53,
+          "height": 40
+        },
+        "capInsets": [
+          26,
+          0,
+          25,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "base-layer",
+      "category": "progress",
+      "sourceRuntimeVisualColor": null,
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/textures/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238.png",
+      "readiness": "source-complete-stage2-import-required"
+    },
+    {
+      "assetIndex": 91,
+      "id": "sprite-frame-91",
+      "name": "caidai2",
+      "type": "cc.SpriteFrame",
+      "assetUuid": "f6W8sxi7hE57QH0DYGt10Z",
+      "textureUuid": "e5Ei7xd3xLS6BGHdYqZ4+f",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/e5/e5122ef1-777c-4b4b-a046-1dd62a678f9f.73202.png",
+      "sha256": "62b77c759a59dee6194cddfb58a3d396ad05996183e17d02275c5115bec0800a",
+      "bytes": 29728,
+      "canvas": {
+        "width": 398,
+        "height": 216,
+        "bitDepth": 8,
+        "colorType": 6,
+        "hasTransparencyChunk": false,
+        "alpha": "present"
+      },
+      "spriteFrame": {
+        "rect": {
+          "x": 17,
+          "y": 0,
+          "width": 362,
+          "height": 203
+        },
+        "offset": {
+          "x": -1,
+          "y": 6.5
+        },
+        "originalSize": {
+          "width": 398,
+          "height": 216
+        },
+        "capInsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotated": false,
+        "pivotSource": "consumer-node-anchorPoint-in-serialized-prefab"
+      },
+      "importContract": {
+        "mipmaps": false,
+        "minFilter": 9729,
+        "magFilter": 9729,
+        "wrapS": 33071,
+        "wrapT": 33071,
+        "premultiplyAlpha": false,
+        "flipY": false,
+        "packable": true,
+        "preserveTrimOffsetOriginalSizeAndCapInsets": true
+      },
+      "owner": "gearbox-post-or-unopened-non-base",
+      "category": "non-base-source-art",
+      "sourceRuntimeVisualColor": null,
+      "decision": "defer-do-not-import-for-stage2-base",
+      "plannedRuntimePath": null,
+      "readiness": "audited-deferred-outside-stage2-base"
+    }
+  ],
+  "audio": [
+    {
+      "assetIndex": 13,
+      "name": "ban",
+      "type": "cc.AudioClip",
+      "assetUuid": "245CbgAYpPerBL5wpvaMQ+",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/24/24e426e0-018a-4f7a-b04b-e70a6f68c43e.6114b.mp3",
+      "sha256": "3c836ca8728e641f18ca9cfb712aa31f9121bbba8931a8eebbeeb1a8f58fb28c",
+      "bytes": 3806,
+      "format": "mp3",
+      "durationSeconds": 0.287347,
+      "owner": "base-layer",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/audio/24e426e0-018a-4f7a-b04b-e70a6f68c43e.6114b.mp3"
+    },
+    {
+      "assetIndex": 34,
+      "name": "fly_back",
+      "type": "cc.AudioClip",
+      "assetUuid": "4eWgK+31tIUJdAKVhqqiZv",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/4e/4e5a02be-df5b-4850-9740-29586aaa266f.bf8e8.mp3",
+      "sha256": "cc334d5f3dc5dc116207e2eff29f9fb7ca6ace8f80d7909b72ad7e172d18d758",
+      "bytes": 4414,
+      "format": "mp3",
+      "durationSeconds": 0.365167,
+      "owner": "base-layer",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/audio/4e5a02be-df5b-4850-9740-29586aaa266f.bf8e8.mp3"
+    },
+    {
+      "assetIndex": 35,
+      "name": "bg",
+      "type": "cc.AudioClip",
+      "assetUuid": "58FnbJY2FNI5j/4gl2sbcm",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/58/581676c9-6361-4d23-98ff-e20976b1b726.89523.mp3",
+      "sha256": "44de66f19ada8b0662a774cbee7beb1e1891d568d4ab5352c51494486871b5fd",
+      "bytes": 725515,
+      "format": "mp3",
+      "durationSeconds": 89.82,
+      "owner": "base-layer",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/audio/581676c9-6361-4d23-98ff-e20976b1b726.89523.mp3"
+    },
+    {
+      "assetIndex": 53,
+      "name": "lose",
+      "type": "cc.AudioClip",
+      "assetUuid": "997R5mF3NFUrI5qKFU27CR",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/99/99ed1e66-1773-4552-b239-a8a154dbb091.2b999.ogg",
+      "sha256": "74014f1b9d1667e166e80f566968a002ef8687d830b0951ee6a10142300f9dd2",
+      "bytes": 14318,
+      "format": "ogg",
+      "durationSeconds": 1.854694,
+      "owner": "gearbox-post",
+      "decision": "audited-deferred-outside-stage2-base",
+      "plannedRuntimePath": null
+    },
+    {
+      "assetIndex": 75,
+      "name": "booster_collect",
+      "type": "cc.AudioClip",
+      "assetUuid": "d9ZuG7R19C2KO4Gav+S5Dh",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/d9/d966e1bb-475f-42d8-a3b8-19abfe4b90e1.45055.mp3",
+      "sha256": "8e52d4ea5801d2cf73f94459c7ba8b6d23464b27d11abf7d8facea01acd78b01",
+      "bytes": 8950,
+      "format": "mp3",
+      "durationSeconds": 1.274,
+      "owner": "base-layer",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/audio/d966e1bb-475f-42d8-a3b8-19abfe4b90e1.45055.mp3"
+    },
+    {
+      "assetIndex": 76,
+      "name": "treasurebox_click",
+      "type": "cc.AudioClip",
+      "assetUuid": "daKRhDQZNHFahWkoMZDZFh",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/da/da291843-4193-4715-a856-9283190d9161.6fc7e.mp3",
+      "sha256": "8ce259bd62b1bf6258cab16f2f54001f5ae5985e03c9d80242082b2276394a9e",
+      "bytes": 6292,
+      "format": "mp3",
+      "durationSeconds": 0.521667,
+      "owner": "base-layer",
+      "decision": "required-byte-preserving-import-for-stage2",
+      "plannedRuntimePath": "assets/app/gameplay/resources/source/audio/da291843-4193-4715-a856-9283190d9161.6fc7e.mp3"
+    },
+    {
+      "assetIndex": 82,
+      "name": "win",
+      "type": "cc.AudioClip",
+      "assetUuid": "e9dBjeGL1KIY2Hk2s0tjqO",
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/e9/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e.ogg",
+      "sha256": "6da9feb112c85868b25d2deb0e88ad6311435459146a1f5e24425dd6b9e2719c",
+      "bytes": 20398,
+      "format": "ogg",
+      "durationSeconds": 3.108571,
+      "owner": "gearbox-post",
+      "decision": "audited-deferred-outside-stage2-base",
+      "plannedRuntimePath": null
+    }
+  ],
+  "prefabs": [
+    {
+      "assetIndex": 0,
+      "name": "GameScrewView",
+      "type": "cc.Prefab",
+      "assetUuid": "06rZ2WUuNJf5wumY3dzJMm",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/GameScrewView.prefab"
+    },
+    {
+      "assetIndex": 5,
+      "name": "FirstWinView",
+      "type": "cc.Prefab",
+      "assetUuid": "1eTTU+7OlKU7vSyGkbGx4p",
+      "owner": "gearbox-or-unopened-non-base",
+      "decision": "audited-deferred-outside-stage2-base",
+      "plannedRuntimePath": null
+    },
+    {
+      "assetIndex": 6,
+      "name": "CustomsView",
+      "type": "cc.Prefab",
+      "assetUuid": "2065u4liRKiKWgT9gWQ9uw",
+      "owner": "gearbox-or-unopened-non-base",
+      "decision": "audited-deferred-outside-stage2-base",
+      "plannedRuntimePath": null
+    },
+    {
+      "assetIndex": 11,
+      "name": "Customs5",
+      "type": "cc.Prefab",
+      "assetUuid": "239AZhUpNFWLwYLK2F5ORI",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Customs5.prefab"
+    },
+    {
+      "assetIndex": 12,
+      "name": "ExitView",
+      "type": "cc.Prefab",
+      "assetUuid": "24vLs8ZdZP+7mRWhjlFTD2",
+      "owner": "gearbox-or-unopened-non-base",
+      "decision": "audited-deferred-outside-stage2-base",
+      "plannedRuntimePath": null
+    },
+    {
+      "assetIndex": 20,
+      "name": "Customs1",
+      "type": "cc.Prefab",
+      "assetUuid": "31RMqE8m1NHa0Eo4+nuprt",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Customs1.prefab"
+    },
+    {
+      "assetIndex": 26,
+      "name": "Customs7",
+      "type": "cc.Prefab",
+      "assetUuid": "40MZL7QdNMAIyWtuCqKHR2",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Customs7.prefab"
+    },
+    {
+      "assetIndex": 28,
+      "name": "Customs2",
+      "type": "cc.Prefab",
+      "assetUuid": "45u5pBrddOI4gvVb7J2zzx",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Customs2.prefab"
+    },
+    {
+      "assetIndex": 32,
+      "name": "Game",
+      "type": "cc.Prefab",
+      "assetUuid": "4ano4YRfVB4Z13v2m/8pbH",
+      "owner": "gearbox-or-unopened-non-base",
+      "decision": "audited-deferred-outside-stage2-base",
+      "plannedRuntimePath": null
+    },
+    {
+      "assetIndex": 37,
+      "name": "Plate_5H_1",
+      "type": "cc.Prefab",
+      "assetUuid": "5aJgF++lNFHqN7+mISpMRi",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Plate_5H_1.prefab"
+    },
+    {
+      "assetIndex": 44,
+      "name": "Customs8",
+      "type": "cc.Prefab",
+      "assetUuid": "6fdct4bNJBlKoDIRez0koz",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Customs8.prefab"
+    },
+    {
+      "assetIndex": 50,
+      "name": "WinView",
+      "type": "cc.Prefab",
+      "assetUuid": "97ipDYXBBParkPUGwd3x+d",
+      "owner": "gearbox-or-unopened-non-base",
+      "decision": "audited-deferred-outside-stage2-base",
+      "plannedRuntimePath": null
+    },
+    {
+      "assetIndex": 56,
+      "name": "Plate_4H_1",
+      "type": "cc.Prefab",
+      "assetUuid": "a54lE2EwVPxI6mvN7mta4N",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Plate_4H_1.prefab"
+    },
+    {
+      "assetIndex": 63,
+      "name": "Plate_3H_1",
+      "type": "cc.Prefab",
+      "assetUuid": "b4Bp8tLORLTofQnG0nO+J8",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Plate_3H_1.prefab"
+    },
+    {
+      "assetIndex": 64,
+      "name": "Customs6",
+      "type": "cc.Prefab",
+      "assetUuid": "b7cVqeTypD85NHOVpHuUuv",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Customs6.prefab"
+    },
+    {
+      "assetIndex": 65,
+      "name": "Screw1",
+      "type": "cc.Prefab",
+      "assetUuid": "b9FUu4tqdKw46qfM1PtL62",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Screw1.prefab"
+    },
+    {
+      "assetIndex": 68,
+      "name": "Customs4",
+      "type": "cc.Prefab",
+      "assetUuid": "bbAvs1mflBha4SJJ0I4Rf2",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Customs4.prefab"
+    },
+    {
+      "assetIndex": 80,
+      "name": "Customs3",
+      "type": "cc.Prefab",
+      "assetUuid": "e3UhacjMRKN7qEEJyHNdk6",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Customs3.prefab"
+    },
+    {
+      "assetIndex": 81,
+      "name": "Plate_3H_2",
+      "type": "cc.Prefab",
+      "assetUuid": "e5mL2qnXlM+bH3Xu2sz89m",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Plate_3H_2.prefab"
+    },
+    {
+      "assetIndex": 83,
+      "name": "FailedView",
+      "type": "cc.Prefab",
+      "assetUuid": "e9ngc24dVPxZZjq0tQTkYM",
+      "owner": "gearbox-or-unopened-non-base",
+      "decision": "audited-deferred-outside-stage2-base",
+      "plannedRuntimePath": null
+    },
+    {
+      "assetIndex": 86,
+      "name": "Hole",
+      "type": "cc.Prefab",
+      "assetUuid": "eeMvhhEWFPdL74kRunZH39",
+      "owner": "base-layer",
+      "decision": "reconstruct-as-cocos-3-prefab-from-serialized-source",
+      "plannedRuntimePath": "assets/app/gameplay/presentation/prefabs/Hole.prefab"
+    }
+  ],
+  "animations": [
+    {
+      "assetIndex": 49,
+      "name": "newbieTaskGuide",
+      "type": "cc.AnimationClip",
+      "assetUuid": "94snBCFiFBq59NQpnG6cjv",
+      "durationSeconds": 1.75,
+      "speed": 0.5,
+      "wrapMode": 2,
+      "owner": "base-layer",
+      "decision": "rebuild-cocos-3-animation-clip-from-serialized-timeline"
+    },
+    {
+      "assetIndex": 52,
+      "name": "work",
+      "type": "cc.AnimationClip",
+      "assetUuid": "99p70j3JhLWqyHNsuqi/Lj",
+      "durationSeconds": 1.8333333333333333,
+      "speed": null,
+      "wrapMode": null,
+      "owner": "gearbox-post",
+      "decision": "audited-deferred-outside-stage2-base"
+    }
+  ],
+  "otherSerializedAssets": [
+    {
+      "assetIndex": 17,
+      "name": "helloworld",
+      "type": "cc.SceneAsset",
+      "assetUuid": "2dL3kvpAxJu6GJ7RdqJG5J"
+    }
+  ],
+  "serializedGeometry": {
+    "gameScrewView": {
+      "designSize": {
+        "width": 720,
+        "height": 1280
+      },
+      "rootPosition": {
+        "x": 360,
+        "y": 640
+      },
+      "backgroundSize": {
+        "width": 720,
+        "height": 1280
+      },
+      "hudPanel": {
+        "position": {
+          "x": 0,
+          "y": 415
+        },
+        "size": {
+          "width": 720,
+          "height": 550
+        }
+      },
+      "targetBoxes": {
+        "containerPosition": {
+          "x": 0,
+          "y": -34.265
+        },
+        "containerSize": {
+          "width": 524,
+          "height": 200
+        },
+        "boxX": [
+          -178,
+          0,
+          178
+        ],
+        "boxNodeSize": {
+          "width": 168,
+          "height": 100
+        },
+        "frameSize": {
+          "width": 84,
+          "height": 240
+        },
+        "holePositions": [
+          {
+            "x": -40,
+            "y": -26
+          },
+          {
+            "x": 40,
+            "y": -26
+          },
+          {
+            "x": 0,
+            "y": 26
+          }
+        ],
+        "holeSize": {
+          "width": 40,
+          "height": 40
+        }
+      },
+      "temporaryTray": {
+        "position": {
+          "x": 0,
+          "y": -213.51
+        },
+        "size": {
+          "width": 336,
+          "height": 40
+        },
+        "slotX": [
+          -128,
+          -64,
+          0,
+          64,
+          128
+        ],
+        "slotSize": {
+          "width": 40,
+          "height": 40
+        }
+      },
+      "close": {
+        "position": {
+          "x": -311.933,
+          "y": 163.205
+        },
+        "size": {
+          "width": 70,
+          "height": 70
+        }
+      },
+      "levelTitleBackground": {
+        "position": {
+          "x": 0,
+          "y": 132.238
+        },
+        "size": {
+          "width": 200,
+          "height": 40
+        }
+      },
+      "progress": {
+        "position": {
+          "x": 278.305,
+          "y": -214.864
+        },
+        "size": {
+          "width": 148,
+          "height": 96
+        },
+        "barChild": {
+          "position": {
+            "x": 0,
+            "y": -48
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0
+          }
+        },
+        "labelPosition": {
+          "x": -11,
+          "y": -37.591
+        }
+      },
+      "gameContentPosition": {
+        "x": 0,
+        "y": -163.187
+      }
+    },
+    "plateArchetypes": [
+      {
+        "assetIndex": 63,
+        "id": "Plate3H1",
+        "spriteAssetIndex": 24,
+        "holes": [
+          {
+            "x": 0,
+            "y": -34
+          },
+          {
+            "x": -44,
+            "y": 34
+          },
+          {
+            "x": 44,
+            "y": 34
+          }
+        ],
+        "rootPhysicsBoxColliders": 11,
+        "coverageBoxColliders": 6,
+        "rigidBody": {
+          "gravityScale": 2,
+          "angularDamping": 0.2
+        }
+      },
+      {
+        "assetIndex": 81,
+        "id": "Plate3H2",
+        "spriteAssetIndex": 54,
+        "holes": [
+          {
+            "x": 0,
+            "y": -60
+          },
+          {
+            "x": -50,
+            "y": 40
+          },
+          {
+            "x": 50,
+            "y": 40
+          }
+        ],
+        "rootPhysicsBoxColliders": 13,
+        "coverageBoxColliders": 11
+      },
+      {
+        "assetIndex": 56,
+        "id": "Plate4H1",
+        "spriteAssetIndex": 3,
+        "holes": [
+          {
+            "x": -95,
+            "y": -95
+          },
+          {
+            "x": -95,
+            "y": 95
+          },
+          {
+            "x": 95,
+            "y": 95
+          },
+          {
+            "x": 95,
+            "y": -95
+          }
+        ],
+        "rootPhysicsBoxColliders": 11,
+        "coverageBoxColliders": 9
+      },
+      {
+        "assetIndex": 37,
+        "id": "Plate5H1",
+        "spriteAssetIndex": 4,
+        "holes": [
+          {
+            "x": -95,
+            "y": -95
+          },
+          {
+            "x": -95,
+            "y": 95
+          },
+          {
+            "x": 95,
+            "y": 95
+          },
+          {
+            "x": 95,
+            "y": -95
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "rootPhysicsBoxColliders": 12,
+        "coverageBoxColliders": 9
+      }
+    ]
+  },
+  "levels": {
+    "configPath": "docs/base-layer/config/level-catalog.proposed.json",
+    "configSha256": "3bab8442e93b2bdcbffa2e7c0e3388b7849ffec82051a5ee3bc422e6afd90050",
+    "sourceLayouts": [
+      {
+        "id": "Customs1",
+        "sourceDisplayLevel": 1,
+        "evidencePath": "docs/reference/base-layer/source-layouts/level-01.json",
+        "sha256": "d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea",
+        "layerCount": 1,
+        "plateCount": 4,
+        "holeCount": 15,
+        "tripleCount": 5
+      },
+      {
+        "id": "Customs2",
+        "sourceDisplayLevel": 2,
+        "evidencePath": "docs/reference/base-layer/source-layouts/level-02.json",
+        "sha256": "5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39",
+        "layerCount": 3,
+        "plateCount": 6,
+        "holeCount": 24,
+        "tripleCount": 8
+      },
+      {
+        "id": "Customs3",
+        "sourceDisplayLevel": 3,
+        "evidencePath": "docs/reference/base-layer/source-layouts/level-03.json",
+        "sha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80",
+        "layerCount": 8,
+        "plateCount": 15,
+        "holeCount": 57,
+        "tripleCount": 19
+      },
+      {
+        "id": "Customs4",
+        "sourceDisplayLevel": 4,
+        "evidencePath": "docs/reference/base-layer/source-layouts/level-04.json",
+        "sha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd",
+        "layerCount": 4,
+        "plateCount": 13,
+        "holeCount": 48,
+        "tripleCount": 16
+      },
+      {
+        "id": "Customs5",
+        "sourceDisplayLevel": 5,
+        "evidencePath": "docs/reference/base-layer/source-layouts/level-05.json",
+        "sha256": "b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078",
+        "layerCount": 4,
+        "plateCount": 11,
+        "holeCount": 39,
+        "tripleCount": 13
+      },
+      {
+        "id": "Customs6",
+        "sourceDisplayLevel": 6,
+        "evidencePath": "docs/reference/base-layer/source-layouts/level-06.json",
+        "sha256": "f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526",
+        "layerCount": 4,
+        "plateCount": 13,
+        "holeCount": 48,
+        "tripleCount": 16
+      },
+      {
+        "id": "Customs7",
+        "sourceDisplayLevel": 7,
+        "evidencePath": "docs/reference/base-layer/source-layouts/level-07.json",
+        "sha256": "ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434",
+        "layerCount": 6,
+        "plateCount": 18,
+        "holeCount": 69,
+        "tripleCount": 23
+      },
+      {
+        "id": "Customs8",
+        "sourceDisplayLevel": 8,
+        "evidencePath": "docs/reference/base-layer/source-layouts/level-08.json",
+        "sha256": "de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483",
+        "layerCount": 8,
+        "plateCount": 24,
+        "holeCount": 93,
+        "tripleCount": 31
+      }
+    ],
+    "configured": [
+      {
+        "index": 0,
+        "displayLevel": 1,
+        "sourceLayoutId": "Customs1",
+        "sourceLayoutSha256": "d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-01.json",
+        "geometryDetailSha256": "d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea",
+        "expectedLayerCount": 1,
+        "expectedPlateCount": 4,
+        "expectedHoleCount": 15,
+        "expectedTripleCount": 5,
+        "estimatedFirstClearSeconds": 75,
+        "tutorialProfileId": "tutorial.source-god-finger-v1"
+      },
+      {
+        "index": 1,
+        "displayLevel": 2,
+        "sourceLayoutId": "Customs2",
+        "sourceLayoutSha256": "5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-02.json",
+        "geometryDetailSha256": "5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39",
+        "expectedLayerCount": 3,
+        "expectedPlateCount": 6,
+        "expectedHoleCount": 24,
+        "expectedTripleCount": 8,
+        "estimatedFirstClearSeconds": 105,
+        "tutorialProfileId": "tutorial.none-v1"
+      },
+      {
+        "index": 2,
+        "displayLevel": 3,
+        "sourceLayoutId": "Customs3",
+        "sourceLayoutSha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-03.json",
+        "geometryDetailSha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80",
+        "expectedLayerCount": 8,
+        "expectedPlateCount": 15,
+        "expectedHoleCount": 57,
+        "expectedTripleCount": 19,
+        "estimatedFirstClearSeconds": 200,
+        "tutorialProfileId": "tutorial.source-god-finger-v1"
+      },
+      {
+        "index": 3,
+        "displayLevel": 4,
+        "sourceLayoutId": "Customs4",
+        "sourceLayoutSha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-04.json",
+        "geometryDetailSha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd",
+        "expectedLayerCount": 4,
+        "expectedPlateCount": 13,
+        "expectedHoleCount": 48,
+        "expectedTripleCount": 16,
+        "estimatedFirstClearSeconds": 175,
+        "tutorialProfileId": "tutorial.source-god-finger-v1"
+      },
+      {
+        "index": 4,
+        "displayLevel": 5,
+        "sourceLayoutId": "Customs5",
+        "sourceLayoutSha256": "b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-05.json",
+        "geometryDetailSha256": "b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078",
+        "expectedLayerCount": 4,
+        "expectedPlateCount": 11,
+        "expectedHoleCount": 39,
+        "expectedTripleCount": 13,
+        "estimatedFirstClearSeconds": 150,
+        "tutorialProfileId": "tutorial.none-v1"
+      },
+      {
+        "index": 5,
+        "displayLevel": 6,
+        "sourceLayoutId": "Customs6",
+        "sourceLayoutSha256": "f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-06.json",
+        "geometryDetailSha256": "f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526",
+        "expectedLayerCount": 4,
+        "expectedPlateCount": 13,
+        "expectedHoleCount": 48,
+        "expectedTripleCount": 16,
+        "estimatedFirstClearSeconds": 175,
+        "tutorialProfileId": "tutorial.none-v1"
+      },
+      {
+        "index": 6,
+        "displayLevel": 7,
+        "sourceLayoutId": "Customs7",
+        "sourceLayoutSha256": "ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-07.json",
+        "geometryDetailSha256": "ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434",
+        "expectedLayerCount": 6,
+        "expectedPlateCount": 18,
+        "expectedHoleCount": 69,
+        "expectedTripleCount": 23,
+        "estimatedFirstClearSeconds": 235,
+        "tutorialProfileId": "tutorial.none-v1"
+      },
+      {
+        "index": 7,
+        "displayLevel": 8,
+        "sourceLayoutId": "Customs8",
+        "sourceLayoutSha256": "de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-08.json",
+        "geometryDetailSha256": "de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483",
+        "expectedLayerCount": 8,
+        "expectedPlateCount": 24,
+        "expectedHoleCount": 93,
+        "expectedTripleCount": 31,
+        "estimatedFirstClearSeconds": 310,
+        "tutorialProfileId": "tutorial.none-v1"
+      },
+      {
+        "index": 8,
+        "displayLevel": 9,
+        "sourceLayoutId": "Customs3",
+        "sourceLayoutSha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-03.json",
+        "geometryDetailSha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80",
+        "expectedLayerCount": 8,
+        "expectedPlateCount": 15,
+        "expectedHoleCount": 57,
+        "expectedTripleCount": 19,
+        "estimatedFirstClearSeconds": 200,
+        "tutorialProfileId": "tutorial.source-god-finger-v1"
+      },
+      {
+        "index": 9,
+        "displayLevel": 10,
+        "sourceLayoutId": "Customs4",
+        "sourceLayoutSha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd",
+        "geometryDetailPath": "docs/reference/base-layer/source-layouts/level-04.json",
+        "geometryDetailSha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd",
+        "expectedLayerCount": 4,
+        "expectedPlateCount": 13,
+        "expectedHoleCount": 48,
+        "expectedTripleCount": 16,
+        "estimatedFirstClearSeconds": 175,
+        "tutorialProfileId": "tutorial.source-god-finger-v1"
+      }
+    ],
+    "configuredTotals": {
+      "plates": 132,
+      "holes": 498,
+      "triples": 166,
+      "estimatedFirstClearSeconds": 1800
+    },
+    "deterministicSeeds": [
+      0,
+      305419896,
+      3735928559
+    ]
+  },
+  "excludedOrDeferred": {
+    "sourceSplash": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/splash.85cfd.png",
+    "sourceFavicon": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/favicon.8de18.ico",
+    "generatedInternalWhiteTexture": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+    "externalPortalImages": "unclassified-forbidden-for-use",
+    "selectorAndResultArt": "audited-but-deferred-to-Gearbox-owned-stages",
+    "userScreenshots": "comparison-only-never-import"
+  },
+  "nonBlockingRuntimeQcRisks": [
+    "system-default Vietnamese glyph rasterization differs across Chrome/OS",
+    "audio volume overlap looping and final mix were not audibly isolated in source evidence",
+    "Cocos Creator 3 physics/contact routing and plate fall feel require Browser Preview validation",
+    "gameplay screenshots are incomplete for Level 5 and absent for Levels 6-10",
+    "responsive safe-area behavior is not source-backed beyond the 720x1280 primary profile"
+  ]
+}

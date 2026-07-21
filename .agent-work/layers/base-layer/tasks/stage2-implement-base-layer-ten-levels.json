@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-implement-base-layer-ten-levels",
+  "layerId": "base-layer",
+  "kind": "delivery",
+  "status": "active",
+  "title": "Implement the independently runnable ten-level Base Layer",
+  "acceptanceIds": [
+    "BL-GD-001",
+    "BL-CONFIG-001",
+    "BL-CONFIG-002",
+    "BL-ELEMENT-001",
+    "BL-LEVEL-001",
+    "BL-LEVEL-002",
+    "BL-DURATION-001",
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gameplay",
+    "docs/base-layer",
+    "test/base-layer",
+    "extensions/base-layer-lab"
+  ],
+  "contextPackIds": [
+    "corrective-stage1-correct-base-shuffle-draw-source-parity",
+    "stage2-base-production-design",
+    "stage2-base-production-contract-config",
+    "stage2-base-production-resource-target"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-gate1-approval-and-open-stage2"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "player-visible",
+    "qualityCheckId": "qc-stage2-base-layer-ten-levels"
+  },
+  "needsRevalidation": false
+}

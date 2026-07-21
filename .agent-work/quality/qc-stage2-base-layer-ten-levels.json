@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-stage2-base-layer-ten-levels",
+  "producerTaskId": "stage2-implement-base-layer-ten-levels",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "status": "ready-for-implementation",
+  "creativeFreedomPercent": 20,
+  "targetOutputPackPath": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
+  "resourceReportPath": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md",
+  "resourceStatus": "pass",
+  "reviewRounds": [],
+  "findings": []
+}

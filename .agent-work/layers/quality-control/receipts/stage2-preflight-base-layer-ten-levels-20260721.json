@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-preflight-base-layer-ten-levels-20260721",
+  "taskId": "stage2-preflight-base-layer-ten-levels",
+  "producerTaskId": "stage2-implement-base-layer-ten-levels",
+  "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+  "layerId": "quality-control",
+  "agentId": "quality-control-agent",
+  "createdAt": "2026-07-21T21:55:42.7870253+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "workerDisposition": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "objective": "Independently define the player-visible target and exhaustively audit supplied resources for the ten-level Cocos Base Layer before producer activation, excluding the withdrawn supplement and without editing producer-owned output.",
+  "acceptanceIds": [
+    "QC-S2-PREFLIGHT-TARGET-001",
+    "QC-S2-PREFLIGHT-RESOURCE-001",
+    "QC-S2-PREFLIGHT-GEOMETRY-001",
+    "QC-S2-PREFLIGHT-AUTHORITY-001",
+    "QC-S2-PREFLIGHT-BOUNDARY-001"
+  ],
+  "acceptanceOutcomes": [
+    {
+      "id": "QC-S2-PREFLIGHT-TARGET-001",
+      "result": "PASS",
+      "evidence": "TARGET-OUTPUT.md defines six ordered Stage 2 Base slices, exact entry/action/result/error checkpoints, 720x1280 Chrome profile, 10x3 seed matrix, game-feel timings, balance formulas and evidence-capture requirements without preapproving implementation output."
+    },
+    {
+      "id": "QC-S2-PREFLIGHT-RESOURCE-001",
+      "result": "PASS",
+      "evidence": "RESOURCE-REPORT.md and RESOURCE-MANIFEST.json account for 61 PNG/61 SpriteFrame, 21 prefabs, two animations, seven audio clips, system/default font behavior, eight source layouts and ten configured levels; Base needs 22 sprites, 15 prefabs, one animation and five audio clips; importantMissing is empty and synthesisAuthorized is false."
+    },
+    {
+      "id": "QC-S2-PREFLIGHT-GEOMETRY-001",
+      "result": "PASS",
+      "evidence": "The target and machine manifest freeze serialized GameScrewView geometry, four plate archetypes, source frame trim/import metadata and ten exact config-to-layout id/hash/count mappings, including Level 9 to Customs3 and Level 10 to Customs4; no geometry is derived from screenshots."
+    },
+    {
+      "id": "QC-S2-PREFLIGHT-AUTHORITY-001",
+      "result": "PASS",
+      "evidence": "Canonical input, provider archive, compiled pack/config and approved runtime/portrait evidence are hash-bound; game-reference-supplement-20260720 is explicitly withdrawn and absent under inputs, while screenshots are QC-only and never runtime assets/config."
+    },
+    {
+      "id": "QC-S2-PREFLIGHT-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "Base terminates at factual pass/failure/cancel facts; selector, progression, X2, rewards, result panels, win/lose audio, navigation, persistence and final standalone delivery stay outside Stage 2 Base. The Base-only web artifact remains QC evidence, not deliverables/web-standalone.zip."
+    }
+  ],
+  "taskIdentity": {
+    "path": ".agent-work/layers/quality-control/tasks/stage2-preflight-base-layer-ten-levels.json",
+    "bytes": 1020,
+    "sha256": "8670c809852cb3b6271a16ccfa8bda918657c6f193f56bb751e6d44091755ed2",
+    "statusAtReceiptWrite": "active",
+    "needsRevalidationAtReceiptWrite": false
+  },
+  "hydration": {
+    "contextPackIdsRequested": [
+      "stage2-gate1-approved-handoff",
+      "quality-control",
+      "reference",
+      "base-layer",
+      "stage0-reference-config-baseline",
+      "stage0-base-config-baseline",
+      "stage0-level-target-source",
+      "stage0-provider-archive-source"
+    ],
+    "contextPackOrderResolved": [
+      "project-core",
+      "stage2-gate1-approved-handoff",
+      "quality-control",
+      "reference",
+      "base-layer",
+      "stage0-level-target-source",
+      "stage0-reference-config-baseline",
+      "stage0-base-config-baseline",
+      "stage0-provider-archive-source"
+    ],
+    "uniqueReadOrderEntries": 43,
+    "readEveryEntryCompletelyInExactHydratedOrder": true,
+    "tokenEstimate": 100461,
+    "tokenBudget": 200000
+  },
+  "outputs": [
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
+      "bytes": 12994,
+      "sha256": "b04e5e1c3e67b9be27e21879071454538379ba78581ba258226595e611e30a4a"
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-MANIFEST.json",
+      "bytes": 4037,
+      "sha256": "2f58f01facbc566eeba311d6367ea5b47ec67667915be2ab6e1f60a0ac5b7494"
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md",
+      "bytes": 11732,
+      "sha256": "bf7e598488b91408e5915bafd738d1ebf114b10b3febd1c3ae4732a6c92bdecf"
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json",
+      "bytes": 136783,
+      "sha256": "42a8b6245aafa8a7048f0bb8e34e610ba9c08334af4359b67e421e3654e2e328"
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/REVIEW-GUIDE.md",
+      "bytes": 4298,
+      "sha256": "5a13c60208c8d3aef3d44a57b096c3c43abbcc5437202fdfdc8cf8f62c37f417"
+    },
+    {
+      "path": ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+      "bytes": 541,
+      "sha256": "952ed0d680c088688089dedcf92019f8937c3080da12d777237e9ab0003a5f79"
+    }
+  ],
+  "privateTools": [
+    {
+      "path": ".agent-work/layers/quality-control/scratch/build-stage2-resource-manifest.mjs",
+      "bytes": 19731,
+      "sha256": "1d95a00b255a9788f2d222ecfcc23863275840e2bed802793e46911a5d4cd6b9"
+    },
+    {
+      "path": ".agent-work/layers/quality-control/scratch/validate-stage2-preflight.mjs",
+      "bytes": 6541,
+      "sha256": "699cfc8d188fba799f9fc20c7b9326d8c4084fbb8d7f26e89a9777d98d071f6f"
+    }
+  ],
+  "resourceAudit": {
+    "disposition": "PASS_RESOURCE_PREFLIGHT",
+    "importantMissing": [],
+    "synthesisAuthorized": false,
+    "sourcePng": 61,
+    "spriteFrames": 61,
+    "baseSpriteFrames": 22,
+    "deferredSpriteFrames": 39,
+    "serializedPrefabs": 21,
+    "basePrefabs": 15,
+    "animationClips": 2,
+    "baseAnimationClips": 1,
+    "audioClips": 7,
+    "baseAudioClips": 5,
+    "standaloneFontFiles": 0,
+    "fontClassification": "not-missing-source-uses-cocos-system-default-font",
+    "configuredLevels": 10,
+    "uniqueSourceLayouts": 8,
+    "configuredTotals": {
+      "plates": 132,
+      "holes": 498,
+      "triples": 166
+    }
+  },
+  "directColorAudit": [
+    {
+      "sourceEnumValue": 0,
+      "frozenLogicalPaletteId": "yellow",
+      "visualColor": "pink",
+      "screwAssetIndex": 70,
+      "targetBoxAssetIndex": 67
+    },
+    {
+      "sourceEnumValue": 1,
+      "frozenLogicalPaletteId": "green",
+      "visualColor": "yellow",
+      "screwAssetIndex": 73,
+      "targetBoxAssetIndex": 77
+    },
+    {
+      "sourceEnumValue": 2,
+      "frozenLogicalPaletteId": "pink",
+      "visualColor": "orange",
+      "screwAssetIndex": 69,
+      "targetBoxAssetIndex": 29
+    },
+    {
+      "sourceEnumValue": 3,
+      "frozenLogicalPaletteId": "orange",
+      "visualColor": "green",
+      "screwAssetIndex": 25,
+      "targetBoxAssetIndex": 27
+    },
+    {
+      "sourceEnumValue": 4,
+      "frozenLogicalPaletteId": "brown",
+      "visualColor": "brown",
+      "screwAssetIndex": 57,
+      "targetBoxAssetIndex": 39
+    }
+  ],
+  "qualityPreflight": {
+    "status": "ready-for-implementation",
+    "resourceStatus": "pass",
+    "creativeFreedomPercent": 20,
+    "reviewRounds": 0,
+    "findings": 0,
+    "targetOutputPackPath": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
+    "resourceReportPath": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md",
+    "playerVisiblePassClaimed": false
+  },
+  "verification": {
+    "resourceGenerator": "PASS; exact expected counts and importantMissing=[]",
+    "preflightValidator": "PASS; valid=true; errors=0; all six public/machine files valid UTF-8 and JSON/links; every sprite/audio source byte/hash and every config-to-layout binding verified",
+    "workspaceFull": "PASS; valid=true; errors=0; warnings=0; layers=8; agents=8; tasks=57; activeTasks=1; requests=25; qualityChecks=1; frameworkRequests=0; contextPacks=65",
+    "layeredDocs": "PASS; one retention feature folder",
+    "canonicalReferencePackage": "valid-with-gaps; errors=0; warnings=0; declared evidence gaps=6",
+    "providerArchivePackage": "valid-with-gaps; errors=0; warnings=0; declared evidence gaps=5",
+    "levelCatalog": "PASS; strict AJV plus three closed-shape probes; 964 semantic assertions; 10 levels; 30 seeded board and queue checks",
+    "diffCheck": "PASS; no whitespace errors; informational LF-to-CRLF warnings only on pre-existing control-plane files"
+  },
+  "nonBlockingRuntimeQcRisks": [
+    "system-default Vietnamese glyph rasterization in Chrome/Windows",
+    "audio volume looping overlap and final mix",
+    "Cocos Creator 3 physics/contact routing and falling-plate feel",
+    "incomplete gameplay screenshots for Level 5 and no gameplay screenshots for Levels 6-10",
+    "responsive safe-area behavior outside the primary 720x1280 profile"
+  ],
+  "boundaries": {
+    "gate1LifecycleCommit": "0a2590651fad925e5b48a85c885299e580308cdd",
+    "stage2BaseAndQcPreflightOpen": true,
+    "gate2Approved": false,
+    "playerVisibleRuntimeReviewed": false,
+    "baseOnlyWebArtifactAccepted": false,
+    "finalStandaloneWebAccepted": false,
+    "gearboxRuntimeOpened": false,
+    "retentionImplementationOpened": false,
+    "integrationGameplayOrPlatformOpened": false,
+    "frameworkMutationAuthorized": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "publicWritesRestrictedTo": "docs/quality/stage2-implement-base-layer-ten-levels",
+    "privateWritesRestrictedTo": ".agent-work/layers/quality-control plus machine quality manifest",
+    "producerOwnedOutputChanged": false,
+    "rawReferenceChanged": false,
+    "frameworkWritePerformed": false,
+    "gitLifecycleChanged": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtReceiptWrite": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "receiptWrittenWhileTaskActive": true,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "producerActivatedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_AUDIT",
+    "nextOwner": "orchestrator, then stable base-layer-agent",
+    "nextAction": "Audit this active QC receipt and exact hashes, then activate stage2-implement-base-layer-ten-levels and require each player-visible slice to return through Chrome QC until final PASS.",
+    "nextUnopenedGate": "Gate 2",
+    "doNotInfer": "This preflight does not accept a Cocos scene, runtime visual, game feel, balance, Browser Preview capture, Base-only web artifact, final standalone web build, Gearbox/retention/Integration behavior or framework mutation."
+  }
+}

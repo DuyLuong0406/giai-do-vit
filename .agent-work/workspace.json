@@ -48,7 +48,8 @@
       "writeScopes": [
         "assets/app/gameplay",
         "docs/base-layer",
-        "test/base-layer"
+        "test/base-layer",
+        "extensions/base-layer-lab"
       ]
     },
     {
