@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "integration",
   "agentId": "integration-agent",
-  "runtimeStatus": "stopped",
-  "activeTaskId": null,
+  "runtimeStatus": "running",
+  "activeTaskId": "stage2-configure-cocos-project-settings",
   "lastHydratedTaskId": "stage2-configure-cocos-project-settings",
-  "lastHydratedAt": "2026-07-21T15:24:04.733Z"
+  "lastHydratedAt": "2026-07-21T16:44:02.314Z"
 }

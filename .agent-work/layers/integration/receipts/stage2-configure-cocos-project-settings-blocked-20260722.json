@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-configure-cocos-project-settings-blocked-20260722",
+  "taskId": "stage2-configure-cocos-project-settings",
+  "layerId": "integration",
+  "agentId": "integration-agent",
+  "createdAt": "2026-07-22T00:07:09.2559171+07:00",
+  "status": "BLOCKED_IN_PROGRESS",
+  "objective": "Configure the Cocos Creator 3.8.8 project through Project Settings UI for a 720x1280 portrait, 60 FPS Stage 2 Base runtime without hand-authoring Creator settings.",
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage2-configure-cocos-project-settings --json",
+    "contextPackOrder": [
+      "project-core",
+      "stage2-gate1-approved-handoff",
+      "stage2-cocos-project-setup"
+    ],
+    "entriesReadCompletely": 15,
+    "entriesHashExact": "PASS 15/15",
+    "tokenEstimate": 30885,
+    "tokenBudget": 80000
+  },
+  "editorIdentity": {
+    "launchCommandCorrected": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe --project D:\\workspace\\cocos-games\\giai-do-vit",
+    "registryPath": "C:\\Users\\CPU13197\\.cocos_skills\\registry.json",
+    "instanceId": "giaidovit_A4005F85",
+    "port": 1922,
+    "pid": 56700,
+    "health": {
+      "status": "ok",
+      "service": "CocosSkills",
+      "extensionVersion": "1.3.0",
+      "editorVersion": "3.8.8",
+      "projectName": "giai-do-vit"
+    },
+    "authenticatedProjectInfo": {
+      "name": "giai-do-vit",
+      "path": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "editorVersion": "3.8.8"
+    },
+    "authenticatedEditorContextExact": true,
+    "forbiddenPrismPortUsed": false,
+    "accessTokenPersistedOrPrinted": false
+  },
+  "diagnostics": {
+    "incorrectInitialLaunch": "The unsupported --path argument opened only a Cocos Prompt. Local Creator 3.8.8 source and official syntax confirmed --project.",
+    "incorrectPromptProcess": {
+      "pid": 52940,
+      "commandLine": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe --path D:\\workspace\\cocos-games\\giai-do-vit",
+      "terminatedAfterExactVerification": true,
+      "gameInstanceStillHealthyAfterTermination": true
+    },
+    "blockingCondition": "Windows is locked. Computer Use returned the Windows Spotlight lock screen and failed every Cocos window activation. Safety policy forbids interaction through LockApp or authentication dialogs.",
+    "requiredExternalAction": "The developer must unlock the Windows desktop and keep the interactive session available, then resume this same stable integration task.",
+    "uiMutationAttempted": false,
+    "settingsHandwritten": false,
+    "browserPreviewOpened": false,
+    "frameworkOrPinnedExtensionChanged": false
+  },
+  "creatorGeneratedDefaults": [
+    {
+      "path": "settings/v2/packages/builder.json",
+      "bytes": 29,
+      "sha256": "a3e1a8df580b6ebec15ad16c9bbef785806567bfbc093821852bb3606028e702"
+    },
+    {
+      "path": "settings/v2/packages/device.json",
+      "bytes": 29,
+      "sha256": "93af91e0b90038cedc84d08651f845e1c2e2ae460321c19f083c27a178e451f8"
+    },
+    {
+      "path": "settings/v2/packages/engine.json",
+      "bytes": 30,
+      "sha256": "e3755683f34745346f06b4dd665d172252183004e1aa50f90ca579837c2f244f"
+    },
+    {
+      "path": "settings/v2/packages/information.json",
+      "bytes": 518,
+      "sha256": "cbb733c8bf691ac9d561469cf945b21a23328e68fa694d75ab9f844f1866d754"
+    },
+    {
+      "path": "settings/v2/packages/program.json",
+      "bytes": 29,
+      "sha256": "d914f9f19ffe02724337936d8c7907798c8666566902b78243eb1aa8da0baedd"
+    },
+    {
+      "path": "settings/v2/packages/project.json",
+      "bytes": 29,
+      "sha256": "86e60258fc615fe023aef88ff8d66f6e8cf0c784fcef5c02d75b08a42b204241"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "INT-S2-PROJECT-IDENTITY-001",
+      "result": "PASS"
+    },
+    {
+      "id": "INT-S2-PORTRAIT-SETTINGS-001",
+      "result": "BLOCKED_NOT_ATTEMPTED"
+    },
+    {
+      "id": "INT-S2-SETUP-EVIDENCE-001",
+      "result": "BLOCKED_PARTIAL_EVIDENCE_ONLY"
+    }
+  ],
+  "taskLifecycle": {
+    "taskStatusRemains": "active",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "nextAction": "After desktop unlock, rehydrate this active task, reverify registry /health and authenticated project_info on port 1922, use Project Settings UI to set 720x1280 portrait and 60 FPS, then query and hash Creator-generated output before writing the final setup evidence."
+  }
+}

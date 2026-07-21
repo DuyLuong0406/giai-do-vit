@@ -3,7 +3,7 @@
   "id": "stage2-configure-cocos-project-settings",
   "layerId": "integration",
   "kind": "delivery",
-  "status": "ready",
+  "status": "active",
   "title": "Configure the Stage 2 Cocos Creator portrait project settings",
   "acceptanceIds": [
     "INT-S2-PROJECT-IDENTITY-001",
