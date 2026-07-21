@@ -22,8 +22,8 @@
       "path": "docs/base-layer/MECHANICS.md",
       "purpose": "Approved mechanic contracts and provenance.",
       "required": true,
-      "sha256": "e42ffa552345ec4c6c224428338cac54805231473541aae079eff9a0092d107c",
-      "tokenEstimate": 1847
+      "sha256": "ef536c6d2f4aceffef8a5f2603712883fee6c2931710aaecc036d17131a4efb1",
+      "tokenEstimate": 2443
     },
     {
       "path": "docs/base-layer/BALANCING.md",
@@ -36,22 +36,22 @@
       "path": "docs/base-layer/INPUT-OUTPUT.md",
       "purpose": "Immutable run input and factual output.",
       "required": true,
-      "sha256": "0cbce2cde8bdeb74074e0fcc9dafdc5e817d2f3ca48d4fc9af393be060dfccaf",
-      "tokenEstimate": 1969
+      "sha256": "007e7141efc9a923795b6ea125d1e3a78fd3178cee34ccf953f87e3d3fb5d003",
+      "tokenEstimate": 2041
     },
     {
       "path": "docs/base-layer/DATA.md",
       "purpose": "Run-local state and configuration ownership.",
       "required": true,
-      "sha256": "69d8bd61a7f15f8786bf50e8f417f4b8b511b1b3207373a6a750d932a64705d6",
-      "tokenEstimate": 1690
+      "sha256": "b39852cdac14e3b9e524868b0d685d24c60067695aaa95315e9991282a0bdf47",
+      "tokenEstimate": 2156
     },
     {
       "path": "docs/base-layer/TECH.md",
       "purpose": "Runtime algorithm and adapter constraints.",
       "required": true,
-      "sha256": "3bc9869ccf626ca7a9ebbe615d17fbf445ad4de4f31d28adf626ebe739237d3a",
-      "tokenEstimate": 1639
+      "sha256": "0da3523a59a3897d586ffd9834941b7e0c3208a1c243372fadb493673eadf277",
+      "tokenEstimate": 3051
     },
     {
       "path": "docs/base-layer/UI-UX.md",
@@ -71,16 +71,16 @@
       "path": "docs/base-layer/LAB.md",
       "purpose": "Independent Lab scenarios and evidence surfaces.",
       "required": true,
-      "sha256": "60f41a1bc6221d89d8aa092e182aaf1f073425377d62635d7e01622cca0dfec1",
-      "tokenEstimate": 1466
+      "sha256": "c6fc36bd5bee69fc661d90eb19525834aec516371ebe125ddd0d6812b597e45d",
+      "tokenEstimate": 1870
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Base Layer acceptance IDs.",
       "required": true,
-      "sha256": "9e0c837db2540bdd85e8ae16e8ecd3df4c5cc93bcdce585f61a47288f9151b44",
-      "tokenEstimate": 3255
+      "sha256": "6010c6cf953ccfde4d4dec50c7e62aa521649f0b29f99a1c254324b89e6e6785",
+      "tokenEstimate": 6212
     }
   ],
-  "generatedAt": "2026-07-21T10:57:16.684Z"
+  "generatedAt": "2026-07-21T18:03:23.395Z"
 }

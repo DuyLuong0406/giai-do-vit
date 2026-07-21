@@ -49,8 +49,8 @@
       "path": "docs/base-layer/TECH.md",
       "purpose": "Deterministic runtime, solver and Cocos adapter constraints.",
       "required": true,
-      "sha256": "ec2ebe2f585e59be198e77440967d07ce49cdf23f55fe0f7036d734cfa8c2100",
-      "tokenEstimate": 2211
+      "sha256": "0da3523a59a3897d586ffd9834941b7e0c3208a1c243372fadb493673eadf277",
+      "tokenEstimate": 3051
     },
     {
       "path": "docs/base-layer/UI-UX.md",
@@ -70,16 +70,16 @@
       "path": "docs/base-layer/LAB.md",
       "purpose": "Independent BaseLayerLab scenarios and evidence controls.",
       "required": true,
-      "sha256": "e004c0a3b64b9886614ae958d58ce8890876e543803608f55cf876e05f2f22c2",
-      "tokenEstimate": 1810
+      "sha256": "c6fc36bd5bee69fc661d90eb19525834aec516371ebe125ddd0d6812b597e45d",
+      "tokenEstimate": 1870
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Complete Stage 2 Base Layer acceptance matrix.",
       "required": true,
-      "sha256": "25ae252135e22d4b5c11375a0b57b30428a569ff72765c1ea466b6ef1cb0d209",
-      "tokenEstimate": 4772
+      "sha256": "6010c6cf953ccfde4d4dec50c7e62aa521649f0b29f99a1c254324b89e6e6785",
+      "tokenEstimate": 6212
     }
   ],
-  "generatedAt": "2026-07-21T16:23:37.803Z"
+  "generatedAt": "2026-07-21T18:03:23.547Z"
 }

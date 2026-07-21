@@ -33,6 +33,7 @@
   "contextPackIds": [
     "stage2-base-production-design",
     "stage2-base-domain-output",
+    "stage2-base-resource-adapter-output",
     "stage2-base-production-resource-target",
     "stage2-cocos-project-setup"
   ],

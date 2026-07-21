@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 1102,
   "dependsOn": [],
-  "generatedAt": "2026-07-20T23:54:55.144Z",
+  "generatedAt": "2026-07-21T18:03:23.405Z",
   "entries": [
     {
       "path": ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
