@@ -11,9 +11,10 @@ exact project resource bytes are bound to a separate QC-resource-preflight
 activation, and the Cocos-facing run driver is verified through injected fake
 engine ports. This document does not promote the current adapter corrective
 work to an independent review **PASS**; that re-review remains external.
-This does not approve Cocos Editor imports, reconstructed prefabs/animation,
-scene output, BaseLayerLab, Browser Preview, player-visible QC, standalone web,
-duration evidence or Gate 2.
+The later bounded Cocos import/compile checkpoint has an independent read-only
+re-audit **PASS** for its exact metadata and zero-error claim. This does not
+approve reconstructed prefabs/animation, scene output, BaseLayerLab, Browser
+Preview, player-visible QC, standalone web, duration evidence or Gate 2.
 
 Current Stage 2 machine validation proves:
 
@@ -25,6 +26,9 @@ Current Stage 2 machine validation proves:
   exact QC fingerprints and all 29 declared copied resource byte arrays;
 - all 22 Base PNG/SpriteFrame natives, five Base audio files, the serialized
   15-prefab/one-animation source pack and bundle config match QC SHA-256;
+- Cocos Creator 3.8.8 on the exact `giai-do-vit` instance imports all 22 Base
+  PNGs with the QC-declared SpriteFrame/sampler metadata, imports all 11 Base
+  scripts and reports zero compiler/console errors;
 - every one of the 15 catalog media IDs has a non-empty artifact closure;
   missing, tampered, conflicting, false-visual-claim and extra files fail
   closed;
@@ -73,10 +77,10 @@ The frozen Stage 1 evidence retained below also proves:
   deterministic constructions, factual pass/failure, typed no-output errors
   and independence from parked Neutral WIP.
 
-Together these checks prove the headless domain and resource/adapter enabling
-checkpoints. They do not prove Creator-generated import metadata, reconstructed
-Cocos prefabs/animation, scene presentation, game feel, measured duration,
-Browser Preview behavior or visual fidelity.
+Together these checks prove the headless domain/resource-adapter enabling
+checkpoints and the bounded Creator-generated import/compile closure. They do
+not prove reconstructed Cocos prefabs/animation, scene presentation, game
+feel, measured duration, Browser Preview behavior or visual fidelity.
 
 ## Frozen Stage 1 acceptance index
 
@@ -115,7 +119,7 @@ not promoted into resource, visual, Lab or Gate 2 acceptance.
 | Geometry and plates | Inclusive world-space SAT from live full transforms; strictly higher-layer coverage; `secured -> released -> falling -> removed` with strict `localY < -900`. | **PASS (headless)** |
 | Solver and replay | All 30 level/seed cases solved with public lifecycle APIs; replay identity/checksum/destination tampering rejected. | **PASS (headless)** |
 | Terminal integrity | Full-transform/dynamic/contact/lifecycle checksum binding and seven inert late-callback categories with unchanged terminal checksum. | **PASS (headless)** |
-| Cocos/Lab/visible output | Presentation, resource imports, physics/scheduling/audio adapters, Lab, Preview, Chrome captures, player-visible QC and web output are absent. | **NOT OPENED BY THIS CHECKPOINT** |
+| Cocos/Lab/visible output | This historical domain checkpoint did not include resource imports, presentation, physics/scheduling/audio adapters, Lab, Preview, Chrome captures, player-visible QC or web output. | **NOT OPENED BY THIS CHECKPOINT** |
 
 The table above is the point-in-time `S2-BL-00` record. Current incremental
 evidence is recorded separately so history is not rewritten.
@@ -130,8 +134,23 @@ evidence is recorded separately so history is not rewritten.
 | Cocos-facing orchestration | Injected ports drive only the public Base session; tests prove explicit transfer/replacement/drain phase order and cue counts, first-enter/last-exit contact forwarding, same/lower-layer ignore semantics, and the one-second poll. | **PASS (headless seams; live engine unverified)** |
 | Input binding | `CocosTouchEndInputPort` imports `cc` only in the isolated engine file and binds explicitly injected nodes with `Node.EventType.TOUCH_END`; a pure core proves exact handler/disposer balance. | **PASS (source scan + pure seam; scene wiring unverified)** |
 | Lifecycle/cleanup | A delayed animation plus two concurrent callers proves one shared teardown promise, one disposer/unmount/stop sequence, and inert retired callbacks; pass, rollback, cancellation and replacement failure remain covered. | **PASS (headless seams)** |
-| Cocos Editor/visible output | No Creator launch, `/health`, asset refresh/import meta, prefab/animation reconstruction, scene/Lab mutation, Preview, Chrome capture or player-visible review occurred. | **NOT OPENED / REQUIRED LATER** |
+| Cocos Editor/visible output | This historical resource/adapter checkpoint stopped before Creator work; the later import/compile checkpoint below closes only asset metadata and diagnostics. | **IMPORT/CURRENT STATE RECORDED SEPARATELY** |
 | Gate status | Activation states `visualReviewStatus=not-yet-reviewed` and `gate2Status=not-approved`; QC machine state remains resource preflight only. | **NO VISUAL PASS / GATE 2 NOT APPROVED** |
+
+## Stage 2 Cocos import/compile checkpoint acceptance
+
+The exact evidence and instance identity are recorded in
+[STAGE2-COCOS-IMPORT-COMPILE-RECEIPT.md](STAGE2-COCOS-IMPORT-COMPILE-RECEIPT.md).
+The Integration-owned `assets/app/gameplay.meta` remains outside Base scope.
+
+| Area | Current evidence | Disposition |
+| --- | --- | --- |
+| Resource bytes | Exact QC-authorized resource closure remains 29/29 SHA-256. | **PASS (byte closure)** |
+| PNG imports | 22/22 expose ImageAsset, Texture2D and SpriteFrame; rect, offset, raw size, rotation, cap insets, packable/pivot and sampler metadata match the QC manifest exactly. | **PASS (Editor-generated metadata)** |
+| Script imports | 11/11 Base TypeScript files import in Cocos Creator 3.8.8. | **PASS (import/compile checkpoint)** |
+| Metadata closure | 61/61 Base-owned files/directories below `assets/app/gameplay/**` have adjacent Editor-generated metadata; 105 primary/subasset UUIDs are unique. | **PASS (Base subtree only)** |
+| Diagnostics | Exact `giai-do-vit` instance `giaidovit_A4005F85` on port `1922` reports zero compiler/console errors; independent read-only re-audit agrees. | **PASS (bounded diagnostic claim)** |
+| Visible output and gate | No saved scene/Lab, Browser Preview, Chrome comparison or player-visible QC PASS is claimed. | **NO VISUAL PASS / GATE 2 NOT APPROVED** |
 
 ## Current adapter corrective evidence (independent re-review pending)
 
@@ -359,9 +378,9 @@ the Base resource bytes/activation/adapters pass headlessly. There is still no
 Cocos Browser Preview, Google Chrome capture, target-versus-actual comparison,
 player-visible QC disposition or machine-quality `PASS` for the output.
 
-The Base worker reports this coherent enabling checkpoint and stops before all
-Cocos Editor/scene/Preview mutation. It does not commit, complete Stage 2 or
-approve Gate 2. Creator imports, reconstructed prefabs/animation, concrete
-scene presentation, BaseLayerLab, player-visible QC, measured duration and
-standalone web output remain required. The orchestrator retains stage control;
-the next unopened gate is Gate 2.
+The Base worker reports the coherent headless checkpoints plus bounded Cocos
+import/compile closure. It does not commit, complete Stage 2 or approve Gate 2.
+Reconstructed prefabs/animation, concrete scene presentation, BaseLayerLab,
+Browser Preview, player-visible QC, measured duration and standalone web output
+remain required. The orchestrator retains stage control; the next unopened gate
+is Gate 2.
