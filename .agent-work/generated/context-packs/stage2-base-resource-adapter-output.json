@@ -62,10 +62,24 @@
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
-      "purpose": "Current 54-test acceptance state and explicit visual/Gate 2 exclusions.",
+      "purpose": "Current 57-test Base acceptance state including bounded Cocos import/compile evidence and explicit visual/Gate 2 exclusions.",
       "required": true,
-      "sha256": "6010c6cf953ccfde4d4dec50c7e62aa521649f0b29f99a1c254324b89e6e6785",
-      "tokenEstimate": 6212
+      "sha256": "ed512af36a8cc434af9931876e1b9862ecbfc9478b3f350eb16d77b40b55f800",
+      "tokenEstimate": 6642
+    },
+    {
+      "path": "docs/base-layer/STAGE2-COCOS-IMPORT-COMPILE-RECEIPT.md",
+      "purpose": "Committed bounded Cocos import/compile checkpoint, exact instance evidence and remaining scene/Lab/visual boundaries.",
+      "required": true,
+      "sha256": "72da7ac6c5587b9f6046245e30ce7d5e91790ad259ebeb158a7106c2aea04531",
+      "tokenEstimate": 964
+    },
+    {
+      "path": "test/base-layer/stage2/cocos-import-contract.test.ts",
+      "purpose": "Read-only regression for the 29 resource bytes, 22 SpriteFrame contracts, 11 scripts and Base metadata closure.",
+      "required": true,
+      "sha256": "5ddd438351d920a248276f86664275da89f5ffbd29ac53871d3cdb52954490bb",
+      "tokenEstimate": 1954
     },
     {
       "path": "docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md",
@@ -75,5 +89,5 @@
       "tokenEstimate": 1442
     }
   ],
-  "generatedAt": "2026-07-21T18:03:23.559Z"
+  "generatedAt": "2026-07-21T18:16:56.860Z"
 }

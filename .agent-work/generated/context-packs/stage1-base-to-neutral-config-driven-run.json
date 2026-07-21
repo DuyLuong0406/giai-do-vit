@@ -28,8 +28,8 @@
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Current Base contract acceptance and negative/error scenarios that Neutral must preserve.",
       "required": true,
-      "sha256": "6010c6cf953ccfde4d4dec50c7e62aa521649f0b29f99a1c254324b89e6e6785",
-      "tokenEstimate": 6212
+      "sha256": "ed512af36a8cc434af9931876e1b9862ecbfc9478b3f350eb16d77b40b55f800",
+      "tokenEstimate": 6642
     },
     {
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
@@ -67,5 +67,5 @@
       "tokenEstimate": 4835
     }
   ],
-  "generatedAt": "2026-07-21T18:03:23.460Z"
+  "generatedAt": "2026-07-21T18:15:50.175Z"
 }
