@@ -3,7 +3,7 @@
   "id": "stage2-reconcile-current-cocos-checkpoint",
   "layerId": "project",
   "kind": "delivery",
-  "status": "active",
+  "status": "completed",
   "title": "Reconcile the current Stage 2 Cocos checkpoint and review path",
   "acceptanceIds": [
     "PRJ-S2-STATUS-001",
@@ -32,5 +32,12 @@
   "quality": {
     "mode": "enabling-only"
   },
-  "needsRevalidation": false
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    ".agent-work/layers/project/receipts/stage2-reconcile-current-cocos-checkpoint-20260722.json"
+  ]
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "project",
   "agentId": "project-agent",
-  "runtimeStatus": "running",
-  "activeTaskId": "stage2-reconcile-current-cocos-checkpoint",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
   "lastHydratedTaskId": "stage2-reconcile-current-cocos-checkpoint",
   "lastHydratedAt": "2026-07-21T18:18:09.191Z"
 }

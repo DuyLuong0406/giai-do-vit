@@ -5,7 +5,7 @@
   "purpose": "Repository rules and approved project-wide constraints required by every task.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 18000,
+  "maxTokens": 24000,
   "dependsOn": [],
   "entries": [
     {
@@ -26,15 +26,15 @@
       "path": "docs/project/ARCHITECTURE.md",
       "purpose": "Project-owned layer and ownership boundaries.",
       "required": true,
-      "sha256": "40ce920743cb1a546f0b823fea513435b26ba974b0abc50b0f76d1e9bab55766",
-      "tokenEstimate": 3514
+      "sha256": "3f8551f47a6bacfd32e044f44213c6feadefe113dd23c52aaae050ff46e35a53",
+      "tokenEstimate": 4857
     },
     {
       "path": "docs/project/ACCEPTANCE.md",
       "purpose": "Cross-layer acceptance index.",
       "required": true,
-      "sha256": "733aef94736927f4b57fdef7160502cf725689e3ae43fd7ee155960d78f04357",
-      "tokenEstimate": 6317
+      "sha256": "560001599ebb161f432c680a8f84bb147f7b46000a29a5580eb501e9cab92d21",
+      "tokenEstimate": 8255
     },
     {
       "path": "docs/project/QUALITY-POLICY.md",
@@ -51,5 +51,5 @@
       "tokenEstimate": 470
     }
   ],
-  "generatedAt": "2026-07-21T18:03:23.414Z"
+  "generatedAt": "2026-07-21T18:54:27.835Z"
 }

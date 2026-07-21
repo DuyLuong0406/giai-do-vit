@@ -21,8 +21,8 @@
       "path": "docs/project/STAGE-2-PLAN.md",
       "purpose": "Current ordered Base Layer slices, ownership boundaries, Base-only web artifact requirement and Gate 2 acceptance plan.",
       "required": true,
-      "sha256": "c697d3f46cfbbde5d07cec913d2674465071e28138345b6a00d760dedee1de97",
-      "tokenEstimate": 2430
+      "sha256": "a906faabe3a552c5b735c28606f2ba3ba3c518d24ddced7bfd162e24f0ccf6ad",
+      "tokenEstimate": 3747
     },
     {
       "path": ".agent-work/layers/project/receipts/stage1-record-gate1-approval-and-open-stage2-20260721.json",
@@ -39,5 +39,5 @@
       "tokenEstimate": 1103
     }
   ],
-  "generatedAt": "2026-07-21T18:03:23.562Z"
+  "generatedAt": "2026-07-21T18:54:29.701Z"
 }
