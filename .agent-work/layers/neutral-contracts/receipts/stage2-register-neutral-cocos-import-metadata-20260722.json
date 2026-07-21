@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-register-neutral-cocos-import-metadata-20260722",
+  "taskId": "stage2-register-neutral-cocos-import-metadata",
+  "layerId": "neutral-contracts",
+  "agentId": "neutral-contracts-agent",
+  "createdAt": "2026-07-22T01:11:17.5131012+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_STAGING",
+  "acceptance": {
+    "acceptanceId": "NC-S2-COCOS-META-001",
+    "result": "PASS",
+    "summary": "All four pre-existing Creator-generated TypeScript metadata files are valid, have unique nonempty UUIDs, resolve to matching cc.Script assets in the exact giai-do-vit Cocos Creator 3.8.8 instance, and have zero observed editor-console error entries."
+  },
+  "objective": "Audit and register the four already-Creator-generated Neutral contract import metadata files without authoring metadata or changing contract TypeScript sources.",
+  "lifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completionOwner": "orchestrator",
+    "workerCompletedTask": false,
+    "workerStagedOutputs": false,
+    "workerCommitted": false,
+    "hydration": {
+      "contextPackOrder": [
+        "project-core",
+        "neutral-contracts",
+        "stage2-gate1-approved-handoff",
+        "stage2-cocos-project-setup"
+      ],
+      "readOrderEntryCount": 20,
+      "readEveryEntryCompletelyInExactOrderBeforeAudit": true,
+      "tokenEstimate": 52659,
+      "tokenBudget": 60000,
+      "workspaceValidationBeforeHydration": {
+        "valid": true,
+        "errors": 0,
+        "warnings": 0,
+        "layers": 8,
+        "agents": 8,
+        "tasks": 62,
+        "activeTasks": 3,
+        "requests": 27,
+        "qualityChecks": 1,
+        "frameworkRequests": 1,
+        "contextPacks": 71
+      }
+    }
+  },
+  "authority": {
+    "taskManifestPath": ".agent-work/layers/neutral-contracts/tasks/stage2-register-neutral-cocos-import-metadata.json",
+    "taskManifestSha256": "014b0fc8e34354820e632c8d64491319edc575bf8edcde0767c7d3c418430531",
+    "plannedOutputCount": 4,
+    "plannedOutputsOnly": true
+  },
+  "cocosIdentity": {
+    "healthEndpoint": "http://127.0.0.1:1922/health",
+    "port": 1922,
+    "projectName": "giai-do-vit",
+    "editorVersion": "3.8.8",
+    "instanceId": "giaidovit_A4005F85",
+    "service": "CocosSkills",
+    "serviceVersion": "1.3.0",
+    "serverRunning": true,
+    "authRequired": true,
+    "identityMatchedBeforeAuthenticatedQueries": true,
+    "port1921Used": false
+  },
+  "readOnlyCocosQueries": {
+    "authenticated": true,
+    "accessTokenLoggedOrPersisted": false,
+    "mutationEndpointCalled": false,
+    "assetQuery": {
+      "pattern": "db://assets/app/contracts/*.ts",
+      "matchedCount": 4,
+      "allMatchedType": "cc.Script"
+    },
+    "assetInfoCalls": 4,
+    "errorQuery": {
+      "skill": "debug_get_errors",
+      "limit": 500,
+      "editorConsoleErrorCount": 0,
+      "relevantCompilerErrorCount": 0,
+      "result": "PASS"
+    }
+  },
+  "metadataValidation": {
+    "jsonParse": "PASS 4/4",
+    "exactTopLevelKeys": [
+      "ver",
+      "importer",
+      "imported",
+      "uuid",
+      "files",
+      "subMetas",
+      "userData"
+    ],
+    "version": "4.0.24",
+    "importer": "typescript",
+    "imported": true,
+    "emptyFiles": true,
+    "emptySubMetas": true,
+    "emptyUserData": true,
+    "nonemptyValidUuidCount": 4,
+    "uniqueUuidCount": 4,
+    "assetDbMatchCount": 4,
+    "assetDbType": "cc.Script",
+    "result": "PASS"
+  },
+  "taskOwnedOutputs": [
+    {
+      "path": "assets/app/contracts/base-run.ts.meta",
+      "bytes": 171,
+      "sha256": "3dd112ee2105887ba9111ba191c2608e49e067f8a0600a6021d30ff33fe4dfad",
+      "uuid": "adea53c5-452d-426d-8e63-56726a4b3d7d",
+      "assetUrl": "db://assets/app/contracts/base-run.ts",
+      "assetName": "base-run.ts",
+      "assetType": "cc.Script",
+      "gitStatus": "untracked",
+      "changedByWorker": false,
+      "readyForOrchestratorStaging": true
+    },
+    {
+      "path": "assets/app/contracts/first-clear-handoff.ts.meta",
+      "bytes": 171,
+      "sha256": "aca5b5591328adc547faa397fe465653f105751a2b380d20ef0f994fb9938a6f",
+      "uuid": "73cae82a-4d0d-4335-9713-5c74638d4bc9",
+      "assetUrl": "db://assets/app/contracts/first-clear-handoff.ts",
+      "assetName": "first-clear-handoff.ts",
+      "assetType": "cc.Script",
+      "gitStatus": "untracked",
+      "changedByWorker": false,
+      "readyForOrchestratorStaging": true
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts.meta",
+      "bytes": 171,
+      "sha256": "65a2837fc07556062febdf2a4465917be0870877449f2783622f709d190d78e3",
+      "uuid": "1ab260bd-e9d6-406e-b754-50cbd9af083c",
+      "assetUrl": "db://assets/app/contracts/level-catalog.ts",
+      "assetName": "level-catalog.ts",
+      "assetType": "cc.Script",
+      "gitStatus": "untracked",
+      "changedByWorker": false,
+      "readyForOrchestratorStaging": true
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts.meta",
+      "bytes": 171,
+      "sha256": "2233e27269067ab41a3004e43b3efdfb7fd8f4f5efc17f3d3f1004b4a9e6646a",
+      "uuid": "650991ce-3c08-4ca4-9e1c-fc286348e9a8",
+      "assetUrl": "db://assets/app/contracts/level-progression.ts",
+      "assetName": "level-progression.ts",
+      "assetType": "cc.Script",
+      "gitStatus": "untracked",
+      "changedByWorker": false,
+      "readyForOrchestratorStaging": true
+    }
+  ],
+  "unchangedContractSources": [
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "bytes": 29766,
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397",
+      "matchesHydratedAnchor": true,
+      "changedByWorker": false
+    },
+    {
+      "path": "assets/app/contracts/first-clear-handoff.ts",
+      "bytes": 1851,
+      "sha256": "b7edf02818ea5df161a333d33d5d59a50fa4515fca4bf0f4f83f349820e5ccca",
+      "matchesHydratedAnchor": true,
+      "changedByWorker": false
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "bytes": 24451,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "matchesHydratedAnchor": true,
+      "changedByWorker": false
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "bytes": 10917,
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+      "matchesHydratedAnchor": true,
+      "changedByWorker": false
+    }
+  ],
+  "verification": [
+    {
+      "check": "Cocos health identity before authentication",
+      "result": "PASS; exact giai-do-vit / 3.8.8 / giaidovit_A4005F85 on port 1922"
+    },
+    {
+      "check": "Authenticated read-only AssetDB query and four asset_info lookups",
+      "result": "PASS; exactly four matching cc.Script assets with metadata UUID parity"
+    },
+    {
+      "check": "JSON shape, UUID syntax and uniqueness",
+      "result": "PASS; 4/4 valid, 4/4 nonempty, 4/4 unique"
+    },
+    {
+      "check": "Hydrated contract-source SHA-256 parity",
+      "result": "PASS; 4/4 unchanged"
+    },
+    {
+      "check": "Authenticated debug_get_errors(limit=500)",
+      "result": "PASS; count=0"
+    },
+    {
+      "check": "Scoped git diff --check",
+      "result": "PASS; zero whitespace errors"
+    },
+    {
+      "check": "Scoped git status",
+      "result": "PASS; only the four Creator-generated metadata outputs are untracked; all four contract TypeScript sources are clean"
+    },
+    {
+      "check": "Post-receipt full workspace validation",
+      "result": "PASS; valid=true, errors=0, warnings=5, layers=8, agents=8, tasks=63, activeTasks=4, requests=27, qualityChecks=1, frameworkRequests=1, contextPacks=71",
+      "warningDisposition": "All five warnings are duplicate context-entry-active-output notices owned by the concurrently active Base Layer task stage2-implement-base-layer-ten-levels for docs/base-layer/ACCEPTANCE.md; they are outside Neutral scope and do not invalidate this receipt."
+    }
+  ],
+  "outputDisposition": {
+    "creatorGeneratedMetadataAuthoredByWorker": false,
+    "creatorGeneratedMetadataEditedByWorker": false,
+    "contractTypeScriptEditedByWorker": false,
+    "fourMetadataFilesRemainUnstaged": true,
+    "fourMetadataFilesReadyForOrchestratorStaging": true
+  },
+  "quality": {
+    "mode": "enabling-only",
+    "playerVisibleOutputChanged": false,
+    "visualQcRun": false,
+    "gate2PassClaimed": false,
+    "reviewGuideRequired": false,
+    "reviewGuideReason": "This audit registers generated import metadata only and changes no behavior, contract, data ownership, persistence, integration or platform boundary."
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "wroteOnlyPrivateNeutralReceipt": true,
+    "frameworkWritePerformed": false,
+    "foreignLayerWrite": false,
+    "gitLifecycleChanged": false
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_STAGING",
+    "nextOwner": "orchestrator",
+    "nextAction": "Verify this receipt and its SHA-256, stage the four task-owned Creator-generated metadata files with the receipt, then complete the control-plane lifecycle if accepted.",
+    "doNotInfer": "No task completion, commit, visual QC PASS, Gate 2 PASS, framework mutation or contract-source change is granted by this receipt."
+  }
+}

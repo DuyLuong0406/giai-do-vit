@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "neutral-contracts",
   "agentId": "neutral-contracts-agent",
-  "runtimeStatus": "running",
-  "activeTaskId": "stage2-register-neutral-cocos-import-metadata",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
   "lastHydratedTaskId": "stage2-register-neutral-cocos-import-metadata",
-  "lastHydratedAt": "2026-07-21T18:03:36.711Z"
+  "lastHydratedAt": "2026-07-21T18:04:51.963Z"
 }

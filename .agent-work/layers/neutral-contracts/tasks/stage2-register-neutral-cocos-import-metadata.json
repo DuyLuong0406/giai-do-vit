@@ -3,7 +3,7 @@
   "id": "stage2-register-neutral-cocos-import-metadata",
   "layerId": "neutral-contracts",
   "kind": "delivery",
-  "status": "active",
+  "status": "completed",
   "title": "Register Neutral contract Cocos import metadata",
   "acceptanceIds": [
     "NC-S2-COCOS-META-001"
@@ -30,5 +30,12 @@
   "quality": {
     "mode": "enabling-only"
   },
-  "needsRevalidation": false
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/neutral-contracts/receipts/stage2-register-neutral-cocos-import-metadata-20260722.json",
+    "assets/app/contracts/base-run.ts.meta",
+    "assets/app/contracts/first-clear-handoff.ts.meta",
+    "assets/app/contracts/level-catalog.ts.meta",
+    "assets/app/contracts/level-progression.ts.meta"
+  ]
 }
