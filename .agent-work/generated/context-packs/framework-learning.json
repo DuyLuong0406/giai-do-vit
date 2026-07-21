@@ -5,7 +5,7 @@
   "purpose": "Small, explicitly selected context for recording project evidence and reviewing framework-improvement actions without loading unrelated layer history.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 27000,
+  "maxTokens": 32000,
   "dependsOn": [
     "project-core"
   ],
@@ -14,8 +14,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Canonical project learning ledger and final framework disposition checklist.",
       "required": true,
-      "sha256": "51134a99efd8441c1f33f944319353b75225c91b389fe2e3b807651ae7d7716c",
-      "tokenEstimate": 24119
+      "sha256": "eb33dc29e139abe6908c0589e0699ed4e69e10714115089dc822b86618cc3fd4",
+      "tokenEstimate": 27222
     },
     {
       "path": ".agents/skills/develop-game-in-stages/references/project-framework-learning.md",
@@ -25,5 +25,5 @@
       "tokenEstimate": 839
     }
   ],
-  "generatedAt": "2026-07-21T16:39:24.548Z"
+  "generatedAt": "2026-07-21T17:57:05.905Z"
 }

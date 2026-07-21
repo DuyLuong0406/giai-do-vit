@@ -21,15 +21,15 @@
       "path": "assets/app/gameplay/config/runtime-config.ts",
       "purpose": "Fail-closed runtime activation, verification-only fixture and packaged-board repository.",
       "required": true,
-      "sha256": "6571808dec71f95b2f07b24dfcffa9d2cc9862217fd55f701f8a0b23d3599c0e",
-      "tokenEstimate": 5667
+      "sha256": "5d50353a601848d240548c9667e8d021656f5c5f0a71b99b6028df37f8d2250c",
+      "tokenEstimate": 7347
     },
     {
       "path": "assets/app/gameplay/crypto/sha256.ts",
       "purpose": "Portable deterministic SHA-256 and standards-compliant UTF-8 fallback.",
       "required": true,
-      "sha256": "13b78d63f79eb41983b3da04c076df0554885d4354a3c6c25c2f8a09ea9b2155",
-      "tokenEstimate": 1184
+      "sha256": "334526830c0d0f3ef85181653c1071849855628d88f31d107b89813d1483bb97",
+      "tokenEstimate": 1222
     },
     {
       "path": "assets/app/gameplay/domain/geometry.ts",
@@ -63,8 +63,8 @@
       "path": "test/base-layer/stage2/runtime-config.test.ts",
       "purpose": "Runtime activation, byte integrity, 10x3 preparation and UTF-8 hash tests.",
       "required": true,
-      "sha256": "c4addfe4821c8078e74c900ad33361d7726d0d02e6cfdc3486beaed5ade604be",
-      "tokenEstimate": 1627
+      "sha256": "4bda0bf711f5173b40ecb09c62fd37ee307c32aca3b6893187e3c08f064c60fc",
+      "tokenEstimate": 3496
     },
     {
       "path": "test/base-layer/stage2/coverage-geometry.test.ts",
@@ -102,5 +102,5 @@
       "tokenEstimate": 1321
     }
   ],
-  "generatedAt": "2026-07-21T16:23:38.142Z"
+  "generatedAt": "2026-07-21T17:35:48.715Z"
 }

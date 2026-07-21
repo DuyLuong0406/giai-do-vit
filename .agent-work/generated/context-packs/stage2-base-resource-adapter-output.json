@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-base-resource-adapter-output",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Committed Stage 2 Base resource activation and Cocos-facing adapter checkpoint with externally rechecked corrective regressions and explicit pre-Editor boundaries; no formal QC, visual or Gate 2 PASS is claimed.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 70000,
+  "dependsOn": [
+    "stage2-base-domain-output",
+    "stage2-base-production-resource-target"
+  ],
+  "entries": [
+    {
+      "path": "assets/app/gameplay/config/runtime-activation.v2.json",
+      "purpose": "QC-preflight-bound production resource activation and exact artifact closure.",
+      "required": true,
+      "sha256": "b8ad17b3d0c296597aef7b810c2e271f3f1ce784830044d56b2cc932ee1bf1ad",
+      "tokenEstimate": 3261
+    },
+    {
+      "path": "assets/app/gameplay/config/runtime-config.ts",
+      "purpose": "Byte-verified activation validation and production repository boundary.",
+      "required": true,
+      "sha256": "5d50353a601848d240548c9667e8d021656f5c5f0a71b99b6028df37f8d2250c",
+      "tokenEstimate": 7347
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
+      "purpose": "Headless-testable input, presentation, lifecycle, contact, cleanup and audio orchestration.",
+      "required": true,
+      "sha256": "fe170dbd8802243f4ce2bdc23ce939ed649df80e9a263246126e2fdc2844c5e4",
+      "tokenEstimate": 4879
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts",
+      "purpose": "Pure exact-once TOUCH_END binding/disposal seam.",
+      "required": true,
+      "sha256": "a61e93de617b7e4b159e2fc17dc4972d78339aa0ccd5af83af1dc45457354bef",
+      "tokenEstimate": 879
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosTouchEndInputPort.ts",
+      "purpose": "Isolated Cocos engine wrapper using explicit nodes and Node.EventType.TOUCH_END.",
+      "required": true,
+      "sha256": "bbf6bc0f8e1920a360ad7b0bc859fab8ce9066d2ef98b32da06970ff9e5f7c10",
+      "tokenEstimate": 482
+    },
+    {
+      "path": "test/base-layer/stage2/runtime-config.test.ts",
+      "purpose": "Resource closure and activation negative-matrix regressions.",
+      "required": true,
+      "sha256": "4bda0bf711f5173b40ecb09c62fd37ee307c32aca3b6893187e3c08f064c60fc",
+      "tokenEstimate": 3496
+    },
+    {
+      "path": "test/base-layer/stage2/cocos-adapters.test.ts",
+      "purpose": "Cue order, drain, contact reference-count, cleanup, late-callback and TOUCH_END regressions.",
+      "required": true,
+      "sha256": "eed6f90a75325db42821830489bf567c00f625539aa0cdb8b8a04757aeb865a5",
+      "tokenEstimate": 9116
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "purpose": "Current 54-test acceptance state and explicit visual/Gate 2 exclusions.",
+      "required": true,
+      "sha256": "6010c6cf953ccfde4d4dec50c7e62aa521649f0b29f99a1c254324b89e6e6785",
+      "tokenEstimate": 6212
+    },
+    {
+      "path": "docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md",
+      "purpose": "Completion Review Guide for commit 91187f5 and its next-slice boundaries.",
+      "required": true,
+      "sha256": "3ef47340ef2c76c3eab83c750391410f3d8fb3088801ebb8607b87a91f5d690f",
+      "tokenEstimate": 1442
+    }
+  ],
+  "generatedAt": "2026-07-21T17:35:48.958Z"
+}

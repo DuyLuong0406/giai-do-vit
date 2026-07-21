@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-21T23:31:28.3613465+07:00"
+  lastUpdatedAt: "2026-07-22T00:46:53.5329289+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -619,6 +619,51 @@ checkpoints:
       That request remains `proposed`: this checkpoint grants no framework
       approval or mutation, production catalog activation, Cocos/Lab or
       player-visible QC acceptance, Gate 2 approval or final handoff.
+  - id: stage2-base-resource-adapter-verified-learning-20260722
+    kind: task
+    stageOrGate: Stage 2 Base resource and adapter checkpoint after external corrective recheck
+    taskId: stage2-record-base-resource-adapter-learning
+    reviewedAt: "2026-07-22T00:46:53.5329289+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-007
+      - FW-PROC-008
+      - FW-CAP-004
+    rationale: >-
+      Acceptance `PRJ-FL-S2-RESOURCE-001` binds this non-final checkpoint to
+      verified commit `91187f5b0bdebc6cdac6b13862a4943b41f88c12`
+      (`feat: add Stage 2 base resources and adapters`). The schema-v2
+      production activation closes exactly 15 logical resource IDs over 29
+      unique project byte arrays: 22 Base PNGs, five Base audio files, the
+      serialized source pack and its bundle config. It also binds the exact QC
+      resource-manifest/report fingerprints and fails closed on missing,
+      altered, conflicting, extra or falsely promoted visual/Gate evidence.
+      Acceptance `PRJ-FL-S2-ADAPTER-CORRECTIVE-001` records an initial external
+      read-only review that raised four findings covering cue phase order,
+      multi-contact reference counting, coalesced cleanup with inert retired
+      callbacks and the missing concrete `TOUCH_END` wrapper. The stable Base
+      writer added corrective behavior and executable regressions; root reran
+      the focused and complete suites at 10 of 10 and 54 of 54, and an external
+      read-only recheck reported the findings resolved in-thread. No separate
+      durable reviewer receipt or formal independent QC PASS exists. This
+      reuses the established audit practice `FW-PROC-003`, extends the
+      activation/lifecycle practice `FW-PROC-007`, and records the distinct
+      engine-isolated seam as `FW-PROC-008` rather than duplicating either root
+      cause. Acceptance `PRJ-FL-S2-EDITOR-BOUNDARY-001` explicitly records that
+      no live `cc` execution, Cocos scene or prefab/animation reconstruction,
+      Browser Preview, Chrome evidence, visual/game-feel QC, web build or Gate
+      2 approval follows from this headless/source-scan and resource-preflight
+      checkpoint. The same acceptance also reuses `FW-CAP-004`: Creator has
+      generated sibling import metadata such as `assets/app.meta`,
+      `assets/app/gameplay.meta` and `assets/game-kit.meta`, while current layer
+      scopes own directory contents but not those adjacent `<folder>.meta`
+      files and the top-level/game-kit records have no clear writer. The
+      project leaves that workaround unresolved for orchestrator routing and
+      does not edit the workspace or generated metadata here. A durable
+      independent disposition remains required in the later live-Cocos/player-
+      visible QC slice. This checkpoint creates no framework action or request
+      and authorizes no framework mutation.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -954,7 +999,21 @@ entries:
       regression, the full Base suite passes 40 of 40, all 30 level/seed cases
       replay, and the Review Guide preserves the headless-only boundary. This
       extends the existing corrective-audit root cause rather than creating a
-      second process entry.
+      second process entry. The next Base resource/adapter checkpoint applied
+      the same read-only audit loop before Editor work. An initial external
+      review raised four concrete findings: fly/booster cues could occur before
+      their source phase boundary, a first contact exit could clear another
+      still-live engine contact, concurrent cleanup could repeat teardown or
+      permit retired callbacks to act, and no concrete Cocos `TOUCH_END`
+      wrapper existed. The stable Base writer added split animation phases with
+      trace assertions, stable-contact reference counts, one coalesced teardown
+      promise with inert late callbacks, and an explicit-node engine wrapper
+      over a pure binding core. Root reruns report the focused and complete Base
+      suites at 10 of 10 and 54 of 54, and an external read-only recheck
+      reported the four findings resolved in-thread. No separate durable
+      reviewer receipt or formal player-visible QC PASS was created, so the
+      evidence remains headless/source-scan only and does not approve a Cocos
+      scene, Browser Preview, visual output or Gate 2.
     evidencePaths:
       - .agent-work/failures/stage1-neutral-run-output-removed-accounting.md
       - .agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json
@@ -1000,7 +1059,13 @@ entries:
       - test/base-layer/stage2/runtime-config.test.ts
       - test/base-layer/stage2/domain-transactions.test.ts
       - test/base-layer/stage2/game-base-layer.test.ts
-    stageObserved: Stage 1 contract corrections through the Stage 2 Base domain corrective re-review
+      - docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md
+      - assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+      - assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts
+      - assets/app/gameplay/presentation/CocosTouchEndInputPort.ts
+      - test/base-layer/stage2/cocos-adapters.test.ts
+      - .agent-work/generated/context-packs/stage2-base-resource-adapter-output.json
+    stageObserved: Stage 1 contract corrections through the Stage 2 Base resource/adapter corrective recheck
     impact: high
     recurrenceRisk: high
     recommendation: >-
@@ -1053,12 +1118,20 @@ entries:
       checksum completeness. Bind every closure to a named regression and
       preserve the explicit boundary between a headless domain PASS and later
       Cocos/player-visible acceptance.
+      For a pre-Editor Cocos-facing adapter checkpoint, additionally probe cue
+      placement at every animation phase boundary, first-enter/last-exit
+      behavior under duplicate and overlapping engine contacts, concurrent and
+      repeated cleanup, retired input/physics/scheduler callbacks, and the
+      existence of an actual engine input wrapper. Require the stable owner to
+      add exact regressions and rerun the complete suite; distinguish an
+      in-thread read-only recheck from a durable independent QC disposition.
     affectedFrameworkAreas:
       - Stage-gate contract review
       - Corrective task and downstream revalidation workflow
       - Context-pack dependency and hydration guidance
       - Completion Review Guide evidence
       - Stage 2 Base domain corrective re-review
+      - Stage 2 Cocos-facing adapter corrective recheck
     candidateFrameworkPaths:
       - .agents/skills/develop-game-in-stages/SKILL.md
       - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
@@ -1438,7 +1511,7 @@ entries:
       actionIds: []
   - id: FW-CAP-004
     category: add-missing
-    title: Generated layer scopes omit required feature Labs and global Cocos setup ownership
+    title: Generated layer scopes omit required Labs, global Cocos setup and sibling import-metadata ownership
     observation: >-
       At the explicit Gate 1 to Stage 2 transition, the game-local
       `implement-base-layer` skill required a project-owned dockable Base Layer
@@ -1453,7 +1526,18 @@ entries:
       Lab within declared ownership, while casually adding global settings to
       Base would violate layer isolation. The Project task recorded the exact
       gap, left workspace mutation to the orchestrator and blocked Base
-      activation until ownership and QC preflight are explicit.
+      activation until ownership and QC preflight are explicit. The first
+      Creator import then exposed the same ownership-model gap at a finer
+      boundary. Creator generated `assets/app.meta`,
+      `assets/app/gameplay.meta`, `assets/game-kit.meta` and sibling folder
+      metadata. A scope such as `assets/app/gameplay` owns the directory's
+      contents but not the adjacent `assets/app/gameplay.meta`; the top-level
+      `assets/app.meta` and copied-framework `assets/game-kit.meta` likewise
+      have no unambiguous stable writer. These files are source import metadata,
+      not disposable cache, but the current workspace cannot route them without
+      either an ownership exception or an over-broad producer scope. The game
+      leaves the workaround unresolved for orchestrator routing and records no
+      workspace or metadata edit in this Project checkpoint.
     evidencePaths:
       - .agent-work/workspace.json
       - .agents/skills/implement-base-layer/SKILL.md
@@ -1461,7 +1545,11 @@ entries:
       - docs/project/GATE-1-APPROVAL-20260721.md
       - docs/project/STAGE-2-PLAN.md
       - docs/project/ARCHITECTURE.md
-    stageObserved: Gate 1 approval and Stage 2 Base Layer preflight
+      - .agent-work/layers/integration/receipts/stage2-configure-cocos-project-settings-blocked-20260722.json
+      - assets/app.meta
+      - assets/app/gameplay.meta
+      - assets/game-kit.meta
+    stageObserved: Gate 1 approval through the first Stage 2 Creator import boundary
     impact: high
     recurrenceRisk: high
     recommendation: >-
@@ -1473,13 +1561,18 @@ entries:
       for global Cocos project, Browser Preview and web-build settings so those
       files do not drift into a gameplay layer. Extend workspace/task validation
       to compare planned write paths and skill-mandated deliverables with owned
-      scopes, failing activation when a required path is unowned. Preserve QC's
-      independent Target Output/Resource preflight as a separate activation
-      prerequisite rather than widening producer authority.
+      scopes, failing activation when a required path is unowned. Model Cocos
+      folder-import ownership explicitly as a directory plus its adjacent
+      `<folder>.meta`, or assign generated source metadata to one narrow import
+      owner; detect unowned sibling metadata immediately after Creator refresh
+      instead of silently granting the nearest layer. Preserve QC's independent
+      Target Output/Resource preflight as a separate activation prerequisite
+      rather than widening producer authority.
     affectedFrameworkAreas:
       - Generated workspace layer scopes
       - Base Layer and other feature Lab scaffolding
       - Cocos project/preview/build setup ownership
+      - Creator-generated sibling folder metadata ownership
       - Task activation and planned-write-path validation
     candidateFrameworkPaths:
       - templates/cocos-game/.agent-work/workspace.json
@@ -1525,7 +1618,19 @@ entries:
       action, terminal checksum and factual-output digest. The complete Base
       suite passes 40 of 40 and all 30 configured level/seed witnesses replay,
       but this evidence intentionally proves no production activation, Cocos
-      presentation, Lab, Browser Preview or player-visible QC.
+      presentation, Lab, Browser Preview or player-visible QC. Verified commit
+      `91187f5b0bdebc6cdac6b13862a4943b41f88c12` then extended the same
+      fail-closed boundary from logical identities to exact production resource
+      bytes. Its schema-v2 activation binds the catalog digest, immutable QC
+      resource-manifest/report fingerprints, 15 nonempty logical closures and
+      exactly 29 unique project artifacts: 22 Base PNGs, five Base audio files,
+      the serialized pack and the bundle config. Production construction hashes
+      every supplied `Uint8Array` and rejects missing, altered, conflicting or
+      extra artifacts as well as any activation that falsely claims visual
+      review or Gate 2 approval. The full Base suite now passes 54 of 54 while
+      activation still states `visualReviewStatus=not-yet-reviewed` and
+      `gate2Status=not-approved`; exact byte closure is resource preflight, not
+      Cocos-import or player-visible evidence.
     evidencePaths:
       - docs/base-layer/ACCEPTANCE.md
       - docs/base-layer/STAGE2-DOMAIN-REVIEW-GUIDE.md
@@ -1540,7 +1645,11 @@ entries:
       - test/base-layer/stage2/domain-transactions.test.ts
       - test/base-layer/stage2/solver-replay.test.ts
       - test/base-layer/stage2/game-base-layer.test.ts
-    stageObserved: Stage 2 Base Layer domain checkpoint S2-BL-00
+      - assets/app/gameplay/config/runtime-activation.v2.json
+      - docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json
+      - docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md
+      - docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md
+    stageObserved: Stage 2 Base Layer domain checkpoint S2-BL-00 through the resource-preflight activation checkpoint
     impact: high
     recurrenceRisk: high
     recommendation: >-
@@ -1560,12 +1669,89 @@ entries:
       output digest through public production APIs. Keep solver/headless PASS
       separate from Cocos adapter, resource and player-visible QC acceptance,
       and run the independent corrective practice in `FW-PROC-003` before
-      promoting either boundary.
+      promoting either boundary. When resource preflight opens, bind production
+      activation to the exact QC authority fingerprints and a closed set of
+      actual project bytes, hash every byte array at the construction boundary,
+      require a nonempty closure for every logical media ID, reject
+      missing/conflicting/extra files and encode negative visual/Gate status
+      explicitly. Never treat source-byte closure as proof that Cocos imported
+      metadata, scene wiring, runtime rendering or game feel passed.
     affectedFrameworkAreas:
       - Base Layer production activation guidance
       - Asynchronous domain lifecycle and terminal integrity
       - Deterministic solver and replay evidence
       - Headless-to-player-visible stage handoff
+      - Exact resource-byte closure and QC-preflight activation
+    candidateFrameworkPaths:
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-PROC-008
+    category: keep-good
+    title: Engine-isolated adapter cores made Cocos orchestration testable before Editor mutation
+    observation: >-
+      Verified commit `91187f5b0bdebc6cdac6b13862a4943b41f88c12`
+      establishes a reusable pre-Editor seam around the public Base session.
+      `CocosBaseRunDriver` owns orchestration through injected input,
+      scheduling, physics, presentation and audio ports without importing
+      `cc`; the touch binding core is likewise engine-free. The only `cc`
+      import lives in a thin `CocosTouchEndInputPort` wrapper that accepts
+      explicit node references, uses `Node.EventType.TOUCH_END` and performs no
+      scene traversal or name lookup. An initial external read-only review
+      raised four adapter findings: cue execution occurred before the required
+      animation midpoint, overlapping contacts were not reference-counted,
+      concurrent cleanup and retired callbacks were unsafe, and the concrete
+      `TOUCH_END` wrapper was absent. The stable Base writer split transfer,
+      drain and replacement phases around their exact cues, introduced stable
+      contact-ID first-enter/last-exit forwarding, coalesced cleanup behind one
+      promise with inert late callbacks, and added the explicit-node wrapper
+      over balanced pure-core registration. Root reruns report 10 of 10 focused
+      adapter tests and 54 of 54 complete Base tests; an external read-only
+      recheck reported all four findings resolved in-thread. No durable formal
+      reviewer receipt exists, and these tests neither execute `cc` nor prove
+      Cocos scene wiring, timing, rendering, audio, Browser Preview, visual QC
+      or Gate 2. That explicit boundary is part of the practice rather than a
+      limitation to hide.
+    evidencePaths:
+      - assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+      - assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts
+      - assets/app/gameplay/presentation/CocosTouchEndInputPort.ts
+      - test/base-layer/stage2/cocos-adapters.test.ts
+      - docs/base-layer/ACCEPTANCE.md
+      - docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md
+      - .agent-work/generated/context-packs/stage2-base-resource-adapter-output.json
+    stageObserved: Stage 2 Base resource/adapter checkpoint before Cocos Editor construction
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve a headless-testable orchestration core for every Cocos-facing
+      Base adapter and isolate engine imports in the smallest concrete wrapper.
+      Inject serialized/composition-root node references explicitly; forbid
+      scene traversal and name-based lookup. Register and remove the same event,
+      callback and target identities, make disposal idempotent, and keep input
+      disabled until every required listener/port is ready. Model animation
+      phases around source-observable cue boundaries, reference-count engine
+      contacts by stable identity, coalesce concurrent cleanup, await pending
+      work, and make retired callbacks inert. Require source scans plus fake-port
+      regressions for phase order, exact cue counts, duplicate/partial contact
+      exits, rollback, lifecycle errors, cancellation and delayed teardown.
+      Label this evidence headless/source-scan only; require a separate durable
+      live-Cocos and player-visible QC disposition before scene, game-feel or
+      Gate claims.
+    affectedFrameworkAreas:
+      - Base Layer Cocos adapter implementation guidance
+      - Engine-import isolation and explicit node binding
+      - Contact lifecycle and cleanup regression evidence
+      - Pre-Editor versus live-Cocos acceptance terminology
     candidateFrameworkPaths:
       - .agents/skills/implement-base-layer/SKILL.md
       - .agents/skills/develop-game-in-stages/SKILL.md
