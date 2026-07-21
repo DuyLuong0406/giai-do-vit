@@ -4,5 +4,6 @@
   "agentId": "integration-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": null
+  "lastHydratedTaskId": "stage2-configure-cocos-project-settings",
+  "lastHydratedAt": "2026-07-21T15:24:04.733Z"
 }

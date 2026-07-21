@@ -94,7 +94,8 @@
         "assets/app/bootstrap",
         "assets/app/platform",
         "docs/integration",
-        "test/integration"
+        "test/integration",
+        "settings/v2/packages"
       ]
     },
     {

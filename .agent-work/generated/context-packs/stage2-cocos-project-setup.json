@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-cocos-project-setup",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Narrow Stage 2 Cocos Creator project-settings context for the Integration writer; excludes Base gameplay and preview-evidence policy mutation.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 50000,
+  "dependsOn": [
+    "stage2-gate1-approved-handoff"
+  ],
+  "entries": [
+    {
+      "path": "package.json",
+      "purpose": "Exact generated-game identity and pinned Cocos Creator version.",
+      "required": true,
+      "sha256": "4c19fdf0bd3ffbe280faf92f8a82a4c8aa9ff2996739e428592a348f380bafc6",
+      "tokenEstimate": 317
+    },
+    {
+      "path": "COCOS_CREATOR_VERSION",
+      "purpose": "Pinned editor version required for project setup.",
+      "required": true,
+      "sha256": "3461d1186e6d7a30fdf744c2ce707abc8394f35b051d79f454f6943d0dafa6bf",
+      "tokenEstimate": 2
+    },
+    {
+      "path": "docs/project/STAGE-2-PLAN.md",
+      "purpose": "Approved narrow Integration/project-setup boundary and Base-only web requirement.",
+      "required": true,
+      "sha256": "c697d3f46cfbbde5d07cec913d2674465071e28138345b6a00d760dedee1de97",
+      "tokenEstimate": 2430
+    },
+    {
+      "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
+      "purpose": "Authoritative portrait 720x1280, DPR 1 and 60 FPS runtime target.",
+      "required": true,
+      "sha256": "b04e5e1c3e67b9be27e21879071454538379ba78581ba258226595e611e30a4a",
+      "tokenEstimate": 3249
+    },
+    {
+      "path": "extensions/skills-for-cocos/cocos-skills~/SKILL.md",
+      "purpose": "Pinned project-local Creator automation and identity verification procedure.",
+      "required": true,
+      "sha256": "505ee11af57f9650e68f5cda44ed7f6aac6fe6e6242b4630e0206da25d07c070",
+      "tokenEstimate": 992
+    },
+    {
+      "path": ".agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json",
+      "purpose": "Proposed-only preview tooling gap; proves this setup task cannot patch the pinned extension or framework.",
+      "required": true,
+      "sha256": "7a3106b8da07b66248928c762ac63ea676b3783ea361bde5c4b3729cfa095cc5",
+      "tokenEstimate": 425
+    }
+  ],
+  "generatedAt": "2026-07-21T15:23:26.261Z"
+}
