@@ -119,16 +119,16 @@
       "path": "inputs/game-reference/manifest.yaml",
       "purpose": "Canonical supplied package identity and declared entry points.",
       "required": true,
-      "sha256": "ecc31a6e58bd0f2462793855b8b9f0c8af98a0490d2705b573932efa2cf1e334",
-      "tokenEstimate": 344
+      "sha256": "e4f276b8ef025f073f4f7dda6573dfa41768151301e19bb2f16d3b4f7d485831",
+      "tokenEstimate": 331
     },
     {
       "path": "inputs/game-reference/rights/USAGE.md",
       "purpose": "Supplied project-use rights statement.",
       "required": true,
-      "sha256": "906f0b7450ef0955eaafa32f1d5a3382b389835710aa1182b0486b5d9c590615",
-      "tokenEstimate": 81
+      "sha256": "f07a5a9355c570b26133f391d2d965468df349e92bd1879a8de9c7290599f171",
+      "tokenEstimate": 79
     }
   ],
-  "generatedAt": "2026-07-22T09:09:49.013Z"
+  "generatedAt": "2026-07-22T09:12:06.651Z"
 }

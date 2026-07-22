@@ -57,30 +57,30 @@
       "path": "assets/game-kit/src/core/Gearbox.ts",
       "purpose": "Pinned Base/Gearbox result and run-envelope types to extend without duplication.",
       "required": true,
-      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
-      "tokenEstimate": 775
+      "sha256": "dd88e4a6a753936e25f806167ea8ab22266ee1ee0ed1bd3ff9af5a51284db2b5",
+      "tokenEstimate": 749
     },
     {
       "path": "assets/game-kit/src/core/result.ts",
       "purpose": "Pinned Result type for typed command outcomes.",
       "required": true,
-      "sha256": "e7f343ee27a6afc5947fb375a90bb1d714e6ef71397b1106f5e1d340fcf48b46",
-      "tokenEstimate": 119
+      "sha256": "9a0e4391015fad58c4e3bd34a1280497e7d33d6d01c3ff97abba119e57b715e1",
+      "tokenEstimate": 114
     },
     {
       "path": "assets/game-kit/src/core/tokens.ts",
       "purpose": "Pinned capability and event token factories.",
       "required": true,
-      "sha256": "614237a6ead54139d39d399fb10958dce465a5336dd79fd693136850d9626291",
-      "tokenEstimate": 146
+      "sha256": "97b8ea0bdbb0b2f9b44f00437fdf2a4a6a123ec06ca0ffe02a25222fa8463d14",
+      "tokenEstimate": 141
     },
     {
       "path": "assets/game-kit/src/core/SaveCoordinator.ts",
       "purpose": "Pinned save-slot boundary that progression contracts must use.",
       "required": true,
-      "sha256": "657589de8406b579e41409f009ec89161e2b20042e8b988220f2bdac8c17d889",
-      "tokenEstimate": 1156
+      "sha256": "e4031aa4687866170e8eeb18ff5f82fbe65e689f0ddd6ad57108b8c3d5142253",
+      "tokenEstimate": 1119
     }
   ],
-  "generatedAt": "2026-07-22T09:10:24.796Z"
+  "generatedAt": "2026-07-22T09:12:06.542Z"
 }
