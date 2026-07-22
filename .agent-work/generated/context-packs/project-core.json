@@ -12,8 +12,8 @@
       "path": "AGENTS.md",
       "purpose": "Repository operating rules.",
       "required": true,
-      "sha256": "6f014306cafd8807accece85355d91d180e54f808e5ac5152344226c32ce0983",
-      "tokenEstimate": 2960
+      "sha256": "ad2724845511fe7a001d10df5973bc7fceb5ccbf5ebc6bbe8a9b4ce65bd3e451",
+      "tokenEstimate": 2930
     },
     {
       "path": "docs/project/SCOPE.md",
@@ -40,16 +40,16 @@
       "path": "docs/project/QUALITY-POLICY.md",
       "purpose": "Project-wide resource, browser evidence and QC rules.",
       "required": true,
-      "sha256": "96315bd9e4e21b2b528023e93b9406260342f8d84442108dfd75a5dba0bbc758",
-      "tokenEstimate": 1018
+      "sha256": "e13dbba953c6509cf3edf9161b1954053f8c9ae0ca6b560bc37d5900fe2f9acf",
+      "tokenEstimate": 1010
     },
     {
       "path": "docs/project/FRAMEWORK-BOUNDARY.md",
       "purpose": "Snapshot-only repository boundary and approved framework-change workflow.",
       "required": true,
-      "sha256": "c291c9c336dfdeb01ed889239e4d0f6eebf5764d4c3f4c6e94a5d1b51b7ba4ff",
-      "tokenEstimate": 470
+      "sha256": "425599f0f8591b9d09fa04dabae81c215e68ee66d4622e545c341213d7bf203e",
+      "tokenEstimate": 462
     }
   ],
-  "generatedAt": "2026-07-22T08:09:00.510Z"
+  "generatedAt": "2026-07-22T08:18:13.249Z"
 }

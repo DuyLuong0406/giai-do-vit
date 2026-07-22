@@ -35,9 +35,9 @@
       "path": ".agent-work/workspace.json",
       "purpose": "Current stable-writer and exact write-scope registry including project-owned BaseLayerLab ownership repair.",
       "required": true,
-      "sha256": "084fa2ba1ccf3ede5fa8344492df2b56a0a2d4362a69c5cde9c95886ad237b92",
-      "tokenEstimate": 1103
+      "sha256": "2b42b04bd6724e27f278402f54bbeb57fb6778a9deeac8552c6610d88ec919be",
+      "tokenEstimate": 1085
     }
   ],
-  "generatedAt": "2026-07-22T08:09:00.732Z"
+  "generatedAt": "2026-07-22T08:18:13.507Z"
 }

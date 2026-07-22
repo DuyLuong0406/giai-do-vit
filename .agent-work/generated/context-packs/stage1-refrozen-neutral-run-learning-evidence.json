@@ -16,8 +16,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
       "required": true,
-      "sha256": "fb613d76de284569725ef37e95cefaaf3ec542ee5f61f50d5d93b261d78a52c8",
-      "tokenEstimate": 29651
+      "sha256": "8b8210c9b7363b38ab317ed4342cc8fe623e6b37723eabaef132f80e2077cf4f",
+      "tokenEstimate": 29645
     },
     {
       "path": ".agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json",
@@ -62,5 +62,5 @@
       "tokenEstimate": 10597
     }
   ],
-  "generatedAt": "2026-07-22T08:09:00.664Z"
+  "generatedAt": "2026-07-22T08:18:13.421Z"
 }

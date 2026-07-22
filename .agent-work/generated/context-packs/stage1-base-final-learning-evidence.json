@@ -14,8 +14,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger whose preliminary Base checkpoint must be reconciled with the completed contract.",
       "required": true,
-      "sha256": "fb613d76de284569725ef37e95cefaaf3ec542ee5f61f50d5d93b261d78a52c8",
-      "tokenEstimate": 29651
+      "sha256": "8b8210c9b7363b38ab317ed4342cc8fe623e6b37723eabaef132f80e2077cf4f",
+      "tokenEstimate": 29645
     },
     {
       "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
@@ -42,8 +42,8 @@
       "path": "assets/game-kit/src/core/Gearbox.ts",
       "purpose": "Pinned reusable BaseLayer error boundary that motivated the framework capability entry.",
       "required": true,
-      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
-      "tokenEstimate": 775
+      "sha256": "dd88e4a6a753936e25f806167ea8ab22266ee1ee0ed1bd3ff9af5a51284db2b5",
+      "tokenEstimate": 749
     },
     {
       "path": "assets/app/contracts/base-run.ts",
@@ -67,5 +67,5 @@
       "tokenEstimate": 2041
     }
   ],
-  "generatedAt": "2026-07-22T08:09:00.564Z"
+  "generatedAt": "2026-07-22T08:18:13.321Z"
 }
