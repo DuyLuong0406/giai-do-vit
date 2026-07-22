@@ -1961,7 +1961,6 @@ entries:
       - .agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json
       - docs/project/GATE-2-APPROVAL-20260722.md
       - .agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json
-      - .agent-work/cache/review-snapshots/20260722T081933Z-f52f7d334eb5-base-layer-stage2/MANIFEST.json
     stageObserved: Stage 2 automated-QC operating-model decision through Gate 2 developer approval
     impact: high
     recurrenceRisk: high

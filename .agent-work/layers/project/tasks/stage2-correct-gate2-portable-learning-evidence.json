@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-correct-gate2-portable-learning-evidence",
+  "layerId": "project",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Correct Gate 2 framework-learning evidence portability",
+  "acceptanceIds": [
+    "PRJ-G2-APPROVAL-001",
+    "PRJ-G2-EVIDENCE-001",
+    "PRJ-G2-LOGIC-QC-BOUNDARY-001",
+    "PRJ-G2-STAGE-CLOSE-001",
+    "PRJ-FL-G2-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/GATE-2-APPROVAL-20260722.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "base-layer",
+    "quality-control",
+    "corrective-stage2-correct-gate2-portable-learning-evidence"
+  ],
+  "tokenBudget": 160000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-implement-base-layer-ten-levels",
+      "stage2-record-gate2-approval"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage2-record-gate2-approval",
+  "failureEvidencePath": ".agent-work/layers/project/failures/gate2-ignored-cache-evidence-20260722.md",
+  "completionEvidencePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage2-correct-gate2-portable-learning-evidence-20260722.json",
+    ".agent-work/layers/project/failures/gate2-ignored-cache-evidence-20260722.md"
+  ]
+}

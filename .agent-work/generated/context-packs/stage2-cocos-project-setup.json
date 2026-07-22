@@ -14,8 +14,8 @@
       "path": "package.json",
       "purpose": "Exact generated-game identity and pinned Cocos Creator version.",
       "required": true,
-      "sha256": "75064b7ccaa947244769e107666e755498f762ce6123015e2f3a94cf50e1123d",
-      "tokenEstimate": 310
+      "sha256": "4c19fdf0bd3ffbe280faf92f8a82a4c8aa9ff2996739e428592a348f380bafc6",
+      "tokenEstimate": 317
     },
     {
       "path": "COCOS_CREATOR_VERSION",
@@ -53,5 +53,5 @@
       "tokenEstimate": 425
     }
   ],
-  "generatedAt": "2026-07-22T08:55:50.675Z"
+  "generatedAt": "2026-07-22T09:10:27.320Z"
 }

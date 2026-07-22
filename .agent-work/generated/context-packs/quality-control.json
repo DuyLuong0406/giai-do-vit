@@ -14,8 +14,8 @@
       "path": "docs/project/QUALITY-POLICY.md",
       "purpose": "Project-owned QC policy, creativity setting and evidence requirements.",
       "required": true,
-      "sha256": "e13dbba953c6509cf3edf9161b1954053f8c9ae0ca6b560bc37d5900fe2f9acf",
-      "tokenEstimate": 1010
+      "sha256": "96315bd9e4e21b2b528023e93b9406260342f8d84442108dfd75a5dba0bbc758",
+      "tokenEstimate": 1018
     },
     {
       "path": "docs/project/ACCEPTANCE.md",
@@ -25,5 +25,5 @@
       "tokenEstimate": 9961
     }
   ],
-  "generatedAt": "2026-07-22T08:55:50.479Z"
+  "generatedAt": "2026-07-22T09:10:21.502Z"
 }

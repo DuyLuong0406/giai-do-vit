@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-correct-gate2-portable-learning-evidence-20260722",
+  "taskId": "stage2-correct-gate2-portable-learning-evidence",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T16:08:06.6586420+07:00",
+  "status": "PASS_READY_FOR_ORCHESTRATOR_AUDIT",
+  "objective": "Correct Gate 2 framework-learning portability by removing the single ignored cache-manifest evidence path from FW-CAP-006 while retaining every tracked Gate 2 evidence source and all approved gameplay, QC and stage-boundary semantics.",
+  "correctiveAuthority": {
+    "causedByTaskId": "stage2-record-gate2-approval",
+    "failureEvidencePath": ".agent-work/layers/project/failures/gate2-ignored-cache-evidence-20260722.md",
+    "failureEvidenceSha256": "36fc3cfff51e5c8b13b0a8e4990f05e5b05d31003b1683cf498172fbb01672bd",
+    "correctiveTaskPath": ".agent-work/layers/project/tasks/stage2-correct-gate2-portable-learning-evidence.json",
+    "correctiveTaskSha256": "f539f2391d6b2b7b0d14eaf4fa0905231e191854bd510c05d62e170b38a7b40b",
+    "taskStatusAtReceiptWrite": "active",
+    "completedByWriter": false
+  },
+  "portableEvidenceCorrection": {
+    "ledgerPath": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "entryId": "FW-CAP-006",
+    "removedEvidencePath": ".agent-work/cache/review-snapshots/20260722T081933Z-f52f7d334eb5-base-layer-stage2/MANIFEST.json",
+    "before": {
+      "bytes": 120177,
+      "sha256": "c239ca381516ecb0f2e26bc5fbc3f07aa833d860d4e3ef83080e47661e8f478c",
+      "removedPathOccurrenceCount": 1
+    },
+    "after": {
+      "bytes": 120072,
+      "sha256": "288f192404f73c56a70b1cda032b758b0da579427ae94c477fafaa6ae7fcd6ec",
+      "removedPathOccurrenceCount": 0
+    },
+    "diffSummary": "Exactly one YAML evidencePaths list item was deleted; no checkpoint, entry text, recommendation, disposition, action or request was added, removed or reinterpreted."
+  },
+  "retainedTrackedEvidence": [
+    {
+      "path": "docs/project/QC-LOGIC-ONLY-DECISION-20260722.md",
+      "bytes": 4119,
+      "sha256": "207e3d90a806dc258bc4e09166f473b6038a74387af9f1233bcd90ca76366c06",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": "docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md",
+      "bytes": 8143,
+      "sha256": "99e96e3c7e7bc136bf063a204656be13b556a4e4f6f413611ceec250fa57be2f",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": "docs/project/SNAPSHOT-POLICY.md",
+      "bytes": 6468,
+      "sha256": "8c27bba19453d6ab9f6c0acf4944c917264003cb17e59142e5e15621343aaf04",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": "docs/project/STAGE-2-PLAN.md",
+      "bytes": 16585,
+      "sha256": "a2821653e1cb80186d47e81faa43ce4496afc728cf6bbc727ea243fe5eb79eb9",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 39842,
+      "sha256": "4a621b0a69953bc9e3296761e0a647434c16a8fb5eb65a6492768ea3a6830c20",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": "docs/project/QUALITY-POLICY.md",
+      "bytes": 4070,
+      "sha256": "96315bd9e4e21b2b528023e93b9406260342f8d84442108dfd75a5dba0bbc758",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": ".agent-work/workspace.json",
+      "bytes": 4411,
+      "sha256": "084fa2ba1ccf3ede5fa8344492df2b56a0a2d4362a69c5cde9c95886ad237b92",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+      "bytes": 541,
+      "sha256": "952ed0d680c088688089dedcf92019f8937c3080da12d777237e9ab0003a5f79",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": ".agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json",
+      "bytes": 1385,
+      "sha256": "4a6f5086b058e86e5868ca7d182310a17cbbb70c7f8d6a495efb0469acb73ce9",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": "docs/project/GATE-2-APPROVAL-20260722.md",
+      "bytes": 4263,
+      "sha256": "14842a80adbb60738b0ce1e286b8fafe3167b83260586babdd27909f45320eae",
+      "exists": true,
+      "gitTracked": true
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json",
+      "bytes": 13256,
+      "sha256": "01a41c25e159745bcf9c558fbfc37131c0ae6bff9f3aceeb7741d4b9de9e3ed3",
+      "exists": true,
+      "gitTracked": true
+    }
+  ],
+  "validation": {
+    "liveCheckpoint": {
+      "command": "node tools/project-framework-learning.mjs validate --project . --checkpoint gate-2",
+      "workingDirectory": "D:/workspace/cocos-games/giai-do-vit",
+      "exitCode": 0,
+      "stdout": [
+        "Project framework learning validation passed for D:\\workspace\\cocos-games\\giai-do-vit.",
+        "{\"checkpoints\":28,\"entries\":16,\"actions\":0,\"pendingEntries\":16}"
+      ],
+      "result": "PASS"
+    },
+    "isolatedProjection": {
+      "runByWriter": false,
+      "result": "NOT_RERUN",
+      "reason": "This bounded Project-agent correction does not create, refresh or mutate review snapshots or generated context packs.",
+      "validationIntent": "The orchestrator should materialize a new isolated Git projection that includes this correction, then run the same gate-2 framework-learning command there and require exit code 0 with no evidence-missing finding."
+    }
+  },
+  "approvedBoundaryPreserved": {
+    "approvedBaseCommit": "f52f7d334eb58d0e05aacacd499490c7876162a4",
+    "approvedBaseTree": "0b8ea4ff3cd596fce18919e3c9589558ba0b1c99",
+    "repositoryHeadObservedAtReceiptWrite": "a04b64f50c225de7ed2ce42c64bce076355cf83b",
+    "repositoryHeadTreeObservedAtReceiptWrite": "4af0b0b5904cf53bf7e2f483af0cca044ab36a01",
+    "gameplayChanged": false,
+    "gameplayFilesEdited": false,
+    "approvalDocumentEdited": false,
+    "approvalSemanticsChanged": false,
+    "qualityArtifactEdited": false,
+    "qualityStateChanged": false,
+    "qualityCheckStatus": "ready-for-implementation",
+    "qualityReviewRoundCount": 0,
+    "machinePlayerVisiblePassClaimed": false,
+    "gate2ApprovalRevokedOrExpanded": false,
+    "stage3Opened": false,
+    "frameworkMutationAuthorized": false
+  },
+  "scopeControl": {
+    "authoredOutputs": [
+      "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      ".agent-work/layers/project/receipts/stage2-correct-gate2-portable-learning-evidence-20260722.json"
+    ],
+    "generatedContextPacksEditedByWriter": false,
+    "taskJsonEditedByWriter": false,
+    "agentJsonEditedByWriter": false,
+    "qualityOwnedFilesEditedByWriter": false,
+    "baseLayerOwnedFilesEditedByWriter": false,
+    "otherProjectDocsEditedByWriter": false,
+    "snapshotCreatedOrEditedByWriter": false,
+    "filesStagedByWriter": false,
+    "commitCreatedByWriter": false,
+    "taskCompletedByWriter": false
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_AUDIT",
+    "nextAction": "Audit the exact two-output corrective diff and run a newly materialized isolated-projection Gate 2 framework-learning validation before lifecycle completion.",
+    "doNotInfer": "This receipt does not complete the corrective task, alter gameplay or QC truth, change the developer Gate 2 approval, open Stage 3, refresh generated packs, create a snapshot or authorize framework mutation."
+  }
+}

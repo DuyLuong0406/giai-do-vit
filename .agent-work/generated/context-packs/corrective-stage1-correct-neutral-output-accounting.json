@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 484,
   "dependsOn": [],
-  "generatedAt": "2026-07-22T08:55:50.451Z",
+  "generatedAt": "2026-07-22T09:09:48.887Z",
   "entries": [
     {
       "path": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",

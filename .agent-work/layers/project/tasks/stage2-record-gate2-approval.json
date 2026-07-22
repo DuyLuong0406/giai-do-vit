@@ -3,7 +3,7 @@
   "id": "stage2-record-gate2-approval",
   "layerId": "project",
   "kind": "delivery",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Record developer Gate 2 approval and close Stage 2",
   "acceptanceIds": [
     "PRJ-G2-APPROVAL-001",
@@ -46,5 +46,11 @@
     "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
     "docs/project/REVIEW-GUIDE.md",
     ".agent-work/layers/project/receipts/stage2-record-gate2-approval-20260722.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "gate2-ignored-cache-evidence-20260722",
+    "summary": "Gate 2 learning evidence referenced an ignored cache artifact absent from clean Git projections.",
+    "evidencePath": ".agent-work/layers/project/failures/gate2-ignored-cache-evidence-20260722.md",
+    "invalidatedAt": "2026-07-22T09:03:57.644Z"
+  }
 }
