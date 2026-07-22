@@ -5,51 +5,51 @@
   "purpose": "Repository rules and approved project-wide constraints required by every task.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 24000,
+  "maxTokens": 25000,
   "dependsOn": [],
   "entries": [
     {
       "path": "AGENTS.md",
       "purpose": "Repository operating rules.",
       "required": true,
-      "sha256": "ad2724845511fe7a001d10df5973bc7fceb5ccbf5ebc6bbe8a9b4ce65bd3e451",
-      "tokenEstimate": 2930
+      "sha256": "6f014306cafd8807accece85355d91d180e54f808e5ac5152344226c32ce0983",
+      "tokenEstimate": 2960
     },
     {
       "path": "docs/project/SCOPE.md",
       "purpose": "Approved product scope and fidelity mode.",
       "required": true,
-      "sha256": "08262f6092b4beeeac6b5948d48b5ce84f6ecce68d90037d8995e74957e2a54b",
-      "tokenEstimate": 3974
+      "sha256": "4165aabc519d74af5e83cd2ec2350d8b5615da85c679c2d726d6e2f656473d90",
+      "tokenEstimate": 4354
     },
     {
       "path": "docs/project/ARCHITECTURE.md",
       "purpose": "Project-owned layer and ownership boundaries.",
       "required": true,
-      "sha256": "47645ffacce0b411bfe17185aed5d467366240ba4f711ee5df591c63c47b8004",
-      "tokenEstimate": 4999
+      "sha256": "e3a02f676de6859469a400e7b9b1105cd1fa34ff86b82d9ca073f04031383aa2",
+      "tokenEstimate": 5102
     },
     {
       "path": "docs/project/ACCEPTANCE.md",
       "purpose": "Cross-layer acceptance index.",
       "required": true,
-      "sha256": "4a621b0a69953bc9e3296761e0a647434c16a8fb5eb65a6492768ea3a6830c20",
-      "tokenEstimate": 9961
+      "sha256": "81a0a05a4f70eb33b28ea9c20dab6d3d456ddbd2074fd3a4515eb58e869ff45f",
+      "tokenEstimate": 10880
     },
     {
       "path": "docs/project/QUALITY-POLICY.md",
       "purpose": "Project-wide resource, browser evidence and QC rules.",
       "required": true,
-      "sha256": "e13dbba953c6509cf3edf9161b1954053f8c9ae0ca6b560bc37d5900fe2f9acf",
-      "tokenEstimate": 1010
+      "sha256": "96315bd9e4e21b2b528023e93b9406260342f8d84442108dfd75a5dba0bbc758",
+      "tokenEstimate": 1018
     },
     {
       "path": "docs/project/FRAMEWORK-BOUNDARY.md",
       "purpose": "Snapshot-only repository boundary and approved framework-change workflow.",
       "required": true,
-      "sha256": "425599f0f8591b9d09fa04dabae81c215e68ee66d4622e545c341213d7bf203e",
-      "tokenEstimate": 462
+      "sha256": "c291c9c336dfdeb01ed889239e4d0f6eebf5764d4c3f4c6e94a5d1b51b7ba4ff",
+      "tokenEstimate": 470
     }
   ],
-  "generatedAt": "2026-07-22T09:12:06.368Z"
+  "generatedAt": "2026-07-22T11:32:15.542Z"
 }

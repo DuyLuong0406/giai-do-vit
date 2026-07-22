@@ -1,70 +1,70 @@
-# Giai Do Vit - Gate 2 approval Review Guide
+# Giai Do Vit - Stage 3 opening Review Guide
 
 ## Objective and expected end state
 
-Confirm that the developer approved the exact Stage 2 Base candidate at commit
-`f52f7d334eb58d0e05aacacd499490c7876162a4` with `Phê duyệt Gate 2` on
-`2026-07-22`. The expected end state is: Stage 2 Base gameplay and Gate 2 are
-developer-approved under the logic/runtime-only automated-QC rule; the machine
-quality check remains `ready-for-implementation`; the Base task remains active;
-and Stage 3 is unopened pending explicit direction.
+Confirm the exact developer direction opens only Stage 3 Gearbox, the completed
+owner output remains an independently testable two-phase headless core, and all
+current Project summaries agree on that authority. Expected state: Gearbox
+core and pure Lab verified; Cocos UI inventory approval pending; Gate 3,
+Stage 4, production retention and production persistence closed.
 
 ## Critical decisions and risks
 
-- The approved evidence is objective: Base `62/62`, solver/replay `30/30`,
-  focused layout/config/activation/import `16/16`, browser production harness
-  `10/10`, and zero Base Lab/console errors.
-- The approval is bound to the isolated snapshot
-  `20260722T081933Z-f52f7d334eb5-base-layer-stage2`, not the dirty worktree.
-- Screenshots and subjective visual-fidelity, game-feel and balancing review
-  were intentionally not performed. Do not report a visual or machine QC
-  `PASS`.
-- The pinned validator rejects Base-task completion while its linked quality
-  check is not `passed`. Leaving the Base task active is truthful; changing the
-  quality record or completing the task would fabricate evidence.
-- Existing learning entry `FW-CAP-006` owns this control-plane limitation. No
-  duplicate entry, framework write or new request is authorized here.
-- Gate 2 approval does not activate Stage 3, Gearbox runtime, retention or later
-  Integration work.
+- Exactly Preparation and Post; Base output stays factual and unchanged.
+- Locked/stale/malformed selection makes zero Base calls; only canonical pass
+  invokes one progression command.
+- The injected save port is Lab/fake trace evidence only. It selects no
+  production provider, slot, schema, durability, retry or recovery policy.
+- `advanced`/`catalog-completed` commit before save. Save failure is terminal
+  with `committed: true`, `persisted: false`, no success event/navigation and
+  no automatic retry, rollback or recovery.
+- `replay` calls the command again but skips save and progression-change
+  events; it cannot repair a prior failed save. `runId` is correlation-only,
+  with no processed-run/save-repair ledger or durable-idempotency claim.
+- Headless Gearbox/Lab is unblocked. UI generation/layout/Cocos mutation waits
+  for exhaustive element-report hash approval and exact path ownership.
+- Logic/runtime checks and objective Browser smoke create no screenshot,
+  subjective or machine player-visible PASS.
+- The Base machine-check/task limitation remains unchanged; Stage 4 is closed.
 
 ## Ordered review path
 
-1. [`GATE-2-APPROVAL-20260722.md`](GATE-2-APPROVAL-20260722.md) - confirm the
-   exact sentence, date, commit/snapshot and explicit QC/task boundary.
-2. [Base runtime Review Guide](../base-layer/STAGE2-RUNTIME-REVIEW-GUIDE.md) and
-   `.agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json`
-   - confirm the implementation, commands, runtime trace and limitations.
-3. Snapshot `MANIFEST.json` under
-   `.agent-work/cache/review-snapshots/20260722T081933Z-f52f7d334eb5-base-layer-stage2/`
-   - confirm exact commit identity, integrity counts and non-visual flags.
-4. [`ACCEPTANCE.md`](ACCEPTANCE.md), [`SCOPE.md`](SCOPE.md),
-   [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`STAGE-2-PLAN.md`](STAGE-2-PLAN.md)
-   - confirm Gate 2 approval, Stage 2 closure and unopened Stage 3.
-5. [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml) - confirm
-   checkpoint `gate-2` reuses only `FW-CAP-006`.
-6. `.agent-work/quality/qc-stage2-base-layer-ten-levels.json` and the Base task
-   manifest - confirm unchanged `ready-for-implementation` / `active` state.
+1. [`STAGE-3-OPENING-20260722.md`](STAGE-3-OPENING-20260722.md) - authority
+   and open/closed boundary.
+2. [`ACCEPTANCE.md`](ACCEPTANCE.md), [`SCOPE.md`](SCOPE.md) and
+   [`STAGE-2-PLAN.md`](STAGE-2-PLAN.md) - current opening authority versus
+   explicitly historical Stage 2 closure wording.
+3. [`STAGE-3-PLAN.md`](STAGE-3-PLAN.md) - phases, adapters, save-trace
+   boundary, failures, Lab, UI prerequisite and Gate 3 blockers.
+4. `docs/gearbox/FLOW.md`, `POST.md`, `DATA.md`, `LAB.md` and `ACCEPTANCE.md`
+   - owner facts for command/save/event order, failure truth and replay.
+5. `assets/app/contracts/base-run.ts`, `level-progression.ts`,
+   `assets/app/gearbox` and `test/gearbox/stage3` - contract/implementation/
+   test alignment; confirm no Base or retention ownership leak.
+6. Gearbox task/receipt, then
+   [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml) - owner
+   verification and the unchanged non-final framework-learning checkpoint.
 
 ## Verification
 
-Run from the game Git root:
-
 ```powershell
-node tools/project-framework-learning.mjs validate --project . --checkpoint gate-2
+node tools/project-framework-learning.mjs validate --project . --checkpoint stage3-open-gearbox-20260722
 node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .
-git -c core.safecrlf=false diff --check -- docs/project docs/README.md
+node tools/run-typescript.mjs --test test/gearbox/stage3/*.test.ts
+node tools/agent-workspace.mjs validate --project . --json
+git -c core.safecrlf=false diff --check -- docs/project/ACCEPTANCE.md docs/project/STAGE-2-PLAN.md docs/project/STAGE-3-PLAN.md docs/project/SCOPE.md docs/project/REVIEW-GUIDE.md
 ```
 
-Expected: both validators pass and the scoped diff has no whitespace errors.
-Also confirm each five Gate 2 Project acceptance IDs occurs exactly once, the
-approved commit resolves to tree `0b8ea4ff3cd596fce18919e3c9589558ba0b1c99`,
-and no QC-, Base-, framework- or generated-context file was edited by this task.
+Expected: learning/layered docs pass; workspace has zero errors (pack-repin
+warnings may remain for the orchestrator); focused Gearbox is `16/16`; the
+four corrective task IDs occur exactly once; scoped diff has no whitespace
+errors.
 
 ## Limitations and handoff
 
-No screenshot, subjective review, measured five-player duration cohort or
-machine player-visible `PASS` exists. The active Base task cannot be completed
-honestly by the pinned validator. This Project task creates no commit, task
-completion, context-pack refresh or snapshot. Approved Stage 2 commit:
-`f52f7d334eb58d0e05aacacd499490c7876162a4`. Next unopened stage:
-**Stage 3**, awaiting explicit developer direction.
+This Project corrective implements no Gearbox, Cocos UI, retention or framework
+change and creates no commit/snapshot. The existing stable-owner Gearbox core
+and pure Lab are verified separately; Cocos UI is still blocked on inventory
+approval and exact ownership. Orchestrator audits this receipt, refreshes
+affected packs and owns task/Git lifecycle. Next unopened gate: **Gate 3**;
+next unopened stage: **Stage 4**.

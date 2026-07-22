@@ -50,16 +50,16 @@
       "path": "docs/gearbox/PREPARATION.md",
       "purpose": "Finite selector and start-state consumer draft.",
       "required": true,
-      "sha256": "b76dd4b82fad3c8ca9563f4913ca4caf837d7e1dbb172225ad4f461d3f0abb1b",
-      "tokenEstimate": 940
+      "sha256": "49a6166c6a40ed1fcba7a5eedd8afa52cf1b20afc15f3831906379a8c6a8ef77",
+      "tokenEstimate": 1005
     },
     {
       "path": "docs/gearbox/ACCEPTANCE.md",
       "purpose": "Exact progression behavior required by Gearbox acceptance traces.",
       "required": true,
-      "sha256": "8c54b2177f8bb4466b6f35fbf1ca8006f0d52ad28332019af469083ad8051dc9",
-      "tokenEstimate": 1363
+      "sha256": "dc646d1d0f4da8346142c29a54586e792286852f7b5f22cae1355baf2705551a",
+      "tokenEstimate": 1918
     }
   ],
-  "generatedAt": "2026-07-22T09:12:06.468Z"
+  "generatedAt": "2026-07-22T11:32:15.933Z"
 }

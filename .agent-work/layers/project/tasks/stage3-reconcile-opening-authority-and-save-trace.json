@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-reconcile-opening-authority-and-save-trace",
+  "layerId": "project",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Reconcile Stage 3 opening authority and injected save-trace boundary",
+  "acceptanceIds": [
+    "PRJ-S3-OPEN-001",
+    "PRJ-S3-GEARBOX-HANDOFF-001",
+    "PRJ-S3-SAVE-TRACE-BOUNDARY-001",
+    "PRJ-S3-STAGE4-CLOSED-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/STAGE-3-PLAN.md",
+    "docs/project/SCOPE.md",
+    "docs/project/REVIEW-GUIDE.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "quality-control",
+    "base-layer",
+    "gearbox",
+    "neutral-contracts",
+    "retention-level-progression",
+    "stage2-gate1-approved-handoff",
+    "corrective-stage3-correct-opening-eof-whitespace",
+    "corrective-stage3-correct-opening-failure-evidence-eof-whitespace",
+    "corrective-stage3-reconcile-opening-authority-and-save-trace"
+  ],
+  "tokenBudget": 190000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-correct-gate2-portable-learning-evidence",
+      "stage1-revalidate-neutral-run-after-base-shuffle-parity",
+      "stage1-refreeze-session-level-progression-from-selector-evidence",
+      "stage1-revalidate-gearbox-after-base-shuffle-parity",
+      "stage3-record-opening-and-plan-gearbox",
+      "stage3-correct-opening-eof-whitespace",
+      "stage3-correct-opening-failure-evidence-eof-whitespace"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage3-record-opening-and-plan-gearbox",
+  "failureEvidencePath": ".agent-work/layers/project/failures/stage3-opening-authority-and-save-trace-20260722.md",
+  "completionEvidencePaths": [
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/STAGE-3-PLAN.md",
+    "docs/project/SCOPE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    ".agent-work/layers/project/receipts/stage3-reconcile-opening-authority-and-save-trace-20260722.json"
+  ]
+}

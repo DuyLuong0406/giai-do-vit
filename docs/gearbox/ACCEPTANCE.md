@@ -1,102 +1,127 @@
-# Gearbox Stage 1 acceptance - selector and progression correction
+# Gearbox Stage 3 acceptance - two-phase runtime core
 
 ## Current state
 
 - Corrected Gate 0 baseline:
   `ccef8ae43a765806a73e9452bdc178aad60ad9df`.
-- Accepted request:
-  `stage1-selector-challenge-gearbox-contract-20260721`.
-- Active corrective task: `stage1-correct-selector-progression-flow`.
-- Quality mode: headless.
-- Gate 1 and Stage 2 remain closed.
+- Gate 1 and Gate 2: developer approved.
+- Active owned task: `stage3-implement-two-phase-gearbox-core`.
+- Quality mode: headless logic-only.
+- Gate 3: not claimed; independent orchestrator audit remains required.
 
-Passing this acceptance set makes the worker output ready for independent
-audit. It does not complete the task or approve a gate.
+This slice implements the production headless Gearbox core, structural Base
+adapter and independent GearboxLab. It adds no player-visible selector scene,
+production persistence policy or retention-owned state.
 
 ## Exact acceptance set
 
 | ID | Requirement | Executable proof |
 | --- | --- | --- |
-| `PRE-CON-001` | Gearbox has exactly Preparation and Post. | frozen top-level object has exactly two phase keys |
-| `PRE-CON-002` | Selector context is ephemeral; an enabled Challenge re-queries the exact selected index before construction. | exact frozen projection plus ordered display/final-query/construction events |
-| `PRE-FIN-001` | Arrows browse configured entries only and never call Base. | full `0..9` traversal and explicit playable `5 -> locked 6`, Base `0` |
-| `PRE-FIN-002` | Locked, stale, typed-error, malformed, mismatched and unconfigured selections call Base zero times. | independent fail-closed traces with zero construction/Base |
-| `PRE-FIN-003` | Playable and completed-replayable selections call Base once only after the final query. | playable `5` and completed `0`, exact two-key input, Base `1` each |
-| `POST-CON-001` | Post accepts and preserves only the canonical five-key completed envelope. | canonical failure accepted; extra-key candidate rejected before entry |
-| `POST-CON-002` | `recordPassedLevel` is Post's sole downstream command and Post owns no progression state. | command census, zero Post state queries and exact command arguments |
-| `POST-FIN-001` | Canonical factual pass invokes the command exactly once and surfaces its typed receipt/error. | validated receipt case and typed-error case, command `1` each |
-| `POST-FIN-002` | Canonical factual failure invokes the command zero times. | preserved settled-full output and command `0` |
-| `POST-FIN-003` | Cancellation, Base error, invalid output/envelope and forgery invoke the command zero times. | all no-valid-pass branches retain command `0` |
-
-No other Gearbox acceptance ID is active for this corrective task.
+| `PRE-CON-001` | Exactly Preparation and Post. | production phase names and orchestration census |
+| `PRE-CON-002` | Selector is ephemeral and launch requires a final exact same-index query. | ordered projection/query trace |
+| `PRE-FIN-001` | Browse configured `0..9` without wrap or Base calls. | complete bidirectional traversal |
+| `PRE-FIN-002` | Locked, stale, malformed, mismatched, invalid-scalar and unconfigured sources fail before Base. | independent zero-Base traces |
+| `PRE-FIN-003` | Playable and completed-replayable invoke Base once with exact immutable input. | exact input and call census |
+| `POST-CON-001` | Only the exact authorized canonical five-key envelope enters Post. | exact-object WeakMap authority plus canonical revalidation |
+| `POST-CON-002` | `recordPassedLevel` is the sole progression command; Post owns no progression state. | dependency/effect census |
+| `POST-FIN-001` | Canonical pass invokes the command once and validates its receipt/error. | advanced, completed and error traces |
+| `POST-FIN-002` | Canonical factual failure invokes no downstream effect. | unchanged failed output, all counts zero |
+| `POST-FIN-003` | Cancellation, Base error, invalid output/envelope and forgery invoke no progression command. | negative boundary matrix |
+| `GBX-S3-BUSY-001` | Overlap is rejected before second arm/Base and busy always releases. | deferred Base plus all failure branches |
+| `GBX-S3-OUTPUT-001` | Factual Base output remains unchanged through Post. | deep factual snapshot equality |
+| `GBX-S3-COMMIT-001` | Advancing effects order command -> save -> event -> navigation. | exact ordered trace |
+| `GBX-S3-FAIL-001` | Error output preserves command-commit and persistence certainty. | not-committed/indeterminate/committed and persisted facts |
+| `GBX-S3-DUP-001` | Repeated exact submission reissues command; replay skips later effects. | command twice, save/event/navigation once |
+| `GBX-S3-LAB-001` | Production APIs run independently in Preparation, Post and together modes. | immutable versioned Lab scenarios |
+| `GBX-S3-COMPARE-001` | Comparison digest is deterministic and all ten levels execute. | label-insensitive digest plus `0..9` matrix |
+| `GBX-S3-COCOS-001` | Structural adapter forwards exact scalars and revalidates real Stage 2 Base output without `cc`. | real `GameBaseLayer`/solver integration and source import census |
 
 ## Verification commands
 
 Run from `D:\workspace\cocos-games\giai-do-vit`:
 
 ```powershell
-node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
+node tools\run-typescript.mjs --test test\gearbox\stage3\*.test.ts
 $env:COCOS_TYPESCRIPT_RUNTIME='tsx'
-node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
+node tools\run-typescript.mjs --test test\gearbox\stage3\*.test.ts
 Remove-Item Env:COCOS_TYPESCRIPT_RUNTIME
-node tools\run-typescript.mjs --test test\contracts\stage1-contracts.test.ts
-node tools\run-typescript.mjs --test test\retention\level-progression\stage1\*.test.ts
-node tools\run-typescript.mjs --test test\base-layer\stage1\level-catalog-contract.test.ts
+
+node tools\run-typescript.mjs --test test\contracts\*.test.ts test\base-layer\stage1\*.test.ts test\base-layer\stage2\*.test.ts test\gearbox\stage1\*.test.ts test\gearbox\stage3\*.test.ts test\retention\level-progression\stage1\*.test.ts
+$env:COCOS_TYPESCRIPT_RUNTIME='tsx'
+node tools\run-typescript.mjs --test test\contracts\*.test.ts test\base-layer\stage1\*.test.ts test\base-layer\stage2\*.test.ts test\gearbox\stage1\*.test.ts test\gearbox\stage3\*.test.ts test\retention\level-progression\stage1\*.test.ts
+Remove-Item Env:COCOS_TYPESCRIPT_RUNTIME
+
 npm.cmd run example
 node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
-git -c core.safecrlf=false diff --check -- docs/gearbox test/gearbox/stage1/finite-contract-traces.test.ts .agent-work/layers/gearbox
+git -c core.safecrlf=false diff --check -- assets/app/gearbox docs/gearbox test/gearbox/stage3 .agent-work/layers/gearbox
 node tools\agent-workspace.mjs validate --project . --json
 ```
 
-Expected results:
+Observed before worker handoff:
 
-- Gearbox native: `10/10`;
-- Gearbox tsx: `10/10`;
-- Neutral: `18/18`;
-- retention discovery: one file, `8/8`;
-- Base: `11/11`;
-- example and layered-doc checks: success;
-- scoped diff: no whitespace errors;
-- workspace validation: zero errors; active-output warnings may remain until the
-  orchestrator handles lifecycle.
+- focused Stage 3 native: `16/16` passed;
+- focused Stage 3 tsx: `16/16` passed;
+- complete current game regression set native: `114/114` passed;
+- complete current game regression set tsx: `114/114` passed;
+- `npm.cmd run example`: passed;
+- layered-doc validation: passed;
+- scoped `diff --check`: passed;
+- workspace validation: valid with zero errors; active-output repin warnings are
+  expected until orchestrator lifecycle handling;
+- no test failures or skips.
+
+## Deliberate boundaries and risks
+
+- `ScrewPuzzleRunAuthority` proves exact-object composition provenance only. It
+  is weak/process-local and is not a durable ledger or duplicate barrier.
+- A thrown/malformed progression command is `indeterminate` and is not retried.
+- The save port is an ordering/failure seam only. No slot, schema, migration,
+  retry, repair or recovery policy exists in this slice.
+- A replay skips save for that invocation; it cannot repair a prior save
+  failure.
+- Ordinary EventHub subscriber errors are noncritical; a publication/logger
+  throw after save is reported as committed and persisted with no navigation.
+- UI composition, player-visible browser QC and screenshot evidence are not in
+  this headless task.
 
 ## Review Guide
 
 ### Objective and expected end state
 
-Confirm a finite, exactly two-phase Gearbox contract in which selector browse
-never starts Base, locked or invalid final states fail closed, playable and
-completed selections start Base exactly once after a final same-index query,
-and only canonical pass reaches `recordPassedLevel`.
-
-### Critical decisions and risks
-
-- A displayed enabled state is not launch authority; the final query is.
-- Neutral `completed` means completed-replayable, not a launch terminal.
-- The catalog domain remains exactly configured indices `0..9`.
-- Post revalidates the five-key envelope before outcome interpretation.
-- Command receipt/error is surfaced; Gearbox never writes progression state.
+Confirm a production headless Gearbox with exactly two phases: Preparation
+alone authorizes/calls Base and mints an exact-object-authorized canonical
+envelope; Post alone interprets pass and orders progression effects. All
+configured levels run through an independent deterministic Lab.
 
 ### Ordered review path
 
-1. This file: confirm authority, exact ten-ID set, commands and closed gates.
-2. [`DATA.md`](DATA.md): confirm selector, Base input, envelope and command
-   result shapes.
-3. [`FLOW.md`](FLOW.md): confirm the end-to-end two-phase sequence and stop
-   branches.
-4. [`PREPARATION.md`](PREPARATION.md): confirm browse, enablement and final
-   query ordering.
-5. [`POST.md`](POST.md): confirm canonical pass-only command behavior.
-6. [`LAB.md`](LAB.md): confirm deterministic fixtures and scenario mapping.
-7. [`finite-contract-traces.test.ts`](../../test/gearbox/stage1/finite-contract-traces.test.ts):
-   run both TypeScript paths and inspect the exact traces.
-8. Private receipt
-   `.agent-work/layers/gearbox/receipts/stage1-correct-selector-progression-flow-20260721.json`:
-   confirm hashes, regression totals, scope and lifecycle non-claims.
+1. This file: confirm scope, exact 18-ID acceptance set, results and deliberate
+   non-claims.
+2. [`DATA.md`](DATA.md): confirm immutable shapes, ownership and commit facts.
+3. [`FLOW.md`](FLOW.md): confirm the two-phase sequence and effect ordering.
+4. [`PREPARATION.md`](PREPARATION.md): confirm final authorization, Base call,
+   authority registration and busy behavior.
+5. [`POST.md`](POST.md): confirm authority, command certainty, replay and save
+   boundary.
+6. [`LAB.md`](LAB.md): confirm independent modes and digest semantics.
+7. [`SelectorModel.ts`](../../assets/app/gearbox/SelectorModel.ts),
+   [`ScrewPuzzlePreparationPhase.ts`](../../assets/app/gearbox/ScrewPuzzlePreparationPhase.ts),
+   [`ScrewPuzzlePostPhase.ts`](../../assets/app/gearbox/ScrewPuzzlePostPhase.ts),
+   [`ScrewPuzzleGearbox.ts`](../../assets/app/gearbox/ScrewPuzzleGearbox.ts) and
+   [`output-context.ts`](../../assets/app/gearbox/output-context.ts): inspect
+   production behavior in boundary order.
+8. [`BaseLayerRunAdapter.ts`](../../assets/app/gearbox/adapters/BaseLayerRunAdapter.ts)
+   and [`GearboxLab.ts`](../../assets/app/gearbox/lab/GearboxLab.ts): confirm the
+   Cocos isolation seam and production-API Lab.
+9. [`test/gearbox/stage3`](../../test/gearbox/stage3): run both TypeScript paths
+   and inspect negative/ordering traces.
+10. Private receipt
+    `.agent-work/layers/gearbox/receipts/stage3-implement-two-phase-gearbox-core-20260722.json`:
+    confirm hashes, verification totals, scope and lifecycle non-claims.
 
-### Limitations and next unopened gate
+### Known limitations, stage commit and next gate
 
-This is contract-and-trace evidence only. It adds no production selector,
-gameplay code or player-visible acceptance. The worker creates no commit and
-does not change task lifecycle. Gate 1 is the next unopened gate and remains
-closed pending independent review.
+Generated/vendor/Cocos cache files do not require review and were not edited.
+The stable Gearbox worker creates no commit and does not change task lifecycle.
+There is therefore no worker stage commit to claim; the orchestrator owns the
+audited snapshot/commit. Gate 3 is the next unopened gate.

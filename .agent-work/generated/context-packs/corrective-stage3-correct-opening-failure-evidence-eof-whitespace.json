@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage3-correct-opening-failure-evidence-eof-whitespace",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage3-correct-opening-failure-evidence-eof-whitespace.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 444,
+  "dependsOn": [],
+  "generatedAt": "2026-07-22T10:26:03.988Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/project/failures/stage3-opening-failure-evidence-eof-whitespace-20260722.md",
+      "purpose": "Failure stage3-opening-failure-evidence-eof-whitespace-20260722: git diff --cached --check found exactly one extra blank line at EOF in the completed first corrective failure evidence; remove only that byte and update bound receipt metadata.",
+      "required": true,
+      "sha256": "5c984d6c9ce9cf10671547923c2789707a338f2e2f59caf8ce5d1a2eacca95d8",
+      "tokenEstimate": 444
+    }
+  ]
+}

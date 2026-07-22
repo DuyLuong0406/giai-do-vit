@@ -1,4 +1,4 @@
-# Giai Do Vit - Gate 2 approved, Stage 3 unopened architecture
+# Giai Do Vit - Gate 2 approved, Stage 3 Gearbox architecture
 
 ## Status
 
@@ -17,9 +17,10 @@ Base, Neutral, the Project selector authority, session progression and Gearbox
 headless contracts remain current. The Project product authority remains
 [`STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md`](STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md):
 it freezes selector ownership and session progression meaning. Completed
-headless contracts retain their original meaning. Stage 3, Gearbox runtime,
-retention implementation and later Integration gameplay/platform behavior are
-unopened and require explicit developer direction.
+headless contracts retain their original meaning. The exact direction in
+[`STAGE-3-OPENING-20260722.md`](STAGE-3-OPENING-20260722.md) now opens only
+Stage 3 Gearbox. Production retention, Stage 4 and later Integration gameplay/
+platform behavior remain closed.
 
 The current Stage 2 implementation chain is bounded and cumulative:
 
@@ -77,7 +78,8 @@ approved Gate 0 catalog design baseline
   -> final Web Mobile objective logic smoke at commit 432e389
   -> exact committed snapshot candidate f52f7d334eb5
   -> explicit developer Gate 2 approval under logic-only automated QC
-  -> Stage 3 unopened pending explicit direction
+  -> explicit Stage 3 opening for the two-phase Gearbox
+  -> headless Gearbox core/Lab before approved-inventory Cocos UI
 ```
 
 The current contract evidence is headless only; no runtime implementation
@@ -377,6 +379,10 @@ with `Phê duyệt Gate 2` on `2026-07-22`.
 The runtime architecture is therefore accepted through Base, while the pinned
 control plane remains unable to close the active Base task: its unchanged
 player-visible check is `ready-for-implementation`, not `passed`. Existing
-learning entry `FW-CAP-006` owns that gap. **Stage 3 is the next unopened
-stage and awaits explicit developer direction.** Gearbox runtime, retention
-implementation and later Integration gameplay/platform behavior remain closed.
+learning entry `FW-CAP-006` owns that gap. **Stage 3 Gearbox is now open** with
+exactly Preparation and Post. Preparation performs the final same-index access
+check and invokes the approved Base API once; Post preserves factual output and
+commits progression only for a canonical pass. The headless core and pure
+GearboxLab run first. Cocos UI waits for exhaustive inventory/report approval
+and exact UI/Lab ownership. Production retention, Stage 4 and later Integration
+gameplay/platform behavior remain closed.

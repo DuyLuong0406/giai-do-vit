@@ -14,8 +14,8 @@
       "path": "package.json",
       "purpose": "Exact generated-game identity and pinned Cocos Creator version.",
       "required": true,
-      "sha256": "75064b7ccaa947244769e107666e755498f762ce6123015e2f3a94cf50e1123d",
-      "tokenEstimate": 310
+      "sha256": "4c19fdf0bd3ffbe280faf92f8a82a4c8aa9ff2996739e428592a348f380bafc6",
+      "tokenEstimate": 317
     },
     {
       "path": "COCOS_CREATOR_VERSION",
@@ -28,8 +28,8 @@
       "path": "docs/project/STAGE-2-PLAN.md",
       "purpose": "Approved narrow Integration/project-setup boundary and Base-only web requirement.",
       "required": true,
-      "sha256": "a2821653e1cb80186d47e81faa43ce4496afc728cf6bbc727ea243fe5eb79eb9",
-      "tokenEstimate": 4147
+      "sha256": "853044020784134361ad87e3da8a95bbe0aaa210ffc97ab5c0ab9bbfabaeacd3",
+      "tokenEstimate": 4331
     },
     {
       "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
@@ -53,5 +53,5 @@
       "tokenEstimate": 425
     }
   ],
-  "generatedAt": "2026-07-22T09:12:06.667Z"
+  "generatedAt": "2026-07-22T11:32:16.776Z"
 }

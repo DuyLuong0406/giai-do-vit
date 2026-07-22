@@ -1,87 +1,88 @@
-# Gearbox flow - selector and progression correction
+# Gearbox flow - Stage 3 two-phase runtime
 
-## Authority and outcome
+## Current authority and end state
 
-This headless Stage 1 contract is owned by corrective task
-`stage1-correct-selector-progression-flow` and accepted request
-`stage1-selector-challenge-gearbox-contract-20260721`.
-
-The expected end state is a finite selector whose locked state cannot start
-Base, whose playable and completed states are re-queried before Base, and whose
-canonical passed completion is the only path to `recordPassedLevel`. Gate 1 and
-Stage 2 remain closed.
-
-## Exactly two phases
+Gate 2 is approved and task `stage3-implement-two-phase-gearbox-core` owns this
+headless Stage 3 slice. The runtime end state is one finite selector feeding an
+exactly two-phase Gearbox. Preparation is the only Base caller; Post is the
+only progression-command caller. Gate 3 remains closed until independent
+orchestrator audit.
 
 ```mermaid
 flowchart LR
-    S["Configured selector"] --> P["Preparation"]
-    P -->|"eligible after final query"| B["Base"]
-    B -->|"canonical five-key envelope"| O["Post"]
-    O -->|"canonical pass only"| C["recordPassedLevel"]
-    P -->|"locked or invalid"| X["stop"]
-    B -->|"cancel, error, or invalid output"| X
-    O -->|"failure or invalid envelope"| X
+    S["Finite selector projection"] --> A["Final same-index authorization"]
+    A -->|"playable or completed"| P["Preparation"]
+    P -->|"exact RunInput"| B["Base adapter"]
+    B -->|"validated factual output"| E["canonical five-key envelope"]
+    E -->|"exact-object authority"| O["Post"]
+    O -->|"canonical pass"| C["recordPassedLevel"]
+    C -->|"advanced or catalog-completed"| V["save trace"]
+    V --> N["progression event"]
+    N --> R["navigation"]
+    A -->|"locked or invalid"| X["typed stop"]
+    B -->|"cancel, error, invalid output"| X
+    O -->|"failure or unauthorized envelope"| X
 ```
 
-The Gearbox phase list is exactly:
+The phase list is exactly:
 
-1. Preparation
-2. Post
+1. `Preparation`
+2. `Post`
 
-Base is the independent run boundary between the phases, not a third phase.
+Base is the independent run boundary between them, not a third phase.
 
 ## Preparation sequence
 
-1. Resolve the selected index against the canonical ten-entry catalog.
-2. Call `getLevelState(selectedLevelIndex)` and validate an exact same-index
-   state.
-3. Build an ephemeral selector projection for the label binding, preview
-   binding, available arrows, state and Challenge enablement.
-4. Browse only to an adjacent configured entry. Browsing queries the new entry
-   but never calls Base.
-5. Treat `locked` as disabled. A disabled Challenge attempt stops immediately.
-6. For an enabled `playable` or `completed` projection, call
-   `getLevelState` again for the same selected index when Challenge is invoked.
-7. Stop if that final result is locked, a typed error, malformed, mismatched or
-   no longer configured.
-8. Only a validated same-index `playable` or `completed` result may create the
-   immutable two-key `{ levelIndex, randomSeed }` input and call Base once.
-9. A successful factual output is wrapped only in the canonical five-key
-   completed envelope for Post.
+1. Build or browse a detached frozen selector projection for one configured
+   index in `0..9`; arrows never wrap and never call Base.
+2. Arm one explicit Challenge request from that projection.
+3. Immediately re-query the exact selected index. Locked, stale, malformed,
+   mismatched, typed-error and unconfigured results stop before Base.
+4. Create the run ID, uint32 seed, exact immutable
+   `{ levelIndex, randomSeed }`, timestamps and canonical output context.
+5. Call the structural Cocos Base port once through `BaseLayerRunAdapter`.
+6. Revalidate the returned `Result` and factual output against the recreated
+   catalog/seed context.
+7. Create the canonical five-key completed envelope and register that exact
+   object with the composition-scoped `ScrewPuzzleRunAuthority`.
 
-The Neutral state `completed` carries the Project meaning
-`completed-replayable`; it remains eligible after the final query.
+The generic Gearbox busy guard covers the whole armed execution. A concurrent
+attempt fails before a second arm or Base call, and busy is released on every
+success and failure path.
 
 ## Post sequence
 
-1. Revalidate the candidate through the canonical completed-envelope factory.
-2. Reject every missing, extra, mismatched or invalid fact before phase entry.
-3. Preserve the validated envelope and factual output.
-4. For `failed / temporary-tray-settled-full`, return without a progression
-   command.
-5. For `passed / board-cleared`, call
-   `recordPassedLevel(envelope.runId, envelope.input.levelIndex)` exactly once.
-6. Surface that exact typed command `Result`, whether receipt or error.
+1. Require the exact five own keys and the same envelope object registered by
+   the paired Preparation composition.
+2. Revalidate it again with the registered canonical output context.
+3. Preserve factual failure and issue no command, save, event or navigation.
+4. For factual pass, call
+   `recordPassedLevel(runId, levelIndex)` exactly once.
+5. Reject typed command failure as `not-committed`; treat thrown or malformed
+   command results as `indeterminate`; treat an invalid successful receipt as
+   `committed` but unpersisted.
+6. For `replay`, return the receipt and skip save, event and navigation for
+   that invocation.
+7. For `advanced` or `catalog-completed`, order effects strictly as command,
+   injected save trace, progression event, then navigation.
 
-Post does not query or mutate progression state. The progression owner
-interprets `advanced`, `catalog-completed` and `replay` receipts.
+The save port is only a Stage 3 ordering/failure seam. It defines no production
+slot, schema, retry, repair, recovery or durable idempotency policy.
 
-## Required boundary traces
+## Required traces
 
-| Trace | State queries | Base calls | Passed-level commands |
-| --- | ---: | ---: | ---: |
-| browse `5 -> 6`, where `6` is locked | one per displayed entry | 0 | 0 |
-| invoke disabled locked Challenge | display query only | 0 | 0 |
-| displayed playable `5`, final query becomes locked | display + final | 0 | 0 |
-| final query returns typed error or malformed/mismatched state | display + final | 0 | 0 |
-| unconfigured index | catalog rejection | 0 | 0 |
-| playable `5` remains playable | display + final | 1 | post-dependent |
-| completed `0` remains completed | display + final | 1 | post-dependent |
-| canonical pass | already completed | already completed | 1 |
-| canonical failure | already completed | already completed | 0 |
-| cancel, Base error, invalid output or forged envelope | stops before valid Post pass | 0 or 1 | 0 |
+| Trace | Base | command | save | event | navigation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| browse or disabled locked Challenge | 0 | 0 | 0 | 0 | 0 |
+| stale/malformed/mismatched/unconfigured final state | 0 | 0 | 0 | 0 | 0 |
+| playable or completed final state | 1 | outcome-dependent | outcome-dependent | outcome-dependent | outcome-dependent |
+| canonical factual failure | already 1 | 0 | 0 | 0 | 0 |
+| unauthorized/forged envelope | n/a | 0 | 0 | 0 | 0 |
+| canonical pass, `advanced`/`catalog-completed` | already 1 | 1 | 1 | 1 | 1 |
+| canonical pass, `replay` | already 1 | 1 | 0 | 0 | 0 |
+| save failure after command commit | already 1 | 1 | 1 failed | 0 | 0 |
+| event publication throw after save | already 1 | 1 | 1 | 1 failed | 0 |
 
-Executable evidence is
-[`finite-contract-traces.test.ts`](../../test/gearbox/stage1/finite-contract-traces.test.ts).
-This slice adds no production presentation or gameplay implementation.
+Executable Stage 3 evidence is under
+[`test/gearbox/stage3`](../../test/gearbox/stage3). The accepted Stage 1 finite
+contract traces remain regression evidence and are not replaced.

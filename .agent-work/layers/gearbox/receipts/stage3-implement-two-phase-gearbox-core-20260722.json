@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-implement-two-phase-gearbox-core-20260722-receipt",
+  "targetTaskId": "stage3-implement-two-phase-gearbox-core",
+  "producedAt": "2026-07-22T17:52:30.4958610+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "workerDisposition": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "qualityMode": "headless",
+  "acceptanceIds": [
+    "PRE-CON-001",
+    "PRE-CON-002",
+    "PRE-FIN-001",
+    "PRE-FIN-002",
+    "PRE-FIN-003",
+    "POST-CON-001",
+    "POST-CON-002",
+    "POST-FIN-001",
+    "POST-FIN-002",
+    "POST-FIN-003",
+    "GBX-S3-BUSY-001",
+    "GBX-S3-OUTPUT-001",
+    "GBX-S3-COMMIT-001",
+    "GBX-S3-FAIL-001",
+    "GBX-S3-DUP-001",
+    "GBX-S3-LAB-001",
+    "GBX-S3-COMPARE-001",
+    "GBX-S3-COCOS-001"
+  ],
+  "acceptanceResult": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "result": "PASS"
+  },
+  "acceptanceOutcomes": [
+    {
+      "ids": ["PRE-CON-001", "PRE-CON-002", "PRE-FIN-001", "PRE-FIN-002", "PRE-FIN-003"],
+      "result": "PASS",
+      "evidence": "Production SelectorModel and Preparation implement exact two-phase naming, frozen six-group finite selection, final same-index authorization, all zero-Base negative paths, and one exact Base call for playable/completed-replayable selections."
+    },
+    {
+      "ids": ["POST-CON-001", "POST-CON-002", "POST-FIN-001", "POST-FIN-002", "POST-FIN-003"],
+      "result": "PASS",
+      "evidence": "Post requires the exact five-key object authorized by the paired composition, revalidates it, preserves factual failure with zero effects, and calls only recordPassedLevel for a canonical pass."
+    },
+    {
+      "ids": ["GBX-S3-BUSY-001", "GBX-S3-OUTPUT-001", "GBX-S3-COMMIT-001", "GBX-S3-FAIL-001", "GBX-S3-DUP-001"],
+      "result": "PASS",
+      "evidence": "Generic Gearbox busy behavior, factual-output preservation, strict command-save-event-navigation order, explicit commit/persistence failure facts, and replay skip behavior pass focused traces."
+    },
+    {
+      "ids": ["GBX-S3-LAB-001", "GBX-S3-COMPARE-001", "GBX-S3-COCOS-001"],
+      "result": "PASS",
+      "evidence": "GearboxLab runs production APIs separately and together for immutable scenarios and all ten levels; its digest semantics are deterministic; the structural adapter revalidates a real Stage 2 GameBaseLayer run without importing cc."
+    }
+  ],
+  "authority": {
+    "correctedGate0Baseline": "ccef8ae43a765806a73e9452bdc178aad60ad9df",
+    "gate1ApprovedByDeveloper": true,
+    "gate2ApprovedByDeveloper": true,
+    "activeTaskPath": ".agent-work/layers/gearbox/tasks/stage3-implement-two-phase-gearbox-core.json",
+    "gate3Claimed": false
+  },
+  "hydration": {
+    "contextPackCount": 6,
+    "readOrderEntries": 47,
+    "readEveryEntryCompletelyInOrderBeforeEditing": true,
+    "resumeHydrationValidatedBeforeEditing": true,
+    "tokenEstimate": 114373,
+    "tokenBudget": 195000,
+    "skillsApplied": [
+      ".agents/skills/develop-game-in-stages/SKILL.md"
+    ]
+  },
+  "implementationFreeze": {
+    "phases": ["Preparation", "Post"],
+    "configuredBrowseDomain": "exact finite indices 0..9 without wrap",
+    "finalAuthorization": "exact same-index getLevelState immediately before run construction",
+    "baseCalls": "zero for every invalid/locked path; exactly one for an authorized playable or completed-replayable request",
+    "baseAdapter": "structural Cocos port, exact Result revalidation, no cc import",
+    "postAuthority": "composition-scoped WeakMap exact-object provenance plus canonical envelope revalidation",
+    "postCommand": "recordPassedLevel(runId, levelIndex) once for canonical factual pass only",
+    "effectOrder": ["recordPassedLevel", "saveProgression trace", "progression event", "navigation"],
+    "commandCommitStates": ["not-committed", "indeterminate", "committed"],
+    "replayPolicy": "command is resubmitted; replay receipt skips save, event and navigation for that invocation",
+    "labModes": ["preparation", "post", "together"],
+    "labDigest": "retains scenarioId in record and excludes only scenarioId from normalized comparison digest"
+  },
+  "changedPaths": [
+    "assets/app/gearbox/SelectorModel.ts",
+    "assets/app/gearbox/ScrewPuzzlePreparationPhase.ts",
+    "assets/app/gearbox/ScrewPuzzlePostPhase.ts",
+    "assets/app/gearbox/ScrewPuzzleGearbox.ts",
+    "assets/app/gearbox/output-context.ts",
+    "assets/app/gearbox/adapters/BaseLayerRunAdapter.ts",
+    "assets/app/gearbox/lab/GearboxLab.ts",
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/LAB.md",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage3/selector-preparation.test.ts",
+    "test/gearbox/stage3/post-effects.test.ts",
+    "test/gearbox/stage3/gearbox-orchestration.test.ts",
+    "test/gearbox/stage3/gearbox-lab.test.ts",
+    "test/gearbox/stage3/base-layer-adapter.test.ts",
+    ".agent-work/layers/gearbox/receipts/stage3-implement-two-phase-gearbox-core-20260722.json"
+  ],
+  "outputHashes": [
+    {"path":"assets/app/gearbox/SelectorModel.ts","bytes":9785,"sha256":"1340167b40d2ead8709ae31793d556085b20b3d4c0e4653c4ccd1681f5dd198f"},
+    {"path":"assets/app/gearbox/ScrewPuzzlePreparationPhase.ts","bytes":8014,"sha256":"0e1f420995b80365d97cef374b8685edd0581af64fdb4dfa18f877185bbbc318"},
+    {"path":"assets/app/gearbox/ScrewPuzzlePostPhase.ts","bytes":9748,"sha256":"32534a599f7d26efb3baface9f8f48d468f4dbe71452fb59ed664bd52412def9"},
+    {"path":"assets/app/gearbox/ScrewPuzzleGearbox.ts","bytes":2381,"sha256":"5d25e0227653adbb4d86a03c59f8486df3c15caf61d428b6ebdf71450664ea3e"},
+    {"path":"assets/app/gearbox/output-context.ts","bytes":4523,"sha256":"a07f1a54ac0b2e1ce0fdad8636ba6279aacb499cad195eb677311001c88cb5eb"},
+    {"path":"assets/app/gearbox/adapters/BaseLayerRunAdapter.ts","bytes":7780,"sha256":"1b0947e3a58b328bf926159064715b980cdf50be3385ebb9fec2e84a360e9d99"},
+    {"path":"assets/app/gearbox/lab/GearboxLab.ts","bytes":11385,"sha256":"b13f3d3b304106296d7fe8fb7b15040c6e7f2e8ca67e87f5eee2fa50108f8d1d"},
+    {"path":"docs/gearbox/FLOW.md","bytes":4049,"sha256":"54ccb6428e06ead905e6e8bc4a84a2b5147476fcef5d6289f9b6864eb93e188c"},
+    {"path":"docs/gearbox/PREPARATION.md","bytes":4020,"sha256":"49a6166c6a40ed1fcba7a5eedd8afa52cf1b20afc15f3831906379a8c6a8ef77"},
+    {"path":"docs/gearbox/POST.md","bytes":3912,"sha256":"03dadcf9e4446d9794cf2411a422f8d742ac1d68374c7e8bb95b4affa4c6adff"},
+    {"path":"docs/gearbox/DATA.md","bytes":3517,"sha256":"199f579eff52f228d9f802801a7b6d6c252dfe69aa5de4e695e49477bf0ba31e"},
+    {"path":"docs/gearbox/LAB.md","bytes":2562,"sha256":"61b4a67ca83d9e02964331033df9307f12641c6452c7181a0e103b9afc3b109d"},
+    {"path":"docs/gearbox/ACCEPTANCE.md","bytes":7670,"sha256":"dc646d1d0f4da8346142c29a54586e792286852f7b5f22cae1355baf2705551a"},
+    {"path":"test/gearbox/stage3/selector-preparation.test.ts","bytes":11919,"sha256":"c72b4f9a04f9372375ffd62fa0b1a11ddfb1d89faa280ca9524cbe32a74d1e21"},
+    {"path":"test/gearbox/stage3/post-effects.test.ts","bytes":16234,"sha256":"9666e13b5e365f66c7ae02c738f72d381c3d364d5c731f39815f5c9675cceb8c"},
+    {"path":"test/gearbox/stage3/gearbox-orchestration.test.ts","bytes":13139,"sha256":"0c55be39b0a7237350381b91cfeb6c10088c4348149b7a650b075eff87787959"},
+    {"path":"test/gearbox/stage3/gearbox-lab.test.ts","bytes":10077,"sha256":"d8641fdefe8e67127ee8016907ef6774930371644c993a89c8ef503af713a6cf"},
+    {"path":"test/gearbox/stage3/base-layer-adapter.test.ts","bytes":6389,"sha256":"1f03d925b85b72ae11380852b1f75d08184bbca6084df345d75f54ad4c32f47c"}
+  ],
+  "verification": [
+    {"command":"node tools/run-typescript.mjs --test test/gearbox/stage3/*.test.ts","runtime":"native-transform-types","exitCode":0,"result":"PASS; tests=16; passed=16; failed=0; skipped=0."},
+    {"command":"COCOS_TYPESCRIPT_RUNTIME=tsx node tools/run-typescript.mjs --test test/gearbox/stage3/*.test.ts","runtime":"tsx","exitCode":0,"result":"PASS; tests=16; passed=16; failed=0; skipped=0."},
+    {"command":"complete current game test matrix","runtime":"native-transform-types","exitCode":0,"result":"PASS; tests=114; passed=114; failed=0; skipped=0."},
+    {"command":"complete current game test matrix","runtime":"tsx","exitCode":0,"result":"PASS; tests=114; passed=114; failed=0; skipped=0."},
+    {"command":"npm.cmd run example","exitCode":0,"result":"PASS."},
+    {"command":"node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .","exitCode":0,"result":"PASS; one retention feature folder validated."},
+    {"command":"git -c core.safecrlf=false diff --check -- assets/app/gearbox docs/gearbox test/gearbox/stage3 .agent-work/layers/gearbox","exitCode":0,"result":"PASS; no whitespace errors before receipt creation."},
+    {"command":"node tools/agent-workspace.mjs validate --project . --json","exitCode":0,"result":"PASS; valid=true; errors=0; only expected active-output repin warnings."}
+  ],
+  "explicitLimits": [
+    "No Gearbox UI nodes, scene, presenter, player-visible browser QC or screenshot evidence is included.",
+    "No Base, Neutral, retention, bootstrap, Project, framework or foreign-layer source was edited by this worker.",
+    "No production persistence slot/schema/migration/retry/recovery/repair policy or durable idempotency ledger is selected.",
+    "Exact-object WeakMap authority is process-local provenance, not durable identity or deduplication.",
+    "No Gate 3 approval, Stage 4 opening, task completion, pack refresh, Git stage, commit or snapshot is claimed."
+  ],
+  "reviewGuide": {
+    "path": "docs/gearbox/ACCEPTANCE.md",
+    "objective": "Review the production headless two-phase Gearbox, exact authorization/provenance boundaries, ordered progression effects and independent Lab.",
+    "expectedEndState": "All 18 acceptance IDs are proved by 16 focused tests under native and tsx, with the full 114-test game matrix green on both runtimes.",
+    "stageCommit": "pending-orchestrator-audit",
+    "nextUnopenedGate": "Gate 3"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "wroteOnlyPlannedGearboxOutputsAndPrivateGearboxReceipt": true,
+    "frameworkWritePerformed": false,
+    "foreignLayerWritePerformed": false,
+    "gitLifecycleChanged": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "gate3ClaimedByWorker": false,
+    "stage4OpenedByWorker": false
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_AUDIT",
+    "nextOwner": "orchestrator",
+    "nextAction": "Independently audit the 18 declared outputs and receipt, refresh affected context packs, rerun scoped checks, then handle lifecycle and Gate 3 candidate only if accepted.",
+    "doNotInfer": "No lifecycle completion, Git action, Gate 3 approval, Stage 4, player-visible PASS, framework request or framework mutation is granted."
+  }
+}

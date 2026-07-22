@@ -1,4 +1,4 @@
-# Giai Do Vit - Gate 2 approved, Stage 3 unopened scope
+# Giai Do Vit - Gate 2 approved, Stage 3 Gearbox open scope
 
 ## Current stage state
 
@@ -20,8 +20,11 @@
 | Automated evidence mode | **LOGIC/RUNTIME ONLY**; visual and screenshot QC intentionally not performed |
 | Machine quality check | **UNCHANGED / READY FOR IMPLEMENTATION**; no fabricated player-visible `PASS` |
 | Base producer task | **ACTIVE / MECHANICAL COMPLETION BLOCKED BY PINNED VALIDATOR** |
-| Stage 3 | **NEXT UNOPENED STAGE; AWAITS EXPLICIT DIRECTION** |
-| Gearbox/retention/integration implementation | **CLOSED** |
+| Stage 3 | **OPEN - TWO-PHASE GEARBOX ONLY** by explicit developer direction on `2026-07-22` |
+| Gearbox implementation | **HEADLESS CORE COMPLETE / COCOS UI GATED** under [`STAGE-3-PLAN.md`](STAGE-3-PLAN.md) |
+| Stage 3 save port | **LAB/FAKE TRACE ONLY**; no production persistence policy or durability claim |
+| Retention/integration implementation | **CLOSED** |
+| Stage 4 and later gates | **CLOSED** |
 | Further player-visible/later-layer production | **CLOSED** |
 
 The current decision is bound in
@@ -32,7 +35,9 @@ logic/runtime-only automated-QC rule. The Base logic/runtime evidence passed;
 screenshots and subjective visual, game-feel and balancing review were
 intentionally not performed. The pinned player-visible quality record remains
 `ready-for-implementation`, so the Base task cannot be mechanically completed
-without fabricating a visual `PASS`. Stage 3 does not open by inference.
+without fabricating a visual `PASS`. Stage 3 is now open only by the exact
+developer direction in
+[`STAGE-3-OPENING-20260722.md`](STAGE-3-OPENING-20260722.md), not by inference.
 
 The earlier Gate 1 decision and approved Stage 1 commit remain bound in
 [`GATE-1-APPROVAL-20260721.md`](GATE-1-APPROVAL-20260721.md). Their immutable
@@ -132,6 +137,20 @@ Current Project authority freezes these headless product meanings:
 This is session authority only. It approves no persistence/durability, default
 initial state, save slot/schema/order, legacy `C_Screw` migration, command
 ledger, reward/economy/`X2` behavior, runtime selector details or QC tolerance.
+
+## Stage 3 injected save-trace boundary
+
+Stage 3 may inject a save port only as Lab/fake trace evidence for the exact
+Post call order. It selects no production storage provider, save slot, schema,
+durability, retry or recovery policy. For an `advanced` or
+`catalog-completed` receipt, the progression command commits before the save
+call. Save failure is terminal for that Post invocation with
+`committed: true`, `persisted: false`, no success event and no navigation.
+
+There is no automatic retry, rollback, recovery or durable-idempotency claim.
+A later `replay` skips save and cannot repair a prior failed save. `runId` is
+correlation-only; no processed-run or save-repair ledger exists. Production
+persistence and Stage 4 remain closed until explicit Gate 3 approval.
 
 ## Product objective
 
@@ -258,9 +277,11 @@ The requested final outputs remain, only after all later gates pass:
 
 ## Explicitly unopened work
 
-- Stage 3 until the developer explicitly directs it to open;
-- Gearbox runtime integration, retention implementation and later
-  Integration/platform implementation;
+- Stage 4 and every later gate until Gate 3 is explicitly approved;
+- production retention implementation and later Integration/platform work;
+- Gearbox Cocos UI reconstruction, art generation and layout-spec creation
+  until the exhaustive inventory/report receives developer hash approval and
+  exact UI/Lab write ownership is routed;
 - any claim that the intentionally omitted screenshot/subjective review is a
   visual, game-feel, balancing or machine quality `PASS`;
 - mechanical completion of the active Base task under the pinned validator
@@ -269,7 +290,8 @@ The requested final outputs remain, only after all later gates pass:
 - promotion or direct continuation of parked historical Stage 1 WIP;
 - production default initial progression state, durability, persistence,
   command ledger/idempotency beyond private session state, save ordering, save
-  slot/schema/version, migration or legacy `C_Screw` parsing;
+  slot/schema/version, automatic retry/rollback/recovery, save-repair ledger,
+  migration or legacy `C_Screw` parsing;
 - any project-wide Cocos Browser Preview or web-build settings assigned to
   Base instead of a separately scoped Integration/project-setup task;
 - assuming production solver/replay artifacts or runtime replay loading from
@@ -292,5 +314,7 @@ Base task, refresh context packs, create another snapshot or open a later stage
 as part of this Project task. The unresolved machine lifecycle is tracked as
 the existing `FW-CAP-006` control-plane gap.
 
-**Stage 3 is the next unopened stage.** It awaits explicit developer direction;
-Gearbox, retention, later Integration work and every later gate remain closed.
+**Stage 3 Gearbox is open.** Audit the stable owner's completed headless core
+and pure-Lab receipt, then continue only the separately approved UI inventory/
+ownership lane. Production retention, production persistence, Stage 4, later
+Integration work and every later gate remain closed.

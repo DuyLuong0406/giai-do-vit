@@ -16,8 +16,9 @@
 | Cocos setup routing | **COMPLETED / OWNER-ROUTED** | Four Neutral metas, portrait project settings, persisted Base scene and exact 28 global/sibling/game-kit metas have owning completion evidence in the approved commit. |
 | Pinned scene/Preview tooling | **GAP VERIFIED / STAGE 2 WORKAROUND COMPLETE** | Skills For Cocos 1.3.0 still lacks scene-create/Save As and Preview launch/current-URL support. Stage 2 obtained its saved scene/build through the approved narrow manual-action and authenticated verification route; no screenshot QC was performed. |
 | Gate 2 | **APPROVED** | Exact developer sentence `Phê duyệt Gate 2` on `2026-07-22`; no visual or machine-QC `PASS` is inferred. |
-| Stage 3 | **UNOPENED** | Awaiting explicit developer direction; no Gearbox runtime task is activated. |
-| Gearbox/retention implementation | **CLOSED** | No later-layer runtime authority follows from Gate 1 or the bounded Base checkpoints. |
+| Stage 3 | **OPEN** | Exact developer direction opens only the two-phase Gearbox and its independent Lab. |
+| Gearbox implementation | **HEADLESS CORE COMPLETE / COCOS UI GATED** | The stable Gearbox owner has completed and verified the two-phase core and pure Lab; Cocos UI still requires approved inventory and exact ownership. |
+| Retention implementation / Stage 4 | **CLOSED** | No production retention or later-stage authority follows from this opening. |
 
 Project-level PASS below means the named headless document/evidence condition
 was met. Only the named approval record establishes corrected Gate 0 approval.
@@ -29,6 +30,17 @@ Gate 2 record separately approves the exact Stage 2 Base runtime candidate
 under the logic-only rule. It does not turn intentionally absent screenshots
 or subjective review into a visual or machine quality `PASS`.
 
+## Stage 3 opening and Gearbox handoff acceptance
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-S3-OPEN-001` | **PASS** | [`STAGE-3-OPENING-20260722.md`](STAGE-3-OPENING-20260722.md) preserves the exact developer direction and opens only Stage 3 Gearbox after approved Gate 2. |
+| `PRJ-S3-GEARBOX-HANDOFF-001` | **PASS** | [`STAGE-3-PLAN.md`](STAGE-3-PLAN.md) defines exactly Preparation/Post, the production Base adapter, injected mocks/recorders, GearboxLab, failure matrix and Gate 3 blockers. Headless work precedes Cocos UI, which is gated by approved element inventory/report and exact ownership. |
+| `PRJ-S3-SAVE-TRACE-BOUNDARY-001` | **PASS** | The injected Stage 3 save port is Lab/fake trace evidence only, not production persistence. An `advanced` or `catalog-completed` command commits before save; save failure terminates with `committed: true`, `persisted: false`, no success event/navigation and no retry, rollback or recovery. `replay` skips save and cannot repair a prior failure; `runId` is correlation-only with no processed-run/save-repair ledger. |
+| `PRJ-S3-LOGIC-QC-BOUNDARY-001` | **PASS (truth boundary)** | Stage 3 uses logic/runtime tests and objective in-app Browser smoke only. It captures no QC screenshot, makes no subjective judgment and does not alter the existing `ready-for-implementation` machine record. |
+| `PRJ-S3-STAGE4-CLOSED-001` | **PASS** | Production retention, production persistence/rewards/platform behavior, Stage 4 and later gates remain closed until explicit Gate 3 approval. |
+| `PRJ-FL-S3-OPEN-001` | **PASS (non-final checkpoint)** | Learning checkpoint `stage3-open-gearbox-20260722` reuses `FW-CAP-004` and `FW-CAP-006`, adds no duplicate entry/action/request and grants no framework mutation authority. |
+
 ## Gate 2 approval acceptance
 
 | ID | Result | Acceptance oracle |
@@ -36,7 +48,7 @@ or subjective review into a visual or machine quality `PASS`.
 | `PRJ-G2-APPROVAL-001` | **PASS** | [`GATE-2-APPROVAL-20260722.md`](GATE-2-APPROVAL-20260722.md) preserves the exact sentence `Phê duyệt Gate 2`, decision date `2026-07-22`, exact candidate commit `f52f7d334eb58d0e05aacacd499490c7876162a4` and snapshot ID `20260722T081933Z-f52f7d334eb5-base-layer-stage2`. |
 | `PRJ-G2-EVIDENCE-001` | **PASS (logic/runtime)** | The Base receipt records `62/62`, solver/replay `30/30`, focused `16/16`, browser production harness `10/10`, zero Base Lab markers/errors and the independent ten-level production boundary; the snapshot manifest binds 1,239 verified blobs, zero forbidden paths and the exact resource/runtime closure. |
 | `PRJ-G2-LOGIC-QC-BOUNDARY-001` | **PASS (truth boundary)** | Screenshot and subjective visual/game-feel/balancing review were intentionally not performed. The unchanged quality check remains `ready-for-implementation` with zero rounds; the Base task remains active because pinned completion would otherwise require a fabricated visual `PASS`. |
-| `PRJ-G2-STAGE-CLOSE-001` | **PASS** | Stage 2 Base gameplay and Gate 2 are developer-approved. Stage 3 is the next unopened stage and awaits explicit direction; Gearbox runtime, retention implementation and later stages remain closed. |
+| `PRJ-G2-STAGE-CLOSE-001` | **PASS / HISTORICAL CLOSURE SNAPSHOT** | At Gate 2 close, Stage 3 was the next unopened stage and Gearbox/retention were closed. That pre-opening state is superseded by the explicit Stage 3 direction above: two-phase Gearbox is now open, while Gate 3, Stage 4 and production retention remain closed. |
 | `PRJ-FL-G2-001` | **PASS (non-final checkpoint)** | Project-learning checkpoint `gate-2` reuses existing `FW-CAP-006`, adds no duplicate entry/action/request and grants no framework mutation authority. |
 
 Gate verdict: **APPROVED** against exact candidate commit
@@ -49,7 +61,7 @@ not a machine player-visible QC `PASS`.
 | --- | --- | --- |
 | `PRJ-S2-STATUS-001` | **PASS (approved cumulative checkpoint)** | Earlier domain/resource/import commits remain bounded evidence. Commit `432e389` adds the production component/Lab, saved scene, exact bundle and Web Mobile logic smoke; `f52f7d334eb58d0e05aacacd499490c7876162a4` is the exact repinned candidate approved at Gate 2. |
 | `PRJ-S2-META-ROUTING-001` | **PASS (work control)** | Neutral's four contract metas remain complete at `5c0a7c4`. Both Integration setup tasks are completed with owner receipts: portrait settings and persisted scene state pass, and the exact 28 global/sibling/game-kit metas pass 28/28 AssetDB and identity checks. |
-| `PRJ-S2-NEXT-SLICE-001` | **PASS / SUPERSEDED HANDOFF** | The former capability-aware Stage 2 handoff is satisfied by the approved runtime candidate. Its no-screenshot/no-subjective-review boundary remains current, as does the unchanged `ready-for-implementation` machine check. The next action is not another Stage 2 slice: Stage 3 stays unopened pending explicit direction. |
+| `PRJ-S2-NEXT-SLICE-001` | **PASS / HISTORICAL SUPERSEDED HANDOFF** | The former capability-aware Stage 2 handoff is satisfied by the approved runtime candidate. Its no-screenshot/no-subjective-review boundary remains current, as does the unchanged `ready-for-implementation` machine check. Its pre-opening statement that Stage 3 stayed closed is superseded: Stage 3 two-phase Gearbox is now open. |
 
 ## Logic-only automated QC and milestone-snapshot decision acceptance
 
@@ -85,15 +97,16 @@ Current authority:
 | `PRJ-FL-G1-APPROVAL-001` | **PASS (non-final checkpoint)** | Checkpoint `gate-1-approved-stage2-open-20260721` records the reusable unowned-Lab/global-settings gap as `FW-CAP-004`; it creates no framework request, action or mutation authority. |
 
 Gate verdict: **APPROVED** against full commit
-`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. The next unopened gate is
-**Gate 2**.
+`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. At this historical checkpoint,
+the next unopened gate was **Gate 2**; Gate 2 was later approved and Stage 3
+was explicitly opened.
 
 ## Corrected approval and activation acceptance
 
 | ID | Result | Acceptance oracle |
 | --- | --- | --- |
 | `PRJ-G0-CORRECTED-APPROVAL-001` | **PASS** | [`GATE-0-CORRECTED-APPROVAL-20260720.md`](GATE-0-CORRECTED-APPROVAL-20260720.md) preserves the exact developer sentence, actual local persistence time and full approved baseline commit `ccef8ae43a765806a73e9452bdc178aad60ad9df`. |
-| `PRJ-S1-CORRECTED-ACTIVATION-001` | **PASS** | Corrected Gate 0 opened only ordered headless Stage 1. The newer selector correction now requires Reference -> Project -> Neutral -> session progression -> Gearbox -> audit/Base regression -> learning; Gate 1, Stage 2 and runtime/player-visible work remain closed. |
+| `PRJ-S1-CORRECTED-ACTIVATION-001` | **PASS (historical / superseded activation checkpoint)** | At the corrected-Gate-0 checkpoint, only ordered headless Stage 1 opened. The newer selector correction required Reference -> Project -> Neutral -> session progression -> Gearbox -> audit/Base regression -> learning; Gate 1, Stage 2 and runtime/player-visible work remained closed at that point. This point-in-time state is superseded by the current status table above: Gate 1 and Gate 2 are approved, Stage 3 two-phase Gearbox is open, and Gate 3/Stage 4 remain closed. |
 | `PRJ-FL-G0-CORRECTED-APPROVAL-001` | **PASS** | Non-final checkpoint `gate-0-corrected-approved-20260720` records a decision-only transition, reuses existing learning, creates no new entry/request and authorizes no framework mutation. |
 
 ## Current selector and session-progression acceptance
@@ -233,8 +246,9 @@ Together they establish:
 - no runtime, solver, production resources, Chrome evidence or cohort;
 - no reward, unlock, persistence, route or result instruction in Base output.
 
-Those receipts are the frozen Stage 1 foundation. Current Stage 2 Base evidence
-adds:
+Those receipts are the frozen Stage 1 foundation. The following is a
+**historical / superseded point-in-time Stage 2 Base checkpoint**. At that
+checkpoint, the Stage 2 Base evidence added:
 
 - headless domain commit `177e61bf35e40da07f535d9f82149e7b1c21f730`;
 - exact resource/adapter commit
@@ -246,10 +260,17 @@ adds:
 - current combined Stage 1/Stage 2 Base regression `57/57`, including the three
   import-contract tests.
 
-This evidence closes domain/resource/import prerequisites only. Production
-Cocos component, BaseLayerLab, saved scene, Browser Preview/Chrome QC,
-Base-only web build and Gate 2 remain open. Detailed Base acceptance remains in
-[`../base-layer/ACCEPTANCE.md`](../base-layer/ACCEPTANCE.md).
+At that historical checkpoint, this evidence closed domain/resource/import
+prerequisites only; the production Cocos component, BaseLayerLab, saved scene,
+Browser Preview/Chrome QC, Base-only web build and Gate 2 remained open.
+Detailed Base acceptance remains in
+[`../base-layer/ACCEPTANCE.md`](../base-layer/ACCEPTANCE.md). That authority is
+superseded by the [current Stage 2 state](STAGE-2-PLAN.md#authority-and-current-state)
+and [`GATE-2-APPROVAL-20260722.md`](GATE-2-APPROVAL-20260722.md): the exact Base
+runtime candidate now includes the production component, Lab, persisted scene,
+exact runtime bundle and web smoke evidence; Gate 2 is developer-approved and
+Stage 3 two-phase Gearbox is open. Screenshot and subjective machine-QC truth
+remains unchanged: neither was performed under the approved logic-only rule.
 
 ### Neutral run/catalog and player-level access contracts
 
@@ -284,19 +305,27 @@ metadata files at `5c0a7c4f743d0c7fa5fbc03af9fd125e62491b35`. The receipt
 passes 4/4 JSON/UUID/AssetDB checks with zero observed editor errors and changes
 no contract TypeScript.
 
-### Narrow Integration Cocos setup
+### Historical / superseded narrow Integration Cocos setup checkpoint
 
-Task `stage2-configure-cocos-project-settings` remains active and incomplete.
-Its blocked receipt is point-in-time evidence that the exact `giai-do-vit`
-Cocos Creator 3.8.8 instance on port 1922 was previously identified and no
-Project Settings UI mutation was attempted. The developer now reports Windows
-unlocked/reachable, but the latest root read-only checks find only Cocos
-Dashboard, no Creator project window and `http://127.0.0.1:1922/health`
-unreachable. The same stable task must rediscover/relaunch and identity-verify
-the exact Creator project before UI mutation. Task
-`stage2-register-global-cocos-import-metadata` remains ready behind settings
-completion and owns exactly the 28 paths in its manifest. Neither task
-authorizes Integration gameplay/platform behavior, visual PASS or Gate 2.
+The following paragraph is point-in-time evidence only. At that checkpoint,
+task `stage2-configure-cocos-project-settings` remained active and incomplete.
+Its blocked receipt recorded that the exact `giai-do-vit` Cocos Creator 3.8.8
+instance on port 1922 had previously been identified and no Project Settings UI
+mutation was attempted. The developer then reported Windows unlocked/reachable,
+but the latest root read-only checks found only Cocos Dashboard, no Creator
+project window and `http://127.0.0.1:1922/health` unreachable. The same stable
+task still had to rediscover/relaunch and identity-verify the exact Creator
+project before UI mutation. Task
+`stage2-register-global-cocos-import-metadata` remained ready behind settings
+completion and owned exactly the 28 paths in its manifest. Neither task
+authorized Integration gameplay/platform behavior, visual PASS or Gate 2.
+
+That checkpoint is superseded by the current status table and
+[Stage 2 state](STAGE-2-PLAN.md#authority-and-current-state): both narrow
+Integration setup tasks are complete, with portrait/persisted-scene evidence
+and exact closure of all 28 global/sibling/game-kit metadata paths in their
+owner receipts. Gate 2 is developer-approved and Stage 3 two-phase Gearbox is
+open. Integration gameplay/platform behavior remains closed.
 
 ### Pinned Cocos scene/Preview capability
 
@@ -493,6 +522,7 @@ Gate 2 PASS may be inferred from tests or snapshots.
   ledger, reward/economy or `X2` behavior exists.
 
 Gate 2 and Stage 2 Base gameplay are developer-approved at the exact commit and
-snapshot named above. **Stage 3 is the next unopened stage and awaits explicit
-developer direction.** Gearbox runtime, retention implementation and later
-Integration gameplay/platform behavior remain closed.
+snapshot named above. **Stage 3 two-phase Gearbox and its independent Lab are
+open, and the headless owner output is complete.** Gate 3, Stage 4, production
+retention/persistence and later Integration gameplay/platform behavior remain
+closed.

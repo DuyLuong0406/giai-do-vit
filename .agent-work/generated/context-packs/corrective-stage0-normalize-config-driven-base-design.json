@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 638,
   "dependsOn": [],
-  "generatedAt": "2026-07-22T09:12:06.329Z",
+  "generatedAt": "2026-07-22T10:19:58.217Z",
   "entries": [
     {
       "path": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",

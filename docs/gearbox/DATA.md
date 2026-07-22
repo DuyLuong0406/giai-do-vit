@@ -1,23 +1,22 @@
-# Gearbox data contract - selector and pass handoff
+# Gearbox data contract - Stage 3 runtime
 
-## Data chain
-
-Gearbox carries validated immutable facts across this chain:
+## Immutable data chain
 
 ```text
-configured catalog entry
-  -> getLevelState result
-  -> ephemeral SelectorProjection
-  -> final same-index getLevelState result
-  -> ScrewPuzzleRunInput
-  -> factual ScrewPuzzleRunOutput
-  -> ScrewPuzzleCompletedRun
-  -> optional recordPassedLevel Result
+canonical catalog entry
+  -> exact LevelState
+  -> frozen SelectorProjection
+  -> final same-index LevelState
+  -> exact ScrewPuzzleRunInput
+  -> canonical factual ScrewPuzzleRunOutput
+  -> authorized ScrewPuzzleCompletedRun
+  -> validated RecordPassedLevelReceipt
+  -> optional save/event/navigation effects
 ```
 
-## Selector projection
+## Selector and Base boundary
 
-The headless projection has exactly six top-level groups:
+The selector projection has exactly six top-level groups:
 
 ```ts
 {
@@ -30,67 +29,73 @@ The headless projection has exactly six top-level groups:
 }
 ```
 
-`selectedLevelIndex` is catalog-proven. The label and preview facts match the
-same entry. `stateKind` is exactly `locked | playable | completed` and its
-`levelIndex` must match the selection. The Project meaning of `completed` is
-completed-replayable. Every nested object and the projection itself are frozen.
+The final authorization creates exact immutable input:
 
-No projection becomes the progression owner's private state. Browsing returns
-a new projection and leaves the prior value unchanged.
+```ts
+{ levelIndex, randomSeed }
+```
 
-## Base input and completion
+Preparation recreates the canonical output context from the exact catalog,
+input and deterministic color-inventory stream. Valid Base success becomes the
+exact completed envelope:
 
-After the final authorization query, Preparation creates the immutable Base
-input with exactly:
+```ts
+{ runId, input, output, startedAtMs, endedAtMs }
+```
+
+No sixth provenance key is added. Process-local provenance is external to the
+wire shape in `ScrewPuzzleRunAuthority`'s weak exact-object mapping.
+
+## Post output
+
+Post returns one frozen factual record:
 
 ```ts
 {
-  levelIndex,
-  randomSeed
+  envelope,
+  disposition: 'factual-failure' | 'progression-committed' | 'replay',
+  progressionReceipt: RecordPassedLevelReceipt | null,
+  committed: boolean,
+  persisted: boolean
 }
 ```
 
-Base success remains the factual six-group output. Cancellation and error are
-typed alternatives with no normal output.
+`committed` describes the progression command fact. `persisted` describes only
+the injected save trace for this invocation. A replay is committed and
+`persisted: false` because this invocation deliberately skips save.
 
-Preparation creates the completed envelope with exactly:
+Command failures carry explicit certainty:
 
-```ts
-{
-  runId,
-  input,
-  output,
-  startedAtMs,
-  endedAtMs
-}
-```
+- `commandCommit: 'not-committed'` for typed command rejection;
+- `commandCommit: 'indeterminate'` for throw/malformed result;
+- `commandCommit: 'committed'` for an invalid successful receipt.
 
-Post revalidates this complete shape against the same verified context.
+Failures after a valid advancing receipt report `committed: true` plus the
+actual persistence fact. They never imply rollback or recovery.
 
-## Passed-level command result
+## Lab data
 
-Only a canonical factual pass produces:
-
-```text
-recordPassedLevel(runId, levelIndex)
-  -> Result<RecordPassedLevelReceipt, LevelProgressionCommandError>
-```
-
-Post surfaces that exact result. A canonical failure has `null` for the
-headless trace's passed-level observation and issues no command. The result is
-not converted into Gearbox-owned state.
+`GearboxLab` accepts immutable versioned scenarios containing explicit level,
+seed and initial progression fixture. It can execute `preparation`, `post` or
+`together` against the same production APIs. Each record retains its
+`scenarioId`; the deterministic comparison digest excludes only that label and
+includes normalized gameplay scenario, mode, selector projection, result and
+ordered trace. Thus renamed equivalent scenarios compare equal while different
+level/seed facts do not.
 
 ## Ownership table
 
-| Value | Creator/owner | Gearbox use | Mutation |
+| Value | Owner | Gearbox use | Mutation |
 | --- | --- | --- | --- |
-| catalog summary and availability | Neutral catalog boundary | validate selection and bindings | none |
-| per-level state | progression capability | render projection and authorize Challenge | none |
-| selector projection | Preparation | browse/display context | none |
-| Base input | Preparation | one Base call | none |
-| factual output | Base | envelope validation and Post interpretation | none |
-| completed envelope | Preparation/Neutral validator | sole Post input | none |
-| passed-level receipt/error | progression capability | surface exact command result | none |
+| catalog summary/entry | Neutral catalog | projection, bounds, validation context | none |
+| per-level state/receipt | progression capability | authorize and interpret command | none |
+| selector projection/armed request | Preparation | finite browse and one launch | ephemeral only |
+| Base input/output | Base contract | one run and factual handoff | none |
+| completed envelope | Neutral factory + Preparation | exact Post input | none |
+| envelope authority | Gearbox composition | process-local provenance | weak registration only |
+| progression private state | retention feature | accessed only through capability | none directly |
+| save trace | injected Stage 3 port | order/failure evidence | no policy ownership |
+| event/navigation | injected ports | post-commit observation | no state ownership |
 
-This headless correction defines no additional production subsystem or mutable
-cross-layer state.
+No Stage 3 Gearbox value introduces campaign persistence, UI state, rewards or
+Base gameplay policy.

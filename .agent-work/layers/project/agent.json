@@ -4,6 +4,6 @@
   "agentId": "project-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage2-correct-gate2-portable-learning-evidence",
-  "lastHydratedAt": "2026-07-22T09:04:37.724Z"
+  "lastHydratedTaskId": "stage3-reconcile-opening-authority-and-save-trace",
+  "lastHydratedAt": "2026-07-22T11:17:12.234Z"
 }

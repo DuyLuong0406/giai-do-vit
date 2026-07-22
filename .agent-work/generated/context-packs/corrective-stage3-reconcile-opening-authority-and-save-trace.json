@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage3-reconcile-opening-authority-and-save-trace",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage3-reconcile-opening-authority-and-save-trace.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 973,
+  "dependsOn": [],
+  "generatedAt": "2026-07-22T10:42:03.994Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/project/failures/stage3-opening-authority-and-save-trace-20260722.md",
+      "purpose": "Failure stage3-opening-authority-and-save-trace-20260722: current Project authority contradicts the approved Stage 3 opening and the injected save trace lacks explicit non-production, no-retry and no-repair boundaries.",
+      "required": true,
+      "sha256": "2e45a1cb6b0145823d3a0acb869787cda61c8ae4e306473130d0f4d594c024f6",
+      "tokenEstimate": 973
+    }
+  ]
+}

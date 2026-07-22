@@ -63,23 +63,23 @@
       "path": "inputs/game-reference/manifest.yaml",
       "purpose": "Original package artifact authority retained after supplement withdrawal.",
       "required": true,
-      "sha256": "e4f276b8ef025f073f4f7dda6573dfa41768151301e19bb2f16d3b4f7d485831",
-      "tokenEstimate": 331
+      "sha256": "ecc31a6e58bd0f2462793855b8b9f0c8af98a0490d2705b573932efa2cf1e334",
+      "tokenEstimate": 344
     },
     {
       "path": "inputs/game-reference/README.md",
       "purpose": "Original playable package identity and launch boundary.",
       "required": true,
-      "sha256": "30dc340730e28a9d0a99dd1c102c13e99ac954954cdb680ec0c6b1fb0e816909",
-      "tokenEstimate": 73
+      "sha256": "c7adac1dfc74f2f943c1b0006c4e6e60c2cc9aaf5b4fd1a125ca4ff673ad669c",
+      "tokenEstimate": 74
     },
     {
       "path": "inputs/game-reference/rights/USAGE.md",
       "purpose": "Original package usage authorization retained by the developer.",
       "required": true,
-      "sha256": "f07a5a9355c570b26133f391d2d965468df349e92bd1879a8de9c7290599f171",
-      "tokenEstimate": 79
+      "sha256": "906f0b7450ef0955eaafa32f1d5a3382b389835710aa1182b0486b5d9c590615",
+      "tokenEstimate": 81
     }
   ],
-  "generatedAt": "2026-07-22T09:12:06.398Z"
+  "generatedAt": "2026-07-22T10:19:58.236Z"
 }

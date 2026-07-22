@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-22T15:36:40.8549081+07:00"
+  lastUpdatedAt: "2026-07-22T16:51:28.8890108+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -749,6 +749,27 @@ checkpoints:
       rather than duplicating the configurable evidence-mode gap, creates no
       action/request or framework authority, and leaves Stage 3 unopened
       pending explicit developer direction.
+  - id: stage3-open-gearbox-20260722
+    kind: task
+    stageOrGate: Stage 3 Gearbox opening and execution handoff
+    taskId: stage3-record-opening-and-plan-gearbox
+    reviewedAt: "2026-07-22T16:51:28.8890108+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-004
+      - FW-CAP-006
+    rationale: >-
+      The exact developer direction opens Stage 3 Gearbox after approved Gate
+      2. Headless Preparation/Post, the production Base adapter and pure same-
+      API GearboxLab are unblocked before Cocos UI reconstruction. UI work must
+      first complete the exhaustive element inventory/report, receive developer
+      content-hash approval, and gain explicit scene, prefab, resource,
+      metadata and extensions/gearbox-lab ownership. This reuses FW-CAP-004's
+      generated-scope/Lab ownership gap. Logic/runtime-only checks, objective
+      in-app Browser smoke and exact-commit review snapshots preserve the
+      machine quality state and reuse FW-CAP-006. No duplicate entry, action,
+      framework request, workspace mutation or framework authority is created;
+      production retention and Stage 4 remain closed.
 entries:
   - id: FW-VAL-001
     category: validator

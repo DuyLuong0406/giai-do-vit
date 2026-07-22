@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-implement-two-phase-gearbox-core",
+  "layerId": "gearbox",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Implement the two-phase Gearbox core and independent pure GearboxLab",
+  "acceptanceIds": [
+    "PRE-CON-001",
+    "PRE-CON-002",
+    "PRE-FIN-001",
+    "PRE-FIN-002",
+    "PRE-FIN-003",
+    "POST-CON-001",
+    "POST-CON-002",
+    "POST-FIN-001",
+    "POST-FIN-002",
+    "POST-FIN-003",
+    "GBX-S3-BUSY-001",
+    "GBX-S3-OUTPUT-001",
+    "GBX-S3-COMMIT-001",
+    "GBX-S3-FAIL-001",
+    "GBX-S3-DUP-001",
+    "GBX-S3-LAB-001",
+    "GBX-S3-COMPARE-001",
+    "GBX-S3-COCOS-001"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gearbox/SelectorModel.ts",
+    "assets/app/gearbox/ScrewPuzzlePreparationPhase.ts",
+    "assets/app/gearbox/ScrewPuzzlePostPhase.ts",
+    "assets/app/gearbox/ScrewPuzzleGearbox.ts",
+    "assets/app/gearbox/output-context.ts",
+    "assets/app/gearbox/adapters/BaseLayerRunAdapter.ts",
+    "assets/app/gearbox/lab/GearboxLab.ts",
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/LAB.md",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage3/selector-preparation.test.ts",
+    "test/gearbox/stage3/post-effects.test.ts",
+    "test/gearbox/stage3/gearbox-orchestration.test.ts",
+    "test/gearbox/stage3/gearbox-lab.test.ts",
+    "test/gearbox/stage3/base-layer-adapter.test.ts"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "gearbox",
+    "neutral-contracts",
+    "base-layer",
+    "stage3-gearbox-opening-handoff",
+    "retention-level-progression"
+  ],
+  "tokenBudget": 195000,
+  "dependencies": {
+    "taskIds": [
+      "stage3-record-opening-and-plan-gearbox",
+      "stage2-correct-gate2-portable-learning-evidence",
+      "stage1-revalidate-gearbox-after-base-shuffle-parity",
+      "stage1-revalidate-neutral-run-after-base-shuffle-parity",
+      "stage1-refreeze-session-level-progression-from-selector-evidence"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/gearbox/ACCEPTANCE.md",
+    ".agent-work/layers/gearbox/receipts/stage3-implement-two-phase-gearbox-core-20260722.json",
+    "test/gearbox/stage3/gearbox-orchestration.test.ts"
+  ]
+}

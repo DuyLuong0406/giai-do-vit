@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage3-reconcile-opening-authority-and-save-trace-20260722",
+  "taskId": "stage3-reconcile-opening-authority-and-save-trace",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T18:12:21.5251431+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_REAUDIT_AND_REPIN",
+  "objective": "Reconcile every current Project summary with the explicit Stage 3 opening and define the injected Stage 3 save port as Lab/fake trace evidence without opening production persistence, Gate 3 or Stage 4.",
+  "taskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage3-reconcile-opening-authority-and-save-trace.json",
+    "bytes": 1779,
+    "sha256": "6ec4a99737f4ec86f793976d5d70a1099b84407d5617c5634a11737705bbf15e",
+    "statusAtReceiptWrite": "active",
+    "needsRevalidationAtReceiptWrite": false
+  },
+  "failureEvidence": {
+    "path": ".agent-work/layers/project/failures/stage3-opening-authority-and-save-trace-20260722.md",
+    "bytes": 3891,
+    "sha256": "2e45a1cb6b0145823d3a0acb869787cda61c8ae4e306473130d0f4d594c024f6"
+  },
+  "hydration": {
+    "uniqueReadOrderEntries": 47,
+    "readEverySelectedEntryCompletelyInFrozenOrder": true,
+    "supplementalAdjacentFailureEvidenceRead": ".agent-work/layers/project/failures/stage3-opening-failure-evidence-eof-whitespace-20260722.md",
+    "rehydratedAfterIndependentAuditFixRequired": true,
+    "tokenEstimate": 136711,
+    "tokenBudget": 190000
+  },
+  "followupAuditCorrection": {
+    "trigger": "Independent orchestrator re-audit returned FIX_REQUIRED for three stale unlabeled historical blocks in docs/project/ACCEPTANCE.md.",
+    "scope": [
+      "PRJ-S1-CORRECTED-ACTIVATION-001 historical corrected-Gate-0 checkpoint",
+      "historical Stage 2 Base evidence checkpoint",
+      "historical narrow Integration Cocos setup checkpoint"
+    ],
+    "historicalByteFactsPreserved": true,
+    "currentAuthorityAdded": "Gate 1 and Gate 2 approved; Stage 3 two-phase Gearbox open; Gate 3 and Stage 4 closed; both narrow Integration setup tasks complete; screenshot and subjective machine-QC truth unchanged.",
+    "publicFilesChangedByFollowup": [
+      "docs/project/ACCEPTANCE.md"
+    ]
+  },
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-S3-OPEN-001",
+      "result": "PASS",
+      "evidence": "ACCEPTANCE, STAGE-2-PLAN, STAGE-3-PLAN, SCOPE and REVIEW-GUIDE now agree that Stage 3 two-phase Gearbox and its independent Lab are open. The corrected-Gate-0 activation row, Stage 2 Base checkpoint and narrow Integration setup checkpoint are explicitly historical/superseded and cross-reference current authority."
+    },
+    {
+      "id": "PRJ-S3-GEARBOX-HANDOFF-001",
+      "result": "PASS",
+      "evidence": "Current Project summaries recognize the stable owner's verified headless core/pure Lab while preserving the inventory/content-hash and exact-ownership gate for Cocos UI."
+    },
+    {
+      "id": "PRJ-S3-SAVE-TRACE-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "The injected save port is explicitly Lab/fake trace only. advanced/catalog-completed commits before save; save failure is terminal committed:true/persisted:false with no success event/navigation, retry, rollback or recovery. replay skips save and cannot repair; runId is correlation-only with no processed-run/save-repair ledger or durable-idempotency claim."
+    },
+    {
+      "id": "PRJ-S3-STAGE4-CLOSED-001",
+      "result": "PASS",
+      "evidence": "Gate 3, Stage 4, production retention, production persistence and later Integration/platform behavior remain explicitly closed."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "before": { "bytes": 41290, "sha256": "1c92c1fd85b8760939f105a56d9e055d9c1c789888eacfd0a6084cecc415c4e9" },
+      "initialCorrectiveAfter": { "bytes": 42083, "sha256": "863d0042955258ea7579872e91219988a8c32bc21b3849dbcc0bf1095c9e27e2" },
+      "after": { "bytes": 43517, "sha256": "81a0a05a4f70eb33b28ea9c20dab6d3d456ddbd2074fd3a4515eb58e869ff45f" }
+    },
+    {
+      "path": "docs/project/STAGE-2-PLAN.md",
+      "before": { "bytes": 17058, "sha256": "7a2ee5ae1b4b9f52ebc7fe1eab87c4a467035d91a3eed247fe62c5accc72addf" },
+      "after": { "bytes": 17324, "sha256": "853044020784134361ad87e3da8a95bbe0aaa210ffc97ab5c0ab9bbfabaeacd3" }
+    },
+    {
+      "path": "docs/project/STAGE-3-PLAN.md",
+      "before": { "bytes": 5539, "sha256": "09fa9cfde088cc771fb749bcad16950f2110ac1b910cae2b8f292029712d3260" },
+      "after": { "bytes": 6879, "sha256": "ff6978d0357d5fb3d8690cd5d6a418bcabcc354193daa19984fddad04ed4d9a9" }
+    },
+    {
+      "path": "docs/project/SCOPE.md",
+      "before": { "bytes": 16447, "sha256": "be746d37958906dd4c2d5b55096ee72c4f7999c5992e784c7835852af419b5a2" },
+      "after": { "bytes": 17415, "sha256": "4165aabc519d74af5e83cd2ec2350d8b5615da85c679c2d726d6e2f656473d90" }
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "before": { "bytes": 2811, "sha256": "5119dc247c0be7f9fd18a4149159eae7779cf2b76ca76ddd464146c2ff75e53d" },
+      "after": { "bytes": 3789, "sha256": "d60acb016b2e80ac97da1205de20d3cd4baec41e96123cc7b3c975ce52cc1ae7" }
+    }
+  ],
+  "verification": {
+    "gearboxFocusedNative": "PASS 16/16; failed=0; skipped=0",
+    "gearboxFocusedTsx": "PASS 16/16; failed=0; skipped=0",
+    "layeredDocs": "PASS; one retention feature folder",
+    "frameworkLearning": "PASS; checkpoint=stage3-open-gearbox-20260722; checkpoints=29; entries=16; actions=0; pendingEntries=16",
+    "workspace": "PASS; valid=true; errors=0; seven expected active-output repin warnings; layers=8; agents=8; tasks=72; activeTasks=2",
+    "scopedDiffCheck": "PASS; no whitespace errors for the five authorized public outputs",
+    "fullWorktreeDiffCheck": "PASS; no whitespace errors",
+    "acceptanceIdCardinality": "PASS; all four task IDs occur exactly once in docs/project/ACCEPTANCE.md",
+    "utf8BomMojibakeAndLinks": "PASS; five files are strict UTF-8 without BOM/mojibake markers and all local Markdown links resolve",
+    "markdownEof": "PASS; all five changed Markdown files end in exactly one LF",
+    "followupHistoricalAuthorityAudit": "PASS; three independently reported stale blocks are explicitly historical/superseded and cross-reference current authority without changing historical byte facts",
+    "receiptJson": "PASS; parsed after follow-up update",
+    "controlEvidenceEof": "PASS; ACCEPTANCE, active task, failure evidence and this receipt end in exactly one LF"
+  },
+  "boundaries": {
+    "publicProjectFilesChanged": 5,
+    "gearboxOutputChangedByProjectWorker": false,
+    "baseOutputChangedByProjectWorker": false,
+    "neutralOutputChangedByProjectWorker": false,
+    "retentionOutputChangedByProjectWorker": false,
+    "integrationOutputChangedByProjectWorker": false,
+    "qualityOutputChangedByProjectWorker": false,
+    "frameworkOutputChangedByProjectWorker": false,
+    "generatedContextPacksChangedByProjectWorker": false,
+    "gate3Opened": false,
+    "stage4Opened": false,
+    "productionPersistenceApproved": false
+  },
+  "taskLifecycle": {
+    "receiptWrittenWhileTaskActive": true,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_REAUDIT_AND_REPIN",
+    "nextOwner": "main-orchestrator",
+    "nextAction": "Re-audit the five final output hashes including the follow-up ACCEPTANCE hash and this receipt, refresh every affected context pack reported by workspace validation, rerun workspace/diff checks, then own task completion and Git lifecycle.",
+    "nextUnopenedGate": "Gate 3",
+    "nextUnopenedStage": "Stage 4",
+    "doNotInfer": "This receipt does not change Gearbox owner output, approve Cocos UI, open Gate 3 or Stage 4, define production persistence, stage files, create a commit or export a snapshot."
+  }
+}

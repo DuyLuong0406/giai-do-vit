@@ -1,92 +1,91 @@
-# Preparation - selector and Challenge authorization
+# Preparation - selector authorization and Base handoff
 
-## Contract
+## Production contract
 
-Preparation owns the complete headless entry projection: selected configured
-level, label binding, board-preview binding, arrow availability, state-dependent
-Challenge enablement, final authorization query and immutable Base input.
+`ScrewPuzzlePreparationPhase` is the first of exactly two phases. It consumes
+the canonical level catalog, the injected progression query capability, run ID,
+seed and clock sources, and `BaseLayerRunAdapter`. It owns only ephemeral
+selection/armed-request state and never owns progression data.
 
-It consumes the canonical catalog, `LevelProgressionCapability.getLevelState`,
-run identity and seed sources, and the independent Base interface. It owns no
-private progression state.
+## Exact selector projection
 
-## Ephemeral selector projection
+`SelectorModel` returns one detached frozen value with exactly six groups:
 
-The contract trace uses one detached frozen projection with exactly these
-facts:
-
-```text
-selectedLevelIndex
-selectedLevelLabel.displayNumber
-boardPreview.levelId
-boardPreview.sourceLayoutId
-stateKind
-challengeEnabled
-arrows.previousAvailable / arrows.nextAvailable
+```ts
+{
+  selectedLevelIndex,
+  selectedLevelLabel: { displayNumber },
+  boardPreview: { levelId, sourceLayoutId },
+  stateKind,
+  challengeEnabled,
+  arrows: { previousAvailable, nextAvailable }
+}
 ```
 
-The label and preview bindings come from the exact configured catalog entry.
-The state comes only from a validated same-index `getLevelState` result.
-`challengeEnabled` is false only for `locked`; both `playable` and `completed`
-are true. The projection is disposable presentation context, not feature-owned
-campaign data.
-
-## Browse algorithm
-
-1. Validate the current projection and configured index.
-2. Follow only an available previous or next arrow.
-3. Resolve the adjacent configured catalog entry; never wrap, clamp or create
-   an absent index.
-4. Query and validate the new entry's exact same-index state.
-5. Return a new frozen projection while leaving the prior projection unchanged.
-
-Browse performs zero run construction and zero Base calls. The executable
-trace visits exactly `0,1,2,3,4,5,6,7,8,9` and separately proves playable
-index `5` browses to locked index `6` with Base count zero.
+The label and preview come from the exact configured catalog entry. The state
+must be an exact same-index `locked | playable | completed` progression result.
+`completed` means completed-replayable. Previous/next traversal is finite over
+configured indices `0..9`; it never wraps, clamps or calls Base.
 
 ## Challenge algorithm
 
-1. Validate the selected projection against the canonical catalog.
-2. Record the attempt. If Challenge is disabled, stop with zero final query and
-   zero Base calls.
-3. For an enabled projection, immediately query
-   `getLevelState(selectedLevelIndex)` again.
-4. Validate the returned exact state shape and require its `levelIndex` to equal
-   the selected index.
-5. Stop before run construction for locked, typed-error, malformed,
-   mismatched-state or unconfigured results.
-6. For same-index `playable` or `completed`, create one run identity, one uint32
-   seed and exactly `{ levelIndex, randomSeed }`.
-7. Call Base exactly once.
-8. Stop on Base cancellation, error or invalid successful output.
-9. Create the exact five-key completed envelope only for validated factual
-   output, then expose it to Post.
+1. Arm one explicit projection/request pair.
+2. Validate the projection against the current catalog entry.
+3. Reject disabled `locked` immediately.
+4. Re-query `getLevelState(selectedLevelIndex)` immediately before run
+   construction.
+5. Require an exact same-index `playable` or `completed` result. A typed error,
+   throw, malformed value, mismatched index, newly locked state or missing
+   entry stops with zero Base calls.
+6. Validate one run ID and one uint32 seed, then create exact immutable input
+   `{ levelIndex, randomSeed }`.
+7. Recreate the canonical Base output-validation context from the same catalog,
+   input and deterministic random stream.
+8. Call Base once through the structural adapter. The adapter accepts no Cocos
+   import and converts thrown/malformed Cocos results into typed Base errors.
+9. On success, validate the factual output and create exact timestamps and the
+   canonical five-key completed envelope.
+10. Register that exact envelope object and context with the shared
+    composition-scoped `ScrewPuzzleRunAuthority`, then return it to Post.
 
-The final query is the authorization fact. A prior enabled projection is never
-sufficient by itself.
+No envelope is produced for cancellation, Base error or invalid successful
+output.
+
+## Atomic arming and busy behavior
+
+`ScrewPuzzleGearbox.execute(request)` checks generic busy state before arming.
+There is no await boundary between arming and the generic Gearbox execution,
+so a rejected concurrent call cannot replace the active request. The generic
+Gearbox clears busy after Preparation, Base, Post, command and save failures.
+
+## Exact-object authority
+
+The authority is a composition-local `WeakMap<object, context>`. Registration
+occurs only after canonical envelope creation. Post must receive that exact
+object; a clone or fully self-consistent forged value has no authority even if
+its public bytes validate. This is process-local provenance, not a run ledger,
+serialized token or duplicate-submission policy.
 
 ## Stop matrix
 
-| Condition | Final queries | Run construction | Base calls | Post entries |
+| Condition | final query | run construction | Base | envelope authority |
 | --- | ---: | ---: | ---: | ---: |
-| locked projection | 0 | 0 | 0 | 0 |
-| playable projection becomes locked | 1 | 0 | 0 | 0 |
-| final typed error | 1 | 0 | 0 | 0 |
-| malformed or mismatched final state | 1 | 0 | 0 | 0 |
-| unconfigured selection | 0 or 1 | 0 | 0 | 0 |
-| playable `5` remains playable | 1 | 1 | 1 | ready |
-| completed `0` remains completed | 1 | 1 | 1 | ready |
-| Base cancellation or error | 1 | 1 | 1 | 0 |
-| invalid successful output | 1 | 1 | 1 | 0 |
+| locked displayed projection | 0 | 0 | 0 | 0 |
+| stale-to-locked, typed error/throw | 1 | 0 | 0 | 0 |
+| malformed, mismatched or unconfigured | 0 or 1 | 0 | 0 | 0 |
+| invalid run ID or seed | 1 | 0 | 0 | 0 |
+| playable/completed remains eligible | 1 | 1 | 1 | 1 on valid output |
+| Base cancellation/error/invalid output | 1 | 1 | 1 | 0 |
 
 ## Acceptance ownership
 
-- `PRE-CON-001`: Preparation is one of exactly two Gearbox phases.
-- `PRE-CON-002`: selector data is ephemeral and an enabled Challenge requires
-  a final exact same-index query before construction.
-- `PRE-FIN-001`: configured browsing, including `5 -> locked 6`, calls Base
-  zero times.
-- `PRE-FIN-002`: locked, stale, typed-error, malformed, mismatched and
-  unconfigured paths call Base zero times.
-- `PRE-FIN-003`: playable `5` and completed `0` each call Base exactly once
-  with the exact two-key input after the final query.
+- `PRE-CON-001`: exactly `Preparation` and `Post`.
+- `PRE-CON-002`: ephemeral selector plus final exact same-index authorization.
+- `PRE-FIN-001`: finite `0..9` browse with zero Base calls.
+- `PRE-FIN-002`: all locked/stale/invalid sources fail before Base.
+- `PRE-FIN-003`: playable and completed-replayable each call Base exactly once
+  with the exact immutable input.
+- `GBX-S3-BUSY-001`: overlap is rejected before a second arm/Base call and busy
+  is released after all terminal paths.
+- `GBX-S3-COCOS-001`: the structural adapter drives real Stage 2 Base output
+  and fails closed without importing `cc`.

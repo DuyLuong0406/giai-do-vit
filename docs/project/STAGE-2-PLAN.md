@@ -17,8 +17,8 @@ binds the decision to commit
 | Screenshot and subjective QC | **INTENTIONALLY NOT PERFORMED** under the approved logic-only rule |
 | Current player-visible machine QC state | **UNCHANGED / READY FOR IMPLEMENTATION** with zero review rounds |
 | Base producer task | **ACTIVE / PINNED VALIDATOR CANNOT COMPLETE HONESTLY** |
-| Stage 3 | **NEXT UNOPENED STAGE; AWAITS EXPLICIT DIRECTION** |
-| Gearbox runtime and retention implementation | **CLOSED** |
+| Stage 3 | **OPEN / SUPERSEDES THE GATE-2 CLOSURE SNAPSHOT**; exact developer direction opens only two-phase Gearbox and its independent Lab |
+| Gearbox runtime and retention implementation | Gearbox **OPEN** for Stage 3; production retention remains **CLOSED** |
 | Integration gameplay/platform behavior | **CLOSED**; the narrow Stage 2 setup tasks are complete, but no later behavior is open |
 | Full-game `deliverables/web-standalone.zip` acceptance | **CLOSED UNTIL GATE 5** |
 
@@ -45,6 +45,16 @@ would fabricate a player-visible `PASS`; this record does not do so.
 The remaining plan preserves the pre-approval implementation order and bounded
 checkpoint history. Statements that Gate 2 was still pending describe their
 own earlier checkpoint; current authority is the approval section above.
+
+### Stage 3 follow-on addendum
+
+The later exact developer direction in
+[`STAGE-3-OPENING-20260722.md`](STAGE-3-OPENING-20260722.md) opens Stage 3
+Gearbox. It does not change any historical Stage 2 condition below. Current
+execution authority is [`STAGE-3-PLAN.md`](STAGE-3-PLAN.md): headless
+two-phase Gearbox and pure Lab first; Cocos UI only after exhaustive element
+inventory/report approval and exact ownership routing. Stage 4 and production
+retention remain closed.
 
 ## Closed enabling checkpoints
 
@@ -270,11 +280,15 @@ current schema. The missing configurable evidence mode is tracked as project
 framework learning; this task does not edit quality policy, task/check modes,
 schemas, tools or the active QC manifest and creates no framework request.
 
-Current limitations are intentional: Base source/Lab work is unblocked, but no
-saved production scene or runnable Lab exists. The developer reports Windows
-unlocked, but only Cocos Dashboard is discoverable and port-1922 `/health` is
-unreachable; settings, first-scene Save As and Preview remain incomplete until
-the exact Creator project instance is running and reverified. No Browser Preview visual review,
-visual/game-feel/balance PASS, Base-only web build or Gate 2 candidate exists.
-The current framework cannot record logic-only automation plus developer manual
-review as player-visible `PASS`. Gearbox, retention and Gate 2 remain closed.
+The paragraph below is a **historical pre-approval limitation snapshot**, not
+current execution authority: at that checkpoint no saved production scene or
+runnable Lab existed, the exact Creator instance was unavailable, and no
+Browser Preview visual review, Base-only build or Gate 2 candidate existed.
+Those Stage 2 runtime blockers were later resolved sufficiently for the exact
+candidate and developer Gate 2 approval. The intentionally omitted screenshot/
+subjective review and unchanged machine quality record remain factual.
+
+Current superseding authority is the Stage 3 follow-on addendum above and
+[`STAGE-3-PLAN.md`](STAGE-3-PLAN.md): two-phase Gearbox and its independent Lab
+are open; Gate 3, Stage 4, production retention and production persistence are
+closed.

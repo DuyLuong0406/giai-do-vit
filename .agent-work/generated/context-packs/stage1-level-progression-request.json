@@ -58,16 +58,16 @@
       "path": "assets/game-kit/src/core/FeatureState.ts",
       "purpose": "Pinned private-state atomic-update primitive for future implementation constraints.",
       "required": true,
-      "sha256": "9e8083b78784b8e733a6ff5e6c444272fb617d8e359d025e9978661b374bdf94",
-      "tokenEstimate": 564
+      "sha256": "6f8842ba7c384fbd510c00ee859895c7a2157970240f66706adcd2dd8c619d6a",
+      "tokenEstimate": 583
     },
     {
       "path": "assets/game-kit/src/core/SaveCoordinator.ts",
       "purpose": "Pinned typed save-slot and migration boundary.",
       "required": true,
-      "sha256": "e4031aa4687866170e8eeb18ff5f82fbe65e689f0ddd6ad57108b8c3d5142253",
-      "tokenEstimate": 1119
+      "sha256": "657589de8406b579e41409f009ec89161e2b20042e8b988220f2bdac8c17d889",
+      "tokenEstimate": 1156
     }
   ],
-  "generatedAt": "2026-07-22T09:12:06.521Z"
+  "generatedAt": "2026-07-22T11:32:16.198Z"
 }

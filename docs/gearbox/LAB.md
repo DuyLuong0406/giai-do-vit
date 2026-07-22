@@ -1,63 +1,65 @@
-# Gearbox headless lab - selector and pass traces
+# GearboxLab - independent Stage 3 runtime lab
 
 ## Purpose
 
-The executable Lab is
-[`finite-contract-traces.test.ts`](../../test/gearbox/stage1/finite-contract-traces.test.ts).
-It runs the current Neutral catalog, state/command validators, Base input/output
-validators and completed-envelope validator through the same two-phase contract
-described by the Gearbox docs.
+[`GearboxLab.ts`](../../assets/app/gearbox/lab/GearboxLab.ts) exercises the
+same typed production `SelectorModel`, Preparation, Post and full
+`ScrewPuzzleGearbox` APIs without a scene, browser, UI or concrete persistence
+system. Quality mode is headless: deterministic logic and traces are the
+acceptance evidence; no screenshot claim is made.
 
-This task is headless. Deterministic queries, immutable values, ordered events
-and call counts are the evidence; no browser capture is required for this
-slice.
+## Scenarios and modes
 
-## Fixtures
+Every scenario is explicit, versioned, detached and frozen. It supplies:
 
-Each test creates a fresh harness with:
+- `scenarioId` (record label only);
+- one configured `levelIndex` in `0..9`;
+- one uint32 `randomSeed`;
+- one valid isolated progression fixture; and
+- the deterministic Base outcome fixture used by the lab runtime.
 
-- the canonical ten-entry catalog;
-- a scripted `LevelProgressionCapability` using the real state and receipt
-  validators;
-- deterministic run identity, seed and timestamps;
-- a Base double returning a validated pass, validated factual failure, typed
-  error, cancellation or deliberately invalid output;
-- a command double returning a validated receipt or typed error; and
-- counters for browse transitions, queries, construction, Base, envelope,
-  Post and `recordPassedLevel`.
+The lab runs three modes:
 
-The harness stores no selected level or private progression state. Selector
-projections are passed explicitly between pure Preparation operations.
+1. `preparation`: selector authorization through the production Preparation
+   boundary;
+2. `post`: an authority-owned canonical envelope through production Post;
+3. `together`: the generic production Gearbox orchestration.
 
-## Scenario matrix
+Post-only mode may mint its canonical envelope through its own runtime
+authority fixture. It does not bypass production Post validation.
 
-| Test ID | Required trace |
+## Trace and comparison digest
+
+The recorder captures ordered query, Base, command, save, event and navigation
+facts plus the projection/result. Each returned record retains the complete
+scenario including `scenarioId`.
+
+The comparison digest uses a stable normalized object containing mode,
+gameplay-relevant scenario facts, projection, result and ordered trace. It
+excludes only `scenarioId`. Consequences proved by tests:
+
+- same gameplay scenario and seed with different labels => equal digest;
+- level `0` versus level `7` => unequal digest;
+- every configured level `0..9` executes through the same runtime factory.
+
+## Executable matrix
+
+| Acceptance | Proof |
 | --- | --- |
-| `PRE-CON-001` | top-level phase object has exactly `Preparation`, `Post` |
-| `PRE-CON-002` | exact frozen projection; display query then final same-index query before construction |
-| `PRE-FIN-001` | browse configured `0..9`; explicit playable `5 -> locked 6`; Base `0` |
-| `PRE-FIN-002` | disabled locked, stale-to-locked, typed error, malformed, mismatched and unconfigured; Base `0` |
-| `PRE-FIN-003` | playable `5` and completed `0`; two state queries then Base `1` with exact input |
-| `POST-CON-001` | canonical five-key envelope accepted/preserved; extra-key envelope rejected |
-| `POST-CON-002` | sole downstream command is `recordPassedLevel`; Post state queries `0` |
-| `POST-FIN-001` | canonical pass command `1`; exact typed receipt/error surfaced |
-| `POST-FIN-002` | canonical factual failure command `0` |
-| `POST-FIN-003` | cancellation, Base error, invalid output and forged envelopes command `0` |
+| `GBX-S3-LAB-001` | immutable versioned scenarios run Preparation, Post and full Gearbox separately |
+| `GBX-S3-COMPARE-001` | stable digest semantics and all ten configured levels |
+| `GBX-S3-COCOS-001` | real Stage 2 `GameBaseLayer` output crosses the structural adapter and is revalidated |
 
-## Focused commands
-
-Native TypeScript path:
+Stage 3 focused tests:
 
 ```powershell
-node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
-```
-
-Fallback TypeScript path:
-
-```powershell
+node tools\run-typescript.mjs --test test\gearbox\stage3\*.test.ts
 $env:COCOS_TYPESCRIPT_RUNTIME='tsx'
-node tools\run-typescript.mjs --test test\gearbox\stage1\finite-contract-traces.test.ts
+node tools\run-typescript.mjs --test test\gearbox\stage3\*.test.ts
 Remove-Item Env:COCOS_TYPESCRIPT_RUNTIME
 ```
 
-Expected result on each path: exactly 10 tests, 10 passed, 0 failed, 0 skipped.
+Expected on each runtime: `16/16` passed, zero failed/skipped.
+
+The accepted Stage 1 finite contract traces remain mandatory regression tests;
+the Stage 3 lab does not replace their ten selector/command boundary proofs.

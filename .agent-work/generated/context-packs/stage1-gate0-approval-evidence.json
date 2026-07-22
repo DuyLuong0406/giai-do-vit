@@ -26,8 +26,8 @@
       "path": "docs/project/REVIEW-GUIDE.md",
       "purpose": "Developer review order, verification commands, limitations and next unopened gate for the replacement baseline.",
       "required": true,
-      "sha256": "5ec6fadabbc0873da9a8acabb768f10ad1a059bcaa879545a8a1294288568df2",
-      "tokenEstimate": 922
+      "sha256": "d60acb016b2e80ac97da1205de20d3cd4baec41e96123cc7b3c975ce52cc1ae7",
+      "tokenEstimate": 948
     },
     {
       "path": ".agent-work/layers/project/tasks/stage0-reopen-project-after-reference-withdrawal.json",
@@ -44,5 +44,5 @@
       "tokenEstimate": 4021
     }
   ],
-  "generatedAt": "2026-07-22T09:12:06.484Z"
+  "generatedAt": "2026-07-22T11:32:16.047Z"
 }

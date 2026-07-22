@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage3-record-opening-and-plan-gearbox-20260722",
+  "taskId": "stage3-record-opening-and-plan-gearbox",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T16:58:23.4809672+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "objective": "Record the exact Stage 3 opening, publish a bounded headless-first two-phase Gearbox handoff, preserve logic-only QC truth, gate Cocos UI on approved element inventory, and keep Stage 4 closed.",
+  "acceptanceOutcomes": [
+    { "id": "PRJ-S3-OPEN-001", "result": "PASS", "evidence": "Exact developer direction is preserved in docs/project/STAGE-3-OPENING-20260722.md and opens only Stage 3 Gearbox." },
+    { "id": "PRJ-S3-GEARBOX-HANDOFF-001", "result": "PASS", "evidence": "docs/project/STAGE-3-PLAN.md defines exactly Preparation/Post, production Base adapter, injected capabilities, same-API GearboxLab, failure/order matrix and Gate 3 blockers." },
+    { "id": "PRJ-S3-LOGIC-QC-BOUNDARY-001", "result": "PASS", "evidence": "Logic/runtime checks and objective in-app Browser smoke only; no screenshots, subjective verdict or machine quality-state mutation." },
+    { "id": "PRJ-S3-STAGE4-CLOSED-001", "result": "PASS", "evidence": "Production retention, persistence/rewards/platform behavior, Stage 4 and later gates remain closed." },
+    { "id": "PRJ-FL-S3-OPEN-001", "result": "PASS", "evidence": "Checkpoint stage3-open-gearbox-20260722 reuses FW-CAP-004/FW-CAP-006 with no new action, request or framework authority." }
+  ],
+  "developerDecision": {
+    "verbatimSentence": "sao đó tạo goal và tiếp tục hiện thực stage tiếp theo trong plan đi (hiện tại là stage 3)",
+    "decisionDate": "2026-07-22",
+    "priorApprovedCommit": "f52f7d334eb58d0e05aacacd499490c7876162a4",
+    "openingRecord": "docs/project/STAGE-3-OPENING-20260722.md"
+  },
+  "taskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage3-record-opening-and-plan-gearbox.json",
+    "bytes": 1415,
+    "sha256": "05a070241c94b46b295e0348e86e9f43c4d2876714a049769821ba0c54995a5e",
+    "statusAtReceiptWrite": "active"
+  },
+  "hydration": {
+    "uniqueReadOrderEntries": 44,
+    "readEveryEntryCompletelyInExactHydratedOrder": true,
+    "tokenEstimate": 132595,
+    "tokenBudget": 190000
+  },
+  "uiInventoryPreflight": {
+    "formalInventoryCreated": false,
+    "formalInventoryApproved": false,
+    "importantMissingAssets": false,
+    "sourceFinding": "CustomsView normal mode resolves to ten unique PNGs: one already imported and nine supplied but unimported; disabled reuses the challenge bitmap with grayscale material and pressed uses scale.",
+    "headlessCoreMayProceed": true,
+    "cocosUiMayProceed": false
+  },
+  "outputs": [
+    { "path": "docs/project/STAGE-3-OPENING-20260722.md", "bytes": 3741, "sha256": "d2ff5dffa0a8bc158ff9c0a18b3fb42ef169a6b8e81abdf88943340a3a26bdb0" },
+    { "path": "docs/project/STAGE-3-PLAN.md", "bytes": 5539, "sha256": "09fa9cfde088cc771fb749bcad16950f2110ac1b910cae2b8f292029712d3260" },
+    { "path": "docs/project/SCOPE.md", "bytes": 16447, "sha256": "be746d37958906dd4c2d5b55096ee72c4f7999c5992e784c7835852af419b5a2" },
+    { "path": "docs/project/ARCHITECTURE.md", "bytes": 20406, "sha256": "e3a02f676de6859469a400e7b9b1105cd1fa34ff86b82d9ca073f04031383aa2" },
+    { "path": "docs/project/ACCEPTANCE.md", "bytes": 41290, "sha256": "1c92c1fd85b8760939f105a56d9e055d9c1c789888eacfd0a6084cecc415c4e9" },
+    { "path": "docs/project/STAGE-2-PLAN.md", "bytes": 17058, "sha256": "7a2ee5ae1b4b9f52ebc7fe1eab87c4a467035d91a3eed247fe62c5accc72addf" },
+    { "path": "docs/project/REVIEW-GUIDE.md", "bytes": 2811, "sha256": "5119dc247c0be7f9fd18a4149159eae7779cf2b76ca76ddd464146c2ff75e53d" },
+    { "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml", "bytes": 121220, "sha256": "76bb96102e5e61cc130fd9a7426351b601cf26d17b3a911f22a6750a0aebe081" },
+    { "path": "docs/README.md", "bytes": 2272, "sha256": "8d3c484c8be842d44bfc702b6cd76a15249838fc188ee43878f21cfbec7aeb23" }
+  ],
+  "verification": {
+    "frameworkLearning": "PASS; checkpoints=29, entries=16, actions=0, pendingEntries=16",
+    "layeredDocs": "PASS; one retention feature folder",
+    "workspace": "PASS; valid=true, errors=0; 17 expected active-output repin warnings",
+    "acceptanceIdCardinality": "PASS; five Stage 3 Project IDs occur exactly once",
+    "diffCheck": "PASS for the corrected worktree-scoped diff after linked corrective task stage3-correct-opening-eof-whitespace; cached verification awaits orchestrator restage because the corrective worker did not stage files"
+  },
+  "boundaries": {
+    "stage3GearboxOpen": true,
+    "headlessCoreUnblockedAfterOrchestratorCompletion": true,
+    "cocosUiInventoryApproved": false,
+    "stage4Open": false,
+    "retentionImplementationOpen": false,
+    "playerVisiblePassClaimed": false,
+    "frameworkMutationAuthorized": false
+  },
+  "taskLifecycle": {
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_AUDIT",
+    "nextOwner": "orchestrator, then stable gearbox-agent",
+    "nextAction": "Audit hashes and replay semantics, refresh affected packs, complete this Project task, then activate stage3-implement-two-phase-gearbox-core while the UI inventory approval lane remains separate.",
+    "nextUnopenedGate": "Gate 3",
+    "nextUnopenedStage": "Stage 4"
+  }
+}
