@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "logic-only-qc-mode-v1",
   "projectId": "giai-do-vit",
-  "status": "approved",
+  "status": "in-progress",
   "title": "Add an explicit developer-selectable logic-only QC mode",
   "problem": "The developer has directed that Codex-run QC verify objective gameplay/runtime logic only, perform no screenshot capture and make no subjective visual-fidelity, game-feel or balancing judgment. The pinned control plane supports only player-visible, headless and enabling-only task modes. A player-visible review is hard-coded to Cocos Browser Preview in Google Chrome with at least one image and visual/gameFeel/balancing dimensions, while relabeling the ten-level Cocos Base Layer as headless would be semantically false. Project policy documents cannot override the schema or validator, and the pinned snapshot must not be patched as a bypass. As a result, objective Stage 2 work may continue but the existing quality check and Gate 2 cannot truthfully transition to PASS under the requested operating model.",
   "requestedOutcome": "Add a project-owner-selectable logic-only quality path for genuinely player-visible tasks without weakening the existing default. In that mode, an independent QC owner records deterministic tests, typed/runtime traces, build/boot checks and other objective evidence; Browser Preview, Google Chrome screenshots and subjective visual/game-feel/balancing dimensions are not required and must not be fabricated. Visual/manual review is explicitly developer-owned and may use isolated exact-commit project snapshots, with its decision recorded separately. Update the framework schemas, validator/CLI, task completion rules, templates, staged/QC skills, architecture/docs and tests so the selected mode is machine-valid, auditable and cannot be confused with headless work or the existing player-visible Chrome mode. Preserve default backward compatibility and require explicit project-owner policy selection before logic-only PASS can close a player-visible task.",
@@ -56,6 +56,11 @@
       "templates/cocos-game/.agent-work/workspace.json",
       "templates/cocos-game/docs/project/QUALITY-POLICY.md"
     ],
+    "targetBranch": "main"
+  },
+  "delivery": {
+    "branch": "codex/logic-only-qc-mode",
+    "remote": "origin",
     "targetBranch": "main"
   }
 }
