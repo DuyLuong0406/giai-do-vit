@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-22T14:09:04.6748394+07:00"
+  lastUpdatedAt: "2026-07-22T15:36:40.8549081+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -725,6 +725,30 @@ checkpoints:
       operation only: it does not alter the pinned workspace/task/check schemas,
       quality machine state, framework snapshot or Gate 2 verdict and grants no
       framework mutation authority.
+  - id: gate-2
+    kind: gate
+    stageOrGate: Gate 2 Base gameplay developer approval; Stage 3 unopened
+    taskId: stage2-record-gate2-approval
+    reviewedAt: "2026-07-22T15:36:40.8549081+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-006
+    rationale: >-
+      The exact developer decision `Phê duyệt Gate 2` approves the Stage 2 Base
+      gameplay at commit `f52f7d334eb58d0e05aacacd499490c7876162a4` and
+      isolated snapshot
+      `20260722T081933Z-f52f7d334eb5-base-layer-stage2`. Objective evidence
+      reports Base 62/62, solver/replay 30/30, focused
+      layout/config/activation/import 16/16 and browser production harness
+      10/10 with zero Base Lab/console errors. Screenshot and subjective
+      visual-fidelity, game-feel and balancing review were intentionally not
+      performed under the approved logic-only rule. The pinned quality check
+      truthfully remains `ready-for-implementation` with zero rounds, and the
+      Base task remains active because mechanical completion would require a
+      fabricated player-visible `PASS`. This checkpoint reuses `FW-CAP-006`
+      rather than duplicating the configurable evidence-mode gap, creates no
+      action/request or framework authority, and leaves Stage 3 unopened
+      pending explicit developer direction.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -1935,7 +1959,10 @@ entries:
       - .agent-work/workspace.json
       - .agent-work/quality/qc-stage2-base-layer-ten-levels.json
       - .agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json
-    stageObserved: Stage 2 automated-QC operating-model decision before player-visible review
+      - docs/project/GATE-2-APPROVAL-20260722.md
+      - .agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json
+      - .agent-work/cache/review-snapshots/20260722T081933Z-f52f7d334eb5-base-layer-stage2/MANIFEST.json
+    stageObserved: Stage 2 automated-QC operating-model decision through Gate 2 developer approval
     impact: high
     recurrenceRisk: high
     recommendation: >-

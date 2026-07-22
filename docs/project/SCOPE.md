@@ -1,4 +1,4 @@
-# Giai Do Vit - Gate 1 approved, Stage 2 Base Layer scope
+# Giai Do Vit - Gate 2 approved, Stage 3 unopened scope
 
 ## Current stage state
 
@@ -15,19 +15,30 @@
 | Independent Gate 1 coherence evidence | **CYCLE 2 PASS 6/6; FIX_REQUIRED 0** |
 | Final Gate 1 candidate | **APPROVED AS FROZEN AT THE STAGE 1 COMMIT** |
 | Gate 1 | **APPROVED** by `Phê duyệt Gate 1, bắt đầu Stage 2` |
-| Stage 2 | **OPEN FOR BASE LAYER AND QC PREFLIGHT ONLY** |
-| Base producer activation | **BLOCKED UNTIL LAB SCOPE AND QC PREFLIGHT PASS** |
+| Stage 2 Base gameplay | **DEVELOPER-APPROVED** at `f52f7d334eb58d0e05aacacd499490c7876162a4` |
+| Gate 2 | **APPROVED** by exact sentence `Phê duyệt Gate 2` on `2026-07-22` |
+| Automated evidence mode | **LOGIC/RUNTIME ONLY**; visual and screenshot QC intentionally not performed |
+| Machine quality check | **UNCHANGED / READY FOR IMPLEMENTATION**; no fabricated player-visible `PASS` |
+| Base producer task | **ACTIVE / MECHANICAL COMPLETION BLOCKED BY PINNED VALIDATOR** |
+| Stage 3 | **NEXT UNOPENED STAGE; AWAITS EXPLICIT DIRECTION** |
 | Gearbox/retention/integration implementation | **CLOSED** |
-| Player-visible production | **CLOSED** |
+| Further player-visible/later-layer production | **CLOSED** |
 
-The exact developer decision and approved Stage 1 commit are bound in
-[`GATE-1-APPROVAL-20260721.md`](GATE-1-APPROVAL-20260721.md). The immutable
-candidate and independent cycle-2 QC evidence remain the authority for what
-passed Gate 1. This current document opens only Stage 2 Base Layer planning,
-control-plane preparation and independent QC preflight. It does not preapprove
-a Cocos scene, resource import, runtime slice, game feel, balance or visible
-output. The catalog artifact deliberately remains `runtimeApproved=false`
-until Stage 2 produces and independently accepts a production replacement.
+The current decision is bound in
+[`GATE-2-APPROVAL-20260722.md`](GATE-2-APPROVAL-20260722.md). It approves the
+exact Stage 2 Base candidate and isolated snapshot at commit
+`f52f7d334eb58d0e05aacacd499490c7876162a4` under the previously approved
+logic/runtime-only automated-QC rule. The Base logic/runtime evidence passed;
+screenshots and subjective visual, game-feel and balancing review were
+intentionally not performed. The pinned player-visible quality record remains
+`ready-for-implementation`, so the Base task cannot be mechanically completed
+without fabricating a visual `PASS`. Stage 3 does not open by inference.
+
+The earlier Gate 1 decision and approved Stage 1 commit remain bound in
+[`GATE-1-APPROVAL-20260721.md`](GATE-1-APPROVAL-20260721.md). Their immutable
+candidate and cycle-2 evidence continue to describe the Stage 1 contract
+baseline; the later Gate 2 record adds runtime approval without rewriting that
+history.
 
 The historical replacement Gate 0 approval at commit
 `e5a2543e94b8f0280d21ae821a60a69c37292784` remains preserved in
@@ -217,10 +228,12 @@ but no gameplay image. The newer selector set adds state samples at Levels 7,
 exact complete geometry, production assets, transactions, persistence, missing
 compositions or numeric tolerances.
 
-Production resource preflight is `BLOCKED_NOT_STARTED`; no machine quality
-check or player-visible PASS exists. Every later visible slice still requires a
-task-specific Target Output Pack, Resource Report, actual Cocos Browser Preview
-capture in Google Chrome and independent visual, game-feel and balancing PASS.
+Stage 2 resource preflight, exact runtime resources, the Base scene/Lab, Web
+Mobile build and objective logic/runtime smoke now pass in the approved exact
+candidate. No screenshot or subjective visual/game-feel/balancing review was
+performed. The pinned machine quality check still has no supported logic-only
+completion path and remains `ready-for-implementation`; this project does not
+reinterpret that state as a player-visible `PASS`.
 
 ## Balance scope
 
@@ -245,12 +258,14 @@ The requested final outputs remain, only after all later gates pass:
 
 ## Explicitly unopened work
 
-- Gate 2 and every later gate;
-- Base producer activation before `extensions/base-layer-lab` has a declared
-  Base owner scope and quality check `qc-stage2-base-layer-ten-levels` passes
-  Target Output/Resource preflight;
-- Gearbox runtime integration, retention implementation and project-wide
+- Stage 3 until the developer explicitly directs it to open;
+- Gearbox runtime integration, retention implementation and later
   Integration/platform implementation;
+- any claim that the intentionally omitted screenshot/subjective review is a
+  visual, game-feel, balancing or machine quality `PASS`;
+- mechanical completion of the active Base task under the pinned validator
+  unless a released/synced control-plane mode can represent the approved
+  logic-only evidence honestly;
 - promotion or direct continuation of parked historical Stage 1 WIP;
 - production default initial progression state, durability, persistence,
   command ledger/idempotency beyond private session state, save ordering, save
@@ -269,18 +284,13 @@ The requested final outputs remain, only after all later gates pass:
   display timer, numeric lock, phase-dot, English-copy, hard-badge, `Epic!`,
   `+50`, map, energy or shop obligation.
 
-## Next action and unopened gate
+## Next action and unopened stage
 
-The orchestrator must first repair the Stage 2 ownership boundary by adding
-only `extensions/base-layer-lab` to the stable Base scope and by reserving any
-future global Cocos project/preview/build paths for an explicitly scoped
-Integration/project-setup task. In parallel, stable QC must prepare and pass
-`qc-stage2-base-layer-ten-levels` at
-`docs/quality/stage2-implement-base-layer-ten-levels/`. Only then may the
-stable Base owner activate `stage2-implement-base-layer-ten-levels` and deliver
-one player-visible flow slice at a time through independent QC.
+The orchestrator may audit this approval record and its Project receipt, but it
+must not change the quality record, fabricate a visual `PASS`, complete the
+Base task, refresh context packs, create another snapshot or open a later stage
+as part of this Project task. The unresolved machine lifecycle is tracked as
+the existing `FW-CAP-006` control-plane gap.
 
-The next unopened gate is **Gate 2**. Stage 2 Base Layer and QC preflight are
-open, but the Base producer is not yet active. Gearbox, retention, Integration
-implementation and all later stages remain closed; old task/request,
-source/test bodies and receipts never resume by inference.
+**Stage 3 is the next unopened stage.** It awaits explicit developer direction;
+Gearbox, retention, later Integration work and every later gate remain closed.

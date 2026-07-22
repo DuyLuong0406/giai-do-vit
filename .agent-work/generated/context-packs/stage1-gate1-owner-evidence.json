@@ -14,15 +14,15 @@
       "path": "package.json",
       "purpose": "Actual supported project scripts; prevents documenting a nonexistent npm test command.",
       "required": true,
-      "sha256": "75064b7ccaa947244769e107666e755498f762ce6123015e2f3a94cf50e1123d",
-      "tokenEstimate": 310
+      "sha256": "4c19fdf0bd3ffbe280faf92f8a82a4c8aa9ff2996739e428592a348f380bafc6",
+      "tokenEstimate": 317
     },
     {
       "path": "docs/README.md",
       "purpose": "Current layered documentation reading map.",
       "required": true,
-      "sha256": "4e11d20d33ee44521e60e82b668937b0bd44a0bb11b37afdb1dcdb98b5e15375",
-      "tokenEstimate": 1368
+      "sha256": "83ed94b766891bc553a719111d565b372d053713535fee7126f6df7fcb1d843b",
+      "tokenEstimate": 808
     },
     {
       "path": "docs/project/KPI.md",
@@ -42,8 +42,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
       "required": true,
-      "sha256": "8b8210c9b7363b38ab317ed4342cc8fe623e6b37723eabaef132f80e2077cf4f",
-      "tokenEstimate": 29645
+      "sha256": "c239ca381516ecb0f2e26bc5fbc3f07aa833d860d4e3ef83080e47661e8f478c",
+      "tokenEstimate": 30045
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-22T08:18:13.360Z"
+  "generatedAt": "2026-07-22T08:47:42.186Z"
 }

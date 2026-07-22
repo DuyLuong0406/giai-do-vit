@@ -1,37 +1,28 @@
-# Giai Do Vit - Stage 2 Base Layer execution plan
+# Giai Do Vit - Stage 2 Base Layer execution and closure record
 
 ## Authority and current state
 
-Gate 1 is **APPROVED** against frozen commit
-`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b` by the exact decision recorded in
-[`GATE-1-APPROVAL-20260721.md`](GATE-1-APPROVAL-20260721.md). Stage 2 is open
-only for the independently runnable Base Layer, its bounded Cocos project
-enablers and independent quality control. Gate 1 does not preapprove any
-Stage 2 player-visible output.
+Gate 2 is **APPROVED** by the exact developer sentence `Phê duyệt Gate 2` on
+`2026-07-22`. [`GATE-2-APPROVAL-20260722.md`](GATE-2-APPROVAL-20260722.md)
+binds the decision to commit
+`f52f7d334eb58d0e05aacacd499490c7876162a4` and isolated snapshot
+`20260722T081933Z-f52f7d334eb5-base-layer-stage2`.
 
 | Boundary | Current state |
 | --- | --- |
-| QC Target Output and Resource preflight | **PASS / READY FOR IMPLEMENTATION** for `qc-stage2-base-layer-ten-levels` |
-| Developer automated-QC direction effective `2026-07-22` | **RECORDED; FRAMEWORK MODE PENDING**: Codex logic/runtime checks only, with no Codex screenshot capture or subjective visual/game-feel/balance judgment; developer manual review uses isolated committed snapshots |
-| Current player-visible machine QC state | **UNCHANGED / READY FOR IMPLEMENTATION**: the pinned validator has no logic-only/manual-review mode, so no logic result or snapshot can transition the existing check to `passed` |
-| Base producer task | **ACTIVE**: `stage2-implement-base-layer-ten-levels` |
-| Headless Base domain | **VERIFIED** at `177e61bf35e40da07f535d9f82149e7b1c21f730` |
-| Base resources and Cocos-facing adapters | **VERIFIED** at `91187f5b0bdebc6cdac6b13862a4943b41f88c12` |
-| Base Cocos import/compile checkpoint | **BOUNDED PASS** at `ab0ec014d90ceaf2250be6411e8138977547cf96`; import/compile only |
-| Base context repin | **CURRENT** at `ba6072816515b6fc3add2bd5c00e618e5a374eec` |
-| Four Neutral contract metadata files | **COMPLETED** at `5c0a7c4f743d0c7fa5fbc03af9fd125e62491b35` |
-| Portrait project-settings task | **ACTIVE / INCOMPLETE**: the developer reports Windows unlocked, but the latest `http://127.0.0.1:1922/health` probe was unreachable and Computer Use found only Cocos Dashboard, not a running/discoverable Creator project instance |
-| Exact 28 global/sibling/game-kit metadata follow-up | **READY**, but may start only after the settings task completes |
-| Base-owned production source/component and BaseLayerLab extension | **NEXT / UNBLOCKED NOW** for source and headless work; authenticated Cocos operations wait for exact-instance rediscovery |
-| First saved Base-only scene | **INCOMPLETE / INSTANCE UNAVAILABLE**; pinned REST has no scene-create/Save As, no Creator project window is currently discoverable and the earlier untitled two-node scene was never a saved asset |
-| Browser Preview and Google Chrome player-visible QC | **NOT STARTED / INSTANCE UNAVAILABLE**; the Creator project must be relaunched and identity-verified, pinned REST has no Preview launch/current-URL and Codex screenshot capture is excluded by the current developer direction |
-| Base-only standalone web build | **NOT STARTED** |
-| Gate 2 | **CLOSED** |
+| Gate 2 / Stage 2 product decision | **DEVELOPER-APPROVED** at exact commit `f52f7d334eb5...` |
+| Base implementation evidence | **PASS (logic/runtime)**: `62/62`, solver `30/30`, focused `16/16`, browser production harness `10/10` |
+| Production Cocos boundary | **PRESENT**: saved Base scene, production component, ten-level BaseLayerLab and exact `base-runtime` bundle |
+| Integration enablers | **COMPLETED**: portrait settings and exact 28 global/sibling/game-kit metadata paths |
+| Screenshot and subjective QC | **INTENTIONALLY NOT PERFORMED** under the approved logic-only rule |
+| Current player-visible machine QC state | **UNCHANGED / READY FOR IMPLEMENTATION** with zero review rounds |
+| Base producer task | **ACTIVE / PINNED VALIDATOR CANNOT COMPLETE HONESTLY** |
+| Stage 3 | **NEXT UNOPENED STAGE; AWAITS EXPLICIT DIRECTION** |
 | Gearbox runtime and retention implementation | **CLOSED** |
-| Integration gameplay/platform behavior | **CLOSED**; only the two narrow Cocos setup tasks above are open |
+| Integration gameplay/platform behavior | **CLOSED**; the narrow Stage 2 setup tasks are complete, but no later behavior is open |
 | Full-game `deliverables/web-standalone.zip` acceptance | **CLOSED UNTIL GATE 5** |
 
-## Objective and Gate 2 end state
+## Objective and approved Gate 2 end state
 
 Deliver all ten configured puzzle levels as one independently runnable Cocos
 Creator 3.8.8 Base Layer. It consumes only immutable
@@ -40,23 +31,20 @@ the tap/coverage/box/tray/plate loop, and returns only factual pass/failure
 output or typed cancellation/errors. A project-owned dockable BaseLayerLab must
 exercise the same typed production API.
 
-Gate 2 may be presented only after all ordered flow slices pass direct tests,
-legal solver/replay evidence covers every configured level and declared seed,
-the full Base flow runs without Gearbox or retention, a Base-only Browser
-Preview/web build covering all ten levels passes smoke tests, and every visible
-slice has independent Cocos Browser Preview/Google Chrome QC `PASS`. That build
-is Stage 2 evidence only; it is not the final full-game
-`deliverables/web-standalone.zip`.
+The exact candidate satisfies the approved logic/runtime evidence boundary and
+is independently runnable without Gearbox or retention. The developer accepted
+that candidate and closed Gate 2 under
+[`QC-LOGIC-ONLY-DECISION-20260722.md`](QC-LOGIC-ONLY-DECISION-20260722.md).
+No screenshot or subjective comparison was performed. The current validator
+cannot represent this split, so its quality check remains
+`ready-for-implementation` and the Base task remains active. Completing it now
+would fabricate a player-visible `PASS`; this record does not do so.
 
-That paragraph states the **current pinned framework gate contract**. The
-developer's effective `2026-07-22` operating direction is recorded separately
-in [`QC-LOGIC-ONLY-DECISION-20260722.md`](QC-LOGIC-ONLY-DECISION-20260722.md):
-Codex automation is limited to logic/runtime checks and the developer owns
-visual/manual review through [`SNAPSHOT-POLICY.md`](SNAPSHOT-POLICY.md). The
-current validator cannot represent that split. Until a separately approved
-framework change is released and synced, Gate 2 remains open as unmet work and
-**CLOSED / NOT APPROVED** as a verdict; the existing quality check remains
-`ready-for-implementation`, not `passed`.
+## Historical Stage 2 execution record
+
+The remaining plan preserves the pre-approval implementation order and bounded
+checkpoint history. Statements that Gate 2 was still pending describe their
+own earlier checkpoint; current authority is the approval section above.
 
 ## Closed enabling checkpoints
 

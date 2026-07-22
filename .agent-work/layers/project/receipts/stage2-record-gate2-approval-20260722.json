@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-record-gate2-approval-20260722",
+  "taskId": "stage2-record-gate2-approval",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T15:36:40.8549081+07:00",
+  "status": "PASS_READY_FOR_ORCHESTRATOR_AUDIT",
+  "objective": "Persist the exact developer Gate 2 approval for the Stage 2 Base gameplay under the approved logic-only QC rule, preserve the pinned machine-QC limitation, and leave Stage 3 unopened.",
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage2-record-gate2-approval --json",
+    "result": "PASS",
+    "contextPackOrder": ["project-core", "framework-learning", "reference", "base-layer", "quality-control"],
+    "readOrderEntryCount": 21,
+    "readEveryEntryCompletelyInOrder": true,
+    "tokenEstimate": 87567,
+    "tokenBudget": 160000,
+    "additionalExactEvidenceRead": [
+      ".agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json",
+      "docs/base-layer/STAGE2-RUNTIME-REVIEW-GUIDE.md",
+      ".agent-work/cache/review-snapshots/20260722T081933Z-f52f7d334eb5-base-layer-stage2/MANIFEST.json"
+    ]
+  },
+  "acceptanceIds": [
+    "PRJ-G2-APPROVAL-001",
+    "PRJ-G2-EVIDENCE-001",
+    "PRJ-G2-LOGIC-QC-BOUNDARY-001",
+    "PRJ-G2-STAGE-CLOSE-001",
+    "PRJ-FL-G2-001"
+  ],
+  "developerDecision": {
+    "verbatimSentence": "Phê duyệt Gate 2",
+    "decisionDate": "2026-07-22",
+    "approvalRecordPath": "docs/project/GATE-2-APPROVAL-20260722.md",
+    "approvedCommit": "f52f7d334eb58d0e05aacacd499490c7876162a4",
+    "approvedTree": "0b8ea4ff3cd596fce18919e3c9589558ba0b1c99",
+    "snapshotId": "20260722T081933Z-f52f7d334eb5-base-layer-stage2",
+    "stage2BaseGameplayApproved": true,
+    "stage3Opened": false
+  },
+  "approvedEvidence": {
+    "baseReceiptPath": ".agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json",
+    "baseReviewGuidePath": "docs/base-layer/STAGE2-RUNTIME-REVIEW-GUIDE.md",
+    "snapshotManifestPath": ".agent-work/cache/review-snapshots/20260722T081933Z-f52f7d334eb5-base-layer-stage2/MANIFEST.json",
+    "baseSuite": "PASS 62/62",
+    "solverReplay": "PASS 30/30; maximumExpanded=93; maximumBeam=1",
+    "focusedLayoutConfigActivationImport": "PASS 16/16",
+    "browserProductionHarness": "PASS 10/10; zero Base Lab error markers; zero console errors",
+    "snapshotIntegrity": "1239 verified blobs; forbidden paths 0; resources 29/29; runtime paths 73/73; native hashes 27/27; source layouts 8/8"
+  },
+  "qualityAndLifecycleBoundary": {
+    "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+    "qualityCheckStatus": "ready-for-implementation",
+    "qualityReviewRoundCount": 0,
+    "qualityFindingCount": 0,
+    "qualityManifestSha256Unchanged": "952ed0d680c088688089dedcf92019f8937c3080da12d777237e9ab0003a5f79",
+    "baseTaskStatus": "active",
+    "baseTaskSha256Unchanged": "9b7d9460816be0728932d97e35dbb6416a3a8b8268e0c0f828d31db3bd2a2f74",
+    "screenshotsCaptured": false,
+    "subjectiveVisualGameFeelBalancingReviewPerformed": false,
+    "machinePlayerVisiblePassClaimed": false,
+    "mechanicalCompletionBlockedByPinnedValidator": true,
+    "blocker": "The pinned player-visible completeTask path requires the linked quality check to be passed; completing Base while it remains ready-for-implementation would fabricate the intentionally absent visual PASS."
+  },
+  "frameworkLearning": {
+    "checkpointId": "gate-2",
+    "reusedEntryId": "FW-CAP-006",
+    "newEntryCreated": false,
+    "newActionCreated": false,
+    "newFrameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false,
+    "validation": "PASS; checkpoints=28; entries=16; actions=0; pendingEntries=16"
+  },
+  "outputs": [
+    { "path": "docs/project/GATE-2-APPROVAL-20260722.md", "bytes": 4183, "sha256": "c081a0560a61bf2784c9d0413b126b2968f49d426034b5d7f95f8ec8112dd4a2" },
+    { "path": "docs/project/SCOPE.md", "bytes": 15895, "sha256": "08262f6092b4beeeac6b5948d48b5ce84f6ecce68d90037d8995e74957e2a54b" },
+    { "path": "docs/project/ARCHITECTURE.md", "bytes": 19994, "sha256": "47645ffacce0b411bfe17185aed5d467366240ba4f711ee5df591c63c47b8004" },
+    { "path": "docs/project/ACCEPTANCE.md", "bytes": 39842, "sha256": "4a621b0a69953bc9e3296761e0a647434c16a8fb5eb65a6492768ea3a6830c20" },
+    { "path": "docs/project/STAGE-2-PLAN.md", "bytes": 16585, "sha256": "a2821653e1cb80186d47e81faa43ce4496afc728cf6bbc727ea243fe5eb79eb9" },
+    { "path": "docs/project/REVIEW-GUIDE.md", "bytes": 3687, "sha256": "5ec6fadabbc0873da9a8acabb768f10ad1a059bcaa879545a8a1294288568df2" },
+    { "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml", "bytes": 120177, "sha256": "c239ca381516ecb0f2e26bc5fbc3f07aa833d860d4e3ef83080e47661e8f478c" },
+    { "path": "docs/README.md", "bytes": 3230, "sha256": "83ed94b766891bc553a719111d565b372d053713535fee7126f6df7fcb1d843b" }
+  ],
+  "verification": {
+    "frameworkLearning": "PASS; checkpoint gate-2; checkpoints=28; entries=16; actions=0; pendingEntries=16",
+    "layeredDocs": "PASS; validated 1 retention feature folder",
+    "acceptanceIdCardinality": "PASS; all five Gate 2 IDs occur exactly once",
+    "approvedCommitTree": "PASS; f52f7d334eb58d0e05aacacd499490c7876162a4 resolves to 0b8ea4ff3cd596fce18919e3c9589558ba0b1c99",
+    "scopedDiffCheck": "PASS; no whitespace errors",
+    "runtimeTests": "NOT RERUN; exact results consumed from the Base receipt and isolated snapshot manifest"
+  },
+  "taskLifecycle": {
+    "projectTaskStatusAtReceiptWrite": "active",
+    "baseTaskStatusAtReceiptWrite": "active",
+    "completedByWriter": false,
+    "stagedByWriter": false,
+    "committedByWriter": false,
+    "contextPacksRefreshedByWriter": false,
+    "snapshotCreatedByWriter": false,
+    "qualityArtifactEditedByWriter": false,
+    "baseOwnedArtifactEditedByWriter": false,
+    "frameworkRepositoryEditedByWriter": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "workspaceSha256Unchanged": "084fa2ba1ccf3ede5fa8344492df2b56a0a2d4362a69c5cde9c95886ad237b92",
+    "plannedProjectOutputsOnly": true,
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage2-record-gate2-approval-20260722.json"
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_AUDIT",
+    "nextUnopenedStage": "Stage 3",
+    "nextAction": "Audit the Project-only diff and receipt. Do not complete the Base task or change the quality check under the pinned validator, and do not activate Stage 3 without explicit developer direction.",
+    "doNotInfer": "This receipt does not complete either active task, create a visual or machine-QC PASS, refresh context packs, stage or commit files, create a snapshot, open Stage 3 or authorize framework mutation."
+  }
+}

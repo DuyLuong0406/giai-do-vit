@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 620,
   "dependsOn": [],
-  "generatedAt": "2026-07-22T08:18:13.214Z",
+  "generatedAt": "2026-07-22T08:47:15.442Z",
   "entries": [
     {
       "path": ".agent-work/layers/base-layer/failures/stage1-base-shuffle-draw-source-parity-20260721.md",

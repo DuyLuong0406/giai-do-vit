@@ -1,103 +1,62 @@
 # Giai Do Vit documentation
 
-Gate 1 is **APPROVED** against frozen Stage 1 commit
-`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b` by the exact developer sentence
-`Phê duyệt Gate 1, bắt đầu Stage 2`. Stage 2 is open only for the independently
-runnable Base Layer and its QC preflight. The Base producer is not active yet;
-Gate 2, Gearbox/retention/Integration implementation and later work remain
-closed.
+Gate 2 and Stage 2 Base gameplay are **DEVELOPER-APPROVED** by the exact
+sentence `Phê duyệt Gate 2` on `2026-07-22`. The approved candidate is commit
+`f52f7d334eb58d0e05aacacd499490c7876162a4` and isolated snapshot
+`20260722T081933Z-f52f7d334eb5-base-layer-stage2`.
 
-Stage 2 nevertheless requires a Base-only ten-level Browser Preview/web build
-artifact and smoke tests for QC. That evidence is not the final full-game
-`deliverables/web-standalone.zip`, whose acceptance remains closed until Gate
-5.
+Approval follows the project-owned logic/runtime-only automated-QC rule. Base
+tests, deterministic replay and Web Mobile logic smoke passed; screenshots and
+subjective visual-fidelity, game-feel and balancing review were intentionally
+not performed. The pinned quality check remains `ready-for-implementation`,
+and the Base task remains active because the current validator cannot complete
+it without a fabricated player-visible `PASS`.
 
-The exact decision, frozen public hashes and independent cycle-2 QC evidence
-are bound in
-[`project/GATE-1-APPROVAL-20260721.md`](project/GATE-1-APPROVAL-20260721.md).
-The immutable candidate remains
-[`project/GATE-1-CANDIDATE-20260721.md`](project/GATE-1-CANDIDATE-20260721.md).
+**Stage 3 is the next unopened stage and awaits explicit developer direction.**
+Gearbox runtime, retention implementation and later integration remain closed.
 
 ## Current review order
 
-1. [project/GATE-1-APPROVAL-20260721.md](project/GATE-1-APPROVAL-20260721.md) —
-   exact Gate 1 decision, approved commit, frozen hashes and Stage 2 boundary.
-2. [quality/stage1-headless-gate1-coherence-cycle2/REPORT.md](quality/stage1-headless-gate1-coherence-cycle2/REPORT.md) —
-   independent frozen-candidate `PASS 6/6; FIX_REQUIRED 0`, headless only.
-3. [project/STAGE-2-PLAN.md](project/STAGE-2-PLAN.md) — Base-only objective,
-   pre-activation controls, flow slices, QC route and Gate 2 conditions.
+1. [project/GATE-2-APPROVAL-20260722.md](project/GATE-2-APPROVAL-20260722.md) -
+   exact decision, approved commit/snapshot and control-plane limitation.
+2. [base-layer/STAGE2-RUNTIME-REVIEW-GUIDE.md](base-layer/STAGE2-RUNTIME-REVIEW-GUIDE.md)
+   and the Base receipt - implementation, test/runtime evidence and known
+   limitations.
+3. Snapshot manifest under
+   `.agent-work/cache/review-snapshots/20260722T081933Z-f52f7d334eb5-base-layer-stage2/`
+   - exact-commit integrity and non-visual evidence flags.
 4. [project/ACCEPTANCE.md](project/ACCEPTANCE.md),
-   [project/SCOPE.md](project/SCOPE.md) and
-   [project/ARCHITECTURE.md](project/ARCHITECTURE.md) — current decision state,
-   ownership and open/closed boundaries.
-5. [project/REVIEW-GUIDE.md](project/REVIEW-GUIDE.md) — decision-order review,
-   exact preservation audit and verification commands.
-6. [project/FRAMEWORK-IMPROVEMENTS.yaml](project/FRAMEWORK-IMPROVEMENTS.yaml) —
-   Gate 1 checkpoint and reusable ownership/preflight learning; no framework
-   mutation authority.
-7. [project/STAGE-1-PLAN.md](project/STAGE-1-PLAN.md) and
-   [project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md](project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md) —
-   closed Stage 1 plan and preserved selector/session authority.
-8. [base-layer/GD.md](base-layer/GD.md),
-   [base-layer/INPUT-OUTPUT.md](base-layer/INPUT-OUTPUT.md),
-   [base-layer/TECH.md](base-layer/TECH.md),
-   [base-layer/UI-UX.md](base-layer/UI-UX.md),
-   [base-layer/ELEMENTS.md](base-layer/ELEMENTS.md) and
-   [base-layer/ACCEPTANCE.md](base-layer/ACCEPTANCE.md) — frozen Base design and
-   runtime acceptance oracles.
-9. [contracts/STAGE-1-CONTRACTS.md](contracts/STAGE-1-CONTRACTS.md),
-   [retention/level-progression/ACCEPTANCE.md](retention/level-progression/ACCEPTANCE.md)
-   and [gearbox/ACCEPTANCE.md](gearbox/ACCEPTANCE.md) — frozen later-layer typed
-   boundaries; they are not open runtime work.
+   [project/SCOPE.md](project/SCOPE.md),
+   [project/ARCHITECTURE.md](project/ARCHITECTURE.md) and
+   [project/STAGE-2-PLAN.md](project/STAGE-2-PLAN.md) - current approved/closed
+   boundaries and Stage 3 hold.
+5. [project/REVIEW-GUIDE.md](project/REVIEW-GUIDE.md) - concise verification
+   path and handoff.
+6. [project/FRAMEWORK-IMPROVEMENTS.yaml](project/FRAMEWORK-IMPROVEMENTS.yaml) -
+   Gate 2 checkpoint reusing `FW-CAP-006`; no new framework authority.
+7. [project/GATE-1-APPROVAL-20260721.md](project/GATE-1-APPROVAL-20260721.md)
+   and [project/GATE-1-CANDIDATE-20260721.md](project/GATE-1-CANDIDATE-20260721.md)
+   - preserved Stage 1 history.
 
-## Approved Stage 1 baseline
+## Approved Stage 2 evidence summary
 
-- config version `2.0.0-gate0-candidate-source-aligned` and canonical digest
-  `757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52`;
-- ten complete boards `Customs1..Customs8`, then explicit `Customs3` and
-  `Customs4` repeats;
-- configured totals 132 plates / 498 holes / 166 triples, distinct from eight
-  unique layouts totaling 104 / 393 / 131;
-- exact index lookup, immutable `{ levelIndex, randomSeed }`, source-inclusive
-  shuffle parity and typed fail-closed behavior;
-- tap-only board, three three-slot target boxes, five-slot tray, derived queue,
-  factual terminal output and no Base-owned progression/reward/persistence;
-- native and `tsx` focused suites each pass Base `11/11`, Neutral `18/18`,
-  session progression `8/8`, Gearbox `10/10` — total `47/47`; and
-- cycle-2 headless QC passes the byte-frozen candidate only.
-
-The frozen catalog still says `runtimeApproved=false`. Stage 2 must publish and
-independently accept production solver/replay/resources/runtime evidence before
-that status can change.
-
-## Stage 2 pre-activation boundary
-
-Read-only planning reports no important missing Base art/geometry and freezes
-these facts: colors `0 pink`, `1 yellow`, `2 orange`, `3 green`, `4 brown`;
-`Customs8 x=-26`; four visible layers `top..top-3`; two dynamic layers
-`top..top-1`; conservative solver witnesses `30/30`. They are inputs, not
-runtime acceptance.
-
-The stable Base owner currently lacks its required
-`extensions/base-layer-lab` scope. The project also has no global Cocos
-`project.json`, `settings`, `profiles` or `build-templates` source. Before
-`stage2-implement-base-layer-ten-levels` activates:
-
-1. the orchestrator must grant Base exactly the Lab extension scope;
-2. stable QC must pass Target Output/Resource preflight for
-   `qc-stage2-base-layer-ten-levels` under
-   `quality/stage2-implement-base-layer-ten-levels/`; and
-3. any later global project/preview/web-build files must be assigned to a
-   narrow Integration/project-setup task, not Base.
+- independently runnable ten-level Base with immutable
+  `{ levelIndex, randomSeed }` and factual outputs/errors;
+- production component, saved BaseLayerLab scene and exact `base-runtime`
+  bundle;
+- Base suite `62/62`, solver/replay `30/30`, focused
+  layout/config/activation/import `16/16`;
+- final browser production harness `10/10`, zero Base Lab error markers and
+  zero console errors;
+- snapshot integrity: 1,239 verified blobs, zero forbidden paths, 29/29
+  resource assets, 73/73 runtime paths, 27/27 native hashes and 8/8 byte-exact
+  source layouts; and
+- no Gearbox, retention, reward, persistence or platform behavior inside Base.
 
 ## Repository and delivery boundary
 
-The developer authorized reuse of all supplied code, assets, audio and fonts.
-The game remains an independent repository on a copied, pinned framework
-snapshot; see
-[project/FRAMEWORK-BOUNDARY.md](project/FRAMEWORK-BOUNDARY.md). No source,
-runtime path, symlink or context pack may point to `D:\cocos-framework`.
-
-Final delivery remains exactly `deliverables/cocos-project/` and
-`deliverables/web-standalone.zip` only after all gates and final independent QC
-pass. The next unopened gate is **Gate 2**.
+The game remains an independent repository using its copied, pinned framework
+snapshot; see [project/FRAMEWORK-BOUNDARY.md](project/FRAMEWORK-BOUNDARY.md).
+No game task may write the adjacent framework checkout. Final delivery remains
+`deliverables/cocos-project/` plus `deliverables/web-standalone.zip` only after
+the later stages and Gate 5 requirements open and pass.

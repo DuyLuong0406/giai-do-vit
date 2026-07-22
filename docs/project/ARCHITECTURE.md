@@ -1,21 +1,25 @@
-# Giai Do Vit - Gate 1 approved, Stage 2 Base Layer architecture
+# Giai Do Vit - Gate 2 approved, Stage 3 unopened architecture
 
 ## Status
 
-This is the source-aligned architecture approved through Gate 1. The exact
-developer decision is persisted in
-[`GATE-1-APPROVAL-20260721.md`](GATE-1-APPROVAL-20260721.md) against frozen
-Stage 1 commit `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. Base, Neutral, the Project
-selector authority, session progression and Gearbox headless contracts are
-current. Stage 2 is open only for Base Layer, its independent QC and narrowly
-routed Cocos project enablers. The Base producer is active after its ownership
-and quality-preflight controls passed. Gate 2, Gearbox runtime, retention
-implementation and Integration gameplay/platform behavior remain closed. The
-Project product authority remains
+This source-aligned architecture is now approved through Gate 2. The exact
+developer decision `Phê duyệt Gate 2` is persisted in
+[`GATE-2-APPROVAL-20260722.md`](GATE-2-APPROVAL-20260722.md) against exact
+Stage 2 commit `f52f7d334eb58d0e05aacacd499490c7876162a4` and its isolated review
+snapshot. Base gameplay is developer-approved under the project-owned
+logic/runtime-only automated-QC rule. Screenshot and subjective visual,
+game-feel and balancing review were intentionally not performed; the pinned
+machine check remains `ready-for-implementation` and the Base task remains
+active because its player-visible validator cannot represent that evidence
+split without a false visual `PASS`.
+
+Base, Neutral, the Project selector authority, session progression and Gearbox
+headless contracts remain current. The Project product authority remains
 [`STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md`](STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md):
 it freezes selector ownership and session progression meaning. Completed
-headless contracts do not make the catalog runtime-approved, and Gate 1
-approval does not preapprove Stage 2 runtime output.
+headless contracts retain their original meaning. Stage 3, Gearbox runtime,
+retention implementation and later Integration gameplay/platform behavior are
+unopened and require explicit developer direction.
 
 The current Stage 2 implementation chain is bounded and cumulative:
 
@@ -28,10 +32,17 @@ The current Stage 2 implementation chain is bounded and cumulative:
 - `ba6072816515b6fc3add2bd5c00e618e5a374eec` repins the Base context to that
   checkpoint; and
 - `5c0a7c4f743d0c7fa5fbc03af9fd125e62491b35` completes the four routed
-  Neutral contract metadata files.
+  Neutral contract metadata files;
+- `432e389` adds the production Base component, saved BaseLayerLab scene,
+  exact runtime bundle, Integration setup/metadata closure and final Web Mobile
+  logic smoke; and
+- `f52f7d334eb58d0e05aacacd499490c7876162a4` repins the exact committed
+  candidate used by the isolated review snapshot and developer approval.
 
-None of those commits establishes a production scene, BaseLayerLab, Browser
-Preview, player-visible QC, web build or Gate 2 approval.
+The first five entries remain bounded prerequisite history. The last two form
+the approved Stage 2 runtime candidate. None of them creates a screenshot-based
+visual QC `PASS`; Gate 2 authority comes only from the separate exact developer
+decision.
 
 Historical Stage 1 code, tests, contracts and receipts that consumed withdrawn
 or superseded authority remain audit evidence only. Current corrective receipts
@@ -61,11 +72,12 @@ approved Gate 0 catalog design baseline
   -> verified Base resource/adapter commit 91187f5
   -> bounded Cocos import/compile commit ab0ec01
   -> current context repin ba60728 and four Neutral metas commit 5c0a7c4
-  -> Base production component + BaseLayerLab extension source (unblocked)
-  -> Creator Save As for first Base-only scene after desktop unlock
-  -> supported REST scene construction/save on the persisted asset
-  -> Creator-GUI Browser Preview + Google Chrome QC and Base-only web build
-  -> unopened Gate 2
+  -> production Base component + saved BaseLayerLab scene + exact runtime bundle
+  -> Integration portrait settings and exact global metadata closure
+  -> final Web Mobile objective logic smoke at commit 432e389
+  -> exact committed snapshot candidate f52f7d334eb5
+  -> explicit developer Gate 2 approval under logic-only automated QC
+  -> Stage 3 unopened pending explicit direction
 ```
 
 The current contract evidence is headless only; no runtime implementation
@@ -221,7 +233,7 @@ Target Output Pack, Resource Report and machine state for
 `stage2-implement-base-layer-ten-levels` is active. These conditions authorize
 Base production work; they do not self-approve player-visible output.
 
-The active Base implementation currently has three verified checkpoints:
+The approved Base implementation has four cumulative checkpoints:
 
 1. The headless domain, geometry, transactions, solver, replay and immutable
    Base facade are committed at `177e61bf35e40da07f535d9f82149e7b1c21f730`.
@@ -233,17 +245,19 @@ The active Base implementation currently has three verified checkpoints:
    22/22 exact SpriteFrames, 11/11 scripts, 61/61 subtree metadata closure,
    105/105 unique primary/subasset UUIDs and zero compiler/console errors.
    An independent read-only re-audit passed that same bounded claim.
+4. Commit `432e389` adds the production component, concrete scene ports,
+   ten-level BaseLayerLab, saved Base scene, exact `base-runtime` bundle and
+   Web Mobile logic smoke. Commit `f52f7d334eb58d0e05aacacd499490c7876162a4`
+   repins the exact candidate reviewed and approved at Gate 2.
 
-The third checkpoint is import/compile evidence only. No production Cocos
-component, saved scene, BaseLayerLab, Browser Preview, rendered comparison,
-game-feel/balance assessment or web build has passed. Base-owned production
-Component/adapter source and the dockable Lab extension can continue now with
-headless tests and supported REST asset operations. Persistence of the first
-Base-only scene is a separate UI-gated step: after desktop unlock, Creator Save
-As must establish the `.scene` asset before supported REST node/component
-operations and `scene_save` can durably build it. Independent Browser
-Preview/Google Chrome QC follows, then the Base-only web build, and only then
-may a Gate 2 candidate be assembled.
+The approved runtime evidence is objective: Base `62/62`, solver/replay
+`30/30`, focused layout/config/activation/import `16/16`, browser production
+harness `10/10`, zero Base Lab markers and zero console errors. It proves an
+independently runnable Base without Gearbox or retention. Screenshot and
+subjective visual/game-feel/balancing review were intentionally not performed.
+The machine quality record remains `ready-for-implementation`; the Base task
+stays active because the pinned validator cannot mechanically complete this
+approved logic-only mode without a fabricated visual `PASS`.
 
 ## Cocos project and metadata routing
 
@@ -257,16 +271,15 @@ permit a layer to retain metadata outside its declared scope.
   `level-catalog.ts.meta` and `level-progression.ts.meta` at
   `5c0a7c4f743d0c7fa5fbc03af9fd125e62491b35`. Their owner receipt reports
   4/4 unique UUIDs, 4/4 matching `cc.Script` assets and zero editor errors.
-- Integration task `stage2-configure-cocos-project-settings` is active but
-  blocked in progress because Windows is locked. Project identity passed; no
-  portrait/60-FPS UI mutation was attempted. The same stable Integration task
-  resumes after the developer unlocks the desktop.
-- Integration task `stage2-register-global-cocos-import-metadata` is ready and
-  depends on the settings task. It owns exactly 28 generated metadata paths:
+- Integration task `stage2-configure-cocos-project-settings` is completed. Its
+  receipt verifies the exact Cocos Creator 3.8.8 project identity, portrait
+  `720 x 1280` settings and persisted BaseLayerLab Canvas/Camera scene state.
+- Integration task `stage2-register-global-cocos-import-metadata` is completed.
+  It owns and verifies exactly 28 generated metadata paths:
   three bootstrap/platform script metas; five `assets/app` directory metas;
   five game-kit directory metas; three game-kit contract script metas; eight
   game-kit core script metas; `index.ts.meta`; and three game-kit service
-  script metas. It may activate only after settings completion.
+  script metas, with 28/28 AssetDB matches and globally unique identities.
 
 The pinned Skills For Cocos 1.3.0 surface creates a separate capability
 boundary. Its full-auto manifest has 112 skills but only six scene operations:
@@ -277,13 +290,10 @@ query against the exact port-1922 project reports an untitled current scene
 with only `Main Light` and `Main Camera`, empty selection and zero `.scene`
 assets from `scene_list`.
 
-Therefore REST may import scripts, inspect state and edit/save an already
-persisted scene, but it cannot create the first scene asset. Creator Save As
-must be performed after desktop unlock. Browser Preview must likewise be
-launched through the Creator GUI, its actual URL discovered from the current
-Google Chrome tab without guessing, and its screenshots captured by Chrome.
-The lock blocks those GUI persistence/Preview steps; it does not block
-Base-owned component/Lab source or headless tests.
+The missing create/Preview APIs remain truthful historical capability evidence,
+but Stage 2 obtained the saved scene and build through the approved narrow
+manual-action plus authenticated verification route. No screenshot was
+captured, and that missing machine-QC evidence is not retroactively invented.
 
 Neither Integration task may change Base, Neutral, Gearbox or retention
 behavior. The 28-meta follow-up may not edit the copied game-kit TypeScript or
@@ -314,10 +324,13 @@ into Base or feature domains.
 Production resource preflight for the Base task has passed. The project now
 contains 29 byte-exact Base resources and verified Cocos import contracts for
 the 22 PNG SpriteFrames, while the five audio files and two serialized source
-artifacts remain exact evidence-bound resources. This establishes resource and
-import readiness only. No saved production scene/prefab reconstruction,
-font/render comparison, Browser Preview capture, motion/audio/physics review,
-responsive proof or Stage 2 player-visible `PASS` exists.
+artifacts remain exact evidence-bound resources. The later runtime checkpoint
+additionally establishes the saved Base scene, production component/Lab, exact
+bundle and objective Web Mobile smoke. No Browser Preview screenshot
+comparison, font/render comparison, subjective motion/audio/physics review,
+responsive proof or machine player-visible `PASS` exists. Gate 2 is approved
+by the explicit developer decision under the separate logic-only rule, not by
+reclassifying those absent checks.
 
 ## Repository and control-plane isolation
 
@@ -355,19 +368,15 @@ current chain.
 
 Independent cycle-2 QC passed the exact frozen Stage 1 candidate, the developer
 approved Gate 1 and the baseline is committed at
-`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. Stage 2 ownership repair and QC
-preflight then passed, the Base producer activated, and its headless,
-resource/adapter and import/compile checkpoints were committed and repinned.
-The four Neutral metadata files are also complete. The narrow Integration
-settings task remains active but blocked on Windows unlock; its exact 28-meta
-follow-up remains ready and dependency-closed.
+`ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. Stage 2 then completed its
+owner-routed domain, resource, import, scene/Lab, Integration metadata and Web
+Mobile logic-runtime evidence. The exact candidate and snapshot are bound to
+`f52f7d334eb58d0e05aacacd499490c7876162a4`, and the developer approved Gate 2
+with `Phê duyệt Gate 2` on `2026-07-22`.
 
-The next architecture action is split by capability, not globally blocked:
-Base continues production Component/adapter and BaseLayerLab source plus
-headless tests now. After desktop unlock, Integration completes settings while
-Base uses Creator Save As to establish the first scene asset; supported REST
-then constructs/saves that asset. Creator-GUI Browser Preview and Chrome-based
-URL discovery/capture precede independent QC and the smoke-tested Base-only web
-build. Gate 2 remains closed until the complete independent Base flow and all
-player-visible evidence pass. Gearbox runtime, retention implementation and
-Integration gameplay/platform behavior remain unopened.
+The runtime architecture is therefore accepted through Base, while the pinned
+control plane remains unable to close the active Base task: its unchanged
+player-visible check is `ready-for-implementation`, not `passed`. Existing
+learning entry `FW-CAP-006` owns that gap. **Stage 3 is the next unopened
+stage and awaits explicit developer direction.** Gearbox runtime, retention
+implementation and later Integration gameplay/platform behavior remain closed.
