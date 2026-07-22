@@ -12,17 +12,19 @@ Stage 2 player-visible output.
 | Boundary | Current state |
 | --- | --- |
 | QC Target Output and Resource preflight | **PASS / READY FOR IMPLEMENTATION** for `qc-stage2-base-layer-ten-levels` |
+| Developer automated-QC direction effective `2026-07-22` | **RECORDED; FRAMEWORK MODE PENDING**: Codex logic/runtime checks only, with no Codex screenshot capture or subjective visual/game-feel/balance judgment; developer manual review uses isolated committed snapshots |
+| Current player-visible machine QC state | **UNCHANGED / READY FOR IMPLEMENTATION**: the pinned validator has no logic-only/manual-review mode, so no logic result or snapshot can transition the existing check to `passed` |
 | Base producer task | **ACTIVE**: `stage2-implement-base-layer-ten-levels` |
 | Headless Base domain | **VERIFIED** at `177e61bf35e40da07f535d9f82149e7b1c21f730` |
 | Base resources and Cocos-facing adapters | **VERIFIED** at `91187f5b0bdebc6cdac6b13862a4943b41f88c12` |
 | Base Cocos import/compile checkpoint | **BOUNDED PASS** at `ab0ec014d90ceaf2250be6411e8138977547cf96`; import/compile only |
 | Base context repin | **CURRENT** at `ba6072816515b6fc3add2bd5c00e618e5a374eec` |
 | Four Neutral contract metadata files | **COMPLETED** at `5c0a7c4f743d0c7fa5fbc03af9fd125e62491b35` |
-| Portrait project-settings task | **ACTIVE / BLOCKED IN PROGRESS** until the Windows desktop is unlocked |
+| Portrait project-settings task | **ACTIVE / INCOMPLETE**: the developer reports Windows unlocked, but the latest `http://127.0.0.1:1922/health` probe was unreachable and Computer Use found only Cocos Dashboard, not a running/discoverable Creator project instance |
 | Exact 28 global/sibling/game-kit metadata follow-up | **READY**, but may start only after the settings task completes |
-| Base-owned production source/component and BaseLayerLab extension | **NEXT / UNBLOCKED NOW**; may continue without waiting for desktop unlock |
-| First saved Base-only scene | **UI-BLOCKED**; pinned REST has no scene-create/Save As and the current untitled two-node scene has no asset |
-| Browser Preview and Google Chrome player-visible QC | **UI-BLOCKED / NOT STARTED**; pinned REST has no Preview launch/current-URL and no screenshot capture |
+| Base-owned production source/component and BaseLayerLab extension | **NEXT / UNBLOCKED NOW** for source and headless work; authenticated Cocos operations wait for exact-instance rediscovery |
+| First saved Base-only scene | **INCOMPLETE / INSTANCE UNAVAILABLE**; pinned REST has no scene-create/Save As, no Creator project window is currently discoverable and the earlier untitled two-node scene was never a saved asset |
+| Browser Preview and Google Chrome player-visible QC | **NOT STARTED / INSTANCE UNAVAILABLE**; the Creator project must be relaunched and identity-verified, pinned REST has no Preview launch/current-URL and Codex screenshot capture is excluded by the current developer direction |
 | Base-only standalone web build | **NOT STARTED** |
 | Gate 2 | **CLOSED** |
 | Gearbox runtime and retention implementation | **CLOSED** |
@@ -45,6 +47,16 @@ Preview/web build covering all ten levels passes smoke tests, and every visible
 slice has independent Cocos Browser Preview/Google Chrome QC `PASS`. That build
 is Stage 2 evidence only; it is not the final full-game
 `deliverables/web-standalone.zip`.
+
+That paragraph states the **current pinned framework gate contract**. The
+developer's effective `2026-07-22` operating direction is recorded separately
+in [`QC-LOGIC-ONLY-DECISION-20260722.md`](QC-LOGIC-ONLY-DECISION-20260722.md):
+Codex automation is limited to logic/runtime checks and the developer owns
+visual/manual review through [`SNAPSHOT-POLICY.md`](SNAPSHOT-POLICY.md). The
+current validator cannot represent that split. Until a separately approved
+framework change is released and synced, Gate 2 remains open as unmet work and
+**CLOSED / NOT APPROVED** as a verdict; the existing quality check remains
+`ready-for-implementation`, not `passed`.
 
 ## Closed enabling checkpoints
 
@@ -92,9 +104,13 @@ source path; no worker hand-authors or broadens metadata scope.
   records 4/4 valid, unique UUIDs, matching Cocos `cc.Script` assets and zero
   observed editor errors.
 - Integration task `stage2-configure-cocos-project-settings` remains active.
-  Exact project identity passed, but portrait/60-FPS Project Settings mutation
-  was not attempted because Windows is locked. Resume the same stable
-  Integration task only after the developer unlocks the interactive desktop.
+  Exact project identity passed at the earlier recorded checkpoint, but
+  portrait/60-FPS Project Settings mutation was not attempted and remains
+  incomplete. The developer now reports Windows unlocked; the latest root
+  read-only checks found only Cocos Dashboard, no Creator project window, and
+  `http://127.0.0.1:1922/health` unreachable. Resume the same stable Integration
+  task only after the exact project instance is relaunched/rediscovered and
+  `/health` re-verifies project identity.
 - Integration follow-up `stage2-register-global-cocos-import-metadata` is
   `ready`, not active. It owns exactly the 28 paths enumerated by its task
   manifest: the three bootstrap/platform script metas; five `assets/app`
@@ -109,8 +125,9 @@ or framework sources.
 
 ## Pinned Cocos tooling boundary
 
-A read-only audit of the project-pinned Skills For Cocos 1.3.0 package and the
-exact `giai-do-vit` Cocos Creator 3.8.8 instance on port 1922 establishes:
+An earlier read-only audit of the project-pinned Skills For Cocos 1.3.0 package
+and the then-reachable exact `giai-do-vit` Cocos Creator 3.8.8 instance on port
+1922 established:
 
 - the full-auto manifest exposes 112 skills, with scene skills exactly
   `scene_context`, `scene_save`, `scene_reload`, `scene_open`, `scene_close`
@@ -118,20 +135,24 @@ exact `giai-do-vit` Cocos Creator 3.8.8 instance on port 1922 establishes:
 - there is no `scene_create`, no scene Save As/path parameter, no Browser
   Preview launch capability and no current-Preview-URL capability;
 - `screenshot_scene` is a compatibility stub that returns
-  `not_supported_in_cocos`; Google Chrome, not the extension, must capture QC
-  evidence;
-- `scene_context` currently reports only `Main Light` and `Main Camera`, while
-  `scene_list` reports zero scene assets; the open scene is therefore an
-  untitled, unpersisted two-node editor scene; and
+  `not_supported_in_cocos`; the current pinned quality contract expects Google
+  Chrome evidence, while the `2026-07-22` developer direction excludes Codex
+  screenshot capture and therefore exposes an unresolved framework-mode gap;
+- `scene_context` then reported only `Main Light` and `Main Camera`, while
+  `scene_list` reported zero scene assets; that recorded scene was therefore
+  an untitled, unpersisted two-node editor scene; and
 - `scene_save` can save only an already-backed current scene. It cannot create
   the first `.scene` asset.
 
-The desktop lock blocks Project Settings, Creator Save As for the first real
-scene, and Creator's Preview launch. It does **not** block Base-owned TypeScript
-component/adapter work, BaseLayerLab extension source, headless tests or safe
-supported REST operations such as asset refresh/import and read-only scene
-inspection. Unsaved-scene node mutations are not durable evidence and must not
-be reported as implementation progress.
+Current availability is different from that earlier audit: the developer
+reports the desktop unlocked/reachable, but Computer Use sees only Cocos
+Dashboard, no Cocos Creator project window, and the latest port-1922 `/health`
+probe is unreachable. Project Settings, first-scene Save As, Preview and all
+authenticated REST mutations remain incomplete pending exact-instance
+rediscovery and identity verification; they are **not** blocked by a desktop
+lock. Base-owned TypeScript component/adapter work, BaseLayerLab extension
+source and headless tests remain unblocked. The earlier unsaved scene is not
+current durable evidence.
 
 ## Owner and write boundary
 
@@ -162,27 +183,31 @@ slice. Keep the complete prefix independently runnable after every step.
 | `S2-BL-04` | **PENDING** | Final clear, settled full tray, dismissed exit and confirmed exit -> factual pass/failure, same-run resume or typed cancellation with idempotent cleanup | Independent terminal/cancel PASS; result screens remain out of scope |
 | `S2-BL-05` | **PENDING** | All ten levels x three declared seeds -> full replay, measured evidence and Base-only web-build smoke -> deterministic checksums, no illegal state and a Gate 2 candidate | Full Base journey and build PASS; no Gearbox/retention or final-deliverable claim |
 
-For each player-visible slice, the producer uses the approved resources and the
-same production API in the Lab. QC then captures actual Cocos Browser Preview
-in Google Chrome at the recorded viewport/scenario, compares visual fidelity,
-game feel and balance, and routes every `FIX_REQUIRED` item back to the same
-Base owner. Only persisted QC `PASS` closes a visible slice.
+The QC column preserves the current machine contract; it is not a new
+authorization for Codex capture. Under the developer direction, Codex may run
+the objective logic/runtime checks for each slice but does not capture Chrome
+screenshots or judge visual fidelity, game feel or balance. The developer may
+review an isolated snapshot created from an exact coherent committed bundle.
+That snapshot is not a QC `PASS`, so no visible slice closes under the current
+validator until the configurable logic-only/manual-review framework mode is
+approved, released and synced.
 
 ## Immediate next sequence
 
-Two owner-scoped lanes may progress without falsely serializing all Base work
-behind the desktop lock.
+Two owner-scoped lanes may progress without falsely serializing offline Base
+work behind the unavailable Creator project instance.
 
 Base can continue now:
 
 1. implement the Base-owned production Component classes, presentation ports
    and BaseLayerLab extension source;
-2. keep their headless seams/tests green, refresh/import scripts through the
-   authenticated extension where useful, and prepare explicit scene bindings;
-3. use the untitled scene only for disposable inspection/prototyping, never as
-   persisted evidence.
+2. keep their headless seams/tests green and prepare explicit scene bindings;
+3. use authenticated refresh/import only after `/health` identifies the exact
+   relaunched project, and never treat the earlier untitled scene as persisted
+   or current evidence.
 
-The UI-gated lane resumes after the desktop is unlocked:
+The Cocos-instance lane resumes after the exact Creator project is relaunched
+or rediscovered and `/health` re-verifies its identity:
 
 1. Integration finishes portrait/60-FPS Project Settings; its exact 28-meta
    audit may then activate under its existing dependency;
@@ -190,11 +215,14 @@ The UI-gated lane resumes after the desktop is unlocked:
    asset, because the pinned REST surface cannot do so;
 3. after `scene_list` resolves that asset, supported REST node/component
    operations and `scene_save` may construct and persist the production scene;
-4. launch Browser Preview through the Creator GUI, discover the actual current
-   URL from Google Chrome rather than guessing it, and capture QC evidence in
-   Chrome because `screenshot_scene` is unsupported;
-5. resolve all QC findings, create and smoke-test the Base-only web build, then
-   assemble a Gate 2 candidate only after every Base/QC/build condition passes.
+4. Codex may continue objective Browser Preview boot/runtime and Base-only web
+   build checks, but must not capture screenshots or issue visual/game-feel/
+   balance judgments under the `2026-07-22` direction;
+5. after a coherent major bundle is verified and committed, export its exact
+   Git object under the isolated snapshot policy for developer manual review;
+6. keep the existing player-visible machine check `ready-for-implementation`
+   and Gate 2 unapproved until an approved framework mode can record the split
+   without weakening or falsifying the current quality contract.
 
 These lanes preserve separate Base and Integration ownership. Neither opens
 Gearbox, retention or platform gameplay.
@@ -247,8 +275,18 @@ Before Gate 2, evidence must additionally include:
 - one coherent Gate 2 candidate receipt while the producer remains under
   orchestrator review.
 
+The screenshot/comparison item above remains a current-validator requirement,
+not work Codex is permitted to perform under the new operating direction.
+Developer snapshot review is separate and cannot satisfy that item in the
+current schema. The missing configurable evidence mode is tracked as project
+framework learning; this task does not edit quality policy, task/check modes,
+schemas, tools or the active QC manifest and creates no framework request.
+
 Current limitations are intentional: Base source/Lab work is unblocked, but no
-saved production scene or runnable Lab exists; desktop unlock is still required
-for first-scene Save As and Preview; no Browser Preview/Chrome capture,
+saved production scene or runnable Lab exists. The developer reports Windows
+unlocked, but only Cocos Dashboard is discoverable and port-1922 `/health` is
+unreachable; settings, first-scene Save As and Preview remain incomplete until
+the exact Creator project instance is running and reverified. No Browser Preview visual review,
 visual/game-feel/balance PASS, Base-only web build or Gate 2 candidate exists.
-Gearbox, retention and Gate 2 remain closed.
+The current framework cannot record logic-only automation plus developer manual
+review as player-visible `PASS`. Gearbox, retention and Gate 2 remain closed.

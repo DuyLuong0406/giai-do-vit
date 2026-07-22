@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-22T00:46:53.5329289+07:00"
+  lastUpdatedAt: "2026-07-22T08:57:03.9474020+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -664,6 +664,36 @@ checkpoints:
       independent disposition remains required in the later live-Cocos/player-
       visible QC slice. This checkpoint creates no framework action or request
       and authorizes no framework mutation.
+  - id: stage2-logic-only-qc-snapshot-decision-20260722
+    kind: task
+    stageOrGate: Stage 2 automated-QC evidence-mode and milestone-review decision
+    taskId: stage2-record-logic-only-qc-and-snapshots
+    reviewedAt: "2026-07-22T08:57:03.9474020+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-006
+    rationale: >-
+      Acceptance `PRJ-QC-LOGIC-ONLY-INTENT-001` records the developer-authored
+      operating direction effective `2026-07-22`: Codex automation runs
+      logic/runtime checks only, performs no screenshot capture and makes no
+      subjective visual-fidelity, game-feel or balancing judgment; the
+      developer owns visual/manual review through isolated milestone snapshots.
+      Acceptance `PRJ-QC-TOOLING-BOUNDARY-001` preserves the current pinned
+      framework truth: the canonical policy and player-visible verdict contract
+      still require Chrome comparison evidence, so
+      `qc-stage2-base-layer-ten-levels` remains `ready-for-implementation`, no
+      logic result or snapshot is promoted to `passed`, and Gate 2 remains open
+      as unmet work but closed/not approved as a verdict. Acceptance
+      `PRJ-SNAPSHOT-MILESTONE-001` defines a later review artifact only under
+      ignored `.agent-work/cache/review-snapshots/<snapshot-id>/project`, built
+      from one exact committed Git object with cache/secret exclusions and a
+      commit/tree/test/Cocos-version/limitation manifest. The artifact is never
+      QC PASS, gate approval, task completion or a release. `FW-CAP-006` records
+      the one reusable missing evidence-mode/snapshot-handoff capability rather
+      than duplicating `FW-CAP-005`'s narrower Browser Preview control gap. This
+      checkpoint creates no action, snapshot or framework request, changes no
+      quality manifest/task mode/workspace/schema/tool/policy and authorizes no
+      framework mutation.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -1811,6 +1841,83 @@ entries:
       - templates/cocos-game/extensions/skills-for-cocos/source/skills/BuildSkills.ts
       - templates/cocos-game/extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts
       - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: pending
+      rationale: null
+      decidedAt: null
+      decidedBy: null
+      revisitWhen: null
+      actionIds: []
+  - id: FW-CAP-006
+    category: add-missing
+    title: Quality workflow lacks configurable logic-only automation and exact-commit manual-review snapshots
+    observation: >-
+      On `2026-07-22` the developer directed future Codex automated QC to run
+      logic/runtime checks only, with no Codex screenshot capture or subjective
+      visual-fidelity, game-feel or balancing judgment, and assigned visual/
+      manual evaluation to the developer through isolated milestone snapshots.
+      The pinned project cannot represent that division of responsibility. Its
+      canonical quality policy, workspace defaults and quality artifact
+      contract define player-visible `passed` through a latest Google Chrome
+      review whose applicable visual, game-feel and balancing dimensions pass
+      with no open findings. The current
+      `qc-stage2-base-layer-ten-levels` record is therefore truthfully retained
+      at `ready-for-implementation`: logic/runtime PASS and developer snapshot
+      review cannot be written into the existing verdict without weakening or
+      falsifying the schema. The project also has no versioned snapshot schema
+      or tool that exports a filtered project from one exact committed Git
+      object, proves commit/tree/materialization identity, excludes caches and
+      secrets before export, records objective test/Cocos-version/limitation
+      evidence and preserves a separate developer manual-review disposition.
+      Project policy now defines that artifact under ignored
+      `.agent-work/cache/review-snapshots`, but creates no snapshot and grants it
+      no QC, gate, lifecycle or release meaning. This root cause is distinct
+      from `FW-CAP-005`, which concerns launching/discovering Browser Preview;
+      adding Preview control would not provide configurable evidence ownership
+      or an exact-commit developer-review handoff.
+    evidencePaths:
+      - docs/project/QC-LOGIC-ONLY-DECISION-20260722.md
+      - docs/project/SNAPSHOT-POLICY.md
+      - docs/project/STAGE-2-PLAN.md
+      - docs/project/ACCEPTANCE.md
+      - docs/project/QUALITY-POLICY.md
+      - .agent-work/workspace.json
+      - .agent-work/quality/qc-stage2-base-layer-ten-levels.json
+      - .agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json
+    stageObserved: Stage 2 automated-QC operating-model decision before player-visible review
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add a backward-compatible, versioned quality evidence-mode contract. Keep
+      the current automated Chrome/player-visible mode as the default, and add
+      an explicitly selected logic/runtime-automation plus developer-manual-
+      review mode whose role ownership, evidence requirements, verdict states,
+      gate semantics and invalidation behavior are machine validated. Never
+      translate missing screenshots or subjective review into a logic PASS;
+      record objective automation results and the developer decision as
+      separate typed facts, then derive overall readiness only under the
+      selected approved mode. Add a project-safe milestone snapshot schema and
+      tool that operates on an explicit commit/tree rather than the worktree,
+      exports only selected committed blobs below an ignored game-local cache,
+      rejects caches/secrets before materialization, verifies the selected-path
+      digest and writes commit, tree, tests, Cocos version, known limitations and
+      non-QC/non-release flags. Require immutable new snapshot IDs after fixes
+      and keep framework requests, framework mutation, Git lifecycle and gate
+      approval under their existing separate authorities.
+    affectedFrameworkAreas:
+      - Quality-check schema and verdict lifecycle
+      - Player-visible versus logic/runtime evidence-mode configuration
+      - Developer manual-review decision contract
+      - Exact-commit milestone snapshot schema and tooling
+      - Gate validation and Completion Review Guide handoff
+    candidateFrameworkPaths:
+      - schemas/agent-work/quality-check.schema.json
+      - tools/agent-workspace.mjs
+      - tools/create-review-snapshot.mjs
+      - .agents/skills/verify-game-output-quality/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - templates/cocos-game/.agent-work/workspace.json
     projectStatus: open
     frameworkDisposition:
       decision: pending

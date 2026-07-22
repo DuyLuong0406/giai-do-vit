@@ -1,9 +1,10 @@
-# Giai Do Vit - current Stage 2 Cocos checkpoint Review Guide
+# Giai Do Vit - Stage 2 QC decision and Cocos checkpoint Review Guide
 
 ## Objective and expected end state
 
-Review task `stage2-reconcile-current-cocos-checkpoint`. A correct review ends
-with one coherent, truthful Stage 2 state:
+Review task `stage2-record-logic-only-qc-and-snapshots` together with the
+unchanged bounded Cocos checkpoint it amends. A correct review ends with one
+coherent, truthful Stage 2 state:
 
 - Gate 1 remains **APPROVED** at
   `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`;
@@ -16,95 +17,138 @@ with one coherent, truthful Stage 2 state:
   `ba6072816515b6fc3add2bd5c00e618e5a374eec`;
 - the four Neutral metadata files are completed at
   `5c0a7c4f743d0c7fa5fbc03af9fd125e62491b35`;
-- Integration settings remains active and blocked on Windows unlock, while its
-  exact dependent 28-meta task remains ready; and
+- Integration settings remains active/incomplete. The developer reports the
+  Windows desktop unlocked/reachable, but the latest root checks found only
+  Cocos Dashboard, no Creator project window and port-1922 `/health`
+  unreachable; its exact dependent 28-meta task remains ready behind settings;
+  and
 - Base component/adapter and BaseLayerLab extension source may continue now,
-  while first-scene Save As and Preview remain UI-blocked; and
-- Browser Preview/Chrome QC, the Base-only web build and Gate 2 remain open.
+  while Project Settings, first-scene Save As, Preview and authenticated REST
+  work remain incomplete pending exact-instance rediscovery; and
+- the effective `2026-07-22` developer direction limits Codex automated QC to
+  logic/runtime checks, delegates visual/manual review to the developer through
+  isolated exact-commit snapshots and prohibits Codex screenshot capture or
+  subjective visual/game-feel/balance judgments;
+- the pinned framework has no mode for that evidence split, so
+  `qc-stage2-base-layer-ten-levels` remains `ready-for-implementation`, not
+  `passed`; and
+- the Base-only web build and Gate 2 remain open as work, while Gate 2 remains
+  **CLOSED / NOT APPROVED** as a verdict.
 
 Gearbox runtime and retention implementation remain closed. No line in this
 checkpoint may claim a scene, Lab, visual/game-feel/balance PASS, build PASS or
-Gate 2 PASS.
+Gate 2 PASS. No logic result, developer-review snapshot or policy document may
+be promoted into the missing current-validator player-visible PASS.
 
 ## Critical decisions and risks
 
-1. Commit `ab0ec014d90ceaf2250be6411e8138977547cf96` proves exactly 29/29
+1. [`QC-LOGIC-ONLY-DECISION-20260722.md`](QC-LOGIC-ONLY-DECISION-20260722.md)
+   records an operational direction, not an implemented machine mode. The
+   canonical quality policy, workspace, task/check modes, schemas, tools and
+   current QC manifest remain unchanged.
+2. [`SNAPSHOT-POLICY.md`](SNAPSHOT-POLICY.md) permits only a filtered export of
+   one exact committed Git object under ignored
+   `.agent-work/cache/review-snapshots/<snapshot-id>/project`. It excludes
+   caches/secrets before export, requires a commit/tree/test/Cocos-version/
+   limitation manifest and grants no QC or gate status.
+3. The current pinned player-visible validator still requires Chrome evidence
+   and comparisons before `passed`. The new direction says Codex does not
+   perform those actions. Report this as a framework capability gap; do not
+   weaken, bypass or reinterpret the existing check.
+4. Commit `ab0ec014d90ceaf2250be6411e8138977547cf96` proves exactly 29/29
    resource hashes, 22/22 SpriteFrame contracts, 11/11 imported scripts, 61/61
    Base subtree metadata closure, 105/105 unique primary/subasset UUIDs and
    zero compiler/console errors. An independent read-only re-audit passed the
    same claim. It does not render or play the game.
-2. The current combined Base regression is `57/57`: the earlier `54/54` suite
+5. The current combined Base regression is `57/57`: the earlier `54/54` suite
    plus three import-contract tests. This is headless/import evidence, not
    Browser Preview evidence.
-3. Creator-generated metadata follows source ownership. Base owns only its
+6. Creator-generated metadata follows source ownership. Base owns only its
    subtree metadata. Neutral owns the four frozen-contract metas. Integration
    owns settings plus the exact 28 global/sibling/game-kit metas; no layer may
    retain or hand-author another owner's UUIDs.
-4. Neutral advanced after the `ba60728` repin: its task/request are completed
+7. Neutral advanced after the `ba60728` repin: its task/request are completed
    and its four files are committed at `5c0a7c4`. Documentation must report
    that current state, not the earlier active handoff.
-5. Integration project identity passed on the exact `giai-do-vit` Cocos 3.8.8
-   instance, but Windows is locked. No portrait/60-FPS Project Settings UI
-   mutation was attempted. The same stable task must resume after unlock.
-6. The 28-meta Integration follow-up depends on settings completion. Its
+8. Integration project identity passed on the exact `giai-do-vit` Cocos 3.8.8
+   instance at the earlier checkpoint, and no portrait/60-FPS Project Settings
+   UI mutation was attempted. The developer now reports Windows unlocked, but
+   the latest Computer Use check sees only Cocos Dashboard, not a Creator
+   project window, and `http://127.0.0.1:1922/health` is unreachable. The same
+   stable task must rediscover/relaunch and identity-verify the exact project
+   before any UI or REST mutation.
+9. The 28-meta Integration follow-up depends on settings completion. Its
    current `ready` state is not permission to bypass that dependency.
-7. Pinned Skills For Cocos 1.3.0 exposes 112 full-auto skills but only six
+10. Pinned Skills For Cocos 1.3.0 exposes 112 full-auto skills but only six
    scene operations: context/save/reload/open/close/list. It has no scene
    create or Save As, no Preview launch/current-URL, and its screenshot skill
    returns `not_supported_in_cocos`.
-8. Authenticated read-only port-1922 queries identify the exact project and an
-   untitled current scene containing only `Main Light` and `Main Camera`;
-   `scene_list` returns zero. REST cannot persist the first scene until Creator
-   Save As creates an asset.
-9. The desktop lock blocks Project Settings, first-scene Save As and Preview,
-   but not Base-owned Component/Lab-extension source, headless tests, script
-   import or read-only/safe supported REST work. Documentation must not turn a
-   UI blocker into a global Base blocker.
-10. The active QC record is ready for implementation and has no completed
+11. Earlier authenticated port-1922 queries identified the exact project and
+   an untitled scene containing only `Main Light` and `Main Camera`, with
+   `scene_list=0`. That scene was never persisted and is not current evidence
+   while the project instance is unavailable. REST still cannot persist the
+   first scene until Creator Save As creates an asset.
+12. Current Cocos work is blocked by project-instance availability and identity,
+   not by a desktop lock: the desktop is reported unlocked, only Dashboard is
+   visible and `/health` is unreachable. Base-owned Component/Lab-extension
+   source and headless tests remain unblocked; no authenticated Cocos mutation
+   may resume until the exact project passes `/health` again.
+13. The active QC record is ready for implementation and has no completed
    player-visible review round. A resource report or zero compiler errors
    cannot be promoted into visual fidelity, game feel or balance acceptance.
-11. This Project task intentionally does not edit
-   `FRAMEWORK-IMPROVEMENTS.yaml`, any producer/QC output, control-plane task
-   manifests or framework files.
+14. This Project task edits only its six declared public paths and private
+   Project receipt. It adds one non-duplicate learning entry/checkpoint but no
+   action or framework request, and it edits no producer/QC output,
+   control-plane task manifest, canonical policy, workspace or framework file.
 
 ## Ordered review path
 
-1. [`ACCEPTANCE.md`](ACCEPTANCE.md) - confirm the current decision table and
-   that `PRJ-S2-STATUS-001`, `PRJ-S2-META-ROUTING-001` and
-   `PRJ-S2-NEXT-SLICE-001` each appear exactly once.
-2. [`STAGE-2-PLAN.md`](STAGE-2-PLAN.md) and
+1. [`QC-LOGIC-ONLY-DECISION-20260722.md`](QC-LOGIC-ONLY-DECISION-20260722.md)
+   and [`SNAPSHOT-POLICY.md`](SNAPSHOT-POLICY.md) - confirm the effective
+   operational split, current-validator mismatch, exact-commit export,
+   cache/secret exclusions, required manifest and non-QC meaning.
+2. [`ACCEPTANCE.md`](ACCEPTANCE.md), [`STAGE-2-PLAN.md`](STAGE-2-PLAN.md) and
+   [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml) - confirm all
+   four task acceptance IDs occur exactly once, current QC remains
+   `ready-for-implementation`, Gate 2 is not approved, and exactly one new
+   non-duplicate learning entry/checkpoint exists.
+3. [`STAGE-2-PLAN.md`](STAGE-2-PLAN.md) and
    [`ARCHITECTURE.md`](ARCHITECTURE.md) - confirm Base activation, the three
    bounded checkpoints, metadata ownership and the strict next-slice order.
-3. [Base acceptance](../base-layer/ACCEPTANCE.md),
+4. [Base acceptance](../base-layer/ACCEPTANCE.md),
    [import/compile receipt](../base-layer/STAGE2-COCOS-IMPORT-COMPILE-RECEIPT.md)
    and [import contract test](../../test/base-layer/stage2/cocos-import-contract.test.ts)
    - confirm the exact import evidence and its explicit non-visual boundary.
-4. [Runtime activation](../../assets/app/gameplay/config/runtime-activation.v2.json),
+5. [Runtime activation](../../assets/app/gameplay/config/runtime-activation.v2.json),
    [Base facade](../../assets/app/gameplay/GameBaseLayer.ts) and
    [Cocos driver](../../assets/app/gameplay/presentation/CocosBaseRunDriver.ts)
    - confirm fail-closed resource authority and that the domain remains
    independent from `cc`, Gearbox and retention.
-5. [Pinned scene skill](../../extensions/skills-for-cocos/cocos-skills~/skills/scene/SKILL.md),
+6. [Pinned scene skill](../../extensions/skills-for-cocos/cocos-skills~/skills/scene/SKILL.md),
    [scene implementation](../../extensions/skills-for-cocos/source/skills/SceneSkills.ts),
    [screenshot skill](../../extensions/skills-for-cocos/cocos-skills~/skills/screenshot/SKILL.md)
    and [screenshot implementation](../../extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts)
    - confirm the missing create/Save-As/Preview capabilities and unsupported
    screenshot boundary from project-local versioned evidence.
-6. Authenticated read-only `/health`, full-auto `/skills`, `project_info`,
-   `editor_get_context`, `scene_context` and `scene_list` results from port
-   1922 - confirm exact project identity, six scene skills, the two-node
-   untitled scene and zero scene assets without printing the access token.
-7. [QC Target Output](../quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md),
+7. The earlier authenticated `/health`, full-auto `/skills`, `project_info`,
+   `editor_get_context`, `scene_context` and `scene_list` evidence, followed by
+   the latest read-only availability check - confirm the prior exact identity
+   and bounded tool surface, then confirm the current desktop is unlocked but
+   only Dashboard is visible and port-1922 `/health` is unreachable. Do not
+   treat the prior two-node untitled scene as current or print/read the access
+   token until the exact project is rediscovered.
+8. [QC Target Output](../quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md),
    [Resource Report](../quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md)
    and `.agent-work/quality/qc-stage2-base-layer-ten-levels.json` - confirm
    preflight readiness while player-visible review remains absent.
-8. Neutral task/receipt/request, Integration settings task/blocked receipt,
+9. Neutral task/receipt/request, Integration settings task/blocked receipt,
    Integration 28-meta task/request and `.agent-work/workspace.json` - confirm
    exact owners, current lifecycle states and dependency order.
-9. Project task
-   `.agent-work/layers/project/tasks/stage2-reconcile-current-cocos-checkpoint.json`
-   and its private receipt - confirm only the four planned Project docs changed,
-   the task remains active and completion/commit are left to the orchestrator.
+10. Project task
+   `.agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json`
+   and its private receipt - confirm only the six planned Project docs changed,
+   no snapshot or framework request was created, and task completion/commit are
+   left to the orchestrator.
 
 Generated context packs, Cocos caches, copied game-kit TypeScript, binary
 resources and Creator-generated metadata require hash/scope review, not
@@ -125,49 +169,51 @@ Remove-Item Env:\COCOS_TYPESCRIPT_RUNTIME
 Expected: `57/57` and `3/3` respectively, zero failures/skips. The solver log
 remains `solved=30`, `maximumExpanded=93`, `maximumBeam=1`.
 
-Run the live tooling audit without printing the project token:
+Run the current identity preflight before reading any project token or invoking
+any Cocos skill:
 
 ```powershell
 $baseUri = 'http://127.0.0.1:1922'
-$token = (Get-Content -Raw -LiteralPath 'temp/cocos-skills/access-token').Trim()
-$headers = @{ 'X-Cocos-Skills-Token' = $token }
-$health = Invoke-RestMethod -Uri "$baseUri/health"
-$manifest = Invoke-RestMethod -Uri "$baseUri/skills?mode=full-auto" -Headers $headers
-function Invoke-ReadOnlySkill([string]$name) {
-  Invoke-RestMethod -Uri "$baseUri/skill/$name" -Headers $headers -Method Post -ContentType 'application/json' -Body '{}'
-}
-$context = (Invoke-ReadOnlySkill 'scene_context').result
-$sceneList = (Invoke-ReadOnlySkill 'scene_list').result.scenes
-$sceneSkills = @($manifest.skills.name | Where-Object { $_ -like 'scene_*' })
-[pscustomobject]@{
-  project = $health.projectName
-  extension = $health.version
-  editor = $health.editorVersion
-  instance = $health.instanceId
-  skillCount = @($manifest.skills).Count
-  sceneSkills = $sceneSkills
-  nodes = @($context.hierarchy.name)
-  sceneAssetCount = @($sceneList).Count
+try {
+  $health = Invoke-RestMethod -Uri "$baseUri/health" -TimeoutSec 5 -ErrorAction Stop
+  [pscustomobject]@{
+    reachable = $true
+    project = $health.projectName
+    extension = $health.version
+    editor = $health.editorVersion
+    instance = $health.instanceId
+  }
+} catch {
+  [pscustomobject]@{
+    reachable = $false
+    endpoint = "$baseUri/health"
+    action = 'Relaunch/rediscover the exact Creator project; do not mutate.'
+  }
 }
 ```
 
-At this recorded checkpoint expect `giai-do-vit`, extension `1.3.0`, editor
-`3.8.8`, instance `giaidovit_A4005F85`, 112 skills, exactly the six scene
-skills `context/save/reload/open/close/list`, nodes `Main Light` and
-`Main Camera`, and `sceneAssetCount=0`. The project-local scene/screenshot
-source must also confirm no create/Save As/Preview API and
-`not_supported_in_cocos` for screenshots. If later disposable untitled-scene
-work changes the node count, it is not persisted acceptance.
+At this current checkpoint expect `reachable=false`. The developer reports the
+desktop unlocked, while Computer Use sees only Cocos Dashboard and no Creator
+project window. Do not perform Project Settings, scene or REST mutations. After
+the project is relaunched, require `/health` to return `giai-do-vit`, extension
+`1.3.0` and editor `3.8.8` before any authenticated operation; then rediscover
+scene state rather than reusing the earlier `Main Light`/`Main Camera`,
+`scene_list=0` observation. The project-local source still proves no create/
+Save As/Preview API and `not_supported_in_cocos` for screenshots.
 
 ```powershell
 node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .
+node tools/project-framework-learning.mjs validate --project . --checkpoint stage2-logic-only-qc-snapshot-decision-20260722
 node tools/agent-workspace.mjs validate --project . --full --json
-git -c core.safecrlf=false diff --check -- docs/project/STAGE-2-PLAN.md docs/project/ARCHITECTURE.md docs/project/ACCEPTANCE.md docs/project/REVIEW-GUIDE.md
+git check-ignore -v -- .agent-work/cache/review-snapshots/example/project
+git -c core.safecrlf=false diff --check -- docs/project/QC-LOGIC-ONLY-DECISION-20260722.md docs/project/SNAPSHOT-POLICY.md docs/project/STAGE-2-PLAN.md docs/project/ACCEPTANCE.md docs/project/REVIEW-GUIDE.md docs/project/FRAMEWORK-IMPROVEMENTS.yaml
 ```
 
-Expected: layered docs pass; workspace validation returns `valid=true` with no
-errors (warnings, if any, must be limited to explicitly active concurrent
-outputs); scoped diff check reports no whitespace errors.
+Expected: layered docs and the named learning checkpoint pass; workspace
+validation returns `valid=true` with no errors (warnings, if any, must be
+limited to explicitly active concurrent outputs); the ignore command resolves
+to `.gitignore`'s `.agent-work/cache/` rule; and scoped diff check reports no
+whitespace errors.
 
 Also verify:
 
@@ -175,9 +221,11 @@ Also verify:
 - all local links added by this task resolve;
 - changed public docs are UTF-8 without BOM or replacement characters;
 - the three implementation commits, repin commit and Neutral commit resolve;
-- `git status --short` shows no Project edits outside the four planned docs and
+- `git status --short` shows no Project edits outside the six planned docs and
   the authorized private Project receipt; and
-- `docs/project/FRAMEWORK-IMPROVEMENTS.yaml` is unchanged by this task.
+- the learning ledger adds exactly checkpoint
+  `stage2-logic-only-qc-snapshot-decision-20260722` and entry `FW-CAP-006`,
+  with no new action or framework request.
 
 ## Manual boundary scenarios
 
@@ -193,35 +241,58 @@ Also verify:
    it remains ready behind the active settings dependency.
 6. Ask REST to create or Save As the first scene: expect rejection; the pinned
    surface can only save an already persisted current scene.
-7. Ask whether desktop lock stops Base source work: expect no; Component,
-   adapter, Lab-extension and headless work can continue now.
+7. Ask whether the unlocked desktop means settings/scene work may resume
+   immediately: expect no; only Dashboard is visible and `/health` is
+   unreachable, so rediscover and identity-verify the exact project first.
 8. Ask REST to launch Preview, return its URL or capture a screenshot: expect
-   no; use Creator GUI plus Chrome current-tab/capture after unlock and never
-   guess the URL.
+   no; the pinned surface lacks those capabilities and the developer direction
+   independently forbids Codex screenshot capture. Never guess the URL.
 9. Ask to begin Gearbox, retention, rewards, persistence or platform gameplay:
    expect closed.
 10. Ask to present Gate 2 now: expect rejection until component/Lab/scene,
-   Browser Preview/Chrome QC and Base-only web-build evidence all pass.
+   the current unresolved quality contract and Base-only web-build evidence are
+   closed by approved evidence.
+11. Ask Codex to capture screenshots or decide visual fidelity/game feel/
+   balance under the new direction: expect rejection and a pointer to developer
+   snapshot review.
+12. Ask whether a green logic/runtime suite or a manually reviewed snapshot
+   changes the current QC record to `passed`: expect no; it remains
+   `ready-for-implementation` pending a framework mode.
+13. Ask to snapshot the dirty working directory or patch a prior snapshot:
+   expect rejection; commit the coherent bundle first and export a new exact
+   Git object with a new snapshot ID.
+14. Ask whether this task created or approved a framework request: expect no;
+   only the orchestrator may route the evidence into a separate proposed
+   request, which still grants no mutation authority.
 
 ## Known limitations and handoff
 
-- Windows must be unlocked before Integration can finish portrait/60-FPS
-  Project Settings, Base can Save As the first scene, or Creator can launch
-  Preview. Base source/component/Lab-extension work remains unblocked.
+- The developer reports Windows unlocked/reachable, but Computer Use finds only
+  Cocos Dashboard, no Creator project window, and port-1922 `/health` is
+  unreachable. Settings, first Save As, Preview and authenticated REST remain
+  incomplete until the exact project is relaunched/rediscovered and verified;
+  Base source/component/Lab-extension work remains unblocked.
 - Pinned Skills For Cocos cannot create/Save As the first scene, launch or
-  discover Browser Preview, or capture a screenshot; the recorded scene is
-  untitled with two nodes and zero scene assets.
+  discover Browser Preview, or capture a screenshot; the earlier recorded
+  untitled two-node/zero-scene state is historical, not current.
 - No production Cocos component, BaseLayerLab, saved Base-only scene or Cocos 3
   prefab/animation reconstruction is accepted.
 - No Browser Preview URL/capture, Google Chrome comparison, visual fidelity,
   game-feel, balancing, motion/audio/physics or responsive PASS exists.
+- The developer's logic-only/manual-review direction is documented but not
+  representable by the pinned quality schema/validator; the current quality
+  check remains `ready-for-implementation`.
+- This task creates no review snapshot. The snapshot document defines only the
+  ignored exact-commit policy for a later coherent committed milestone.
 - No Base-only standalone web build or smoke-test artifact exists.
-- No framework mutation, final deliverable, Gate 2 approval, Project-doc commit
-  or task completion is authorized by this reconciliation.
+- No framework request or mutation, final deliverable, Gate 2 approval,
+  Project-doc commit or task completion is authorized by this record.
 
-The next source sequence starts now with the Base production Component and
-BaseLayerLab extension. The UI-gated sequence after unlock is settings plus
-first-scene Save As, REST construction/save on that persisted asset, Creator
-Preview plus Chrome URL discovery/capture, independent QC, the Base-only web
-build, then a Gate 2 candidate. The Project diff and private receipt remain for
-orchestrator audit. Next unopened gate: **Gate 2**.
+Base may continue objective Component, BaseLayerLab, logic/runtime and web-build
+work within its owner scope. After a coherent bundle is verified and committed,
+the orchestrator may create an isolated snapshot for developer manual review.
+Separately, the orchestrator may route this evidence into a proposed framework
+request for an explicit logic-only/manual-review quality mode and milestone
+snapshot support. Until such a change is approved, released and synced, the
+current check and Gate 2 do not advance. The Project diff and private receipt
+remain for orchestrator audit. Next unopened gate: **Gate 2**.

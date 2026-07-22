@@ -4,6 +4,6 @@
   "agentId": "project-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage2-reconcile-current-cocos-checkpoint",
-  "lastHydratedAt": "2026-07-21T18:18:09.191Z"
+  "lastHydratedTaskId": "stage2-record-logic-only-qc-and-snapshots",
+  "lastHydratedAt": "2026-07-22T01:48:25.696Z"
 }

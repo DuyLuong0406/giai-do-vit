@@ -28,8 +28,8 @@
       "path": "docs/project/STAGE-2-PLAN.md",
       "purpose": "Approved narrow Integration/project-setup boundary and Base-only web requirement.",
       "required": true,
-      "sha256": "a906faabe3a552c5b735c28606f2ba3ba3c518d24ddced7bfd162e24f0ccf6ad",
-      "tokenEstimate": 3747
+      "sha256": "51b57a9f0383791ecad42104e2ff64b120c28ae8ef53805343fe817551557fae",
+      "tokenEstimate": 4615
     },
     {
       "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
@@ -53,5 +53,5 @@
       "tokenEstimate": 425
     }
   ],
-  "generatedAt": "2026-07-21T18:54:29.630Z"
+  "generatedAt": "2026-07-22T02:11:18.470Z"
 }

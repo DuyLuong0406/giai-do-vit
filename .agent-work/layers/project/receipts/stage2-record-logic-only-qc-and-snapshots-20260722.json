@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-record-logic-only-qc-and-snapshots-20260722",
+  "taskId": "stage2-record-logic-only-qc-and-snapshots",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T09:05:52.5512249+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "workerDisposition": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "objective": "Record the developer-authored logic/runtime-only automated-QC direction and exact-commit milestone snapshot policy without falsifying the current player-visible validator, changing the active quality state or creating a framework request.",
+  "acceptanceIds": [
+    "PRJ-QC-LOGIC-ONLY-INTENT-001",
+    "PRJ-QC-TOOLING-BOUNDARY-001",
+    "PRJ-SNAPSHOT-MILESTONE-001",
+    "PRJ-FL-QC-POLICY-001"
+  ],
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-QC-LOGIC-ONLY-INTENT-001",
+      "result": "PASS",
+      "meaning": "Project decision record PASS only; not automated QC PASS or player-visible PASS.",
+      "evidence": "docs/project/QC-LOGIC-ONLY-DECISION-20260722.md records the effective 2026-07-22 operating direction: Codex runs logic/runtime checks only, does not capture screenshots or judge visual fidelity/game feel/balance, and the developer owns visual/manual review."
+    },
+    {
+      "id": "PRJ-QC-TOOLING-BOUNDARY-001",
+      "result": "PASS",
+      "meaning": "Unsupported-mode boundary is explicit; no current quality verdict changed.",
+      "evidence": "The canonical quality policy, workspace and active QC manifest remain byte-identical to their hydrated versions. qc-stage2-base-layer-ten-levels remains ready-for-implementation with zero review rounds, and Gate 2 remains closed/not approved."
+    },
+    {
+      "id": "PRJ-SNAPSHOT-MILESTONE-001",
+      "result": "PASS",
+      "meaning": "Policy definition PASS only; no snapshot or review outcome exists.",
+      "evidence": "docs/project/SNAPSHOT-POLICY.md requires ignored .agent-work/cache/review-snapshots/<snapshot-id>/project output from one exact committed Git object, cache/secret exclusion before export, a commit/tree/test/Cocos-version/limitation manifest and immutable non-QC semantics. git check-ignore resolves the path through .gitignore:11:.agent-work/cache/."
+    },
+    {
+      "id": "PRJ-FL-QC-POLICY-001",
+      "result": "PASS",
+      "meaning": "Non-final project-learning checkpoint only; no framework approval or mutation authority.",
+      "evidence": "Checkpoint stage2-logic-only-qc-snapshot-decision-20260722 validates with 26 checkpoints, 16 entries, 0 actions and 16 pending entries. Exactly one new non-duplicate entry, FW-CAP-006, covers the missing configurable evidence mode and exact-commit snapshot handoff."
+    }
+  ],
+  "taskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json",
+    "sha256": "c22a7b21f7f7738243d038d5b45d2e7400821de99c7a5080f01aa89a5f543658",
+    "statusAtReceiptWrite": "active",
+    "needsRevalidationAtReceiptWrite": false,
+    "qualityMode": "enabling-only"
+  },
+  "hydration": {
+    "contextPackIdsRequested": [
+      "project-core",
+      "framework-learning",
+      "stage2-gate1-approved-handoff"
+    ],
+    "uniqueReadOrderEntries": 12,
+    "readEveryEntryCompletelyInExactHydratedOrder": true,
+    "readOrder": [
+      "AGENTS.md",
+      "docs/project/SCOPE.md",
+      "docs/project/ARCHITECTURE.md",
+      "docs/project/ACCEPTANCE.md",
+      "docs/project/QUALITY-POLICY.md",
+      "docs/project/FRAMEWORK-BOUNDARY.md",
+      "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      ".agents/skills/develop-game-in-stages/references/project-framework-learning.md",
+      "docs/project/GATE-1-APPROVAL-20260721.md",
+      "docs/project/STAGE-2-PLAN.md",
+      ".agent-work/layers/project/receipts/stage1-record-gate1-approval-and-open-stage2-20260721.json",
+      ".agent-work/workspace.json"
+    ],
+    "additionalRequiredReferencesRead": [
+      ".agents/skills/develop-game-in-stages/references/layer-agent-task-context.md",
+      ".agents/skills/verify-game-output-quality/references/quality-artifact-contract.md"
+    ],
+    "tokenEstimate": 58865,
+    "tokenBudget": 90000
+  },
+  "developerDecision": {
+    "effectiveDate": "2026-07-22",
+    "codexAutomatedScope": "logic-and-runtime-only",
+    "codexScreenshotCaptureAllowed": false,
+    "codexSubjectiveVisualGameFeelBalancingJudgmentAllowed": false,
+    "manualVisualReviewOwner": "developer",
+    "manualReviewArtifact": "isolated-exact-commit-milestone-snapshot",
+    "implementedByCurrentFramework": false
+  },
+  "currentQualityBoundary": {
+    "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+    "status": "ready-for-implementation",
+    "reviewRoundCount": 0,
+    "findingCount": 0,
+    "canonicalPolicyPath": "docs/project/QUALITY-POLICY.md",
+    "canonicalPolicySha256Unchanged": "1187c2189f1799452ece9ad66d5784cfb61b19567bd2ed579164a287e25d7bac",
+    "workspacePath": ".agent-work/workspace.json",
+    "workspaceSha256Unchanged": "084fa2ba1ccf3ede5fa8344492df2b56a0a2d4362a69c5cde9c95886ad237b92",
+    "qualityManifestPath": ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+    "qualityManifestSha256Unchanged": "952ed0d680c088688089dedcf92019f8937c3080da12d777237e9ab0003a5f79",
+    "logicResultsConstituteCurrentPlayerVisiblePass": false,
+    "snapshotConstitutesCurrentPlayerVisiblePass": false,
+    "gate2Approved": false
+  },
+  "currentCocosAvailability": {
+    "evidenceDate": "2026-07-22",
+    "developerReportsWindowsUnlocked": true,
+    "rootReadOnlyComputerUseObservedApps": [
+      "Cocos Dashboard"
+    ],
+    "cocosCreatorProjectWindowDiscovered": false,
+    "healthEndpoint": "http://127.0.0.1:1922/health",
+    "healthReachableAtLatestRootProbe": false,
+    "priorExactInstanceEvidenceIsHistorical": true,
+    "portraitAndFpsSettingsComplete": false,
+    "firstSceneSaveAsComplete": false,
+    "browserPreviewComplete": false,
+    "requiredNextBoundary": "Relaunch or rediscover the exact Cocos Creator project and require /health project identity to pass before any UI or authenticated REST mutation; do not report a desktop-lock blocker."
+  },
+  "snapshotPolicy": {
+    "path": "docs/project/SNAPSHOT-POLICY.md",
+    "snapshotProjectPattern": ".agent-work/cache/review-snapshots/<snapshot-id>/project",
+    "manifestPattern": ".agent-work/cache/review-snapshots/<snapshot-id>/manifest.json",
+    "ignoreEvidence": ".gitignore:11:.agent-work/cache/",
+    "sourceMustBeExactCommittedGitObject": true,
+    "workingTreeCopyAllowed": false,
+    "cacheAndSecretPreflightRequired": true,
+    "manifestRequiresCommitTreeTestsCocosVersionAndKnownLimitations": true,
+    "snapshotCreatedByThisTask": false,
+    "snapshotConstitutesQcOrGatePass": false
+  },
+  "outputs": [
+    {
+      "path": "docs/project/QC-LOGIC-ONLY-DECISION-20260722.md",
+      "bytes": 4119,
+      "sha256": "207e3d90a806dc258bc4e09166f473b6038a74387af9f1233bcd90ca76366c06"
+    },
+    {
+      "path": "docs/project/SNAPSHOT-POLICY.md",
+      "bytes": 6468,
+      "sha256": "8c27bba19453d6ab9f6c0acf4944c917264003cb17e59142e5e15621343aaf04"
+    },
+    {
+      "path": "docs/project/STAGE-2-PLAN.md",
+      "bytes": 18457,
+      "sha256": "51b57a9f0383791ecad42104e2ff64b120c28ae8ef53805343fe817551557fae"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 37596,
+      "sha256": "26052f9e69614a27c54af7f04dbf6d270fe8781d13d0130ffbe34673ac365344"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 17645,
+      "sha256": "e85401ed1c608f130a1765f6ef45780b58456e6531be71e7452944e57a5038cd"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 115300,
+      "sha256": "36692f891522a9d16d7d1ccab6016a4e28b83927c8389a7d201de23d5f58ae92"
+    }
+  ],
+  "frameworkLearning": {
+    "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "checkpointId": "stage2-logic-only-qc-snapshot-decision-20260722",
+    "entryId": "FW-CAP-006",
+    "checkpointCount": 26,
+    "entryCount": 16,
+    "actionCount": 0,
+    "pendingEntryCount": 16,
+    "newFrameworkRequests": 0,
+    "preExistingFrameworkRequestCountObserved": 1,
+    "frameworkMutationAuthorized": false
+  },
+  "verification": {
+    "frameworkLearning": "PASS; checkpoint=stage2-logic-only-qc-snapshot-decision-20260722; checkpoints=26; entries=16; actions=0; pendingEntries=16",
+    "layeredDocs": "PASS; one retention feature folder",
+    "workspaceFull": "PASS; valid=true; errors=0; 13 expected active-output repin warnings; layers=8; agents=8; tasks=64; activeTasks=3; requests=27; qualityChecks=1; frameworkRequests=1; contextPacks=71",
+    "strictUtf8LinksAndWhitespace": "PASS; all six public outputs are strict UTF-8 without BOM/replacement characters/trailing whitespace and all local Markdown links resolve",
+    "acceptanceIdCardinality": "PASS; all four task acceptance IDs occur exactly once in docs/project/ACCEPTANCE.md",
+    "snapshotIgnore": "PASS; git check-ignore resolves .agent-work/cache/review-snapshots/example/project through .gitignore line 11",
+    "scopedDiffCheck": "PASS; tracked planned outputs have no whitespace errors; untracked decision/policy docs pass the explicit whitespace check",
+    "runtimeTests": "NOT_RERUN; this enabling-only Project task changes policy/evidence documents only and does not change production or test behavior",
+    "currentCocosAvailability": "ROOT_READ_ONLY_EVIDENCE; developer reports Windows unlocked; Computer Use saw only Cocos Dashboard and no Creator project window; http://127.0.0.1:1922/health was unreachable; no UI or REST mutation performed",
+    "screenshotsCaptured": false,
+    "subjectiveVisualJudgmentPerformed": false
+  },
+  "sourceState": {
+    "headAtReceiptWrite": "40d8fad08fea48d8e1ef45f4de86f20da13863e0",
+    "headTreeAtReceiptWrite": "e396a72ccc7802ee6058f761ea433f6f6e843daf",
+    "workingTreeWasDirtyBeforeTaskWrites": true,
+    "concurrentProducerAndIntegrationChangesPreserved": true,
+    "snapshotOfCurrentDirtyTreeCreated": false
+  },
+  "boundaries": {
+    "gate1Approved": true,
+    "stage2BaseActive": true,
+    "gate2Approved": false,
+    "currentPlayerVisibleQcPassed": false,
+    "currentQcManifestEdited": false,
+    "canonicalQualityPolicyEdited": false,
+    "workspaceEdited": false,
+    "taskOrQualityModeEdited": false,
+    "schemaSkillOrToolEdited": false,
+    "frameworkRequestCreated": false,
+    "frameworkWritePerformed": false,
+    "snapshotCreated": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtReceiptWrite": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "receiptWrittenWhileTaskActive": true,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "plannedPublicOutputsOnly": true,
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage2-record-logic-only-qc-and-snapshots-20260722.json",
+    "producerIntegrationOrQcOwnedOutputChanged": false,
+    "generatedContextPacksChangedByWorker": false,
+    "rawReferenceChanged": false,
+    "frameworkWritePerformed": false,
+    "gitLifecycleChanged": false
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_AUDIT",
+    "reviewGuidePath": "docs/project/REVIEW-GUIDE.md",
+    "nextOwner": "orchestrator",
+    "nextAction": "Audit the six public hashes and this receipt, preserve the existing ready-for-implementation QC record, and rediscover/relaunch plus /health-verify the exact Cocos Creator project before any UI or REST mutation. Route a separate proposed framework request only if authorized by the orchestrator workflow, repin affected context packs and own task completion/commit. Create no review snapshot until a coherent intended bundle is committed.",
+    "nextUnopenedGate": "Gate 2",
+    "doNotInfer": "This receipt does not complete the task, pass player-visible QC, approve Gate 2, create a snapshot, approve developer visual review, create or approve a framework request, authorize framework mutation, stage files or commit files."
+  }
+}
