@@ -160,6 +160,20 @@ test('source timing contract is immutable and schedules the one-second plate pol
   assert.equal(result.error.code, 'cancelled');
 });
 
+test('Lab cancellation uses the same driver decision and stays idempotent', async () => {
+  const harness = await startHarness(0, 0x1234_5678);
+  assert.equal(harness.driver.requestCancel(), true);
+  assert.equal(harness.driver.requestCancel(), false);
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation.');
+  assert.equal(result.error.code, 'cancelled');
+  assert.equal(harness.input.bound, false);
+  assert.equal(harness.scheduler.disposed, true);
+  assert.equal(harness.presentation.unmountCount, 1);
+  assert.equal(harness.audio.stopCount, 1);
+});
+
 test('Cocos-facing ports drive a complete level through public Base callbacks', async () => {
   const harness = await startHarness(0, 0);
   const solution = mustValue(solvePreparedRuntimeLevel(harness.prepared));
@@ -442,6 +456,8 @@ test('concurrent cleanup shares one teardown and makes delayed or retired callba
   await waitFor(() => input.bound);
 
   const tap = input.tap(solution.artifact.actions[0].holeId);
+  let pendingTapSettled = false;
+  void tap.then(() => { pendingTapSettled = true; });
   await waitFor(() => trace.some((entry) => entry.startsWith('transfer:lift:')));
   const lateInput = input.handlers;
   const latePhysics = physics.listener;
@@ -463,6 +479,7 @@ test('concurrent cleanup shares one teardown and makes delayed or retired callba
   assert.equal(scheduler.disposeCount, 1);
   assert.equal(presentation.unmountCount, 0, 'teardown waits for the delayed operation');
   assert.equal(audio.stopCount, 0, 'audio teardown waits for the delayed operation');
+  assert.equal(pendingTapSettled, false, 'cleanup retains the pending Set entry');
 
   const traceAtCleanup = trace.length;
   await lateInput.onTap(solution.artifact.actions[1].holeId);
@@ -479,6 +496,7 @@ test('concurrent cleanup shares one teardown and makes delayed or retired callba
   liftGate.resolve(true);
   await tap;
   await Promise.all([cleanupA, cleanupB]);
+  assert.equal(pendingTapSettled, true, 'cleanup drains the pending Set before unmount');
   assert.equal(presentation.transferFlights.length, 0);
   assert.equal(countCue(audio.cues, 'audio.fly-back'), 0);
   assert.equal(presentation.unmountCount, 1);
@@ -551,7 +569,8 @@ async function startHarness(levelIndex: number, randomSeed: number) {
     presentation,
     audio,
   };
-  const run = new GameBaseLayer(repository, new CocosBaseRunDriver(ports)).run(input);
+  const driver = new CocosBaseRunDriver(ports);
+  const run = new GameBaseLayer(repository, driver).run(input);
   await waitFor(() => inputPort.bound);
   return {
     prepared,
@@ -562,6 +581,7 @@ async function startHarness(levelIndex: number, randomSeed: number) {
     presentation,
     audio,
     trace,
+    driver,
   };
 }
 

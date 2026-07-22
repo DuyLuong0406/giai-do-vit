@@ -9,6 +9,7 @@
 | Gate 1 | **APPROVED** | Exact developer sentence: `Phê duyệt Gate 1, bắt đầu Stage 2`. |
 | Stage 2 | **ACTIVE FOR BASE LAYER AND BOUNDED COCOS ENABLERS** | QC preflight passed and the Base producer is active; Gate 2 and later gameplay layers remain closed. |
 | Automated QC direction effective `2026-07-22` | **RECORDED / FRAMEWORK SUPPORT PENDING** | Codex runs logic/runtime checks only; Codex does not capture screenshots or judge visual fidelity, game feel or balance; developer visual/manual review uses isolated committed snapshots. |
+| Cocos tool operating rule effective `2026-07-22` | **RECORDED / PROJECT-CORE AUTHORITY** | Cocos mutations use Cocos Skills REST; objective web smoke/runtime uses the Codex in-app Browser; Computer Use is off unless explicitly re-enabled for one named action; a missing API produces one manual user action rather than scene-JSON editing or machine takeover. |
 | Existing Stage 2 machine quality check | **UNCHANGED / READY FOR IMPLEMENTATION** | `qc-stage2-base-layer-ten-levels` cannot become `passed` from logic results or snapshots under the pinned player-visible validator. |
 | Base implementation | **ACTIVE, PARTIAL** | Headless domain, exact resources/adapters and Base import/compile are verified; Base component/Lab source can continue now, while saved-scene persistence, visible QC and web build remain open. |
 | Base import/compile | **BOUNDED PASS** | Commit `ab0ec014d90ceaf2250be6411e8138977547cf96` proves import/compile closure only, not a scene, Lab, visual PASS or Gate 2. |
@@ -44,6 +45,20 @@ build or Gate 2 approval.
 | `PRJ-QC-TOOLING-BOUNDARY-001` | **PASS (unsupported-mode boundary)** | The decision explicitly preserves the pinned player-visible contract, canonical `QUALITY-POLICY.md`, workspace, task/check modes, schemas, tools and current QC manifest. `qc-stage2-base-layer-ten-levels` remains `ready-for-implementation`; logic evidence and snapshots do not constitute current-validator `passed`; Gate 2 remains open as unmet work and **CLOSED / NOT APPROVED** as a verdict. |
 | `PRJ-SNAPSHOT-MILESTONE-001` | **PASS (policy only; no snapshot created)** | [`SNAPSHOT-POLICY.md`](SNAPSHOT-POLICY.md) requires each coherent major feature/layer/large-bundle snapshot to live under ignored `.agent-work/cache/review-snapshots/<snapshot-id>/project`, derive from one exact committed Git object, exclude caches/secrets before export and include a commit/tree/test/Cocos-version/limitation manifest. It is a developer review aid and never QC PASS, Gate PASS, task completion or a release. |
 | `PRJ-FL-QC-POLICY-001` | **PASS (non-final learning checkpoint)** | Checkpoint `stage2-logic-only-qc-snapshot-decision-20260722` records one non-duplicate reusable gap as `FW-CAP-006`: the pinned workflow lacks a configurable logic-only automation/manual-review mode and exact-commit milestone snapshot support. It creates no action or framework request and grants no framework mutation authority. |
+
+## Durable Cocos tool operating policy acceptance
+
+Current authority:
+[`COCOS-TOOL-OPERATING-DECISION-20260722.md`](COCOS-TOOL-OPERATING-DECISION-20260722.md).
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-OPS-COCOS-SKILLS-001` | **PASS (policy)** | Every future/resumed task uses the project-pinned Cocos Skills REST surface for scene, node, component, asset, console and build operations after exact `/health` project identity verification. |
+| `PRJ-OPS-BROWSER-SMOKE-001` | **PASS (policy)** | The Codex in-app Browser is used only for objective web boot/input/route/runtime checks; Codex captures no screenshot QC and makes no subjective visual/game-feel/balance judgment. |
+| `PRJ-OPS-COMPUTER-USE-001` | **PASS (policy)** | Computer Use is disabled unless the developer explicitly re-enables it for one named action; the authorization expires after that action. |
+| `PRJ-OPS-MANUAL-FALLBACK-001` | **PASS (policy)** | When Cocos Skills lacks an API, the agent requests exactly one narrow manual user action and waits for confirmation instead of hand-editing scene/prefab serialization or taking over the machine. |
+| `PRJ-OPS-QC-TRUTH-001` | **PASS (truth boundary)** | This project rule changes agent operation only. It does not mutate the pinned QC machine record, turn objective checks/manual actions into QC PASS, or approve Gate 2. |
+| `PRJ-FL-COCOS-TOOL-POLICY-001` | **PASS (non-final learning checkpoint)** | Checkpoint `stage2-cocos-tool-operating-policy-20260722` reuses existing gaps `FW-CAP-005` and `FW-CAP-006`, creates no duplicate entry/request and grants no shared-framework authority. |
 
 ## Gate 1 approval and Stage 2 opening acceptance
 

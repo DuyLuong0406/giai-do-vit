@@ -161,7 +161,7 @@ export function solvePreparedRuntimeLevel(
         }
       }
     }
-    beam = [...nextByChecksum.values()]
+    beam = Array.from(nextByChecksum.values())
       .sort((first, second) =>
         second.score - first.score || compareActionPaths(first.actions, second.actions))
       .slice(0, beamWidth);

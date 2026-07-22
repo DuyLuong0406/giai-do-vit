@@ -53,7 +53,9 @@ test('covered rejection is immutable and only active strictly-higher plate block
   if (result.kind === 'rejected') {
     assert.equal(result.reason, 'covered-by-higher-layer');
     assert.deepEqual(result.blockingPlateIds, ['plate-high']);
+    assert.equal(Object.isFrozen(result.blockingPlateIds), true);
   }
+  assert.deepEqual(domain.snapshot().holes[0].blockingPlateIds, ['plate-high']);
   assert.equal(domain.checksum(), before);
 });
 

@@ -22,15 +22,15 @@
       "path": "assets/app/gameplay/config/runtime-config.ts",
       "purpose": "Byte-verified activation validation and production repository boundary.",
       "required": true,
-      "sha256": "5d50353a601848d240548c9667e8d021656f5c5f0a71b99b6028df37f8d2250c",
-      "tokenEstimate": 7347
+      "sha256": "7ce49be2139c44798c63ffa50f28f2b4736b3585c0ee82a31ef98eeba08c94d0",
+      "tokenEstimate": 9684
     },
     {
       "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
       "purpose": "Headless-testable input, presentation, lifecycle, contact, cleanup and audio orchestration.",
       "required": true,
-      "sha256": "fe170dbd8802243f4ce2bdc23ce939ed649df80e9a263246126e2fdc2844c5e4",
-      "tokenEstimate": 4879
+      "sha256": "3afa370e9a6ec0fefb065e81d0a6e896d0255846f6b9f4f6b464498ca6092e28",
+      "tokenEstimate": 5086
     },
     {
       "path": "assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts",
@@ -43,22 +43,22 @@
       "path": "assets/app/gameplay/presentation/CocosTouchEndInputPort.ts",
       "purpose": "Isolated Cocos engine wrapper using explicit nodes and Node.EventType.TOUCH_END.",
       "required": true,
-      "sha256": "bbf6bc0f8e1920a360ad7b0bc859fab8ce9066d2ef98b32da06970ff9e5f7c10",
-      "tokenEstimate": 482
+      "sha256": "f6003e53bd7b7ebba1c21aefe8627afafddb396c3c2557f23ee3a21a8b088139",
+      "tokenEstimate": 499
     },
     {
       "path": "test/base-layer/stage2/runtime-config.test.ts",
       "purpose": "Resource closure and activation negative-matrix regressions.",
       "required": true,
-      "sha256": "4bda0bf711f5173b40ecb09c62fd37ee307c32aca3b6893187e3c08f064c60fc",
-      "tokenEstimate": 3496
+      "sha256": "11bb7ad81c2ea9b91b9504b2c615bb356e38331174040318c3fb7b2ab6e362a5",
+      "tokenEstimate": 3813
     },
     {
       "path": "test/base-layer/stage2/cocos-adapters.test.ts",
       "purpose": "Cue order, drain, contact reference-count, cleanup, late-callback and TOUCH_END regressions.",
       "required": true,
-      "sha256": "eed6f90a75325db42821830489bf567c00f625539aa0cdb8b8a04757aeb865a5",
-      "tokenEstimate": 9116
+      "sha256": "10e959b114e7c6e323a525ddf157def18d609e625b63704b59cbb1ef1660c598",
+      "tokenEstimate": 9348
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
@@ -89,5 +89,5 @@
       "tokenEstimate": 1442
     }
   ],
-  "generatedAt": "2026-07-21T18:16:56.860Z"
+  "generatedAt": "2026-07-22T08:09:00.726Z"
 }

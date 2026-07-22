@@ -43,8 +43,10 @@ export class CocosTouchEndInputPort implements CocosInputPort {
 
 function adaptNode(node: Node): TouchEndNodePort {
   return Object.freeze({
-    on: (eventType, callback, target) => node.on(eventType, callback, target),
-    off: (eventType, callback, target) => node.off(eventType, callback, target),
+    on: (eventType: string, callback: () => void, target: unknown) =>
+      node.on(eventType, callback, target),
+    off: (eventType: string, callback: () => void, target: unknown) =>
+      node.off(eventType, callback, target),
   });
 }
 

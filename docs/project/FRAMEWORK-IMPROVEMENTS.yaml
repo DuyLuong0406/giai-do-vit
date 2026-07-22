@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-22T08:57:03.9474020+07:00"
+  lastUpdatedAt: "2026-07-22T14:09:04.6748394+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -694,6 +694,37 @@ checkpoints:
       checkpoint creates no action, snapshot or framework request, changes no
       quality manifest/task mode/workspace/schema/tool/policy and authorizes no
       framework mutation.
+  - id: stage2-cocos-tool-operating-policy-20260722
+    kind: task
+    stageOrGate: Stage 2 durable Cocos tool operating policy
+    taskId: stage2-record-cocos-tool-operating-policy
+    reviewedAt: "2026-07-22T11:24:36.4266111+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-005
+      - FW-CAP-006
+    rationale: >-
+      Acceptance `PRJ-OPS-COCOS-SKILLS-001` through
+      `PRJ-OPS-QC-TRUTH-001` records the durable developer rule for every future
+      and resumed task: use project-pinned Cocos Skills REST for scene, node,
+      component, asset, console and build operations after exact `/health`
+      identity; use the Codex in-app Browser only for objective web smoke/runtime
+      checks; capture no screenshot QC; keep Computer Use disabled unless the
+      developer explicitly re-enables it for one named action; and request one
+      narrow manual user action when Cocos Skills lacks an API instead of
+      hand-editing scene serialization or taking over the machine. This extends
+      the project evidence for existing Preview/API gap `FW-CAP-005` and
+      logic-only evidence-mode gap `FW-CAP-006` without creating a duplicate
+      root cause or new framework request. At the same checkpoint, the pinned
+      extension's authenticated `POST /skill/build_start` call returned
+      `Build failed to start: Message does not exist: builder - build`; the REST
+      route did not start the Web build. The bounded fallback was one explicit
+      manual Creator Build action, with no Computer Use, followed only by
+      objective artifact/runtime verification. This is additional evidence for
+      `FW-CAP-005`, not QC `PASS` or a new root cause. The rule changes agent
+      operation only: it does not alter the pinned workspace/task/check schemas,
+      quality machine state, framework snapshot or Gate 2 verdict and grants no
+      framework mutation authority.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -1797,42 +1828,60 @@ entries:
       actionIds: []
   - id: FW-CAP-005
     category: add-missing
-    title: Pinned Skills For Cocos cannot launch Browser Preview or report its current URL and readiness
+    title: Pinned Skills For Cocos cannot provide reliable Web build and Browser Preview control
     observation: >-
       The project-pinned Skills For Cocos extension version 1.3.0 authenticates
-      the active Cocos Creator project and exposes scene/build/screenshot
-      operations, but it has no project-safe operation to launch Browser
-      Preview or query the preview's current URL and readiness. Stage 2
-      player-visible QC explicitly requires the extension-reported URL and
-      forbids guessing a port, so the current package forces a qualified
-      Creator-GUI plus Chrome-current-tab fallback and cannot satisfy the
-      preferred reproducible control path by itself. The game-local request
+      the active Cocos Creator project and advertises scene/build/screenshot
+      operations. During Stage 2 on `2026-07-22`, however, its authenticated
+      `POST /skill/build_start` call returned `Build failed to start: Message
+      does not exist: builder - build`, so the REST route did not start the Web
+      build. The extension also has no project-safe operation to launch Browser
+      Preview or query the preview's current URL and readiness. Together these
+      defects leave the build-to-runtime control path incomplete. Older Project
+      plans described a qualified Creator-GUI plus Chrome-current-tab fallback,
+      but the durable developer policy now keeps Computer Use disabled unless
+      one named action is explicitly re-enabled, requests one manual user action
+      when the REST operation is absent or fails at this capability boundary,
+      and reserves the Codex in-app Browser for objective web smoke/runtime
+      checks without screenshot QC. The current package therefore cannot satisfy
+      the preferred reproducible control path by itself and does not authorize
+      desktop takeover. The game-local request
       `.agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json`
-      records the reusable gap with status `proposed`. It is evidence only: no
-      developer has approved a shared-framework change and no framework
-      mutation is authorized by this ledger checkpoint.
+      records the preview portion with status `proposed`; the later build
+      regression is recorded in the project operating decision and this entry
+      without creating a second root-cause entry or silently broadening that
+      request. This evidence grants no shared-framework approval or mutation.
     evidencePaths:
       - .agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json
       - docs/project/STAGE-2-PLAN.md
+      - docs/project/QUALITY-POLICY.md
+      - docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md
       - docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md
       - extensions/skills-for-cocos/cocos-skills~/SKILL.md
       - extensions/skills-for-cocos/source/skills/SceneSkills.ts
       - extensions/skills-for-cocos/source/skills/BuildSkills.ts
       - extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts
-    stageObserved: Stage 2 Cocos project setup and Browser Preview QC preflight
+    stageObserved: Stage 2 Cocos Web build and Browser Preview runtime preflight
     impact: high
     recurrenceRisk: high
     recommendation: >-
-      Add authenticated, project-identity-bound operations that launch Browser
-      Preview for an explicitly selected saved scene and return the current URL
-      plus readiness/error state without a guessed port. The capability must
-      isolate concurrent Creator instances, preserve the existing access-token
-      boundary and report actionable timeout, scene-save, launch and readiness
-      failures. Keep Google Chrome responsible for player-visible capture and
-      comparison. Until an explicitly approved framework request is merged and
-      released, generated games must retain their pinned snapshot and use the
-      documented qualified fallback without weakening QC evidence rules.
+      Repair the authenticated `build_start` operation against Cocos Creator
+      3.8.8's supported builder API and return an explicit job/result identity,
+      output path and actionable failure state. Add project-identity-bound
+      operations that launch Browser Preview for an explicitly selected saved
+      scene and return the current URL plus readiness/error state without a
+      guessed port. The combined capability must isolate concurrent Creator
+      instances, preserve the existing access-token boundary and report
+      actionable build, timeout, scene-save, launch and readiness failures.
+      Generated games should default to project-bound REST for Cocos operations
+      and the Codex in-app Browser for objective web smoke/runtime; an absent or
+      capability-failing operation should yield one narrow manual user action,
+      never automatic desktop takeover, hand-edited scene serialization or
+      screenshot QC. Until an explicitly approved framework request is merged
+      and released, games must retain their pinned snapshot and keep the
+      machine-QC mismatch explicit rather than weakening evidence rules.
     affectedFrameworkAreas:
+      - Skills For Cocos Web build control and error contract
       - Skills For Cocos Browser Preview control
       - Multi-instance project identity and preview discovery
       - Cocos Browser Preview QC evidence workflow
@@ -1878,6 +1927,7 @@ entries:
       or an exact-commit developer-review handoff.
     evidencePaths:
       - docs/project/QC-LOGIC-ONLY-DECISION-20260722.md
+      - docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md
       - docs/project/SNAPSHOT-POLICY.md
       - docs/project/STAGE-2-PLAN.md
       - docs/project/ACCEPTANCE.md

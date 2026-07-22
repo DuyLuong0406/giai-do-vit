@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 296,
   "dependsOn": [],
-  "generatedAt": "2026-07-21T18:03:23.399Z",
+  "generatedAt": "2026-07-22T08:09:00.483Z",
   "entries": [
     {
       "path": ".agent-work/requests/project-fix-reference-local-verification-20260717.json",

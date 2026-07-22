@@ -5,5 +5,8 @@
   "uuid": "2fd55274-7295-4729-9b09-e9a59d6a29d8",
   "files": [],
   "subMetas": {},
-  "userData": {}
+  "userData": {
+    "isBundle": true,
+    "bundleName": "base-runtime"
+  }
 }

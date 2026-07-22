@@ -21,8 +21,8 @@
       "path": "assets/app/gameplay/config/runtime-config.ts",
       "purpose": "Fail-closed runtime activation, verification-only fixture and packaged-board repository.",
       "required": true,
-      "sha256": "5d50353a601848d240548c9667e8d021656f5c5f0a71b99b6028df37f8d2250c",
-      "tokenEstimate": 7347
+      "sha256": "7ce49be2139c44798c63ffa50f28f2b4736b3585c0ee82a31ef98eeba08c94d0",
+      "tokenEstimate": 9684
     },
     {
       "path": "assets/app/gameplay/crypto/sha256.ts",
@@ -42,15 +42,15 @@
       "path": "assets/app/gameplay/domain/ScrewPuzzleDomain.ts",
       "purpose": "Transactional screw puzzle state, lifecycle settlement, live coverage and terminal guards.",
       "required": true,
-      "sha256": "30098c89cb719adbbcb4bc7ef143283c531b9bdceaf52bdb10823e629ba8a7bf",
-      "tokenEstimate": 10540
+      "sha256": "e95048d5fbb0c2fea9348182aa95bee63878ebe86ede288b4a1961b9e72631d3",
+      "tokenEstimate": 10556
     },
     {
       "path": "assets/app/gameplay/domain/ScrewPuzzleSolver.ts",
       "purpose": "Legal deterministic solver using the same public lifecycle APIs.",
       "required": true,
-      "sha256": "b1b2bfb96ebf7bea4bbed35105600e6f0ceb208e8ab56e31571f6853bf390882",
-      "tokenEstimate": 3415
+      "sha256": "05ba9720daaa01e0b7acd0e5f43aff693d28c256bfee7c156843171f00fb6fb7",
+      "tokenEstimate": 3417
     },
     {
       "path": "assets/app/gameplay/domain/ScrewPuzzleReplay.ts",
@@ -63,8 +63,8 @@
       "path": "test/base-layer/stage2/runtime-config.test.ts",
       "purpose": "Runtime activation, byte integrity, 10x3 preparation and UTF-8 hash tests.",
       "required": true,
-      "sha256": "4bda0bf711f5173b40ecb09c62fd37ee307c32aca3b6893187e3c08f064c60fc",
-      "tokenEstimate": 3496
+      "sha256": "11bb7ad81c2ea9b91b9504b2c615bb356e38331174040318c3fb7b2ab6e362a5",
+      "tokenEstimate": 3813
     },
     {
       "path": "test/base-layer/stage2/coverage-geometry.test.ts",
@@ -77,8 +77,8 @@
       "path": "test/base-layer/stage2/domain-transactions.test.ts",
       "purpose": "Transactions, live contacts, plate lifecycle, settlement and terminal guard regressions.",
       "required": true,
-      "sha256": "24ba893949bbf10fd500885bb1e0b3cffb2a42666c5985621ac27e9f51525bb4",
-      "tokenEstimate": 5489
+      "sha256": "7c855a6d5e4136328b3d8a3bcadb76f55f9437025c59c28b377029b942bfc667",
+      "tokenEstimate": 5526
     },
     {
       "path": "test/base-layer/stage2/solver-replay.test.ts",
@@ -102,5 +102,5 @@
       "tokenEstimate": 1321
     }
   ],
-  "generatedAt": "2026-07-21T18:03:23.535Z"
+  "generatedAt": "2026-07-22T08:09:00.697Z"
 }

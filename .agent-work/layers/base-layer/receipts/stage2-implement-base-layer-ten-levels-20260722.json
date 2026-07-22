@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-implement-base-layer-ten-levels-20260722",
+  "taskId": "stage2-implement-base-layer-ten-levels",
+  "layerId": "base-layer",
+  "agentId": "base-layer-agent",
+  "createdAt": "2026-07-22T12:24:55.5794388+07:00",
+  "status": "IMPLEMENTATION_AND_RUNTIME_LOGIC_SMOKE_PASS_GATE2_PENDING",
+  "headAtVerification": "92c7e0e63c1924cf3c9eedf79f1b410dc9b8e8ae",
+  "lifecycle": {
+    "taskStatus": "active",
+    "agentRuntimeStatus": "running",
+    "completionOwner": "orchestrator",
+    "workerCompletedLifecycle": false
+  },
+  "objective": "Implement the complete config-driven Cocos Base gameplay for ten levels, independently runnable without Gearbox or retention, and verify player logic in standalone web under logic-only QC.",
+  "implemented": [
+    "Exact ten-level RuntimeLevelRepository and immutable levelIndex/randomSeed input",
+    "Production GameBaseLayer and CocosBaseRunDriver lifecycle orchestration",
+    "Concrete Cocos board, HUD, box, tray, progress, tutorial, input, audio, scheduling and cleanup ports",
+    "Snapshot-preserving target-box/tray occupancy and correct reserved drain slot",
+    "Root-safe transfer reparenting with world-position preservation",
+    "Config-driven GodFinger tutorial for levels 1, 3, 4, 9 and 10",
+    "Tween timeout stop and authoritative rollback/resynchronization",
+    "Production CocosBaseLayerComponent and ten-level BaseLayerLabComponent",
+    "Exact 29-file runtime resource-integrity closure"
+  ],
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts",
+      "result": "PASS; 62/62, solver solved 30/30, maximumExpanded=93, maximumBeam=1"
+    },
+    {
+      "command": "Cocos Creator 3.8.8 bundled TypeScript compiler filtered to assets/app/gameplay/(presentation|lab)/",
+      "result": "PASS; no Base presentation/Lab TypeScript errors"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/base-layer/stage2/cocos-components.test.ts test/base-layer/stage2/cocos-adapters.test.ts test/base-layer/stage2/runtime-config.test.ts",
+      "result": "PASS; 24/24 focused config/adapter/component checks"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/base-layer/stage2/cocos-components.test.ts test/base-layer/stage2/cocos-import-contract.test.ts",
+      "result": "PASS; 7/7 corrective bundle-path, keyboard harness, metadata and exact-byte checks"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/base-layer/stage2/cocos-components.test.ts test/base-layer/stage2/runtime-config.test.ts test/base-layer/stage2/cocos-adapters.test.ts test/base-layer/stage2/domain-transactions.test.ts test/base-layer/stage2/solver-replay.test.ts",
+      "result": "PASS; 39/39 iterable-lowering static and functional resource-count, driver-cleanup, domain and solver regressions"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/base-layer/stage2/cocos-components.test.ts test/base-layer/stage2/runtime-config.test.ts test/base-layer/stage2/cocos-import-contract.test.ts",
+      "result": "PASS; 16/16 reference-bundle config and all eight unique source-layout recursive order/byte/hash parity, activation and exact resource import checks"
+    },
+    {
+      "command": "Manual browser logic smoke against the final 2026-07-22 15:02 Web Mobile build",
+      "result": "PASS; boot loading->ready->running, zero Base/console errors, physical level-1 canvas tap stayed running, autoStart cancel returned ready, and keyboard production harness completed selection/run/cancel for levels 1-10 (10/10 cancelled through the typed completion boundary)"
+    }
+  ],
+  "runtimeCorrection": {
+    "trigger": "The first served Web Mobile build loaded BaseLayerLab.scene but its main manifest contained 0/29 dynamic Base assets; UUID loadAny requests returned 404 and the bridge remained unconfigured.",
+    "sourceStatus": "runtime-logic-smoke-pass",
+    "assetBundle": {
+      "folder": "assets/app/gameplay/resources",
+      "name": "base-runtime",
+      "isBundle": true,
+      "closure": "22 SpriteFrames + 5 AudioClips + 2 JsonAssets",
+      "loader": "assetManager.loadBundle plus extensionless bundle-relative paths",
+      "integrity": "Loaded native bytes remain SHA-256 checked against runtime-activation.v2.json before configuration."
+    },
+    "keyboardSmoke": {
+      "bindings": "Digit1..Digit0 select levels 1..10; arrows select; Enter runs; Escape cancels",
+      "markers": "KEYBOARD_READY, SELECTION, RUN, CANCEL_REQUEST, STATE, COMPLETION and ERROR under the GIAI_DO_VIT_BASE_LAB prefix",
+      "autoStartCompatibility": "Escape calls the production cancellation boundary even when the run was auto-started and is not tracked by the Lab promise."
+    },
+    "layoutDigestCorrection": {
+      "trigger": "The rebuilt base-runtime closure contained all 29 assets and all 27 native PNG/MP3 hashes matched, but runtime still failed because CocosBaseLayerComponent appended one synthetic newline byte to each reserialized source layout.",
+      "status": "superseded-by-source-layout-canonical-correction",
+      "change": "The interim correction removed the trailing newline; the later genuine 14:50 build proved this was incomplete because approved source layout bytes require recursive source key order plus the original trailing LF.",
+      "diagnostic": "Initialization errors now emit one JSON console marker containing code, message and any invariant, reference, expectedDigest and actualDigest fields.",
+      "verification": "Compiler PASS; focused component/import 7/7; full Base 62/62."
+    },
+    "setIterationCorrection": {
+      "trigger": "The genuine 14:12 Web Mobile build compiled Set spread into [].concat(Set), producing one Set object and the runtime error Missing runtime resource mapping [object Set].",
+      "change": "Declared activation paths now use Array.from(declaredPathSet).sort(), avoiding downlevel Set-spread and concat semantics.",
+      "verification": "Cocos compiler PASS; static regression PASS; focused component/import 7/7; full Base 62/62."
+    },
+    "iterableClosureCorrection": {
+      "trigger": "The next genuine Web Mobile smoke reached runtime activation but reported runtime-activation-resource-count=1 because collectRequiredResourceIds and other Base paths still spread Set or Map iterators that Cocos/Babel lowers to [].concat(nonArrayIterable).",
+      "change": "Every non-array iterable array conversion in the Base production closure now uses Array.from, covering runtime resource IDs/artifacts, domain coverage and transaction maps, solver beams, pending driver work and scene destination entries. Array and ReadonlyArray spreads remain unchanged.",
+      "audit": "Type-aware audit of all 14 gameplay TypeScript files found 13 remaining array-literal spread operands; all 13 are Array or ReadonlyArray and zero are non-array iterables.",
+      "regression": "The component contract now scans the complete assets/app/gameplay TypeScript closure, rejects Map iterator and declared Set array spreads, and requires the named Array.from lowering guards.",
+      "verification": "Cocos compiler PASS with ES2022/DOM; focused functional/static suite 39/39; full Base 62/62."
+    },
+    "referenceBundleConfigOrderCorrection": {
+      "trigger": "The next genuine runtime smoke passed iterable activation but failed integrity only for config.5c69d.json: Cocos JsonAsset preserved nested data while reordering the fourteen root properties, changing JSON.stringify bytes from approved SHA-256 97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5.",
+      "change": "Only SERIALIZED_RUNTIME_PATHS.config now uses a fail-closed serializer that accepts the exact approved source or pinned Cocos 3.8.8 root order, validates the exact fourteen-key set, reconstructs approved source order and leaves the activation digest unchanged. The serialized pack and every other JSON path remain unchanged.",
+      "integrity": "A Cocos-ordered object reconstructs the exact 5460 source bytes and SHA-256 97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5; missing, extra and third-order schema drift are rejected.",
+      "verification": "Cocos compiler PASS with ES2022/DOM; focused serializer/activation/import suite 16/16; full Base 62/62."
+    },
+    "sourceLayoutCanonicalCorrection": {
+      "trigger": "The genuine 14:50 Web Mobile build passed resource and reference-bundle config integrity but failed level-01 source-layout integrity: expected d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea, actual e39906f4739e4e33dd6d07e5b651bbe95de4739655b6ec95f5e1c03e9e87c733.",
+      "diagnosis": "Across all eight unique source layouts used by ten configured levels, built Cocos JsonAsset values are identical to approved source values. Cocos reorders only the layout object and transform object roots; JSON.stringify(imported, null, 2) without LF reproduces every built actual digest.",
+      "change": "Every source-layout JsonAsset now passes through one strict recursive serializer that recognizes exactly eight approved object schemas and only the three observed source/Cocos key-order patterns, preserves every value and array order, reconstructs approved source property order, pretty-prints with two spaces and restores the exact trailing LF.",
+      "integrity": "All eight unique serialized outputs are byte-for-byte and SHA-256 identical to approved source. Missing keys, extra keys, unapproved object shapes/orders, sparse or extended arrays, non-finite numbers and non-JSON values fail closed. Levels 9 and 10 continue to reuse approved layouts 3 and 4 through catalog configuration.",
+      "verification": "Cocos compiler PASS with ES2022/DOM; focused layout/config/activation/import suite 16/16; full Base 62/62 including ten levels x three seeds."
+    },
+    "manualRebuildExpected": "Fulfilled by the final 2026-07-22 15:02 Web Mobile build and logic-only browser smoke."
+  },
+  "browserLogicSmoke": {
+    "status": "PASS",
+    "build": "final Web Mobile build at 2026-07-22 15:02 +07:00",
+    "bootTrace": [
+      "loading",
+      "ready",
+      "running"
+    ],
+    "errors": {
+      "baseLabErrorMarkers": 0,
+      "consoleErrors": 0
+    },
+    "physicalInput": "One physical canvas tap on level 1 was accepted without an error and the run remained running.",
+    "autoStartCancel": "The auto-started run emitted cancelling then returned to ready through the production cancellation boundary.",
+    "keyboardHarness": {
+      "levels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "requiredPerLevel": [
+        "SELECTION",
+        "RUN",
+        "running",
+        "CANCEL_REQUEST",
+        "COMPLETION ok=false errorCode=cancelled"
+      ],
+      "aggregate": "PASS 10/10"
+    },
+    "visualEvidence": "Not captured or evaluated; project QC mode is logic-only and explicitly excludes screenshots and visual acceptance.",
+    "gate2": "Pending explicit developer approval; this runtime PASS is not a Gate 2 self-approval or QC PASS."
+  },
+  "runtimeSceneWorkflow": {
+    "status": "browser-logic-smoke-pass",
+    "healthRequirement": "Confirmed giai-do-vit in Cocos Creator 3.8.8 before Base bundle metadata mutation.",
+    "cameraRequirement": "Create UICamera below the 2D Canvas, call camera_add with projection ortho, then set Canvas.cameraComponent to that cc.Camera component UUID.",
+    "wiring": [
+      "Create BaseRuntime, BoardRoot, HudRoot and BaseLayerLabControls below the Canvas",
+      "Attach CocosBaseLayerComponent and BaseLayerLabComponent",
+      "Wire runtime/board/HUD nodes and all ten JsonAsset references",
+      "Wire Lab.baseLayer to the concrete Base component and set runOnLoad=false",
+      "Save, reload and inspect the scene before standalone-web build"
+    ]
+  },
+  "quality": {
+    "mode": "logic-only",
+    "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+    "visualComparisonRequired": false,
+    "screenshotEvidenceRequired": false,
+    "runtimePass": "logic-only-pass",
+    "gate2Status": "not-approved"
+  },
+  "reviewGuide": "docs/base-layer/STAGE2-RUNTIME-REVIEW-GUIDE.md",
+  "knownLimitations": [
+    "Logic-only browser smoke passed; screenshots, visual fidelity and visual acceptance were intentionally not captured or evaluated under the approved QC rule.",
+    "The browser smoke used typed cancellation for all ten level runs rather than playing ten complete boards; deterministic completion remains covered by the 30-case solver/replay matrix and production driver tests.",
+    "No QC PASS, Gate 2 approval, stage commit or task completion is claimed."
+  ],
+  "handoff": {
+    "disposition": "RUNTIME_LOGIC_SMOKE_PASS_DEVELOPER_GATE2_REVIEW_REQUIRED",
+    "workerMustNotCompleteTask": true,
+    "workerMustNotCommit": true,
+    "nextActions": [
+      "Developer reviews the Base implementation, tests, receipt and factual logic-only browser evidence.",
+      "Developer explicitly approves or rejects Gate 2; the Base writer does not self-approve it.",
+      "After approval, the orchestrator repins affected context packs, closes the task and creates the requested independent project snapshot."
+    ],
+    "nextUnopenedGate": "Gate 2"
+  }
+}

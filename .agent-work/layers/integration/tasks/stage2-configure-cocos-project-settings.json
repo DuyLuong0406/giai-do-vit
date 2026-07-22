@@ -3,7 +3,7 @@
   "id": "stage2-configure-cocos-project-settings",
   "layerId": "integration",
   "kind": "delivery",
-  "status": "active",
+  "status": "completed",
   "title": "Configure the Stage 2 Cocos Creator portrait project settings",
   "acceptanceIds": [
     "INT-S2-PROJECT-IDENTITY-001",
@@ -27,5 +27,10 @@
   "quality": {
     "mode": "enabling-only"
   },
-  "needsRevalidation": false
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "settings/v2/packages/project.json",
+    "docs/integration/cocos/STAGE2-PROJECT-SETUP.md",
+    ".agent-work/layers/integration/receipts/stage2-configure-cocos-project-settings-20260722.json"
+  ]
 }

@@ -70,8 +70,8 @@
       "path": "docs/base-layer/LAB.md",
       "purpose": "Independent BaseLayerLab scenarios and evidence controls.",
       "required": true,
-      "sha256": "c6fc36bd5bee69fc661d90eb19525834aec516371ebe125ddd0d6812b597e45d",
-      "tokenEstimate": 1870
+      "sha256": "611b801d814a251f8083d356f17275aa42744f5b2683fdc0c8578549bdac8d47",
+      "tokenEstimate": 1986
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
@@ -81,5 +81,5 @@
       "tokenEstimate": 6642
     }
   ],
-  "generatedAt": "2026-07-21T18:15:50.353Z"
+  "generatedAt": "2026-07-22T08:09:00.712Z"
 }

@@ -73,6 +73,12 @@ test('unapproved authoring candidate cannot create a production repository', () 
 });
 
 test('QC-bound activation verifies every copied resource byte before production use', () => {
+  const activation = loadActivation();
+  assert.equal(activation.resources.length, 15);
+  assert.equal(
+    new Set(activation.resources.map((resource) => resource.id)).size,
+    activation.resources.length,
+  );
   const repository = mustValue(RuntimeLevelRepository.create(loadProductionBundle()));
   assert.deepEqual(repository.runtimeActivation, {
     qualityCheckId: 'qc-stage2-base-layer-ten-levels',
@@ -83,6 +89,7 @@ test('QC-bound activation verifies every copied resource byte before production 
     resourceCount: 15,
     artifactCount: 29,
   });
+  assert.equal(repository.runtimeActivation?.resourceCount, activation.resources.length);
   const prepared = mustValue(repository.prepareForProduction({ levelIndex: 0, randomSeed: 0 }));
   assert.equal(prepared.snapshot.identity.levelId, 'level-01');
 });
@@ -242,6 +249,26 @@ test('runtime package validates exact catalog/layout bytes and prepares all 10x3
   assert.equal(levelEight.board.rootOffsetX, -26);
   assert.equal(levelEight.board.holes[0].holeIndex, 0);
   assert.equal(levelEight.board.holes.at(-1)?.holeIndex, 92);
+
+  const tutorialLevels = new Set([0, 2, 3, 8, 9]);
+  for (let levelIndex = 0; levelIndex < 10; levelIndex += 1) {
+    const prepared = mustValue(repository.prepareForVerification({ levelIndex, randomSeed: 0 }));
+    const tutorial = prepared.snapshot.definition.tutorial as {
+      readonly profileId: string;
+      readonly sourceRootNames: readonly string[];
+    };
+    if (tutorialLevels.has(levelIndex)) {
+      assert.equal(tutorial.profileId, 'tutorial.source-god-finger-v1');
+      assert.deepEqual(tutorial.sourceRootNames, ['GodFinger']);
+      const root = prepared.board.tutorialRoots.find((candidate) => candidate.name === 'GodFinger');
+      assert.ok(root?.active, `level ${levelIndex + 1}`);
+      assert.equal(Number.isFinite(root.transform.x), true);
+      assert.equal(Number.isFinite(root.transform.y), true);
+    } else {
+      assert.equal(tutorial.profileId, 'tutorial.none-v1');
+      assert.deepEqual(tutorial.sourceRootNames, []);
+    }
+  }
 });
 
 test('runtime package fails closed before interaction on missing, duplicate or drifted layout data', () => {

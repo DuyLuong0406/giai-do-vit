@@ -370,7 +370,7 @@ export class ScrewPuzzleDomain {
     if (!plate || !isPlateActive(plate) || !this.#isTappableLayer(plate.layerIndex)) {
       return rejected(holeId, 'plate-not-tappable');
     }
-    const blockers = [...(this.#coverageByHole.get(holeId) ?? [])].filter(
+    const blockers = Array.from(this.#coverageByHole.get(holeId) ?? []).filter(
       (plateId) => {
         const blocker = this.#plates.get(plateId);
         return blocker !== undefined
@@ -792,7 +792,7 @@ export class ScrewPuzzleDomain {
           && plate !== undefined
           && isPlateActive(plate)
           && this.#isTappableLayer(plate.layerIndex)
-          && ![...(this.#coverageByHole.get(definition.id) ?? [])].some(
+          && !Array.from(this.#coverageByHole.get(definition.id) ?? []).some(
             (plateId) => {
               const blocker = this.#plates.get(plateId);
               return blocker !== undefined
@@ -849,9 +849,9 @@ export class ScrewPuzzleDomain {
       layerIndex: definition.layerIndex,
       paletteId: definition.paletteId,
       lifecycle: this.#holes.get(definition.id)?.lifecycle ?? 'removed',
-      blockingPlateIds: Object.freeze([
-        ...(this.#coverageByHole.get(definition.id) ?? []),
-      ]),
+      blockingPlateIds: Object.freeze(Array.from(
+        this.#coverageByHole.get(definition.id) ?? [],
+      )),
     }));
     const boxes = this.#boxes.map((box) => Object.freeze({
       index: box.index,
@@ -894,13 +894,13 @@ export class ScrewPuzzleDomain {
       matchedByColor: CONFIGURED_PALETTE_IDS.map(
         (paletteId) => this.#matchedByColor.get(paletteId) ?? 0,
       ),
-      pendingTransactionIds: [...this.#transactions.values()]
+      pendingTransactionIds: Array.from(this.#transactions.values())
         .filter((transaction) => transaction.status === 'pending')
         .map((transaction) => transaction.id),
-      pendingReplacementIds: [...this.#replacementTransactions.values()]
+      pendingReplacementIds: Array.from(this.#replacementTransactions.values())
         .filter((transaction) => transaction.status === 'pending')
         .map((transaction) => transaction.id),
-      pendingDrainIds: [...this.#drainTransactions.values()]
+      pendingDrainIds: Array.from(this.#drainTransactions.values())
         .filter((transaction) => transaction.status === 'pending')
         .map((transaction) => transaction.id),
       lifecycleFault: this.#lifecycleFault ?? null,
@@ -1066,7 +1066,7 @@ export class ScrewPuzzleDomain {
       || this.#pendingReplacementCount() > 0
       || this.#pendingDrainCount() > 0
       || this.#pendingPlateSettlementCount() > 0) return;
-    const remainingBoardScrewCount = [...this.#holes.values()].filter(
+    const remainingBoardScrewCount = Array.from(this.#holes.values()).filter(
       (hole) => hole.lifecycle !== 'removed',
     ).length;
     const trayCount = occupiedTrayCount(this.#tray);
@@ -1102,19 +1102,19 @@ export class ScrewPuzzleDomain {
   }
 
   #pendingReplacementCount(): number {
-    return [...this.#replacementTransactions.values()].filter(
+    return Array.from(this.#replacementTransactions.values()).filter(
       (transaction) => transaction.status === 'pending',
     ).length;
   }
 
   #pendingDrainCount(): number {
-    return [...this.#drainTransactions.values()].filter(
+    return Array.from(this.#drainTransactions.values()).filter(
       (transaction) => transaction.status === 'pending',
     ).length;
   }
 
   #pendingPlateSettlementCount(): number {
-    return [...this.#plates.values()].filter(
+    return Array.from(this.#plates.values()).filter(
       (plate) => plate.lifecycle === 'released' || plate.lifecycle === 'falling',
     ).length;
   }

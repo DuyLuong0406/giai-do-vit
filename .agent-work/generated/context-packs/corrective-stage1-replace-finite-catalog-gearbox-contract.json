@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 834,
   "dependsOn": [],
-  "generatedAt": "2026-07-21T18:03:23.405Z",
+  "generatedAt": "2026-07-22T08:09:00.496Z",
   "entries": [
     {
       "path": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",

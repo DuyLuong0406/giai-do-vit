@@ -248,8 +248,11 @@ export class CocosBaseRunDriver implements BaseRunDriver {
     try {
       const initial = session.snapshot();
       await this.ports.presentation.mount(session.level, initial);
+      if (active.finished) return completion;
       await this.ports.physics.synchronize(initial);
+      if (active.finished) return completion;
       await this.ports.audio.startBackground('audio.background');
+      if (active.finished) return completion;
       active.disposers.push(this.ports.input.bind({
         onTap: (holeId) => this.#runGuarded(active, () => this.#handleTap(active, holeId)),
         onCancel: () => this.#finish(active, { kind: 'cancelled' }),
@@ -267,6 +270,18 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       this.#fail(active, 'base-adapter-initialize', cause);
     }
     return completion;
+  }
+
+  /**
+   * Requests cancellation through the same typed decision boundary used by
+   * the serialized cancel control. Lab Stop/Restart never mutates the domain
+   * or fabricates an output.
+   */
+  requestCancel(): boolean {
+    const active = this.#active;
+    if (!active || active.finished) return false;
+    this.#finish(active, { kind: 'cancelled' });
+    return true;
   }
 
   cleanup(session: Readonly<BaseRunSession>): Promise<void> {
@@ -293,7 +308,8 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       }
     }
     active.disposers.length = 0;
-    await Promise.allSettled([...active.pending]);
+    await Promise.all(Array.from(active.pending).map((pending) =>
+      pending.then(() => undefined, () => undefined)));
     try {
       await this.ports.presentation.unmount();
     } catch (cause) {
@@ -310,7 +326,6 @@ export class CocosBaseRunDriver implements BaseRunDriver {
 
   async #handleTap(active: ActiveRun, holeId: string): Promise<void> {
     if (active.finished) return;
-    const snapshot = active.session.snapshot();
     const transfer = active.session.beginTap(holeId);
     if (transfer.kind === 'rejected') {
       if (transfer.reason === 'covered-by-higher-layer') {
@@ -325,6 +340,10 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       });
       return;
     }
+
+    // Capture the accepted transaction after beginTap so presentation sees the
+    // authoritative reservation and can choose the exact destination slot.
+    const snapshot = active.session.snapshot();
 
     await this.ports.audio.playCue('audio.treasure-click');
     if (active.finished) return;
@@ -502,7 +521,10 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       }
     })();
     active.pending.add(pending);
-    void pending.finally(() => active.pending.delete(pending));
+    void pending.then(
+      () => active.pending.delete(pending),
+      () => active.pending.delete(pending),
+    );
     return pending;
   }
 
@@ -585,8 +607,9 @@ function ignoredCoverage(
 function deepFreeze<T>(value: T): Readonly<T> {
   if (value !== null && typeof value === 'object') {
     Object.freeze(value);
-    for (const child of Object.values(value as Record<string, unknown>)) {
-      deepFreeze(child);
+    const record = value as Record<string, unknown>;
+    for (const key of Object.keys(record)) {
+      deepFreeze(record[key]);
     }
   }
   return value;

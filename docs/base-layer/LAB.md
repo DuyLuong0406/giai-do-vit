@@ -2,13 +2,14 @@
 
 ## Status
 
-This document still specifies a future BaseLayerLab. Stage 2 now provides the
-production-facing `GameBaseLayer`, runtime repository, domain, solver and replay
-APIs, the QC-resource-preflight activation and `CocosBaseRunDriver` port
-orchestration, and verifies them headlessly. `extensions/base-layer-lab`, a
-Cocos scene and a playable slice are not implemented, and no Lab, visual or QC
-PASS is claimed. The future Lab must call the same `GameBaseLayer.run`, exact
-runtime repository and adapter bundle used by production composition.
+Stage 2 now provides the production-facing `GameBaseLayer`, exact runtime
+repository, domain, solver/replay APIs, `CocosBaseRunDriver`, concrete Cocos
+scene ports, serialized `CocosBaseLayerComponent`, and a ten-level
+`BaseLayerLabComponent`. The Lab delegates directly to the same production
+component and accepts only `levelIndex` plus `randomSeed`; it has no duplicate
+puzzle implementation. Headless Base verification passes, while Creator scene
+wiring, standalone-web smoke and logic-only runtime QC remain open. No Gate 2
+or QC PASS is claimed by this document.
 
 ## Available production and adapter API
 
@@ -26,8 +27,8 @@ These are production domain APIs, not Lab-only shortcuts. The implemented
 `CocosBaseRunDriver` owns orchestration through injected input, presentation,
 scheduling, physics and audio ports. The scheduling port supplies the exact
 one-second plate-maintenance cadence; the domain still owns callback semantics
-and strict `localY < -900` removal, not a wall clock. The Lab must implement
-the same ports rather than bypassing them.
+and strict `localY < -900` removal, not a wall clock. The concrete runtime and
+Lab use the same ports rather than bypassing them.
 
 ## Editable request
 
@@ -65,22 +66,29 @@ External quality checkpoint IDs may be shown in a separate comparison panel
 loaded from QC-owned metadata. They must be labelled external and cannot be
 passed into the repository or `run()`.
 
-## Future controls
+## Implemented controls
 
-- **Validate**: run schema/digest/hash/count/reference checks without creating
-  a board.
-- **Run**: freeze the request and full-board snapshot, then invoke production
-  Base API.
-- **Pause/Resume**: control development presentation/scheduling only.
-- **Stop**: cancel through the production cleanup boundary.
-- **Restart same seed**: create a new run with identical input and catalog
-  digest.
-- **Restart new seed**: generate or enter a seed before creating a new request.
-- **Time scale**: development-only adapter excluded from duration evidence.
-- **Copy evidence**: detach input, identities, output/error and trace JSON.
-- **Save/replay scenario**: namespaced LabProfiles only, never production data.
+- **Run level**: clamp `levelIndex` to 0â€“9, freeze it with a uint32 seed, then
+  invoke `CocosBaseLayerComponent.runLevel()`.
+- **Previous/next level**: select one exact configured entry without fallback.
+- **Fixed seeds**: run seed `0`, `0x12345678`, or `0xdeadbeef`.
+- **Random seed**: create a production-compatible uint32 before forming input.
+- **Stop**: call the production `requestCancel()` boundary; repeated stop is
+  idempotent.
+- **Run on load**: optional serialized Lab flag; the planned runtime scene sets
+  it to `false`.
 
-## Future live state
+The development-only Web smoke surface also binds `Digit1`â€“`Digit0` to levels
+1â€“10, left/right arrows to selection, Enter to `runSelected()` and Escape to
+the production cancellation boundary. Escape cancels a Base run even when it
+was started by `CocosBaseLayerComponent.autoStart` and is not tracked by the
+Lab promise. Deterministic console markers use the
+`[GIAI_DO_VIT_BASE_LAB_*]` prefix for keyboard readiness, selection, run,
+cancellation request, state, completion and error. This surface calls only the
+production component API and exists so isolated-world browser automation can
+verify logic without page-global bridge access or screenshots.
+
+## Live state contract
 
 Show lifecycle, total random draw count (`tripleCount + holeCount`), shuffle
 swap count (`holeCount`), terminal `index=0`/`swapIndex=0` no-op,
@@ -114,19 +122,17 @@ player-visible checks.
 
 ## Evidence output
 
-Every future Lab scenario stores exact input, catalog file hash/canonical digest,
+Every Lab scenario stores exact input, catalog file hash/canonical digest,
 source-layout hash, runtime version, immutable snapshot digest, PRNG trace,
-action trace, factual output or typed error and cleanup trace. Player-visible
-work also records the actual Cocos Browser Preview URL, Google Chrome metadata,
-viewport, DPR, locale and screenshots.
-
-Reference images and actual captures stay in different evidence paths. A Lab
-trace or Editor screenshot cannot approve visual fidelity. Duration evidence
-must exclude development time scale and satisfy the qualified-player protocol.
+action trace, factual output or typed error and cleanup trace. Project QC is
+logic-only: it verifies runnable state, settlement behavior, cleanup, all ten
+config lookups and standalone-web execution. It does not capture screenshots
+or compare visual fidelity. Duration evidence must exclude development time
+scale and satisfy the qualified-player protocol.
 
 ## Independence and cleanup
 
-The future Lab composes Base domain/config/adapters and neutral primitives only. Stop,
+The Lab composes Base domain/config/adapters and neutral primitives only. Stop,
 cancel and error dispose owned listeners, schedules, tweens, transient nodes,
 bodies and audio handles idempotently while preserving a detached inspection
 record. It has no save, progression, reward, result presentation or navigation

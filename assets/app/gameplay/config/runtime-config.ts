@@ -41,6 +41,219 @@ export interface RuntimeConfigBundle {
   readonly resourceAssets?: readonly Readonly<PackagedBinaryAsset>[];
 }
 
+export const REFERENCE_BUNDLE_CONFIG_SOURCE_ROOT_KEYS = Object.freeze([
+  'paths',
+  'types',
+  'uuids',
+  'scenes',
+  'redirect',
+  'deps',
+  'packs',
+  'name',
+  'importBase',
+  'nativeBase',
+  'debug',
+  'isZip',
+  'encrypted',
+  'versions',
+] as const);
+
+const REFERENCE_BUNDLE_CONFIG_COCOS_ROOT_KEYS = Object.freeze([
+  'name',
+  'importBase',
+  'nativeBase',
+  'debug',
+  'isZip',
+  'encrypted',
+  'paths',
+  'types',
+  'uuids',
+  'scenes',
+  'redirect',
+  'deps',
+  'packs',
+  'versions',
+] as const);
+
+/**
+ * Cocos 3.8.8 preserves every nested byte-bearing value in the supplied
+ * reference bundle config but imports its root properties in a different
+ * order. Integrity verification must reconstruct only that approved source
+ * order and reject any schema or importer-order drift.
+ */
+export function serializeReferenceBundleConfigForIntegrity(value: unknown): string {
+  if (!isRecord(value)) {
+    throw new Error('Reference bundle config must be one exact root object.');
+  }
+  const actualKeys = Object.keys(value);
+  const exactKeySet = actualKeys.length === REFERENCE_BUNDLE_CONFIG_SOURCE_ROOT_KEYS.length
+    && REFERENCE_BUNDLE_CONFIG_SOURCE_ROOT_KEYS.every(
+      (key) => Object.prototype.hasOwnProperty.call(value, key),
+    );
+  if (!exactKeySet) {
+    throw new Error('Reference bundle config must contain the exact approved root key set.');
+  }
+  if (!hasExactKeyOrder(actualKeys, REFERENCE_BUNDLE_CONFIG_SOURCE_ROOT_KEYS)
+    && !hasExactKeyOrder(actualKeys, REFERENCE_BUNDLE_CONFIG_COCOS_ROOT_KEYS)) {
+    throw new Error(
+      'Reference bundle config root key order is not an approved source or pinned Cocos import order.',
+    );
+  }
+
+  const ordered: Record<string, unknown> = {};
+  for (const key of REFERENCE_BUNDLE_CONFIG_SOURCE_ROOT_KEYS) ordered[key] = value[key];
+  if (!hasExactKeyOrder(Object.keys(ordered), REFERENCE_BUNDLE_CONFIG_SOURCE_ROOT_KEYS)) {
+    throw new Error('Reference bundle config failed to reconstruct approved source root key order.');
+  }
+  const text = JSON.stringify(ordered);
+  if (typeof text !== 'string') {
+    throw new Error('Reference bundle config could not be serialized.');
+  }
+  return text;
+}
+
+interface SourceLayoutObjectSchema {
+  readonly name: string;
+  readonly sourceOrder: readonly string[];
+  readonly cocosOrders: readonly (readonly string[])[];
+}
+
+const SOURCE_LAYOUT_TRANSFORM_SOURCE_ORDER = Object.freeze([
+  'position', 'quaternion', 'rotationZDegrees', 'scale', 'raw',
+] as const);
+const SOURCE_LAYOUT_TRANSFORM_COCOS_ORDER = Object.freeze([
+  'rotationZDegrees', 'position', 'quaternion', 'scale', 'raw',
+] as const);
+const SOURCE_LAYOUT_NULL_TRANSFORM_COCOS_ORDER = Object.freeze([
+  'rotationZDegrees', 'raw', 'position', 'quaternion', 'scale',
+] as const);
+
+const SOURCE_LAYOUT_OBJECT_SCHEMAS: readonly Readonly<SourceLayoutObjectSchema>[] =
+  Object.freeze([
+    schema('root', [
+      'schemaVersion', 'provenance', 'authorityBoundary', 'source', 'layout',
+    ]),
+    schema('source', [
+      'packPath', 'packSha256', 'bundleConfigPath', 'bundleConfigSha256', 'packId',
+    ]),
+    schema('layout', [
+      'sourceDisplayLevel', 'prefabName', 'packAssetIndex', 'assetUuid',
+      'rootChildOrder', 'layerCount', 'layerNamesInRuntimeOrder', 'plateCount',
+      'holeCount', 'tripleCount', 'plateInstances', 'tutorialRoots',
+      'rootComponentTypes',
+    ], [[
+      'sourceDisplayLevel', 'prefabName', 'packAssetIndex', 'assetUuid',
+      'layerCount', 'plateCount', 'holeCount', 'tripleCount', 'rootChildOrder',
+      'layerNamesInRuntimeOrder', 'plateInstances', 'tutorialRoots',
+      'rootComponentTypes',
+    ]]),
+    schema('plate-instance', [
+      'instanceName', 'fileId', 'prefabUuid', 'parentLayerName',
+      'parentLayerOrder', 'childOrder', 'holeCapacity', 'transform',
+    ]),
+    schema('transform', SOURCE_LAYOUT_TRANSFORM_SOURCE_ORDER, [
+      SOURCE_LAYOUT_TRANSFORM_COCOS_ORDER,
+      SOURCE_LAYOUT_NULL_TRANSFORM_COCOS_ORDER,
+    ]),
+    schema('vector3', ['x', 'y', 'z']),
+    schema('quaternion', ['x', 'y', 'z', 'w']),
+    schema('tutorial-node', ['name', 'active', 'transform', 'componentTypes', 'children']),
+  ]);
+
+/**
+ * Reconstructs the exact approved pretty-printed source-layout bytes from the
+ * pinned Cocos 3.8.8 JsonAsset representation. Every nested object must match
+ * one approved source schema and either its source order or observed Cocos
+ * import order; values and array order are never normalized.
+ */
+export function serializeSourceLayoutForIntegrity(value: unknown): string {
+  const ordered = orderSourceLayoutValue(value, '');
+  const text = JSON.stringify(ordered, null, 2);
+  if (typeof text !== 'string') {
+    throw new Error('Source layout could not be serialized.');
+  }
+  return `${text}\n`;
+}
+
+function orderSourceLayoutValue(value: unknown, path: string): unknown {
+  const displayPath = path || '/';
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') {
+    return value;
+  }
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) {
+      throw new Error(`Source layout contains a non-finite number at ${displayPath}.`);
+    }
+    return value;
+  }
+  if (Array.isArray(value)) {
+    if (!hasExactSourceLayoutArrayElements(value)) {
+      throw new Error(`Source layout contains a sparse or extended array at ${displayPath}.`);
+    }
+    return value.map((entry, index) =>
+      orderSourceLayoutValue(entry, `${path}/${index}`));
+  }
+  if (!isRecord(value)) {
+    throw new Error(`Source layout contains a non-JSON value at ${displayPath}.`);
+  }
+
+  const objectSchema = SOURCE_LAYOUT_OBJECT_SCHEMAS.find((candidate) =>
+    hasExactOwnKeys(value, candidate.sourceOrder));
+  if (!objectSchema) {
+    throw new Error(`Source layout object shape is not approved at ${displayPath}.`);
+  }
+  const actualOrder = Object.keys(value);
+  const acceptedOrder = hasExactKeyOrder(actualOrder, objectSchema.sourceOrder)
+    || objectSchema.cocosOrders.some((candidate) => {
+      if (objectSchema.name !== 'transform') return hasExactKeyOrder(actualOrder, candidate);
+      if (hasExactKeyOrder(candidate, SOURCE_LAYOUT_NULL_TRANSFORM_COCOS_ORDER)) {
+        return value.raw === null && hasExactKeyOrder(actualOrder, candidate);
+      }
+      return value.raw !== null && hasExactKeyOrder(actualOrder, candidate);
+    });
+  if (!acceptedOrder) {
+    throw new Error(
+      `Source layout ${objectSchema.name} key order is not approved at ${displayPath}.`,
+    );
+  }
+
+  const ordered: Record<string, unknown> = {};
+  for (const key of objectSchema.sourceOrder) {
+    ordered[key] = orderSourceLayoutValue(value[key], `${path}/${key}`);
+  }
+  return ordered;
+}
+
+function schema(
+  name: string,
+  sourceOrder: readonly string[],
+  cocosOrders: readonly (readonly string[])[] = [],
+): Readonly<SourceLayoutObjectSchema> {
+  return Object.freeze({
+    name,
+    sourceOrder: Object.freeze(Array.from(sourceOrder)),
+    cocosOrders: Object.freeze(cocosOrders.map((order) =>
+      Object.freeze(Array.from(order)))),
+  });
+}
+
+function hasExactKeyOrder(
+  actual: readonly string[],
+  expected: readonly string[],
+): boolean {
+  return actual.length === expected.length
+    && expected.every((key, index) => actual[index] === key);
+}
+
+function hasExactSourceLayoutArrayElements(value: readonly unknown[]): boolean {
+  const keys = Reflect.ownKeys(value);
+  if (keys.length !== value.length + 1 || !keys.includes('length')) return false;
+  for (let index = 0; index < value.length; index += 1) {
+    if (!keys.includes(String(index))) return false;
+  }
+  return true;
+}
+
 export interface RuntimeCatalogActivationArtifact {
   readonly runtimePath: string;
   readonly contentSha256: string;
@@ -104,6 +317,12 @@ export interface RuntimePlateDefinition {
   readonly holeIds: readonly string[];
 }
 
+export interface RuntimeTutorialRootDefinition {
+  readonly name: string;
+  readonly active: boolean;
+  readonly transform: Readonly<Transform2>;
+}
+
 export interface RuntimeBoardDefinition {
   readonly sourceLayoutId: SourceLayoutId;
   readonly sourceLayoutDigest: string;
@@ -111,6 +330,7 @@ export interface RuntimeBoardDefinition {
   readonly layerCount: number;
   readonly plates: readonly Readonly<RuntimePlateDefinition>[];
   readonly holes: readonly Readonly<RuntimeHoleDefinition>[];
+  readonly tutorialRoots: readonly Readonly<RuntimeTutorialRootDefinition>[];
 }
 
 export interface PreparedRuntimeLevel {
@@ -127,6 +347,7 @@ interface ParsedLayout {
   readonly layerCount: number;
   readonly rootOffsetX: number;
   readonly plates: readonly Readonly<ParsedPlate>[];
+  readonly tutorialRoots: readonly Readonly<RuntimeTutorialRootDefinition>[];
 }
 
 interface ParsedPlate {
@@ -441,7 +662,8 @@ function validateRuntimeActivation(
     ));
   }
   if (packagedResources.value.size !== declaredArtifacts.size
-    || [...packagedResources.value.keys()].some((path) => !declaredArtifacts.has(path))) {
+    || Array.from(packagedResources.value.keys())
+      .some((path) => !declaredArtifacts.has(path))) {
     return failure(invalidConfig(
       'runtime-activation-artifact-closure',
       'Packaged Base resource bytes must exactly match the activation artifact closure.',
@@ -547,7 +769,7 @@ function requiredBaseResourceIds(
       ids.add(id as string);
     }
   }
-  return success(Object.freeze([...ids].sort()));
+  return success(Object.freeze(Array.from(ids).sort()));
 }
 
 function buildRuntimeBoard(
@@ -635,6 +857,7 @@ function buildRuntimeBoard(
     layerCount: layout.layerCount,
     plates: Object.freeze(plates),
     holes: Object.freeze(holes),
+    tutorialRoots: layout.tutorialRoots,
   }));
 }
 
@@ -655,6 +878,7 @@ function parseLayout(
   if (typeof layout.prefabName !== 'string'
     || !Array.isArray(layout.layerNamesInRuntimeOrder)
     || !Array.isArray(layout.plateInstances)
+    || !Array.isArray(layout.tutorialRoots)
     || layout.layerCount !== expected.layers
     || layout.plateCount !== expected.plates
     || layout.holeCount !== expected.holes
@@ -667,6 +891,41 @@ function parseLayout(
   }
   const sourceLayoutId = layout.prefabName as SourceLayoutId;
   const rootOffsetX = sourceLayoutId === 'Customs8' ? -26 : 0;
+  const tutorialRoots: RuntimeTutorialRootDefinition[] = [];
+  for (const candidate of layout.tutorialRoots) {
+    if (!isRecord(candidate)
+      || typeof candidate.name !== 'string'
+      || typeof candidate.active !== 'boolean'
+      || !isRecord(candidate.transform)
+      || !isRecord(candidate.transform.position)
+      || !isRecord(candidate.transform.scale)) {
+      return failure(runtimeError(
+        'source-tutorial-shape',
+        'Every source tutorial root must contain identity, active state and transform.',
+      ));
+    }
+    const position = candidate.transform.position;
+    const scale = candidate.transform.scale;
+    const rotationDegrees = candidate.transform.rotationZDegrees;
+    if (![position.x, position.y, scale.x, scale.y, rotationDegrees].every(isFiniteNumber)
+      || scale.x === 0 || scale.y === 0) {
+      return failure(runtimeError(
+        'source-tutorial-transform',
+        `Tutorial root ${candidate.name} has an invalid transform.`,
+      ));
+    }
+    tutorialRoots.push(Object.freeze({
+      name: candidate.name,
+      active: candidate.active,
+      transform: Object.freeze({
+        x: position.x as number,
+        y: position.y as number,
+        rotationDegrees: rotationDegrees as number,
+        scaleX: scale.x as number,
+        scaleY: scale.y as number,
+      }),
+    }));
+  }
   const parsedPlates: ParsedPlate[] = [];
   const occupiedOrders = new Set<string>();
   for (const candidate of layout.plateInstances) {
@@ -739,6 +998,7 @@ function parseLayout(
     layerCount: expected.layers,
     rootOffsetX,
     plates: Object.freeze(parsedPlates),
+    tutorialRoots: Object.freeze(tutorialRoots),
   }));
 }
 

@@ -33,15 +33,15 @@
       "path": "docs/project/ACCEPTANCE.md",
       "purpose": "Cross-layer acceptance index.",
       "required": true,
-      "sha256": "26052f9e69614a27c54af7f04dbf6d270fe8781d13d0130ffbe34673ac365344",
-      "tokenEstimate": 9399
+      "sha256": "6b922a19364d39e53c4dcf1eba2ebcdd879a557645e6d4d0109ee13573a9e041",
+      "tokenEstimate": 9897
     },
     {
       "path": "docs/project/QUALITY-POLICY.md",
       "purpose": "Project-wide resource, browser evidence and QC rules.",
       "required": true,
-      "sha256": "1187c2189f1799452ece9ad66d5784cfb61b19567bd2ed579164a287e25d7bac",
-      "tokenEstimate": 448
+      "sha256": "96315bd9e4e21b2b528023e93b9406260342f8d84442108dfd75a5dba0bbc758",
+      "tokenEstimate": 1018
     },
     {
       "path": "docs/project/FRAMEWORK-BOUNDARY.md",
@@ -51,5 +51,5 @@
       "tokenEstimate": 470
     }
   ],
-  "generatedAt": "2026-07-22T02:11:15.279Z"
+  "generatedAt": "2026-07-22T08:09:00.510Z"
 }
