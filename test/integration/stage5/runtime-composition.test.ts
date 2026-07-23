@@ -82,6 +82,35 @@ test('INT-S5-004 fails explicitly when the required composition is missing', () 
   assert.equal(runtime.configurationError?.code, 'runtime-not-configured');
 });
 
+test('INT-S5-005 contains Base and persistence failures as typed Gearbox outcomes', async () => {
+  const catalog = mustCatalog();
+  const unavailable = createGameRuntime({
+    catalog,
+    basePort: { runLevel: async () => ({ ok: false, error: { code: 'runtime-error', invariant: 'unavailable', message: 'Base unavailable.' } }) },
+  });
+  const unavailableProjection = mustOk(unavailable.gearbox!.openSelector(0));
+  const unavailableRun = await unavailable.gearbox!.challenge(unavailableProjection, { requestedAtMs: 4, source: 'failure' });
+  assert.equal(unavailableRun.ok, false);
+
+  const failingStorage = {
+    async getItem() { return null; },
+    async setItem() { throw new Error('storage offline'); },
+    async removeItem() { return undefined; },
+  };
+  const persistence = createGameRuntime({
+    catalog,
+    basePort: { runLevel: (levelIndex, randomSeed) => fakeBasePass(catalog, levelIndex, randomSeed) },
+    storage: failingStorage,
+  });
+  const persistenceProjection = mustOk(persistence.gearbox!.openSelector(0));
+  const persistenceRun = await persistence.gearbox!.challenge(persistenceProjection, { requestedAtMs: 5, source: 'failure' });
+  assert.equal(persistenceRun.ok, false);
+  if (!persistenceRun.ok) {
+    assert.equal(persistenceRun.error.code, 'phase-failed');
+    assert.equal(persistenceRun.error.error.code, 'progression-save-failed');
+  }
+});
+
 function mustCatalog(): LevelCatalogCapability {
   const result = createCanonicalCatalogCapability(JSON.parse(readFileSync(CATALOG_PATH, 'utf8')));
   if (!result.ok) throw new Error(result.error.message);

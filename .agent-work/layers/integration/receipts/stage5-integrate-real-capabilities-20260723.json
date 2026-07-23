@@ -14,7 +14,7 @@
   },
   "verification": {
     "command": "node tools/run-typescript.mjs --test test/integration/stage5/*.test.ts",
-    "result": "4/4 passed",
+    "result": "5/5 passed",
     "mode": "logic-only",
     "visualClaim": false
   },

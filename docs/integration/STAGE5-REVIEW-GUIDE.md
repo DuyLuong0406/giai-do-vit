@@ -30,7 +30,7 @@ node tools/run-typescript.mjs --test test/integration/stage5/*.test.ts
 node tools/agent-workspace.mjs validate --project . --full --json
 ```
 
-Expected: 4/4 Stage 5 integration tests pass and workspace validation reports
+Expected: 5/5 Stage 5 integration tests pass and workspace validation reports
 `valid: true`. This is a logic-only QC slice; it does not claim screenshot or
 visual acceptance.
 
