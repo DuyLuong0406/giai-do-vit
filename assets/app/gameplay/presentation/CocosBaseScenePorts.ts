@@ -79,6 +79,13 @@ export interface CocosBaseScenePortBundle {
   readonly dispose: () => void;
 }
 
+export type BaseResultOutcome = 'passed' | 'failed';
+
+export interface CocosBaseScenePortOptions {
+  /** Invoked only after the player taps the terminal result action. */
+  readonly onResultDismissed?: (outcome: BaseResultOutcome) => void;
+}
+
 // Geometry is copied from the supplied GameScrewView projection: each target
 // box uses the source 84x240 art at a 2x horizontal projection, with 168-unit
 // centres and the first row centred around screen y=260 on a 720x1280 canvas.
@@ -108,10 +115,16 @@ export function createCocosBaseScenePorts(
   roots: Readonly<CocosBaseSceneRoots>,
   art: Readonly<CocosBaseSceneArt>,
   audio: Readonly<CocosBaseSceneAudio>,
+  options: Readonly<CocosBaseScenePortOptions> = {},
 ): Readonly<CocosBaseScenePortBundle> {
   const input = new SceneInputPort();
   const physics = new ScenePhysicsPort();
-  const presentation = new ScenePresentationPort(roots, art, input);
+  const presentation = new ScenePresentationPort(
+    roots,
+    art,
+    input,
+    options.onResultDismissed,
+  );
   const scheduling = new SceneSchedulingPort(owner);
   const audioPort = new SceneAudioPort(roots.runtimeRoot, audio);
   let disposed = false;
@@ -390,6 +403,7 @@ class ScenePresentationPort implements CocosPresentationPort {
     private readonly roots: Readonly<CocosBaseSceneRoots>,
     private readonly art: Readonly<CocosBaseSceneArt>,
     private readonly input: SceneInputPort,
+    private readonly onResultDismissed: ((outcome: BaseResultOutcome) => void) | undefined,
   ) {}
 
   async mount(
@@ -669,7 +683,7 @@ class ScenePresentationPort implements CocosPresentationPort {
     return settled;
   }
 
-  showResult(outcome: 'passed' | 'failed'): void {
+  showResult(outcome: BaseResultOutcome): void {
     this.#disposeResult();
     const root = new Node('BaseResultOverlay');
     root.setParent(this.roots.runtimeRoot);
@@ -725,7 +739,10 @@ class ScenePresentationPort implements CocosPresentationPort {
     buttonOutline.color = new Color(41, 110, 44, 255);
     this.#track(button);
     this.#track(buttonLabel.node);
-    button.on(Node.EventType.TOUCH_END, () => this.#disposeResult(), this);
+    button.on(Node.EventType.TOUCH_END, () => {
+      this.#disposeResult();
+      this.onResultDismissed?.(outcome);
+    }, this);
   }
 
   async unmount(): Promise<void> {
@@ -811,7 +828,10 @@ class ScenePresentationPort implements CocosPresentationPort {
     this.#track(title.node);
 
     const close = spriteNode('Close', this.art.close, this.roots.hudRoot, 70, 70);
-    close.setPosition(-312, 520);
+    // Source hierarchy: close is under `di_4` (y=415) at local y=163.205.
+    // Keep the absolute portrait projection at the source y=578.205 so the
+    // 70px close sprite lands at the reference top-left position.
+    close.setPosition(-311.933, 578.205);
     this.input.registerCancel(close);
     this.#track(close);
 

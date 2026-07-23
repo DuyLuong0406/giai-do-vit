@@ -45,6 +45,7 @@ import {
   type CocosBaseSceneArt,
   type CocosBaseSceneAudio,
   type CocosBaseScenePortBundle,
+  type BaseResultOutcome,
 } from './CocosBaseScenePorts.ts';
 
 const { ccclass, property } = _decorator;
@@ -63,6 +64,10 @@ export interface CocosBaseLayerStateSnapshot {
 
 export type CocosBaseLayerStateListener = (
   snapshot: Readonly<CocosBaseLayerStateSnapshot>,
+) => void;
+
+export type CocosBaseResultDismissedListener = (
+  outcome: BaseResultOutcome,
 ) => void;
 
 export interface CocosBaseLayerLabBridge {
@@ -240,12 +245,13 @@ export class CocosBaseLayerComponent extends Component {
   #scenePorts: Readonly<CocosBaseScenePortBundle> | null = null;
   #bridge: Readonly<CocosBaseLayerLabBridge> | null = null;
   readonly #listeners = new Set<CocosBaseLayerStateListener>();
+  readonly #resultDismissedListeners = new Set<CocosBaseResultDismissedListener>();
 
   protected override onLoad(): void {
     game.frameRate = 60;
-    // Match the supplied Cocos reference policy (Canvas fitWidth=true). The
-    // authored 720x1280 projection remains stable while the design height
-    // expands naturally on a narrow browser without a grey side band.
+    // Match the packed source Canvas contract (fitWidth=true,
+    // fitHeight=false): preserve the authored width and allow the design
+    // height to expand naturally on portrait browser viewports.
     view.setDesignResolutionSize(720, 1280, ResolutionPolicy.FIXED_WIDTH);
     applyPortraitCameraBackground(this);
     this.#bridge = Object.freeze({
@@ -372,6 +378,22 @@ export class CocosBaseLayerComponent extends Component {
     };
   }
 
+  /**
+   * Observe the player dismissing the terminal result overlay.  The callback
+   * is presentation-only: the factual Base completion has already returned,
+   * and the listener may safely reveal Gearbox/Post UI after the tap.
+   */
+  subscribeResultDismissed(listener: CocosBaseResultDismissedListener): () => void {
+    if (this.#state === 'destroyed') return () => undefined;
+    this.#resultDismissedListeners.add(listener);
+    let disposed = false;
+    return () => {
+      if (disposed) return;
+      disposed = true;
+      this.#resultDismissedListeners.delete(listener);
+    };
+  }
+
   snapshot(): Readonly<CocosBaseLayerStateSnapshot> {
     return Object.freeze({
       state: this.#state,
@@ -397,6 +419,7 @@ export class CocosBaseLayerComponent extends Component {
     this.#lastCompletion = null;
     this.#setState('destroyed');
     this.#listeners.clear();
+    this.#resultDismissedListeners.clear();
   }
 
   async #initializeConfiguredRuntime(): Promise<Readonly<BaseRunError> | null> {
@@ -424,7 +447,9 @@ export class CocosBaseLayerComponent extends Component {
         runtimeRoot: this.runtimeRoot,
         boardRoot: this.boardRoot,
         hudRoot: this.hudRoot,
-      }, loaded.art, loaded.audio);
+      }, loaded.art, loaded.audio, {
+        onResultDismissed: (outcome) => this.#emitResultDismissed(outcome),
+      });
       const configured = this.configureFromBundle(loaded.bundle, this.#scenePorts.ports);
       if (!configured.ok) {
         this.#scenePorts.dispose();
@@ -494,12 +519,22 @@ export class CocosBaseLayerComponent extends Component {
       }
     }
   }
+
+  #emitResultDismissed(outcome: BaseResultOutcome): void {
+    for (const listener of this.#resultDismissedListeners) {
+      try {
+        listener(outcome);
+      } catch {
+        // A presentation observer cannot affect Base cleanup or completion.
+      }
+    }
+  }
 }
 
 function applyPortraitCameraBackground(owner: Component): void {
   // The supplied background art is a 6x6 sky-blue swatch stretched over the
   // authored canvas. FIXED_WIDTH may expose additional design height on a
-  // narrow browser; use the same source sky colour so the default grey never
+  // narrow browser; use the same source sky colour so default grey never
   // leaks into the player-visible frame.
   const cameras = owner.node.scene?.getComponentsInChildren(Camera) ?? [];
   for (const camera of cameras) {
