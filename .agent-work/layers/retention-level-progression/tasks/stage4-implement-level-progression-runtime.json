@@ -3,7 +3,7 @@
   "id": "stage4-implement-level-progression-runtime",
   "layerId": "retention-level-progression",
   "kind": "delivery",
-  "status": "active",
+  "status": "completed",
   "title": "Implement production level progression retention feature",
   "acceptanceIds": [
     "RET-S4-LP-001",
@@ -40,5 +40,10 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/retention/level-progression/STAGE4-REVIEW-GUIDE.md",
+    ".agent-work/layers/retention-level-progression/receipts/stage4-implement-level-progression-runtime-20260723.json",
+    "test/retention/level-progression/stage4/level-progression-feature.test.ts"
+  ]
 }

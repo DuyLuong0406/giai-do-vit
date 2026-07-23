@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "retention-level-progression",
   "agentId": "retention-level-progression-agent",
-  "runtimeStatus": "running",
-  "activeTaskId": "stage4-implement-level-progression-runtime",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
   "lastHydratedTaskId": "stage4-implement-level-progression-runtime",
   "lastHydratedAt": "2026-07-23T06:01:39.861Z"
 }

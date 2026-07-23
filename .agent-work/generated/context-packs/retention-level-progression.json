@@ -15,8 +15,8 @@
       "path": "docs/retention/level-progression/GD.md",
       "purpose": "Player purpose, rules, lifecycle and exclusions.",
       "required": true,
-      "sha256": "73bdc88c16505ca6f19eb07a57af5584fe6454989ca82d17b8a0a55fe53cbb84",
-      "tokenEstimate": 1002
+      "sha256": "5c19ced6a06914d205fcd37553ae8f941def9e42b4395a756118bd0e20827b56",
+      "tokenEstimate": 718
     },
     {
       "path": "docs/retention/level-progression/BALANCING.md",
@@ -29,15 +29,15 @@
       "path": "docs/retention/level-progression/DATA.md",
       "purpose": "Explicit private session fixture, state projection and deferred durability policy.",
       "required": true,
-      "sha256": "d543f4ba645589083b2edad33e5b7b37aed2e50630ce4d127f9eb32119d24850",
-      "tokenEstimate": 806
+      "sha256": "006ac292a00224e68130058946fea93c23fe5c0fcf20c5ba44495acc5c965f50",
+      "tokenEstimate": 961
     },
     {
       "path": "docs/retention/level-progression/CONTRACT.md",
       "purpose": "Neutral query and command interpretation plus serialized session transitions and exclusions.",
       "required": true,
-      "sha256": "2504faa4674bd087d6cfaa0e011f447060e3cb80ce068e30ec069a7c358ad50b",
-      "tokenEstimate": 1190
+      "sha256": "453ac8ceba6ef24b2ae0485d2af6e8761465a39ed2a0247b036a7fd455df9a9f",
+      "tokenEstimate": 1295
     },
     {
       "path": "docs/retention/level-progression/MOCKS.md",
@@ -50,8 +50,8 @@
       "path": "docs/retention/level-progression/ACCEPTANCE.md",
       "purpose": "RET-SESSION-001 through RET-SESSION-008 evidence and Review Guide.",
       "required": true,
-      "sha256": "6a5a0dbcae2039d23503e69082a0e2c4b45e8948e6e5003445bab9c509387a50",
-      "tokenEstimate": 1509
+      "sha256": "6c4cf2d7c2cb93e1502ed6c955cf77f89724fdaad4f54cc3f6c74810e7de1d6b",
+      "tokenEstimate": 880
     },
     {
       "path": "docs/retention/level-progression/UI-UX.md",
@@ -68,5 +68,5 @@
       "tokenEstimate": 612
     }
   ],
-  "generatedAt": "2026-07-23T05:27:34.408Z"
+  "generatedAt": "2026-07-23T06:13:39.728Z"
 }

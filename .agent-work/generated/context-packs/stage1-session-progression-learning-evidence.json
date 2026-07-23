@@ -10,7 +10,7 @@
     "framework-learning",
     "stage1-selector-session-progression-handoff"
   ],
-  "generatedAt": "2026-07-23T06:07:34.331Z",
+  "generatedAt": "2026-07-23T06:13:39.818Z",
   "entries": [
     {
       "path": ".agent-work/requests/stage1-session-progression-framework-learning-20260721.json",
@@ -30,8 +30,8 @@
       "path": "docs/retention/level-progression/ACCEPTANCE.md",
       "purpose": "Retention acceptance matrix and Review Guide.",
       "required": true,
-      "sha256": "6a5a0dbcae2039d23503e69082a0e2c4b45e8948e6e5003445bab9c509387a50",
-      "tokenEstimate": 1509
+      "sha256": "6c4cf2d7c2cb93e1502ed6c955cf77f89724fdaad4f54cc3f6c74810e7de1d6b",
+      "tokenEstimate": 880
     },
     {
       "path": "test/retention/level-progression/stage1/session-progression-contract.test.ts",
