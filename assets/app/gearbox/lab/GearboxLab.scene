@@ -697,13 +697,34 @@
       "__expectedType__": "cc.JsonAsset"
     },
     "autoStart": false,
-    "resultPanelArt": null,
-    "winBannerArt": null,
-    "loseBannerArt": null,
-    "resultButtonArt": null,
-    "rewardIconArt": null,
-    "winConfettiArt": null,
-    "winConfettiWideArt": null,
+    "resultPanelArt": {
+      "__uuid__": "4224ea20-c20b-42c2-b11c-c3a4a8555c55@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "winBannerArt": {
+      "__uuid__": "d3c0148c-37f2-4d8a-960d-8549ad9e7189@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "loseBannerArt": {
+      "__uuid__": "30727428-7909-455f-81b5-c4b89e0cf0ee@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "resultButtonArt": {
+      "__uuid__": "5ba1ea8c-b025-43c7-9201-c8080d17333e@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "rewardIconArt": {
+      "__uuid__": "b9aa4293-19ab-42dc-8aa5-792846c1dbd4@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "winConfettiArt": {
+      "__uuid__": "a7025289-ff34-4470-9165-b65b9c6dec2e@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "winConfettiWideArt": {
+      "__uuid__": "34583030-6655-43ea-8099-3f61f48f08c2@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
     "autoStartLevelIndex": 0,
     "autoStartRandomSeed": 0,
     "_id": "6cLCgqMtNOQovYA8S9mCpJ"
