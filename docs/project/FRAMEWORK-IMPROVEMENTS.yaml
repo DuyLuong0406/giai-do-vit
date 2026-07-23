@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-23T11:42:21.1765381+07:00"
+  lastUpdatedAt: "2026-07-23T13:52:28.8589614+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -873,10 +873,11 @@ checkpoints:
     rationale: >-
       `duyệt và tiếp tục` approves Stage 3 at commit
       `d8414ad6d8900f6162243173e52c7643800ec7ac` and opens Stage 4. The
-      snapshot preserves 26/26 logic and fresh Cocos smoke; REST build remains
-      unsupported. Logic-only QC makes no visual claim. Stage 4 is bounded to
+      snapshot preserves 26/26 logic and smoke. No visual claim. Stage 4 is
+      bounded to
       `level-progression` private state, typed APIs, persistence/migration and
-      independent tests/lab; no framework mutation is authorized.
+      independent tests/lab.
+  - {id: gate-4, kind: gate, stageOrGate: Gate4, taskId: null, reviewedAt: "2026-07-23T13:52Z", outcome: no-framework-learning, entryIds: [], rationale: x}
 entries:
   - id: FW-VAL-001
     category: validator

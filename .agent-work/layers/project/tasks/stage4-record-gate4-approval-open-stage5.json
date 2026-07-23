@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "stage4-record-gate4-approval-open-stage5",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record Gate 4 approval and open Stage 5 integration",
+  "acceptanceIds": [
+    "GATE4-APPROVAL-001",
+    "STAGE5-OPEN-001",
+    "PROJECT-LEARNING-002"
+  ],
+  "plannedWritePaths": [
+    "docs/project/GATE-4-APPROVAL-20260723.md",
+    "docs/project/STAGE-5-OPENING-20260723.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "retention-level-progression",
+    "integration"
+  ],
+  "tokenBudget": 80000,
+  "dependencies": {
+    "taskIds": [
+      "stage4-implement-level-progression-runtime"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/GATE-4-APPROVAL-20260723.md",
+    "docs/project/STAGE-5-OPENING-20260723.md",
+    ".agent-work/layers/project/receipts/stage4-record-gate4-approval-open-stage5-20260723.json",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ]
+}
