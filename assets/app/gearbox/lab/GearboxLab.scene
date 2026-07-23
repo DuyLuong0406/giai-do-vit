@@ -1397,7 +1397,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 270.48,
+      "width": 330,
       "height": 50.4
     },
     "_anchorPoint": {
@@ -1947,7 +1947,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 162.34,
+      "width": 240,
       "height": 50.4
     },
     "_anchorPoint": {
@@ -2644,7 +2644,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 603.72,
+      "width": 650,
       "height": 50.4
     },
     "_anchorPoint": {
@@ -2834,7 +2834,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 140.82,
+      "width": 180,
       "height": 50.4
     },
     "_anchorPoint": {

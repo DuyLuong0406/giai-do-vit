@@ -154,12 +154,15 @@ export class CocosGearboxLabComponent extends Component {
   #lastError: unknown | null = null;
   #bridge: Readonly<CocosGearboxLabBridge> | null = null;
   #controlsBound = false;
+  // Base resolves its factual run as soon as the terminal overlay is shown.
+  // Keep the overlay-owned Base layer visible until the player dismisses it.
+  #resultDismissalPending = false;
+  #resultDismissUnsubscribe: (() => void) | null = null;
 
   protected override onLoad(): void {
-    // The selector owns the portrait presentation policy. FIXED_WIDTH keeps
-    // the approved 720px composition filled on portrait browser viewports;
-    // the page background supplies only the intentional top/bottom bands
-    // when the viewport is taller than the 720:1280 design ratio.
+    // The packed reference Canvas uses fitWidth=true/fitHeight=false.
+    // FIXED_WIDTH therefore preserves its portrait composition while the
+    // cyan page background fills any intentional top/bottom bands.
     view.setDesignResolutionSize(720, 1280, ResolutionPolicy.FIXED_WIDTH);
     applyPortraitPageBackground();
     this.#applyStaticText();
@@ -256,7 +259,15 @@ export class CocosGearboxLabComponent extends Component {
     try {
       return await controller.value.challenge();
     } finally {
-      this.#renderFromController();
+      // Gearbox's pure controller returns to its selector view immediately
+      // after Base reports a terminal outcome.  The player-facing Base result
+      // overlay is still active, so do not hide it until its Continue/Back
+      // action invokes the explicit result-dismiss hook.
+      if (this.#resultDismissalPending) {
+        this.#setVisibleLayer('base');
+      } else {
+        this.#renderFromController();
+      }
     }
   }
 
@@ -269,6 +280,9 @@ export class CocosGearboxLabComponent extends Component {
   }
 
   protected override onDestroy(): void {
+    this.#resultDismissUnsubscribe?.();
+    this.#resultDismissUnsubscribe = null;
+    this.#resultDismissalPending = false;
     this.#unbindControls();
     this.#controller?.cancel();
     const host = gearboxLabHost();
@@ -391,12 +405,48 @@ export class CocosGearboxLabComponent extends Component {
     return Object.freeze({
       runLevel: async (levelIndex: number, randomSeed: number) => {
         this.#setVisibleLayer('base');
-        try {
-          return await base.runLevel(levelIndex, randomSeed);
-        } finally {
+        this.#resultDismissUnsubscribe?.();
+        this.#resultDismissUnsubscribe = null;
+        this.#resultDismissalPending = false;
+        let dismissed = false;
+        let unsubscribe = () => undefined;
+        const onResultDismissed = () => {
+          if (dismissed) return;
+          dismissed = true;
+          this.#resultDismissalPending = false;
+          unsubscribe();
+          this.#resultDismissUnsubscribe = null;
           if (this.#componentStatus !== 'destroyed') {
             this.#setVisibleLayer('selector');
           }
+        };
+        unsubscribe = base.subscribeResultDismissed(onResultDismissed);
+        this.#resultDismissUnsubscribe = unsubscribe;
+        try {
+          const completion = await base.runLevel(levelIndex, randomSeed);
+          const hasResultOverlay = completion.ok
+            && (completion.value.outcome.kind === 'passed'
+              || completion.value.outcome.kind === 'failed');
+          if (hasResultOverlay) {
+            // Keep the listener alive; Base invokes it only after the terminal
+            // Continue/Back button removes the overlay.
+            this.#resultDismissalPending = true;
+          } else {
+            unsubscribe();
+            this.#resultDismissUnsubscribe = null;
+            if (this.#componentStatus !== 'destroyed') {
+              this.#setVisibleLayer('selector');
+            }
+          }
+          return completion;
+        } catch (cause) {
+          unsubscribe();
+          this.#resultDismissUnsubscribe = null;
+          this.#resultDismissalPending = false;
+          if (this.#componentStatus !== 'destroyed') {
+            this.#setVisibleLayer('selector');
+          }
+          throw cause;
         }
       },
       cancel: () => base.requestCancel(),
@@ -445,16 +495,31 @@ export class CocosGearboxLabComponent extends Component {
     // Keep player-facing Vietnamese in the typed source rather than relying
     // on the editor's legacy scene-string encoding (which can round-trip
     // non-ASCII glyphs as replacement characters).
-    if (this.titleLabel) this.titleLabel.string = 'Tháo ốc';
-    if (this.instructionLabel) {
-      this.instructionLabel.string =
+    const labelAt = (path: readonly string[]): Label | null => {
+      let node: Node | null = this.selectorRoot;
+      for (const segment of path) {
+        node = node?.children.find((child) => child.name === segment) ?? null;
+      }
+      return node?.getComponent(Label) ?? null;
+    };
+    const title = this.titleLabel ?? labelAt(['Title']);
+    const instruction = this.instructionLabel ?? labelAt(['Instruction']);
+    const firstClearHeading = this.firstClearHeadingLabel
+      ?? labelAt(['FirstClearPanel', 'FirstClearHeading']);
+    const rewardMultiplier = this.rewardMultiplierLabel
+      ?? labelAt(['RewardTile', 'RewardMultiplier']);
+    const challenge = this.challengeLabel
+      ?? labelAt(['ChallengeButton', 'ChallengeLabel']);
+    if (title) title.string = 'Tháo ốc';
+    if (instruction) {
+      instruction.string =
         'Nhấp vào mũi tên trái và phải để chọn cấp độ';
     }
-    if (this.firstClearHeadingLabel) {
-      this.firstClearHeadingLabel.string = 'Tiền thưởng lần đầu';
+    if (firstClearHeading) {
+      firstClearHeading.string = 'Tiền thưởng lần đầu';
     }
-    if (this.rewardMultiplierLabel) this.rewardMultiplierLabel.string = 'X2';
-    if (this.challengeLabel) this.challengeLabel.string = 'Thử thách';
+    if (rewardMultiplier) rewardMultiplier.string = 'X2';
+    if (challenge) challenge.string = 'Thử thách';
   }
 
   #renderSelector(
