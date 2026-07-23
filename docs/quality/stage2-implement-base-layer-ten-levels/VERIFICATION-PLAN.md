@@ -31,3 +31,4 @@ The independent review round must write different files for:
 `rounds/01/VERIFICATION.md` must pin every artifact by SHA-256. One file may
 not satisfy multiple buckets. This plan does not itself execute or pass the
 review round.
+

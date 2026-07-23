@@ -1,8 +1,8 @@
 # Gearbox Selector Resource Note
 
-Status: **APPROVED enabling inventory**
-Decision: `stage3-selector-art-delegated-auto-approval-20260722`
-Approved at: `2026-07-23T02:05:09.385Z`
+Status: **APPROVED enabling inventory**  
+Decision: `stage3-selector-art-delegated-auto-approval-20260722`  
+Approved at: `2026-07-23T02:05:09.385Z`  
 Important missing assets: **NONE**
 
 ## Required bindings

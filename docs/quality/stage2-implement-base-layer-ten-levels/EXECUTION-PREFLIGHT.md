@@ -27,3 +27,4 @@ authorize silent rebuild or relabeling.
 and web-build routes are available for official logic-only reconfiguration and
 a later independent review round. This is not a QC verdict, visual approval,
 fresh build claim, task completion or gate decision.
+

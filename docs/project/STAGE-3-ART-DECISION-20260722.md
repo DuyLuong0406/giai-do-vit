@@ -90,3 +90,4 @@ audio, scene/prefab construction, runtime smoke, visual fidelity, a machine QC
 `PASS`, Gate 3 or Stage 4. Logic-only QC and the exact-commit snapshot policy
 remain unchanged. Gate 3 stays closed until the later Gearbox UI/Lab/runtime
 bundle has owner evidence and the developer makes a separate gate decision.
+

@@ -35,3 +35,4 @@ inspection, viewport claims and visual, game-feel or balance verdicts. Those
 dimensions remain unassessed. Developer manual review and exact-commit
 snapshots remain separate Project-owned processes and cannot change QC, task,
 gate or release state by themselves.
+
