@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "gearbox",
   "agentId": "gearbox-agent",
-  "runtimeStatus": "stopped",
-  "activeTaskId": null,
-  "lastHydratedTaskId": "stage3-inventory-selector-ui",
-  "lastHydratedAt": "2026-07-23T01:40:18.761Z"
+  "runtimeStatus": "running",
+  "activeTaskId": "stage3-implement-selector-ui-and-cocos-gearbox-lab",
+  "lastHydratedTaskId": "stage3-implement-selector-ui-and-cocos-gearbox-lab",
+  "lastHydratedAt": "2026-07-23T03:27:08.006Z"
 }

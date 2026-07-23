@@ -1,0 +1,548 @@
+import {
+  _decorator,
+  Button,
+  Color,
+  Component,
+  Label,
+  LabelOutline,
+  Node,
+  Sprite,
+} from 'cc';
+
+import { err, ok, type Result } from '../../../game-kit/src/core/result.ts';
+import {
+  createLevelCatalogSummary,
+  getLevelCatalogAvailability,
+  type LevelCatalogCapability,
+} from '../../contracts/level-catalog.ts';
+import { sha256Utf8 } from '../../gameplay/crypto/sha256.ts';
+import { CocosBaseLayerComponent } from '../../gameplay/presentation/CocosBaseLayerComponent.ts';
+import type {
+  SelectorModelError,
+  SelectorProjection,
+} from '../SelectorModel.ts';
+import type {
+  ScrewPuzzleGearboxRunResult,
+} from '../ScrewPuzzleGearbox.ts';
+import {
+  DEFAULT_GEARBOX_LAB_SCENARIO,
+  createGearboxLabController,
+  type GearboxLabController,
+  type GearboxLabControllerError,
+  type GearboxLabControllerScenario,
+  type GearboxLabControllerSnapshot,
+  type GearboxLabRuntimeMarker,
+} from './GearboxLabController.ts';
+import type { GearboxError } from '../../../game-kit/src/core/Gearbox.ts';
+
+const { ccclass, property } = _decorator;
+
+export interface CocosGearboxLabComponentError {
+  readonly code:
+    | 'lab-not-ready'
+    | 'lab-busy'
+    | 'lab-destroyed'
+    | 'lab-configuration-error';
+  readonly message: string;
+  readonly cause?: unknown;
+}
+
+export interface CocosGearboxLabState {
+  readonly componentStatus:
+    | 'initializing'
+    | 'ready'
+    | 'error'
+    | 'destroyed';
+  readonly controller: Readonly<GearboxLabControllerSnapshot> | null;
+  readonly error: unknown | null;
+}
+
+export interface CocosGearboxLabBridge {
+  state(): Readonly<CocosGearboxLabState>;
+  loadScenario(value: unknown): Result<
+    Readonly<CocosGearboxLabState>,
+    GearboxLabControllerError | CocosGearboxLabComponentError
+  >;
+  select(levelIndex: unknown): Result<
+    Readonly<SelectorProjection>,
+    SelectorModelError | CocosGearboxLabComponentError
+  >;
+  previous(): Result<
+    Readonly<SelectorProjection>,
+    SelectorModelError | CocosGearboxLabComponentError
+  >;
+  next(): Result<
+    Readonly<SelectorProjection>,
+    SelectorModelError | CocosGearboxLabComponentError
+  >;
+  challenge(): Promise<Result<
+    ScrewPuzzleGearboxRunResult,
+    GearboxError | CocosGearboxLabComponentError
+  >>;
+  cancel(): boolean;
+  reset(): Result<
+    Readonly<CocosGearboxLabState>,
+    GearboxLabControllerError | CocosGearboxLabComponentError
+  >;
+}
+
+/**
+ * Thin Cocos owner for startup, explicit Base wiring and the objective runtime
+ * bridge. All selector/Preparation/Post behavior stays in the pure controller.
+ */
+@ccclass('CocosGearboxLabComponent')
+export class CocosGearboxLabComponent extends Component {
+  @property({
+    type: CocosBaseLayerComponent,
+    tooltip: 'Explicit Stage 2 production Base component used by Gearbox.',
+  })
+  baseLayer: CocosBaseLayerComponent | null = null;
+
+  @property({ type: Node, tooltip: 'Owned Gearbox selector presentation root.' })
+  selectorRoot: Node | null = null;
+
+  @property({ type: Label, tooltip: 'One-based selected-level label.' })
+  selectedLevelLabel: Label | null = null;
+
+  @property({ type: Button, tooltip: 'Challenge action bound to Gearbox.' })
+  challengeButton: Button | null = null;
+
+  @property({
+    type: Sprite,
+    tooltip: 'Challenge artwork grays only for the locked state.',
+  })
+  challengeButtonSprite: Sprite | null = null;
+
+  @property({
+    type: LabelOutline,
+    tooltip: 'Challenge label outline switched by selector lock state.',
+  })
+  challengeLabelOutline: LabelOutline | null = null;
+
+  @property({ type: Button, tooltip: 'Finite previous-level action.' })
+  previousLevelButton: Button | null = null;
+
+  @property({ type: Button, tooltip: 'Finite next-level action.' })
+  nextLevelButton: Button | null = null;
+
+  @property({ type: Node, tooltip: 'Baked Chưa mở khóa callout.' })
+  lockedStateCallout: Node | null = null;
+
+  @property({ type: Node, tooltip: 'Baked Đã vượt ải callout.' })
+  completedStateCallout: Node | null = null;
+
+  #componentStatus: CocosGearboxLabState['componentStatus'] = 'initializing';
+  #controller: GearboxLabController | null = null;
+  #catalog: LevelCatalogCapability | null = null;
+  #lastError: unknown | null = null;
+  #bridge: Readonly<CocosGearboxLabBridge> | null = null;
+  #controlsBound = false;
+
+  protected override onLoad(): void {
+    this.#bindControls();
+    this.#setVisibleLayer('selector');
+    this.#bridge = Object.freeze({
+      state: () => this.state(),
+      loadScenario: (value: unknown) => this.loadScenario(value),
+      select: (levelIndex: unknown) => this.select(levelIndex),
+      previous: () => this.previous(),
+      next: () => this.next(),
+      challenge: () => this.challenge(),
+      cancel: () => this.cancel(),
+      reset: () => this.reset(),
+    });
+    gearboxLabHost().__GIAI_DO_VIT_GEARBOX_LAB__ = this.#bridge;
+    void this.#initialize();
+  }
+
+  state(): Readonly<CocosGearboxLabState> {
+    return Object.freeze({
+      componentStatus: this.#componentStatus,
+      controller: this.#controller?.state() ?? null,
+      error: this.#lastError,
+    });
+  }
+
+  getLabBridge(): Readonly<CocosGearboxLabBridge> | null {
+    return this.#bridge;
+  }
+
+  loadScenario(value: unknown) {
+    if (this.#componentStatus === 'destroyed') {
+      return err(componentError(
+        'lab-destroyed',
+        'GearboxLab cannot load a scenario after destruction.',
+      ));
+    }
+    const ready = this.#readyDependencies();
+    if (!ready.ok) return ready;
+    if (ready.value.controller.running) {
+      return err(componentError(
+        'lab-busy',
+        'GearboxLab cannot replace mock state during an active run.',
+      ));
+    }
+    const replacement = createGearboxLabController({
+      catalog: ready.value.catalog,
+      base: this.#basePort(ready.value.base),
+      markerSink: (marker, detail) => printMarker(marker, detail),
+    }, value);
+    if (!replacement.ok) {
+      this.#lastError = replacement.error;
+      printMarker('ERROR', replacement.error);
+      return replacement;
+    }
+    this.#controller = replacement.value;
+    this.#lastError = null;
+    this.#componentStatus = 'ready';
+    this.#renderFromController();
+    return ok(this.state());
+  }
+
+  select(levelIndex: unknown) {
+    const controller = this.#readyController();
+    const selected = controller.ok
+      ? controller.value.select(levelIndex)
+      : controller;
+    if (selected.ok) this.#renderFromController();
+    return selected;
+  }
+
+  previous() {
+    const controller = this.#readyController();
+    const selected = controller.ok ? controller.value.previous() : controller;
+    if (selected.ok) this.#renderFromController();
+    return selected;
+  }
+
+  next() {
+    const controller = this.#readyController();
+    const selected = controller.ok ? controller.value.next() : controller;
+    if (selected.ok) this.#renderFromController();
+    return selected;
+  }
+
+  async challenge(): Promise<Result<
+    ScrewPuzzleGearboxRunResult,
+    GearboxError | CocosGearboxLabComponentError
+  >> {
+    const controller = this.#readyController();
+    if (!controller.ok) return controller;
+    this.#renderSelector(controller.value.state().selection, true);
+    try {
+      return await controller.value.challenge();
+    } finally {
+      this.#renderFromController();
+    }
+  }
+
+  cancel(): boolean {
+    return this.#controller?.cancel() ?? false;
+  }
+
+  reset() {
+    return this.loadScenario(DEFAULT_GEARBOX_LAB_SCENARIO);
+  }
+
+  protected override onDestroy(): void {
+    this.#unbindControls();
+    this.#controller?.cancel();
+    const host = gearboxLabHost();
+    if (host.__GIAI_DO_VIT_GEARBOX_LAB__ === this.#bridge) {
+      delete host.__GIAI_DO_VIT_GEARBOX_LAB__;
+    }
+    this.#bridge = null;
+    this.#controller = null;
+    this.#catalog = null;
+    this.#lastError = null;
+    this.#componentStatus = 'destroyed';
+  }
+
+  async #initialize(): Promise<void> {
+    const base = this.baseLayer;
+    if (!base) {
+      this.#fail(componentError(
+        'lab-configuration-error',
+        'CocosGearboxLabComponent requires an explicit Base component reference.',
+      ));
+      return;
+    }
+    const bindingError = this.#bindingError(base);
+    if (bindingError) {
+      this.#fail(bindingError);
+      return;
+    }
+
+    const baseError = await base.initializeRuntime();
+    if (this.#componentStatus === 'destroyed') return;
+    if (baseError) {
+      this.#fail(componentError(
+        'lab-configuration-error',
+        'GearboxLab waited for Base initialization, but Base rejected its configured runtime.',
+        baseError,
+      ));
+      return;
+    }
+    if (!base.levelCatalog) {
+      this.#fail(componentError(
+        'lab-configuration-error',
+        'The initialized Base component has no serialized level catalog.',
+      ));
+      return;
+    }
+
+    const summary = createLevelCatalogSummary(
+      base.levelCatalog.json,
+      sha256Utf8,
+    );
+    if (!summary.ok) {
+      this.#fail(componentError(
+        'lab-configuration-error',
+        'GearboxLab could not validate the Base serialized level catalog.',
+        summary.error,
+      ));
+      return;
+    }
+    const catalog: LevelCatalogCapability = Object.freeze({
+      getSummary: () => summary.value,
+      getAvailability: (levelIndex) =>
+        getLevelCatalogAvailability(summary.value, levelIndex),
+    });
+    this.#catalog = catalog;
+    const created = createGearboxLabController({
+      catalog,
+      base: this.#basePort(base),
+      markerSink: (marker, detail) => printMarker(marker, detail),
+    }, DEFAULT_GEARBOX_LAB_SCENARIO);
+    if (!created.ok) {
+      this.#fail(created.error);
+      return;
+    }
+    this.#controller = created.value;
+    this.#lastError = null;
+    this.#componentStatus = 'ready';
+    this.#renderFromController();
+  }
+
+  #readyDependencies(): Result<Readonly<{
+    readonly controller: GearboxLabController;
+    readonly catalog: LevelCatalogCapability;
+    readonly base: CocosBaseLayerComponent;
+  }>, CocosGearboxLabComponentError> {
+    if (this.#componentStatus !== 'ready'
+      || !this.#controller
+      || !this.#catalog
+      || !this.baseLayer) {
+      return err(componentError(
+        this.#componentStatus === 'destroyed'
+          ? 'lab-destroyed'
+          : 'lab-not-ready',
+        'GearboxLab is not ready.',
+        this.#lastError ?? undefined,
+      ));
+    }
+    return ok(Object.freeze({
+      controller: this.#controller,
+      catalog: this.#catalog,
+      base: this.baseLayer,
+    }));
+  }
+
+  #readyController(): Result<
+    GearboxLabController,
+    CocosGearboxLabComponentError
+  > {
+    const ready = this.#readyDependencies();
+    return ready.ok ? ok(ready.value.controller) : ready;
+  }
+
+  #fail(error: unknown): void {
+    this.#lastError = error;
+    this.#componentStatus = 'error';
+    this.#setVisibleLayer('selector');
+    printMarker('ERROR', error);
+  }
+
+  #basePort(base: CocosBaseLayerComponent) {
+    return Object.freeze({
+      runLevel: async (levelIndex: number, randomSeed: number) => {
+        this.#setVisibleLayer('base');
+        try {
+          return await base.runLevel(levelIndex, randomSeed);
+        } finally {
+          if (this.#componentStatus !== 'destroyed') {
+            this.#setVisibleLayer('selector');
+          }
+        }
+      },
+      cancel: () => base.requestCancel(),
+    });
+  }
+
+  #bindingError(
+    base: CocosBaseLayerComponent,
+  ): Readonly<CocosGearboxLabComponentError> | null {
+    const missing = [
+      ['selectorRoot', this.selectorRoot],
+      ['selectedLevelLabel', this.selectedLevelLabel],
+      ['challengeButton', this.challengeButton],
+      ['challengeButtonSprite', this.challengeButtonSprite],
+      ['challengeLabelOutline', this.challengeLabelOutline],
+      ['previousLevelButton', this.previousLevelButton],
+      ['nextLevelButton', this.nextLevelButton],
+      ['lockedStateCallout', this.lockedStateCallout],
+      ['completedStateCallout', this.completedStateCallout],
+      ['baseLayer.runtimeRoot', base.runtimeRoot],
+    ].filter(([, value]) => !value).map(([name]) => name);
+    if (missing.length > 0) {
+      return componentError(
+        'lab-configuration-error',
+        `GearboxLab explicit scene bindings are missing: ${missing.join(', ')}.`,
+      );
+    }
+    if (this.selectorRoot === base.runtimeRoot) {
+      return componentError(
+        'lab-configuration-error',
+        'Gearbox selectorRoot and Base runtimeRoot must be distinct nodes.',
+      );
+    }
+    return null;
+  }
+
+  #renderFromController(): void {
+    const controller = this.#controller;
+    if (!controller || this.#componentStatus !== 'ready') return;
+    const snapshot = controller.state();
+    this.#renderSelector(snapshot.selection, snapshot.running);
+    this.#setVisibleLayer(snapshot.view);
+  }
+
+  #renderSelector(
+    projection: Readonly<SelectorProjection>,
+    running: boolean,
+  ): void {
+    if (!this.selectedLevelLabel
+      || !this.challengeButton
+      || !this.challengeButtonSprite
+      || !this.challengeLabelOutline
+      || !this.previousLevelButton
+      || !this.nextLevelButton
+      || !this.lockedStateCallout
+      || !this.completedStateCallout) {
+      return;
+    }
+    this.selectedLevelLabel.string =
+      `Cấp độ ${projection.selectedLevelLabel.displayNumber}`;
+    this.challengeButton.interactable =
+      projection.challengeEnabled && !running;
+    this.challengeButtonSprite.grayscale =
+      projection.stateKind === 'locked';
+    this.challengeLabelOutline.width = 2;
+    this.challengeLabelOutline.color = projection.stateKind === 'locked'
+      ? new Color(0x67, 0x69, 0x73, 255)
+      : new Color(0x35, 0xab, 0x01, 255);
+    this.previousLevelButton.node.active =
+      projection.arrows.previousAvailable;
+    this.previousLevelButton.interactable =
+      projection.arrows.previousAvailable && !running;
+    this.nextLevelButton.node.active = projection.arrows.nextAvailable;
+    this.nextLevelButton.interactable =
+      projection.arrows.nextAvailable && !running;
+    this.lockedStateCallout.active = projection.stateKind === 'locked';
+    this.completedStateCallout.active = projection.stateKind === 'completed';
+  }
+
+  #setVisibleLayer(view: 'selector' | 'base'): void {
+    if (this.selectorRoot) this.selectorRoot.active = view === 'selector';
+    const baseRoot = this.baseLayer?.runtimeRoot;
+    if (baseRoot) baseRoot.active = view === 'base';
+  }
+
+  #bindControls(): void {
+    if (this.#controlsBound) return;
+    this.previousLevelButton?.node.on(
+      Button.EventType.CLICK,
+      this.#onPreviousClick,
+      this,
+    );
+    this.nextLevelButton?.node.on(
+      Button.EventType.CLICK,
+      this.#onNextClick,
+      this,
+    );
+    this.challengeButton?.node.on(
+      Button.EventType.CLICK,
+      this.#onChallengeClick,
+      this,
+    );
+    this.#controlsBound = true;
+  }
+
+  #unbindControls(): void {
+    if (!this.#controlsBound) return;
+    this.previousLevelButton?.node.off(
+      Button.EventType.CLICK,
+      this.#onPreviousClick,
+      this,
+    );
+    this.nextLevelButton?.node.off(
+      Button.EventType.CLICK,
+      this.#onNextClick,
+      this,
+    );
+    this.challengeButton?.node.off(
+      Button.EventType.CLICK,
+      this.#onChallengeClick,
+      this,
+    );
+    this.#controlsBound = false;
+  }
+
+  #onPreviousClick(): void {
+    this.previous();
+  }
+
+  #onNextClick(): void {
+    this.next();
+  }
+
+  #onChallengeClick(): void {
+    void this.challenge();
+  }
+}
+
+function componentError(
+  code: CocosGearboxLabComponentError['code'],
+  message: string,
+  cause?: unknown,
+): Readonly<CocosGearboxLabComponentError> {
+  return Object.freeze({
+    code,
+    message,
+    ...(cause === undefined ? {} : { cause }),
+  });
+}
+
+function printMarker(
+  marker: GearboxLabRuntimeMarker,
+  detail: unknown,
+): void {
+  const serialized = safeStringify(detail);
+  console.info(`[GIAI_DO_VIT_GEARBOX_LAB:${marker}] ${serialized}`);
+}
+
+function safeStringify(value: unknown): string {
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return JSON.stringify({ unserializable: true });
+  }
+}
+
+interface GearboxLabGlobalHost {
+  __GIAI_DO_VIT_GEARBOX_LAB__?: Readonly<CocosGearboxLabBridge>;
+}
+
+function gearboxLabHost(): GearboxLabGlobalHost {
+  return globalThis as unknown as GearboxLabGlobalHost;
+}

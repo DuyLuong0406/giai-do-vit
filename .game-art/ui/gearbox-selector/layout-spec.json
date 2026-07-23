@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 2,
+  "designSize": {
+    "width": 720,
+    "height": 1280
+  },
+  "inventory": {
+    "path": "inventory-set.json",
+    "contentHash": "sha256:4b670513fb8d80f783e0ba21d79655766e951fd1806220b574ec385cd66f1dae",
+    "approvalStatus": "approved"
+  },
+  "safeArea": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+  },
+  "elements": [
+    {
+      "id": "selector-screen",
+      "inventoryElementId": "selector-screen",
+      "type": "panel",
+      "rect": {
+        "x": 360,
+        "y": 640,
+        "width": 720,
+        "height": 1280
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "cocos:canvas-root"
+    },
+    {
+      "id": "selector-background",
+      "parentId": "selector-screen",
+      "inventoryElementId": "selector-background",
+      "type": "panel",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 820,
+        "height": 1480
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "selector-background"
+    },
+    {
+      "id": "selector-shell",
+      "parentId": "selector-screen",
+      "inventoryElementId": "selector-shell",
+      "type": "panel",
+      "rect": {
+        "x": 0,
+        "y": -33,
+        "width": 616,
+        "height": 866
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "selector-shell",
+      "nineSlice": {
+        "left": 206,
+        "right": 215,
+        "top": 157,
+        "bottom": 98
+      }
+    },
+    {
+      "id": "challenge-button",
+      "parentId": "selector-shell",
+      "inventoryElementId": "challenge-button",
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": -356.391,
+        "width": 219,
+        "height": 87
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "challenge-button"
+    },
+    {
+      "id": "challenge-label",
+      "parentId": "challenge-button",
+      "inventoryElementId": "challenge-label",
+      "type": "label",
+      "rect": {
+        "x": 0,
+        "y": 6.13,
+        "width": 180,
+        "height": 50.4
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "runtime-text:challenge",
+      "text": "Thử thách"
+    },
+    {
+      "id": "selector-preview-composite",
+      "parentId": "selector-shell",
+      "inventoryElementId": "selector-preview-composite",
+      "type": "decoration",
+      "rect": {
+        "x": 0,
+        "y": 124.909,
+        "width": 558,
+        "height": 410
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "selector-preview-composite"
+    },
+    {
+      "id": "first-clear-panel",
+      "parentId": "selector-shell",
+      "inventoryElementId": "first-clear-panel",
+      "type": "panel",
+      "rect": {
+        "x": 0,
+        "y": -195.154,
+        "width": 550,
+        "height": 220
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "first-clear-panel",
+      "nineSlice": {
+        "left": 47,
+        "right": 46,
+        "top": 48,
+        "bottom": 47
+      }
+    },
+    {
+      "id": "reward-tile",
+      "parentId": "selector-shell",
+      "inventoryElementId": "reward-tile",
+      "type": "panel",
+      "rect": {
+        "x": 0,
+        "y": -208.232,
+        "width": 142,
+        "height": 142
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "reward-tile",
+      "nineSlice": {
+        "left": 50,
+        "right": 53,
+        "top": 54,
+        "bottom": 59
+      }
+    },
+    {
+      "id": "reward-token",
+      "parentId": "reward-tile",
+      "inventoryElementId": "reward-token",
+      "type": "icon",
+      "rect": {
+        "x": 0,
+        "y": 10.725,
+        "width": 122,
+        "height": 112
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "reward-token"
+    },
+    {
+      "id": "reward-multiplier-label",
+      "parentId": "reward-tile",
+      "inventoryElementId": "reward-multiplier-label",
+      "type": "label",
+      "rect": {
+        "x": 0,
+        "y": -43.375,
+        "width": 40.69,
+        "height": 54.4
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "runtime-text:reward-multiplier",
+      "text": "X2"
+    },
+    {
+      "id": "first-clear-heading-label",
+      "parentId": "reward-tile",
+      "inventoryElementId": "first-clear-heading-label",
+      "type": "label",
+      "rect": {
+        "x": 0,
+        "y": 86.031,
+        "width": 270.48,
+        "height": 50.4
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "runtime-text:first-clear-heading",
+      "text": "Tiền thưởng lần đầu"
+    },
+    {
+      "id": "locked-state-callout",
+      "parentId": "selector-shell",
+      "inventoryElementId": "locked-state-callout",
+      "type": "decoration",
+      "rect": {
+        "x": 0,
+        "y": 71.937,
+        "width": 178,
+        "height": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "locked-state-callout"
+    },
+    {
+      "id": "completed-state-callout",
+      "parentId": "selector-shell",
+      "inventoryElementId": "completed-state-callout",
+      "type": "decoration",
+      "rect": {
+        "x": 0,
+        "y": 71.937,
+        "width": 178,
+        "height": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "completed-state-callout",
+      "nineSlice": {
+        "left": 36,
+        "right": 40,
+        "top": 22,
+        "bottom": 23
+      }
+    },
+    {
+      "id": "selected-level-label",
+      "parentId": "selector-shell",
+      "inventoryElementId": "selected-level-label",
+      "type": "label",
+      "rect": {
+        "x": 0,
+        "y": -38.249,
+        "width": 240,
+        "height": 50.4
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "runtime-text:selected-level",
+      "text": "Cấp độ {1-based}"
+    },
+    {
+      "id": "selector-title-label",
+      "parentId": "selector-shell",
+      "inventoryElementId": "selector-title-label",
+      "type": "label",
+      "rect": {
+        "x": 0,
+        "y": 381.939,
+        "width": 200,
+        "height": 54.4
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "runtime-text:title",
+      "text": "Tháo ốc"
+    },
+    {
+      "id": "next-level-arrow",
+      "parentId": "selector-shell",
+      "inventoryElementId": "next-level-arrow",
+      "type": "button",
+      "rect": {
+        "x": 260,
+        "y": 133.968,
+        "width": 75,
+        "height": 72
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "selector-arrow"
+    },
+    {
+      "id": "previous-level-arrow",
+      "parentId": "selector-shell",
+      "inventoryElementId": "previous-level-arrow",
+      "type": "button",
+      "rect": {
+        "x": -260,
+        "y": 133.968,
+        "width": 75,
+        "height": 72
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "selector-arrow"
+    },
+    {
+      "id": "selector-instruction-label",
+      "parentId": "selector-screen",
+      "inventoryElementId": "selector-instruction-label",
+      "type": "label",
+      "rect": {
+        "x": 0,
+        "y": 500,
+        "width": 650,
+        "height": 50.4
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "assetId": "runtime-text:instruction",
+      "text": "Nhấp vào mũi tên trái và phải để chọn cấp độ"
+    }
+  ]
+}

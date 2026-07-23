@@ -3,7 +3,7 @@
   "id": "stage3-implement-selector-ui-and-cocos-gearbox-lab",
   "layerId": "gearbox",
   "kind": "delivery",
-  "status": "ready",
+  "status": "active",
   "title": "Implement the config-driven selector UI and Cocos GearboxLab",
   "acceptanceIds": [
     "GBX-S3-UI-CATALOG-001",

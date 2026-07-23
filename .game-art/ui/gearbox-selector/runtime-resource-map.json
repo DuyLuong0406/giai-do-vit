@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "screenId": "gearbox-selector",
+  "designSize": {
+    "width": 720,
+    "height": 1280
+  },
+  "inventory": {
+    "path": ".game-art/ui/gearbox-selector/inventory-set.json",
+    "semanticSetHash": "sha256:4b670513fb8d80f783e0ba21d79655766e951fd1806220b574ec385cd66f1dae",
+    "status": "approved"
+  },
+  "sourceManifest": {
+    "path": ".game-art/ui/gearbox-selector/source-asset-manifest.json",
+    "sha256": "7d8d6a8a207f48b89bc5f76ab76a8980473233798f257d1a0942dea6ac65a030"
+  },
+  "import": {
+    "editorVersion": "3.8.8",
+    "instanceId": "giaidovit_A4005F85",
+    "mode": "full-auto",
+    "assetRefreshUrl": "db://assets/app/gearbox/resources/selector",
+    "creatorGeneratedMetadata": true,
+    "handAuthoredUuids": false
+  },
+  "resources": [
+    {
+      "id": "selector-background",
+      "reuse": true,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/2e/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+      "sourceSha256": "a2e565bf1a229761c60163dd770370f68bdc4c94ea07e63b40f9b38513d36726",
+      "runtimeUrl": "db://assets/app/gameplay/resources/source/textures/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+      "assetUuid": "31952e86-4893-46fb-88f2-30afc8035b6f",
+      "spriteFrameUuid": "31952e86-4893-46fb-88f2-30afc8035b6f@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 6,
+        "height": 6
+      },
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "height": 6
+      },
+      "sourceOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "capInsets": null
+    },
+    {
+      "id": "selector-shell",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/58/58862f8e-598a-48bb-9263-594473d89b54.e567d.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/selector-shell.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/selector-shell.png",
+      "bytes": 13243,
+      "sha256": "c243ea44daf85c9eb3960e47a8a3c629c80e0260233f2cc6683a4ec0650521c5",
+      "assetUuid": "6f05d8a8-772f-44e7-a06c-1f5efe3536bf",
+      "spriteFrameUuid": "6f05d8a8-772f-44e7-a06c-1f5efe3536bf@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 616,
+        "height": 436
+      },
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 616,
+        "height": 435
+      },
+      "sourceOffset": {
+        "x": 0,
+        "y": 0.5
+      },
+      "capInsets": {
+        "left": 206,
+        "right": 215,
+        "top": 157,
+        "bottom": 98
+      }
+    },
+    {
+      "id": "challenge-button",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/dd/dde723b7-4ff5-4a32-8802-b54df5f3660b.c4b24.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/challenge-button.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/challenge-button.png",
+      "bytes": 5749,
+      "sha256": "3f1c6f2e32f05d8a92a8233eee1d3205a907894bba87d24d29d99118ad13d638",
+      "assetUuid": "31262855-ad7b-4968-8857-fdc1aa14e6b2",
+      "spriteFrameUuid": "31262855-ad7b-4968-8857-fdc1aa14e6b2@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 220,
+        "height": 88
+      },
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 219,
+        "height": 87
+      },
+      "sourceOffset": {
+        "x": -0.5,
+        "y": 0.5
+      },
+      "capInsets": null
+    },
+    {
+      "id": "selector-preview-composite",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/49/493a889f-449f-4950-bc7d-4a970aa2deb4.9cb57.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/selector-preview-composite.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/selector-preview-composite.png",
+      "bytes": 21887,
+      "sha256": "060796fea76b60013b46e6043e3d8501a288536aa7619e833ff1d9473e994cc0",
+      "assetUuid": "b9b4c65b-cd47-4f81-8e40-7f2ead5e0558",
+      "spriteFrameUuid": "b9b4c65b-cd47-4f81-8e40-7f2ead5e0558@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 562,
+        "height": 414
+      },
+      "sourceRect": {
+        "x": 2,
+        "y": 2,
+        "width": 558,
+        "height": 410
+      },
+      "sourceOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "capInsets": null
+    },
+    {
+      "id": "first-clear-panel",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/5b/5b81b4f0-69a5-4d86-9682-e3db9a10b9d5.fe030.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/first-clear-panel.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/first-clear-panel.png",
+      "bytes": 9086,
+      "sha256": "1686442358c2a9b74addf8445b4783e013e80e715eb9ca96e04a0f46e0ee67b4",
+      "assetUuid": "e26b686b-9466-4c4b-b5ab-c5836d19046c",
+      "spriteFrameUuid": "e26b686b-9466-4c4b-b5ab-c5836d19046c@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 134,
+        "height": 134
+      },
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 134,
+        "height": 134
+      },
+      "sourceOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "capInsets": {
+        "left": 47,
+        "right": 46,
+        "top": 48,
+        "bottom": 47
+      }
+    },
+    {
+      "id": "reward-tile",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/48/483d54c0-54cd-4d40-a8a0-bdd036b82a7b.4030d.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/reward-tile.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/reward-tile.png",
+      "bytes": 11003,
+      "sha256": "e6d3e08663ed0a5c6d0437c583bfceea273c5bb16db9d369cd626ee1cf0259aa",
+      "assetUuid": "282fece5-0ce4-4ba4-a316-64adb4c3bd81",
+      "spriteFrameUuid": "282fece5-0ce4-4ba4-a316-64adb4c3bd81@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 142,
+        "height": 142
+      },
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 142,
+        "height": 142
+      },
+      "sourceOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "capInsets": {
+        "left": 50,
+        "right": 53,
+        "top": 54,
+        "bottom": 59
+      }
+    },
+    {
+      "id": "reward-token",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/c1/c1173506-8c5a-44f6-980f-f8daabf763a1.e47bb.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/reward-token.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/reward-token.png",
+      "bytes": 6123,
+      "sha256": "987ef04e7c30253f3078ca624f62c02fc347c18c4f6e06dc2c903bb578b74f9e",
+      "assetUuid": "94dfb0bb-0af5-4cff-b18d-cd686f27636e",
+      "spriteFrameUuid": "94dfb0bb-0af5-4cff-b18d-cd686f27636e@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 140,
+        "height": 140
+      },
+      "sourceRect": {
+        "x": 10,
+        "y": 20,
+        "width": 122,
+        "height": 112
+      },
+      "sourceOffset": {
+        "x": 1,
+        "y": -6
+      },
+      "capInsets": null
+    },
+    {
+      "id": "selector-arrow",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/ba/ba1efa8c-0506-4aa9-adcb-5cc3fca486ed.13e8b.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/selector-arrow.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/selector-arrow.png",
+      "bytes": 6398,
+      "sha256": "36c7d5dc491ec8232707e05cd3919c5356c081b770f815a88684726936761cd5",
+      "assetUuid": "f50675af-e809-42e1-8532-362e07718265",
+      "spriteFrameUuid": "f50675af-e809-42e1-8532-362e07718265@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 76,
+        "height": 72
+      },
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 75,
+        "height": 72
+      },
+      "sourceOffset": {
+        "x": -0.5,
+        "y": 0
+      },
+      "capInsets": null
+    },
+    {
+      "id": "locked-state-callout",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/2b/2ba69f57-b193-4857-85b6-eedcbeb450fc.8bf88.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/locked-state-callout.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/locked-state-callout.png",
+      "bytes": 5109,
+      "sha256": "d6842ef74a988c1e543bc68dfe02155a91ae1d1b9ab5b1d7b88ebedcb7ac4bcc",
+      "assetUuid": "0b27f655-f013-4493-aec9-b40cba8de8fb",
+      "spriteFrameUuid": "0b27f655-f013-4493-aec9-b40cba8de8fb@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 178,
+        "height": 62
+      },
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 178,
+        "height": 62
+      },
+      "sourceOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "capInsets": null
+    },
+    {
+      "id": "completed-state-callout",
+      "reuse": false,
+      "sourcePath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/55/55803f01-5c97-4f2c-8cd2-f8dc33826c9a.690cb.png",
+      "destinationPath": "assets/app/gearbox/resources/selector/completed-state-callout.png",
+      "runtimeUrl": "db://assets/app/gearbox/resources/selector/completed-state-callout.png",
+      "bytes": 4983,
+      "sha256": "a97aa41c140f2d711ad73eb2996c66cf47049f495f27ca1209b9be76a49eb822",
+      "assetUuid": "1578d823-3597-4f48-bc0a-9ea766aabbd6",
+      "spriteFrameUuid": "1578d823-3597-4f48-bc0a-9ea766aabbd6@f9941",
+      "importType": "sprite-frame",
+      "rawPixelSize": {
+        "width": 178,
+        "height": 62
+      },
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 178,
+        "height": 62
+      },
+      "sourceOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "capInsets": {
+        "left": 36,
+        "right": 40,
+        "top": 22,
+        "bottom": 23
+      }
+    }
+  ],
+  "runtimeText": [
+    {
+      "id": "selector-instruction-label",
+      "text": "Nhấp vào mũi tên trái và phải để chọn cấp độ",
+      "fontFamily": "Arial",
+      "fontSize": 30,
+      "bold": false,
+      "color": "#FFFFFF",
+      "outline": null
+    },
+    {
+      "id": "selector-title-label",
+      "text": "Tháo ốc",
+      "fontFamily": "Arial",
+      "fontSize": 40,
+      "bold": true,
+      "color": "#FFFFFF",
+      "outline": {
+        "width": 2,
+        "color": "#2481D0"
+      }
+    },
+    {
+      "id": "selected-level-label",
+      "textTemplate": "Cấp độ {oneBasedLevel}",
+      "fontFamily": "Arial",
+      "fontSize": 40,
+      "bold": false,
+      "color": "#FFFFFF",
+      "outline": null
+    },
+    {
+      "id": "first-clear-heading-label",
+      "text": "Tiền thưởng lần đầu",
+      "fontFamily": "Arial",
+      "fontSize": 30,
+      "bold": false,
+      "color": "#6885AF",
+      "outline": null
+    },
+    {
+      "id": "reward-multiplier-label",
+      "text": "X2",
+      "fontFamily": "Arial",
+      "fontSize": 30,
+      "bold": false,
+      "color": "#FFFFFF",
+      "outline": {
+        "width": 2,
+        "color": "#6885AF"
+      }
+    },
+    {
+      "id": "challenge-label-enabled",
+      "text": "Thử thách",
+      "fontFamily": "Arial",
+      "fontSize": 30,
+      "bold": false,
+      "color": "#FFFFFF",
+      "outline": {
+        "width": 2,
+        "color": "#35AB01"
+      }
+    },
+    {
+      "id": "challenge-label-disabled",
+      "text": "Thử thách",
+      "fontFamily": "Arial",
+      "fontSize": 30,
+      "bold": false,
+      "color": "#FFFFFF",
+      "outline": {
+        "width": 2,
+        "color": "#676973"
+      }
+    }
+  ],
+  "layoutRuntime": {
+    "allAnchors": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "rootPosition": {
+      "x": 360,
+      "y": 640
+    },
+    "zOrder": [
+      "selector-background",
+      "selector-shell",
+      "challenge-button",
+      "challenge-label",
+      "selector-preview-composite",
+      "locked-state-callout",
+      "completed-state-callout",
+      "first-clear-panel",
+      "reward-tile",
+      "reward-token",
+      "reward-multiplier-label",
+      "first-clear-heading-label",
+      "selected-level-label",
+      "selector-title-label",
+      "next-level-arrow",
+      "previous-level-arrow",
+      "selector-instruction-label"
+    ],
+    "transforms": {
+      "reward-token": {
+        "scaleX": 0.7,
+        "scaleY": 0.7
+      },
+      "next-level-arrow": {
+        "scaleX": -1,
+        "scaleY": 1
+      },
+      "previous-level-arrow": {
+        "scaleX": 1,
+        "scaleY": 1
+      }
+    }
+  },
+  "stateRules": {
+    "catalog": {
+      "minimumIndex": 0,
+      "maximumIndex": 9,
+      "wrap": false,
+      "clamp": false,
+      "modulo": false,
+      "fallback": false
+    },
+    "defaultMockProgression": {
+      "completedIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "playableIndex": 5,
+      "lockedIndices": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "completed": {
+      "condition": "selectedIndex < currentPlayableIndex or catalog already completed",
+      "challengeEnabled": true,
+      "stateCallout": "completed-state-callout",
+      "challengeGrayscale": false
+    },
+    "playable": {
+      "condition": "selectedIndex == currentPlayableIndex",
+      "challengeEnabled": true,
+      "stateCallout": null,
+      "challengeGrayscale": false
+    },
+    "locked": {
+      "condition": "selectedIndex > currentPlayableIndex",
+      "challengeEnabled": false,
+      "stateCallout": "locked-state-callout",
+      "challengeGrayscale": true,
+      "baseDispatchCount": 0
+    },
+    "arrows": {
+      "previousVisible": "selectedIndex > 0",
+      "nextVisible": "selectedIndex < 9"
+    },
+    "challenge": {
+      "finalAuthorization": "exact same-index progression query",
+      "runInput": [
+        "levelIndex",
+        "randomSeed"
+      ],
+      "immutable": true,
+      "bakedCalloutLabels": true,
+      "duplicateRuntimeLabels": false
+    }
+  },
+  "runtimeMarkers": [
+    "READY",
+    "SELECTION",
+    "BASE_ENTER",
+    "RESULT",
+    "TRACE",
+    "LOCKED_BLOCKED",
+    "CANCELLED",
+    "ERROR"
+  ],
+  "excluded": [
+    {
+      "id": "source-gb_1-inactive",
+      "reason": "Serialized inactive in normal CustomsView mode."
+    }
+  ],
+  "summary": {
+    "suppliedBitmapCount": 10,
+    "copiedBitmapCount": 9,
+    "reusedBitmapCount": 1,
+    "generatedBitmapCount": 0,
+    "runtimeTextCount": 7,
+    "importantMissingAssets": "NONE"
+  }
+}
