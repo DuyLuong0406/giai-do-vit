@@ -4,6 +4,6 @@
   "agentId": "integration-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage3-own-gearbox-root-metadata",
-  "lastHydratedAt": "2026-07-22T12:00:25.853Z"
+  "lastHydratedTaskId": "stage5-integrate-real-capabilities",
+  "lastHydratedAt": "2026-07-23T06:50:48.111Z"
 }

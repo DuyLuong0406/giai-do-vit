@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "stage5-integrate-real-capabilities",
+  "layerId": "integration",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Integrate real level progression, catalog, Base and Gearbox capabilities",
+  "acceptanceIds": [
+    "INT-S5-001",
+    "INT-S5-002",
+    "INT-S5-003",
+    "INT-S5-004",
+    "INT-S5-005",
+    "INT-S5-006",
+    "INT-S5-007"
+  ],
+  "plannedWritePaths": [
+    "assets/app/bootstrap",
+    "docs/integration",
+    "test/integration"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "integration",
+    "gearbox",
+    "retention-level-progression",
+    "stage3-gearbox-opening-handoff"
+  ],
+  "tokenBudget": 120000,
+  "dependencies": {
+    "taskIds": [
+      "stage3-implement-two-phase-gearbox-core",
+      "stage3-implement-selector-ui-and-cocos-gearbox-lab",
+      "stage4-implement-level-progression-runtime"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "assets/app/bootstrap/createGameRuntime.ts",
+    "assets/app/bootstrap/GameBootstrap.ts",
+    "test/integration/stage5/runtime-composition.test.ts",
+    "docs/integration/STAGE5-REVIEW-GUIDE.md",
+    ".agent-work/layers/integration/receipts/stage5-integrate-real-capabilities-20260723.json"
+  ]
+}

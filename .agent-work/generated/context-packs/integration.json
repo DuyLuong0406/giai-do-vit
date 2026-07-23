@@ -16,15 +16,15 @@
       "path": "assets/app/bootstrap/createGameRuntime.ts",
       "purpose": "Current composition root implementation.",
       "required": true,
-      "sha256": "7e29d9b9840a1138c431d12827083e0446e0cba0f821c4a56547df9f7e83ec11",
-      "tokenEstimate": 380
+      "sha256": "4cd338a0547092afd571ddf178637f887f17f83c8b8c59f73ef7ca33a275c19d",
+      "tokenEstimate": 2064
     },
     {
       "path": "assets/app/bootstrap/GameBootstrap.ts",
       "purpose": "Cocos bootstrap adapter.",
       "required": true,
-      "sha256": "72cee1c015f00cb930fdc737c3a63786c672bd062fccc5b252cc60da254e5bdd",
-      "tokenEstimate": 121
+      "sha256": "0401e2fa9f60857e6326edc7c5efcd8db954a97690c46b779583e952d2f5fafd",
+      "tokenEstimate": 313
     },
     {
       "path": "assets/app/platform/ProjectAdsBridge.ts",
@@ -34,5 +34,5 @@
       "tokenEstimate": 115
     }
   ],
-  "generatedAt": "2026-07-23T05:27:34.404Z"
+  "generatedAt": "2026-07-23T07:00:52.986Z"
 }
