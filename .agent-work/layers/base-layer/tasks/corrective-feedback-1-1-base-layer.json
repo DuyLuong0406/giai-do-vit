@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-feedback-1-1-base-layer",
+  "layerId": "base-layer",
+  "kind": "corrective",
+  "status": "active",
+  "title": "Correct Feedback 1.1 Base Layer physics and animation",
+  "acceptanceIds": [
+    "BL-GD-001",
+    "BL-CONFIG-001",
+    "BL-CONFIG-002",
+    "BL-ELEMENT-001",
+    "BL-LEVEL-001",
+    "BL-LEVEL-002",
+    "BL-DURATION-001",
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gameplay",
+    "docs/base-layer",
+    "test/base-layer",
+    "extensions/base-layer-lab"
+  ],
+  "contextPackIds": [
+    "stage2-base-production-design",
+    "stage2-base-domain-output",
+    "stage2-base-resource-adapter-output",
+    "stage2-base-production-resource-target",
+    "stage2-cocos-project-setup",
+    "corrective-corrective-visual-base-layer-portrait",
+    "corrective-corrective-feedback-1-1-base-layer"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-gate1-approval-and-open-stage2",
+      "stage2-implement-base-layer-ten-levels",
+      "corrective-visual-base-layer-portrait"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "player-visible",
+    "qualityCheckId": "qc-corrective-feedback-1-1",
+    "evidenceMode": "logic-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "corrective-visual-base-layer-portrait",
+  "failureEvidencePath": ".agent-work/layers/base-layer/failures/visual-review-base-layer-20260724-feedback-1.1.md"
+}

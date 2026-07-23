@@ -31,7 +31,7 @@ export type PresentationSyncReason =
   | 'maintenance';
 
 export interface SourceMotionTiming {
-  readonly maintenancePollSeconds: 1;
+  readonly maintenancePollSeconds: number;
   readonly transfer: Readonly<{
     readonly liftRotateSeconds: 0.4;
     readonly liftScale: 1.5;
@@ -59,6 +59,9 @@ export interface SourceMotionTiming {
 }
 
 export const SOURCE_MOTION_TIMING: Readonly<SourceMotionTiming> = deepFreeze({
+  // The domain maintenance cadence remains the source-approved one second;
+  // the scene physics adapter integrates the full interval and the
+  // presentation tween renders the motion continuously between callbacks.
   maintenancePollSeconds: 1,
   transfer: {
     liftRotateSeconds: 0.4,
@@ -128,6 +131,8 @@ export interface CocosPlateMotionSample {
 
 export interface CocosPhysicsPort {
   bind(listener: (event: CocosPhysicsEvent) => Promise<void>): () => void;
+  /** Optional level geometry hook used by the Cocos physics adapter. */
+  configureLevel?(level: Readonly<PreparedRuntimeLevel>): void;
   synchronize(snapshot: Readonly<DomainSnapshot>): Promise<void>;
   samplePlateMotions(): readonly Readonly<CocosPlateMotionSample>[];
 }
@@ -251,6 +256,7 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       const initial = session.snapshot();
       await this.ports.presentation.mount(session.level, initial);
       if (active.finished) return completion;
+      this.ports.physics.configureLevel?.(session.level);
       await this.ports.physics.synchronize(initial);
       if (active.finished) return completion;
       await this.ports.audio.startBackground('audio.background');

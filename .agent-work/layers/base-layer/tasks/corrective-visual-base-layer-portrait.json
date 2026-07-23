@@ -3,7 +3,7 @@
   "id": "corrective-visual-base-layer-portrait",
   "layerId": "base-layer",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Correct Base Layer portrait gameplay visual fidelity against approved references",
   "acceptanceIds": [
     "BL-GD-001",
@@ -56,5 +56,11 @@
   "failureEvidencePath": ".agent-work/layers/base-layer/failures/visual-review-base-layer-20260723.md",
   "completionEvidencePaths": [
     ".agent-work/layers/base-layer/receipts/corrective-visual-base-layer-portrait-20260723.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "FB11-BASE-20260724",
+    "summary": "Feedback 1.1 reports slow released-plate physics, missing supported-screw tilt, gray portrait background bands, and delayed full-box occupant cleanup.",
+    "evidencePath": ".agent-work/layers/base-layer/failures/visual-review-base-layer-20260724-feedback-1.1.md",
+    "invalidatedAt": "2026-07-23T11:03:01.242Z"
+  }
 }

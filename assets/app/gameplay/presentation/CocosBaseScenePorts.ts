@@ -17,6 +17,7 @@ import {
   tween,
 } from 'cc';
 import type { PaletteId } from '../contracts/level-catalog.ts';
+import type { PreparedRuntimeLevel } from '../config/runtime-config.ts';
 import type { DomainSnapshot } from '../domain/ScrewPuzzleDomain.ts';
 import type {
   BaseAudioCueId,
@@ -214,7 +215,29 @@ class SceneSchedulingPort implements CocosSchedulingPort {
 class ScenePhysicsPort implements CocosPhysicsPort {
   #listener: ((event: CocosPhysicsEvent) => Promise<void>) | null = null;
   #snapshot: Readonly<DomainSnapshot> | null = null;
-  readonly #motions = new Map<string, { y: number; velocity: number; angle: number }>();
+  readonly #motions = new Map<string, {
+    y: number;
+    velocity: number;
+    angle: number;
+    angularVelocity: number;
+  }>();
+  readonly #supportPoints = new Map<string, ReadonlyMap<number, Readonly<{ x: number; y: number }>>>();
+
+  configureLevel(level: Readonly<PreparedRuntimeLevel>): void {
+    this.#supportPoints.clear();
+    this.#motions.clear();
+    for (const plate of level.board.plates) {
+      const points = new Map<number, Readonly<{ x: number; y: number }>>();
+      for (const hole of level.board.holes) {
+        if (hole.plateId !== plate.id) continue;
+        points.set(hole.holeIndex, Object.freeze({
+          x: hole.localCenter.x,
+          y: hole.localCenter.y,
+        }));
+      }
+      this.#supportPoints.set(plate.id, points);
+    }
+  }
 
   bind(listener: (event: CocosPhysicsEvent) => Promise<void>): () => void {
     this.#listener = listener;
@@ -230,17 +253,18 @@ class ScenePhysicsPort implements CocosPhysicsPort {
     this.#snapshot = snapshot;
     const live = new Set(snapshot.plates.map((plate) => plate.id));
     for (const plate of snapshot.plates) {
-      if (plate.lifecycle === 'released' || plate.lifecycle === 'falling') {
-        const current = this.#motions.get(plate.id);
-        if (!current) {
-          this.#motions.set(plate.id, {
-            y: plate.transform.y,
-            velocity: plate.lifecycle === 'falling' ? 200 : 0,
-            angle: plate.transform.rotationDegrees,
-          });
-        }
-      } else {
+      if (plate.lifecycle === 'removed') {
         this.#motions.delete(plate.id);
+        continue;
+      }
+      const current = this.#motions.get(plate.id);
+      if (!current) {
+        this.#motions.set(plate.id, {
+          y: plate.transform.y,
+          velocity: plate.lifecycle === 'falling' ? 450 : 0,
+          angle: plate.transform.rotationDegrees,
+          angularVelocity: 0,
+        });
       }
     }
     for (const id of this.#motions.keys()) if (!live.has(id)) this.#motions.delete(id);
@@ -249,23 +273,62 @@ class ScenePhysicsPort implements CocosPhysicsPort {
   samplePlateMotions(): readonly Readonly<CocosPlateMotionSample>[] {
     const snapshot = this.#snapshot;
     if (!snapshot) return Object.freeze([]);
-    const dt = 1 / 15;
+    // The driver samples once per second. Integrate that full interval here;
+    // ScenePresentationPort interpolates the resulting transform over the
+    // same interval so the player sees continuous motion.
+    const dt = 1;
     return Object.freeze(snapshot.plates
-      .filter((plate) => plate.lifecycle === 'released' || plate.lifecycle === 'falling')
+      .filter((plate) => plate.lifecycle !== 'removed')
       .map((plate) => {
         const motion = this.#motions.get(plate.id) ?? {
           y: plate.transform.y,
           velocity: 0,
           angle: plate.transform.rotationDegrees,
+          angularVelocity: 0,
         };
-        motion.velocity = Math.min(2200, motion.velocity + 1800 * dt);
-        motion.y = Math.max(-901, motion.y - motion.velocity * dt);
-        motion.angle += 90 * dt;
+        if (plate.lifecycle === 'released' || plate.lifecycle === 'falling') {
+          // A released plate has no remaining support. Integrate at 15 Hz
+          // with a faster gravity ramp so the fall reads as physical rather
+          // than a slow one-second teleport.
+          motion.velocity = Math.min(4800, motion.velocity + 3600 * dt);
+          // Leave one maintenance interval above the strict -900 removal
+          // boundary so the presentation can visibly interpolate the fall
+          // before the domain settles the plate as removed.
+          motion.y = motion.y <= -850
+            ? -901
+            : Math.max(-850, motion.y - motion.velocity * dt);
+          motion.angularVelocity = Math.min(300, motion.angularVelocity + 420 * dt);
+          motion.angle += motion.angularVelocity * dt;
+        } else {
+          // While at least one screw remains, keep the plate attached and
+          // settle it around the surviving support centroid. This produces
+          // the reference hinge/tilt behaviour without inventing a second
+          // authoritative physics simulation in the domain.
+          const supports = this.#supportPoints.get(plate.id);
+          const present = snapshot.holes
+            .filter((hole) => hole.plateId === plate.id
+              && (hole.lifecycle === 'present' || hole.lifecycle === 'reserved'));
+          if (supports && supports.size > 0 && present.length > 0 && present.length < supports.size) {
+            const centroidX = present.reduce(
+              (sum, hole) => sum + (supports.get(hole.holeIndex)?.x ?? 0),
+              0,
+            ) / present.length;
+            const targetAngle = Math.max(-16, Math.min(16, -centroidX * 0.12));
+            const targetY = plate.transform.y - Math.abs(targetAngle) * 0.45;
+            motion.angle += (targetAngle - motion.angle) * 0.32;
+            motion.y += (targetY - motion.y) * 0.32;
+          } else {
+            motion.angle += (plate.transform.rotationDegrees - motion.angle) * 0.32;
+            motion.y += (plate.transform.y - motion.y) * 0.32;
+          }
+          motion.velocity = 0;
+          motion.angularVelocity = 0;
+        }
         this.#motions.set(plate.id, motion);
         return Object.freeze({
           plateId: plate.id,
           transform: Object.freeze({ ...plate.transform, y: motion.y, rotationDegrees: motion.angle }),
-          dynamic: true,
+          dynamic: plate.lifecycle === 'released' || plate.lifecycle === 'falling',
         });
       }));
   }
@@ -532,18 +595,21 @@ class ScenePresentationPort implements CocosPresentationPort {
     const node = this.#boxNodes[request.action.boxIndex];
     if (!node) return false;
     const origin = node.position.clone();
+    const oldOccupants = Array.from(this.#screwDestinations.entries())
+      .filter(([, destination]) =>
+        destination.kind === 'target-box' && destination.index === request.action.boxIndex);
     const departed = await animate(node, request.timing.departureSeconds, {
       position: new Vec3(origin.x, request.timing.departureTargetY, origin.z),
     });
     if (!departed) return false;
-    await delay(request.timing.replacementDelaySeconds);
-    const oldOccupants = Array.from(this.#screwDestinations.entries())
-      .filter(([, destination]) =>
-        destination.kind === 'target-box' && destination.index === request.action.boxIndex);
+    // Once the full box has left, consume its screws immediately. Do not
+    // serialize the next drain behind stale occupant sprites or a visible
+    // replacement delay.
     for (const [holeId] of oldOccupants) {
       const occupant = this.#screwNodes.get(holeId);
       if (occupant) occupant.active = false;
     }
+    await delay(request.timing.replacementDelaySeconds);
     if (request.action.replacementPaletteId) {
       const sprite = node.getComponent(Sprite);
       if (sprite) sprite.spriteFrame = this.art.targetBoxes[request.action.replacementPaletteId];
@@ -689,6 +755,15 @@ class ScenePresentationPort implements CocosPresentationPort {
   }
 
   #buildHud(displayNumber: number, snapshot: Readonly<DomainSnapshot>): void {
+    const backgroundFill = new Node('GameplayBackgroundFill');
+    backgroundFill.setParent(this.roots.runtimeRoot);
+    backgroundFill.layer = this.roots.runtimeRoot.layer;
+    const fillGraphics = backgroundFill.addComponent(Graphics);
+    fillGraphics.fillColor = new Color(136, 214, 240, 255);
+    fillGraphics.fillRect(-360, -640, 720, 1280);
+    backgroundFill.setSiblingIndex(0);
+    this.#track(backgroundFill);
+
     const background = spriteNode(
       'GameplayBackground',
       this.art.background,
@@ -696,7 +771,7 @@ class ScenePresentationPort implements CocosPresentationPort {
       720,
       1280,
     );
-    background.setSiblingIndex(0);
+    background.setSiblingIndex(1);
     this.#track(background);
 
     const title = labelNode(`Cấp độ : ${displayNumber}`, this.roots.hudRoot, 30);

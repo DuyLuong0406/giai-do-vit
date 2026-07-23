@@ -34,6 +34,8 @@ test('GBX-S3-RUNTIME-BRIDGE-001 pure controller has no transitive cc import and 
   assert.match(component, /new Color\(0x35, 0xab, 0x01, 255\)/);
   assert.match(component, /new Color\(0x67, 0x69, 0x73, 255\)/);
   assert.match(component, /this\.challengeLabelOutline\.width = 2/);
+  assert.match(component, /previousArrow\.flipX = false/);
+  assert.match(component, /nextArrow\.flipX = true/);
   for (const method of [
     'state',
     'loadScenario',

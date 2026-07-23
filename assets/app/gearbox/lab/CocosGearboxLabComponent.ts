@@ -455,6 +455,14 @@ export class CocosGearboxLabComponent extends Component {
     this.nextLevelButton.node.active = projection.arrows.nextAvailable;
     this.nextLevelButton.interactable =
       projection.arrows.nextAvailable && !running;
+    // The supplied selector arrow art points left. Mirror only the right
+    // navigation button at runtime so scene authoring cannot accidentally
+    // swap the visual direction while the typed previous/next commands stay
+    // unchanged.
+    const previousArrow = this.previousLevelButton.node.getComponent(Sprite);
+    const nextArrow = this.nextLevelButton.node.getComponent(Sprite);
+    if (previousArrow) previousArrow.flipX = false;
+    if (nextArrow) nextArrow.flipX = true;
     this.lockedStateCallout.active = projection.stateKind === 'locked';
     this.completedStateCallout.active = projection.stateKind === 'completed';
   }

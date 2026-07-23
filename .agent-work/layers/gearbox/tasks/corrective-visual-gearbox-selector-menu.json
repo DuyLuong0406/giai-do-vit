@@ -3,7 +3,7 @@
   "id": "corrective-visual-gearbox-selector-menu",
   "layerId": "gearbox",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Correct Gearbox selector/menu visual fidelity against approved references",
   "acceptanceIds": [
     "GBX-S3-UI-CATALOG-001",
@@ -63,5 +63,11 @@
   "failureEvidencePath": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260723.md",
   "completionEvidencePaths": [
     ".agent-work/layers/gearbox/receipts/corrective-visual-gearbox-selector-menu-20260723.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "FB11-GEARBOX-20260724",
+    "summary": "Feedback 1.1 reports the right level-navigation arrow is visually reversed while typed previous/next routing remains correct.",
+    "evidencePath": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.1.md",
+    "invalidatedAt": "2026-07-23T11:03:13.226Z"
+  }
 }

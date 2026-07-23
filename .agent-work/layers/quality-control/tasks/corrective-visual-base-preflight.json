@@ -30,7 +30,7 @@
   "quality": {
     "mode": "enabling-only"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/quality/corrective-visual-base-layer-portrait/TARGET-OUTPUT.md",
     "docs/quality/corrective-visual-base-layer-portrait/RESOURCE-REPORT.md",

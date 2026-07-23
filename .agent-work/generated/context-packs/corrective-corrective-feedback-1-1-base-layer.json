@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-1-base-layer",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-1-base-layer.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 256,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T11:03:01.241Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/visual-review-base-layer-20260724-feedback-1.1.md",
+      "purpose": "Failure FB11-BASE-20260724: Feedback 1.1 reports slow released-plate physics, missing supported-screw tilt, gray portrait background bands, and delayed full-box occupant cleanup.",
+      "required": true,
+      "sha256": "37caa5a40a272aa72a5117fbd25368e7c03df2f2d8ddcc4f7d30740c6f684904",
+      "tokenEstimate": 159
+    }
+  ]
+}

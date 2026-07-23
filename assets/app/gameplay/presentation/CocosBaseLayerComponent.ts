@@ -497,7 +497,7 @@ export class CocosBaseLayerComponent extends Component {
 }
 
 function applyPortraitCameraBackground(owner: Component): void {
-  // The supplied background art is a 1x1 sky-blue swatch stretched over the
+  // The supplied background art is a 6x6 sky-blue swatch stretched over the
   // authored canvas. SHOW_ALL may add bands for a narrower browser; use the
   // same sky colour for the camera clear so the default grey never leaks
   // into the player-visible frame.

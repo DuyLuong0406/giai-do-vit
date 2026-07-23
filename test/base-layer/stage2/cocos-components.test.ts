@@ -170,7 +170,14 @@ test('concrete Cocos ports project config nodes and never own puzzle rules', () 
   const driver = readFileSync(DRIVER_PATH, 'utf8');
   assert.match(source, /TRAY_X\s*=\s*Object\.freeze\(\[-128, -64, 0, 64, 128\]/);
   assert.match(source, /BOX_X\s*=\s*Object\.freeze\(\[-178, 0, 178\]/);
+  assert.match(source, /configureLevel\(level: Readonly<PreparedRuntimeLevel>\)/);
+  assert.match(source, /#supportPoints\.set\(plate\.id/);
+  assert.match(source, /const centroidX = present\.reduce/);
+  assert.match(source, /Math\.max\(-850, motion\.y - motion\.velocity \* dt\)/);
+  assert.match(source, /Math\.min\(300, motion\.angularVelocity \+ 420 \* dt\)/);
   assert.match(source, /motion\.velocity|Math\.max\(-901/);
+  assert.match(source, /GameplayBackgroundFill/);
+  assert.match(source, /fillGraphics\.fillColor = new Color\(136, 214, 240, 255\)/);
   assert.match(source, /this\.input\.registerHole\(hole\.id, node\)/);
   assert.match(source, /this\.#track\(node\)/);
   assert.match(source, /node\.layer\s*=\s*parent\.layer/);

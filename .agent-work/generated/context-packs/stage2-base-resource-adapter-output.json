@@ -29,8 +29,8 @@
       "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
       "purpose": "Headless-testable input, presentation, lifecycle, contact, cleanup and audio orchestration.",
       "required": true,
-      "sha256": "3afa370e9a6ec0fefb065e81d0a6e896d0255846f6b9f4f6b464498ca6092e28",
-      "tokenEstimate": 5086
+      "sha256": "e49ff7c78fbb74d8e7be8f3263d6c81de65ad41035569e905db7f0889193467d",
+      "tokenEstimate": 5225
     },
     {
       "path": "assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts",
@@ -89,5 +89,5 @@
       "tokenEstimate": 1442
     }
   ],
-  "generatedAt": "2026-07-23T09:16:40.954Z"
+  "generatedAt": "2026-07-23T11:02:49.243Z"
 }

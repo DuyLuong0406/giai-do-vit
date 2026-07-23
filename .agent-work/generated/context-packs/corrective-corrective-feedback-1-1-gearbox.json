@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-1-gearbox",
+  "ownerLayerId": "gearbox",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-1-gearbox.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 256,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T11:03:13.226Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.1.md",
+      "purpose": "Failure FB11-GEARBOX-20260724: Feedback 1.1 reports the right level-navigation arrow is visually reversed while typed previous/next routing remains correct.",
+      "required": true,
+      "sha256": "89514ef9939ab3e4ed0c8f3b05777d809abb4e6b593d40e004541b9c339696dc",
+      "tokenEstimate": 103
+    }
+  ]
+}
