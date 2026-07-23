@@ -10,5 +10,6 @@
 | Producer ownership | PASS — Base Layer and Gearbox corrective tasks |
 
 The task activated and the logic/runtime source checks passed. A fresh Web
-build and runtime smoke remain required before completion; the first build
-attempt was blocked by the open Cocos Creator singleton, not by source errors.
+build and runtime smoke now pass; see `rounds/01/BUILD-AND-BOOT.md`. The first
+build attempt was blocked by the open Cocos Creator singleton, but the
+developer subsequently produced the required fresh artifact.

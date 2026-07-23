@@ -33,8 +33,10 @@ the project singleton (`Lock file can not be created`), so no new build
 directory was produced in this pass. The existing Web artifact is therefore
 not evidence for this corrective commit and must not be presented as fresh.
 
-The developer owns the final Chrome visual confirmation; logic-only QC records
-no screenshots or subjective visual verdict.
+Fresh Web build and runtime smoke now pass; see
+`docs/quality/corrective-feedback-1-1/rounds/01/BUILD-AND-BOOT.md`. The
+developer owns the final Chrome visual confirmation; logic-only QC records no
+screenshots or subjective visual verdict.
 
 ## Review guide
 

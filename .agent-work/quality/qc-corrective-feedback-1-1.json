@@ -11,7 +11,7 @@
   "verificationPlanPath": "docs/quality/corrective-feedback-1-1/VERIFICATION-PLAN.md",
   "verificationPlanSha256": "86a9a674f2b556539eec094d1e92b773e617969fe44b60dd8c0cd6d051e7fc1c",
   "executionPreflightPath": "docs/quality/corrective-feedback-1-1/EXECUTION-PREFLIGHT.md",
-  "executionPreflightSha256": "3b3ae2f7218a1f7710331a3d2c3698fdb7440039896b1d86cb28f8feb8484664",
+  "executionPreflightSha256": "9a58446ac24b1141fa196782ea7d03ccf29320a5013114da870d5fbb1f6b6768",
   "preflightStatus": "pass",
   "reviewRounds": [],
   "findings": []
