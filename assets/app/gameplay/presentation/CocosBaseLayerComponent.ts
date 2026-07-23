@@ -112,17 +112,19 @@ const SPRITE_RESOURCE_PATHS = Object.freeze({
     Plate_5H_1: 'source/textures/bea31e8f-6288-4036-ac1e-ace8bf407a74.6623a/spriteFrame',
   }),
   screws: Object.freeze({
-    yellow: 'source/textures/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc/spriteFrame',
-    green: 'source/textures/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49/spriteFrame',
-    pink: 'source/textures/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c/spriteFrame',
-    orange: 'source/textures/02fc1749-e02a-489f-8a28-30368c117f12.f44fd/spriteFrame',
+    // Hashes are opaque; these names follow the factual pixel palettes in the
+    // supplied reference package rather than hash ordering.
+    pink: 'source/textures/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc/spriteFrame',
+    yellow: 'source/textures/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49/spriteFrame',
+    orange: 'source/textures/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c/spriteFrame',
+    green: 'source/textures/02fc1749-e02a-489f-8a28-30368c117f12.f44fd/spriteFrame',
     brown: 'source/textures/809e3a37-1722-42ed-8bde-b6ce6518c1df.93b56/spriteFrame',
   }),
   boxes: Object.freeze({
-    yellow: 'source/textures/f1403a71-4bce-4328-855b-fa075d247f02.7cbd4/spriteFrame',
-    green: 'source/textures/d3313a73-3b64-40ce-91a9-b1ad6d9af197.d8081/spriteFrame',
-    pink: 'source/textures/1d202f3b-0fe0-4d9f-9ebc-17df3d35f803.716fa/spriteFrame',
-    orange: 'source/textures/82305dbb-0f1e-4986-b37f-48f773538518.77a12/spriteFrame',
+    pink: 'source/textures/f1403a71-4bce-4328-855b-fa075d247f02.7cbd4/spriteFrame',
+    yellow: 'source/textures/d3313a73-3b64-40ce-91a9-b1ad6d9af197.d8081/spriteFrame',
+    orange: 'source/textures/1d202f3b-0fe0-4d9f-9ebc-17df3d35f803.716fa/spriteFrame',
+    green: 'source/textures/82305dbb-0f1e-4986-b37f-48f773538518.77a12/spriteFrame',
     brown: 'source/textures/249b54c4-8807-4bb1-82f7-66e7bb07f751.d2997/spriteFrame',
   }),
   targetFallback: 'source/textures/75bedf56-ee26-4284-be1d-9cdb728058d9.4f131/spriteFrame',
@@ -241,12 +243,10 @@ export class CocosBaseLayerComponent extends Component {
 
   protected override onLoad(): void {
     game.frameRate = 60;
-    // Preserve the authored 720x1280 portrait composition at every browser
-    // aspect ratio. FIXED_WIDTH expands the design height on narrow screens,
-    // exposing the camera clear colour below the board and cropping the
-    // source composition. SHOW_ALL keeps the complete board/HUD projection
-    // visible and matches the Gearbox portrait policy.
-    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.SHOW_ALL);
+    // Match the supplied Cocos reference policy (Canvas fitWidth=true). The
+    // authored 720x1280 projection remains stable while the design height
+    // expands naturally on a narrow browser without a grey side band.
+    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.FIXED_WIDTH);
     applyPortraitCameraBackground(this);
     this.#bridge = Object.freeze({
       state: () => this.snapshot(),
@@ -498,13 +498,13 @@ export class CocosBaseLayerComponent extends Component {
 
 function applyPortraitCameraBackground(owner: Component): void {
   // The supplied background art is a 6x6 sky-blue swatch stretched over the
-  // authored canvas. SHOW_ALL may add bands for a narrower browser; use the
-  // same sky colour for the camera clear so the default grey never leaks
-  // into the player-visible frame.
+  // authored canvas. FIXED_WIDTH may expose additional design height on a
+  // narrow browser; use the same source sky colour so the default grey never
+  // leaks into the player-visible frame.
   const cameras = owner.node.scene?.getComponentsInChildren(Camera) ?? [];
   for (const camera of cameras) {
     if (camera.node.activeInHierarchy) {
-      camera.clearColor = new Color(126, 205, 228, 255);
+      camera.clearColor = new Color(136, 214, 240, 255);
     }
   }
 }

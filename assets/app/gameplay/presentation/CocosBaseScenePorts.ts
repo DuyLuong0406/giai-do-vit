@@ -79,16 +79,20 @@ export interface CocosBaseScenePortBundle {
   readonly dispose: () => void;
 }
 
+// Geometry is copied from the supplied GameScrewView projection: each target
+// box uses the source 84x240 art at a 2x horizontal projection, with 168-unit
+// centres and the first row centred around screen y=260 on a 720x1280 canvas.
 const BOX_X = Object.freeze([-178, 0, 178] as const);
-const BOX_Y = 408;
+const BOX_Y = 381;
 const BOX_SLOT_OFFSETS = Object.freeze([
   Object.freeze({ x: -40, y: -26 }),
   Object.freeze({ x: 40, y: -26 }),
   Object.freeze({ x: 0, y: 26 }),
 ]);
 const TRAY_X = Object.freeze([-128, -64, 0, 64, 128] as const);
-const TRAY_Y = 210;
-const BOARD_Y = -105;
+const TRAY_Y = 200;
+// Packed reference GameScrewView.gameContent transform.
+const BOARD_Y = -163.187;
 
 type SettledScrewDestination =
   | Readonly<{ kind: 'target-box'; index: number; slot: number }>
@@ -760,7 +764,7 @@ class ScenePresentationPort implements CocosPresentationPort {
     backgroundFill.layer = this.roots.runtimeRoot.layer;
     const fillGraphics = backgroundFill.addComponent(Graphics);
     fillGraphics.fillColor = new Color(136, 214, 240, 255);
-    fillGraphics.fillRect(-360, -640, 720, 1280);
+    fillGraphics.fillRect(-360, -640, 720, 780);
     backgroundFill.setSiblingIndex(0);
     this.#track(backgroundFill);
 
@@ -774,8 +778,36 @@ class ScenePresentationPort implements CocosPresentationPort {
     background.setSiblingIndex(1);
     this.#track(background);
 
-    const title = labelNode(`Cấp độ : ${displayNumber}`, this.roots.hudRoot, 30);
+    // The reference uses the pale source primitive above the board and the
+    // cyan primitive below it.  The project has no large background bitmap;
+    // these exact source colours preserve the authored split at every aspect.
+    const skyFill = new Node('GameplaySkyFill');
+    skyFill.setParent(this.roots.runtimeRoot);
+    skyFill.layer = this.roots.runtimeRoot.layer;
+    const skyGraphics = skyFill.addComponent(Graphics);
+    skyGraphics.fillColor = new Color(220, 246, 255, 255);
+    skyGraphics.fillRect(-360, 140, 720, 500);
+    skyFill.setSiblingIndex(2);
+    this.#track(skyFill);
+
+    const titlePill = new Node('LevelTitlePill');
+    titlePill.setParent(this.roots.hudRoot);
+    titlePill.layer = this.roots.hudRoot.layer;
+    titlePill.setPosition(0, 548);
+    const titlePillTransform = titlePill.addComponent(UITransform);
+    titlePillTransform.setContentSize(200, 44);
+    const titlePillGraphics = titlePill.addComponent(Graphics);
+    titlePillGraphics.fillColor = new Color(67, 89, 97, 255);
+    titlePillGraphics.roundRect(-100, -22, 200, 44, 22);
+    titlePillGraphics.fill();
+    this.#track(titlePill);
+
+    const title = labelNode(`Cấp độ : ${displayNumber}`, this.roots.hudRoot, 30, 240);
     title.node.setPosition(0, 548);
+    title.color = new Color(255, 255, 255, 255);
+    const titleOutline = title.node.addComponent(LabelOutline);
+    titleOutline.width = 2;
+    titleOutline.color = new Color(40, 62, 70, 255);
     this.#track(title.node);
 
     const close = spriteNode('Close', this.art.close, this.roots.hudRoot, 70, 70);
@@ -789,8 +821,8 @@ class ScenePresentationPort implements CocosPresentationPort {
         `TargetBox:${index}`,
         this.art.targetBoxes[paletteId],
         this.roots.hudRoot,
-        126,
-        180,
+        168,
+        240,
       );
       box.setPosition(BOX_X[index], BOX_Y);
       this.#boxNodes.push(box);
@@ -832,20 +864,24 @@ class ScenePresentationPort implements CocosPresentationPort {
       148,
       96,
     );
-    progress.setPosition(278, 100);
+    progress.setPosition(278, 202);
     this.#track(progress);
     const fill = spriteNode(
       'ProgressFill',
       this.art.progressFill,
       this.roots.hudRoot,
-      53,
+      148,
       40,
     );
-    fill.setPosition(278, 52);
+    fill.setPosition(278, 162);
     this.#progressFill = fill;
     this.#track(fill);
-    const progressLabel = labelNode('Tiến độ 0%', this.roots.hudRoot, 26);
-    progressLabel.node.setPosition(245, 62);
+    const progressLabel = labelNode('Tiến độ 0%', this.roots.hudRoot, 26, 190);
+    progressLabel.node.setPosition(265, 162);
+    progressLabel.color = new Color(255, 255, 255, 255);
+    const progressOutline = progressLabel.node.addComponent(LabelOutline);
+    progressOutline.width = 3;
+    progressOutline.color = new Color(63, 94, 106, 255);
     this.#progressLabel = progressLabel;
     this.#track(progressLabel.node);
   }
@@ -941,12 +977,12 @@ function spriteNode(
   return node;
 }
 
-function labelNode(text: string, parent: Node, fontSize: number): Label {
+function labelNode(text: string, parent: Node, fontSize: number, width = 360): Label {
   const node = new Node(`Label:${text}`);
   node.setParent(parent);
   node.layer = parent.layer;
   const transform = node.addComponent(UITransform);
-  transform.setContentSize(360, fontSize + 16);
+  transform.setContentSize(width, fontSize + 16);
   const label = node.addComponent(Label);
   label.string = text;
   label.fontSize = fontSize;
