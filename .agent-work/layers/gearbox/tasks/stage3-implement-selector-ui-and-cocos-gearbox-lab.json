@@ -3,7 +3,7 @@
   "id": "stage3-implement-selector-ui-and-cocos-gearbox-lab",
   "layerId": "gearbox",
   "kind": "delivery",
-  "status": "active",
+  "status": "completed",
   "title": "Implement the config-driven selector UI and Cocos GearboxLab",
   "acceptanceIds": [
     "GBX-S3-UI-CATALOG-001",
@@ -56,5 +56,12 @@
     "qualityCheckId": "qc-stage3-selector-ui-and-cocos-gearbox-lab",
     "evidenceMode": "logic-only"
   },
-  "needsRevalidation": false
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/02/VERIFICATION.md",
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/02/logic/test-output.txt",
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/02/runtime/cocos-runtime-trace.json",
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/02/build/build-and-boot.txt",
+    "docs/gearbox/STAGE3-REVIEW-GUIDE.md"
+  ]
 }
