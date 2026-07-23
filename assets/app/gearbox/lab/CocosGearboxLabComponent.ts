@@ -106,6 +106,21 @@ export class CocosGearboxLabComponent extends Component {
   @property({ type: Label, tooltip: 'One-based selected-level label.' })
   selectedLevelLabel: Label | null = null;
 
+  @property({ type: Label, tooltip: 'Selector title label.' })
+  titleLabel: Label | null = null;
+
+  @property({ type: Label, tooltip: 'Selector instruction label.' })
+  instructionLabel: Label | null = null;
+
+  @property({ type: Label, tooltip: 'First-clear reward heading label.' })
+  firstClearHeadingLabel: Label | null = null;
+
+  @property({ type: Label, tooltip: 'Reward multiplier label.' })
+  rewardMultiplierLabel: Label | null = null;
+
+  @property({ type: Label, tooltip: 'Challenge button label.' })
+  challengeLabel: Label | null = null;
+
   @property({ type: Button, tooltip: 'Challenge action bound to Gearbox.' })
   challengeButton: Button | null = null;
 
@@ -141,11 +156,13 @@ export class CocosGearboxLabComponent extends Component {
   #controlsBound = false;
 
   protected override onLoad(): void {
-    // The selector owns the portrait presentation policy. SHOW_ALL keeps the
-    // approved 720x1280 composition intact on narrow and wide browser viewports
-    // while the page background fills the intentional letterbox bands.
-    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.SHOW_ALL);
+    // The selector owns the portrait presentation policy. FIXED_WIDTH keeps
+    // the approved 720px composition filled on portrait browser viewports;
+    // the page background supplies only the intentional top/bottom bands
+    // when the viewport is taller than the 720:1280 design ratio.
+    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.FIXED_WIDTH);
     applyPortraitPageBackground();
+    this.#applyStaticText();
     this.#bindControls();
     this.#setVisibleLayer('selector');
     this.#bridge = Object.freeze({
@@ -422,6 +439,22 @@ export class CocosGearboxLabComponent extends Component {
     const snapshot = controller.state();
     this.#renderSelector(snapshot.selection, snapshot.running);
     this.#setVisibleLayer(snapshot.view);
+  }
+
+  #applyStaticText(): void {
+    // Keep player-facing Vietnamese in the typed source rather than relying
+    // on the editor's legacy scene-string encoding (which can round-trip
+    // non-ASCII glyphs as replacement characters).
+    if (this.titleLabel) this.titleLabel.string = 'Tháo ốc';
+    if (this.instructionLabel) {
+      this.instructionLabel.string =
+        'Nhấp vào mũi tên trái và phải để chọn cấp độ';
+    }
+    if (this.firstClearHeadingLabel) {
+      this.firstClearHeadingLabel.string = 'Tiền thưởng lần đầu';
+    }
+    if (this.rewardMultiplierLabel) this.rewardMultiplierLabel.string = 'X2';
+    if (this.challengeLabel) this.challengeLabel.string = 'Thử thách';
   }
 
   #renderSelector(
