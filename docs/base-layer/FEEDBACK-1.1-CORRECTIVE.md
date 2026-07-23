@@ -54,3 +54,11 @@ no screenshots or subjective visual verdict.
 
 The physics remains a deterministic presentation adapter, not a rigid-body
 engine. The domain lifecycle and terminal facts remain authoritative.
+
+## Handoff snapshot
+
+- Commit: `bae640b1dd83e119cdb5e41cc2f691d6e2820238`
+- Exact snapshot: `.agent-work/cache/review-snapshots/20260723T111258Z-bae640b1dd83-feedback-1-1-corrective`
+- Snapshot verification: 1,153 files, inventory digest
+  `e914d7430fdbdf78c09f5802800027cc04ae5a97ba4c1a37f0d919b678a0640e`,
+  `0` mismatches.
