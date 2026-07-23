@@ -1,0 +1,19 @@
+Stage 3 logic review round 02
+Command: node tools/run-typescript.mjs --test test/gearbox/stage3/*.test.ts
+Working directory: D:/workspace/cocos-games/giai-do-vit
+Runtime: native transform-types on Node v24.17.0
+Date: 2026-07-23
+
+Result: PASS
+Tests: 26
+Passed: 26
+Failed: 0
+Skipped: 0
+Cancelled: 0
+
+The suite covers the Cocos Base adapter, finite selector projection and
+locked/playable/completed flows, exact frozen inputs, busy/cancel/error release,
+factual output preservation, catalog completion, production bridge and Lab
+delegation, deterministic ten-level comparison, Preparation/Post contracts,
+save/event/navigation ordering, replay and committed-but-unpersisted failure.
+No required skip or failure was observed.
