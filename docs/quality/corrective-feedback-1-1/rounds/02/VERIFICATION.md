@@ -15,7 +15,7 @@ does not claim visual approval; the project uses logic-only QC.
 | Cocos Skills package validation | PASS |
 | Reference package validation | PASS with declared input gaps |
 | Framework-learning validation | PASS — 0 pending entries |
-| Web artifact refresh | BLOCKED — Creator 3.8.8 builder singleton/API issue |
+| Web artifact refresh | PASS — isolated Cocos CLI build exit 36; 167 files in `build/web-mobile-corrective-final` |
 
 ## Runtime smoke correction
 
@@ -26,8 +26,13 @@ Cocos Skills `component_set_reference` API and committed as `94d0132`:
 `resultPanelArt`, win/lose banners, result button, reward icon and confetti
 frames now resolve from supplied source assets.
 
-Preview boot and interaction should be rerun after this commit; the previous
-missing-`resultPanelArt` failure is no longer an acceptable result.
+Fresh Cocos Preview boot and interaction after this commit are PASS: the
+Gearbox selection reports playable/challengeEnabled, then the challenge click
+emits `challenge-requested` and immutable `BASE_ENTER` with no runtime errors.
+
+The standalone Web Mobile artifact was built from an isolated exact source copy
+using Cocos Creator 3.8.8 `--project ... --build "platform=web-mobile"` (official
+exit code 36), then copied to `build/web-mobile-corrective-final` (167 files).
 
 ## Source/resource findings
 

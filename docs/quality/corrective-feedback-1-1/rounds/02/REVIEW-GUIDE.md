@@ -42,11 +42,10 @@ commit snapshot; automated QC remains logic-only by project policy.
 
 ## Known limitations
 
-- Cocos Creator 3.8.8's local builder currently returns `builder - build` and
-  CLI launch is blocked by the already-open editor singleton. The previous
-  `build/web-mobile-001` is therefore not treated as evidence for this commit;
-  a fresh Web Mobile build must be produced from the snapshot/editor before
-  final visual sign-off.
+- Direct build from the live editor workspace can hit a locked `temp/logs` file;
+  the verified handoff uses an isolated copy of the exact source commit and
+  Cocos Creator 3.8.8 CLI `--project` build. The resulting artifact is
+  `build/web-mobile-corrective-final` (167 files, official exit code 36).
 - No screenshot or visual verdict is recorded by QC, per the approved
   logic-only policy. Developer visual confirmation is still required.
 - The five optional static-label `@property` references in Gearbox remain
@@ -60,6 +59,7 @@ commit snapshot; automated QC remains logic-only by project policy.
 - Base corrective: `02a3ea2` (`fix(base): align gameplay projection with supplied reference`).
 - Gearbox corrective: `b6453d3` (`fix(gearbox): align selector visuals with supplied reference`).
 - Runtime resource wiring: `94d0132` (`fix(runtime): wire feedback art in gearbox base scene`).
+- Runtime/build verification docs: `b646cea` plus the final build verification commit.
 - This review guide and verification record are committed in the final docs
   snapshot commit. The next action is developer visual review and fresh Web
   build; no new stage gate is claimed here.
