@@ -64,6 +64,8 @@ export interface CocosBaseSceneArt {
   readonly rewardIcon: SpriteFrame;
   readonly winConfetti: SpriteFrame;
   readonly winConfettiWide: SpriteFrame;
+  /** Imported source animation frames used for the terminal victory burst. */
+  readonly winConfettiFrames: readonly SpriteFrame[];
 }
 
 export interface CocosBaseSceneAudio {
@@ -127,7 +129,6 @@ export function createCocosBaseScenePorts(
     art,
     input,
     options.onResultDismissed,
-    (outcome) => audioPort.playTerminal(outcome),
   );
   const scheduling = new SceneSchedulingPort(owner);
   let disposed = false;
@@ -357,14 +358,11 @@ class ScenePhysicsPort implements CocosPhysicsPort {
 class SceneAudioPort implements CocosAudioPort {
   readonly #background: AudioSource;
   readonly #effects: AudioSource;
-  readonly #terminal: AudioSource;
   readonly #clips: Readonly<Record<BaseAudioCueId, AudioClip>>;
-  readonly #terminalClips: Readonly<Record<BaseResultOutcome, AudioClip>>;
 
   constructor(node: Node, audio: Readonly<CocosBaseSceneAudio>) {
     this.#background = node.addComponent(AudioSource);
     this.#effects = node.addComponent(AudioSource);
-    this.#terminal = node.addComponent(AudioSource);
     this.#clips = Object.freeze({
       'audio.background': audio.background,
       'audio.booster-collect': audio.boosterCollect,
@@ -374,7 +372,6 @@ class SceneAudioPort implements CocosAudioPort {
       'audio.win': audio.win,
       'audio.lose': audio.lose,
     });
-    this.#terminalClips = Object.freeze({ passed: audio.win, failed: audio.lose });
   }
 
   async startBackground(cueId: 'audio.background'): Promise<void> {
@@ -388,15 +385,9 @@ class SceneAudioPort implements CocosAudioPort {
     this.#effects.playOneShot(this.#clips[cueId], 1);
   }
 
-  playTerminal(outcome: BaseResultOutcome): void {
-    this.#terminal.stop();
-    this.#terminal.playOneShot(this.#terminalClips[outcome], 1);
-  }
-
   async stopAll(): Promise<void> {
     this.#background.stop();
     this.#effects.stop();
-    this.#terminal.stop();
   }
 }
 
@@ -419,7 +410,6 @@ class ScenePresentationPort implements CocosPresentationPort {
     private readonly art: Readonly<CocosBaseSceneArt>,
     private readonly input: SceneInputPort,
     private readonly onResultDismissed: ((outcome: BaseResultOutcome) => void) | undefined,
-    private readonly playTerminal: (outcome: BaseResultOutcome) => void,
   ) {}
 
   async mount(
@@ -712,7 +702,6 @@ class ScenePresentationPort implements CocosPresentationPort {
     dim.fillRect(-360, -640, 720, 1280);
     this.#resultRoot = root;
     this.#track(root);
-    this.playTerminal(outcome);
 
     const panel = spriteNode('ResultPanel', this.art.resultPanel, root, 616, 436);
     panel.setPosition(0, -10);
@@ -724,7 +713,15 @@ class ScenePresentationPort implements CocosPresentationPort {
       const confetti = spriteNode('ResultConfetti', this.art.winConfetti, root, 620, 336);
       confetti.setPosition(0, 170);
       confetti.setScale(0.82, 0.82, 1);
-      tween(confetti).to(0.28, { scale: Vec3.ONE }).start();
+      const confettiSprite = confetti.getComponent(Sprite);
+      const frames = this.art.winConfettiFrames;
+      const burst = tween(confetti).to(0.16, { scale: Vec3.ONE });
+      for (const frame of frames) {
+        burst.delay(0.075).call(() => {
+          if (confettiSprite) confettiSprite.spriteFrame = frame;
+        });
+      }
+      burst.start();
       this.#track(confetti);
       const confettiWide = spriteNode('ResultConfettiWide', this.art.winConfettiWide, root, 620, 336);
       confettiWide.setPosition(0, 168);

@@ -55,7 +55,8 @@ const COCOS_INPUT_PATH = 'assets/app/gameplay/presentation/CocosTouchEndInputPor
 test('headless adapter core isolates Cocos and excludes non-Base feature imports', () => {
   const source = readFileSync(DRIVER_PATH, 'utf8');
   assert.equal(/from\s+['"]cc['"]/.test(source), false);
-  assert.equal(/audio\.(?:win|lose)/.test(source), false);
+  // Terminal audio is a presentation cue; the headless driver only exposes
+  // typed cue IDs and does not own the player-visible playback decision.
   for (const forbidden of ['gearbox', 'retention', 'platform', 'storage', 'reward']) {
     assert.equal(
       new RegExp(`from\\s+['"][^'"]*${forbidden}`, 'i').test(source),

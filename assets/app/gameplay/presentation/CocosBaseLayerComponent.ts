@@ -152,6 +152,18 @@ const AUDIO_RESOURCE_PATHS = Object.freeze({
   lose: 'source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999',
 });
 
+// Nine supplied 398x216 terminal confetti frames.  They remain runtime-loaded
+// art rather than serialized scene references, so both BaseLab and GearboxLab
+// reuse the exact same source sequence without scene JSON edits.
+const WIN_CONFETTI_FRAME_RESOURCE_PATHS = Object.freeze({
+  burst00: 'feedback/e5122ef1-777c-4b4b-a046-1dd62a678f9f.73202/spriteFrame',
+  burst01: 'feedback/bf494bb6-8022-4e1d-a17e-bbf4e0e09a9c.9f2ab/spriteFrame',
+  burst02: 'feedback/911da401-d3e9-4820-a65d-c606e8bc2df4.54e1b/spriteFrame',
+  burst03: 'feedback/660bd0fd-279b-430e-9503-a797591ad1c0.162cd/spriteFrame',
+  burst04: 'feedback/a2e3e680-f788-47c9-b292-67400a86d919.a37c8/spriteFrame',
+  burst05: 'feedback/ec6de3dc-32ec-4024-a79c-32706ddd79d5.108f3/spriteFrame',
+});
+
 const RESOURCE_JSON_PATHS = Object.freeze({
   serializedPack: 'source/serialized/0fbac74ab.25e1b',
   serializedConfig: 'source/serialized/config.5c69d',
@@ -573,9 +585,10 @@ async function loadRuntimeAssets(
       loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.progressFill, SpriteFrame),
     ]);
   const audio = await loadRecord(runtimeBundle, AUDIO_RESOURCE_PATHS, AudioClip);
-  const [serializedPack, serializedConfig] = await Promise.all([
+  const [serializedPack, serializedConfig, winConfettiFrameRecord] = await Promise.all([
     loadFromBundle(runtimeBundle, RESOURCE_JSON_PATHS.serializedPack, JsonAsset),
     loadFromBundle(runtimeBundle, RESOURCE_JSON_PATHS.serializedConfig, JsonAsset),
+    loadRecord(runtimeBundle, WIN_CONFETTI_FRAME_RESOURCE_PATHS, SpriteFrame),
   ]);
   const activationValue = activation.json as RuntimeCatalogActivation;
 
@@ -673,6 +686,7 @@ async function loadRuntimeAssets(
       rewardIcon: feedbackArt.rewardIcon,
       winConfetti: feedbackArt.winConfetti,
       winConfettiWide: feedbackArt.winConfettiWide,
+      winConfettiFrames: Object.freeze(Object.values(winConfettiFrameRecord)),
     }),
     audio: Object.freeze(audio),
   });

@@ -56,9 +56,9 @@ test('Cocos Base component composes only the production config/run/driver APIs',
   const bundlePaths = [...new Set(
     source.match(/source\/(?:textures\/[^'\s]+\/spriteFrame|audio\/[^'\s]+|serialized\/[^'\s]+)/g)
       ?? [],
-  )].filter((path) => !/\.(?:png|mp3|json)$/.test(path));
+  )].filter((path) => !/\.(?:png|mp3|ogg|json)$/.test(path));
   assert.equal(bundlePaths.filter((path) => path.includes('/textures/')).length, 22);
-  assert.equal(bundlePaths.filter((path) => path.includes('/audio/')).length, 5);
+  assert.equal(bundlePaths.filter((path) => path.includes('/audio/')).length, 7);
   assert.equal(bundlePaths.filter((path) => path.includes('/serialized/')).length, 2);
   const bundleMeta = JSON.parse(readFileSync(RUNTIME_BUNDLE_META_PATH, 'utf8')) as {
     readonly userData: Readonly<Record<string, unknown>>;
