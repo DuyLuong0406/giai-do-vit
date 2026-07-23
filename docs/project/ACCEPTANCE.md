@@ -8,16 +8,16 @@
 | Stage 1 | **FROZEN AND COMMITTED** | Exact approved baseline is commit `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b`. |
 | Gate 1 | **APPROVED** | Exact developer sentence: `Phê duyệt Gate 1, bắt đầu Stage 2`. |
 | Stage 2 | **DEVELOPER-APPROVED / PRODUCT GATE CLOSED** | Exact candidate `f52f7d334eb58d0e05aacacd499490c7876162a4` is approved under the logic/runtime-only automated-QC rule. |
-| Automated QC direction effective `2026-07-22` | **RECORDED / FRAMEWORK SUPPORT PENDING** | Codex runs logic/runtime checks only; Codex does not capture screenshots or judge visual fidelity, game feel or balance; developer visual/manual review uses isolated committed snapshots. |
+| Logic-only QC control plane | **PROJECT-ADOPTED / ORCHESTRATOR ACTIVATION BOUNDARY** | The durable 2026-07-23 record selects `logic-only` against exact reviewed commit `bdb23b08d9fc25eccdbc37d69c488814e46061e0`; Codex uses objective logic/runtime/build evidence only, while developer manual review remains separate. |
 | Cocos tool operating rule effective `2026-07-22` | **RECORDED / PROJECT-CORE AUTHORITY** | Cocos mutations use Cocos Skills REST; objective web smoke/runtime uses the Codex in-app Browser; Computer Use is off unless explicitly re-enabled for one named action; a missing API produces one manual user action rather than scene-JSON editing or machine takeover. |
-| Existing Stage 2 machine quality check | **UNCHANGED / READY FOR IMPLEMENTATION** | `qc-stage2-base-layer-ten-levels` cannot become `passed` from logic results or snapshots under the pinned player-visible validator. |
-| Base implementation | **APPROVED OUTPUT / TASK STILL ACTIVE** | Production component/Lab, saved scene, exact bundle and Web Mobile logic smoke are approved; pinned task completion remains mechanically blocked by the unchanged player-visible validator. |
+| Existing Stage 2 machine quality check | **UNTOUCHED AT ADOPTION WRITE / OFFICIAL RECONFIGURATION REQUIRED** | Project does not hand-edit it. The orchestrator pins the adoption SHA and uses `quality-reconfigure` only while the legacy preflight has no review round/finding. |
+| Base implementation | **APPROVED OUTPUT / LIFECYCLE OWNED BY ORCHESTRATOR** | Production component/Lab, saved scene, exact bundle and Web Mobile logic smoke remain approved; later lifecycle transition must use the selected-mode CLI and independent QC, never a Project-doc claim. |
 | Base import/compile | **BOUNDED PASS** | Commit `ab0ec014d90ceaf2250be6411e8138977547cf96` proves import/compile closure only, not a scene, Lab, visual PASS or Gate 2. |
 | Cocos setup routing | **COMPLETED / OWNER-ROUTED** | Four Neutral metas, portrait project settings, persisted Base scene and exact 28 global/sibling/game-kit metas have owning completion evidence in the approved commit. |
 | Pinned scene/Preview tooling | **GAP VERIFIED / STAGE 2 WORKAROUND COMPLETE** | Skills For Cocos 1.3.0 still lacks scene-create/Save As and Preview launch/current-URL support. Stage 2 obtained its saved scene/build through the approved narrow manual-action and authenticated verification route; no screenshot QC was performed. |
 | Gate 2 | **APPROVED** | Exact developer sentence `Phê duyệt Gate 2` on `2026-07-22`; no visual or machine-QC `PASS` is inferred. |
 | Stage 3 | **OPEN** | Exact developer direction opens only the two-phase Gearbox and its independent Lab. |
-| Gearbox implementation | **HEADLESS CORE COMPLETE / COCOS UI GATED** | The stable Gearbox owner has completed and verified the two-phase core and pure Lab; Cocos UI still requires approved inventory and exact ownership. |
+| Gearbox implementation | **HEADLESS CORE COMPLETE / COCOS UI GATED** | The stable Gearbox owner has completed and verified the two-phase core and pure Lab; the conditional reuse-only art mechanism and exact ownership are recorded, while the actual inventory hash remains pending. |
 | Retention implementation / Stage 4 | **CLOSED** | No production retention or later-stage authority follows from this opening. |
 
 Project-level PASS below means the named headless document/evidence condition
@@ -30,6 +30,26 @@ Gate 2 record separately approves the exact Stage 2 Base runtime candidate
 under the logic-only rule. It does not turn intentionally absent screenshots
 or subjective review into a visual or machine quality `PASS`.
 
+## Logic-only QC control-plane adoption acceptance
+
+Current authority:
+[`QC-LOGIC-ONLY-ADOPTION-20260723.md`](QC-LOGIC-ONLY-ADOPTION-20260723.md).
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-QC-LOGIC-ONLY-ADOPTION-001` | **PASS (project policy)** | The durable adoption binds approved request `logic-only-qc-mode-v1`, branch `codex/logic-only-qc-mode`, target `main`, exact reviewed commit `bdb23b08d9fc25eccdbc37d69c488814e46061e0`, the developer's later narrow use-before-merge authority and one SHA-pinnable approval record. |
+| `PRJ-QC-MANUAL-OWNER-001` | **PASS (separate ownership)** | Independent QC owns objective logic/runtime/build evidence; `developer` owns separate manual visual review. Codex performs no interactive visual inspection, screenshot QC, viewport claim or subjective visual/game-feel/balance judgment. |
+| `PRJ-QC-SNAPSHOT-SEPARATION-001` | **PASS (non-QC boundary)** | Exact-commit snapshots and Project-owned manual-review receipts remain outside `docs/quality`; neither may change a QC verdict, producer task, gate or release by itself. |
+| `PRJ-S3-QC-BOUNDARY-001` | **PASS (activation contract)** | Stage 3 player-visible work remains `quality.mode: player-visible`, selects `logic-only`, requires QC-owned verification plan/execution preflight before activation and later requires three distinct hashed logic/runtime/build buckets for independent completion. |
+| `PRJ-FRAMEWORK-TEMP-SYNC-001` | **PASS (narrow exception)** | The game may consume only the exact approved control-plane commit without waiting for merge; it creates no live framework dependency, changes no `GAME_KIT_VERSION`, claims no merge/release and grants no other cross-repository authority. |
+| `PRJ-FL-S3-QC-001` | **PASS (non-final checkpoint)** | Checkpoint `stage3-logic-only-qc-adoption-20260723` updates existing gap `FW-CAP-006`, creates no duplicate root cause/action/request, preserves the shared-framework merge/release boundary and keeps Gate 3/Stage 4 closed. |
+
+The Project task writes no workspace, quality manifest or `docs/quality`
+artifact. The orchestrator must insert the exact adoption hash and approval
+fields into workspace policy, then use the official CLI for any untouched
+legacy-check transition. The QC owner separately creates Stage 3 plans,
+preflight and review evidence.
+
 ## Stage 3 opening and Gearbox handoff acceptance
 
 | ID | Result | Acceptance oracle |
@@ -37,9 +57,26 @@ or subjective review into a visual or machine quality `PASS`.
 | `PRJ-S3-OPEN-001` | **PASS** | [`STAGE-3-OPENING-20260722.md`](STAGE-3-OPENING-20260722.md) preserves the exact developer direction and opens only Stage 3 Gearbox after approved Gate 2. |
 | `PRJ-S3-GEARBOX-HANDOFF-001` | **PASS** | [`STAGE-3-PLAN.md`](STAGE-3-PLAN.md) defines exactly Preparation/Post, the production Base adapter, injected mocks/recorders, GearboxLab, failure matrix and Gate 3 blockers. Headless work precedes Cocos UI, which is gated by approved element inventory/report and exact ownership. |
 | `PRJ-S3-SAVE-TRACE-BOUNDARY-001` | **PASS** | The injected Stage 3 save port is Lab/fake trace evidence only, not production persistence. An `advanced` or `catalog-completed` command commits before save; save failure terminates with `committed: true`, `persisted: false`, no success event/navigation and no retry, rollback or recovery. `replay` skips save and cannot repair a prior failure; `runId` is correlation-only with no processed-run/save-repair ledger. |
-| `PRJ-S3-LOGIC-QC-BOUNDARY-001` | **PASS (truth boundary)** | Stage 3 uses logic/runtime tests and objective in-app Browser smoke only. It captures no QC screenshot, makes no subjective judgment and does not alter the existing `ready-for-implementation` machine record. |
+| `PRJ-S3-LOGIC-QC-BOUNDARY-001` | **PASS (historical opening truth, later machine support adopted)** | Stage 3 uses objective checks and no screenshot/subjective review. At opening, the legacy check stayed unchanged; the later 2026-07-23 adoption now permits an official logic-only transition through orchestrator/QC ownership without rewriting this point-in-time fact. |
 | `PRJ-S3-STAGE4-CLOSED-001` | **PASS** | Production retention, production persistence/rewards/platform behavior, Stage 4 and later gates remain closed until explicit Gate 3 approval. |
 | `PRJ-FL-S3-OPEN-001` | **PASS (non-final checkpoint)** | Learning checkpoint `stage3-open-gearbox-20260722` reuses `FW-CAP-004` and `FW-CAP-006`, adds no duplicate entry/action/request and grants no framework mutation authority. |
+
+## Stage 3 selector art delegation acceptance
+
+Current authority:
+[`STAGE-3-ART-DECISION-20260722.md`](STAGE-3-ART-DECISION-20260722.md).
+
+| ID | Result | Acceptance oracle |
+| --- | --- | --- |
+| `PRJ-S3-ART-AUTH-001` | **PASS (conditional authority recorded)** | The exact developer sentence is preserved and authorizes automatic approval only after the subsequent frozen inventory satisfies every stated machine condition. This row does not approve an unknown hash. |
+| `PRJ-S3-REUSE-STYLE-001` | **PASS (reuse-only exception)** | Exhaustive supplied-input audit reports important missing assets `NONE`. Only byte-exact supplied PNGs plus runtime text/primitives are authorized; generation, reskinning, replacement art and style probes are excluded. |
+| `PRJ-S3-ART-HASH-001` | **PASS (binding requirement, hash pending)** | The Gearbox inventory task must reach `100%` semantic coverage, zero unresolved/`needs-clarification`, minimum confidence `0.8`, important missing `NONE`, then record its actual canonical hash with decision ID `stage3-selector-art-delegated-auto-approval-20260722`. Any later semantic change requires a new hash and re-evaluation. |
+| `PRJ-S3-UI-OWNERSHIP-001` | **PASS (routing only)** | Current workspace scopes route `.game-art/ui/gearbox-selector`, `extensions/gearbox-lab` and `docs/evidence/gearbox/selector-ui` to Gearbox, and `assets/app/gearbox.meta` to Integration. This grants no layout/runtime/QC/Gate 3 approval. |
+
+The art decision does not create a `layout-spec.json`, import an asset, mutate a
+Cocos scene, change the machine quality check, approve visual fidelity or open
+Gate 3/Stage 4. It is a prerequisite contract for the next Gearbox-owned
+inventory task only.
 
 ## Gate 2 approval acceptance
 
@@ -63,7 +100,11 @@ not a machine player-visible QC `PASS`.
 | `PRJ-S2-META-ROUTING-001` | **PASS (work control)** | Neutral's four contract metas remain complete at `5c0a7c4`. Both Integration setup tasks are completed with owner receipts: portrait settings and persisted scene state pass, and the exact 28 global/sibling/game-kit metas pass 28/28 AssetDB and identity checks. |
 | `PRJ-S2-NEXT-SLICE-001` | **PASS / HISTORICAL SUPERSEDED HANDOFF** | The former capability-aware Stage 2 handoff is satisfied by the approved runtime candidate. Its no-screenshot/no-subjective-review boundary remains current, as does the unchanged `ready-for-implementation` machine check. Its pre-opening statement that Stage 3 stayed closed is superseded: Stage 3 two-phase Gearbox is now open. |
 
-## Logic-only automated QC and milestone-snapshot decision acceptance
+## Historical predecessor logic-only intent and snapshot decision acceptance
+
+This section preserves the 2026-07-22 unsupported-mode truth. The current
+machine-supported authority is the 2026-07-23 adoption above; the predecessor
+file and these point-in-time acceptance results are not rewritten.
 
 | ID | Result | Acceptance oracle |
 | --- | --- | --- |
@@ -511,11 +552,12 @@ Gate 2 PASS may be inferred from tests or snapshots.
 
 - Screenshot and subjective visual-fidelity, game-feel and balancing review
   were intentionally not performed under the approved logic-only rule.
-- The quality check remains `ready-for-implementation` with zero review rounds;
-  it is not a machine player-visible `PASS`.
-- The Base task remains active because the pinned validator rejects mechanical
-  completion unless that quality check is `passed`; no false completion is
-  written.
+- At Project-adoption write time, the untouched Stage 2 check remains at its
+  legacy preflight state. Its official evidence-mode transition belongs to the
+  orchestrator and QC after the workspace pins the exact adoption hash; Project
+  writes no false `PASS` or hand-edited lifecycle state.
+- The selected mode requires objective logic, runtime and build artifacts. It
+  makes no visual, game-feel or balancing claim.
 - No measured five-player/three-seed duration cohort or formal visual, motion,
   audio, physics, responsive or performance tolerance exists.
 - No approved production persistence/default-state, migration, durable command

@@ -12,8 +12,9 @@ Use this standard for Base Layer, Gearbox, retention-feature and integration lab
 ## One-shot execution
 
 - Edit data before execution, validate it, create an immutable request, then run.
-- `Preview in Editor` may be used for fast development interaction, but it is not final player-visible evidence.
-- For player-visible acceptance, ask Cocos to start Browser Preview, query the current URL/port and open it in Google Chrome. Never construct or hard-code a preview URL.
+- `Preview in Editor` may be used for fast development interaction, but it is not final Chrome visual evidence.
+- In `chrome-visual`, ask Cocos to start Browser Preview, query the current URL/port and open it in Google Chrome. Never construct or hard-code a preview URL.
+- In approved `logic-only`, exercise the same production API/Lab route through deterministic logic, runtime and build/boot evidence. Do not perform interactive visual browser inspection or capture screenshots as QC evidence; automated headless browser execution is allowed only for objective boot/runtime logs or machine-readable traces.
 - Expose an explicit Stop control for editor-native preview. A gameplay run reaching terminal output does not stop Play mode automatically because the developer may still need to inspect results.
 - Do not require live panel-to-runtime synchronization unless a later approved use case needs it.
 - Do not mutate live private state from the panel.

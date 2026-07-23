@@ -7,7 +7,9 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   statSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
@@ -17,6 +19,9 @@ const scriptPath = fileURLToPath(import.meta.url);
 const frameworkRoot = resolve(dirname(scriptPath), '..');
 const schemaRoot = join(frameworkRoot, 'schemas/agent-work');
 const workspaceRelativePath = '.agent-work/workspace.json';
+const CHROME_VISUAL_EVIDENCE_MODE = 'chrome-visual';
+const LOGIC_ONLY_EVIDENCE_MODE = 'logic-only';
+const LOGIC_ONLY_CHECK_KEYS = ['logic', 'runtime', 'build'];
 
 export function validateAgentWorkspace(projectPath, options = {}) {
   const model = loadModel(projectPath);
@@ -75,6 +80,7 @@ export function validateAgentWorkspace(projectPath, options = {}) {
 
   const qualityConfig = model.workspace.qualityControl;
   const qualityLayer = layerById.get(qualityConfig?.layerId);
+  const projectLayer = [...layerById.values()].find((layer) => layer.kind === 'project');
   if (!qualityLayer || qualityLayer.kind !== 'quality-control') {
     errors.push(issue(
       'quality-layer',
@@ -88,6 +94,55 @@ export function validateAgentWorkspace(projectPath, options = {}) {
     'quality-policy',
     'Workspace quality control',
   );
+  if (qualityConfig?.logicOnlyApproval) {
+    validateLayerOwnedPath(
+      model.root,
+      projectLayer,
+      qualityConfig.logicOnlyApproval.approvalEvidencePath,
+      errors,
+      'logic-only-approval-owner',
+      'Workspace logic-only QC approval',
+    );
+    validateExistingFile(
+      model.root,
+      qualityConfig.logicOnlyApproval.approvalEvidencePath,
+      errors,
+      'logic-only-approval-evidence',
+      'Workspace logic-only QC approval',
+    );
+    validateFileSha256(
+      model.root,
+      qualityConfig.logicOnlyApproval.approvalEvidencePath,
+      qualityConfig.logicOnlyApproval.approvalEvidenceSha256,
+      errors,
+      'logic-only-workspace-approval-hash',
+      'Workspace logic-only QC approval',
+    );
+    if (qualityConfig.logicOnlyApproval.snapshotPolicyPath) {
+      validateLayerOwnedPath(
+        model.root,
+        projectLayer,
+        qualityConfig.logicOnlyApproval.snapshotPolicyPath,
+        errors,
+        'logic-only-snapshot-policy-owner',
+        'Workspace logic-only snapshot policy',
+      );
+      validateExistingFile(
+        model.root,
+        qualityConfig.logicOnlyApproval.snapshotPolicyPath,
+        errors,
+        'logic-only-snapshot-policy',
+        'Workspace logic-only QC approval',
+      );
+    }
+  }
+  if (qualityConfig?.defaultEvidenceMode === LOGIC_ONLY_EVIDENCE_MODE
+    && !qualityConfig.logicOnlyApproval) {
+    errors.push(issue(
+      'logic-only-qc-not-approved',
+      'Workspace logic-only QC requires an explicit project-owner approval record.',
+    ));
+  }
   const frameworkConfig = model.workspace.frameworkChangeControl;
   validateExistingFile(
     model.root,
@@ -433,48 +488,223 @@ export function validateAgentWorkspace(projectPath, options = {}) {
         `Quality check ${check.id} is not linked by player-visible task ${task.id}.`,
       ));
     }
+    const evidenceMode = qualityCheckEvidenceMode(check);
+    const configuredMode = task ? configuredTaskEvidenceMode(task, qualityConfig) : undefined;
+    const taskIsTerminal = task && ['completed', 'invalidated'].includes(task.status);
+    const taskModeIsFrozen = task?.quality?.evidenceMode !== undefined;
+    if (task && (!taskIsTerminal || taskModeIsFrozen) && configuredMode !== evidenceMode) {
+      errors.push(issue(
+        'quality-evidence-mode-mismatch',
+        `Quality check ${check.id} uses ${evidenceMode}, but task ${task.id} is configured for ${configuredMode}. Reconfigure the preflight before review.`,
+      ));
+    }
     if (check.reviewerLayerId !== qualityConfig.layerId) {
       errors.push(issue(
         'quality-reviewer',
         `Quality check ${check.id} must be owned by ${qualityConfig.layerId}.`,
       ));
     }
-    if (check.creativeFreedomPercent !== qualityConfig.defaultCreativeFreedomPercent) {
-      warnings.push(issue(
-        'quality-creativity-override',
-        `Quality check ${check.id} uses ${check.creativeFreedomPercent}% instead of the ${qualityConfig.defaultCreativeFreedomPercent}% project default; require explicit project-owner approval.`,
-      ));
+    if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE) {
+      if (!taskIsTerminal && !qualityConfig.logicOnlyApproval) {
+        errors.push(issue(
+          'logic-only-qc-not-approved',
+          `Quality check ${check.id} requires an explicit project-owner logic-only approval.`,
+        ));
+      }
+      if (!taskIsTerminal && qualityConfig.logicOnlyApproval
+        && normalizeProjectPath(model.root, check.approvalEvidencePath)
+          !== normalizeProjectPath(model.root, qualityConfig.logicOnlyApproval.approvalEvidencePath)) {
+        errors.push(issue(
+          'logic-only-approval-mismatch',
+          `Quality check ${check.id} does not match the current project-owner approval evidence.`,
+        ));
+      }
+      validateExistingFile(
+        model.root,
+        check.approvalEvidencePath,
+        errors,
+        'logic-only-approval-evidence',
+        `Quality check ${check.id}`,
+      );
+      validateFileSha256(
+        model.root,
+        check.approvalEvidencePath,
+        check.approvalEvidenceSha256,
+        errors,
+        'logic-only-approval-hash',
+        `Quality check ${check.id}`,
+      );
+      for (const [path, sha256] of [
+        [check.verificationPlanPath, check.verificationPlanSha256],
+        [check.executionPreflightPath, check.executionPreflightSha256],
+      ]) {
+        validateQualityOwnedPath(model.root, qualityLayer, path, errors, `Quality check ${check.id}`);
+        validateExistingFile(model.root, path, errors, 'quality-preflight-evidence', `Quality check ${check.id}`);
+        validateFileSha256(
+          model.root,
+          path,
+          sha256,
+          errors,
+          'quality-preflight-hash',
+          `Quality check ${check.id}`,
+        );
+        if (isImageEvidence(model.root, path)) {
+          errors.push(issue(
+            'quality-logic-only-image',
+            `Logic-only QC cannot use screenshot/image preflight evidence: ${path}.`,
+          ));
+        }
+      }
+    } else {
+      if (check.creativeFreedomPercent !== qualityConfig.defaultCreativeFreedomPercent) {
+        warnings.push(issue(
+          'quality-creativity-override',
+          `Quality check ${check.id} uses ${check.creativeFreedomPercent}% instead of the ${qualityConfig.defaultCreativeFreedomPercent}% project default; require explicit project-owner approval.`,
+        ));
+      }
+      for (const path of [check.targetOutputPackPath, check.resourceReportPath]) {
+        validateQualityOwnedPath(model.root, qualityLayer, path, errors, `Quality check ${check.id}`);
+        validateExistingFile(model.root, path, errors, 'quality-preflight-evidence', `Quality check ${check.id}`);
+      }
     }
-    for (const path of [check.targetOutputPackPath, check.resourceReportPath]) {
-      validateQualityOwnedPath(model.root, qualityLayer, path, errors, `Quality check ${check.id}`);
-      validateExistingFile(model.root, path, errors, 'quality-preflight-evidence', `Quality check ${check.id}`);
-    }
-    for (const round of check.reviewRounds ?? []) {
+    const modeTransitions = check.modeTransitions ?? [];
+    for (let transitionIndex = 0; transitionIndex < modeTransitions.length; transitionIndex += 1) {
+      const transition = modeTransitions[transitionIndex];
       validateQualityOwnedPath(
         model.root,
         qualityLayer,
-        round.comparisonReportPath,
+        transition.transitionReportPath,
         errors,
-        `Quality check ${check.id} round ${round.round}`,
+        `Quality check ${check.id} mode transition`,
       );
       validateExistingFile(
         model.root,
-        round.comparisonReportPath,
+        transition.transitionReportPath,
         errors,
-        'quality-comparison-report',
-        `Quality check ${check.id} round ${round.round}`,
+        'quality-mode-transition-report',
+        `Quality check ${check.id}`,
       );
-      if (round.browser !== qualityConfig.evidenceBrowser || round.runtime !== qualityConfig.previewRuntime) {
+      validateFileSha256(
+        model.root,
+        transition.transitionReportPath,
+        transition.transitionReportSha256,
+        errors,
+        'quality-mode-transition-hash',
+        `Quality check ${check.id}`,
+      );
+      if ((transition.from === LOGIC_ONLY_EVIDENCE_MODE || transition.to === LOGIC_ONLY_EVIDENCE_MODE)
+        && isImageEvidence(model.root, transition.transitionReportPath)) {
         errors.push(issue(
-          'quality-browser-runtime',
-          `Quality check ${check.id} round ${round.round} must use ${qualityConfig.previewRuntime} in ${qualityConfig.evidenceBrowser}.`,
+          'quality-logic-only-image',
+          `A logic-only mode transition cannot use screenshot/image evidence: ${transition.transitionReportPath}.`,
         ));
       }
-      for (const path of round.evidencePaths ?? []) {
-        validateQualityOwnedPath(model.root, qualityLayer, path, errors, `Quality check ${check.id}`);
-        validateExistingFile(model.root, path, errors, 'quality-browser-evidence', `Quality check ${check.id}`);
-        if (!/\.(png|jpe?g|webp)$/i.test(path)) {
-          errors.push(issue('quality-browser-image', `Quality browser evidence must be an image: ${path}.`));
+      if (transition.from === transition.to) {
+        errors.push(issue(
+          'quality-mode-transition-noop',
+          `Quality check ${check.id} records a no-op evidence-mode transition.`,
+        ));
+      }
+      if (transitionIndex > 0 && modeTransitions[transitionIndex - 1].to !== transition.from) {
+        errors.push(issue(
+          'quality-mode-transition-chain',
+          `Quality check ${check.id} has a discontinuous evidence-mode transition chain at item ${transitionIndex + 1}.`,
+        ));
+      }
+    }
+    if (modeTransitions.length > 0 && modeTransitions.at(-1).to !== evidenceMode) {
+      errors.push(issue(
+        'quality-mode-transition-current',
+        `Quality check ${check.id} transition history must end in its current ${evidenceMode} evidence mode.`,
+      ));
+    }
+    for (const round of check.reviewRounds ?? []) {
+      if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE) {
+        validateQualityOwnedPath(
+          model.root,
+          qualityLayer,
+          round.verificationReportPath,
+          errors,
+          `Quality check ${check.id} round ${round.round}`,
+        );
+        validateExistingFile(
+          model.root,
+          round.verificationReportPath,
+          errors,
+          'quality-verification-report',
+          `Quality check ${check.id} round ${round.round}`,
+        );
+        validateFileSha256(
+          model.root,
+          round.verificationReportPath,
+          round.verificationReportSha256,
+          errors,
+          'quality-verification-report-hash',
+          `Quality check ${check.id} round ${round.round}`,
+        );
+        if (isImageEvidence(model.root, round.verificationReportPath)) {
+          errors.push(issue(
+            'quality-logic-only-image',
+            `Logic-only QC cannot use a screenshot/image verification report: ${round.verificationReportPath}.`,
+          ));
+        }
+        const seenEvidence = new Set();
+        for (const key of LOGIC_ONLY_CHECK_KEYS) {
+          for (const artifact of round.evidence?.[key] ?? []) {
+            const path = artifact?.path;
+            validateQualityOwnedPath(model.root, qualityLayer, path, errors, `Quality check ${check.id}`);
+            validateExistingFile(model.root, path, errors, 'quality-objective-evidence', `Quality check ${check.id}`);
+            validateFileSha256(
+              model.root,
+              path,
+              artifact?.sha256,
+              errors,
+              'quality-objective-evidence-hash',
+              `Quality check ${check.id}`,
+            );
+            if (isImageEvidence(model.root, path)) {
+              errors.push(issue(
+                'quality-logic-only-image',
+                `Logic-only QC cannot use screenshot/image evidence: ${path}.`,
+              ));
+            }
+            const identity = canonicalEvidenceIdentity(model.root, path);
+            if (identity && seenEvidence.has(identity)) {
+              errors.push(issue(
+                'quality-objective-evidence-reused',
+                `Logic-only evidence ${path} cannot satisfy more than one evidence bucket.`,
+              ));
+            }
+            if (identity) seenEvidence.add(identity);
+          }
+        }
+      } else {
+        validateQualityOwnedPath(
+          model.root,
+          qualityLayer,
+          round.comparisonReportPath,
+          errors,
+          `Quality check ${check.id} round ${round.round}`,
+        );
+        validateExistingFile(
+          model.root,
+          round.comparisonReportPath,
+          errors,
+          'quality-comparison-report',
+          `Quality check ${check.id} round ${round.round}`,
+        );
+        if (round.browser !== qualityConfig.evidenceBrowser || round.runtime !== qualityConfig.previewRuntime) {
+          errors.push(issue(
+            'quality-browser-runtime',
+            `Quality check ${check.id} round ${round.round} must use ${qualityConfig.previewRuntime} in ${qualityConfig.evidenceBrowser}.`,
+          ));
+        }
+        for (const path of round.evidencePaths ?? []) {
+          validateQualityOwnedPath(model.root, qualityLayer, path, errors, `Quality check ${check.id}`);
+          validateExistingFile(model.root, path, errors, 'quality-browser-evidence', `Quality check ${check.id}`);
+          if (!/\.(png|jpe?g|webp)$/i.test(path)) {
+            errors.push(issue('quality-browser-image', `Quality browser evidence must be an image: ${path}.`));
+          }
         }
       }
     }
@@ -485,8 +715,46 @@ export function validateAgentWorkspace(projectPath, options = {}) {
           `Finding ${finding.id} must return to active producer layer ${check.producerLayerId}.`,
         ));
       }
+      const allowedDimensions = evidenceMode === LOGIC_ONLY_EVIDENCE_MODE
+        ? new Set(LOGIC_ONLY_CHECK_KEYS)
+        : new Set(['resource', 'visual', 'game-feel', 'balancing', 'runtime']);
+      if (!allowedDimensions.has(finding.dimension)) {
+        errors.push(issue(
+          'quality-finding-dimension',
+          `Finding ${finding.id} dimension ${finding.dimension} is not valid for ${evidenceMode} QC.`,
+        ));
+      }
+      if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE) {
+        const findingRound = check.reviewRounds?.find((round) => round.round === finding.round);
+        if (findingRound?.checks?.[finding.dimension] !== 'fail') {
+          errors.push(issue(
+            'quality-finding-check-mismatch',
+            `Logic-only finding ${finding.id} must correspond to a failed ${finding.dimension} check in round ${finding.round}.`,
+          ));
+        }
+        const immutableFindingEvidence = new Set(
+          (findingRound?.evidence?.[finding.dimension] ?? [])
+            .map((artifact) => canonicalEvidenceIdentity(model.root, artifact?.path))
+            .filter(Boolean),
+        );
+        for (const path of finding.evidencePaths ?? []) {
+          const identity = canonicalEvidenceIdentity(model.root, path);
+          if (!identity || !immutableFindingEvidence.has(identity)) {
+            errors.push(issue(
+              'quality-finding-evidence-unbound',
+              `Logic-only finding ${finding.id} evidence ${path} must be a hashed ${finding.dimension} artifact from round ${finding.round}.`,
+            ));
+          }
+        }
+      }
       for (const path of finding.evidencePaths ?? []) {
         validateExistingFile(model.root, path, errors, 'quality-finding-evidence', `Finding ${finding.id}`);
+        if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE && isImageEvidence(model.root, path)) {
+          errors.push(issue(
+            'quality-logic-only-image',
+            `Logic-only finding ${finding.id} cannot use screenshot/image evidence: ${path}.`,
+          ));
+        }
       }
     }
     const latest = check.reviewRounds?.at(-1);
@@ -497,6 +765,15 @@ export function validateAgentWorkspace(projectPath, options = {}) {
         `Quality check ${check.id} is fix-required but lacks a latest failing round with open findings.`,
       ));
     }
+    if (check.status === 'fix-required'
+      && evidenceMode === LOGIC_ONLY_EVIDENCE_MODE
+      && latest
+      && !Object.values(latest.checks ?? {}).includes('fail')) {
+      errors.push(issue(
+        'quality-objective-check-state',
+        `Logic-only quality check ${check.id} is fix-required without a failed objective check.`,
+      ));
+    }
     if (check.status === 'passed') {
       if (latest?.verdict !== 'pass' || openFindings.length > 0) {
         errors.push(issue(
@@ -504,8 +781,9 @@ export function validateAgentWorkspace(projectPath, options = {}) {
           `Quality check ${check.id} cannot pass without a latest PASS round and zero open findings.`,
         ));
       }
-      if (latest && Object.values(latest.dimensions).includes('fail')) {
-        errors.push(issue('quality-dimension-failed', `Quality check ${check.id} passed with a failed dimension.`));
+      const results = evidenceMode === LOGIC_ONLY_EVIDENCE_MODE ? latest?.checks : latest?.dimensions;
+      if (results && Object.values(results).includes('fail')) {
+        errors.push(issue('quality-dimension-failed', `Quality check ${check.id} passed with a failed quality check.`));
       }
     }
   }
@@ -789,36 +1067,85 @@ export function prepareQualityCheck(projectPath, input) {
   if (existsSync(destination)) throw new Error(`Quality check already exists: ${checkId}.`);
   const qualityConfig = model.workspace.qualityControl;
   const qualityLayer = model.workspace.layers.find((layer) => layer.id === qualityConfig.layerId);
-  for (const path of [input.targetOutputPackPath, input.resourceReportPath]) {
-    const errors = [];
-    validateQualityOwnedPath(root, qualityLayer, path, errors, `Quality check ${checkId}`);
-    validateExistingFile(root, path, errors, 'quality-preflight-evidence', `Quality check ${checkId}`);
-    if (errors.length > 0) throw new Error(formatIssues(errors));
+  const evidenceMode = configuredTaskEvidenceMode(task, qualityConfig);
+  let check;
+  if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE) {
+    const approval = qualityConfig.logicOnlyApproval;
+    if (!approval) {
+      throw new Error('Logic-only QC requires an explicit project-owner approval record.');
+    }
+    const approvalErrors = [];
+    validateExistingFile(
+      root,
+      approval.approvalEvidencePath,
+      approvalErrors,
+      'logic-only-approval-evidence',
+      `Quality check ${checkId}`,
+    );
+    for (const path of [input.verificationPlanPath, input.executionPreflightPath]) {
+      validateQualityOwnedPath(root, qualityLayer, path, approvalErrors, `Quality check ${checkId}`);
+      validateExistingFile(root, path, approvalErrors, 'quality-preflight-evidence', `Quality check ${checkId}`);
+      if (isImageEvidence(root, path)) {
+        approvalErrors.push(issue(
+          'quality-logic-only-image',
+          `Logic-only QC cannot use screenshot/image preflight evidence: ${path}.`,
+        ));
+      }
+    }
+    if (approvalErrors.length > 0) throw new Error(formatIssues(approvalErrors));
+    if (!['pass', 'blocked'].includes(input.preflightStatus)) {
+      throw new Error('Logic-only preflight status must be pass or blocked.');
+    }
+    check = {
+      schemaVersion: 1,
+      id: checkId,
+      producerTaskId: task.id,
+      producerLayerId: task.layerId,
+      reviewerLayerId: qualityConfig.layerId,
+      evidenceMode: LOGIC_ONLY_EVIDENCE_MODE,
+      status: input.preflightStatus === 'pass' ? 'ready-for-implementation' : 'preflight-blocked',
+      approvalEvidencePath: normalizeProjectPath(root, approval.approvalEvidencePath),
+      approvalEvidenceSha256: hashProjectFile(root, approval.approvalEvidencePath),
+      verificationPlanPath: normalizeProjectPath(root, input.verificationPlanPath),
+      verificationPlanSha256: hashProjectFile(root, input.verificationPlanPath),
+      executionPreflightPath: normalizeProjectPath(root, input.executionPreflightPath),
+      executionPreflightSha256: hashProjectFile(root, input.executionPreflightPath),
+      preflightStatus: input.preflightStatus,
+      reviewRounds: [],
+      findings: [],
+    };
+  } else {
+    for (const path of [input.targetOutputPackPath, input.resourceReportPath]) {
+      const errors = [];
+      validateQualityOwnedPath(root, qualityLayer, path, errors, `Quality check ${checkId}`);
+      validateExistingFile(root, path, errors, 'quality-preflight-evidence', `Quality check ${checkId}`);
+      if (errors.length > 0) throw new Error(formatIssues(errors));
+    }
+    if (!['pass', 'blocked'].includes(input.resourceStatus)) {
+      throw new Error('Resource status must be pass or blocked.');
+    }
+    const creativeFreedomPercent = input.creativeFreedomPercent
+      ?? qualityConfig.defaultCreativeFreedomPercent;
+    if (!Number.isInteger(creativeFreedomPercent)
+      || creativeFreedomPercent < 0
+      || creativeFreedomPercent > 100) {
+      throw new Error('Creative freedom percent must be an integer from 0 to 100.');
+    }
+    check = {
+      schemaVersion: 1,
+      id: checkId,
+      producerTaskId: task.id,
+      producerLayerId: task.layerId,
+      reviewerLayerId: qualityConfig.layerId,
+      status: input.resourceStatus === 'pass' ? 'ready-for-implementation' : 'preflight-blocked',
+      creativeFreedomPercent,
+      targetOutputPackPath: normalizeProjectPath(root, input.targetOutputPackPath),
+      resourceReportPath: normalizeProjectPath(root, input.resourceReportPath),
+      resourceStatus: input.resourceStatus,
+      reviewRounds: [],
+      findings: [],
+    };
   }
-  if (!['pass', 'blocked'].includes(input.resourceStatus)) {
-    throw new Error('Resource status must be pass or blocked.');
-  }
-  const creativeFreedomPercent = input.creativeFreedomPercent
-    ?? qualityConfig.defaultCreativeFreedomPercent;
-  if (!Number.isInteger(creativeFreedomPercent)
-    || creativeFreedomPercent < 0
-    || creativeFreedomPercent > 100) {
-    throw new Error('Creative freedom percent must be an integer from 0 to 100.');
-  }
-  const check = {
-    schemaVersion: 1,
-    id: checkId,
-    producerTaskId: task.id,
-    producerLayerId: task.layerId,
-    reviewerLayerId: qualityConfig.layerId,
-    status: input.resourceStatus === 'pass' ? 'ready-for-implementation' : 'preflight-blocked',
-    creativeFreedomPercent,
-    targetOutputPackPath: normalizeProjectPath(root, input.targetOutputPackPath),
-    resourceReportPath: normalizeProjectPath(root, input.resourceReportPath),
-    resourceStatus: input.resourceStatus,
-    reviewRounds: [],
-    findings: [],
-  };
   const schemaErrors = [];
   const validator = loadValidators(schemaErrors).quality;
   if (!validator(check)) {
@@ -827,9 +1154,166 @@ export function prepareQualityCheck(projectPath, input) {
     }
   }
   if (schemaErrors.length > 0) throw new Error(formatIssues(schemaErrors));
-  writeJson(destination, check);
-  const after = validateAgentWorkspace(root);
-  if (!after.valid) throw new Error(formatIssues(after.errors));
+  writeValidatedQualityCheck(root, destination, check);
+  return check;
+}
+
+export function reconfigureQualityCheck(projectPath, input) {
+  const root = resolve(projectPath);
+  const validation = validateAgentWorkspace(root);
+  const blockingErrors = validation.errors.filter(
+    (entry) => entry.code !== 'quality-evidence-mode-mismatch',
+  );
+  if (blockingErrors.length > 0) throw new Error(formatIssues(blockingErrors));
+  const model = loadModel(root);
+  const record = model.qualityChecks.find((candidate) => candidate.value?.id === input.checkId);
+  if (!record) throw new Error(`Quality check not found: ${input.checkId}.`);
+  const previous = record.value;
+  const task = model.tasks.find((candidate) => candidate.value?.id === previous.producerTaskId)?.value;
+  if (!task || !['proposed', 'ready', 'blocked', 'active'].includes(task.status)) {
+    throw new Error(`Quality check ${previous.id} can only be reconfigured before task completion.`);
+  }
+  if ((previous.reviewRounds?.length ?? 0) > 0 || (previous.findings?.length ?? 0) > 0) {
+    throw new Error(`Quality check ${previous.id} cannot change evidence mode after review has started.`);
+  }
+  if (!['preflight-blocked', 'ready-for-implementation'].includes(previous.status)) {
+    throw new Error(`Quality check ${previous.id} cannot reconfigure from ${previous.status}.`);
+  }
+  const qualityConfig = model.workspace.qualityControl;
+  const nextMode = configuredTaskEvidenceMode(task, qualityConfig);
+  const previousMode = qualityCheckEvidenceMode(previous);
+  if (nextMode === previousMode) {
+    throw new Error(`Quality check ${previous.id} is already configured for ${nextMode}.`);
+  }
+  const qualityLayer = model.workspace.layers.find((layer) => layer.id === qualityConfig.layerId);
+  const transitionErrors = [];
+  validateQualityOwnedPath(
+    root,
+    qualityLayer,
+    input.transitionReportPath,
+    transitionErrors,
+    `Quality check ${previous.id} mode transition`,
+  );
+  validateExistingFile(
+    root,
+    input.transitionReportPath,
+    transitionErrors,
+    'quality-mode-transition-report',
+    `Quality check ${previous.id}`,
+  );
+  if (isImageEvidence(root, input.transitionReportPath)) {
+    transitionErrors.push(issue(
+      'quality-logic-only-image',
+      `A logic-only mode transition cannot use screenshot/image evidence: ${input.transitionReportPath}.`,
+    ));
+  }
+  if (transitionErrors.length > 0) throw new Error(formatIssues(transitionErrors));
+  const modeTransitions = [
+    ...(previous.modeTransitions ?? []),
+    {
+      from: previousMode,
+      to: nextMode,
+      transitionReportPath: normalizeProjectPath(root, input.transitionReportPath),
+      transitionReportSha256: hashProjectFile(root, input.transitionReportPath),
+      changedAt: new Date().toISOString(),
+    },
+  ];
+
+  let check;
+  if (nextMode === LOGIC_ONLY_EVIDENCE_MODE) {
+    const approval = qualityConfig.logicOnlyApproval;
+    if (!approval) {
+      throw new Error('Logic-only QC requires an explicit project-owner approval record.');
+    }
+    const errors = [];
+    validateExistingFile(
+      root,
+      approval.approvalEvidencePath,
+      errors,
+      'logic-only-approval-evidence',
+      `Quality check ${previous.id}`,
+    );
+    for (const path of [input.verificationPlanPath, input.executionPreflightPath]) {
+      validateQualityOwnedPath(root, qualityLayer, path, errors, `Quality check ${previous.id}`);
+      validateExistingFile(root, path, errors, 'quality-preflight-evidence', `Quality check ${previous.id}`);
+      if (isImageEvidence(root, path)) {
+        errors.push(issue(
+          'quality-logic-only-image',
+          `Logic-only QC cannot use screenshot/image preflight evidence: ${path}.`,
+        ));
+      }
+    }
+    if (errors.length > 0) throw new Error(formatIssues(errors));
+    if (!['pass', 'blocked'].includes(input.preflightStatus)) {
+      throw new Error('Logic-only preflight status must be pass or blocked.');
+    }
+    if (task.status === 'active' && input.preflightStatus !== 'pass') {
+      throw new Error(`Active task ${task.id} cannot adopt a blocked logic-only preflight.`);
+    }
+    check = {
+      schemaVersion: 1,
+      id: previous.id,
+      producerTaskId: previous.producerTaskId,
+      producerLayerId: previous.producerLayerId,
+      reviewerLayerId: previous.reviewerLayerId,
+      evidenceMode: LOGIC_ONLY_EVIDENCE_MODE,
+      status: input.preflightStatus === 'pass' ? 'ready-for-implementation' : 'preflight-blocked',
+      approvalEvidencePath: normalizeProjectPath(root, approval.approvalEvidencePath),
+      approvalEvidenceSha256: hashProjectFile(root, approval.approvalEvidencePath),
+      verificationPlanPath: normalizeProjectPath(root, input.verificationPlanPath),
+      verificationPlanSha256: hashProjectFile(root, input.verificationPlanPath),
+      executionPreflightPath: normalizeProjectPath(root, input.executionPreflightPath),
+      executionPreflightSha256: hashProjectFile(root, input.executionPreflightPath),
+      preflightStatus: input.preflightStatus,
+      modeTransitions,
+      reviewRounds: [],
+      findings: [],
+    };
+  } else {
+    const errors = [];
+    for (const path of [input.targetOutputPackPath, input.resourceReportPath]) {
+      validateQualityOwnedPath(root, qualityLayer, path, errors, `Quality check ${previous.id}`);
+      validateExistingFile(root, path, errors, 'quality-preflight-evidence', `Quality check ${previous.id}`);
+    }
+    if (errors.length > 0) throw new Error(formatIssues(errors));
+    if (!['pass', 'blocked'].includes(input.resourceStatus)) {
+      throw new Error('Resource status must be pass or blocked.');
+    }
+    if (task.status === 'active' && input.resourceStatus !== 'pass') {
+      throw new Error(`Active task ${task.id} cannot adopt a blocked Chrome visual preflight.`);
+    }
+    const creativeFreedomPercent = input.creativeFreedomPercent
+      ?? qualityConfig.defaultCreativeFreedomPercent;
+    if (!Number.isInteger(creativeFreedomPercent)
+      || creativeFreedomPercent < 0
+      || creativeFreedomPercent > 100) {
+      throw new Error('Creative freedom percent must be an integer from 0 to 100.');
+    }
+    check = {
+      schemaVersion: 1,
+      id: previous.id,
+      producerTaskId: previous.producerTaskId,
+      producerLayerId: previous.producerLayerId,
+      reviewerLayerId: previous.reviewerLayerId,
+      status: input.resourceStatus === 'pass' ? 'ready-for-implementation' : 'preflight-blocked',
+      creativeFreedomPercent,
+      targetOutputPackPath: normalizeProjectPath(root, input.targetOutputPackPath),
+      resourceReportPath: normalizeProjectPath(root, input.resourceReportPath),
+      resourceStatus: input.resourceStatus,
+      modeTransitions,
+      reviewRounds: [],
+      findings: [],
+    };
+  }
+  const schemaErrors = [];
+  const validator = loadValidators(schemaErrors).quality;
+  if (!validator(check)) {
+    for (const error of validator.errors ?? []) {
+      schemaErrors.push(issue('schema', `/quality${error.instancePath || '/'} ${error.message ?? 'is invalid'}.`));
+    }
+  }
+  if (schemaErrors.length > 0) throw new Error(formatIssues(schemaErrors));
+  writeValidatedQualityCheck(root, record.path, check);
   return check;
 }
 
@@ -851,29 +1335,102 @@ export function recordQualityReview(projectPath, input) {
   if (!['fix-required', 'pass'].includes(input.verdict)) {
     throw new Error('Quality verdict must be fix-required or pass.');
   }
+  const evidenceMode = qualityCheckEvidenceMode(check);
   const qualityLayer = model.workspace.layers.find(
     (layer) => layer.id === model.workspace.qualityControl.layerId,
   );
   const reportErrors = [];
-  validateQualityOwnedPath(root, qualityLayer, input.comparisonReportPath, reportErrors, `Quality check ${check.id}`);
-  validateExistingFile(root, input.comparisonReportPath, reportErrors, 'quality-comparison-report', `Quality check ${check.id}`);
-  if (!Array.isArray(input.evidencePaths) || input.evidencePaths.length === 0) {
-    reportErrors.push(issue('quality-browser-evidence', 'At least one Chrome screenshot is required.'));
-  }
-  for (const path of input.evidencePaths ?? []) {
-    validateQualityOwnedPath(root, qualityLayer, path, reportErrors, `Quality check ${check.id}`);
-    validateExistingFile(root, path, reportErrors, 'quality-browser-evidence', `Quality check ${check.id}`);
-    if (!/\.(png|jpe?g|webp)$/i.test(path)) {
-      reportErrors.push(issue('quality-browser-image', `Quality browser evidence must be an image: ${path}.`));
+  let reviewResult;
+  if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE) {
+    if (input.browser !== undefined
+      || input.viewport !== undefined
+      || (input.evidencePaths?.length ?? 0) > 0
+      || Object.values(input.dimensions ?? {}).some((value) => value !== undefined)) {
+      throw new Error('Logic-only QC does not accept browser, viewport, screenshot or subjective dimension input.');
     }
+    validateQualityOwnedPath(
+      root,
+      qualityLayer,
+      input.verificationReportPath,
+      reportErrors,
+      `Quality check ${check.id}`,
+    );
+    validateExistingFile(
+      root,
+      input.verificationReportPath,
+      reportErrors,
+      'quality-verification-report',
+      `Quality check ${check.id}`,
+    );
+    if (isImageEvidence(root, input.verificationReportPath)) {
+      reportErrors.push(issue(
+        'quality-logic-only-image',
+        `Logic-only QC cannot use a screenshot/image verification report: ${input.verificationReportPath}.`,
+      ));
+    }
+    const checks = input.checks ?? {};
+    const evidence = input.objectiveEvidence ?? {};
+    const seenEvidence = new Set();
+    for (const key of LOGIC_ONLY_CHECK_KEYS) {
+      if (!['pass', 'fail'].includes(checks[key])) {
+        throw new Error(`Logic-only quality check ${key} must be pass or fail.`);
+      }
+      if (!Array.isArray(evidence[key]) || evidence[key].length === 0) {
+        reportErrors.push(issue(
+          'quality-objective-evidence',
+          `Logic-only QC requires at least one ${key} evidence path.`,
+        ));
+        continue;
+      }
+      for (const path of evidence[key]) {
+        validateQualityOwnedPath(root, qualityLayer, path, reportErrors, `Quality check ${check.id}`);
+        validateExistingFile(root, path, reportErrors, 'quality-objective-evidence', `Quality check ${check.id}`);
+        if (isImageEvidence(root, path)) {
+          reportErrors.push(issue(
+            'quality-logic-only-image',
+            `Logic-only QC cannot use screenshot/image evidence: ${path}.`,
+          ));
+        }
+        const identity = canonicalEvidenceIdentity(root, path);
+        if (identity && seenEvidence.has(identity)) {
+          reportErrors.push(issue(
+            'quality-objective-evidence-reused',
+            `Logic-only evidence ${path} cannot satisfy more than one evidence bucket.`,
+          ));
+        }
+        if (identity) seenEvidence.add(identity);
+      }
+    }
+    reviewResult = { checks, evidence };
+  } else {
+    if (Object.values(input.checks ?? {}).some((value) => value !== undefined)
+      || Object.values(input.objectiveEvidence ?? {}).some((paths) => (paths?.length ?? 0) > 0)) {
+      throw new Error('Chrome visual QC does not accept logic-only objective evidence fields.');
+    }
+    validateQualityOwnedPath(root, qualityLayer, input.comparisonReportPath, reportErrors, `Quality check ${check.id}`);
+    validateExistingFile(root, input.comparisonReportPath, reportErrors, 'quality-comparison-report', `Quality check ${check.id}`);
+    if (!Array.isArray(input.evidencePaths) || input.evidencePaths.length === 0) {
+      reportErrors.push(issue('quality-browser-evidence', 'At least one Chrome screenshot is required.'));
+    }
+    for (const path of input.evidencePaths ?? []) {
+      validateQualityOwnedPath(root, qualityLayer, path, reportErrors, `Quality check ${check.id}`);
+      validateExistingFile(root, path, reportErrors, 'quality-browser-evidence', `Quality check ${check.id}`);
+      if (!/\.(png|jpe?g|webp)$/i.test(path)) {
+        reportErrors.push(issue('quality-browser-image', `Quality browser evidence must be an image: ${path}.`));
+      }
+    }
+    const dimensions = input.dimensions ?? {};
+    for (const key of ['visual', 'gameFeel', 'balancing']) {
+      if (!['pass', 'fail', 'not-applicable'].includes(dimensions[key])) {
+        throw new Error(`Quality dimension ${key} must be pass, fail or not-applicable.`);
+      }
+    }
+    reviewResult = { dimensions };
+  }
+  if (!Array.isArray(input.scenarioIds) || input.scenarioIds.length === 0) {
+    reportErrors.push(issue('quality-scenarios', 'At least one reviewed scenario ID is required.'));
   }
   if (reportErrors.length > 0) throw new Error(formatIssues(reportErrors));
-  const dimensions = input.dimensions ?? {};
-  for (const key of ['visual', 'gameFeel', 'balancing']) {
-    if (!['pass', 'fail', 'not-applicable'].includes(dimensions[key])) {
-      throw new Error(`Quality dimension ${key} must be pass, fail or not-applicable.`);
-    }
-  }
   const resolved = new Set(input.resolvedFindingIds ?? []);
   for (const finding of check.findings) {
     if (resolved.has(finding.id) && finding.status === 'open') {
@@ -886,6 +1443,11 @@ export function recordQualityReview(projectPath, input) {
   if (input.verdict === 'fix-required' && newFindings.length === 0) {
     throw new Error('FIX_REQUIRED needs at least one new finding.');
   }
+  if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE
+    && input.verdict === 'fix-required'
+    && !Object.values(reviewResult.checks).includes('fail')) {
+    throw new Error('Logic-only FIX_REQUIRED needs at least one failed objective check.');
+  }
   const existingIds = new Set(check.findings.map((finding) => finding.id));
   for (const finding of newFindings) {
     if (existingIds.has(finding.id)) throw new Error(`Finding ID already exists: ${finding.id}.`);
@@ -895,9 +1457,40 @@ export function recordQualityReview(projectPath, input) {
     if (!Array.isArray(finding.evidencePaths) || finding.evidencePaths.length === 0) {
       throw new Error(`Finding ${finding.id} requires evidence.`);
     }
+    const allowedDimensions = evidenceMode === LOGIC_ONLY_EVIDENCE_MODE
+      ? new Set(LOGIC_ONLY_CHECK_KEYS)
+      : new Set(['resource', 'visual', 'game-feel', 'balancing', 'runtime']);
+    if (!allowedDimensions.has(finding.dimension)) {
+      throw new Error(`Finding ${finding.id} dimension ${finding.dimension} is invalid for ${evidenceMode} QC.`);
+    }
+    if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE
+      && reviewResult.checks[finding.dimension] !== 'fail') {
+      throw new Error(`Logic-only finding ${finding.id} must correspond to a failed ${finding.dimension} check.`);
+    }
+    if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE) {
+      const immutableFindingEvidence = new Set(
+        (reviewResult.evidence[finding.dimension] ?? [])
+          .map((path) => canonicalEvidenceIdentity(root, path))
+          .filter(Boolean),
+      );
+      for (const path of finding.evidencePaths) {
+        const identity = canonicalEvidenceIdentity(root, path);
+        if (!identity || !immutableFindingEvidence.has(identity)) {
+          throw new Error(
+            `Logic-only finding ${finding.id} evidence ${path} must be included in its hashed ${finding.dimension} bucket.`,
+          );
+        }
+      }
+    }
     for (const path of finding.evidencePaths) {
       const errors = [];
       validateExistingFile(root, path, errors, 'quality-finding-evidence', `Finding ${finding.id}`);
+      if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE && isImageEvidence(root, path)) {
+        errors.push(issue(
+          'quality-logic-only-image',
+          `Logic-only finding ${finding.id} cannot use screenshot/image evidence: ${path}.`,
+        ));
+      }
       if (errors.length > 0) throw new Error(formatIssues(errors));
     }
     check.findings.push({
@@ -914,27 +1507,50 @@ export function recordQualityReview(projectPath, input) {
   }
   const openFindings = check.findings.filter((finding) => finding.status === 'open');
   if (input.verdict === 'pass') {
-    if (Object.values(dimensions).includes('fail')) {
-      throw new Error('PASS cannot contain a failed quality dimension.');
+    const results = evidenceMode === LOGIC_ONLY_EVIDENCE_MODE
+      ? reviewResult.checks
+      : reviewResult.dimensions;
+    if (Object.values(results).includes('fail')) {
+      throw new Error('PASS cannot contain a failed quality check.');
     }
     if (openFindings.length > 0) {
       throw new Error(`PASS requires every finding resolved; still open: ${openFindings.map((entry) => entry.id).join(', ')}.`);
     }
   }
   const findingIds = newFindings.map((finding) => finding.id);
-  check.reviewRounds.push({
-    round: roundNumber,
-    verdict: input.verdict,
-    comparisonReportPath: normalizeProjectPath(root, input.comparisonReportPath),
-    browser: model.workspace.qualityControl.evidenceBrowser,
-    runtime: model.workspace.qualityControl.previewRuntime,
-    viewport: input.viewport,
-    scenarioIds: input.scenarioIds,
-    evidencePaths: input.evidencePaths.map((path) => normalizeProjectPath(root, path)),
-    dimensions,
-    findingIds,
-    reviewedAt: new Date().toISOString(),
-  });
+  if (evidenceMode === LOGIC_ONLY_EVIDENCE_MODE) {
+    check.reviewRounds.push({
+      round: roundNumber,
+      verdict: input.verdict,
+      verificationReportPath: normalizeProjectPath(root, input.verificationReportPath),
+      verificationReportSha256: hashProjectFile(root, input.verificationReportPath),
+      scenarioIds: input.scenarioIds,
+      checks: reviewResult.checks,
+      evidence: Object.fromEntries(LOGIC_ONLY_CHECK_KEYS.map((key) => [
+        key,
+        reviewResult.evidence[key].map((path) => ({
+          path: normalizeProjectPath(root, path),
+          sha256: hashProjectFile(root, path),
+        })),
+      ])),
+      findingIds,
+      reviewedAt: new Date().toISOString(),
+    });
+  } else {
+    check.reviewRounds.push({
+      round: roundNumber,
+      verdict: input.verdict,
+      comparisonReportPath: normalizeProjectPath(root, input.comparisonReportPath),
+      browser: model.workspace.qualityControl.evidenceBrowser,
+      runtime: model.workspace.qualityControl.previewRuntime,
+      viewport: input.viewport,
+      scenarioIds: input.scenarioIds,
+      evidencePaths: input.evidencePaths.map((path) => normalizeProjectPath(root, path)),
+      dimensions: reviewResult.dimensions,
+      findingIds,
+      reviewedAt: new Date().toISOString(),
+    });
+  }
   check.status = input.verdict === 'pass' ? 'passed' : 'fix-required';
   const schemaErrors = [];
   const validator = loadValidators(schemaErrors).quality;
@@ -944,9 +1560,7 @@ export function recordQualityReview(projectPath, input) {
     }
   }
   if (schemaErrors.length > 0) throw new Error(formatIssues(schemaErrors));
-  writeJson(record.path, check);
-  const after = validateAgentWorkspace(root);
-  if (!after.valid) throw new Error(formatIssues(after.errors));
+  writeValidatedQualityCheck(root, record.path, check);
   return check;
 }
 
@@ -1061,6 +1675,14 @@ export function invalidateCompletedTask(projectPath, input) {
       invalidatedAt,
     },
   };
+  const sourceQualityCheck = oldTask.quality?.mode === 'player-visible'
+    ? model.qualityChecks.find(
+      (record) => record.value?.id === oldTask.quality.qualityCheckId,
+    )?.value
+    : undefined;
+  if (oldTask.quality?.mode === 'player-visible' && !sourceQualityCheck) {
+    throw new Error(`Completed player-visible task ${oldTask.id} has no source quality check to freeze.`);
+  }
   const correctiveTask = {
     schemaVersion: 1,
     id: input.newTaskId,
@@ -1077,7 +1699,11 @@ export function invalidateCompletedTask(projectPath, input) {
       requestIds: [...new Set(input.requestIds ?? [])],
     },
     quality: oldTask.quality?.mode === 'player-visible'
-      ? { mode: 'player-visible', qualityCheckId: `qc-${input.newTaskId}` }
+      ? {
+        ...oldTask.quality,
+        qualityCheckId: `qc-${input.newTaskId}`,
+        evidenceMode: qualityCheckEvidenceMode(sourceQualityCheck),
+      }
       : oldTask.quality,
     needsRevalidation: false,
     causedByTaskId: oldTask.id,
@@ -1323,6 +1949,42 @@ function validateExistingFile(root, rawPath, errors, code, label) {
   const absolute = join(root, ...path.split('/'));
   if (!existsSync(absolute) || !statSync(absolute).isFile()) {
     errors.push(issue(code, `${label} evidence does not exist: ${path}.`));
+    return;
+  }
+  if (!physicalPathIsInsideRoot(root, absolute)) {
+    errors.push(issue(
+      'evidence-outside-project',
+      `${label} evidence resolves outside the project root: ${path}.`,
+    ));
+  }
+}
+
+function hashProjectFile(root, rawPath) {
+  const path = normalizeProjectPath(root, rawPath);
+  if (!path) throw new Error(`Cannot hash unsafe project path: ${rawPath}.`);
+  const absolute = join(root, ...path.split('/'));
+  if (!existsSync(absolute) || !statSync(absolute).isFile()) {
+    throw new Error(`Cannot hash missing project file: ${path}.`);
+  }
+  if (!physicalPathIsInsideRoot(root, absolute)) {
+    throw new Error(`Cannot hash a project file that resolves outside the project root: ${path}.`);
+  }
+  return createHash('sha256').update(readFileSync(absolute)).digest('hex');
+}
+
+function validateFileSha256(root, rawPath, expectedSha256, errors, code, label) {
+  if (typeof expectedSha256 !== 'string' || !/^[a-f0-9]{64}$/.test(expectedSha256)) return;
+  const path = normalizeProjectPath(root, rawPath);
+  if (!path) return;
+  const absolute = join(root, ...path.split('/'));
+  if (!existsSync(absolute) || !statSync(absolute).isFile()) return;
+  if (!physicalPathIsInsideRoot(root, absolute)) return;
+  const actualSha256 = createHash('sha256').update(readFileSync(absolute)).digest('hex');
+  if (actualSha256 !== expectedSha256) {
+    errors.push(issue(
+      code,
+      `${label} evidence hash changed for ${path}; expected ${expectedSha256}, found ${actualSha256}.`,
+    ));
   }
 }
 
@@ -1332,6 +1994,16 @@ function validateQualityOwnedPath(root, qualityLayer, rawPath, errors, label) {
     errors.push(issue(
       'quality-path-owner',
       `${label} path ${rawPath} is outside the quality-control write scopes.`,
+    ));
+  }
+}
+
+function validateLayerOwnedPath(root, layer, rawPath, errors, code, label) {
+  const path = normalizeProjectPath(root, rawPath);
+  if (!path || !layer?.writeScopes.some((scope) => containsPath(normalizeSlashes(scope), path))) {
+    errors.push(issue(
+      code,
+      `${label} path ${rawPath} is outside the ${layer?.id ?? 'missing project'} layer write scopes.`,
     ));
   }
 }
@@ -1370,6 +2042,62 @@ function normalizeProjectPath(root, rawPath) {
   const relativePath = normalizeSlashes(relative(root, absolute));
   if (relativePath === '..' || relativePath.startsWith('../') || isAbsolute(relativePath)) return undefined;
   return relativePath;
+}
+
+function configuredTaskEvidenceMode(task, qualityConfig) {
+  return task?.quality?.evidenceMode
+    ?? qualityConfig?.defaultEvidenceMode
+    ?? CHROME_VISUAL_EVIDENCE_MODE;
+}
+
+function qualityCheckEvidenceMode(check) {
+  return check?.evidenceMode ?? CHROME_VISUAL_EVIDENCE_MODE;
+}
+
+function canonicalEvidenceIdentity(root, rawPath) {
+  const path = normalizeProjectPath(root, rawPath);
+  if (!path) return undefined;
+  const absolute = join(root, ...path.split('/'));
+  const physical = existsSync(absolute) ? realpathSync.native(absolute) : absolute;
+  const identity = normalizeSlashes(physical);
+  return process.platform === 'win32' ? identity.toLowerCase() : identity;
+}
+
+function physicalPathIsInsideRoot(root, absolutePath) {
+  const physicalRoot = realpathSync.native(root);
+  const physicalPath = realpathSync.native(absolutePath);
+  const relativePath = normalizeSlashes(relative(physicalRoot, physicalPath));
+  return relativePath !== '..'
+    && !relativePath.startsWith('../')
+    && !isAbsolute(relativePath);
+}
+
+function isImageEvidence(root, rawPath) {
+  if (typeof rawPath !== 'string') return false;
+  if (/\.(png|jpe?g|webp|gif|bmp|tiff?|svg|avif)$/i.test(rawPath)) return true;
+  const normalized = normalizeProjectPath(root, rawPath);
+  if (!normalized) return false;
+  const absolute = join(root, ...normalized.split('/'));
+  if (!existsSync(absolute) || !statSync(absolute).isFile()) return false;
+  if (!physicalPathIsInsideRoot(root, absolute)) return false;
+  const bytes = readFileSync(absolute).subarray(0, 4096);
+  const ascii = bytes.toString('ascii');
+  const utf8 = bytes.toString('utf8').replace(/^\uFEFF/, '').trimStart();
+  return (bytes.length >= 8
+      && bytes[0] === 0x89
+      && bytes[1] === 0x50
+      && bytes[2] === 0x4e
+      && bytes[3] === 0x47)
+    || (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff)
+    || ascii.startsWith('GIF87a')
+    || ascii.startsWith('GIF89a')
+    || (ascii.startsWith('RIFF') && ascii.slice(8, 12) === 'WEBP')
+    || ascii.startsWith('BM')
+    || ascii.startsWith('II*')
+    || ascii.startsWith('MM\u0000*')
+    || ascii.slice(4, 32).includes('ftypavif')
+    || ascii.slice(4, 32).includes('ftypavis')
+    || /^(?:(?:<\?xml[\s\S]*?\?>|<!--[\s\S]*?-->|<!doctype[\s\S]*?>)\s*)*<svg(?:\s|>)/i.test(utf8);
 }
 
 function isSafeRepositoryRelativePath(rawPath) {
@@ -1427,6 +2155,20 @@ function writeJson(path, value) {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
+function writeValidatedQualityCheck(root, path, value) {
+  const existed = existsSync(path);
+  const previous = existed ? readFileSync(path) : undefined;
+  try {
+    writeJson(path, value);
+    const validation = validateAgentWorkspace(root);
+    if (!validation.valid) throw new Error(formatIssues(validation.errors));
+  } catch (error) {
+    if (existed) writeFileSync(path, previous);
+    else if (existsSync(path)) unlinkSync(path);
+    throw error;
+  }
+}
+
 function issue(code, message) {
   return { code, message };
 }
@@ -1456,6 +2198,13 @@ function parseCli(argv) {
 function requiredOption(options, name) {
   const value = options[name];
   if (typeof value !== 'string' || value.trim() === '') throw new Error(`Missing --${name}.`);
+  return value.trim();
+}
+
+function optionalOption(options, name) {
+  const value = options[name];
+  if (value === undefined) return undefined;
+  if (typeof value !== 'string' || value.trim() === '') throw new Error(`--${name} requires a value.`);
   return value.trim();
 }
 
@@ -1517,28 +2266,58 @@ async function main() {
       case 'quality-preflight':
         output = prepareQualityCheck(project, {
           taskId: requiredOption(options, 'task'),
-          targetOutputPackPath: requiredOption(options, 'target'),
-          resourceReportPath: requiredOption(options, 'resources'),
-          resourceStatus: requiredOption(options, 'resource-status'),
+          targetOutputPackPath: optionalOption(options, 'target'),
+          resourceReportPath: optionalOption(options, 'resources'),
+          resourceStatus: optionalOption(options, 'resource-status'),
           creativeFreedomPercent: integerOption(options, 'creative-freedom'),
+          verificationPlanPath: optionalOption(options, 'plan'),
+          executionPreflightPath: optionalOption(options, 'preflight-report'),
+          preflightStatus: optionalOption(options, 'preflight-status'),
+        });
+        break;
+      case 'quality-reconfigure':
+        output = reconfigureQualityCheck(project, {
+          checkId: requiredOption(options, 'check'),
+          transitionReportPath: requiredOption(options, 'transition-report'),
+          targetOutputPackPath: optionalOption(options, 'target'),
+          resourceReportPath: optionalOption(options, 'resources'),
+          resourceStatus: optionalOption(options, 'resource-status'),
+          creativeFreedomPercent: integerOption(options, 'creative-freedom'),
+          verificationPlanPath: optionalOption(options, 'plan'),
+          executionPreflightPath: optionalOption(options, 'preflight-report'),
+          preflightStatus: optionalOption(options, 'preflight-status'),
         });
         break;
       case 'quality-review':
+        {
+          const reportPath = requiredOption(options, 'report');
         output = recordQualityReview(project, {
           checkId: requiredOption(options, 'check'),
           verdict: requiredOption(options, 'verdict'),
-          comparisonReportPath: requiredOption(options, 'report'),
-          evidencePaths: csvOption(options, 'evidence', true),
-          viewport: requiredOption(options, 'viewport'),
+          comparisonReportPath: reportPath,
+          verificationReportPath: reportPath,
+          evidencePaths: csvOption(options, 'evidence'),
+          viewport: optionalOption(options, 'viewport'),
           scenarioIds: csvOption(options, 'scenarios', true),
           dimensions: {
-            visual: requiredOption(options, 'visual'),
-            gameFeel: requiredOption(options, 'game-feel'),
-            balancing: requiredOption(options, 'balancing'),
+            visual: optionalOption(options, 'visual'),
+            gameFeel: optionalOption(options, 'game-feel'),
+            balancing: optionalOption(options, 'balancing'),
+          },
+          checks: {
+            logic: optionalOption(options, 'logic'),
+            runtime: optionalOption(options, 'runtime'),
+            build: optionalOption(options, 'build'),
+          },
+          objectiveEvidence: {
+            logic: csvOption(options, 'logic-evidence'),
+            runtime: csvOption(options, 'runtime-evidence'),
+            build: csvOption(options, 'build-evidence'),
           },
           findings: readJsonOption(project, options, 'findings-json', []),
           resolvedFindingIds: csvOption(options, 'resolved-findings'),
         });
+        }
         break;
       case 'request':
         output = createCrossLayerRequest(project, {

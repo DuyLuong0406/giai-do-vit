@@ -21,7 +21,7 @@ Every completed slice must provide:
 - automated tests for deterministic rules, errors and changed invariants;
 - structured evidence such as immutable input, output, state snapshot, trace or replay checksum;
 - text evidence describing exact commands/scenarios, results, acceptance IDs, limitations and the next unopened flow step;
-- actual screenshots from the implementation for the entry/result states and important action/error states;
+- actual implementation screenshots for entry/result/action/error states when evidence mode is `chrome-visual`; logic-only QC records no screenshots;
 - independent reference checkpoints for clone work, captured from the supplied source/build rather than generated from clone constants;
 - a separate commit whose scope matches the slice.
 - a passing independent quality check for every player-visible output.
@@ -33,36 +33,41 @@ REVIEW.md
 input.json or input-digest.txt
 output.json, state-snapshot.json or trace.json
 test-output.txt
-screenshots/01-entry.png
-screenshots/02-action.png
-screenshots/03-result.png
-screenshots/04-error.png       # when the slice owns an error path
+screenshots/                   # chrome-visual only
+|-- 01-entry.png
+|-- 02-action.png
+|-- 03-result.png
+`-- 04-error.png               # when the slice owns an error path
 ```
 
-QC-owned target, resource and Chrome comparison evidence lives separately under `docs/quality/<task-id>/`; do not let the producer overwrite it.
+Omit `screenshots/` entirely in logic-only mode. Its independent objective evidence belongs in the QC-owned folder described below.
 
-## Resource preflight
+QC-owned Chrome comparison artifacts or logic/runtime/build verification artifacts live separately under `docs/quality/<task-id>/`; do not let the producer overwrite them.
 
-Before player-visible implementation, QC must write a Target Output Pack and audit all intended images, sprites, fonts, audio, VFX, animation frames, atlases and data-driven presentation resources. The Resource Report records authority, exact runtime path, format/dimensions, alpha/pivot/slicing/import constraints, intended checkpoint and readiness.
+## Selected-mode preflight
+
+Before player-visible implementation, resolve the evidence mode while keeping `quality.mode: player-visible`.
+
+In `chrome-visual`, QC writes a Target Output Pack and audits all intended images, sprites, fonts, audio, VFX, animation frames, atlases and data-driven presentation resources. The Resource Report records authority, exact runtime path, format/dimensions, alpha/pivot/slicing/import constraints, intended checkpoint and readiness.
 
 Missing, unusable, unapproved or incompatible required resources make the quality check `preflight-blocked`. Placeholder use must be explicit in the approved presentation mode.
 
+In `logic-only`, require workspace project-owner approval, a deterministic verification plan and an execution preflight for tests, the production API/Lab route, runtime boot and web build. Resource/art readiness and visual suitability are outside automated QC and remain separate project-owner review concerns.
+
 Use only files that materially help review. Large immutable catalogs may be linked by version and digest instead of copied.
 
-## Visual evidence rules
+## Evidence-mode rules
 
-- Capture acceptance screenshots from the real owning Lab through Cocos Browser Preview opened in Google Chrome, using the same production API and presentation adapter.
-- Record the actual preview URL, Chrome, viewport/orientation, scenario ID, seed/config version and checkpoint. Never presume a server port.
-- Editor screenshots may supplement but never replace Chrome evidence.
-- Never use a mockup, generated image or reference-game screenshot as evidence that the implementation works.
-- A player-visible slice cannot pass without implementation screenshots.
-- If enabling work has no meaningful runtime image, mark it `enabling-only` and do not present it as a playable flow checkpoint. Its first consuming slice must supply the missing visual evidence.
-- Capture fixed viewport, scenario ID, seed/config version and action checkpoint so evidence is reproducible.
-- Keep reference and implementation captures as separate evidence. A clone screenshot, trace or constant cannot be reused as its own reference oracle.
+- `chrome-visual`: capture acceptance screenshots from the owning Lab through Cocos Browser Preview in Google Chrome using the same production API and presentation adapter. Record the actual URL, Chrome, viewport/orientation, scenario, seed/config and checkpoint; never presume a port. Editor captures may supplement but never replace Chrome evidence.
+- `logic-only`: record distinct, non-image logic, runtime and build evidence. Do not perform interactive visual browser inspection, capture screenshots, record a viewport or score visual/game-feel/balancing dimensions. Headless browser automation may produce objective boot/runtime logs or machine-readable traces only. Subjective dimensions remain unassessed.
+- Never use a mockup, generated image, reference screenshot or clone constant as evidence that the implementation works.
+- Enabling work without observable runtime output remains `enabling-only`. Logic-only does not convert enabling or headless work into a completed player-visible flow.
+- Keep reference and implementation evidence separate. A clone screenshot, trace or constant cannot be reused as its own oracle.
+- Exact-commit project snapshots may support separate developer review but do not change QC, task, gate or release state.
 
 ## Movement slice evidence
 
-For any moving gameplay/UI element, evidence must show more than start and end coordinates. Record:
+For any moving gameplay/UI element, objective evidence must show more than start and end coordinates. Record:
 
 - source-backed movement state and ordered route or waypoints;
 - axis/turn constraints and coordinate space transforms;
@@ -78,9 +83,9 @@ Before opening the next slice, require:
 
 1. The runnable output matches the documented transition.
 2. Automated tests and invariant checks pass.
-3. Text, structured and visual evidence are current and linked from the slice Review Guide.
+3. Text and structured evidence are current; Chrome visual evidence is also current when `chrome-visual` is selected. Link the selected-mode evidence from the slice Review Guide.
 4. Known gaps are confined to later flow steps rather than hidden inside the completed transition.
 5. Player-observable behavior has project-owner review when the project workflow requires it.
-6. Independent QC has persisted `PASS` for visual fidelity, game feel and balancing, with every finding resolved.
+6. Independent QC has persisted selected-mode `PASS` with every finding resolved. Logic-only PASS covers logic/runtime/build only and makes no visual, game-feel or balancing claim.
 
 After the final slice, replay the full ordered flow without test-only state mutation, collect end-to-end evidence, and apply the owning layer gate. Passing individual slices never replaces the final layer gate.

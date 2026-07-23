@@ -47,10 +47,10 @@
     },
     {
       "path": ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
-      "purpose": "Machine quality status proving resource preflight ready-for-implementation.",
+      "purpose": "Machine quality status proving logic-only preflight and passed review lifecycle.",
       "required": true,
-      "sha256": "952ed0d680c088688089dedcf92019f8937c3080da12d777237e9ab0003a5f79",
-      "tokenEstimate": 136
+      "sha256": "335f4bb9a2bf2b379e7459575402bb6d2a99e6f5f88390a87462d540325766c3",
+      "tokenEstimate": 654
     },
     {
       "path": "docs/reference/base-layer/ASSET-AUDIT.md",
@@ -130,5 +130,5 @@
       "tokenEstimate": 81
     }
   ],
-  "generatedAt": "2026-07-22T10:19:58.281Z"
+  "generatedAt": "2026-07-23T02:55:29.939Z"
 }

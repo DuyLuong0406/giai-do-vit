@@ -97,6 +97,10 @@
         "qualityCheckId": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]{1,95}$"
+        },
+        "evidenceMode": {
+          "type": "string",
+          "enum": ["chrome-visual", "logic-only"]
         }
       },
       "allOf": [
@@ -106,6 +110,13 @@
             "required": ["mode"]
           },
           "then": { "required": ["qualityCheckId"] }
+        },
+        {
+          "if": {
+            "properties": { "mode": { "enum": ["headless", "enabling-only"] } },
+            "required": ["mode"]
+          },
+          "then": { "not": { "required": ["evidenceMode"] } }
         }
       ]
     },

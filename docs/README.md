@@ -1,46 +1,58 @@
 # Giai Do Vit documentation
 
 Gate 2 and the Stage 2 Base candidate remain approved at commit
-`f52f7d334eb58d0e05aacacd499490c7876162a4`. The exact developer direction on
-`2026-07-22` now opens **Stage 3 Gearbox only**.
+`f52f7d334eb58d0e05aacacd499490c7876162a4`. Stage 3 Gearbox is open; Gate 3
+and Stage 4 remain closed.
 
-Stage 3 builds exactly Preparation/Post, a production adapter to approved Base,
-injected cross-feature fakes and a same-API GearboxLab. Headless logic/runtime
-runs first. Cocos UI/art waits for exhaustive element inventory/report content-
-hash approval and exact UI/Lab path ownership.
+The project now selects machine-supported **logic-only QC** through
+[`project/QC-LOGIC-ONLY-ADOPTION-20260723.md`](project/QC-LOGIC-ONLY-ADOPTION-20260723.md).
+That file binds the developer-approved request, exact control-plane commit
+`bdb23b08d9fc25eccdbc37d69c488814e46061e0` and the later narrow authority to
+continue without waiting for framework merge. It claims no merge/release,
+changes no `GAME_KIT_VERSION` and creates no live framework dependency. The
+2026-07-22 decision remains unchanged historical predecessor evidence.
 
-Codex performs logic/runtime checks and objective in-app Browser smoke only;
-no QC screenshots or subjective visual/game-feel/balance judgment. The Base
-machine check remains `ready-for-implementation`; Stage 4, production retention
-and later integration remain closed.
+Independent QC now verifies player-visible work with three objective,
+non-image buckets: logic, runtime and build. Codex captures no QC screenshots,
+makes no subjective visual/game-feel/balance judgment and uses the in-app
+Browser only for objective runtime traces. Developer manual visual review and
+exact-commit snapshots remain separate from QC state.
 
 ## Current review order
 
-1. [project/STAGE-3-OPENING-20260722.md](project/STAGE-3-OPENING-20260722.md)
-2. [project/STAGE-3-PLAN.md](project/STAGE-3-PLAN.md)
-3. [project/REVIEW-GUIDE.md](project/REVIEW-GUIDE.md)
-4. [project/ACCEPTANCE.md](project/ACCEPTANCE.md),
-   [project/SCOPE.md](project/SCOPE.md),
-   [project/ARCHITECTURE.md](project/ARCHITECTURE.md)
-5. [project/GATE-2-APPROVAL-20260722.md](project/GATE-2-APPROVAL-20260722.md)
-   and [base-layer/STAGE2-RUNTIME-REVIEW-GUIDE.md](base-layer/STAGE2-RUNTIME-REVIEW-GUIDE.md)
+1. [project/QC-LOGIC-ONLY-ADOPTION-20260723.md](project/QC-LOGIC-ONLY-ADOPTION-20260723.md)
+2. [project/QUALITY-POLICY.md](project/QUALITY-POLICY.md) and
+   [project/SNAPSHOT-POLICY.md](project/SNAPSHOT-POLICY.md)
+3. [project/FRAMEWORK-BOUNDARY.md](project/FRAMEWORK-BOUNDARY.md) and
+   [project/COCOS-TOOL-OPERATING-DECISION-20260722.md](project/COCOS-TOOL-OPERATING-DECISION-20260722.md)
+4. [project/STAGE-3-OPENING-20260722.md](project/STAGE-3-OPENING-20260722.md)
+   and [project/STAGE-3-PLAN.md](project/STAGE-3-PLAN.md)
+5. [project/ACCEPTANCE.md](project/ACCEPTANCE.md) and
+   [project/REVIEW-GUIDE.md](project/REVIEW-GUIDE.md)
 6. [project/FRAMEWORK-IMPROVEMENTS.yaml](project/FRAMEWORK-IMPROVEMENTS.yaml)
 
 ## Stage 3 handoff summary
 
-- exact catalog indices `0..9`, no wrap/clamp/modulo/fallback;
+- exactly Preparation and Post;
+- catalog indices `0..9`, no wrap/clamp/modulo/fallback;
 - final same-index access query before one Base start;
-- immutable `{ levelIndex, randomSeed }` and five-key envelope;
+- immutable `{ levelIndex, randomSeed }` and canonical five-key envelope;
 - factual Base output unchanged; progression only for canonical pass;
 - `advanced`/`catalog-completed`: command -> save -> completion event;
 - `replay`: command again -> no save/progression-change event;
 - busy/stale/invalid/Base/command/duplicate/save failure coverage;
-- GearboxLab uses production APIs; and
-- snapshot only after a coherent verified exact commit.
+- GearboxLab uses production APIs;
+- player-visible task activation waits for QC-owned logic-only verification
+  plan and execution preflight; and
+- a developer snapshot is created only after a coherent verified exact commit.
+
+The old Stage 2 quality check is not hand-edited by Project. The orchestrator
+pins the new adoption hash in workspace and uses the official reconfiguration
+command only while that legacy check remains untouched.
 
 ## Repository and delivery boundary
 
-The game remains independent with its copied pinned framework snapshot; see
+The game remains independent with a copied framework snapshot; see
 [project/FRAMEWORK-BOUNDARY.md](project/FRAMEWORK-BOUNDARY.md). Final delivery
 remains `deliverables/cocos-project/` and `deliverables/web-standalone.zip`
 only after later stages and Gate 5 pass.

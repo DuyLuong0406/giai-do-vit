@@ -34,7 +34,7 @@ Filesystem visibility across those roots is not write authorization.
 - Run the layered-doc validator named by the skill before asking for Stage 0 approval.
 - Audit the current stage before editing. Resume from the first gate without passing evidence.
 - Do not begin a later stage until the active stage's acceptance gate passes.
-- Run every player-visible slice through the independent QC loop: Target Output Pack, Resource Report, Cocos Browser Preview, Google Chrome evidence, target-versus-actual comparison, then `FIX_REQUIRED` or `PASS`.
+- Run every player-visible slice through independent QC in the project-approved evidence mode. The backward-compatible default is Target Output, Resource Report, Cocos Browser Preview, Google Chrome evidence and comparison; an explicitly approved `logic-only` mode uses objective logic/runtime/build evidence and no visual claim.
 - Baseline development ends after Gate 5. Final handoff is exactly `deliverables/cocos-project/` and `deliverables/web-standalone.zip`; do not invent a default Stage 6.
 - Keep a development lab that exercises the same typed production APIs for Base Layer inputs/outputs, Gearbox traces, retention mock states, persistence, and events.
 - Commit each verified stage separately so one developer can hand it to another without transferring hidden context.
@@ -52,11 +52,13 @@ Filesystem visibility across those roots is not write authorization.
 
 ## Independent quality control
 
-- Assign `docs/quality` to one stable `quality-control-agent`. It writes targets, resource reports, Chrome captures, comparison reports and findings; it never edits producer-owned output.
+- Assign `docs/quality` to one stable `quality-control-agent`. It owns the selected mode's plans, evidence, review reports and findings; it never edits producer-owned output.
 - Store the project default at `.agent-work/workspace.json#qualityControl.defaultCreativeFreedomPercent` and in `docs/project/QUALITY-POLICY.md`. The default is 20%. It is presentation freedom, not acceptance tolerance, and cannot change mechanics, contracts, user flow or balancing.
-- A player-visible task declares `quality.mode: player-visible` and a quality-check ID. It cannot activate until Target Output and Resource Report exist with passing preflight.
-- Capture acceptance evidence from Cocos Browser Preview in Google Chrome at the recorded viewport/scenario. Editor screenshots are supplemental only.
-- QC compares visual fidelity, game feel and balancing. `FIX_REQUIRED` goes back to the same active producer layer until every finding is resolved; only QC `PASS` allows task completion.
+- A player-visible task always declares `quality.mode: player-visible` and a quality-check ID. `quality.evidenceMode` changes only how QC verifies it; it never makes visible gameplay headless.
+- Missing evidence-mode fields mean legacy `chrome-visual`. That mode requires Target Output, Resource Report, Cocos Browser Preview in Google Chrome, screenshots and visual/game-feel/balancing comparison.
+- `logic-only` requires a durable, SHA-256-pinned project-owner approval in workspace policy before preflight. It requires independent logic, runtime and build evidence; it forbids interactive visual browser inspection, browser/viewport claims, screenshots and visual, game-feel or balancing judgments. Automated headless browser execution is allowed only to produce objective boot/runtime logs or machine-readable traces, never images. Omitted dimensions are unassessed, never implicitly passed.
+- Manual visual review in `logic-only` belongs to the named project owner/developer and remains separate. An exact-commit project snapshot may support that review, and any manual decision is recorded in a project-owned receipt outside `docs/quality`; neither the snapshot nor receipt changes QC, task, gate or release state by itself.
+- `FIX_REQUIRED` goes back to the same active producer layer until every finding is resolved; only a current independent `PASS` in the selected evidence mode allows task completion.
 - If a previously completed output later fails, preserve history, invalidate it and route a corrective task to the same stable producer agent.
 - Follow `.agents/skills/verify-game-output-quality/SKILL.md` for the complete QC procedure.
 

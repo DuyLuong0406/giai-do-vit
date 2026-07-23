@@ -17,10 +17,12 @@ inside this game root at:
 not source, releases, final deliverables, Git evidence, quality-control
 artifacts or substitutes for the committed repository.
 
-A snapshot never by itself means automated QC `PASS`, player-visible `PASS`,
-developer visual approval, stage completion, gate approval, task completion or
-framework approval. Under the current pinned validator it cannot close
-`qc-stage2-base-layer-ten-levels` or Gate 2.
+A snapshot never by itself means logic-only QC `PASS`, visual approval, stage
+completion, gate approval, task completion, release or framework approval. The
+selected logic-only contract is now machine-representable under
+[`QC-LOGIC-ONLY-ADOPTION-20260723.md`](QC-LOGIC-ONLY-ADOPTION-20260723.md),
+but only independent logic/runtime/build evidence may close its QC check. A
+snapshot remains outside that state and cannot close a check or gate.
 
 ## Creation trigger
 
@@ -111,10 +113,14 @@ secrets and access tokens must never enter either the manifest or logs.
 ## Developer review and immutability
 
 The developer may open and run `project/` as an isolated Cocos project, then
-record manual findings or approval in the owning source repository through a
-separate authorized decision artifact. Do not edit snapshot source to fix a
-finding. Apply fixes through the stable source owner, verify and commit them,
-then create a new snapshot with a new ID.
+record manual findings or approval in the owning source repository at
+`docs/project/manual-visual-reviews/<snapshot-id>.md`. The receipt names the
+snapshot/commit/artifact hashes, reviewer/time, outcome, reviewed scenarios and
+any corrective task IDs. It remains Project-owned and outside `docs/quality`;
+it cannot mutate the QC check, producer task, gate or release.
+
+Do not edit snapshot source to fix a finding. Apply fixes through the stable
+source owner, verify and commit them, then create a new snapshot with a new ID.
 
 If any file under an existing snapshot is modified, its source/materialization
 verification fails, or its manifest no longer matches the exact commit, mark
@@ -128,5 +134,6 @@ The milestone-snapshot policy is satisfied only when a created snapshot is
 inside the ignored path, derives from an exact committed object rather than the
 working tree, excludes caches and secrets before export, has a complete
 manifest, remains immutable, and is described solely as a developer manual
-review aid. This policy document does not create a snapshot or claim a review
-outcome for the current task.
+review aid. It is deliberately separate from the three mandatory logic-only QC
+evidence buckets. This policy document does not create a snapshot or claim a
+review outcome for the current task.

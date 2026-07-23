@@ -1,46 +1,58 @@
 ---
 name: verify-game-output-quality
-description: "Independently gate Cocos game output at every player-visible flow slice and stage: prepare target output, audit resources before implementation, capture actual Cocos Browser Preview evidence in Google Chrome, compare visual fidelity, game feel and balancing, return owned FIX_REQUIRED findings, and persist PASS before task completion. Use when defining or running QC/QA, reviewing a screen or gameplay slice, approving stage evidence, investigating output drift, or packaging the final standalone web build."
+description: "Independently gate Cocos game output in the project-approved QC evidence mode: preserve the default Chrome visual comparison workflow, or use explicitly approved logic-only verification with objective logic/runtime/build evidence and no screenshot or subjective visual claim. Use when defining or running QC/QA, reviewing gameplay or UI output, approving stage evidence, investigating output drift, or packaging the final standalone web build."
 ---
 
 # Verify Game Output Quality
 
 Act as an independent gate owner. Do not implement or silently repair producer-owned output.
 
-## Load the quality contract
+## Load and resolve the quality contract
 
-1. Read `AGENTS.md`, `docs/project/QUALITY-POLICY.md`, the active task and its hydrated context.
+1. Read `AGENTS.md`, `docs/project/QUALITY-POLICY.md`, `.agent-work/workspace.json`, the active task and its hydrated context.
 2. Read [references/quality-artifact-contract.md](references/quality-artifact-contract.md).
-3. Identify the producer layer, acceptance IDs, reference authority and required flow checkpoint.
-4. Use the task's explicit creative-freedom value or the workspace default of 20%. Treat it as presentation freedom, never as acceptance tolerance.
+3. Confirm the producer layer, acceptance IDs, evidence mode and required flow checkpoint.
+4. Keep `quality.mode: player-visible` for visible work. Resolve `quality.evidenceMode`, then the workspace default, then legacy `chrome-visual`.
+5. Permit `logic-only` only when workspace policy contains durable project-owner approval evidence and names the owner of separate manual visual review.
 
-## Prepare before implementation
+Do not change evidence mode after a review round or finding exists. An untouched preflight may use `quality-reconfigure` with a QC-owned transition report.
 
-1. Write a Target Output Pack under `docs/quality/<task-id>/TARGET-OUTPUT.md` with observable entry, action and result states; reference checkpoints; viewport/orientation; visual, game-feel and balancing criteria; and allowed creative freedom.
-2. Audit every resource the slice will use. Write `RESOURCE-REPORT.md` with source, rights/authority, exact runtime path, dimensions/format, alpha/pivot/slicing/atlas constraints, current readiness and gaps.
-3. Mark the resource preflight `blocked` when a required resource is missing, unusable, unapproved or incompatible. Do not allow the producer task to activate.
-4. When preflight passes, persist the quality-check manifest as `ready-for-implementation` with `quality-preflight`.
+## Chrome visual mode
 
-## Review actual output
+This is the backward-compatible default.
 
-1. Require the producer to run through its production API and owning Lab.
-2. Launch Cocos Browser Preview through the supported project workflow. Open the actual preview URL in Google Chrome; do not presume or hard-code a preview port.
-3. Reproduce the declared viewport, orientation, scenario, seed/config and checkpoints.
-4. Capture implementation screenshots in Chrome. Editor captures may supplement but never replace them.
-5. Compare target and actual for:
-   - visual fidelity: composition, layout, scale, color, typography, sprite identity, state and animation checkpoint;
-   - game feel: responsiveness, timing, easing, feedback, camera, audio/VFX/haptics when in scope;
-   - balancing: formulas, values, curves, economy, probability and observed outcomes against approved docs.
-6. Write a round-specific comparison report. Keep reference, target and actual captures distinct.
+1. Write `TARGET-OUTPUT.md` with observable states, reference checkpoints, viewport/orientation, visual, game-feel and balancing criteria, plus allowed creative freedom.
+2. Audit every intended resource in `RESOURCE-REPORT.md`. Block preflight for a required missing, unusable, unapproved or incompatible resource.
+3. Persist `ready-for-implementation` with `quality-preflight` only after Target Output and Resource Report pass.
+4. Review the production API through the owning Lab in Cocos Browser Preview opened in Google Chrome. Never presume a preview port.
+5. Capture current implementation screenshots at the declared viewport, scenario, seed/config and checkpoints. Editor captures may supplement but never replace Chrome evidence.
+6. Compare visual fidelity, game feel and balancing in a round-specific comparison report.
+
+## Logic-only mode
+
+This mode verifies player-visible work objectively without making a visual claim.
+
+1. Confirm `logicOnlyApproval`, its project-owned approval evidence and matching SHA-256 before creating or reconfiguring a check.
+2. Write `VERIFICATION-PLAN.md` with deterministic scenarios, commands, expected typed facts/traces and acceptance IDs.
+3. Write an execution preflight covering the test runner, production API/Lab adapter, runtime boot path and web build path. Persist `ready-for-implementation` only when it passes.
+4. Review through objective evidence in three distinct, mandatory buckets:
+   - `logic`: deterministic tests, invariants, typed input/output, replay or state traces;
+   - `runtime`: production API execution, Cocos boot/runtime logs or machine-readable traces;
+   - `build`: build command/result plus standalone boot or equivalent objective artifact check.
+5. Give each bucket its own non-image evidence path. Do not reuse one file across buckets.
+6. Do not perform interactive visual browser inspection, capture screenshots, record a viewport, or evaluate visual fidelity, game feel or balancing as QC. Automated headless browser execution is allowed only to produce objective boot/runtime logs or machine-readable traces. Subjective dimensions remain unassessed, not `PASS` or `NOT_APPLICABLE` claims.
+7. Keep developer-owned manual visual review and exact-commit project snapshots outside QC state. Record any manual decision in the project-owned receipt defined by the artifact contract; a snapshot or receipt does not approve a QC check, task, gate or release.
 
 ## Return a verdict
 
-- Return `FIX_REQUIRED` when any required criterion fails. Give each finding a stable ID, dimension, severity, evidence, exact mismatch, expected result and the active producer layer as owner.
-- Keep the producer task active. The producer fixes its owned output and resubmits; QC starts a new review round.
-- Return `PASS` only when the latest round passes all applicable dimensions, every finding is resolved and Chrome evidence is current.
-- Never let a producer self-approve. `tools/agent-workspace.mjs complete` must reject a player-visible task whose quality check is not `passed`.
-- If evidence later breaks a completed task, invalidate it and create a linked corrective task for the same stable producer agent.
+- `FIX_REQUIRED` needs producer-owned findings with stable IDs, severity, evidence and exact expected behavior.
+- In Chrome mode, findings use the existing resource/visual/game-feel/balancing/runtime dimensions.
+- In logic-only mode, findings use only `logic`, `runtime` or `build` and correspond to a failed objective check.
+- Keep the producer task active. The same stable producer fixes and resubmits; QC records a new round.
+- Return `PASS` only when the latest selected-mode round passes every required check and no finding remains open.
+- Never let a producer self-approve. `tools/agent-workspace.mjs complete` rejects a player-visible task without independent QC `passed`.
+- If later evidence breaks completed work, invalidate it and create a linked corrective task for the same stable producer agent while preserving its evidence-mode selection.
 
 ## Final handoff
 
-After Gate 5, smoke-test `web-standalone.zip` in Google Chrome without relying on Editor Preview. Verify the complete approved flow and hand off exactly `deliverables/cocos-project/` plus `deliverables/web-standalone.zip`. Platform/polish work is separate approved scope, not a default Stage 6.
+After Gate 5, verify `web-standalone.zip` in the selected evidence mode. Chrome visual mode smoke-tests the approved flow in Google Chrome. Logic-only mode records objective build and standalone boot evidence while the named project owner handles any separate manual visual review. Hand off exactly `deliverables/cocos-project/` plus `deliverables/web-standalone.zip`; platform/polish work remains separate approved scope.

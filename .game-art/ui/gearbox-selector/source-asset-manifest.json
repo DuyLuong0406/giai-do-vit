@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "bundleId": "gearbox-selector-normal-mode",
+  "purpose": "Exact supplied bitmap bindings for the Stage 3 Gearbox selector inventory. This is an audit artifact only; it does not import or mutate Cocos assets.",
+  "sourceRoot": "inputs/game-reference/web/game.choingay.vn/screw-puzzle",
+  "sourceEvidence": [
+    { "role": "serialized-prefab-pack", "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json", "bytes": 70972, "sha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca" },
+    { "role": "compiled-runtime-logic", "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/index.5c69d.js", "bytes": 85317, "sha256": "3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907" },
+    { "role": "source-runtime-config", "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json", "bytes": 5460, "sha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5" }
+  ],
+  "assets": [
+    {
+      "id": "selector-background", "sourceNode": "di_5",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/2e/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+      "bytes": 334, "pixelSize": { "width": 6, "height": 6 }, "sha256": "a2e565bf1a229761c60163dd770370f68bdc4c94ea07e63b40f9b38513d36726",
+      "packedIndex": 47, "spriteFrameUuid": "851EHuQD9KcKc8r5GtrHuC", "textureUuid": "2ey7MPuYRJFrd8i0RV5nW/",
+      "reuse": "Already imported by Base Layer; stretch/fill behind selector."
+    },
+    {
+      "id": "selector-shell", "sourceNode": "di_1",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/58/58862f8e-598a-48bb-9263-594473d89b54.e567d.png",
+      "bytes": 13243, "pixelSize": { "width": 616, "height": 436 }, "sha256": "c243ea44daf85c9eb3960e47a8a3c629c80e0260233f2cc6683a4ec0650521c5",
+      "packedIndex": 89, "spriteFrameUuid": "f3omDDBXdCu7mvnJHdePs+", "textureUuid": "58hi+OWYpIu5JjWURz2JtU",
+      "sourceRect": [0, 0, 616, 435], "sourceOffset": [0, 0.5], "capInsets": [206, 157, 215, 98]
+    },
+    {
+      "id": "challenge-button", "sourceNode": "anniu_1",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/dd/dde723b7-4ff5-4a32-8802-b54df5f3660b.c4b24.png",
+      "bytes": 5749, "pixelSize": { "width": 220, "height": 88 }, "sha256": "3f1c6f2e32f05d8a92a8233eee1d3205a907894bba87d24d29d99118ad13d638",
+      "packedIndex": 33, "spriteFrameUuid": "4b2nLlSyxAy5NHC2s2rr6W", "textureUuid": "dd5yO3T/VKMogCtU3182YL",
+      "sourceRect": [0, 0, 219, 87], "sourceOffset": [-0.5, 0.5],
+      "stateRule": "Use supplied bitmap for enabled state; apply Cocos grayscale material/state for locked state; preserve source press-scale behavior."
+    },
+    {
+      "id": "selector-preview-composite", "sourceNode": "tu_1",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/49/493a889f-449f-4950-bc7d-4a970aa2deb4.9cb57.png",
+      "bytes": 21887, "pixelSize": { "width": 562, "height": 414 }, "sha256": "060796fea76b60013b46e6043e3d8501a288536aa7619e833ff1d9473e994cc0",
+      "packedIndex": 42, "spriteFrameUuid": "6dkBG6IZhKeIYG7iTN+0RV", "textureUuid": "49OoifRJ9JULx9SpcKot60",
+      "sourceRect": [2, 2, 558, 410],
+      "reuse": "Atomic supplied composite; target boxes, plates, dashed path/hand and dark level band are not redrawn."
+    },
+    {
+      "id": "first-clear-panel", "sourceNode": "di_9",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/5b/5b81b4f0-69a5-4d86-9682-e3db9a10b9d5.fe030.png",
+      "bytes": 9086, "pixelSize": { "width": 134, "height": 134 }, "sha256": "1686442358c2a9b74addf8445b4783e013e80e715eb9ca96e04a0f46e0ee67b4",
+      "packedIndex": 22, "spriteFrameUuid": "35XIFA9ghBrZRKRjrbLA0y", "textureUuid": "5bgbTwaaVNhpaC49uaELnV", "capInsets": [47, 48, 46, 47]
+    },
+    {
+      "id": "reward-tile", "sourceNode": "di_10",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/48/483d54c0-54cd-4d40-a8a0-bdd036b82a7b.4030d.png",
+      "bytes": 11003, "pixelSize": { "width": 142, "height": 142 }, "sha256": "e6d3e08663ed0a5c6d0437c583bfceea273c5bb16db9d369cd626ee1cf0259aa",
+      "packedIndex": 15, "spriteFrameUuid": "29ONEqAZlHrawzoYnE7h0P", "textureUuid": "48PVTAVM1NQKigvdA2uCp7", "capInsets": [50, 54, 53, 59]
+    },
+    {
+      "id": "reward-token", "sourceNode": "jinbi",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/c1/c1173506-8c5a-44f6-980f-f8daabf763a1.e47bb.png",
+      "bytes": 6123, "pixelSize": { "width": 140, "height": 140 }, "sha256": "987ef04e7c30253f3078ca624f62c02fc347c18c4f6e06dc2c903bb578b74f9e",
+      "packedIndex": 85, "spriteFrameUuid": "edeMHe17REMYjRjZrD0BLH", "textureUuid": "c1FzUGjFpE9pgP+Nqr92Oh",
+      "sourceRect": [10, 20, 122, 112], "sourceOffset": [1, -6]
+    },
+    {
+      "id": "selector-arrow", "sourceNode": "tb_1",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/ba/ba1efa8c-0506-4aa9-adcb-5cc3fca486ed.13e8b.png",
+      "bytes": 6398, "pixelSize": { "width": 76, "height": 72 }, "sha256": "36c7d5dc491ec8232707e05cd3919c5356c081b770f815a88684726936761cd5",
+      "packedIndex": 72, "spriteFrameUuid": "ca5ubddiJO65mcfyga866c", "textureUuid": "baHvqMBQZKqa3LXMP8pIbt",
+      "sourceRect": [0, 0, 75, 72], "sourceOffset": [-0.5, 0], "reuse": "Reuse for both directions; source next arrow is scaleX=-1."
+    },
+    {
+      "id": "locked-state-callout", "sourceNode": "di_2",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/2b/2ba69f57-b193-4857-85b6-eedcbeb450fc.8bf88.png",
+      "bytes": 5109, "pixelSize": { "width": 178, "height": 62 }, "sha256": "d6842ef74a988c1e543bc68dfe02155a91ae1d1b9ab5b1d7b88ebedcb7ac4bcc",
+      "packedIndex": 58, "spriteFrameUuid": "a7V3ZKSQ5Nn76kmVROJGvG", "textureUuid": "2bpp9XsZNIV4W27ty+tFD8",
+      "reuse": "Baked Vietnamese locked-state text; do not overlay a duplicate runtime label."
+    },
+    {
+      "id": "completed-state-callout", "sourceNode": "di_3",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/55/55803f01-5c97-4f2c-8cd2-f8dc33826c9a.690cb.png",
+      "bytes": 4983, "pixelSize": { "width": 178, "height": 62 }, "sha256": "a97aa41c140f2d711ad73eb2996c66cf47049f495f27ca1209b9be76a49eb822",
+      "packedIndex": 87, "spriteFrameUuid": "eenrVt7GJBtrSlEBVgRu5j", "textureUuid": "55gD8BXJdPLIzS+Nwzgmya", "capInsets": [36, 22, 40, 23],
+      "reuse": "Baked Vietnamese completed-state text; do not overlay a duplicate runtime label."
+    }
+  ],
+  "runtimeOnly": [
+    "Instruction, title, selected-level, first-clear heading, reward multiplier and Challenge labels use runtime text.",
+    "Full-screen/root layout and interaction hit areas use Cocos nodes/primitives.",
+    "Disabled Challenge rendering is derived from the exact supplied enabled bitmap using Cocos grayscale state."
+  ],
+  "excludedAssets": [
+    {
+      "id": "source-gb_1-inactive", "reason": "Serialized inactive in normal CustomsView mode and therefore absent from all approved state references.",
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/63/637d5151-8994-471b-971a-c66470ea4ab5.31fa5.png",
+      "bytes": 12106, "pixelSize": { "width": 70, "height": 70 }, "sha256": "208aee8cf3386ad372f275fd08d5e84c137c844748c8bb531149dab8f513a315",
+      "packedIndex": 66, "spriteFrameUuid": "baYxMia89OD40xeAbiWAPJ", "textureUuid": "63fVFRiZRHG5caxmRw6kq1"
+    }
+  ],
+  "summary": { "suppliedBitmapCount": 10, "reuseBitmapCount": 10, "generatedBitmapCount": 0, "unresolvedElementCount": 0, "importantMissingAssets": "NONE" }
+}

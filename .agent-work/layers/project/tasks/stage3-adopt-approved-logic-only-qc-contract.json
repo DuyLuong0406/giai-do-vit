@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-adopt-approved-logic-only-qc-contract",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Adopt the developer-approved logic-only QC contract for Stage 3",
+  "acceptanceIds": [
+    "PRJ-QC-LOGIC-ONLY-ADOPTION-001",
+    "PRJ-QC-MANUAL-OWNER-001",
+    "PRJ-QC-SNAPSHOT-SEPARATION-001",
+    "PRJ-S3-QC-BOUNDARY-001",
+    "PRJ-FRAMEWORK-TEMP-SYNC-001",
+    "PRJ-FL-S3-QC-001"
+  ],
+  "plannedWritePaths": [
+    "docs/README.md",
+    "docs/project/QUALITY-POLICY.md",
+    "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+    "docs/project/SNAPSHOT-POLICY.md",
+    "docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md",
+    "docs/project/FRAMEWORK-BOUNDARY.md",
+    "docs/project/STAGE-3-PLAN.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "quality-control",
+    "stage3-gearbox-opening-handoff"
+  ],
+  "tokenBudget": 180000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-record-logic-only-qc-and-snapshots",
+      "stage2-correct-gate2-portable-learning-evidence",
+      "stage3-record-opening-and-plan-gearbox",
+      "stage3-record-selector-art-delegation"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+    "docs/project/QUALITY-POLICY.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage3-adopt-approved-logic-only-qc-contract-20260723.json"
+  ]
+}

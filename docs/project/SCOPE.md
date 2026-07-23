@@ -22,6 +22,7 @@
 | Base producer task | **ACTIVE / MECHANICAL COMPLETION BLOCKED BY PINNED VALIDATOR** |
 | Stage 3 | **OPEN - TWO-PHASE GEARBOX ONLY** by explicit developer direction on `2026-07-22` |
 | Gearbox implementation | **HEADLESS CORE COMPLETE / COCOS UI GATED** under [`STAGE-3-PLAN.md`](STAGE-3-PLAN.md) |
+| Selector art authority | **CONDITIONAL REUSE-ONLY DELEGATION RECORDED**; important missing assets `NONE`, actual inventory hash still pending |
 | Stage 3 save port | **LAB/FAKE TRACE ONLY**; no production persistence policy or durability claim |
 | Retention/integration implementation | **CLOSED** |
 | Stage 4 and later gates | **CLOSED** |
@@ -279,9 +280,11 @@ The requested final outputs remain, only after all later gates pass:
 
 - Stage 4 and every later gate until Gate 3 is explicitly approved;
 - production retention implementation and later Integration/platform work;
-- Gearbox Cocos UI reconstruction, art generation and layout-spec creation
-  until the exhaustive inventory/report receives developer hash approval and
-  exact UI/Lab write ownership is routed;
+- Gearbox Cocos UI reconstruction, art import and layout-spec creation until
+  the exhaustive inventory/report satisfies the delegated `100%` coverage,
+  zero-question, minimum-confidence-`0.8`, important-missing-`NONE` checks and
+  records its exact canonical content hash; generated/reskinned art and style
+  probes remain unauthorized;
 - any claim that the intentionally omitted screenshot/subjective review is a
   visual, game-feel, balancing or machine quality `PASS`;
 - mechanical completion of the active Base task under the pinned validator
@@ -308,13 +311,16 @@ The requested final outputs remain, only after all later gates pass:
 
 ## Next action and unopened stage
 
-The orchestrator may audit this approval record and its Project receipt, but it
-must not change the quality record, fabricate a visual `PASS`, complete the
-Base task, refresh context packs, create another snapshot or open a later stage
-as part of this Project task. The unresolved machine lifecycle is tracked as
-the existing `FW-CAP-006` control-plane gap.
+The stable Project owner may complete this enabling task through the official
+workspace CLI; that completion refreshes affected pinned context packs. It must
+not change the quality record, fabricate a visual `PASS`, complete the Base
+task, create another snapshot or open a later stage. The unresolved machine
+lifecycle is tracked as the existing `FW-CAP-006` control-plane gap.
 
-**Stage 3 Gearbox is open.** Audit the stable owner's completed headless core
-and pure-Lab receipt, then continue only the separately approved UI inventory/
-ownership lane. Production retention, production persistence, Stage 4, later
-Integration work and every later gate remain closed.
+**Stage 3 Gearbox is open.** The subsequent stable Gearbox inventory task may
+stamp decision ID `stage3-selector-art-delegated-auto-approval-20260722` only
+after all conditional checks pass and its actual hash is persisted. Current
+workspace scopes route the selector art/Lab/evidence paths to Gearbox and
+`assets/app/gearbox.meta` to Integration. This Project record approves no
+layout, runtime, QC or gate. Production retention, production persistence,
+Stage 4, later Integration behavior and every later gate remain closed.

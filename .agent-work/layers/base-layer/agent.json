@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "base-layer",
   "agentId": "base-layer-agent",
-  "runtimeStatus": "running",
-  "activeTaskId": "stage2-implement-base-layer-ten-levels",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
   "lastHydratedTaskId": "stage2-implement-base-layer-ten-levels",
   "lastHydratedAt": "2026-07-22T07:42:35.682Z"
 }

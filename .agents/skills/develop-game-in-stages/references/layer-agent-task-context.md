@@ -9,7 +9,7 @@ The orchestrator performs these steps before assigning a worker:
 1. Run `node tools/agent-workspace.mjs validate --project <project-root>`.
 2. Confirm the target layer has one stable writer agent, no other active task and no overlapping write scope.
 3. Create or select one task manifest under `.agent-work/layers/<layer-id>/tasks` with explicit acceptance IDs, planned write paths, pack IDs, dependencies, quality mode and a hard token budget.
-4. For `player-visible`, let the quality-control agent prepare Target Output and Resource Report, then record `quality-preflight`. Do not activate while the quality check is missing or blocked.
+4. For `player-visible`, resolve the separate evidence mode. In `chrome-visual`, QC prepares Target Output and Resource Report. In `logic-only`, QC first verifies project-owner approval, then prepares the objective verification plan and execution preflight. Record `quality-preflight`; do not activate while the quality check is missing or blocked.
 5. Refresh only stale packs through `node tools/agent-workspace.mjs refresh --project <project-root> --pack <pack-id>`. Worker agents must not repin canonical packs themselves.
 6. Run `node tools/agent-workspace.mjs hydrate --project <project-root> --task <task-id> --json`.
 7. Give the hydration result to the stable layer agent. The agent must read every file in `readOrder`, in order, before acting.
@@ -76,7 +76,7 @@ Specify behavior and acceptance in a request. Do not dictate another layer's int
 Before completing a task:
 
 1. Run the owning flow-slice/layer verification and produce the required Review Guide and evidence.
-2. For player-visible work, submit the current Cocos Browser Preview to the quality-control agent. It captures Google Chrome evidence and records `FIX_REQUIRED` or `PASS`; only `PASS` may continue.
+2. For player-visible work, submit selected-mode evidence to the quality-control agent. `chrome-visual` uses current Cocos Browser Preview/Google Chrome evidence; `logic-only` uses distinct logic/runtime/build evidence and no screenshot or subjective visual claim. QC records `FIX_REQUIRED` or `PASS`; only `PASS` may continue.
 3. Check that actual changed paths stay inside the declared plan and layer scopes.
 4. Resolve every required cross-layer request and receipt.
 5. Run `node tools/agent-workspace.mjs complete --project <project-root> --task <task-id> --evidence <comma-separated-paths>`.

@@ -50,17 +50,20 @@ Before implementing a layer, read and obey [references/flow-slice-evidence.md](r
 
 - Slice by observable flow, not by an arbitrary "minimum", "maximum", code-folder or subsystem target.
 - End every slice with a runnable output through the owning Lab or production API.
-- Persist text evidence, structured input/output or trace evidence, and actual Lab/Cocos screenshots for every player-observable slice.
+- Persist text evidence plus structured input/output or trace evidence for every slice. Add actual Lab/Cocos screenshots only when the selected QC evidence mode is `chrome-visual`; logic-only QC forbids screenshot evidence.
 - Do not start the next flow slice until the current slice passes its automated checks and its evidence pack is reviewable.
 - Do not claim a layer complete until the slices compose into the full documented flow and the layer gate passes end to end.
 
 ## Gate player-visible work through independent QC
 
-Before any player-visible slice activates, use the `verify-game-output-quality` skill. The quality-control agent must prepare the Target Output Pack, complete the Resource Report and persist a passing preflight. The producer must not self-approve or edit QC-owned evidence.
+Before any player-visible slice activates, use the `verify-game-output-quality` skill. Keep `quality.mode: player-visible`; resolve the separate evidence mode from task/workspace policy, with missing fields meaning legacy `chrome-visual`. The producer must not self-approve or edit QC-owned evidence.
 
-Review the actual output through Cocos Browser Preview in Google Chrome. Persist target-versus-actual comparison for visual fidelity, game feel and balancing. `FIX_REQUIRED` returns the active task to its stable producer agent; only a current `PASS` permits task completion and the next slice.
+- `chrome-visual`: QC prepares Target Output and Resource Report, then reviews Cocos Browser Preview in Google Chrome with screenshots and visual/game-feel/balancing comparison.
+- `logic-only`: require durable SHA-256-pinned project-owner approval, an objective verification plan and execution preflight. QC records distinct logic, runtime and build evidence without interactive visual browser inspection, screenshots or visual/game-feel/balancing judgments. Headless browser automation is allowed only for objective boot/runtime logs or machine-readable traces.
 
-Use `creative_freedom_percent: 20` unless the project owner approves another value. It controls non-functional presentation freedom, not acceptance tolerance, mechanics, contracts or balance.
+`FIX_REQUIRED` returns the active task to its stable producer agent; only a current selected-mode `PASS` permits task completion and the next slice. In logic-only mode, manual visual review belongs to the named project owner/developer and remains separate from QC and gate state.
+
+Use `creative_freedom_percent: 20` for Chrome visual QC unless the project owner approves another value. It controls non-functional presentation freedom, not acceptance tolerance, mechanics, contracts or balance. It is not a logic-only verdict.
 
 ## Stage 0: Extract reference documents
 
@@ -88,7 +91,7 @@ Use `docs/reference/REFERENCE-ANALYSIS.md` as the developer/AI reading map. When
 - Every in-scope retention layer defines private data, typed interaction semantics, mock states, independent acceptance and a reasoned `simple`, `complex` or `activity` classification.
 - Every retention layer records its balancing inputs or explicitly states that it has no tunable balance surface.
 - Project-level docs index cross-layer requirements without duplicating or taking ownership from layers.
-- `docs/project/QUALITY-POLICY.md` declares the QC owner, default creative freedom, resource preflight, Chrome evidence and final handoff rules.
+- `docs/project/QUALITY-POLICY.md` declares the QC owner, default evidence mode, any logic-only project-owner approval, Chrome or objective preflight/evidence contract, separate manual visual-review owner and final handoff rules.
 - `docs/project/FRAMEWORK-BOUNDARY.md` declares snapshot-only isolation and explicit developer approval plus branch/push/MR requirements for framework changes.
 - Documents agree with each other.
 - Unknowns and assumptions are explicit.
@@ -138,8 +141,8 @@ Test with fixed seeds and scripted actions. Prefer invariant tests for game rela
 - Base Layer runs without Gearbox or retention.
 - Automated GD acceptance tests pass.
 - Invalid input, normal completion, cancellation, and failure cases are covered.
-- The user reviews gameplay feel against `GD.md`.
-- Every player-visible slice has a passing QC manifest with resource preflight and current Chrome evidence.
+- The user reviews gameplay feel against `GD.md` when manual visual/game-feel review is part of the approved workflow; this review stays separate from logic-only QC.
+- Every player-visible slice has a passing QC manifest in its selected evidence mode: resource preflight plus current Chrome evidence for `chrome-visual`, or approved logic/runtime/build evidence for `logic-only`.
 - Commit the verified Base Layer before continuing.
 
 ## Stage 3: Implement the two-phase Gearbox
@@ -194,7 +197,7 @@ Mock every external capability so the feature runs without a concrete Base Layer
 - Success, rejection, duplicate, persistence, and migration paths are covered.
 - Its lab demonstrates before/after state, command result, query result, and emitted events.
 - Integrated tests pass before starting another feature.
-- Player-facing UI, game feel and balancing pass independent QC with Chrome evidence.
+- Player-facing work passes independent QC in the selected evidence mode. Logic-only PASS covers objective logic/runtime/build only and makes no UI, game-feel or balancing claim.
 - Commit the verified feature separately.
 
 ## Stage 5: Integrate the game
@@ -215,15 +218,15 @@ Verify:
 - Run `node tools/project-framework-learning.mjs validate --project <game-project-root> --checkpoint gate-5` after the project-agent records the Gate 5 learning checkpoint.
 - Contract, integration, Cocos runtime, and save/reload tests pass.
 - The development labs still work with mock and real capabilities.
-- The approved end-to-end flow passes independent QC in Google Chrome with no unresolved critical/high finding.
+- The approved end-to-end flow passes independent QC in the selected evidence mode with no unresolved critical/high finding. Chrome is mandatory only for `chrome-visual`; logic-only requires objective logic/runtime/build evidence.
 - Commit the integrated vertical slice.
 
 ## Final handoff after Gate 5
 
-Do not open a default Stage 6. Freeze the accepted project, produce `deliverables/cocos-project/` and `deliverables/web-standalone.zip`, then smoke-test the standalone build in Google Chrome against the approved end-to-end flow.
+Do not open a default Stage 6. Freeze the accepted project, produce `deliverables/cocos-project/` and `deliverables/web-standalone.zip`, then verify the standalone build in the selected evidence mode against the approved end-to-end flow.
 
 - The Cocos project opens with the pinned Creator version and excludes generated caches and secrets.
-- The standalone build runs without Editor Preview and completes the approved flow.
+- The standalone build runs without Editor Preview and completes the approved flow. Chrome visual mode verifies this in Google Chrome; logic-only records objective build and standalone boot/runtime evidence.
 - Final QC evidence links the exact artifacts and records checksums/build identity.
 - The project-agent has reviewed every open framework-learning entry, recorded an explicit disposition and rationale in `docs/project/FRAMEWORK-IMPROVEMENTS.yaml`, and generated the final action checklist. An accepted entry still requires a separate approved framework-change request before any shared framework mutation.
 - `node tools/project-framework-learning.mjs validate --project <game-project-root> --final` passes.
@@ -238,7 +241,7 @@ Audio, VFX, haptics, analytics, ads, target-platform adapters or extra polish no
 - Do not use a central feature registry or shared form file that forces parallel developers to edit the same file.
 - Keep individual lab adapters close to their owning modules and use a minimal composition root instead of full game bootstrap.
 - Edit data before execution, then run an immutable request; do not mutate live private state.
-- Launch interactive labs through the supported Cocos preview workflow; never hard-code or directly open a presumed preview-server port. Use Cocos Browser Preview in Google Chrome for player-visible acceptance evidence.
+- Launch interactive labs through the supported Cocos preview workflow and never hard-code a presumed preview-server port. Use Cocos Browser Preview in Google Chrome only for `chrome-visual` evidence; logic-only uses objective Lab/runtime/build traces and no screenshot evidence.
 - Give editor-native labs an explicit Stop control; keep terminal output visible until the developer stops or starts another run.
 - Use typed exported tokens and scenario IDs; never raw runtime lookup strings.
 - Call production APIs; do not maintain a second implementation for debugging.

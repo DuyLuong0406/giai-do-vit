@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-audit-cocos-core-metadata",
+  "layerId": "gearbox",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Audit Creator-generated metadata for the Stage 3 Gearbox core",
+  "acceptanceIds": [
+    "GBX-S3-META-001",
+    "GBX-S3-META-002",
+    "GBX-S3-META-003"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gearbox/ScrewPuzzleGearbox.ts.meta",
+    "assets/app/gearbox/ScrewPuzzlePostPhase.ts.meta",
+    "assets/app/gearbox/ScrewPuzzlePreparationPhase.ts.meta",
+    "assets/app/gearbox/SelectorModel.ts.meta",
+    "assets/app/gearbox/adapters.meta",
+    "assets/app/gearbox/adapters/BaseLayerRunAdapter.ts.meta",
+    "assets/app/gearbox/lab.meta",
+    "assets/app/gearbox/lab/GearboxLab.ts.meta",
+    "assets/app/gearbox/output-context.ts.meta"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "gearbox",
+    "stage2-cocos-project-setup",
+    "stage3-gearbox-opening-handoff"
+  ],
+  "tokenBudget": 90000,
+  "dependencies": {
+    "taskIds": [
+      "stage3-implement-two-phase-gearbox-core"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/gearbox/receipts/stage3-audit-cocos-core-metadata-20260722.json",
+    "assets/app/gearbox/ScrewPuzzleGearbox.ts.meta",
+    "assets/app/gearbox/ScrewPuzzlePostPhase.ts.meta",
+    "assets/app/gearbox/ScrewPuzzlePreparationPhase.ts.meta",
+    "assets/app/gearbox/SelectorModel.ts.meta",
+    "assets/app/gearbox/adapters.meta",
+    "assets/app/gearbox/adapters/BaseLayerRunAdapter.ts.meta",
+    "assets/app/gearbox/lab.meta",
+    "assets/app/gearbox/lab/GearboxLab.ts.meta",
+    "assets/app/gearbox/output-context.ts.meta"
+  ]
+}

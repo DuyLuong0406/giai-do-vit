@@ -4,8 +4,8 @@
   "agentId": "quality-control-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage2-preflight-base-layer-ten-levels",
-  "role": "Independent quality gate owner; prepares targets, audits resources, captures Chrome evidence and returns FIX_REQUIRED or PASS without editing producer-owned output.",
+  "lastHydratedTaskId": "stage3-preflight-selector-ui-and-cocos-gearbox-lab",
+  "role": "Independent quality gate owner; applies the approved Chrome visual or logic-only evidence contract and returns FIX_REQUIRED or PASS without editing producer-owned output or making claims outside the selected mode.",
   "defaultCreativeFreedomPercent": 20,
-  "lastHydratedAt": "2026-07-21T14:45:59.722Z"
+  "lastHydratedAt": "2026-07-23T02:43:04.716Z"
 }

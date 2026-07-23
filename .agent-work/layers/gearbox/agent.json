@@ -4,6 +4,6 @@
   "agentId": "gearbox-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage3-implement-two-phase-gearbox-core",
-  "lastHydratedAt": "2026-07-22T10:24:41.009Z"
+  "lastHydratedTaskId": "stage3-inventory-selector-ui",
+  "lastHydratedAt": "2026-07-23T01:40:18.761Z"
 }

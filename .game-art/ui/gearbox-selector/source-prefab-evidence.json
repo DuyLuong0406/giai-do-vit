@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "screenId": "gearbox-selector",
+  "sourcePrefab": {
+    "class": "CustomsView",
+    "packedIndex": 6,
+    "uuid": "2065u4liRKiKWgT9gWQ9uw",
+    "designSize": { "width": 720, "height": 1280 },
+    "serializedPack": {
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+      "bytes": 70972,
+      "sha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+    }
+  },
+  "normalModeNodes": [
+    { "role": "selector-shell", "sourceNode": "di_1", "size": [616, 866], "position": [0, -33], "capInsets": [206, 157, 215, 98] },
+    { "role": "challenge-button-enabled", "sourceNode": "anniu_1", "size": [219, 87], "position": [0, -356.391], "callback": "onTouchEnd" },
+    { "role": "challenge-button-disabled", "sourceNode": "anniu_1", "size": [219, 87], "position": [0, -356.391], "rendering": "same sprite with grayscale state; callback suppressed by runtime guard" },
+    { "role": "reward-tile", "sourceNode": "di_10", "size": [142, 142], "position": [0, -208.232] },
+    { "role": "next-arrow", "sourceNode": "tb_1", "size": [75, 72], "position": [260, 133.968], "scaleX": -1, "callback": "onTouchNext" },
+    { "role": "previous-arrow", "sourceNode": "tb_1", "size": [75, 72], "position": [-260, 133.968], "scaleX": 1, "callback": "onTouchPre" },
+    { "role": "title-label", "sourceNode": "title", "size": [157.34, 54.4], "position": [0, 381.939], "text": "Tháo ốc" },
+    { "role": "state-callout", "sourceNode": "di_2", "size": [178, 62], "position": [0, 71.937], "frames": ["locked-state-callout", "completed-state-callout"] },
+    { "role": "selector-preview-composite", "sourceNode": "tu_1", "size": [558, 410], "position": [0, 124.909] },
+    { "role": "first-clear-panel", "sourceNode": "di_9", "size": [550, 220], "position": [0, -195.154], "capInsets": [47, 48, 46, 47] },
+    { "role": "reward-token", "sourceNode": "jinbi", "sourceRect": [10, 20, 122, 112], "localPosition": [0, 10.725], "scale": [0.7, 0.7] },
+    { "role": "reward-multiplier-label", "sourceNode": "num", "size": [40.69, 54.4], "localPosition": [0, -43.375], "text": "X2" },
+    { "role": "first-clear-heading-label", "sourceNode": "title2", "size": [270.48, 50.4], "position": [0, -109.123], "text": "Tiền thưởng lần đầu" },
+    { "role": "selected-level-label", "sourceNode": "levelLabel", "size": [162.34, 50.4], "position": [0, 86.66], "textTemplate": "Cấp độ {oneBasedLevel}" },
+    { "role": "instruction-label", "sourceNode": "tips", "size": [603.72, 50.4], "position": [0, 500], "text": "Nhấp vào mũi tên trái và phải để chọn cấp độ" }
+  ],
+  "excludedNodes": [
+    { "sourceNode": "gb_1", "reason": "Serialized inactive for normal CustomsView mode; absent from completed, playable and locked references." }
+  ],
+  "compiledStateLogic": {
+    "source": {
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/index.5c69d.js",
+      "bytes": 85317,
+      "sha256": "3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907"
+    },
+    "stateRules": [
+      "curIndex == maxIndex: current playable state; hide stateFrame.",
+      "curIndex < maxIndex: completed state; show stateFrame frameIndex 1.",
+      "curIndex > maxIndex: locked state; show stateFrame frameIndex 0.",
+      "curIndex <= maxIndex: enabled Challenge node; otherwise grayscale Challenge node.",
+      "Previous arrow active when curIndex != 0.",
+      "Source next arrow active when curIndex != 50; this project intentionally overrides the upper bound to the exact configured catalog 0..9.",
+      "onTouchEnd starts only when curIndex <= maxIndex.",
+      "Selected-level label is Cấp độ ${curIndex + 1}.",
+      "First-clear reward thresholds are {5:2,10:2,20:2,30:2,40:2,60:2}; all project catalog levels 0..9 visibly show X2.",
+      "Normal mode has C_IsTry=false."
+    ],
+    "projectCatalogOverride": {
+      "browseRange": { "minimumIndex": 0, "maximumIndex": 9 },
+      "policy": "Exact finite 10-level catalog. No wrap, clamp, modulo or fallback behavior."
+    }
+  },
+  "audit": {
+    "statesCovered": ["completed", "playable", "locked"],
+    "unresolvedQuestions": [],
+    "importantMissingAssets": "NONE"
+  }
+}

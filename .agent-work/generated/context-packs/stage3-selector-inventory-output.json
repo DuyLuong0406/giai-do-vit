@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-selector-inventory-output",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Approved selector state inventories, exact supplied-asset bindings and completion receipt consumed by the Stage 3 Cocos producer.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 23000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": ".game-art/ui/gearbox-selector/inventory-set.json",
+      "purpose": "Canonical three-state inventory set and semantic hash.",
+      "required": true,
+      "sha256": "57feafb6259113590ce844790a002fcc7339e99d952aed77504b1b16ee5c306e",
+      "tokenEstimate": 897
+    },
+    {
+      "path": ".game-art/ui/gearbox-selector/source-asset-manifest.json",
+      "purpose": "Exact ten normal-mode PNG source paths, hashes and import constraints.",
+      "required": true,
+      "sha256": "7d8d6a8a207f48b89bc5f76ab76a8980473233798f257d1a0942dea6ac65a030",
+      "tokenEstimate": 1962
+    },
+    {
+      "path": ".game-art/ui/gearbox-selector/source-prefab-evidence.json",
+      "purpose": "CustomsView source hierarchy and serialized state evidence.",
+      "required": true,
+      "sha256": "fb37daa8a060316284cfec8e84da5e71a10ab756bb9794ba332d7fd54e121112",
+      "tokenEstimate": 1067
+    },
+    {
+      "path": ".game-art/ui/gearbox-selector/completed/ui-element-inventory.json",
+      "purpose": "Approved completed/replayable selector-state element inventory.",
+      "required": true,
+      "sha256": "d8e82bd36ba16bcb0362ccec3bdaa66af7e00cac539ce9c59c7a3cb022a6e306",
+      "tokenEstimate": 4802
+    },
+    {
+      "path": ".game-art/ui/gearbox-selector/playable/ui-element-inventory.json",
+      "purpose": "Approved current-playable selector-state element inventory.",
+      "required": true,
+      "sha256": "7978b229ca1e5975affb408f43ae511f7f8d8227e7043682baaf7e9f71d0abd7",
+      "tokenEstimate": 4811
+    },
+    {
+      "path": ".game-art/ui/gearbox-selector/locked/ui-element-inventory.json",
+      "purpose": "Approved locked selector-state element inventory.",
+      "required": true,
+      "sha256": "ede9c5abd609099b081ba721271fe91b0353f5bc80411786824f2270d0289dd6",
+      "tokenEstimate": 5099
+    },
+    {
+      "path": "docs/gearbox/ART-RESOURCE-REVIEW.md",
+      "purpose": "Terse mandatory no-important-missing and reuse-only resource boundary.",
+      "required": true,
+      "sha256": "3ca3efe867793398df21f5f4dd2504742d100fef8faa1cf3aa2181fbcdf41a90",
+      "tokenEstimate": 432
+    },
+    {
+      "path": ".agent-work/layers/gearbox/receipts/stage3-inventory-selector-ui-20260723.json",
+      "purpose": "Completed inventory task receipt with approval and validator outcomes.",
+      "required": true,
+      "sha256": "8df86c75621612601b38ce9e79f22f32ded8fc604778a35cabb7c632ebdfb662",
+      "tokenEstimate": 1677
+    }
+  ],
+  "generatedAt": "2026-07-23T02:12:54.5391748Z"
+}

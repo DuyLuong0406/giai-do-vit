@@ -12,15 +12,15 @@
       "path": "docs/project/STAGE-3-OPENING-20260722.md",
       "purpose": "Exact developer authority opening Stage 3 while keeping Gate 3 and Stage 4 closed.",
       "required": true,
-      "sha256": "d2ff5dffa0a8bc158ff9c0a18b3fb42ef169a6b8e81abdf88943340a3a26bdb0",
-      "tokenEstimate": 936
+      "sha256": "aed151e5adc648b4cd31c459b1746bc65af86fc44267fca5628758ba666ee0e1",
+      "tokenEstimate": 1073
     },
     {
       "path": "docs/project/STAGE-3-PLAN.md",
       "purpose": "Project-owned two-phase Gearbox objective, failure matrix, Lab boundary and UI approval prerequisite.",
       "required": true,
-      "sha256": "ff6978d0357d5fb3d8690cd5d6a418bcabcc354193daa19984fddad04ed4d9a9",
-      "tokenEstimate": 1720
+      "sha256": "97b194d2af8ea289ffc1000c03d924ad02934b8184828db4e796c68192e74c78",
+      "tokenEstimate": 2226
     },
     {
       "path": ".agent-work/layers/project/receipts/stage3-record-opening-and-plan-gearbox-20260722.json",
@@ -70,7 +70,21 @@
       "required": true,
       "sha256": "664a4eea189b40e9cd7c6823ee41af762d45dcbf7b2101edfb61fc69020b9f13",
       "tokenEstimate": 9768
+    },
+    {
+      "path": "docs/project/STAGE-3-ART-DECISION-20260722.md",
+      "purpose": "Completed Project authority for conditional reuse-only selector inventory approval and exact no-missing boundary.",
+      "required": true,
+      "sha256": "8e9194a581102750c0306cefc3663d0660f3a6ab792c6b334b21be3f924d6702",
+      "tokenEstimate": 1241
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage3-record-selector-art-delegation-20260722.json",
+      "purpose": "Completed Project receipt proving delegated decision, validations and intentionally pending future inventory hash.",
+      "required": true,
+      "sha256": "a62e3943dc34b415b4176e11de164e2c5948a9f3d19c4bcd2cd2215fdf157c96",
+      "tokenEstimate": 1722
     }
   ],
-  "generatedAt": "2026-07-22T11:32:16.891Z"
+  "generatedAt": "2026-07-23T02:41:41.643Z"
 }

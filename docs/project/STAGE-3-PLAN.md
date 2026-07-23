@@ -16,24 +16,48 @@ project's logic/runtime evidence boundary. Gate 3 is not pre-approved.
 ## Current execution checkpoint
 
 The stable Gearbox owner has completed and verified the headless two-phase
-core, production Base adapter and pure same-API Lab. This does not open Cocos
-UI: the element inventory/content-hash approval and exact UI/Lab ownership
-route remain pending. Gate 3, Stage 4, production retention and production
-persistence remain closed.
+core, production Base adapter and pure same-API Lab. Project decision
+[`STAGE-3-ART-DECISION-20260722.md`](STAGE-3-ART-DECISION-20260722.md)
+records important missing assets as `NONE`, the developer's conditional
+auto-approval mechanism and the reuse-only exception. Cocos UI remains blocked
+until the subsequent Gearbox inventory task records its actual canonical hash
+after satisfying every condition.
+
+Project adoption
+[`QC-LOGIC-ONLY-ADOPTION-20260723.md`](QC-LOGIC-ONLY-ADOPTION-20260723.md)
+now selects the machine-supported `logic-only` QC contract from exact reviewed
+control-plane commit `bdb23b08d9fc25eccdbc37d69c488814e46061e0`. The
+orchestrator must pin that adoption file's SHA-256 in workspace and use the
+official CLI to reconfigure any untouched legacy preflight. The independent QC
+owner must then write the Stage 3 verification plan/execution preflight before
+the player-visible selector/Lab task activates. This adds no visual claim,
+framework merge/release or Stage 4 authority. Gate 3, Stage 4, production
+retention and production persistence remain closed.
 
 ## Ownership and task sequence
 
 1. Complete this Project opening and handoff.
-2. In parallel, exhaustively inventory selector/result elements and stop for
-   developer content-hash approval; no art/layout/Cocos UI mutation beforehand.
+2. Exhaustively inventory selector elements. Automatically stamp decision ID
+   `stage3-selector-art-delegated-auto-approval-20260722` only when coverage is
+   `100%`, questions/clarifications are zero, minimum confidence is `0.8`,
+   important missing assets remain `NONE` and the exact content hash is
+   recorded; otherwise stop for the developer. No layout/Cocos UI mutation
+   beforehand.
 3. Stable `gearbox-agent` implements only its headless task paths under
    `assets/app/gearbox`, `docs/gearbox` and `test/gearbox`.
-4. Cocos UI/Lab reconstruction starts only after inventory approval and an
-   owner-routed task grants exact scene/prefab/resource/metadata and
-   `extensions/gearbox-lab` paths.
-5. Commit each coherent verified major bundle, then export an exact-commit
+4. Cocos UI/Lab reconstruction starts only after the conditional inventory
+   approval is stamped. Current workspace scopes route
+   `.game-art/ui/gearbox-selector`, `extensions/gearbox-lab` and
+   `docs/evidence/gearbox/selector-ui` to Gearbox, and route sibling
+   `assets/app/gearbox.meta` to Integration. Each runtime task must still list
+   its exact scene/prefab/resource/metadata paths.
+5. Independent QC writes a logic-only verification plan and execution
+   preflight for the player-visible selector/Lab slice. Only a passing
+   preflight permits producer activation; producer completion later requires a
+   passing independent round with distinct logic/runtime/build artifacts.
+6. Commit each coherent verified major bundle, then export an exact-commit
    isolated snapshot for developer testing.
-6. Project may prepare Gate 3 only after owner receipts; Stage 4 stays closed
+7. Project may prepare Gate 3 only after owner receipts; Stage 4 stays closed
    until explicit Gate 3 approval.
 
 ## Preparation phase
@@ -114,12 +138,17 @@ ledger or deduplication policy and cannot invent durable retention history.
 The owner preserves Stage 1 `PRE-*`/`POST-*` IDs and passes all `GBX-S3-*` IDs
 declared by its task under native and `tsx` paths. It runs layered-doc and
 workspace validation; web-facing slices get objective in-app Browser smoke.
-No screenshot or subjective QC claim is permitted, and the machine quality
-record is not promoted from these checks.
+Independent QC, not the producer, may pass the selected mode only after three
+distinct hashed artifacts prove logic, production runtime and build/standalone
+boot. No screenshot, viewport, visual-fidelity, game-feel or balancing claim is
+permitted. The separate developer snapshot/manual review never substitutes for
+those machine buckets or changes QC state.
 
 Gate 3 is blocked by any extra/missing phase, rewritten Base output,
 locked/stale launch, non-pass progression, wrong command-save-event order,
 save or progression-change event on `replay`, missing production adapter/Lab
-parity, UI work before
-inventory approval, unresolved important asset, absent verified commit/receipt,
-or leaked Stage 4/retention behavior.
+parity, UI work before the conditional inventory decision is stamped, missing
+or changed inventory hash, coverage below `100%`, any unresolved question,
+confidence below `0.8`, unresolved important asset, generated/reskinned art,
+absent QC-owned logic-only preflight/round evidence, absent verified
+commit/receipt, or leaked Stage 4/retention behavior.

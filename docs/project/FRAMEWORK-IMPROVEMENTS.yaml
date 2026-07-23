@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-22T16:51:28.8890108+07:00"
+  lastUpdatedAt: "2026-07-23T08:54:42.1491307+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -770,6 +770,61 @@ checkpoints:
       machine quality state and reuse FW-CAP-006. No duplicate entry, action,
       framework request, workspace mutation or framework authority is created;
       production retention and Stage 4 remain closed.
+  - id: stage3-selector-art-delegation-20260722
+    kind: task
+    stageOrGate: Stage 3 selector art delegated conditional approval
+    taskId: stage3-record-selector-art-delegation
+    reviewedAt: "2026-07-22T19:05:20.3413671+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-004
+    rationale: >-
+      The exact developer sentence permits the workflow to continue
+      automatically when no important supplied art is missing. Project decision
+      `STAGE-3-ART-DECISION-20260722.md` narrows that authority to byte-exact
+      supplied selector PNGs plus runtime text/primitives and requires the later
+      Gearbox inventory task to prove 100 percent semantic coverage, zero
+      unresolved or needs-clarification entries, minimum confidence 0.8,
+      important missing assets NONE and one recorded canonical content hash
+      before stamping decision ID
+      `stage3-selector-art-delegated-auto-approval-20260722`. The current
+      workspace now routes `.game-art/ui/gearbox-selector`,
+      `extensions/gearbox-lab` and `docs/evidence/gearbox/selector-ui` to the
+      stable Gearbox owner and routes adjacent `assets/app/gearbox.meta` to
+      Integration. This reuses the generated scope/Lab/sibling-metadata root
+      cause in `FW-CAP-004`; it adds no duplicate entry, action or framework
+      request. The Project record contains no future inventory hash and grants
+      no generation/reskin/style-probe, layout, Cocos runtime, visual QC,
+      Gate 3, Stage 4 or framework mutation authority.
+  - id: stage3-logic-only-qc-adoption-20260723
+    kind: task
+    stageOrGate: Stage 3 approved logic-only QC control-plane adoption
+    taskId: stage3-adopt-approved-logic-only-qc-contract
+    reviewedAt: "2026-07-23T08:54:42.1491307+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-006
+    rationale: >-
+      The developer approved framework request `logic-only-qc-mode-v1` for
+      branch `codex/logic-only-qc-mode` targeting `main`, then explicitly
+      authorized this game to use logic-only QC temporarily without waiting for
+      framework merge. Project approval
+      `docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md` binds exact reviewed
+      control-plane commit `bdb23b08d9fc25eccdbc37d69c488814e46061e0`, names
+      the developer as separate manual visual-review owner and requires the
+      adoption file's SHA-256 in workspace before mode selection. The exact
+      framework worktree passed `test:agent-workspace` with 14 passes, one
+      Windows symlink skip and zero failures, skill validation 17 of 17,
+      create-game smoke and generated-game full validation with zero errors or
+      warnings. This project-local adoption resolves the prior unsupported-mode
+      blocker for the game without converting screenshots or subjective review
+      into objective evidence: independent QC still requires distinct logic,
+      runtime and build artifacts. Exact-commit snapshots and Project-owned
+      manual review remain outside QC. The narrow exception creates no live
+      framework dependency, changes no GAME_KIT_VERSION, claims no merge,
+      release or framework-wide availability and grants no additional framework
+      authority. It updates existing root cause `FW-CAP-006` rather than adding
+      a duplicate entry/action/request. Gate 3 and Stage 4 remain closed.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -1969,9 +2024,19 @@ entries:
       no QC, gate, lifecycle or release meaning. This root cause is distinct
       from `FW-CAP-005`, which concerns launching/discovering Browser Preview;
       adding Preview control would not provide configurable evidence ownership
-      or an exact-commit developer-review handoff.
+      or an exact-commit developer-review handoff. On `2026-07-23`, the
+      developer approved the bounded control-plane request and separately
+      authorized immediate project use of exact commit
+      `bdb23b08d9fc25eccdbc37d69c488814e46061e0` without waiting for merge.
+      The game-local snapshot can now machine-represent `logic-only` with
+      SHA-pinned Project approval and distinct QC-owned logic/runtime/build
+      evidence. This resolves the immediate unsupported-mode blocker for this
+      game, while the shared-framework merge/release and a versioned snapshot
+      schema/tool remain open; no visual claim, GAME_KIT_VERSION change or
+      framework-wide availability is inferred.
     evidencePaths:
       - docs/project/QC-LOGIC-ONLY-DECISION-20260722.md
+      - docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md
       - docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md
       - docs/project/SNAPSHOT-POLICY.md
       - docs/project/STAGE-2-PLAN.md
@@ -1982,7 +2047,7 @@ entries:
       - .agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json
       - docs/project/GATE-2-APPROVAL-20260722.md
       - .agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json
-    stageObserved: Stage 2 automated-QC operating-model decision through Gate 2 developer approval
+    stageObserved: Stage 2 automated-QC operating-model decision through Stage 3 project-local control-plane adoption
     impact: high
     recurrenceRisk: high
     recommendation: >-

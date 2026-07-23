@@ -1,65 +1,115 @@
-# Giải Đố Vít — Quality policy
+# Giai Do Vit - quality policy
 
-## Quality owner
+## Quality owner and selected mode
 
-`quality-control-agent` is the independent reviewer. It may write targets, resource reports, Chrome evidence, comparison reports and findings under `docs/quality`; it must not edit producer-owned game output.
+`quality-control-agent` is the independent reviewer. It owns the selected
+mode's plans, preflight, evidence, rounds, reports and findings under
+`docs/quality`; it never edits producer-owned output and a producer never
+self-approves.
+
+The project-selected evidence mode is **`logic-only`** under the durable,
+SHA-256-pinned Project approval in
+[`QC-LOGIC-ONLY-ADOPTION-20260723.md`](QC-LOGIC-ONLY-ADOPTION-20260723.md).
+The historical
+[`QC-LOGIC-ONLY-DECISION-20260722.md`](QC-LOGIC-ONLY-DECISION-20260722.md)
+remains unchanged as the predecessor that recorded intent before machine
+support existed.
+
+Workspace activation requires the exact adoption-file hash and these values:
+
+- `approvedBy: project developer`;
+- `manualVisualReviewOwner: developer`; and
+- `snapshotPolicyPath: docs/project/SNAPSHOT-POLICY.md`.
+
+The orchestrator owns that workspace transition and any official
+`quality-reconfigure` operation for an untouched legacy preflight. Neither this
+policy nor a producer hand-edits `.agent-work/workspace.json`, a quality check
+or QC-owned evidence.
+
+## Player-visible task identity
+
+Visible gameplay/UI work remains `quality.mode: player-visible` and declares a
+quality-check ID. `quality.evidenceMode: logic-only` changes the objective
+evidence contract only; it does not make the work headless, alter mechanics,
+contracts, flow, balancing or art authority, or imply a visual claim.
+
+The legacy `chrome-visual` mode remains supported by the copied control plane
+as the backward-compatible default when no evidence mode is selected. It is
+not selected for this project. Do not mix the two modes in one check or change
+mode after any review round or finding exists.
+
+## Mandatory logic-only loop
+
+1. QC verifies the project-owner approval path and matching SHA-256.
+2. QC writes `VERIFICATION-PLAN.md` with acceptance IDs, deterministic
+   scenarios, commands, expected typed facts/traces and failure criteria.
+3. QC writes `EXECUTION-PREFLIGHT.md` covering the test runner, production
+   API/Lab adapter, objective Cocos runtime path and web build path.
+4. QC may persist `ready-for-implementation` only after that preflight passes.
+5. The producer implements through the owning production API and Lab.
+6. QC records one independent review round with three distinct non-image
+   evidence buckets and hashes:
+   - `logic`: deterministic tests, invariants, typed inputs/outputs and replay
+     or state traces;
+   - `runtime`: production API/Cocos execution, boot/runtime logs or
+     machine-readable traces; and
+   - `build`: build result plus standalone boot or an equivalent objective
+     artifact check.
+7. `FIX_REQUIRED` returns an objective logic/runtime/build finding to the same
+   stable producer. `PASS` is permitted only when the latest round passes every
+   selected-mode check and no finding remains open.
+8. A player-visible producer task cannot complete without the current
+   independent quality check at `passed`.
+
+Each bucket must use its own artifact path; one file cannot satisfy several
+buckets. Findings must cite a hashed artifact from the same failed round.
+
+## Prohibited automated claims
+
+Codex does not perform interactive visual browser inspection, capture QC
+screenshots, record viewport evidence, or evaluate visual fidelity, game feel
+or balancing. Automated headless browser execution is allowed only for
+objective boot/runtime logs or machine-readable traces, never images. Omitted
+subjective dimensions remain **unassessed**; logic-only `PASS` does not imply
+that they passed or were not applicable.
+
+## Developer manual review and snapshots
+
+The developer is the separate manual visual-review owner. Exact-commit project
+snapshots follow [`SNAPSHOT-POLICY.md`](SNAPSHOT-POLICY.md). Any manual decision
+is Project-owned under
+`docs/project/manual-visual-reviews/<snapshot-id>.md`, not QC-owned.
+
+A snapshot or manual-review receipt never changes a QC check, task, gate or
+release by itself. `changes-requested` routes a linked corrective task to the
+same stable producer without rewriting the logic-only QC verdict.
 
 ## Creative freedom
 
 `creative_freedom_percent: 20`
 
-This percentage is a presentation freedom budget, not an acceptance tolerance. It may affect decorative treatment, micro-animation and non-functional polish only. It must not alter approved mechanics, user flow, timing, economy, balancing, hitboxes, contracts or required reference identity without explicit approval.
+This value remains presentation guidance for any separate developer review; it
+is not logic-only acceptance tolerance. It cannot alter approved mechanics,
+user flow, timing, economy, balancing, hitboxes, contracts or required
+reference identity.
 
-## Developer tool operating boundary (effective 2026-07-22)
+## Developer tool operating boundary
 
-The durable project decision is recorded in
-[`COCOS-TOOL-OPERATING-DECISION-20260722.md`](COCOS-TOOL-OPERATING-DECISION-20260722.md).
-It applies to every future task, resumed task and replacement agent:
+The durable rule in
+[`COCOS-TOOL-OPERATING-DECISION-20260722.md`](COCOS-TOOL-OPERATING-DECISION-20260722.md)
+continues unchanged:
 
-- Use the project-pinned **Cocos Skills REST** surface for Cocos scene, node,
-  component, asset, console and build operations. Verify `/health` identifies
-  this exact project before any mutation, and never commit its access token.
-- Use the **Codex in-app Browser** only for objective web smoke/runtime checks,
-  such as boot, input, route, runtime-error and machine-readable state checks.
-  Do not capture screenshots as QC evidence and do not issue subjective visual,
-  game-feel or balancing judgments.
-- **Computer Use is disabled.** It may be used only when the developer
-  explicitly re-enables it for one named action. That permission expires after
-  the named action and cannot be generalized to later actions or tasks.
-- When Cocos Skills has no required API, stop and request exactly one narrow
-  manual action from the user. Resume only after the user reports its result,
-  then verify the resulting state through Cocos Skills REST or the in-app
-  Browser when an objective check is available.
-- Never substitute hand-edited Cocos scene/prefab serialization, guessed UUID
-  or metadata edits, shell-driven GUI control, or an unapproved desktop takeover
-  for a missing Cocos Skills API.
-
-This operating boundary supersedes older Project text that described Creator
-GUI, Chrome-current-tab or Computer Use as an automatic fallback. It does not
-rewrite historical evidence or the pinned machine quality contract.
-
-## Pinned quality-contract mismatch
-
-The player-visible loop below remains the contract enforced by the currently
-pinned schemas, workspace and quality manifest. The developer tool boundary
-above does not authorize Codex to perform its screenshot or subjective-review
-steps. Until a separately approved framework release is synced into this game,
-objective logic/runtime evidence must remain separate and
-`qc-stage2-base-layer-ten-levels` must remain non-passed. No tool result,
-Browser smoke test or manual action may be reported as QC `PASS` or Gate 2
-approval under the pinned contract.
-
-## Mandatory player-visible loop
-
-1. QC writes a Target Output Pack before implementation.
-2. QC audits every intended resource and writes a Resource Report. Missing, unusable or unapproved resources block implementation.
-3. The producer implements through the owning production API and Lab.
-4. QC opens Cocos Browser Preview in Google Chrome at the recorded viewport and scenario, then captures current implementation screenshots.
-5. QC compares target versus actual for visual fidelity, game feel and balancing.
-6. `FIX_REQUIRED` returns findings to the active producer layer. The same producer fixes and resubmits until `PASS`.
-7. The producer task cannot complete without a persisted `passed` quality check.
-
-Editor screenshots may supplement evidence but never replace Chrome evidence. A generated target or reference screenshot never proves the implementation works.
+- use project-pinned Cocos Skills REST for scene, node, component, asset,
+  console and build work after exact `/health` project verification;
+- use the Codex in-app Browser only for objective web boot/input/route/runtime
+  checks and machine-readable traces;
+- capture no screenshot QC and make no subjective visual/game-feel/balance
+  judgment;
+- keep Computer Use disabled unless the developer explicitly re-enables one
+  named action; and
+- request exactly one narrow manual action when the REST surface lacks a
+  required operation, rather than hand-editing Cocos serialization or taking
+  over the machine.
 
 ## Final baseline handoff
 
@@ -71,4 +121,6 @@ deliverables/
 `-- web-standalone.zip
 ```
 
-The standalone build must complete the approved end-to-end flow in Google Chrome.
+Logic-only final QC requires objective build and standalone-boot evidence. Any
+separate visual/manual review remains owned by the named developer and does not
+enter QC state.

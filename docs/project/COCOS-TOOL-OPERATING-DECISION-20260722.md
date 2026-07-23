@@ -22,6 +22,12 @@ Creator-GUI, Chrome-current-tab or Computer Use fallback behavior. Historical
 receipts remain truthful descriptions of their own checkpoints and are not
 rewritten.
 
+The later Project adoption
+[`QC-LOGIC-ONLY-ADOPTION-20260723.md`](QC-LOGIC-ONLY-ADOPTION-20260723.md)
+supersedes only this document's former claim that the machine contract could
+not represent logic-only evidence. All REST/Browser/no-screenshot/no-subjective/
+Computer Use-disabled rules here remain current.
+
 ## Manual-action protocol
 
 When a required operation is absent from Cocos Skills REST:
@@ -62,19 +68,22 @@ objective runtime verification remains a separate checkpoint.
 
 ## Quality and gate truth boundary
 
-This rule controls how agents operate; it does not change the current pinned
-task, quality-check or workspace schemas. In particular:
+This rule controls tool operation. The separate 2026-07-23 adoption now
+selects a machine-supported `logic-only` evidence mode; this historical tool
+decision still does not itself mutate a task, quality check, workspace or
+framework file. In particular:
 
-- `qc-stage2-base-layer-ten-levels` remains under its current machine state;
 - Cocos Skills REST results and in-app Browser runtime checks are objective
-  evidence only;
-- no missing screenshot or subjective review is converted into a logic PASS;
-- no manual user action is itself a QC verdict; and
-- Gate 2 remains closed until its independently owned requirements and explicit
-  developer approval are satisfied under a supported project snapshot.
+  evidence inputs only;
+- independent QC still requires distinct logic, runtime and build artifacts;
+- no missing screenshot or subjective review is converted into a logic-only
+  PASS;
+- no manual user action or project snapshot is itself a QC verdict; and
+- the already-approved Gate 2 history is not rewritten by this later mode
+  adoption.
 
-No quality-control machine artifact, framework file, task mode or workspace
-default is modified by this decision.
+Workspace/check reconfiguration belongs to the orchestrator and QC through the
+official control-plane commands, not to this document or a producer.
 
 ## Acceptance oracle
 
@@ -84,7 +93,7 @@ default is modified by this decision.
 | `PRJ-OPS-BROWSER-SMOKE-001` | **PASS (policy)** | The Codex in-app Browser is limited to objective web smoke/runtime checks; screenshot QC and subjective judgments are prohibited. |
 | `PRJ-OPS-COMPUTER-USE-001` | **PASS (policy)** | Computer Use is disabled by default and may be re-enabled only for one explicitly named action, after which authorization expires. |
 | `PRJ-OPS-MANUAL-FALLBACK-001` | **PASS (policy)** | A missing Cocos Skills API produces one narrow manual user request, not scene-JSON editing or machine takeover. |
-| `PRJ-OPS-QC-TRUTH-001` | **PASS (truth boundary)** | The rule does not claim machine QC PASS, task completion, Gate 2 approval or framework mutation. |
+| `PRJ-OPS-QC-TRUTH-001` | **PASS (truth boundary)** | The rule itself claims no machine QC PASS, task completion, gate decision or framework mutation; later logic-only adoption is separate authority. |
 | `PRJ-FL-COCOS-TOOL-POLICY-001` | **PASS (non-final learning checkpoint)** | Project learning checkpoint `stage2-cocos-tool-operating-policy-20260722` reuses `FW-CAP-005` and `FW-CAP-006` without creating a new root cause or framework request. |
 
 ## Completion Review Guide
@@ -94,8 +103,8 @@ default is modified by this decision.
 Future agents receive one unambiguous project-core operating rule: Cocos
 mutations go through Cocos Skills REST, objective web checks go through the
 Codex in-app Browser, Computer Use stays off by default, and missing APIs become
-one manual user action. The expected end state is policy persistence only; no
-runtime output or Gate 2 state changes.
+one manual user action. The expected end state is policy persistence only; QC
+mode selection is owned by the later adoption record.
 
 ### Critical decisions and risks
 
@@ -106,7 +115,8 @@ runtime output or Gate 2 state changes.
   QC evidence.
 - Older planning text may describe historical fallbacks; this decision has
   precedence for future agent operation without rewriting history.
-- The pinned QC-schema mismatch remains explicit and blocks inferred PASS.
+- Logic-only machine support comes only from the later SHA-pinned adoption;
+  this operating rule never substitutes for QC evidence.
 
 ### Ordered review path
 
@@ -114,9 +124,11 @@ runtime output or Gate 2 state changes.
    `project-core` policy source used by future hydration.
 2. This decision: confirm the exact REST/Browser/Computer Use/manual-action
    boundaries and the QC truth boundary.
-3. [`ACCEPTANCE.md`](ACCEPTANCE.md): confirm all six policy acceptance IDs are
-   indexed without claiming Gate 2 approval.
-4. [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml): confirm the
+3. [`QC-LOGIC-ONLY-ADOPTION-20260723.md`](QC-LOGIC-ONLY-ADOPTION-20260723.md):
+   confirm the selected machine mode does not weaken this tool boundary.
+4. [`ACCEPTANCE.md`](ACCEPTANCE.md): confirm all six policy acceptance IDs are
+   indexed without claiming a QC or gate result.
+5. [`FRAMEWORK-IMPROVEMENTS.yaml`](FRAMEWORK-IMPROVEMENTS.yaml): confirm the
    task checkpoint reuses the two existing capability gaps and creates no
    framework authorization.
 
@@ -129,14 +141,14 @@ node tools/project-framework-learning.mjs validate --project . --checkpoint stag
 node tools/agent-workspace.mjs validate --project . --json
 ```
 
-Both commands must exit `0`. The workspace result must remain valid, the
-project quality check must not be rewritten to `passed`, and Gate 2 must remain
-closed.
+Both commands must exit `0`. The workspace result must remain valid and no
+tool result/manual action may be rewritten as a QC or gate verdict.
 
 ### Limitations and handoff
 
 This task does not add a missing Cocos Skills API, launch Creator, construct a
-scene, run a web build, perform visual review or upgrade the pinned framework.
-No files under `docs/quality`, `.agent-work/quality`, another layer, or the
-shared framework need deep review because this task does not edit them. No
-stage commit is created here. The next unopened gate remains **Gate 2**.
+scene, run a web build or perform visual review. No files under `docs/quality`,
+`.agent-work/quality`, another layer, or the shared framework need deep review
+for this operating-policy record. The later adoption consumes only a bounded
+game-local control-plane patch. The next unopened gate is **Gate 3** and the
+next unopened stage is **Stage 4**.

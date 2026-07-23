@@ -3,7 +3,7 @@
   "id": "stage2-implement-base-layer-ten-levels",
   "layerId": "base-layer",
   "kind": "delivery",
-  "status": "active",
+  "status": "completed",
   "title": "Implement the independently runnable ten-level Base Layer",
   "acceptanceIds": [
     "BL-GD-001",
@@ -48,5 +48,10 @@
     "mode": "player-visible",
     "qualityCheckId": "qc-stage2-base-layer-ten-levels"
   },
-  "needsRevalidation": false
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/VERIFICATION.md",
+    ".agent-work/quality/qc-stage2-base-layer-ten-levels.json"
+  ]
 }

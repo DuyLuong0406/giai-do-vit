@@ -45,7 +45,7 @@ docs/
 |   |-- DATA.md
 |   |-- LAB.md
 |   `-- ACCEPTANCE.md
-|-- quality/                    # QC-owned targets, resource reports, Chrome evidence and comparisons
+|-- quality/                    # QC-owned Chrome visual or logic/runtime/build evidence
 `-- retention/
     |-- README.md
     `-- <feature-id>/
@@ -64,7 +64,7 @@ docs/
 - Give each documentation owner one stable writer agent and a non-overlapping write scope. A retention feature folder belongs to that feature's agent, not to a global retention writer.
 - Keep task/memory/request orchestration under `.agent-work`; never use it as a shadow copy of canonical layer docs.
 - Put cross-game scope, KPIs, architecture boundaries and the acceptance index in `project`.
-- Put the QC owner, default creative freedom, resource preflight, Chrome evidence and final Gate 5 handoff rules in `project/QUALITY-POLICY.md`.
+- Put the QC owner, default evidence mode, creative freedom, any logic-only project-owner approval/manual-review owner, selected-mode preflight/evidence contract and final Gate 5 handoff rules in `project/QUALITY-POLICY.md`.
 - Put the independent-repository, snapshot-only and approved framework-change workflow in `project/FRAMEWORK-BOUNDARY.md`.
 - Keep the mandatory, project-owned learning ledger in `project/FRAMEWORK-IMPROVEMENTS.yaml`. The project-agent is its only writer; layer agents submit findings through cross-layer requests.
 - Give `docs/quality` to the independent quality-control agent. Producers may read but never write or self-approve QC artifacts.

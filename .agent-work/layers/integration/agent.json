@@ -4,6 +4,6 @@
   "agentId": "integration-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage2-register-global-cocos-import-metadata",
-  "lastHydratedAt": "2026-07-22T07:00:39.936Z"
+  "lastHydratedTaskId": "stage3-own-gearbox-root-metadata",
+  "lastHydratedAt": "2026-07-22T12:00:25.853Z"
 }

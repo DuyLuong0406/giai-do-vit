@@ -71,8 +71,43 @@
           "maximum": 100
         },
         "previewRuntime": { "const": "cocos-browser-preview" },
-        "evidenceBrowser": { "const": "google-chrome" }
-      }
+        "evidenceBrowser": { "const": "google-chrome" },
+        "defaultEvidenceMode": {
+          "type": "string",
+          "enum": ["chrome-visual", "logic-only"]
+        },
+        "logicOnlyApproval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approvedBy",
+            "approvedAt",
+            "approvalEvidencePath",
+            "approvalEvidenceSha256",
+            "manualVisualReviewOwner"
+          ],
+          "properties": {
+            "approvedBy": { "type": "string", "minLength": 1 },
+            "approvedAt": { "type": "string", "minLength": 1 },
+            "approvalEvidencePath": { "type": "string", "minLength": 1 },
+            "approvalEvidenceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "manualVisualReviewOwner": { "type": "string", "minLength": 1 },
+            "snapshotPolicyPath": { "type": "string", "minLength": 1 }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "defaultEvidenceMode": { "const": "logic-only" } },
+            "required": ["defaultEvidenceMode"]
+          },
+          "then": { "required": ["logicOnlyApproval"] }
+        }
+      ]
     },
     "layers": {
       "type": "array",

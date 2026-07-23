@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage3-adopt-approved-logic-only-qc-contract-20260723",
+  "taskId": "stage3-adopt-approved-logic-only-qc-contract",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-23T08:55:54.3847396+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_WORKSPACE_ADOPTION",
+  "objective": "Persist the developer-approved logic-only QC control-plane adoption, preserve the historical predecessor decision, bind the narrow pre-merge game-local exception, update Stage 3 Project policy/review/learning, and hand the exact approval evidence hash to the orchestrator without editing workspace or QC-owned state.",
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-QC-LOGIC-ONLY-ADOPTION-001",
+      "result": "PASS",
+      "evidence": "The durable adoption record binds the approved framework request, branch/target, exact reviewed commit, later narrow authority, approval fields and selected logic-only contract."
+    },
+    {
+      "id": "PRJ-QC-MANUAL-OWNER-001",
+      "result": "PASS",
+      "evidence": "quality-control-agent owns objective logic/runtime/build evidence; developer owns separate manual visual review; Codex screenshot and subjective review remain prohibited."
+    },
+    {
+      "id": "PRJ-QC-SNAPSHOT-SEPARATION-001",
+      "result": "PASS",
+      "evidence": "Exact-commit snapshots and Project-owned manual-review receipts remain outside QC and cannot change a check, task, gate or release by themselves."
+    },
+    {
+      "id": "PRJ-S3-QC-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "Stage 3 visible work stays player-visible, requires QC-owned logic-only plan/preflight before activation and three distinct hashed objective buckets before independent PASS."
+    },
+    {
+      "id": "PRJ-FRAMEWORK-TEMP-SYNC-001",
+      "result": "PASS",
+      "evidence": "Only exact commit bdb23b08d9fc25eccdbc37d69c488814e46061e0 may be consumed locally before merge; no live dependency, GAME_KIT_VERSION change, merge/release claim or broader framework authority exists."
+    },
+    {
+      "id": "PRJ-FL-S3-QC-001",
+      "result": "PASS",
+      "evidence": "Checkpoint stage3-logic-only-qc-adoption-20260723 updates FW-CAP-006 without a duplicate entry/action/request and keeps Gate 3/Stage 4 closed."
+    }
+  ],
+  "developerAuthority": {
+    "approvedFrameworkRequestId": "logic-only-qc-mode-v1",
+    "frameworkRequestVerbatim": "Phê duyệt framework request logic-only-qc-mode-v1, cho phép sửa AGENTS/QC skills, agent-work schemas/validator/tests và template tương ứng trên nhánh codex/logic-only-qc-mode, target main.",
+    "frameworkBranch": "codex/logic-only-qc-mode",
+    "frameworkTarget": "main",
+    "reviewedControlPlaneCommit": "bdb23b08d9fc25eccdbc37d69c488814e46061e0",
+    "laterNarrowAuthorityVerbatim": "tạm thời chuyển cocos-framework qua logic only qc mode, sau đó tiếp tục làm, không cần chờ framework approve",
+    "mergeRequiredBeforeProjectUse": false,
+    "mergeOrReleaseClaimed": false
+  },
+  "workspaceApprovalHandoff": {
+    "defaultEvidenceMode": "logic-only",
+    "approvedBy": "project developer",
+    "approvedAt": "2026-07-23T08:47:46.7810741+07:00",
+    "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+    "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+    "manualVisualReviewOwner": "developer",
+    "snapshotPolicyPath": "docs/project/SNAPSHOT-POLICY.md",
+    "workspaceEditedByProjectAgent": false,
+    "nextOwner": "orchestrator",
+    "nextAction": "Insert these exact values into .agent-work/workspace.json, validate the hash, then reconfigure the untouched Stage 2 check only through the official CLI before opening the Stage 3 QC-owned task."
+  },
+  "historicalPredecessor": {
+    "path": "docs/project/QC-LOGIC-ONLY-DECISION-20260722.md",
+    "bytes": 4119,
+    "sha256": "207e3d90a806dc258bc4e09166f473b6038a74387af9f1233bcd90ca76366c06",
+    "editedByThisTask": false,
+    "meaning": "Point-in-time unsupported-mode intent preserved unchanged; current machine authority is the 2026-07-23 adoption record."
+  },
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --task stage3-adopt-approved-logic-only-qc-contract",
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "quality-control",
+      "stage3-gearbox-opening-handoff"
+    ],
+    "readOrderEntries": 19,
+    "readEveryEntryCompletelyInExactHydratedOrder": true,
+    "tokenEstimate": 83233,
+    "tokenBudget": 180000
+  },
+  "taskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage3-adopt-approved-logic-only-qc-contract.json",
+    "bytes": 1397,
+    "sha256": "ff35c077f48b9aad553f0ba7d36db027bea31cf2271f7388b3944b3a59454b19",
+    "statusAtReceiptWrite": "active"
+  },
+  "sourceIdentity": {
+    "commit": "ceb054bffbe43686de68e5c54c5742fbc5ab151b",
+    "tree": "7e22059915d626ef8121f6d1d07e67406e93b62a",
+    "subject": "feat: implement Stage 3 Gearbox core"
+  },
+  "outputs": [
+    { "path": "docs/README.md", "bytes": 3082, "sha256": "41a550a109aaa00e02ab069f71b4b070f2bd447df12a3393d2ecf22cd4f83e9d" },
+    { "path": "docs/project/QUALITY-POLICY.md", "bytes": 5550, "sha256": "5e37e4d930feccf5b3606daf727c0ee5edc245c4ba51ec21033c7fb7e50820c3" },
+    { "path": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md", "bytes": 5507, "sha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d" },
+    { "path": "docs/project/SNAPSHOT-POLICY.md", "bytes": 6977, "sha256": "32865e435d811f3ce859c03bd2a76d07566a0fb3b9861eceee7b1ecedba6bd23" },
+    { "path": "docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md", "bytes": 8881, "sha256": "921dd1943c3ab7c2c4842490e294f7727b1b38a0dabc656c88ea3bad9dfc74cc" },
+    { "path": "docs/project/FRAMEWORK-BOUNDARY.md", "bytes": 3303, "sha256": "39521329f0d24caf1a1995e736137b993714e5ae416261cec03bdc8a00f9572c" },
+    { "path": "docs/project/STAGE-3-PLAN.md", "bytes": 8904, "sha256": "97b194d2af8ea289ffc1000c03d924ad02934b8184828db4e796c68192e74c78" },
+    { "path": "docs/project/ACCEPTANCE.md", "bytes": 48193, "sha256": "e1e6be4dedbbe4069806fd1d652208b0dbe63d35ec157d2201e65db3fd838e38" },
+    { "path": "docs/project/REVIEW-GUIDE.md", "bytes": 5038, "sha256": "3dd90bf659cc628251a766d7f7d111fdb5b5dabe23f51ec096d4f795a80ef8ee" },
+    { "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml", "bytes": 125299, "sha256": "1409361bc0be62bb26c96210f7fca7c4847cc06750e82b05f2fb3cc9ffa3d3fe" }
+  ],
+  "verification": {
+    "layeredDocs": "PASS; one retention feature folder",
+    "frameworkLearning": "PASS; checkpoint stage3-logic-only-qc-adoption-20260723; checkpoints=31, entries=16, actions=0, pendingEntries=16",
+    "workspaceFullBeforeCompletion": "PASS; valid=true, errors=0; sixteen expected active-output repin warnings",
+    "acceptanceIdCardinality": "PASS; all six task acceptance IDs occur exactly once in docs/project/ACCEPTANCE.md",
+    "oldDecisionBytePreservation": "PASS; no Git diff; 4119 bytes; SHA-256 207e3d90a806dc258bc4e09166f473b6038a74387af9f1233bcd90ca76366c06",
+    "adoptionApprovedAtCardinality": "PASS; one approvedAt field in the adoption record",
+    "scopedDiffCheck": "PASS; zero whitespace errors",
+    "frameworkAgentWorkspaceTests": "PASS; 15 total, 14 pass, one Windows symlink skip, zero fail",
+    "frameworkSkillValidation": "PASS; 17/17",
+    "frameworkCreateGameSmoke": "PASS",
+    "frameworkGeneratedGameFullValidation": "PASS; zero errors/warnings"
+  },
+  "boundaries": {
+    "logicOnlySelectedByProject": true,
+    "workspaceMutatedByProjectAgent": false,
+    "qualityManifestMutatedByProjectAgent": false,
+    "docsQualityMutatedByProjectAgent": false,
+    "screenshotsCaptured": false,
+    "subjectiveVerdictIssued": false,
+    "manualVisualReviewOwner": "developer",
+    "snapshotChangesQcState": false,
+    "liveFrameworkDependencyCreated": false,
+    "gameKitVersionChanged": false,
+    "frameworkMergeOrReleaseClaimed": false,
+    "gate3Approved": false,
+    "stage4Open": false
+  },
+  "taskLifecycle": {
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "snapshotCreatedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_WORKSPACE_ADOPTION",
+    "nextOwner": "orchestrator, then stable quality-control-agent",
+    "nextAction": "Pin the adoption hash and approval fields in workspace, validate, reconfigure the untouched Stage 2 check through CLI, then create/activate QC-owned Stage 3 logic-only plan and execution preflight.",
+    "nextUnopenedGate": "Gate 3",
+    "nextUnopenedStage": "Stage 4"
+  }
+}

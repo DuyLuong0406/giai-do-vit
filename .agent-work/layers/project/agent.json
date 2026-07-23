@@ -4,6 +4,6 @@
   "agentId": "project-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage3-reconcile-opening-authority-and-save-trace",
-  "lastHydratedAt": "2026-07-22T11:17:12.234Z"
+  "lastHydratedTaskId": "stage3-adopt-approved-logic-only-qc-contract",
+  "lastHydratedAt": "2026-07-23T01:44:08.753Z"
 }
