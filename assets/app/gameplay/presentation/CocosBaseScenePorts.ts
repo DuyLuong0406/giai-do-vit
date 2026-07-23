@@ -74,8 +74,6 @@ export interface CocosBaseSceneAudio {
   readonly ban: AudioClip;
   readonly win: AudioClip;
   readonly lose: AudioClip;
-  readonly win: AudioClip;
-  readonly lose: AudioClip;
 }
 
 export interface CocosBaseScenePortBundle {

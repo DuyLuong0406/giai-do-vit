@@ -150,8 +150,6 @@ const AUDIO_RESOURCE_PATHS = Object.freeze({
   treasureClick: 'source/audio/da291843-4193-4715-a856-9283190d9161.6fc7e',
   win: 'source/audio/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e',
   lose: 'source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999',
-  lose: 'source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999',
-  win: 'source/audio/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e',
 });
 
 const RESOURCE_JSON_PATHS = Object.freeze({
@@ -613,8 +611,6 @@ async function loadRuntimeAssets(
     ['db://assets/app/gameplay/resources/source/audio/da291843-4193-4715-a856-9283190d9161.6fc7e.mp3', audio.treasureClick],
     ['db://assets/app/gameplay/resources/source/audio/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e.ogg', audio.win],
     ['db://assets/app/gameplay/resources/source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999.ogg', audio.lose],
-    ['db://assets/app/gameplay/resources/source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999.ogg', audio.lose],
-    ['db://assets/app/gameplay/resources/source/audio/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e.ogg', audio.win],
   ]);
 
   const declaredPathSet = new Set<string>();
