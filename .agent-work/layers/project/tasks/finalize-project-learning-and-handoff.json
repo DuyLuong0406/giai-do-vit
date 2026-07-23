@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "finalize-project-learning-and-handoff",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Complete final framework-learning review for Gate 5 handoff",
+  "acceptanceIds": [
+    "FINAL-LEARNING-001",
+    "FINAL-HANDOFF-001",
+    "FINAL-HANDOFF-002"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/project/FINAL-HANDOFF-REVIEW-20260723.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "integration",
+    "gearbox",
+    "retention-level-progression"
+  ],
+  "tokenBudget": 120000,
+  "dependencies": {
+    "taskIds": [
+      "stage5-record-completion-open-gate5-review"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/FINAL-HANDOFF-REVIEW-20260723.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ]
+}

@@ -5,7 +5,7 @@
   "purpose": "Current independently audited Neutral shared run/catalog evidence for the mandatory project-owned Stage 1 framework-learning checkpoint.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 70000,
+  "maxTokens": 85000,
   "dependsOn": [
     "project-core",
     "framework-learning",
@@ -16,8 +16,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
       "required": true,
-      "sha256": "c2115b5ce215ef7643747d5d70a1d1dab89de532a9c61fa57a074c15fc3425f9",
-      "tokenEstimate": 32642
+      "sha256": "53f62c2f5e873f119cc53275244fd89b9157aeb016fd3da8cc1c7eb22c88ce2f",
+      "tokenEstimate": 37456
     },
     {
       "path": ".agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json",
@@ -62,5 +62,5 @@
       "tokenEstimate": 10597
     }
   ],
-  "generatedAt": "2026-07-23T07:10:29.332Z"
+  "generatedAt": "2026-07-23T07:34:11.892Z"
 }

@@ -10,10 +10,10 @@ project:
   frameworkBaseline:
     gameKitVersion: "0.1.0"
     frameworkCommit: null
-  status: active
+  status: framework-reviewed
   startedAt: "2026-07-17T03:10:38.188Z"
-  completedAt: null
-  lastUpdatedAt: "2026-07-23T13:52:28.8589614+07:00"
+  completedAt: "2026-07-23T14:25:36.7089690+07:00"
+  lastUpdatedAt: "2026-07-23T14:25:36.7089690+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -908,6 +908,18 @@ checkpoints:
       so this checkpoint records no-framework-learning. Gate 5 is ready for
       developer review; final handoff and standalone packaging remain closed
       until that gate is explicitly approved.
+  - id: gate-4
+    kind: gate
+    stageOrGate: Gate 4 retention feature accepted; Stage 5 integration opened
+    taskId: stage4-record-gate4-approval-open-stage5
+    reviewedAt: "2026-07-23T13:52:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      This canonical Gate 4 checkpoint records the developer approval of the
+      independent level-progression feature and the opening of Stage 5. The
+      feature receipt and focused tests passed without introducing a new
+      framework-wide lesson; no framework mutation is authorized.
   - id: gate-5
     kind: gate
     stageOrGate: Gate 5 integration complete ready for developer approval
@@ -921,6 +933,37 @@ checkpoints:
       logic regression and full workspace validation. It records no new
       reusable framework lesson, makes no visual claim and leaves final
       handoff closed until explicit developer approval.
+  - id: final-review
+    kind: final
+    stageOrGate: Final framework review and handoff readiness
+    taskId: finalize-project-learning-and-handoff
+    reviewedAt: "2026-07-23T14:25:36.7089690+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-VAL-001
+      - FW-PROC-001
+      - FW-VAL-002
+      - FW-CAP-001
+      - FW-PROC-002
+      - FW-PROC-003
+      - FW-PROC-004
+      - FW-CAP-002
+      - FW-CAP-003
+      - FW-PROC-005
+      - FW-PROC-006
+      - FW-CAP-004
+      - FW-PROC-007
+      - FW-PROC-008
+      - FW-CAP-005
+      - FW-CAP-006
+    rationale: >-
+      The project agent reviewed all sixteen evidence-backed entries against the
+      pinned game-kit 0.1.0/Cocos Creator 3.8.8 baseline and current game-local
+      skills, templates, schemas and tools. Every entry has a non-pending
+      disposition and a linked action or an exact rationale; accepted shared
+      changes remain proposed only. Logic-only QC adoption is explicitly partial
+      because the shared merge is not yet released. Final handoff review is
+      complete without claiming visual approval.
 entries:
   - id: FW-VAL-001
     category: validator
@@ -966,12 +1009,17 @@ entries:
       - .agents/skills/develop-game-in-stages/references/layered-doc-structure.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The pinned 0.1.0 framework validator demonstrably accepted zero retention
+        folders while the project had an approved level-progression feature. The
+        recommendation is reusable validator behavior, not product tuning, and
+        remains absent from the named baseline. Accept for framework follow-up;
+        implementation is not authorized by this review.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-RETENTION-VALIDATOR]
   - id: FW-PROC-001
     category: keep-good
     title: Independent runtime-evidence audit prevented observable-fidelity overclaims
@@ -1013,12 +1061,16 @@ entries:
       - .agents/skills/verify-game-output-quality/SKILL.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        Independent runtime-evidence auditing with duplicate handling and explicit
+        claim boundaries is a reusable staged-workflow control. The current
+        project evidence shows it prevented unsupported fidelity claims, so it is
+        accepted as a practice to preserve in the framework baseline.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-REFERENCE-AUDIT]
   - id: FW-VAL-002
     category: validator
     title: Runtime reference evidence has no machine-validated manifest and claim contract
@@ -1059,12 +1111,16 @@ entries:
       - .agents/skills/intake-game-reference-package/SKILL.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The 0.1.0 baseline has no machine contract for runtime reference evidence,
+        and the project had to perform integrity and claim checks manually. A
+        versioned manifest validator is framework-wide and directly supported by
+        the recorded evidence; accept for a future shared implementation.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-RETENTION-VALIDATOR]
   - id: FW-CAP-001
     category: add-missing
     title: Reference capture lacks reproducible instrumentation for non-visual runtime facts
@@ -1104,12 +1160,17 @@ entries:
       - .agents/skills/verify-game-output-quality/SKILL.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        Browser identity, action timing, storage and event instrumentation are
+        reusable evidence capabilities, and their absence forced constrained
+        claims in this project. The recommendation is compatible with the
+        current staged skills and should be added as opt-in tooling without
+        weakening static-only boundaries; accept for framework follow-up.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-REFERENCE-AUDIT]
   - id: FW-PROC-002
     category: process
     title: Review-guide verification commands can escape the generated game snapshot
@@ -1150,12 +1211,16 @@ entries:
       - tools/agent-workspace.mjs
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        Generated-game review commands escaping to a live framework checkout is
+        an isolation defect. The corrective task proved the game-root-only rule
+        and the recommendation is directly reusable in templates and validators;
+        accept it as a preserve-and-enforce process requirement.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-GAME-ROOT-REVIEWS]
   - id: FW-PROC-003
     category: keep-good
     title: Contract-coherence audit and corrective revalidation stopped an invalid terminal invariant at Gate 1
@@ -1395,12 +1460,16 @@ entries:
       - tools/agent-workspace.mjs
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The independent coherence audit, historical invalidation and targeted
+        downstream revalidation stopped an impossible terminal invariant and was
+        reused across later gates. This is a framework process worth preserving;
+        accept the recommendation without authorizing shared mutation here.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-CONTRACT-AUDIT]
   - id: FW-PROC-004
     category: keep-good
     title: Independent semantic catalog audit caught a phase-breaking shuffle defect before implementation
@@ -1445,12 +1514,16 @@ entries:
       - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The phase-local inventory audit caught a mechanic-breaking shuffle before
+        implementation and supplied an exact regression. Authored catalog audits
+        with deterministic seed matrices are reusable framework practice;
+        accept for preservation in staged implementation guidance.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-CONTRACT-AUDIT]
   - id: FW-CAP-002
     category: add-missing
     title: Pinned Base layer contract cannot express typed game-specific run failures
@@ -1512,12 +1585,16 @@ entries:
       - templates/cocos-game/assets/app/contracts
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The pinned BaseLayer contract fixes a closed generic error type while the
+        exact catalog boundary needs typed game-specific pre-interaction errors.
+        The gap is framework-owned and remains present in game-kit 0.1.0; accept
+        the backward-compatible extension-point recommendation.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-BASE-ERROR-EXTENSION]
   - id: FW-CAP-003
     category: add-missing
     title: Finite catalogs need catalog-backed progression and explicit completion without absent levels
@@ -1658,12 +1735,16 @@ entries:
       - templates/cocos-game/docs/retention
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The project required a finite catalog-backed progression invariant and
+        explicitly rejected absent-level scalar frontiers. This generic contract
+        boundary is reusable independently of product unlock policy and is not
+        fully supplied by the pinned baseline; accept the recommendation.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-FINITE-PROGRESSION]
   - id: FW-PROC-005
     category: process
     title: A fail-closed legacy policy hold prevents unapproved user-state effects
@@ -1704,12 +1785,16 @@ entries:
       - templates/cocos-game/docs/retention
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The fail-closed legacy-policy hold prevented unapproved state, storage and
+        capability effects while authority was incomplete. This is a reusable
+        retention safety process and should be preserved in framework guidance;
+        accept without deciding product-specific migration policy.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-FINITE-PROGRESSION]
   - id: FW-PROC-006
     category: process
     title: Reference authority withdrawal must roll back dependent gates without erasing history
@@ -1760,12 +1845,16 @@ entries:
       - tools/agent-workspace.mjs
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        Reference withdrawal required preserving historical approvals while
+        rolling back downstream authority and pausing affected stages. The
+        project evidence demonstrates a reusable audit-control procedure; accept
+        it for the staged workflow and validators.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-AUTHORITY-WITHDRAWAL]
   - id: FW-CAP-004
     category: add-missing
     title: Generated layer scopes omit required Labs, global Cocos setup and sibling import-metadata ownership
@@ -1839,12 +1928,16 @@ entries:
       - .agents/skills/develop-game-in-stages/references/lab-standard.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        Generated scopes omitted feature Labs and global Cocos ownership even
+        though the applicable skills required them. This is a template/workspace
+        generation gap with direct recurrence risk, so accept the layer-scope
+        and owner-pattern recommendation.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-LAYER-SCOPES]
   - id: FW-PROC-007
     category: keep-good
     title: Fail-closed activation and checksum-bound lifecycle replay hardened the Base domain before presentation
@@ -1946,12 +2039,16 @@ entries:
       - .agents/skills/verify-game-output-quality/SKILL.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        Fail-closed activation, lifecycle cleanup ordering, checksum-bound replay
+        and exact resource closure materially hardened the Base domain while
+        keeping presentation acceptance separate. The checklist is reusable for
+        future Base implementations; accept it as framework guidance.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-BASE-LIFECYCLE]
   - id: FW-PROC-008
     category: keep-good
     title: Engine-isolated adapter cores made Cocos orchestration testable before Editor mutation
@@ -2016,12 +2113,16 @@ entries:
       - .agents/skills/verify-game-output-quality/SKILL.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The engine-isolated adapter core and explicit-node wrapper made Cocos
+        orchestration testable before Editor mutation and closed concrete contact
+        and cleanup defects. This is a reusable architecture/process pattern;
+        accept it for preservation with live-Cocos evidence kept separate.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-BASE-LIFECYCLE]
   - id: FW-CAP-005
     category: add-missing
     title: Pinned Skills For Cocos cannot provide reliable Web build and Browser Preview control
@@ -2088,12 +2189,17 @@ entries:
       - .agents/skills/verify-game-output-quality/SKILL.md
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: accepted
+      rationale: >-
+        The pinned Skills For Cocos build and Browser Preview routes failed in
+        Cocos Creator 3.8.8, and two game-local proposed requests preserve the
+        exact failure evidence. The capability is framework-owned and remains
+        unresolved in the pinned baseline; accept the repair outcome while
+        leaving implementation under the existing request approval process.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-COCOS-BUILD, ACT-FW-COCOS-PREVIEW]
   - id: FW-CAP-006
     category: add-missing
     title: Quality workflow lacks configurable logic-only automation and exact-commit manual-review snapshots
@@ -2178,16 +2284,201 @@ entries:
       - templates/cocos-game/.agent-work/workspace.json
     projectStatus: open
     frameworkDisposition:
-      decision: pending
-      rationale: null
-      decidedAt: null
-      decidedBy: null
+      decision: partially-accepted
+      rationale: >-
+        The project-local logic-only QC adoption and exact-commit snapshot policy
+        resolve this game's immediate operating-model blocker, but the shared
+        schema, validator and snapshot tool remain unmerged and unavailable in
+        game-kit 0.1.0. Accept the evidence-mode direction and project boundary;
+        leave the framework contract/tooling as an explicit follow-up.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
       revisitWhen: null
-      actionIds: []
+      actionIds: [ACT-FW-LOGIC-QC]
 frameworkReview:
-  status: pending
-  reviewedAt: null
-  reviewedBy: null
-  baselineReviewed: null
-  summary: ""
-  actionChecklist: []
+  status: reviewed
+  reviewedAt: "2026-07-23T14:25:36.7089690+07:00"
+  reviewedBy: project-agent
+  baselineReviewed: >-
+    Pinned game-kit 0.1.0 snapshot, Cocos Creator 3.8.8, and the game-local
+    develop-game-in-stages, implement-base-layer, implement-retention-feature,
+    verify-game-output-quality and workspace validator revisions present in this
+    repository; no shared framework commit is recorded in .game-kit-version.json.
+  summary: >-
+    Final review found reusable practices and framework gaps accepted for
+    follow-up, plus one quality-control item partially accepted because the
+    project-local logic-only mode is active while its shared schema/tool request
+    is still unmerged. All entries are resolved with linked actions or exact
+    rationales; none authorizes mutation of D:/cocos-framework. The project is
+    framework-reviewed and ready for final handoff. QC remains logic-only:
+    objective tests, runtime and build evidence pass, while visual/manual
+    confirmation remains developer-owned and unclaimed here.
+  actionChecklist:
+    - id: ACT-FW-RETENTION-VALIDATOR
+      sourceEntryIds: [FW-VAL-001, FW-VAL-002]
+      action: extend-skill
+      title: Add machine-validated retention and runtime-reference evidence contracts
+      priority: high
+      owner: framework maintainers
+      targetAreas: [layered-doc validator, runtime-reference evidence schema, staged reference intake]
+      acceptanceCriteria:
+        - Validator fails when an approved retention feature has no required docs folder while explicit no-retention declarations remain valid.
+        - Versioned runtime evidence manifests validate hashes, provenance, checkpoint links, duplicate disposition, claim status and limitations.
+        - Tests cover missing links, integrity totals, unsupported claims and duplicate artifacts.
+      status: pending
+      rationale: Accepted because both failures are reusable machine-validation gaps proven by project evidence.
+      frameworkRequestId: null
+    - id: ACT-FW-REFERENCE-AUDIT
+      sourceEntryIds: [FW-PROC-001, FW-CAP-001]
+      action: create-skill
+      title: Preserve independent runtime-evidence audit and add opt-in capture instrumentation
+      priority: high
+      owner: framework maintainers
+      targetAreas: [reference intake audit, browser/runtime capture harness, claim-boundary documentation]
+      acceptanceCriteria:
+        - Workflow requires an independent read-only audit before Gate 0 and preserves observed versus constrained claims.
+        - Opt-in captures record browser identity, action timestamps, storage/events and explicit unavailable reasons without inventing evidence.
+        - Tests demonstrate duplicate handling and unsupported-claim rejection.
+      status: pending
+      rationale: Accepted as a reusable evidence-quality control and optional instrumentation capability.
+      frameworkRequestId: null
+    - id: ACT-FW-GAME-ROOT-REVIEWS
+      sourceEntryIds: [FW-PROC-002]
+      action: extend-skill
+      title: Enforce game-root-only review commands in generated projects
+      priority: high
+      owner: framework maintainers
+      targetAreas: [review-guide templates, workspace validator, generated-game isolation rules]
+      acceptanceCriteria:
+        - Generated Review Guides declare the game Git root and use snapshot-local tools only.
+        - Validation rejects adjacent framework checkout paths, live imports and unresolved external commands.
+        - A corrective-task regression preserves history and proves the repaired guide.
+      status: pending
+      rationale: Accepted because the isolation defect recurred in a generated project and was fixed by a reusable rule.
+      frameworkRequestId: null
+    - id: ACT-FW-CONTRACT-AUDIT
+      sourceEntryIds: [FW-PROC-003, FW-PROC-004]
+      action: preserve
+      title: Preserve cross-owner contract and semantic catalog audits
+      priority: high
+      owner: framework maintainers
+      targetAreas: [staged gate workflow, contract-coherence audits, deterministic catalog validation]
+      acceptanceCriteria:
+        - Every contract gate has an independent coherence audit and exact executable regression path.
+        - Multi-phase catalogs are tested with declared seed matrices at the mechanic ownership boundary.
+        - Historical invalidation and downstream revalidation are recorded without rewriting prior receipts.
+      status: pending
+      rationale: Accepted as proven process controls that prevented invalid contracts and phase-breaking content.
+      frameworkRequestId: null
+    - id: ACT-FW-BASE-ERROR-EXTENSION
+      sourceEntryIds: [FW-CAP-002]
+      action: extend-skill
+      title: Add typed game-specific Base run error extension point
+      priority: high
+      owner: framework maintainers
+      targetAreas: [game-kit BaseLayer contract, base-layer skill, contract tests]
+      acceptanceCriteria:
+        - BaseLayer exposes a backward-compatible generic error extension defaulting to BaseRunError.
+        - Generated games represent catalog/configuration failures before a run envelope without duplicating framework errors.
+        - Cancellation and runtime-error compatibility tests remain green.
+      status: pending
+      rationale: Accepted because the closed generic error boundary is a framework contract gap with a precise compatibility remedy.
+      frameworkRequestId: null
+    - id: ACT-FW-FINITE-PROGRESSION
+      sourceEntryIds: [FW-CAP-003, FW-PROC-005]
+      action: extend-skill
+      title: Add finite-catalog progression and fail-closed migration guidance
+      priority: high
+      owner: framework maintainers
+      targetAreas: [retention templates, persistence/migration guidance, progression contract tests]
+      acceptanceCriteria:
+        - Templates require injected catalog availability and explicit end-of-catalog completion with no absent-level fallback.
+        - Legacy parsing cannot install state, write storage or publish capabilities before approved policy.
+        - Fixtures cover malformed, unsupported and legacy inputs with zero side effects.
+      status: pending
+      rationale: Accepted as a generic finite-state and safety invariant while product unlock policy remains game-owned.
+      frameworkRequestId: null
+    - id: ACT-FW-AUTHORITY-WITHDRAWAL
+      sourceEntryIds: [FW-PROC-006]
+      action: extend-skill
+      title: Add reference-authority withdrawal and downstream gate rollback procedure
+      priority: high
+      owner: framework maintainers
+      targetAreas: [staged workflow, gate validator, reference authority receipts]
+      acceptanceCriteria:
+        - Withdrawn packages preserve original approvals and mark dependent gates superseded.
+        - Procedure computes downstream dependency closure and pauses later stages until corrected receipts exist.
+        - Validation distinguishes current authority from historical evidence.
+      status: pending
+      rationale: Accepted because the project needed this rollback to preserve audit truth without erasing history.
+      frameworkRequestId: null
+    - id: ACT-FW-LAYER-SCOPES
+      sourceEntryIds: [FW-CAP-004]
+      action: extend-layer-template
+      title: Generate feature-owned Labs and global Cocos ownership scopes
+      priority: high
+      owner: framework maintainers
+      targetAreas: [generated layer workspace scopes, Lab extension templates, project-wide Cocos setup ownership]
+      acceptanceCriteria:
+        - Base and retention templates include mandated Lab extension paths before activation.
+        - Global project, preview and import metadata paths have one declared owner/task pattern.
+        - Workspace validation rejects undeclared writes and sibling-layer ownership overlap.
+      status: pending
+      rationale: Accepted because generated scope omissions are a repeatable template defect, not a one-off product choice.
+      frameworkRequestId: null
+    - id: ACT-FW-BASE-LIFECYCLE
+      sourceEntryIds: [FW-PROC-007, FW-PROC-008]
+      action: preserve
+      title: Preserve fail-closed Base lifecycle and engine-isolated adapter patterns
+      priority: high
+      owner: framework maintainers
+      targetAreas: [Base implementation guidance, Cocos adapter architecture, lifecycle and replay tests]
+      acceptanceCriteria:
+        - Production activation verifies exact catalog/resource closure before creating a session.
+        - Adapter cores remain engine-free with explicit node binding and idempotent cleanup.
+        - Tests cover late callbacks, contact identity, phase cues, checksum replay and live-Cocos handoff boundaries.
+      status: pending
+      rationale: Accepted as a demonstrated high-value implementation checklist; no presentation claim is inferred.
+      frameworkRequestId: null
+    - id: ACT-FW-COCOS-BUILD
+      sourceEntryIds: [FW-CAP-005]
+      action: implement
+      title: Repair project-bound Skills For Cocos Web build_start
+      priority: high
+      owner: framework maintainers
+      targetAreas: [Skills For Cocos BuildSkills, Cocos Creator 3.8 builder integration, build result/error contract]
+      acceptanceCriteria:
+        - build_start calls supported Cocos 3.8 builder/add-task and returns job, output and actionable failure state.
+        - Authenticated project identity and concurrent-instance isolation remain enforced.
+        - Tests boot a fresh Web Mobile artifact and retain an objective trace.
+      status: pending
+      rationale: Accepted; the game-local builder request preserves the exact reusable failure and remains proposed only.
+      frameworkRequestId: cocos-skills-builder-message-v1
+    - id: ACT-FW-COCOS-PREVIEW
+      sourceEntryIds: [FW-CAP-005]
+      action: implement
+      title: Add project-safe Browser Preview launch and readiness discovery
+      priority: high
+      owner: framework maintainers
+      targetAreas: [Skills For Cocos SceneSkills, Browser Preview control, objective runtime smoke workflow]
+      acceptanceCriteria:
+        - A saved scene launch returns current URL/readiness/error without guessing a port.
+        - Concurrent Creator instances cannot cross-talk.
+        - Failure falls back to one explicit manual action and never desktop takeover or screenshot QC fabrication.
+      status: pending
+      rationale: Accepted; the game-local preview request is proposed and not an authorization to mutate the shared framework.
+      frameworkRequestId: cocos-skills-browser-preview-control-v1
+    - id: ACT-FW-LOGIC-QC
+      sourceEntryIds: [FW-CAP-006]
+      action: extend-skill
+      title: Release a versioned logic-only QC and exact-commit snapshot contract
+      priority: high
+      owner: framework maintainers
+      targetAreas: [quality-check schemas and validator, review-snapshot tooling, staged handoff skills]
+      acceptanceCriteria:
+        - Logic-only and player-visible modes are explicit, typed and independently validated; missing screenshots never become visual PASS.
+        - Snapshot tooling exports one exact commit/tree, excludes caches/secrets, records hashes/tests/Cocos version and creates immutable IDs after fixes.
+        - Existing player-visible Chrome mode remains backward compatible and logic-only-qc-mode-v1 is merged/released before default use.
+      status: pending
+      rationale: Partially accepted because project-local adoption is complete while the shared request remains mr-open and unmerged.
+      frameworkRequestId: logic-only-qc-mode-v1

@@ -4,6 +4,6 @@
   "agentId": "project-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage5-record-completion-open-gate5-review",
-  "lastHydratedAt": "2026-07-23T07:05:34.117Z"
+  "lastHydratedTaskId": "finalize-project-learning-and-handoff",
+  "lastHydratedAt": "2026-07-23T07:23:30.075Z"
 }
