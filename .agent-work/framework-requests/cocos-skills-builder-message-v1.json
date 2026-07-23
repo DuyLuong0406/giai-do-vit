@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "cocos-skills-builder-message-v1",
+  "projectId": "giai-do-vit",
+  "status": "proposed",
+  "title": "Use the Cocos 3.8 builder add-task message in Skills For Cocos build_start",
+  "problem": "The project-pinned Skills For Cocos 1.3.0 build_start implementation calls Editor.Message.request('builder', 'build', ...), but Cocos Creator 3.8.8 exposes no builder/build message. The authenticated operation fails with Message does not exist: builder - build, preventing a fresh GearboxLab Web Mobile build and standalone boot evidence. The Creator 3.8.8 builder message declaration exposes builder/add-task with build options instead.",
+  "requestedOutcome": "Update the shared Skills For Cocos build_start implementation and its tests to call the supported Cocos Creator 3.8 builder/add-task message with the exported build options/config, preserve project identity/authentication and typed failure reporting, and verify a fresh Web Mobile artifact plus objective boot trace without changing game-layer ownership.",
+  "acceptanceIds": [
+    "GBX-S3-BUILD-001",
+    "PRJ-S2-OPEN-BOUNDARY-001",
+    "BL-CON-010"
+  ],
+  "evidencePaths": [
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/build/build-and-boot.txt",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "extensions/skills-for-cocos/source/skills/BuildSkills.ts",
+    "extensions/skills-for-cocos/source/core/SceneBridge.ts",
+    "docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md"
+  ],
+  "createdAt": "2026-07-23T11:55:00+07:00"
+}
