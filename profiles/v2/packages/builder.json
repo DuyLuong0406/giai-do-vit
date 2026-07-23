@@ -1,0 +1,169 @@
+{
+  "__version__": "1.3.9",
+  "log": {
+    "level": 2
+  },
+  "common": {
+    "binGroupConfig": {
+      "threshold": 16,
+      "enable": false
+    },
+    "polyfills": {
+      "asyncFunctions": true
+    },
+    "buildPath": "project://build",
+    "outputName": "web-mobile",
+    "mainBundleCompressionType": "merge_dep",
+    "platform": "web-mobile"
+  },
+  "BuildTaskManager": {
+    "taskMap": {
+      "1784701701440": {
+        "type": "build",
+        "id": "1784701701440",
+        "progress": 1,
+        "state": "success",
+        "stage": "build",
+        "message": "7-23-2026 15:51:06 build success in 22 s!",
+        "detailMessage": "// ---- build task Add md5 suffix to assets ----\r",
+        "options": {
+          "name": "giai-do-vit",
+          "server": "",
+          "engineModulesConfigKey": "defaultConfig",
+          "platform": "web-mobile",
+          "buildPath": "project://build",
+          "debug": false,
+          "buildMode": "normal",
+          "mangleProperties": false,
+          "md5Cache": false,
+          "skipCompressTexture": false,
+          "sourceMaps": false,
+          "overwriteProjectSettings": {
+            "includeModules": {
+              "gfx-webgl2": "on",
+              "physics": "inherit-project-setting",
+              "physics-2d": "inherit-project-setting"
+            },
+            "macroConfig": {
+              "cleanupImageCache": "inherit-project-setting"
+            }
+          },
+          "nativeCodeBundleMode": "both",
+          "polyfills": {
+            "asyncFunctions": true
+          },
+          "experimentalEraseModules": false,
+          "startSceneAssetBundle": false,
+          "bundleConfigs": [],
+          "inlineEnum": true,
+          "useBuiltinServer": false,
+          "md5CacheOptions": {
+            "excludes": [],
+            "includes": [],
+            "replaceOnly": [],
+            "handleTemplateMd5Link": true
+          },
+          "mainBundleIsRemote": false,
+          "mainBundleCompressionType": "merge_dep",
+          "useSplashScreen": true,
+          "bundleCommonChunk": false,
+          "packAutoAtlas": true,
+          "startScene": "6b8aa9a4-8892-4c8d-9f4e-e57e43c2b735",
+          "outputName": "web-mobile",
+          "taskName": "web-mobile",
+          "scenes": [
+            {
+              "url": "db://assets/app/gameplay/lab/BaseLayerLab.scene",
+              "uuid": "a3bd469b-dade-422e-b83d-14d70c800ded"
+            }
+          ],
+          "wasmCompressionMode": false,
+          "binGroupConfig": {
+            "threshold": 16,
+            "enable": false
+          },
+          "packages": {},
+          "__version__": "1.3.9",
+          "logDest": "project://temp/builder/log/web-mobile7-22-2026 13-28.log"
+        },
+        "time": "7-23-2026 15:50:44",
+        "dirty": false
+      },
+      "1784797183580": {
+        "type": "build",
+        "id": "1784797183580",
+        "progress": 1,
+        "state": "success",
+        "stage": "build",
+        "message": "7-23-2026 18:27:27 build success in 12 s!",
+        "detailMessage": "// ---- build task Sort some build options to settings.json ----\r",
+        "options": {
+          "name": "giai-do-vit",
+          "server": "",
+          "engineModulesConfigKey": "defaultConfig",
+          "platform": "web-mobile",
+          "buildPath": "project://build",
+          "debug": false,
+          "buildMode": "normal",
+          "mangleProperties": false,
+          "md5Cache": false,
+          "skipCompressTexture": false,
+          "sourceMaps": false,
+          "overwriteProjectSettings": {
+            "includeModules": {
+              "gfx-webgl2": "on",
+              "physics": "inherit-project-setting",
+              "physics-2d": "inherit-project-setting"
+            },
+            "macroConfig": {
+              "cleanupImageCache": "inherit-project-setting"
+            }
+          },
+          "nativeCodeBundleMode": "both",
+          "polyfills": {
+            "asyncFunctions": true
+          },
+          "experimentalEraseModules": false,
+          "startSceneAssetBundle": false,
+          "bundleConfigs": [],
+          "inlineEnum": true,
+          "useBuiltinServer": false,
+          "md5CacheOptions": {
+            "excludes": [],
+            "includes": [],
+            "replaceOnly": [],
+            "handleTemplateMd5Link": true
+          },
+          "mainBundleIsRemote": false,
+          "mainBundleCompressionType": "merge_dep",
+          "useSplashScreen": true,
+          "bundleCommonChunk": false,
+          "packAutoAtlas": true,
+          "startScene": "6b8aa9a4-8892-4c8d-9f4e-e57e43c2b735",
+          "outputName": "web-mobile-001",
+          "taskName": "web-mobile-001",
+          "scenes": [
+            {
+              "url": "db://assets/app/gameplay/lab/BaseLayerLab.scene",
+              "uuid": "a3bd469b-dade-422e-b83d-14d70c800ded"
+            },
+            {
+              "url": "db://assets/app/gearbox/lab/GearboxLab.scene",
+              "uuid": "6b8aa9a4-8892-4c8d-9f4e-e57e43c2b735"
+            }
+          ],
+          "wasmCompressionMode": false,
+          "binGroupConfig": {
+            "threshold": 16,
+            "enable": false
+          },
+          "packages": {},
+          "__version__": "1.3.9",
+          "logDest": "project://temp/builder/log/web-mobile7-23-2026 15-59.log"
+        },
+        "time": "7-23-2026 18:27:14",
+        "dirty": false
+      }
+    }
+  }
+}
