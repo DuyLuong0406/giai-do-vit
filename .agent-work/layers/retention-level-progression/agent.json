@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "retention-level-progression",
   "agentId": "retention-level-progression-agent",
-  "runtimeStatus": "stopped",
-  "activeTaskId": null,
-  "lastHydratedTaskId": "stage1-refreeze-session-level-progression-from-selector-evidence",
-  "lastHydratedAt": "2026-07-21T09:18:59.513Z"
+  "runtimeStatus": "running",
+  "activeTaskId": "stage4-implement-level-progression-runtime",
+  "lastHydratedTaskId": "stage4-implement-level-progression-runtime",
+  "lastHydratedAt": "2026-07-23T06:01:39.861Z"
 }

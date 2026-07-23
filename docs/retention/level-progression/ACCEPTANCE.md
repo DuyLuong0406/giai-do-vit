@@ -1,97 +1,61 @@
-# Level progression - Stage 1 session acceptance
+# Level progression - Stage 4 runtime acceptance
 
 ## Status and boundary
 
-`RET-SESSION-001..008` own this independent headless session contract. The
-evidence is a contract model and focused tests, not a production retention
-runtime, persistence adapter, Cocos UI, Gearbox integration or Base execution.
+`RET-S4-LP-001..008` own the independent headless runtime. The Stage 1
+session-contract tests remain historical evidence; this owner now supplies
+production private state, persistence and post-commit events without Cocos,
+Gearbox or Base.
 
 ## Acceptance matrix
 
 | ID | Requirement | Focused oracle |
 | --- | --- | --- |
-| `RET-SESSION-001` | Construction requires one explicit exact valid fixture and keeps the copied state private; there is no production default. | Missing, malformed, extra-field and unconfigured fixtures fail; explicit in-progress and completed fixtures succeed. |
-| `RET-SESSION-002` | Query projection is exactly `locked | playable | completed` for configured indices. | Active `5` gives index `0 = completed`, `5 = playable`, `6 = locked`; completed fixture returns completed for all `0..9`; outputs are exact/frozen. |
-| `RET-SESSION-003` | Passing current playable `0..8` advances exactly one configured catalog entry. | Cases `0`, `4`, `8` return `advanced`; cleared becomes completed, exact next becomes playable, and receipt exposes no next index. |
-| `RET-SESSION-004` | Passing current playable `9` completes the catalog; completed levels replay without advance. | Final receipt is `catalog-completed`; all `0..9` query completed; index `10` is absent; later pass returns `replay`. |
-| `RET-SESSION-005` | Locked, invalid and unconfigured commands fail with zero state mutation. | Blank run ID, negative index, locked `6`, and unconfigured `10/51` preserve the complete ten-level state vector. |
-| `RET-SESSION-006` | Overlapping same-level commands are linearized and cannot double advance. | Concurrent passes at current `5` return one `advanced` then one `replay`; state stops at current `6`; reused run ID has no ledger semantics. |
-| `RET-SESSION-007` | Public capability and owner scope leak no deferred systems. | Surface is exactly `getLevelState` and `recordPassedLevel`; no cursor/view/default/save/slot/schema/migration/ledger/reward/UI/Base/Gearbox/event member exists. |
-| `RET-SESSION-008` | The contract model and mocks run independently with private, isolated state. | Two models built from one mutable fixture remain detached; advancing one does not change the other and requires no concrete Base. |
+| `RET-S4-LP-001` | Explicit initial state creates a private owner independent of Base/Gearbox. | Catalog-backed construction and locked/playable/completed queries. |
+| `RET-S4-LP-002` | Current pass advances exactly once and emits a post-commit event. | Receipt, state projection and `LEVEL_PROGRESSION_CHANGED` trace. |
+| `RET-S4-LP-003` | Invalid, locked and unconfigured commands preserve state. | Typed errors and before/after persistence equality. |
+| `RET-S4-LP-004` | Concurrent passes are linearized. | One `advanced`, one `replay`, current index advances once. |
+| `RET-S4-LP-005` | Final configured entry completes the finite catalog. | `catalog-completed`, no index `10`, later replay. |
+| `RET-S4-LP-006` | SaveCoordinator binding round-trips state. | Save/load restores current playable index. |
+| `RET-S4-LP-007` | Versioned persistence validates and migrates. | Version-0 cursor/completed migration and corrupt rejection. |
+| `RET-S4-LP-008` | Outputs and event payloads are detached. | Caller mutation cannot alter private state; receipt keys are exact/frozen. |
 
-## Detailed invariants
+## Invariants and deferrals
 
-### Session state
-
-- Private state is exactly in-progress with one configured current index, or
-  catalog-completed.
-- No caller mutation changes an accepted fixture.
-- No default or persistence-derived state exists in this scope.
-
-### Query and transitions
-
-- At current `n`, lower indices are completed, `n` is playable and higher
-  indices are locked.
-- Current playable `0..8` advances exactly one catalog entry.
-- Current playable `9` completes the catalog without index `10`.
-- Completed pass is replay; locked/invalid/unconfigured paths do not mutate.
-- All public state/receipt objects use the accepted Neutral exact shapes.
-- `runId` is correlation-only and every transition result is observed directly
-  through `Result`, never through an awaited event.
-
-### Explicit deferrals
-
-No acceptance ID proves a production initial state, durability, slot/schema,
-save order, reload/recovery, migration, `C_Screw`, durable ledger,
-deduplication, reward/`X2`, selector UI, Base, Gearbox, Cocos runtime, Lab or
-player-visible QC.
+- State is exactly `in-progress` with one configured current index, or
+  `catalog-completed`.
+- Lower configured indices are completed, current is playable, higher indices
+  are locked. Completion never creates index `10`.
+- `FeatureState.updateAtomically` commits one transition; a failing validation
+  leaves the old state unchanged. A private promise tail serializes commands.
+- Save payloads use schema `1` and exact catalog membership. Version `0`
+  migration accepts `{ currentPlayableLevelIndex }` and `{ completed: true }`.
+- No reward, wallet, `X2`, selector UI, navigation, Base, Gearbox, Cocos scene,
+  `C_Screw`, durable command ledger or visual QC is owned here.
 
 ## Verification
 
-Run from the independent game Git root:
-
 ```powershell
-node tools\run-typescript.mjs --test test\retention\level-progression\stage1\session-progression-contract.test.ts
-$env:COCOS_TYPESCRIPT_RUNTIME='tsx'; node tools\run-typescript.mjs --test test\retention\level-progression\stage1\session-progression-contract.test.ts
+node tools\run-typescript.mjs --test test\retention\level-progression\stage4\level-progression-feature.test.ts
 node .agents\skills\develop-game-in-stages\scripts\validate-layered-docs.mjs .
-git -c core.safecrlf=false diff --check -- docs/retention/level-progression test/retention/level-progression/stage1/session-progression-contract.test.ts .agent-work/layers/retention-level-progression
+git -c core.safecrlf=false diff --check -- assets/app/retention/level-progression docs/retention/level-progression test/retention/level-progression/stage4 .agent-work/layers/retention-level-progression
 ```
 
-Expected focused result under each TypeScript path: exactly 8 tests, 8 passed,
-0 failed, 0 skipped. Layered docs and scoped diff checks must pass.
+Expected focused result: exactly 8 tests, 8 passed, 0 failed, 0 skipped.
 
 ## Review guide
 
-Objective: verify the smallest independently executable private session model
-that supplies the accepted three selector states and pass transitions without
-silently selecting persistence, rewards or runtime behavior. Expected end
-state: all eight acceptance IDs pass, the model uses the canonical Neutral
-capability, and only a later Gearbox owner may consume it.
-
 Review in this order:
 
-1. This file and the Project request
-   `.agent-work/requests/stage1-session-level-progression-contract-20260721.json`
-   - confirm the eight-ID scope and explicit deferrals.
-2. [DATA.md](DATA.md) - confirm the exact private session union, explicit
-   fixture boundary and serialized atomic transition.
-3. [CONTRACT.md](CONTRACT.md) - confirm the accepted Neutral two-method surface,
-   effect matrix, correlation-only `runId` and error behavior.
-4. [GD.md](GD.md), [UI-UX.md](UI-UX.md) and
-   [ELEMENTS.md](ELEMENTS.md) - confirm retention owns semantic state only and
-   Gearbox owns selector presentation.
-5. `test/retention/level-progression/stage1/session-progression-contract.test.ts`
-   - run both commands and confirm 8/8 under each runtime.
-6. The owner receipt - confirm output hashes, checks, limitations and
-   `FIX_READY` handoff.
+1. This file and `DATA.md` - confirm private state, save payload and migration.
+2. `CONTRACT.md` - confirm the unchanged neutral two-method capability and
+   atomic/post-commit boundary.
+3. `GD.md` and `UI-UX.md` - confirm Gearbox owns presentation and reward UI.
+4. `assets/app/retention/level-progression/LevelProgressionFeature.ts` - check
+   validation, serialized transition, event ordering and SaveCoordinator seam.
+5. `test/retention/level-progression/stage4/level-progression-feature.test.ts`
+   - run the command above and confirm every acceptance ID.
+6. Stage 4 receipt - confirm commit, hashes, limitations and next-stage handoff.
 
-Critical risks are adding an implicit level-1 default, exposing a cursor/view,
-returning a next index, treating completed as launch-terminal, advancing twice
-under overlap, treating `runId` as a durable ledger, manufacturing level `10`,
-or reviving save/migration/reward behavior from superseded docs.
-
-Known limitations are deliberate: there is no production implementation,
-`FeatureState`, persistence, Gearbox correction, Base runtime, Cocos scene,
-Lab, resource preflight or Chrome QC. Generated/vendor/cache files do not need
-deep review. The stage commit is orchestrator-pending. Gate 1 remains the next
-unopened gate; Stage 2 remains closed.
+Known limitation: this is logic-only QC and does not approve selector/result
+visuals. The later integrated player-visible task owns that verification.

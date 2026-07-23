@@ -70,7 +70,7 @@ query the capability again to observe the resulting per-level states.
 return a stored receipt or persist it. If the same level is submitted again
 after an advance, current session state makes that call a `replay`.
 
-## Concurrency rule
+## Concurrency and Stage 4 runtime rule
 
 Overlapping commands share one private serialization tail. The queue orders
 state read, transition selection, receipt validation and commit as one critical
@@ -80,9 +80,15 @@ Consequently, overlapping calls for one current playable level cannot both
 return `advanced` or both return `catalog-completed`: the first changes state
 and the next observes `completed` and returns `replay`.
 
-A later production implementation must preserve this atomic behavior with the
-game-kit feature-state primitive. This Stage 1 task does not create that
-runtime implementation.
+The production owner preserves this behavior with the game-kit
+`FeatureState.updateAtomically` primitive. It serializes commands on one
+private promise tail, validates the candidate receipt before committing and
+publishes `LEVEL_PROGRESSION_CHANGED` only after a successful commit. Event
+delivery is post-commit and informational; handlers cannot roll back a pass.
+
+Stage 1 deliberately omitted persistence. Stage 4 adds only the version-1
+`level-progression` SaveCoordinator slot and version-0 legacy migration; the
+neutral capability surface remains exactly two methods.
 
 ## Typed error behavior
 

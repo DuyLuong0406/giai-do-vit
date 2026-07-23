@@ -1,4 +1,4 @@
-# Level progression - private session data
+# Level progression - private state and persistence
 
 ## Ownership and state
 
@@ -76,7 +76,7 @@ This is session-state stability, not durable `runId` idempotency. Reusing the
 same `runId` has no special lookup behavior; the value is preserved only in the
 individual receipt.
 
-## Explicit persistence absence
+## Stage 1 historical boundary
 
 Stage 1 defines no:
 
@@ -87,6 +87,22 @@ Stage 1 defines no:
 - migration or compatibility cursor;
 - durable command history, pruning or conflict rule.
 
-Those concerns must not be inferred from this private session union. A later
-approved persistence task may propose a durable model, but it must not rewrite
-this completed Stage 1 evidence silently.
+Those concerns were intentionally absent from the Stage 1 contract trace.
+
+## Stage 4 production persistence
+
+The Stage 4 owner stores a detached versioned payload through the game-kit
+`SaveCoordinator`:
+
+```ts
+{ schemaVersion: 1, kind: 'in-progress', currentPlayableLevelIndex: number }
+{ schemaVersion: 1, kind: 'catalog-completed' }
+```
+
+The save slot is `level-progression` (version `1`). The owner validates exact
+shape and catalog membership before `FeatureState.replaceFromPersistence`.
+Invalid or unconfigured values leave the existing private state untouched.
+Version `0` migration accepts the legacy cursor shape
+`{ currentPlayableLevelIndex }` or `{ completed: true }`; unknown versions and
+malformed payloads fail closed. Persistence is not a command ledger and does
+not revive the old `C_Screw` key.
