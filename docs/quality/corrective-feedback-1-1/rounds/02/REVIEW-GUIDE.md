@@ -24,6 +24,8 @@ commit snapshot; automated QC remains logic-only by project policy.
   close control.
 - Box and screw visuals use the audited supplied UUID assets, not generated
   substitutes; level data remains config-loaded.
+- Runtime UUID-to-palette mapping is explicit and matches the supplied source
+  image bytes (`f6c0d66`); the Web activation digest must remain green.
 - Gearbox labels are valid UTF-8 (`Tháo ốc`, `Nhấp vào mũi tên trái và phải để
   chọn cấp độ`, `Tiền thưởng lần đầu`, `Thử thách`) and the locked/unlocked/
   completed challenge flow is unchanged.

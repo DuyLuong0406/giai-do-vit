@@ -34,6 +34,14 @@ The standalone Web Mobile artifact was built from an isolated exact source copy
 using Cocos Creator 3.8.8 `--project ... --build "platform=web-mobile"` (official
 exit code 36), then copied to `build/web-mobile-corrective-final` (167 files).
 
+The first standalone smoke exposed an asset mapping defect: `frameByRuntimePath`
+associated the opaque UUID filenames with the wrong screw/box palette frames.
+Commit `f6c0d66` corrected those mappings to the supplied source UUIDs. The
+rebuilt artifact now passes `loading → ready → running`, emits
+`GIAI_DO_VIT_BASE_LAB_READY`, has no console errors/warnings, and accepts the
+keyboard interaction path. Gearbox challenge interaction remains verified in
+Cocos Preview `7456` because the standalone entry scene is BaseLayerLab.
+
 ## Source/resource findings
 
 The gameplay audit found no important missing Base Layer asset. Box and screw
