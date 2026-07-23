@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 668,
   "dependsOn": [],
-  "generatedAt": "2026-07-23T04:47:35.164Z",
+  "generatedAt": "2026-07-23T05:27:34.396Z",
   "entries": [
     {
       "path": ".agent-work/layers/project/failures/gate2-ignored-cache-evidence-20260722.md",

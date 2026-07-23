@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 597,
   "dependsOn": [],
-  "generatedAt": "2026-07-23T04:47:35.143Z",
+  "generatedAt": "2026-07-23T05:27:34.394Z",
   "entries": [
     {
       "path": ".agent-work/failures/stage1-config-driven-neutral-contract-drift-20260720.md",

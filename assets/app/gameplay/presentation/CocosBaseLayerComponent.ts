@@ -602,18 +602,32 @@ async function loadRecord<
 
 async function fetchAssetBytes(asset: Asset): Promise<Uint8Array> {
   let nativeAsset: Asset = asset;
+  let fallbackNativeUrl: string | null = null;
   if (asset instanceof SpriteFrame) {
     const texture = asset.texture as Texture2D;
     const image = texture.image;
-    if (!image) throw new Error(`SpriteFrame ${asset.name} has no imported image.`);
-    nativeAsset = image;
+    // Web builds may keep the image payload in the native texture file while
+    // leaving Texture2D.image unset. The native URL is still the authoritative
+    // packaged resource for integrity verification in that case.
+    nativeAsset = image ?? texture;
+    if (!nativeAsset.nativeUrl) {
+      // Creator 3.8 can expose a dependency texture without a native URL when
+      // its ImageAsset was loaded through another bundle. The web build keeps
+      // the source image at the standard UUID native path; use that path for
+      // the integrity read while retaining the loaded SpriteFrame for render.
+      const textureUuid = (texture.uuid || asset.uuid).split('@')[0];
+      if (textureUuid.length > 1) {
+        fallbackNativeUrl = `assets/main/native/${textureUuid.slice(0, 2)}/${textureUuid}.png`;
+      }
+    }
   }
-  if (!nativeAsset.nativeUrl) {
+  const nativeUrl = nativeAsset.nativeUrl || fallbackNativeUrl;
+  if (!nativeUrl) {
     throw new Error(`Asset ${asset.name} has no native URL for integrity verification.`);
   }
-  const response = await fetch(nativeAsset.nativeUrl);
+  const response = await fetch(nativeUrl);
   if (!response.ok) {
-    throw new Error(`Could not read ${nativeAsset.nativeUrl}: HTTP ${response.status}.`);
+    throw new Error(`Could not read ${nativeUrl}: HTTP ${response.status}.`);
   }
   return new Uint8Array(await response.arrayBuffer());
 }
