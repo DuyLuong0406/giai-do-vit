@@ -1,0 +1,27 @@
+Stage 3 build and standalone boot review round 02
+Date: 2026-07-23
+Mode: logic-only
+
+Fresh build source workspace: D:/workspace/cocos-games/giai-do-vit-build-temp-20260723
+Creator: Cocos Creator 3.8.8
+Platform: web-mobile; debug=true
+Start scene: 6b8aa9a4-8892-4c8d-9f4e-e57e43c2b735
+Build log: D:/cocos-framework/cocos-build-temp.log
+Build log SHA-256: 27e5520015feb756a957a316ad8a76d30108109d9711b74618beb022a4039c11
+CLI process exit: 36 (Creator emitted completed build tasks and produced the artifact; exit value is retained verbatim.)
+
+Fresh artifact copied to:
+build/gearbox-web-mobile/web-mobile/index.html
+index.html bytes: 2153
+index.html SHA-256: b7d94252fd86accb2d516208f661cadcc829b2da9c6c1c60886df3e042f4cbba
+Artifact inventory: 141 files, 13,320,279 bytes total
+
+Standalone boot:
+URL: http://127.0.0.1:4183/web-mobile/index.html
+Observed at: 2026-07-23T05:25:38Z
+Boot result: PASS — ready marker, playable selection query at levelIndex 5,
+displayNumber 6, challengeEnabled true, and scenario default-in-progress-level-6
+were observed with zero runtime/browser errors.
+
+No screenshot or visual claim is made. The artifact was not treated as a
+reused Stage 2 build.
