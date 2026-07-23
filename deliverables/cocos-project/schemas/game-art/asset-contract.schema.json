@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aps.vnggames.net/schemas/game-art/asset-contract.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["assetId", "path", "width", "height", "format", "alpha", "styleContractHash", "contentHash"],
+  "properties": {
+    "assetId": { "type": "string", "minLength": 1 },
+    "path": { "type": "string", "minLength": 1 },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "format": { "enum": ["png", "webp", "jpg"] },
+    "alpha": { "type": "boolean" },
+    "pivot": { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 } }, "additionalProperties": false },
+    "spriteFrameUuid": { "type": "string" },
+    "styleContractHash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "contentHash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "sourceAssetId": { "type": "string" }
+  }
+}

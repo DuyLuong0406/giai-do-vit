@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage3-audit-cocos-core-metadata-20260722",
+  "taskId": "stage3-audit-cocos-core-metadata",
+  "layerId": "gearbox",
+  "agentId": "gearbox-agent",
+  "createdAt": "2026-07-22T19:04:41.4633504+07:00",
+  "status": "PASS",
+  "objective": "Audit the nine task-declared Cocos Creator 3.8.8 metadata files generated for the Stage 3 Gearbox core without hand-editing metadata or changing public source.",
+  "acceptance": [
+    {
+      "id": "GBX-S3-META-001",
+      "result": "PASS",
+      "evidence": "Nine of nine exact task-declared metadata files parse as JSON, contain the exact seven-key Creator shape, are imported, use the expected typescript@4.0.24 or directory@1.2.0 importer contract, and have their matching source file or directory."
+    },
+    {
+      "id": "GBX-S3-META-002",
+      "result": "PASS",
+      "evidence": "All nine UUIDs are valid and distinct, collide with none of the 156 tracked metadata UUID properties, and match the authenticated Cocos AssetDB record for the corresponding source asset."
+    },
+    {
+      "id": "GBX-S3-META-003",
+      "result": "PASS",
+      "evidence": "The exact live Cocos instance is giai-do-vit at D:\\workspace\\cocos-games\\giai-do-vit, Creator 3.8.8, Skills For Cocos 1.3.0, instance giaidovit_A4005F85; AssetDB resolves seven cc.Script assets and two cc.Asset directories, with zero current Cocos errors."
+    }
+  ],
+  "authority": {
+    "taskManifestPath": ".agent-work/layers/gearbox/tasks/stage3-audit-cocos-core-metadata.json",
+    "taskManifestSha256": "22df60a6ae2b56a205c9226e2e59ffd3cdd5443504cea3c038bbe5a880ba031f",
+    "plannedMetadataCount": 9,
+    "plannedMetadataOnly": true,
+    "excludedForeignOwnerPath": "assets/app/gearbox.meta",
+    "excludedForeignOwner": "integration"
+  },
+  "hydration": {
+    "validatedBeforeHydration": true,
+    "contextPackOrder": [
+      "project-core",
+      "base-contract",
+      "gearbox",
+      "stage2-gate1-approved-handoff",
+      "stage2-cocos-project-setup",
+      "stage3-gearbox-opening-handoff"
+    ],
+    "readOrderEntryCount": 31,
+    "readEveryEntryCompletelyInExactOrderBeforeAudit": true,
+    "tokenEstimate": 79189,
+    "tokenBudget": 90000
+  },
+  "cocosIdentity": {
+    "healthEndpoint": "http://127.0.0.1:1921/health",
+    "healthStatus": "ok",
+    "service": "CocosSkills",
+    "serviceVersion": "1.3.0",
+    "editorVersion": "3.8.8",
+    "instanceId": "giaidovit_A4005F85",
+    "projectName": "giai-do-vit",
+    "projectPath": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "mode": "full-auto",
+    "serverRunning": true,
+    "authRequired": true,
+    "authenticatedProjectInfoMatched": true,
+    "accessTokenPrintedOrPersisted": false,
+    "mutationEndpointCalled": false
+  },
+  "metadataValidation": {
+    "jsonParse": "PASS 9/9",
+    "exactTopLevelKeys": [
+      "ver",
+      "importer",
+      "imported",
+      "uuid",
+      "files",
+      "subMetas",
+      "userData"
+    ],
+    "typescriptImporter": {
+      "count": 7,
+      "version": "4.0.24",
+      "imported": true,
+      "assetDbType": "cc.Script"
+    },
+    "directoryImporter": {
+      "count": 2,
+      "version": "1.2.0",
+      "imported": true,
+      "assetDbType": "cc.Asset"
+    },
+    "emptyFiles": "PASS 9/9",
+    "emptySubMetas": "PASS 9/9",
+    "emptyUserData": "PASS 9/9",
+    "sourceCounterparts": "PASS 9/9",
+    "validUuidFormat": "PASS 9/9",
+    "newUuidDistinct": "PASS 9/9",
+    "trackedMetaCount": 156,
+    "trackedMetadataJsonParse": "PASS 156/156",
+    "trackedUuidPropertyCount": 156,
+    "trackedUuidCollisions": 0,
+    "assetDbMatches": "PASS 9/9",
+    "cocosErrorCount": 0
+  },
+  "files": [
+    {
+      "path": "assets/app/gearbox/ScrewPuzzleGearbox.ts.meta",
+      "bytes": 171,
+      "sha256": "d55a2e1db10aae12832574d79202252502b376f1858b05d6592f275ef93f4191",
+      "importer": "typescript",
+      "version": "4.0.24",
+      "uuid": "1e9378c5-772d-4add-9efa-cba8c72a435b",
+      "sourcePath": "assets/app/gearbox/ScrewPuzzleGearbox.ts",
+      "sourceBytes": 2381,
+      "sourceSha256": "5d25e0227653adbb4d86a03c59f8486df3c15caf61d428b6ebdf71450664ea3e",
+      "assetDbType": "cc.Script",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    },
+    {
+      "path": "assets/app/gearbox/ScrewPuzzlePostPhase.ts.meta",
+      "bytes": 171,
+      "sha256": "137dc4c5ea836b30d38d7a66c78280c3348cc409a6a648b09ab5b4083fa7ff12",
+      "importer": "typescript",
+      "version": "4.0.24",
+      "uuid": "0f1f8b1c-4a02-463c-bbe3-f66af6440c4f",
+      "sourcePath": "assets/app/gearbox/ScrewPuzzlePostPhase.ts",
+      "sourceBytes": 9748,
+      "sourceSha256": "32534a599f7d26efb3baface9f8f48d468f4dbe71452fb59ed664bd52412def9",
+      "assetDbType": "cc.Script",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    },
+    {
+      "path": "assets/app/gearbox/ScrewPuzzlePreparationPhase.ts.meta",
+      "bytes": 171,
+      "sha256": "c5c0f0ad2257f10c97ec3681e4a6b61004fdb682a6606d10bc7925928ce9d61b",
+      "importer": "typescript",
+      "version": "4.0.24",
+      "uuid": "8d426a6c-9e47-4c92-8dbd-d48aa72f6bd2",
+      "sourcePath": "assets/app/gearbox/ScrewPuzzlePreparationPhase.ts",
+      "sourceBytes": 8014,
+      "sourceSha256": "0e1f420995b80365d97cef374b8685edd0581af64fdb4dfa18f877185bbbc318",
+      "assetDbType": "cc.Script",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    },
+    {
+      "path": "assets/app/gearbox/SelectorModel.ts.meta",
+      "bytes": 171,
+      "sha256": "62455609e2c3e485db06862aa937b94a1d2212b2c7a616613dde439a5c82154d",
+      "importer": "typescript",
+      "version": "4.0.24",
+      "uuid": "5a240cfc-ce06-4bb1-85cd-a571ce063032",
+      "sourcePath": "assets/app/gearbox/SelectorModel.ts",
+      "sourceBytes": 9785,
+      "sourceSha256": "1340167b40d2ead8709ae31793d556085b20b3d4c0e4653c4ccd1681f5dd198f",
+      "assetDbType": "cc.Script",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    },
+    {
+      "path": "assets/app/gearbox/adapters.meta",
+      "bytes": 169,
+      "sha256": "e31cc51493a1071e2bd7a041d1b159dea343116de32032b92a8347bbc8957c7d",
+      "importer": "directory",
+      "version": "1.2.0",
+      "uuid": "9527d3cf-d1cb-426a-895f-811b015b4ec1",
+      "sourcePath": "assets/app/gearbox/adapters",
+      "sourceKind": "directory",
+      "assetDbType": "cc.Asset",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    },
+    {
+      "path": "assets/app/gearbox/adapters/BaseLayerRunAdapter.ts.meta",
+      "bytes": 171,
+      "sha256": "a0b51552397749b79f079e7657d52af067dcad81201d4d8c44790edcc0d4d693",
+      "importer": "typescript",
+      "version": "4.0.24",
+      "uuid": "d8963cf3-2842-48c6-a082-98b0570effeb",
+      "sourcePath": "assets/app/gearbox/adapters/BaseLayerRunAdapter.ts",
+      "sourceBytes": 7780,
+      "sourceSha256": "1b0947e3a58b328bf926159064715b980cdf50be3385ebb9fec2e84a360e9d99",
+      "assetDbType": "cc.Script",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    },
+    {
+      "path": "assets/app/gearbox/lab.meta",
+      "bytes": 169,
+      "sha256": "123e7f81841b8822bf9b6951b3b5e6be0e13cc65fec3eb7c7d283e48fbbd7853",
+      "importer": "directory",
+      "version": "1.2.0",
+      "uuid": "c1a5ccdf-2dcd-415e-acb9-7bf1e81d474e",
+      "sourcePath": "assets/app/gearbox/lab",
+      "sourceKind": "directory",
+      "assetDbType": "cc.Asset",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    },
+    {
+      "path": "assets/app/gearbox/lab/GearboxLab.ts.meta",
+      "bytes": 171,
+      "sha256": "904f698c67c5012115338111eb93a297f929415219cb73db019db4150698d959",
+      "importer": "typescript",
+      "version": "4.0.24",
+      "uuid": "b9390b9f-1e41-430b-9402-decc4dca6982",
+      "sourcePath": "assets/app/gearbox/lab/GearboxLab.ts",
+      "sourceBytes": 11385,
+      "sourceSha256": "b13f3d3b304106296d7fe8fb7b15040c6e7f2e8ca67e87f5eee2fa50108f8d1d",
+      "assetDbType": "cc.Script",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    },
+    {
+      "path": "assets/app/gearbox/output-context.ts.meta",
+      "bytes": 171,
+      "sha256": "6a192a7e52ee3a47b45915031665c80d60bcaba3795713a9ccd0b2a3a74514c5",
+      "importer": "typescript",
+      "version": "4.0.24",
+      "uuid": "d2946410-e334-41a5-b7da-a27188fec148",
+      "sourcePath": "assets/app/gearbox/output-context.ts",
+      "sourceBytes": 4523,
+      "sourceSha256": "a07f1a54ac0b2e1ce0fdad8636ba6279aacb499cad195eb677311001c88cb5eb",
+      "assetDbType": "cc.Script",
+      "assetDbMatch": true,
+      "generatedByCreator": true,
+      "editedByWorker": false
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools/agent-workspace.mjs validate --project D:\\workspace\\cocos-games\\giai-do-vit",
+      "result": "PASS before hydration; layers=8, agents=8, tasks=75, activeTasks=4, errors=0."
+    },
+    {
+      "command": "authenticated Cocos Skills project_info plus nine asset_info calls",
+      "result": "PASS; exact project identity and 9/9 source URL, UUID and type parity; no mutation endpoint called."
+    },
+    {
+      "command": "authenticated Cocos Skills debug_get_errors(limit=500)",
+      "result": "PASS; count=0."
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/gearbox/stage3/*.test.ts",
+      "runtime": "native-transform-types",
+      "result": "PASS; tests=16, passed=16, failed=0, skipped=0."
+    },
+    {
+      "command": "COCOS_TYPESCRIPT_RUNTIME=tsx node tools/run-typescript.mjs --test test/gearbox/stage3/*.test.ts",
+      "runtime": "tsx",
+      "result": "PASS; tests=16, passed=16, failed=0, skipped=0."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project D:\\workspace\\cocos-games\\giai-do-vit --full --json",
+      "result": "PASS before receipt; valid=true, errors=0, warnings=0, layers=8, agents=8, tasks=75, activeTasks=4, requests=27, qualityChecks=1, frameworkRequests=2, contextPacks=76."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project D:\\workspace\\cocos-games\\giai-do-vit --full --json",
+      "result": "PASS after receipt; valid=true, errors=0, warnings=6, layers=8, agents=8, tasks=75, activeTasks=4, requests=27, qualityChecks=1, frameworkRequests=2, contextPacks=76.",
+      "warningDisposition": "All six warnings are active-output repin notices for the concurrently active Project task stage3-record-selector-art-delegation; they are outside Gearbox metadata scope and do not invalidate this task."
+    }
+  ],
+  "boundaries": {
+    "qualityMode": "enabling-only",
+    "metadataHandEditedByWorker": false,
+    "publicSourceEditedByWorker": false,
+    "playerVisibleOutputChanged": false,
+    "screenshotOrVisualQcPerformed": false,
+    "gate3Claimed": false,
+    "stage4Opened": false,
+    "frameworkMutationPerformed": false,
+    "reviewGuideRequired": false,
+    "reviewGuideReason": "This task audits Creator-generated metadata only and changes no behavior, contract, ownership, persistence, integration or player-visible output."
+  },
+  "lifecycle": {
+    "taskStatusAtReceiptWrite": "active",
+    "agentRuntimeStatusAtReceiptWrite": "running",
+    "receiptWrittenByStableGearboxAgent": true,
+    "taskCompletionRequestedAfterFinalValidation": true,
+    "gitStageOrCommitPerformed": false
+  },
+  "handoff": {
+    "status": "READY_FOR_TASK_COMPLETION",
+    "nextOwner": "orchestrator",
+    "nextAction": "Stage the nine verified Creator metadata files and this receipt in the next coherent Stage 3 commit; keep assets/app/gearbox.meta in its separate Integration-owned task.",
+    "doNotInfer": "This metadata audit is not visual QC, Gate 3 approval, Stage 4 authority, production persistence approval or a release."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "project-fix-reference-local-verification-20260717",
+  "sourceLayerId": "project",
+  "targetLayerId": "reference",
+  "originatingTaskId": "stage0-runtime-framework-learning",
+  "title": "Use game-local Stage 0 verification commands",
+  "requestedBehavior": "Replace external-checkout verification commands with snapshot-local commands run from the game root, preserve expected results, and rerun the three validators.",
+  "requestedPaths": [
+    "docs/reference/REVIEW-GUIDE.md"
+  ],
+  "acceptanceCriteria": [
+    "No external framework checkout dependency",
+    "All commands run from the game root with snapshot-local tools",
+    "Reference package, layered-docs and full workspace validators pass"
+  ],
+  "evidencePaths": [
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-BOUNDARY.md",
+    "AGENTS.md"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage0-reference-local-verification-corrective",
+  "receiptPath": ".agent-work/layers/reference/receipts/project-fix-reference-local-verification-20260717.json"
+}

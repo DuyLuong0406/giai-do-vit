@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-activate-approved-replacement-gate0",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Record replacement Gate 0 approval and activate Stage 1 contract revalidation",
+  "acceptanceIds": [
+    "PRJ-G0-APPROVAL-001",
+    "PRJ-S1-ACTIVATION-001",
+    "PRJ-S1-HISTORY-001",
+    "PRJ-S1-META-DECISION-001",
+    "PRJ-FL-G0-APPROVAL-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/GATE-0-APPROVAL-20260720.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "stage1-gate0-approval-evidence"
+  ],
+  "tokenBudget": 40000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-reopen-project-baseline"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    ".agent-work/layers/project/receipts/stage1-activate-approved-replacement-gate0-20260720.json",
+    "docs/project/GATE-0-APPROVAL-20260720.md",
+    "docs/project/REVIEW-GUIDE.md"
+  ],
+  "invalidation": {
+    "failureId": "STAGE0-GATE0-APPROVAL-SUPERSEDED-20260720",
+    "summary": "The approved full baseline commit contained the withdrawn supplement, so the approval is historical and Gate 0 must reopen.",
+    "evidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+    "invalidatedAt": "2026-07-20T10:14:39.089Z"
+  }
+}

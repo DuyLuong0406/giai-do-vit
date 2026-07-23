@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-reconcile-current-cocos-checkpoint",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Reconcile the current Stage 2 Cocos checkpoint and review path",
+  "acceptanceIds": [
+    "PRJ-S2-STATUS-001",
+    "PRJ-S2-META-ROUTING-001",
+    "PRJ-S2-NEXT-SLICE-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/REVIEW-GUIDE.md"
+  ],
+  "contextPackIds": [
+    "framework-learning",
+    "stage2-gate1-approved-handoff",
+    "stage2-base-resource-adapter-output",
+    "stage2-cocos-project-setup"
+  ],
+  "tokenBudget": 195000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-record-base-resource-adapter-learning"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    ".agent-work/layers/project/receipts/stage2-reconcile-current-cocos-checkpoint-20260722.json"
+  ]
+}

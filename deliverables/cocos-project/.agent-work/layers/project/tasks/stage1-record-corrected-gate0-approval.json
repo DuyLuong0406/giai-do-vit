@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-corrected-gate0-approval",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record corrected Gate 0 approval and activate Stage 1",
+  "acceptanceIds": [
+    "PRJ-G0-CORRECTED-APPROVAL-001",
+    "PRJ-S1-CORRECTED-ACTIVATION-001",
+    "PRJ-FL-G0-CORRECTED-APPROVAL-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "stage1-gate0-approval-evidence"
+  ],
+  "tokenBudget": 50000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-record-withdrawal-and-reopen-gate0",
+      "stage0-rebase-reference-after-supplement-withdrawal",
+      "stage0-rebase-qc-targets-to-current-evidence",
+      "stage0-rebase-source-aligned-base-design",
+      "stage0-reopen-project-after-reference-withdrawal"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md",
+    ".agent-work/layers/project/receipts/stage1-record-corrected-gate0-approval-20260720.json",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/project/STAGE-1-PLAN.md"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-record-logic-only-qc-and-snapshots",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record developer-requested logic-only QC and isolated milestone snapshots",
+  "acceptanceIds": [
+    "PRJ-QC-LOGIC-ONLY-INTENT-001",
+    "PRJ-QC-TOOLING-BOUNDARY-001",
+    "PRJ-SNAPSHOT-MILESTONE-001",
+    "PRJ-FL-QC-POLICY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/QC-LOGIC-ONLY-DECISION-20260722.md",
+    "docs/project/SNAPSHOT-POLICY.md",
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "stage2-gate1-approved-handoff"
+  ],
+  "tokenBudget": 90000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-reconcile-current-cocos-checkpoint"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/QC-LOGIC-ONLY-DECISION-20260722.md",
+    "docs/project/SNAPSHOT-POLICY.md",
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage2-record-logic-only-qc-and-snapshots-20260722.json"
+  ]
+}

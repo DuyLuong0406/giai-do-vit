@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-neutral-contracts-20260717",
+  "sourceLayerId": "project",
+  "targetLayerId": "neutral-contracts",
+  "originatingTaskId": "stage1-project-constraints-plan",
+  "title": "Define neutral Stage 1 run and progression contracts",
+  "requestedBehavior": "Create the neutral typed contract surface without concrete feature imports: readonly RunInput with only levelIndex and uint32 randomSeed; factual passed or failed RunOutput; typed BaseRunError including cancelled; run envelope and runId; mulberry32-v1 identity plus injected RunSeedSource; typed progression query and idempotent recordPassedLevel command; and optional first-clear handoff carrying opaque value 2. Export typed capability tokens and keep events post-commit only.",
+  "requestedPaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-progression.ts",
+    "assets/app/contracts/first-clear-handoff.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "acceptanceCriteria": [
+    "NC-RUN-001 and NC-RUN-002 enforce exact readonly input fields and uint32 validation",
+    "NC-RUN-003 freezes mulberry32-v1 identity and injected production seed source",
+    "NC-RUN-004 and NC-RUN-005 distinguish factual terminal output from typed Base errors",
+    "NC-RUN-006 defines runId and completed envelope without retention facts",
+    "NC-PROG-001 and NC-PROG-002 define typed query command receipt and capability token",
+    "NC-PROG-003 defines save-visible command result and duplicate conflict semantics",
+    "NC-PROG-004 defines optional value-2 handoff as non-currency and noncritical"
+  ],
+  "evidencePaths": [
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-freeze-neutral-contracts",
+  "receiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-neutral-contracts-20260717.json"
+}

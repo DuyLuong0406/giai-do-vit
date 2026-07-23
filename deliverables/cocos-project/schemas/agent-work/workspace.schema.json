@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cocos-foundation.local/schemas/agent-work/workspace-v1.json",
+  "title": "Layer Agent Workspace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "orchestratorAgentId",
+    "generatedContextRoot",
+    "frameworkChangeControl",
+    "qualityControl",
+    "layers"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "orchestratorAgentId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "generatedContextRoot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frameworkChangeControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "policyPath",
+        "requestRoot",
+        "writePolicy",
+        "branchPrefix",
+        "targetBranch",
+        "reviewMethod"
+      ],
+      "properties": {
+        "mode": { "const": "snapshot-only" },
+        "policyPath": { "type": "string", "minLength": 1 },
+        "requestRoot": { "const": ".agent-work/framework-requests" },
+        "writePolicy": { "const": "explicit-developer-approval-only" },
+        "branchPrefix": { "const": "codex/" },
+        "targetBranch": { "const": "main" },
+        "reviewMethod": { "const": "merge-request" }
+      }
+    },
+    "qualityControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layerId",
+        "policyPath",
+        "defaultCreativeFreedomPercent",
+        "previewRuntime",
+        "evidenceBrowser"
+      ],
+      "properties": {
+        "layerId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "policyPath": { "type": "string", "minLength": 1 },
+        "defaultCreativeFreedomPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "previewRuntime": { "const": "cocos-browser-preview" },
+        "evidenceBrowser": { "const": "google-chrome" },
+        "defaultEvidenceMode": {
+          "type": "string",
+          "enum": ["chrome-visual", "logic-only"]
+        },
+        "logicOnlyApproval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approvedBy",
+            "approvedAt",
+            "approvalEvidencePath",
+            "approvalEvidenceSha256",
+            "manualVisualReviewOwner"
+          ],
+          "properties": {
+            "approvedBy": { "type": "string", "minLength": 1 },
+            "approvedAt": { "type": "string", "minLength": 1 },
+            "approvalEvidencePath": { "type": "string", "minLength": 1 },
+            "approvalEvidenceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "manualVisualReviewOwner": { "type": "string", "minLength": 1 },
+            "snapshotPolicyPath": { "type": "string", "minLength": 1 }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "defaultEvidenceMode": { "const": "logic-only" } },
+            "required": ["defaultEvidenceMode"]
+          },
+          "then": { "required": ["logicOnlyApproval"] }
+        }
+      ]
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/layer" }
+    }
+  },
+  "definitions": {
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "writerAgentId",
+        "agentDirectory",
+        "writeScopes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "project",
+            "reference",
+            "base-layer",
+            "gearbox",
+            "retention-index",
+            "retention-feature",
+            "neutral-contracts",
+            "integration",
+            "platform",
+            "quality-control"
+          ]
+        },
+        "writerAgentId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "agentDirectory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "writeScopes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

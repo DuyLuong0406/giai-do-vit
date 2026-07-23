@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "setId": "gearbox-selector-approved-inventory-set",
+  "decisionId": "stage3-selector-art-delegated-auto-approval-20260722",
+  "approvedBy": "developer-decision:stage3-selector-art-delegated-auto-approval-20260722",
+  "approvedAt": "2026-07-23T02:05:09.385Z",
+  "approvalConditions": {
+    "minimumCoverageRatio": 1,
+    "unresolvedElementCount": 0,
+    "minimumElementConfidence": 0.8,
+    "importantMissingAssets": "NONE"
+  },
+  "sourceBindings": [
+    {
+      "path": "source-asset-manifest.json",
+      "bytes": 7847,
+      "sha256": "7d8d6a8a207f48b89bc5f76ab76a8980473233798f257d1a0942dea6ac65a030"
+    },
+    {
+      "path": "source-prefab-evidence.json",
+      "bytes": 4267,
+      "sha256": "fb37daa8a060316284cfec8e84da5e71a10ab756bb9794ba332d7fd54e121112"
+    }
+  ],
+  "states": [
+    {
+      "id": "completed",
+      "inventoryPath": "completed/ui-element-inventory.json",
+      "inventoryFileBytes": 19205,
+      "inventoryFileSha256": "d8e82bd36ba16bcb0362ccec3bdaa66af7e00cac539ce9c59c7a3cb022a6e306",
+      "semanticContentHash": "sha256:e5d3f535d7483f267ddf4558e6bd8231bb344483c3927f3ada56e8f418d368c5",
+      "reportPath": "completed/review/UI-ELEMENT-REPORT.md",
+      "reportFileSha256": "80467a688e72f3a6ff8bb6789353fbf734ee3ba8f8101f1a14054b1c521cf0ec",
+      "coverageRatio": 1,
+      "elementCount": 16,
+      "unresolvedElementCount": 0,
+      "minimumConfidence": 0.98
+    },
+    {
+      "id": "playable",
+      "inventoryPath": "playable/ui-element-inventory.json",
+      "inventoryFileBytes": 19242,
+      "inventoryFileSha256": "7978b229ca1e5975affb408f43ae511f7f8d8227e7043682baaf7e9f71d0abd7",
+      "semanticContentHash": "sha256:4df109fcb240b708a352b9f99eb32f70118f16fd732b5f40563dca3e589f006e",
+      "reportPath": "playable/review/UI-ELEMENT-REPORT.md",
+      "reportFileSha256": "c2026048eedcc39a81032167305c79cdc8c8cfecd2cb41604ee28a33fc83dce9",
+      "coverageRatio": 1,
+      "elementCount": 16,
+      "unresolvedElementCount": 0,
+      "minimumConfidence": 0.98
+    },
+    {
+      "id": "locked",
+      "inventoryPath": "locked/ui-element-inventory.json",
+      "inventoryFileBytes": 20395,
+      "inventoryFileSha256": "ede9c5abd609099b081ba721271fe91b0353f5bc80411786824f2270d0289dd6",
+      "semanticContentHash": "sha256:8dd550d8bf361d1bc8a22425ca1ff1d294a53d8072d433d894757814ca5200f3",
+      "reportPath": "locked/review/UI-ELEMENT-REPORT.md",
+      "reportFileSha256": "447f590501a1e550637a720887183a1ac8133d5a2be72025c40105a3a4ed772e",
+      "coverageRatio": 1,
+      "elementCount": 17,
+      "unresolvedElementCount": 0,
+      "minimumConfidence": 0.98
+    }
+  ],
+  "semanticSetHash": {
+    "algorithm": "SHA-256 over UTF-8 bytes of canonicalBindingPayload exactly as stored",
+    "canonicalBindingPayload": "schemaVersion=1\nsetId=gearbox-selector-approved-inventory-set\ndecisionId=stage3-selector-art-delegated-auto-approval-20260722\nsourceAssetManifestSha256=7d8d6a8a207f48b89bc5f76ab76a8980473233798f257d1a0942dea6ac65a030\nsourcePrefabEvidenceSha256=fb37daa8a060316284cfec8e84da5e71a10ab756bb9794ba332d7fd54e121112\ncompleted=sha256:e5d3f535d7483f267ddf4558e6bd8231bb344483c3927f3ada56e8f418d368c5\nplayable=sha256:4df109fcb240b708a352b9f99eb32f70118f16fd732b5f40563dca3e589f006e\nlocked=sha256:8dd550d8bf361d1bc8a22425ca1ff1d294a53d8072d433d894757814ca5200f3",
+    "sha256": "sha256:4b670513fb8d80f783e0ba21d79655766e951fd1806220b574ec385cd66f1dae"
+  },
+  "scope": "Enabling-only approved inventory. No layout specification, asset import, Cocos mutation, player-visible QC or Gate claim is included."
+}

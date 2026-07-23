@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage3-record-selector-art-delegation-20260722",
+  "taskId": "stage3-record-selector-art-delegation",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T19:10:44.9305041+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_GEARBOX_INVENTORY",
+  "objective": "Record the developer's narrow conditional automatic selector-art approval, bind the reuse-only boundary and current ownership, preserve logic-only QC and Stage 4 closure, and require the subsequent Gearbox inventory task to persist its real canonical hash before UI work.",
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-S3-ART-AUTH-001",
+      "result": "PASS",
+      "evidence": "docs/project/STAGE-3-ART-DECISION-20260722.md preserves the exact developer sentence and makes its automatic approval conditional on the later frozen inventory checks."
+    },
+    {
+      "id": "PRJ-S3-REUSE-STYLE-001",
+      "result": "PASS",
+      "evidence": "The supplied-input audit reports important missing assets NONE and authorizes only byte-exact supplied PNGs plus runtime text/primitives, with generation, reskinning, substitution and style probes excluded."
+    },
+    {
+      "id": "PRJ-S3-ART-HASH-001",
+      "result": "PASS",
+      "evidence": "This is a binding requirement, not an invented approval: the later Gearbox inventory must reach 100% semantic coverage, zero questions/clarifications, minimum confidence 0.8, important missing NONE and record its actual canonical hash with the named decision ID."
+    },
+    {
+      "id": "PRJ-S3-UI-OWNERSHIP-001",
+      "result": "PASS",
+      "evidence": "Current workspace scopes route the selector art/Lab/evidence paths to Gearbox and the sibling assets/app/gearbox.meta path to Integration without granting layout/runtime/QC authority."
+    }
+  ],
+  "developerDecision": {
+    "verbatimSentence": "nếu có missing và đối tượng đó quan trọng, hãy báo cho mình biết, còn ngược lại thì tự động qua bước tiếp theo xem như art đã được approve.",
+    "decisionDate": "2026-07-22",
+    "decisionRecord": "docs/project/STAGE-3-ART-DECISION-20260722.md",
+    "futureInventoryDecisionId": "stage3-selector-art-delegated-auto-approval-20260722"
+  },
+  "suppliedInputAudit": {
+    "importantMissingAssets": "NONE",
+    "normalModeUniquePngRoles": 10,
+    "alreadyImportedPngs": 1,
+    "suppliedNotYetImportedPngs": 9,
+    "runtimeTextAndPrimitivesAllowed": true,
+    "generationAuthorized": false,
+    "reskinAuthorized": false,
+    "styleProbeAuthorized": false
+  },
+  "conditionalApproval": {
+    "actualInventoryHash": null,
+    "approvalStampedByThisTask": false,
+    "requiredSemanticCoveragePercent": 100,
+    "maximumUnresolvedQuestions": 0,
+    "maximumNeedsClarification": 0,
+    "minimumElementConfidence": 0.8,
+    "requiredImportantMissingAssets": "NONE",
+    "hashOwner": "subsequent stable Gearbox inventory task",
+    "contentChangeRequiresNewHash": true
+  },
+  "ownershipObserved": {
+    "gearboxScopes": [
+      "assets/app/gearbox",
+      "docs/gearbox",
+      "test/gearbox",
+      ".game-art/ui/gearbox-selector",
+      "extensions/gearbox-lab",
+      "docs/evidence/gearbox/selector-ui"
+    ],
+    "integrationScope": "assets/app/gearbox.meta",
+    "workspaceEditedByThisTask": false
+  },
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage3-record-selector-art-delegation --json",
+    "contextPackCount": 6,
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "quality-control",
+      "base-contract",
+      "gearbox",
+      "stage3-gearbox-opening-handoff"
+    ],
+    "readOrderEntries": 25,
+    "tokenEstimate": 93827,
+    "tokenBudget": 180000,
+    "readEveryEntryCompletelyInExactHydratedOrder": true
+  },
+  "outputs": [
+    {
+      "path": "docs/project/STAGE-3-ART-DECISION-20260722.md",
+      "bytes": 4964,
+      "sha256": "8e9194a581102750c0306cefc3663d0660f3a6ab792c6b334b21be3f924d6702"
+    },
+    {
+      "path": "docs/project/STAGE-3-OPENING-20260722.md",
+      "bytes": 4292,
+      "sha256": "aed151e5adc648b4cd31c459b1746bc65af86fc44267fca5628758ba666ee0e1"
+    },
+    {
+      "path": "docs/project/STAGE-3-PLAN.md",
+      "bytes": 7719,
+      "sha256": "3ebb13d5c71011b308ebdbbbb186f0d67121f26f03104931b4270ad23f246fdc"
+    },
+    {
+      "path": "docs/project/SCOPE.md",
+      "bytes": 17967,
+      "sha256": "00b2740b0803d9283599fea9a19d47c4699db80e9b124c44ab370ee34580e6d4"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 45289,
+      "sha256": "ac3487d687ee125840c598d737c19f72b7b4bd6a1bf048ab94fd7c71d9bfbe70"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 4853,
+      "sha256": "cc619f33dc65a633f0d2a5698ee29b32e2726e1a2224f90b46045d6c0738c311"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 122749,
+      "sha256": "30cb4ea2ee4ea7cf3f47ae233cb241468a96f820b3952e2563e3228ef56070a3"
+    }
+  ],
+  "verification": {
+    "frameworkLearning": "PASS; checkpoint stage3-selector-art-delegation-20260722; checkpoints=30, entries=16, actions=0, pendingEntries=16",
+    "layeredDocs": "PASS; one retention feature folder",
+    "workspaceBeforeCompletion": "PASS; valid=true, errors=0; twelve active-output repin warnings expected until official completion refresh",
+    "acceptanceIdCardinality": "PASS; each of four task acceptance IDs occurs exactly once in docs/project/ACCEPTANCE.md",
+    "developerAuthorityCardinality": "PASS; exact sentence occurs once in docs/project/STAGE-3-ART-DECISION-20260722.md",
+    "scopedDiffCheck": "PASS; no whitespace errors",
+    "sourceCommitAtReceipt": "ceb054bffbe43686de68e5c54c5742fbc5ab151b",
+    "sourceTreeAtReceipt": "7e22059915d626ef8121f6d1d07e67406e93b62a"
+  },
+  "boundaries": {
+    "reuseOnlyArtLaneRecorded": true,
+    "futureInventoryHashKnown": false,
+    "layoutApproved": false,
+    "cocosUiRuntimeApproved": false,
+    "visualQcPassClaimed": false,
+    "machineQualityStateChanged": false,
+    "gate3Approved": false,
+    "stage4Open": false,
+    "frameworkMutationAuthorized": false
+  },
+  "taskLifecycle": {
+    "statusAtReceiptWrite": "active",
+    "completionViaOfficialCliRequired": true,
+    "officialCompletionRefreshesAffectedPacks": true,
+    "committedByWorker": false,
+    "snapshotCreatedByWorker": false,
+    "gitLifecycleOwner": "orchestrator"
+  },
+  "handoff": {
+    "status": "READY_FOR_GEARBOX_INVENTORY",
+    "nextOwner": "stable gearbox-agent",
+    "nextAction": "Create and validate the exhaustive semantic selector inventory; if every recorded condition passes, persist the actual canonical hash and stamp decision ID stage3-selector-art-delegated-auto-approval-20260722 before any layout or Cocos UI mutation.",
+    "nextUnopenedGate": "Gate 3",
+    "nextUnopenedStage": "Stage 4"
+  }
+}

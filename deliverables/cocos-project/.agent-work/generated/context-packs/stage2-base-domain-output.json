@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-base-domain-output",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Frozen, independently reviewed Stage 2 Base runtime/domain/solver/replay slice and its executable regressions, used to write the domain Review Guide before the visual phase.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 80000,
+  "dependsOn": [
+    "stage2-gate1-approved-handoff"
+  ],
+  "entries": [
+    {
+      "path": "assets/app/gameplay/GameBaseLayer.ts",
+      "purpose": "Production Base run orchestration, cleanup ordering and driver boundary.",
+      "required": true,
+      "sha256": "4cf6920d7d85a9570cf23efb01a6ea709ac07388fcdd87e3dc6cb116f8b7e695",
+      "tokenEstimate": 1627
+    },
+    {
+      "path": "assets/app/gameplay/config/runtime-config.ts",
+      "purpose": "Fail-closed runtime activation, verification-only fixture and packaged-board repository.",
+      "required": true,
+      "sha256": "7ce49be2139c44798c63ffa50f28f2b4736b3585c0ee82a31ef98eeba08c94d0",
+      "tokenEstimate": 9684
+    },
+    {
+      "path": "assets/app/gameplay/crypto/sha256.ts",
+      "purpose": "Portable deterministic SHA-256 and standards-compliant UTF-8 fallback.",
+      "required": true,
+      "sha256": "334526830c0d0f3ef85181653c1071849855628d88f31d107b89813d1483bb97",
+      "tokenEstimate": 1222
+    },
+    {
+      "path": "assets/app/gameplay/domain/geometry.ts",
+      "purpose": "World-transform polygon contact and inclusive boundary geometry.",
+      "required": true,
+      "sha256": "d065eb766ec6a806f7bf2b5b0721d4bd859e3ded22496af4988da6441f4b9761",
+      "tokenEstimate": 1691
+    },
+    {
+      "path": "assets/app/gameplay/domain/ScrewPuzzleDomain.ts",
+      "purpose": "Transactional screw puzzle state, lifecycle settlement, live coverage and terminal guards.",
+      "required": true,
+      "sha256": "e95048d5fbb0c2fea9348182aa95bee63878ebe86ede288b4a1961b9e72631d3",
+      "tokenEstimate": 10556
+    },
+    {
+      "path": "assets/app/gameplay/domain/ScrewPuzzleSolver.ts",
+      "purpose": "Legal deterministic solver using the same public lifecycle APIs.",
+      "required": true,
+      "sha256": "05ba9720daaa01e0b7acd0e5f43aff693d28c256bfee7c156843171f00fb6fb7",
+      "tokenEstimate": 3417
+    },
+    {
+      "path": "assets/app/gameplay/domain/ScrewPuzzleReplay.ts",
+      "purpose": "Identity/checksum-bound replay validation and tamper rejection.",
+      "required": true,
+      "sha256": "2ef529339fa45c6a8c9393de8b9a2f8fd257544481ecce8118c9e48a220e8d30",
+      "tokenEstimate": 1215
+    },
+    {
+      "path": "test/base-layer/stage2/runtime-config.test.ts",
+      "purpose": "Runtime activation, byte integrity, 10x3 preparation and UTF-8 hash tests.",
+      "required": true,
+      "sha256": "11bb7ad81c2ea9b91b9504b2c615bb356e38331174040318c3fb7b2ab6e362a5",
+      "tokenEstimate": 3813
+    },
+    {
+      "path": "test/base-layer/stage2/coverage-geometry.test.ts",
+      "purpose": "Inclusive world polygon geometry regressions.",
+      "required": true,
+      "sha256": "4e2d4374e4d6bc1d7d7c9ece8274e27a3f3f575d5ffe3ff9a84a92daba9e89fd",
+      "tokenEstimate": 472
+    },
+    {
+      "path": "test/base-layer/stage2/domain-transactions.test.ts",
+      "purpose": "Transactions, live contacts, plate lifecycle, settlement and terminal guard regressions.",
+      "required": true,
+      "sha256": "7c855a6d5e4136328b3d8a3bcadb76f55f9437025c59c28b377029b942bfc667",
+      "tokenEstimate": 5526
+    },
+    {
+      "path": "test/base-layer/stage2/solver-replay.test.ts",
+      "purpose": "Full 10-level x 3-seed legal solver/replay matrix and tamper checks.",
+      "required": true,
+      "sha256": "8a658606398ed18705ff2ceb55aefa5f1cdeec4c581293fd371608a9a023b450",
+      "tokenEstimate": 1508
+    },
+    {
+      "path": "test/base-layer/stage2/game-base-layer.test.ts",
+      "purpose": "Production pre-driver activation, cleanup, overlap and typed failure boundary tests.",
+      "required": true,
+      "sha256": "e399b200526cb7bc7847384d83fcc213850bfd775b704bed7a64ab9bd4fea02b",
+      "tokenEstimate": 1959
+    },
+    {
+      "path": "docs/base-layer/STAGE2-DOMAIN-REVIEW-GUIDE.md",
+      "purpose": "Completion Review Guide for the independently verified headless domain checkpoint and next-phase exclusions.",
+      "required": true,
+      "sha256": "1f9de318adbdb081a1b9f9d8d1c2969f9dd4d378d0f481769f5c093729d17344",
+      "tokenEstimate": 1321
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.933Z"
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-record-gate2-approval",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Record developer Gate 2 approval and close Stage 2",
+  "acceptanceIds": [
+    "PRJ-G2-APPROVAL-001",
+    "PRJ-G2-EVIDENCE-001",
+    "PRJ-G2-LOGIC-QC-BOUNDARY-001",
+    "PRJ-G2-STAGE-CLOSE-001",
+    "PRJ-FL-G2-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/GATE-2-APPROVAL-20260722.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "base-layer",
+    "quality-control"
+  ],
+  "tokenBudget": 160000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-implement-base-layer-ten-levels"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/GATE-2-APPROVAL-20260722.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/project/REVIEW-GUIDE.md",
+    ".agent-work/layers/project/receipts/stage2-record-gate2-approval-20260722.json"
+  ],
+  "invalidation": {
+    "failureId": "gate2-ignored-cache-evidence-20260722",
+    "summary": "Gate 2 learning evidence referenced an ignored cache artifact absent from clean Git projections.",
+    "evidencePath": ".agent-work/layers/project/failures/gate2-ignored-cache-evidence-20260722.md",
+    "invalidatedAt": "2026-07-22T09:03:57.644Z"
+  }
+}

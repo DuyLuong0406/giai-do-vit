@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-005",
+  "objective": "Observe rejection feedback when a higher plate covers a screw.",
+  "status": "closed-constrained-unobservable",
+  "actions": [
+    "Tap a screw whose hole is covered by a higher plate.",
+    "Sample the shake window and verify that the screw remains in place."
+  ],
+  "artifacts": [
+    "01-covered-before.jpg",
+    "02-shake-311ms.jpg",
+    "03-shake-404ms.jpg",
+    "04-shake-531ms.jpg",
+    "05-reset-670ms.jpg",
+    "06-reset-811ms.jpg",
+    "07-reset-983ms.jpg",
+    "08-reset-1248ms.jpg",
+    "09-covered-screw-remains.jpg"
+  ],
+  "reportedRelativeSampleMs": [311, 404, 531, 670, 811, 983, 1248],
+  "observations": [
+    { "claim": "The covered screw produced horizontal rejection movement and did not leave its hole.", "status": "observed" },
+    { "claim": "The board had visually reset by the later samples.", "status": "observed", "note": "Several reset samples are byte-identical, as expected for a stable state." },
+    { "claim": "Exact shake amplitude/cycle timing and ban-audio playback were measured.", "status": "constrained-unobservable" }
+  ],
+  "limitations": [
+    "The samples bound visible behavior but do not establish a frame-perfect tolerance.",
+    "Audio was not audibly captured."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage0-reopen-project-after-reference-withdrawal",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage0-reopen-project-after-reference-withdrawal.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1044,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.828Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Failure STAGE0-PROJECT-BASELINE-SUPPLEMENT-WITHDRAWN-20260720: The project Gate 0 baseline includes withdrawn screenshot authority and target-derived Base choices.",
+      "required": true,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
+    }
+  ]
+}

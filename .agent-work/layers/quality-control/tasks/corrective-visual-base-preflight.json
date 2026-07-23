@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-visual-base-preflight",
+  "layerId": "quality-control",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Prepare logic-only QC preflight for corrective Base Layer portrait visual task",
+  "acceptanceIds": [
+    "QC-CORRECTIVE-BASE-PREFLIGHT-001",
+    "QC-CORRECTIVE-BASE-LOGIC-BOUNDARY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/corrective-visual-base-layer-portrait"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "quality-control",
+    "base-layer",
+    "stage2-base-production-resource-target",
+    "corrective-corrective-visual-base-layer-portrait"
+  ],
+  "tokenBudget": 180000,
+  "dependencies": {
+    "taskIds": [
+      "corrective-visual-base-layer-portrait"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/corrective-visual-base-layer-portrait/TARGET-OUTPUT.md",
+    "docs/quality/corrective-visual-base-layer-portrait/RESOURCE-REPORT.md",
+    "docs/quality/corrective-visual-base-layer-portrait/VERIFICATION-PLAN.md",
+    "docs/quality/corrective-visual-base-layer-portrait/EXECUTION-PREFLIGHT.md",
+    ".agent-work/quality/qc-corrective-visual-base-layer-portrait.json"
+  ]
+}

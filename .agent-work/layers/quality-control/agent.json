@@ -4,8 +4,8 @@
   "agentId": "quality-control-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage3-preflight-selector-ui-and-cocos-gearbox-lab",
+  "lastHydratedTaskId": "corrective-visual-base-preflight",
   "role": "Independent quality gate owner; applies the approved Chrome visual or logic-only evidence contract and returns FIX_REQUIRED or PASS without editing producer-owned output or making claims outside the selected mode.",
   "defaultCreativeFreedomPercent": 20,
-  "lastHydratedAt": "2026-07-23T02:43:04.716Z"
+  "lastHydratedAt": "2026-07-23T08:26:53.526Z"
 }

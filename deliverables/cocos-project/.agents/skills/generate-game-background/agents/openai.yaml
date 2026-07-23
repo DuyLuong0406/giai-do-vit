@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Game Background"
+  short_description: "Generate camera-aware game backgrounds"
+  brand_color: "#6D5DFB"
+  default_prompt: "Use $generate-game-background to create and validate a camera-aware background."

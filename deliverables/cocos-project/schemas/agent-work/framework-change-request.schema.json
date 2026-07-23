@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cocos-foundation.local/schemas/agent-work/framework-change-request-v1.json",
+  "title": "Game-originated Cocos Framework Change Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "projectId",
+    "status",
+    "title",
+    "problem",
+    "requestedOutcome",
+    "acceptanceIds",
+    "evidencePaths",
+    "createdAt"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,95}$" },
+    "projectId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+    "status": {
+      "type": "string",
+      "enum": ["proposed", "approved", "in-progress", "mr-open", "merged", "rejected"]
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "problem": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "requestedOutcome": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "acceptanceIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "evidencePaths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "createdAt": { "type": "string", "minLength": 1 },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approvedBy",
+        "approvedAt",
+        "approvalEvidence",
+        "allowedPaths",
+        "targetBranch"
+      ],
+      "properties": {
+        "approvedBy": { "type": "string", "minLength": 1 },
+        "approvedAt": { "type": "string", "minLength": 1 },
+        "approvalEvidence": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "allowedPaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "targetBranch": { "const": "main" }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["branch", "remote", "targetBranch"],
+      "properties": {
+        "branch": { "type": "string", "pattern": "^codex/[a-z0-9][a-z0-9._/-]*$" },
+        "remote": { "type": "string", "minLength": 1 },
+        "targetBranch": { "const": "main" },
+        "commitSha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+        "pushedAt": { "type": "string", "minLength": 1 },
+        "mergeRequestUrl": { "type": "string", "pattern": "^https?://" },
+        "mergeRequestOpenedAt": { "type": "string", "minLength": 1 },
+        "mergedAt": { "type": "string", "minLength": 1 },
+        "mergeCommitSha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" }
+      }
+    },
+    "rejection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rejectedBy", "rejectedAt", "reason"],
+      "properties": {
+        "rejectedBy": { "type": "string", "minLength": 1 },
+        "rejectedAt": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 2000 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": { "enum": ["approved", "in-progress", "mr-open", "merged"] }
+        },
+        "required": ["status"]
+      },
+      "then": { "required": ["approval"] }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": { "enum": ["in-progress", "mr-open", "merged"] }
+        },
+        "required": ["status"]
+      },
+      "then": { "required": ["delivery"] }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["mr-open", "merged"] } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "delivery": {
+            "required": ["commitSha", "pushedAt", "mergeRequestUrl", "mergeRequestOpenedAt"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "merged" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "delivery": { "required": ["mergedAt", "mergeCommitSha"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "rejected" } }, "required": ["status"] },
+      "then": { "required": ["rejection"] }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-record-selector-art-delegation",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record delegated selector art approval and reuse-only Stage 3 boundary",
+  "acceptanceIds": [
+    "PRJ-S3-ART-AUTH-001",
+    "PRJ-S3-REUSE-STYLE-001",
+    "PRJ-S3-ART-HASH-001",
+    "PRJ-S3-UI-OWNERSHIP-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/STAGE-3-ART-DECISION-20260722.md",
+    "docs/project/STAGE-3-OPENING-20260722.md",
+    "docs/project/STAGE-3-PLAN.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "quality-control",
+    "gearbox",
+    "stage3-gearbox-opening-handoff"
+  ],
+  "tokenBudget": 180000,
+  "dependencies": {
+    "taskIds": [
+      "stage3-reconcile-opening-authority-and-save-trace",
+      "stage3-implement-two-phase-gearbox-core"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/STAGE-3-ART-DECISION-20260722.md",
+    ".agent-work/layers/project/receipts/stage3-record-selector-art-delegation-20260722.json"
+  ]
+}

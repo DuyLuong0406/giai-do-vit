@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-selector-gearbox-handoff",
+  "ownerLayerId": "gearbox",
+  "purpose": "Current selector evidence, Project ownership decision, Neutral capability and audited session progression receipt for the Gearbox corrective contract.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 22000,
+  "dependsOn": [
+    "gearbox",
+    "neutral-contracts",
+    "retention-level-progression",
+    "stage1-selector-reference-handoff",
+    "stage1-selector-project-to-neutral"
+  ],
+  "generatedAt": "2026-07-23T09:16:40.917Z",
+  "entries": [
+    {
+      "path": "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+      "purpose": "Current Gearbox versus progression ownership and ordered correction authority.",
+      "required": true,
+      "sha256": "91dec6e7e4c40993125c4d9036443526fcb02abcd96ae5cc2e29f8135d702704",
+      "tokenEstimate": 2319
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "purpose": "Accepted getLevelState and recordPassedLevel capability boundary.",
+      "required": true,
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+      "tokenEstimate": 2730
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+      "purpose": "Independently audited Neutral acceptance and Base regression evidence.",
+      "required": true,
+      "sha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6",
+      "tokenEstimate": 3409
+    },
+    {
+      "path": ".agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json",
+      "purpose": "Locked, playable and completed selector-state evidence and limits.",
+      "required": true,
+      "sha256": "1accab90b82380ba58b0e229c074752cf045866795cd2c4c7874843580ca0cc3",
+      "tokenEstimate": 2654
+    },
+    {
+      "path": ".agent-work/requests/stage1-session-level-progression-contract-20260721.json",
+      "purpose": "Accepted session progression scope that Gearbox consumes but does not own.",
+      "required": true,
+      "sha256": "41ae0feea71c6e49bfbe85506550840ee32e48ab292ea2e7eaefb1c645fef714",
+      "tokenEstimate": 700
+    },
+    {
+      "path": ".agent-work/requests/stage1-selector-challenge-gearbox-contract-20260721.json",
+      "purpose": "Accepted Project-to-Gearbox corrective behavior and acceptance criteria.",
+      "required": true,
+      "sha256": "f901420f68fa6d06f6d07d0c6e1ceb229eada932fef000d8681167b96060c6f4",
+      "tokenEstimate": 690
+    },
+    {
+      "path": ".agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json",
+      "purpose": "Independently audited private session projection, transition and deferral evidence.",
+      "required": true,
+      "sha256": "ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d",
+      "tokenEstimate": 3405
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage1-record-session-progression-learning-20260721.json",
+      "purpose": "Audited mandatory learning checkpoint confirming scope and regression evidence.",
+      "required": true,
+      "sha256": "eab5bbd5af688ac62d8169ec1a74d33f5d1434808de5326eee7e51f77ead8bc1",
+      "tokenEstimate": 3252
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage2-correct-gate2-portable-learning-evidence",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage2-correct-gate2-portable-learning-evidence.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 668,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.831Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/project/failures/gate2-ignored-cache-evidence-20260722.md",
+      "purpose": "Failure gate2-ignored-cache-evidence-20260722: Gate 2 learning evidence referenced an ignored cache artifact absent from clean Git projections.",
+      "required": true,
+      "sha256": "36fc3cfff51e5c8b13b0a8e4990f05e5b05d31003b1683cf498172fbb01672bd",
+      "tokenEstimate": 668
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "neutral-contracts",
+  "ownerLayerId": "neutral-contracts",
+  "purpose": "Pinned project architecture plus the canonical Gate 1 run, progression and optional handoff contract surface for downstream layer owners.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 45000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "purpose": "Project-owned neutral contract and composition boundaries proposed for Gate 1 approval.",
+      "required": true,
+      "sha256": "e3a02f676de6859469a400e7b9b1105cd1fa34ff86b82d9ca073f04031383aa2",
+      "tokenEstimate": 5102
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "purpose": "Canonical ten-level identity, availability and exact-byte digest proof contract.",
+      "required": true,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "tokenEstimate": 6113
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "purpose": "Canonical typed Base run, error, seed, output and envelope contract.",
+      "required": true,
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397",
+      "tokenEstimate": 7442
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "purpose": "Canonical typed per-level state query and passed-level command with no private persistence policy.",
+      "required": true,
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+      "tokenEstimate": 2730
+    },
+    {
+      "path": "assets/app/contracts/first-clear-handoff.ts",
+      "purpose": "Canonical optional noncritical first-clear handoff contract.",
+      "required": true,
+      "sha256": "b7edf02818ea5df161a333d33d5d59a50fa4515fca4bf0f4f83f349820e5ccca",
+      "tokenEstimate": 463
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "purpose": "Normative Gate 1 ownership, lifecycle, invariant and acceptance mapping.",
+      "required": true,
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc",
+      "tokenEstimate": 4720
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.842Z"
+}

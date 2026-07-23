@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "gate-3-framework-learning-20260723",
+  "taskId": "stage3-implement-selector-ui-and-cocos-gearbox-lab",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-23T11:42:21.1765381+07:00",
+  "status": "PASS",
+  "objective": "Record the Stage 3 Gearbox Gate 3 project-learning checkpoint from the approved logic-only plan/preflight, rerun Stage 3 tests, and preserve the current Cocos REST/build boundary without claiming Gate 3 approval.",
+  "checkpoint": {
+    "id": "gate-3",
+    "outcome": "entries-recorded",
+    "entryIds": ["FW-CAP-004", "FW-CAP-005", "FW-CAP-006"],
+    "validation": "PASS; checkpoints=32; entries=16; actions=0; pendingEntries=16"
+  },
+  "verification": [
+    {
+      "command": "node tools/project-framework-learning.mjs validate --project . --checkpoint gate-3",
+      "result": "PASS"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/gearbox/stage3/*.test.ts",
+      "runtime": "native transform-types",
+      "result": "PASS; tests=26; passed=26; failed=0; skipped=0"
+    },
+    {
+      "command": "COCOS_TYPESCRIPT_RUNTIME=tsx node tools/run-typescript.mjs --test test/gearbox/stage3/*.test.ts",
+      "runtime": "tsx",
+      "result": "PASS; tests=26; passed=26; failed=0; skipped=0"
+    }
+  ],
+  "evidencePaths": [
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/VERIFICATION-PLAN.md",
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/EXECUTION-PREFLIGHT.md",
+    "test/gearbox/stage3",
+    ".agent-work/layers/gearbox/tasks/stage3-implement-selector-ui-and-cocos-gearbox-lab.json",
+    ".agent-work/layers/gearbox/receipts/stage3-implement-two-phase-gearbox-core-20260722.json",
+    ".agent-work/layers/project/receipts/stage3-gate3-cocos-rest-observation-20260723.txt"
+  ],
+  "cocosBoundary": {
+    "health": "PASS before build attempt; projectName=giai-do-vit; editorVersion=3.8.8; instanceId=giaidovit_A4005F85",
+    "sceneList": "Read-only result contained BaseLayerLab and GearboxLab",
+    "sceneContext": "Read-only result nodeCount=27 with component references",
+    "debugErrors": "debug_get_errors count=0",
+    "build": "NOT PASS; build_start failed with Message does not exist: builder - build and the endpoint then went offline",
+    "browserPreview": "NOT CLAIMED",
+    "standaloneArtifacts": "No standalone scene_list/debug_errors output file was present; observations are preserved in the project receipt"
+  },
+  "boundaries": {
+    "gate3Approved": false,
+    "stage4Open": false,
+    "qualityPassClaimed": false,
+    "visualReviewClaimed": false,
+    "frameworkMutationAuthorized": false,
+    "producerTaskCompleted": false,
+    "scenePersistenceClaimed": false,
+    "buildSuccessClaimed": false
+  },
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage3-gate3-cocos-rest-observation-20260723.txt",
+    ".agent-work/layers/project/receipts/gate-3-framework-learning-20260723.json"
+  ],
+  "observedPendingProducerPaths": [
+    "assets/app/gearbox/lab/GearboxLab.scene",
+    "assets/app/gearbox/lab/GearboxLab.scene.meta",
+    "assets/app/gearbox/lab/GearboxBuildConfig.json",
+    "assets/app/gearbox/lab/GearboxBuildConfig.json.meta"
+  ],
+  "handoff": {
+    "nextOwner": "orchestrator",
+    "nextAction": "Audit the project-only receipt/report diff and continue the producer/QC lifecycle; do not infer Gate 3 approval from this checkpoint.",
+    "nextUnopenedStage": "Stage 4"
+  }
+}

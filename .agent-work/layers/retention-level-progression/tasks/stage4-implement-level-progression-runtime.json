@@ -40,7 +40,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/retention/level-progression/STAGE4-REVIEW-GUIDE.md",
     ".agent-work/layers/retention-level-progression/receipts/stage4-implement-level-progression-runtime-20260723.json",

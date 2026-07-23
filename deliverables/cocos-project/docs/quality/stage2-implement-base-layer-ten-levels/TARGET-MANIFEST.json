@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+  "producerTaskId": "stage2-implement-base-layer-ten-levels",
+  "producerLayerId": "base-layer",
+  "stage": 2,
+  "targetStatus": "ready",
+  "playerVisibleVerdict": "not-yet-reviewed",
+  "creativeFreedomPercent": 20,
+  "profile": {
+    "runtime": "cocos-creator-3.8.8-browser-preview",
+    "browser": "google-chrome",
+    "designWidth": 720,
+    "designHeight": 1280,
+    "orientation": "portrait",
+    "devicePixelRatio": 1,
+    "targetFps": 60,
+    "locale": "vi",
+    "input": "tap-only"
+  },
+  "runInputs": {
+    "shape": {
+      "levelIndex": "integer-0-through-9-exact-lookup",
+      "randomSeed": "uint32"
+    },
+    "seeds": [
+      0,
+      305419896,
+      3735928559
+    ],
+    "levelSourceLayouts": [
+      "Customs1",
+      "Customs2",
+      "Customs3",
+      "Customs4",
+      "Customs5",
+      "Customs6",
+      "Customs7",
+      "Customs8",
+      "Customs3",
+      "Customs4"
+    ]
+  },
+  "referenceAuthority": {
+    "canonicalInputRoot": "inputs/game-reference",
+    "runtimeCaptureManifest": "docs/reference/evidence/runtime/capture-manifest.json",
+    "portraitManifest": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+    "levelCatalog": "docs/base-layer/config/level-catalog.proposed.json",
+    "excluded": [
+      "game-reference-supplement-20260720",
+      "screenshots-as-runtime-config-or-art",
+      "source-repeat-formula",
+      "modulo-clamp-or-generated-default"
+    ]
+  },
+  "slices": [
+    {
+      "id": "S2-BL-00",
+      "name": "loader-builder-solver-lab",
+      "requiredStates": [
+        "exact-config-load",
+        "fail-before-interaction",
+        "same-production-api-in-lab",
+        "legal-replay-30-of-30"
+      ]
+    },
+    {
+      "id": "S2-BL-01",
+      "name": "board-entry",
+      "referenceIds": [
+        "REF-RT-003",
+        "USER-PORTRAIT-002",
+        "USER-PORTRAIT-007"
+      ]
+    },
+    {
+      "id": "S2-BL-02",
+      "name": "covered-rejection-and-transfer",
+      "referenceIds": [
+        "REF-RT-004",
+        "REF-RT-005"
+      ]
+    },
+    {
+      "id": "S2-BL-03",
+      "name": "box-tray-drain-progress",
+      "referenceIds": [
+        "REF-RT-006",
+        "REF-RT-007",
+        "REF-RT-008",
+        "USER-PORTRAIT-003",
+        "USER-PORTRAIT-004",
+        "USER-PORTRAIT-008"
+      ]
+    },
+    {
+      "id": "S2-BL-04",
+      "name": "pass-failure-exit-cancel",
+      "referenceIds": [
+        "REF-RT-008",
+        "REF-RT-010",
+        "REF-RT-011"
+      ],
+      "boundary": "stop-before-gearbox-modal-or-result-ui"
+    },
+    {
+      "id": "S2-BL-05",
+      "name": "ten-level-replay-performance-web-smoke",
+      "caseCount": 30,
+      "webArtifactMeaning": "stage2-base-only-qc-evidence-not-final-deliverable"
+    }
+  ],
+  "runtimeColorBinding": [
+    {
+      "sourceEnumValue": 0,
+      "frozenLogicalPaletteId": "yellow",
+      "visualColor": "pink",
+      "screwAssetIndex": 70,
+      "targetBoxAssetIndex": 67
+    },
+    {
+      "sourceEnumValue": 1,
+      "frozenLogicalPaletteId": "green",
+      "visualColor": "yellow",
+      "screwAssetIndex": 73,
+      "targetBoxAssetIndex": 77
+    },
+    {
+      "sourceEnumValue": 2,
+      "frozenLogicalPaletteId": "pink",
+      "visualColor": "orange",
+      "screwAssetIndex": 69,
+      "targetBoxAssetIndex": 29
+    },
+    {
+      "sourceEnumValue": 3,
+      "frozenLogicalPaletteId": "orange",
+      "visualColor": "green",
+      "screwAssetIndex": 25,
+      "targetBoxAssetIndex": 27
+    },
+    {
+      "sourceEnumValue": 4,
+      "frozenLogicalPaletteId": "brown",
+      "visualColor": "brown",
+      "screwAssetIndex": 57,
+      "targetBoxAssetIndex": 39
+    }
+  ],
+  "configuredTotals": {
+    "levels": 10,
+    "uniqueSourceLayouts": 8,
+    "plates": 132,
+    "holes": 498,
+    "triples": 166,
+    "provisionalSeconds": 1800,
+    "provisionalSecondsCreateTimer": false
+  },
+  "requiredEvidenceBrowser": "google-chrome",
+  "editorScreenshotsSufficient": false,
+  "numericToleranceInvented": false
+}
+

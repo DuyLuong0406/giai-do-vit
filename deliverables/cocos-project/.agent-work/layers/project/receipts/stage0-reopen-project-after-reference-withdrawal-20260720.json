@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-reopen-project-after-reference-withdrawal-20260720-receipt",
+  "targetTaskId": "stage0-reopen-project-after-reference-withdrawal",
+  "causedByTaskId": "stage0-reopen-project-baseline",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "producedAt": "2026-07-20T19:52:57.434+07:00",
+  "metadataCorrectedAt": "2026-07-20T20:11:50.165+07:00",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "workerDisposition": "FIX_READY",
+  "acceptanceIds": [
+    "PRJ-G0-REOPEN-001",
+    "PRJ-G0-CONFIG-001",
+    "PRJ-G0-LEVELS-001",
+    "PRJ-G0-DURATION-001",
+    "PRJ-G0-TARGETS-001",
+    "PRJ-G0-REVIEW-001",
+    "PRJ-FL-G0-CORRECTIVE-001",
+    "PRJ-S1-SCOPE-001",
+    "PRJ-S1-ARCH-001",
+    "PRJ-S1-ACCEPT-001",
+    "PRJ-S1-PLAN-001",
+    "PRJ-FL-G0-REBASE-001"
+  ],
+  "changedPaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/SCOPE.md",
+      "bytes": 7186,
+      "sha256": "b897ae7546b6f2d86476c83668d2a6eecefbff3e26d4e5324cf875ec60ad0de7"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "bytes": 7763,
+      "sha256": "97fb137fcf64508bef64b6276541e9a5299ac3debeb109f25084e3688c2e6f1c"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 7955,
+      "sha256": "8596a99d5577e373d094efc6c8ccae3fcb356f3c17fe3fd743a48448aa9c5893"
+    },
+    {
+      "path": "docs/project/KPI.md",
+      "bytes": 6616,
+      "sha256": "5d131946c5a61cee4a4b915c87279c76cd6201915b8dbfd423efc3118e849fe5"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "bytes": 7482,
+      "sha256": "3c0e9a3e69575ef387a62f3b02e6222babc4f9943882da20646cfd37e40d5f7e"
+    },
+    {
+      "path": "docs/project/GATE-0-CORRECTIVE.md",
+      "bytes": 9632,
+      "sha256": "7a89cdb73ac6c56e46333eeed5372974b035a46c4989ad28905285d7b0a65d9c"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 15241,
+      "sha256": "f3f0761f35f347dabbb35eba57d202ffe17b10d1c226d8bbbe10ecfb358b0dfe"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 42444,
+      "sha256": "4dc46f94e23d933c49145202c372a11386b2ddc2caab62b27159f212675a5ddd"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 4997,
+      "sha256": "09c4d9fa5a9060b4e2844cad7dce1fdfa3432bef14ecb706f2abc6c031994c96"
+    }
+  ],
+  "evidenceReceipts": [
+    {
+      "path": ".agent-work/layers/reference/receipts/stage0-rebase-reference-after-supplement-withdrawal-20260720.json",
+      "bytes": 11299,
+      "sha256": "901f5b79e74a6d11edfc1f888294f43608765d1010afd5e7719639cf2dcca2cb",
+      "status": "ready-for-review"
+    },
+    {
+      "path": ".agent-work/layers/quality-control/receipts/stage0-rebase-qc-targets-to-current-evidence-20260720.json",
+      "bytes": 6117,
+      "sha256": "abf33c3d915a2d05bda91c9c16fc442621673a5fed53c2b3181e3f13b29b9a75",
+      "status": "FIX_READY"
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage0-rebase-source-aligned-base-design-20260720.json",
+      "bytes": 7111,
+      "sha256": "9b62bd97c7e9f9f66d0c9fe5001ea7b7e3c5b90c1eda8ab4de967d63245c4c85",
+      "status": "ready-for-review"
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage0-record-withdrawal-and-reopen-gate0-20260720.json",
+      "bytes": 11039,
+      "sha256": "4ef1727732155e4288c4b50f167b0890ec661b04dfe1dd8c85254c84c0cdd0f3",
+      "status": "ready-for-review"
+    }
+  ],
+  "supportingEvidenceHashes": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "bytes": 4176,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06"
+    },
+    {
+      "path": "docs/project/GATE-0-APPROVAL-20260720.md",
+      "bytes": 5440,
+      "sha256": "9987a2b1c4f66d0165d6ce788e7cb4ff68c2f1b328588ded2ced470f5c6c81b9",
+      "meaning": "historical approval and supersession record remained byte-identical to the prior Project receipt"
+    },
+    {
+      "path": ".agent-work/layers/project/tasks/stage0-reopen-project-after-reference-withdrawal.json",
+      "bytes": 2315,
+      "sha256": "982236210c52829990822bf3e65871544422a49619ac992c2f62c0e24808d234",
+      "meaning": "current completed task manifest"
+    },
+    {
+      "path": ".agent-work/layers/project/agent.json",
+      "bytes": 257,
+      "sha256": "5a1959570c850cfe802bbd15ce902d750179125eb66cc34c5fe026e14b4eecea",
+      "meaning": "current stopped Project agent record"
+    }
+  ],
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage0-reopen-project-after-reference-withdrawal --json",
+    "contextPackCount": 12,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "stage0-level-target-source",
+      "stage0-reference-config-baseline",
+      "stage0-provider-archive-source",
+      "base-layer",
+      "stage0-base-config-baseline",
+      "framework-learning",
+      "quality-control",
+      "stage0-quality-target-baseline",
+      "corrective-stage0-reopen-project-baseline",
+      "corrective-stage0-reopen-project-after-reference-withdrawal"
+    ],
+    "readOrderEntries": 48,
+    "readEveryEntryInOrder": true,
+    "tokenEstimate": 103128,
+    "tokenBudget": 170000,
+    "activeTaskManifestRead": true,
+    "architectureAndTaskContextRereadBeforeAuthoring": true
+  },
+  "stageControl": {
+    "correctedGate0": "READY_FOR_DEVELOPER_APPROVAL",
+    "correctedGate0Approved": false,
+    "stage1": "PAUSED",
+    "gate1": "CLOSED",
+    "stage2": "CLOSED",
+    "runtime": "CLOSED",
+    "nextRequiredDecision": "explicit developer approval or rejection of corrected Gate 0",
+    "postApprovalOrder": [
+      "refreeze Base contract",
+      "refreeze Neutral run contract",
+      "freeze Gearbox Preparation/Post contracts",
+      "revalidate finite level progression",
+      "independent cross-owner coherence review before Gate 1"
+    ],
+    "historicalStage1Wip": "parked-needs-stable-owner-revalidation-not-current-evidence"
+  },
+  "candidate": {
+    "catalogId": "giai-do-vit.base-levels",
+    "configVersion": "2.0.0-gate0-candidate-source-aligned",
+    "status": "candidate-awaiting-gate0-approval",
+    "runtimeApproved": false,
+    "catalogCanonicalDigest": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52",
+    "schemaSha256": "79c16dbbdfaecd91db5f918e1ece6d8823abed018c4d5009cb8de855307e3ab3",
+    "catalogFileSha256": "3bab8442e93b2bdcbffa2e7c0e3388b7849ffec82051a5ee3bc422e6afd90050",
+    "boardSequence": [
+      "Customs1",
+      "Customs2",
+      "Customs3",
+      "Customs4",
+      "Customs5",
+      "Customs6",
+      "Customs7",
+      "Customs8",
+      "Customs3",
+      "Customs4"
+    ],
+    "configuredTotals": {
+      "boards": 10,
+      "plates": 132,
+      "holes": 498,
+      "triples": 166
+    },
+    "uniqueSourceTotals": {
+      "layouts": 8,
+      "plates": 104,
+      "holes": 393,
+      "triples": 131
+    },
+    "lookupPolicy": "exact-index-fail-before-interaction",
+    "forbiddenFallbacks": [
+      "screenshot",
+      "ocr",
+      "captured-scene",
+      "previous-run-output",
+      "source-runtime-repeat-formula",
+      "modulo",
+      "generated-default"
+    ],
+    "mechanics": {
+      "input": "tap-only",
+      "activeTargetBoxes": 3,
+      "slotsPerTargetBox": 3,
+      "temporaryTraySlots": 5,
+      "colorAssignment": "seeded-whole-board-complete-triples",
+      "targetQueue": "reverse-traversal-occurrences-1-4-7-and-so-on",
+      "baseAudioCues": [
+        "background",
+        "booster-collect",
+        "fly-back",
+        "treasure-click",
+        "ban"
+      ],
+      "postOwned": [
+        "win-lose-cues",
+        "result-ui",
+        "first-clear-x2",
+        "rewards",
+        "navigation",
+        "progression-effects"
+      ]
+    },
+    "provisionalFirstClearSeconds": [75, 105, 200, 175, 150, 175, 235, 310, 200, 175],
+    "provisionalTotalSeconds": 1800,
+    "runtimeCountdownAllowed": false,
+    "laterAggregateAcceptanceSeconds": {
+      "minimum": 1620,
+      "maximum": 1980,
+      "minimumQualifiedPlayers": 5,
+      "seedsPerPlayer": 3,
+      "attemptsRetainFailuresRetriesCancellations": true
+    }
+  },
+  "quality": {
+    "mode": "headless",
+    "runtimeVisualIds": "REF-RT-001..011",
+    "runtimeConsoleOnlyId": "REF-RT-012",
+    "portraitIds": "USER-PORTRAIT-001..011",
+    "portraitCoverageCountsLevels1Through10": [0, 0, 5, 4, 2, 0, 0, 0, 0, 0],
+    "level5GameplayPortraitPresent": false,
+    "catalogEvidenceIntegrity": "PASS",
+    "productionResourcePreflight": "BLOCKED_NOT_STARTED",
+    "machineQualityCheckCreated": false,
+    "playerVisiblePassGranted": false,
+    "cocosBrowserPreviewReviewed": false,
+    "googleChromeComparisonPass": false,
+    "creativeFreedomPercent": 20
+  },
+  "historicalPreservation": {
+    "approvalPath": "docs/project/GATE-0-APPROVAL-20260720.md",
+    "approvedCommit": "e5a2543e94b8f0280d21ae821a60a69c37292784",
+    "approvalFileEditedBySourceAlignedTask": false,
+    "supersessionFramingAddedByPriorWithdrawalCorrection": true,
+    "approvalQuoteTimeCommitPreserved": true,
+    "currentAuthority": false,
+    "supersessionPreserved": true,
+    "historicalTasksReceiptsTestsWipAndCommitsPreserved": true,
+    "withdrawnSupplementRestored": false
+  },
+  "verification": [
+    {
+      "command": "node .agent-work\\layers\\base-layer\\scratch\\validate-level-catalog.mjs",
+      "exitCode": 0,
+      "result": "PASS; valid=true; strict AJV/digest/hash; candidate/runtime=false; 10 boards; 8 source layouts; configured 132/498/166; 30 board checks; 30 queue checks; five Base cues; four negative probes; 964 assertions."
+    },
+    {
+      "command": "node --test --test-isolation=none .agent-work\\layers\\base-layer\\scratch\\level-catalog.test.mjs",
+      "exitCode": 0,
+      "result": "PASS; tests=1; passed=1; failed=0."
+    },
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint gate-0-source-aligned-rebase-ready-20260720",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=11; entries=11; actions=0; pendingEntries=11."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; one retention feature folder validated."
+    },
+    {
+      "command": "PowerShell task-manifest acceptance index audit",
+      "exitCode": 0,
+      "result": "PASS; 12/12 acceptance IDs occur exactly once in docs/project/ACCEPTANCE.md."
+    },
+    {
+      "command": "PowerShell eight-file local Markdown link audit",
+      "exitCode": 0,
+      "result": "PASS; missing links=0."
+    },
+    {
+      "command": "PowerShell current-fact and stale-active-authority guard",
+      "exitCode": 0,
+      "result": "PASS after the Review Guide guard stopped self-matching its own forbidden literal list."
+    },
+    {
+      "command": "PowerShell evidence receipt byte/SHA-256 audit",
+      "exitCode": 0,
+      "result": "PASS; all four evidence/history receipt identities matched."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "HISTORICAL WORKER-RUN SNAPSHOT: valid=true; errors=0; warnings=24 active-output repin notices; activeTasks=1; qualityChecks=0; frameworkRequests=0. These counters are not current after task completion."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json (post-completion metadata correction)",
+      "exitCode": 1,
+      "result": "CURRENT: task completed; Project agent stopped; activeTasks=0; warnings=0. Exactly two context-entry-stale errors identify orchestrator-owned pack stage1-gate0-approval-evidence for docs/project/GATE-0-CORRECTIVE.md and docs/project/REVIEW-GUIDE.md. Orchestrator refresh and rerun are required before commit."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- <nine planned Project outputs>",
+      "exitCode": 0,
+      "result": "PASS; empty output."
+    },
+    {
+      "command": "git diff --name-only -- <nine planned Project outputs>",
+      "exitCode": 0,
+      "result": "PASS; exactly the nine planned paths were listed."
+    }
+  ],
+  "diagnosticNotes": [
+    "The first coherence run detected a forbidden catalog literal only because docs/project/REVIEW-GUIDE.md embedded that literal in the guard's own source. The guard was corrected to construct forbidden values by concatenation; the final run passed with no stale active fact."
+  ],
+  "frameworkLearning": {
+    "checkpointId": "gate-0-source-aligned-rebase-ready-20260720",
+    "acceptanceId": "PRJ-FL-G0-REBASE-001",
+    "outcome": "no-framework-learning",
+    "checkpointCountAfterUpdate": 11,
+    "entryCountAfterUpdate": 11,
+    "historyPreserved": true,
+    "duplicateEntryCreated": false,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false,
+    "rationale": "Current owner receipts close a project-specific correction; reusable authority rollback and catalog audit causes already exist as FW-PROC-006 and FW-PROC-004."
+  },
+  "reviewGuide": {
+    "path": "docs/project/REVIEW-GUIDE.md",
+    "objective": "Review one coherent source-aligned corrected Gate 0 candidate without approving it or treating parked Stage 1 WIP as current.",
+    "expectedEndState": "Gate 0 ready for explicit developer approval, Stage 1 paused, later gates/runtime closed, exact candidate/QC limits known and post-approval refreeze order explicit.",
+    "stageCommit": "pending-orchestrator-review-and-commit",
+    "nextRequiredDecision": "explicit developer approval or rejection of corrected Gate 0"
+  },
+  "knownLimitations": [
+    "No developer approval of this corrected Gate 0 candidate exists.",
+    "No current Stage 1 contract or implementation audit is claimed.",
+    "No runtime Base, Cocos scene, production Lab or resource import exists.",
+    "No solver/legal replay or measured duration cohort exists.",
+    "No production Resource Report, machine QC state, Browser Preview/Chrome comparison or player-visible PASS exists.",
+    "No formal motion, audio, physics/contact, responsive, performance or balance tolerance exists."
+  ],
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "taskStatusCurrent": "completed",
+    "agentRuntimeStatusCurrent": "stopped",
+    "completedByOrchestratorAfterWorkerHandoff": true,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stage1ResumedByWorker": false,
+    "contextPacksRepinnedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "plannedProjectOutputsOnly": true,
+    "taskAuthoredDeliverables": "nine planned Project outputs plus this private Project receipt",
+    "historicalApprovalEditedBySourceAlignedTask": false,
+    "historicalApprovalSupersessionFramingAddedByPriorWithdrawalCorrection": true,
+    "referenceQcBaseNeutralInputsOrRuntimeEdited": false,
+    "externalFrameworkDependencyOrMutation": false
+  },
+  "metadataCorrection": {
+    "changedPaths": [
+      "docs/project/GATE-0-CORRECTIVE.md",
+      "docs/project/REVIEW-GUIDE.md",
+      ".agent-work/layers/project/receipts/stage0-reopen-project-after-reference-withdrawal-20260720.json"
+    ],
+    "correctedFindings": [
+      "current task lifecycle is completed and Project agent runtime is stopped",
+      "historical approval quote, recorded time and full SHA are preserved while supersession framing was added",
+      "24 active-task warnings are explicitly historical rather than current"
+    ],
+    "stageCommit": "pending-orchestrator-review-and-commit",
+    "workspacePackRefreshRequired": "stage1-gate0-approval-evidence"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage0-rebase-source-aligned-base-design",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task stage0-rebase-source-aligned-base-design.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1044,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.827Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Failure STAGE0-BASE-SUPPLEMENT-DERIVATION-WITHDRAWN-20260720: The current Base design and catalog encode mechanics, presentation and target IDs derived from withdrawn screenshots.",
+      "required": true,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
+    }
+  ]
+}

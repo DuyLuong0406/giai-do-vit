@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-reopen-project-baseline-20260720-receipt",
+  "targetTaskId": "stage0-reopen-project-baseline",
+  "causedByTaskId": "stage1-project-constraints-plan",
+  "failureEvidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+  "producedAt": "2026-07-20T04:44:55.608Z",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "PRJ-G0-REOPEN-001",
+    "PRJ-G0-CONFIG-001",
+    "PRJ-G0-LEVELS-001",
+    "PRJ-G0-DURATION-001",
+    "PRJ-G0-TARGETS-001",
+    "PRJ-FL-G0-CORRECTIVE-001",
+    "PRJ-S1-SCOPE-001",
+    "PRJ-S1-ARCH-001",
+    "PRJ-S1-ACCEPT-001",
+    "PRJ-S1-PLAN-001",
+    "PRJ-FL-G1-001"
+  ],
+  "currentAcceptanceIds": [
+    "PRJ-G0-REOPEN-001",
+    "PRJ-G0-CONFIG-001",
+    "PRJ-G0-LEVELS-001",
+    "PRJ-G0-DURATION-001",
+    "PRJ-G0-TARGETS-001",
+    "PRJ-FL-G0-CORRECTIVE-001"
+  ],
+  "historicalAcceptanceDisposition": {
+    "ids": [
+      "PRJ-S1-SCOPE-001",
+      "PRJ-S1-ARCH-001",
+      "PRJ-S1-ACCEPT-001",
+      "PRJ-S1-PLAN-001",
+      "PRJ-FL-G1-001"
+    ],
+    "status": "preserved-but-superseded-or-needs-revalidation",
+    "currentPassGranted": false
+  },
+  "changedPaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/SCOPE.md",
+      "bytes": 7368,
+      "sha256": "a9224a3ec4fa15fd16cee8ddd1804d05ad6346dfd6e525ddd4494b753b72b677"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "bytes": 9609,
+      "sha256": "10a67c0534bd9e560409c4ca86bcf021a2f87dfb57eb4f881e1d30cea9e02d5a"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 8346,
+      "sha256": "cd64399f4080332acfc630222260cfdbf05763e52f3354106e05f04c2c7fe491"
+    },
+    {
+      "path": "docs/project/KPI.md",
+      "bytes": 4531,
+      "sha256": "c944a926cf407ade11a9bb7ff8b76bef10d40549d973aa5d9fad6a796133cd4c"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "bytes": 7719,
+      "sha256": "a68a610dbe94f873a8616d5fa48188e993f466e6a200cb21ce071618a6a5c93a"
+    },
+    {
+      "path": "docs/project/GATE-0-CORRECTIVE.md",
+      "bytes": 7412,
+      "sha256": "4ebba2d5ddb02b3d6e1453764c5ed924ad390be67284e2336c1abc26c4aa2e80"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 9512,
+      "sha256": "50908c1569867804280fe359c2886ef7ba8f4f381adf6b660327452c43b1138f"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 22699,
+      "sha256": "0b5a01ccd52c9588b970f77195e6858750e6654189b242233066e92f20ad7560"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 3380,
+      "sha256": "a2056ce340602e18f93a8f709a0c0d66dd3aa0052823cb555b934d740e7fc6cf"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage0-reopen-project-baseline --json",
+    "contextPackCount": 17,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "stage0-level-target-source",
+      "stage0-reference-config-baseline",
+      "stage0-provider-archive-source",
+      "neutral-contracts",
+      "base-contract",
+      "base-layer",
+      "stage0-base-config-baseline",
+      "framework-learning",
+      "gearbox",
+      "level-progression-contract",
+      "quality-control",
+      "stage0-quality-target-baseline",
+      "stage1-upstream-revalidation-evidence",
+      "stage1-gate1-owner-evidence",
+      "corrective-stage0-reopen-project-baseline"
+    ],
+    "tokenEstimate": 148654,
+    "tokenBudget": 170000,
+    "readEveryEntryInOrder": true
+  },
+  "decisions": {
+    "gateState": "replacement-gate-0-ready-for-developer-review-not-approved",
+    "sourceBaseline": {
+      "authoredLayouts": 8,
+      "plateInstances": 104,
+      "holes": 393,
+      "repeatRuleStatus": "historical-source-fact-only"
+    },
+    "candidateCatalog": {
+      "version": "1.0.1-gate0-proposed",
+      "explicitLevels": 10,
+      "orderedPhases": 13,
+      "configuredPhasePlateInstances": 122,
+      "holes": 462,
+      "level09SourceLayout": "Customs2",
+      "level10SourceLayout": "Customs3",
+      "missingLevelFallbackAllowed": false
+    },
+    "runBoundary": {
+      "input": "exact immutable { levelIndex, randomSeed } intent",
+      "catalogIsInput": false,
+      "catalogIsOutput": false,
+      "startCondition": "progression-unlocked AND exact-valid-catalog-entry-exists",
+      "preInteractionFailureRequired": true
+    },
+    "duration": {
+      "levelSeconds": [90, 120, 180, 180, 210, 180, 210, 240, 180, 210],
+      "totalSeconds": 1800,
+      "aggregateAcceptanceSeconds": [1620, 1980],
+      "perLevelMedianTolerancePercent": 20,
+      "minimumQualifiedPlayers": 5,
+      "declaredSeeds": [0, 305419896, 3735928559],
+      "countdownFailureRule": false
+    },
+    "targetUse": "qc-metadata-only-never-runtime-config",
+    "sourceAndRuntimeFallbacksForbidden": [
+      "modulo",
+      "generated-default-level",
+      "screenshot-or-ocr",
+      "captured-scene",
+      "prior-run-output",
+      "external-framework-or-docs-runtime-read"
+    ],
+    "ownership": {
+      "base": "config repository, immutable level snapshot and factual gameplay",
+      "gearbox": "exactly Preparation and Post",
+      "retention": "private progression/economy/energy/shop state only when approved",
+      "qualityControl": "independent targets, resources, Chrome comparisons and findings"
+    },
+    "shuffleCorrection": {
+      "status": "per-phase-complete-triples-and-phase-local-fisher-yates",
+      "singleStreamContinuesInConfiguredPhaseOrder": true,
+      "wholeLevelShuffleThenSliceAllowed": false,
+      "compatibilityClaim": "triple-count-compatible-not-solvable"
+    }
+  },
+  "verification": [
+    {
+      "command": "node .agent-work\\layers\\base-layer\\scratch\\validate-level-catalog.mjs",
+      "exitCode": 0,
+      "result": "valid=true; AJV draft 2020-12 PASS; version=1.0.1-gate0-proposed; levels=10; phases=13; sourceLayouts=8; expectedFirstClearSeconds=1800; declaredSeeds=3; seededPhaseInventoryChecks=39; semanticAssertions=1518."
+    },
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference --json",
+      "exitCode": 0,
+      "result": "status=valid-with-gaps; errors=0; warnings=0; only declared completeness gaps remain."
+    },
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference-supplement-20260720 --json",
+      "exitCode": 0,
+      "result": "status=valid-with-gaps; errors=0; warnings=0; only declared completeness gaps remain."
+    },
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference-archive-20260720 --json",
+      "exitCode": 0,
+      "result": "status=valid-with-gaps; errors=0; warnings=0; only declared completeness gaps remain."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered documentation validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint gate-0-corrective-20260720",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=5; entries=7; actions=0; pendingEntries=7."
+    },
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint gate-0",
+      "exitCode": 0,
+      "result": "Historical canonical Gate 0 checkpoint still validates; checkpoints=5; entries=7; actions=0; pendingEntries=7."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; 14 context-entry-active-output warnings are expected while this task is active and require orchestrator repinning before completion."
+    },
+    {
+      "command": "git diff --check -- docs/project docs/README.md .agent-work/layers/project",
+      "exitCode": 0,
+      "result": "No whitespace errors; Git emitted only LF-to-CRLF working-copy notices."
+    },
+    {
+      "command": "PowerShell ASCII and local Markdown link audit",
+      "exitCode": 0,
+      "result": "All 9 planned project outputs are ASCII-clean; missing local links=0."
+    }
+  ],
+  "frameworkLearning": {
+    "checkpointId": "gate-0-corrective-20260720",
+    "entryIds": ["FW-PROC-004"],
+    "outcome": "entries-recorded",
+    "historicalGate0CheckpointPreserved": true,
+    "frameworkMutationAuthorized": false
+  },
+  "reviewGuide": {
+    "path": "docs/project/REVIEW-GUIDE.md",
+    "objective": "Review a ten-level config-driven replacement Gate 0 without treating design validation as runtime approval.",
+    "expectedEndState": "The developer can explicitly decide the finite catalog, 30-minute measured target, layer ownership and deferred proof while Stage 1 remains closed.",
+    "reviewOrder": [
+      "docs/project/GATE-0-CORRECTIVE.md",
+      "docs/project/SCOPE.md",
+      "docs/project/ARCHITECTURE.md",
+      "docs/base-layer/LEVEL-CONFIG.md",
+      "docs/base-layer/config/level-config.schema.json",
+      "docs/base-layer/config/level-catalog.proposed.json",
+      "docs/base-layer/ELEMENTS.md",
+      "docs/base-layer/MECHANICS.md",
+      "docs/base-layer/BALANCING.md",
+      "docs/base-layer/INPUT-OUTPUT.md",
+      "docs/project/ACCEPTANCE.md",
+      "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+      "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+      "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "docs/project/STAGE-1-PLAN.md"
+    ],
+    "stageCommit": "pending-root-orchestrator-review-and-commit",
+    "nextUnopenedGate": "replacement Gate 0 developer approval"
+  },
+  "knownGaps": [
+    "No solver or deterministic legal replay proves all ten level revisions.",
+    "No qualified-player cohort validates the 30-minute duration target.",
+    "No production Cocos Resource Report has passed.",
+    "No replacement Cocos Browser Preview or Google Chrome comparison exists.",
+    "No visual, responsive-layout, game-feel, physics, audio or balance PASS exists.",
+    "Levels 6-9 have map-only target coverage and Level 10 has no supplied target image.",
+    "Economy, energy and shop behavior require separate owners or explicit defer decisions."
+  ],
+  "history": {
+    "historicalGate0Commit": "9792254",
+    "historicalStage1ProposalCommit": "203bda5",
+    "historicalGate0Status": "preserved-and-superseded",
+    "historicalStage1Status": "preserved-and-invalidated-as-current-authority",
+    "replacementGate0Approved": false,
+    "stage1Open": false,
+    "stage2Open": false
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "targetCatalogStatus": "pass",
+    "futureRuntimePreflight": "blocked-not-started",
+    "playerVisiblePassGranted": false,
+    "qcManifestRequiredForThisTask": false
+  },
+  "taskLifecycle": {
+    "taskCompletedByWorker": false,
+    "completionOwnedByOrchestrator": true,
+    "commitCreatedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stage1OpenedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalToolsOnly": true,
+    "runtimeDocsOrInputsDependency": false,
+    "externalFrameworkDependency": false,
+    "rawPackagesEdited": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "authorized": false,
+    "note": "FW-PROC-004 records a project learning only; it grants no shared framework authority."
+  }
+}

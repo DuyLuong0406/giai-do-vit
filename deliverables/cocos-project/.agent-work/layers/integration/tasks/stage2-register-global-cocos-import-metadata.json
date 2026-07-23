@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-register-global-cocos-import-metadata",
+  "layerId": "integration",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Register global and Integration Cocos import metadata",
+  "acceptanceIds": [
+    "INT-S2-COCOS-META-001"
+  ],
+  "plannedWritePaths": [
+    "assets/app/bootstrap/GameBootstrap.ts.meta",
+    "assets/app/bootstrap/createGameRuntime.ts.meta",
+    "assets/app/platform/ProjectAdsBridge.ts.meta",
+    "assets/app.meta",
+    "assets/app/bootstrap.meta",
+    "assets/app/contracts.meta",
+    "assets/app/gameplay.meta",
+    "assets/app/platform.meta",
+    "assets/game-kit.meta",
+    "assets/game-kit/src.meta",
+    "assets/game-kit/src/contracts.meta",
+    "assets/game-kit/src/contracts/inventory.ts.meta",
+    "assets/game-kit/src/contracts/service-tokens.ts.meta",
+    "assets/game-kit/src/contracts/services.ts.meta",
+    "assets/game-kit/src/core.meta",
+    "assets/game-kit/src/core/EventHub.ts.meta",
+    "assets/game-kit/src/core/FeatureRegistry.ts.meta",
+    "assets/game-kit/src/core/FeatureState.ts.meta",
+    "assets/game-kit/src/core/Gearbox.ts.meta",
+    "assets/game-kit/src/core/RewardGrantService.ts.meta",
+    "assets/game-kit/src/core/SaveCoordinator.ts.meta",
+    "assets/game-kit/src/core/result.ts.meta",
+    "assets/game-kit/src/core/tokens.ts.meta",
+    "assets/game-kit/src/index.ts.meta",
+    "assets/game-kit/src/services.meta",
+    "assets/game-kit/src/services/BridgeAdsService.ts.meta",
+    "assets/game-kit/src/services/defaults.ts.meta",
+    "assets/game-kit/src/services/storage.ts.meta"
+  ],
+  "contextPackIds": [
+    "stage2-cocos-project-setup"
+  ],
+  "tokenBudget": 90000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-configure-cocos-project-settings"
+    ],
+    "requestIds": [
+      "stage2-base-integration-cocos-import-metadata-20260722"
+    ]
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/integration/cocos/STAGE2-GLOBAL-COCOS-METADATA.md",
+    ".agent-work/layers/integration/receipts/stage2-register-global-cocos-import-metadata-20260722.json"
+  ]
+}

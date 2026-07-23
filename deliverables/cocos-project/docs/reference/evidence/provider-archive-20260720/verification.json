@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "verificationId": "provider-archive-1079-equivalence-20260720",
+  "verifiedAt": "2026-07-20T03:48:29.7959339Z",
+  "packageId": "giai-do-vit-provider-archive-20260720",
+  "artifactId": "provider-playable-archive",
+  "result": "exact-equivalent",
+  "provenance": "computed-from-immutable-provider-archive-and-canonical-extraction",
+  "archive": {
+    "path": "inputs/game-reference-archive-20260720/archive/giai-do-vit__1079.zip",
+    "bytes": 4690453,
+    "sha256": "2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631",
+    "entryPrefix": "giai-do-vit__1079/",
+    "allEntryCount": 200,
+    "fileEntryCount": 99,
+    "directoryEntryCount": 101,
+    "uncompressedFileBytes": 7108881,
+    "compressedFileBytesFromCentralDirectory": 4633363
+  },
+  "canonicalExtraction": {
+    "path": "inputs/game-reference",
+    "totalFileCount": 102,
+    "payloadFileCount": 99,
+    "packageWrapperFilesExcludedFromPayloadComparison": [
+      "manifest.yaml",
+      "README.md",
+      "rights/USAGE.md"
+    ],
+    "disposition": "Remains the immutable working extraction. Runtime analysis and project tooling do not read directly from the ZIP."
+  },
+  "safeExtraction": {
+    "location": "Unique codex-gdv-archive-<guid> directory below the operating-system temporary directory",
+    "archiveEdited": false,
+    "canonicalExtractionEdited": false,
+    "checks": [
+      "Every file entry must start with the single expected archive prefix.",
+      "After prefix removal, absolute paths, colon-bearing paths, empty segments, dot segments and parent segments are rejected.",
+      "The resolved extraction destination must remain below the unique temporary root.",
+      "The resolved canonical comparison path must remain below inputs/game-reference.",
+      "Temporary extraction is recursively removed only after its generated path is revalidated below the operating-system temporary directory."
+    ],
+    "fileEntriesSeen": 99,
+    "fileEntriesSafelyExtracted": 99,
+    "pathIssueCount": 0,
+    "pathIssues": [],
+    "temporaryExtractionRemoved": true
+  },
+  "comparison": {
+    "normalization": "Replace backslashes with forward slashes, require and strip giai-do-vit__1079/, then compare the resulting case-preserving relative path.",
+    "fieldsComparedPerFile": [
+      "normalizedRelativePath",
+      "byteLength",
+      "sha256"
+    ],
+    "archivePayloadFileCount": 99,
+    "canonicalPayloadFileCount": 99,
+    "exactMatchCount": 99,
+    "mismatchCount": 0,
+    "mismatches": [],
+    "archiveOnlyCount": 0,
+    "archiveOnlyPaths": [],
+    "canonicalOnlyCount": 0,
+    "canonicalOnlyPaths": [],
+    "comparisonSetSha256": "46a3916d7a8b25936db181d2b7e24d9e0658667663af3068785d03e72fe656a0",
+    "comparisonSetEncoding": "UTF-8 of path<TAB>bytes<TAB>sha256 rows sorted by normalized path and joined with LF"
+  },
+  "authorityAndImpact": {
+    "archiveAuthority": "current-implementation",
+    "archiveUsage": "porting-approved",
+    "workingSource": "inputs/game-reference",
+    "sourceConfigConclusionsChanged": false,
+    "sourceLayoutConclusionsChanged": false,
+    "runtimeEvidenceConclusionsChanged": false,
+    "baseCorrectiveInvalidationRequired": false,
+    "downstreamAction": "Rehydrate consumers so the archive provenance evidence is visible; do not invalidate the Base corrective work."
+  },
+  "acceptance": {
+    "REF-ARCHIVE-001": "PASS",
+    "REF-ARCHIVE-EQUIV-001": "PASS",
+    "REF-ARCHIVE-IMPACT-001": "PASS"
+  }
+}

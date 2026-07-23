@@ -1,0 +1,11 @@
+Corrective Base Layer build evidence
+
+Artifact: build/web-mobile-001
+Build: Cocos Creator Web Mobile, succeeded 2026-07-23 15:59:56 in 12 seconds.
+Preview: http://127.0.0.1:7456/
+Scenes in assets/main/config.json:
+- db://assets/app/gameplay/lab/BaseLayerLab.scene
+- db://assets/app/gearbox/lab/GearboxLab.scene
+index.html SHA-256: B7D94252FD86ACCB2D516208F661CADCC829B2DA9C6C1C60886DF3E042F4CBBA
+assets/main/config.json SHA-256: 0B8BA581F33D8873C25CBAEEFB257300661BDD5F6862D82BCC338BAC1099636F
+Runtime console errors: 0.

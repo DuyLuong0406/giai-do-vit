@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-approved-gate0-base-handoff",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Compact corrected Gate 0 handoff for the Base owner starting current Stage 1 contract refreeze.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 12000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": "docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md",
+      "purpose": "Exact corrected Gate 0 approval, approved baseline commit and closed downstream gate boundaries.",
+      "required": true,
+      "sha256": "601b81d788982be1b834a6e3edc6cd07b0672949d59589dc1588b92bbce0889e",
+      "tokenEstimate": 1191
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Active owner order and required Base/config contract exit evidence.",
+      "required": true,
+      "sha256": "df9d97f3d7198fe4e743f63f2018f68ca67a2b952984097df8a4aea49aa4f0a7",
+      "tokenEstimate": 2056
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage1-record-corrected-gate0-approval-20260720.json",
+      "purpose": "Lifecycle and verification receipt proving corrected Gate 0 approval and ordered Stage 1 activation.",
+      "required": true,
+      "sha256": "ab37f023f50c501c53e539095e5d10f4538c5a48660273a0f0fba12ff39ae4d6",
+      "tokenEstimate": 3102
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage0-rebase-source-aligned-base-design-20260720.json",
+      "purpose": "Current corrected Base design/config decisions, validation evidence and known proof gaps entering Stage 1.",
+      "required": true,
+      "sha256": "9b62bd97c7e9f9f66d0c9fe5001ea7b7e3c5b90c1eda8ab4de967d63245c4c85",
+      "tokenEstimate": 1778
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.863Z"
+}

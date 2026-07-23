@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-refreeze-player-level-access-contract",
+  "ownerLayerId": "neutral-contracts",
+  "purpose": "Failure evidence for corrective task stage1-refreeze-player-level-access-contract.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 858,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.830Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage1-player-level-selector-evidence-20260721.md",
+      "purpose": "Failure S1-NEUTRAL-SELECTOR-STATE-20260721: The catalog-only resolver cannot represent locked playable completed-replayable states or the pass-only progression command required by the new Project authority.",
+      "required": true,
+      "sha256": "dad959ef2416af3ebd7e236cc07e49278bbef760b4b1b77ff17939091e4387d2",
+      "tokenEstimate": 858
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-010",
+  "objective": "Observe the sequential full-tray failure path and bound the untested reservation race.",
+  "status": "closed-constrained-unobservable",
+  "actions": [
+    "Observe an automatic-drain sequence using sequential Chrome canvas input calls.",
+    "Create a tray with four committed screws and route a fifth nonmatching screw into it.",
+    "Observe failure and activate 'Trở lại'."
+  ],
+  "artifacts": [
+    "01-auto-drain-race-start.jpg",
+    "02-auto-drain-race-after-inputs.jpg",
+    "03-auto-drain-race-draining.jpg",
+    "04-auto-drain-race-settled.jpg",
+    "05-tray-four-pre-fifth.jpg",
+    "06-fifth-screw-departs.jpg",
+    "07-fifth-screw-arrives.jpg",
+    "08-full-tray-failure-modal.jpg",
+    "09-failure-returns-selector-level-2.jpg"
+  ],
+  "observations": [
+    { "claim": "A fifth sequential nonmatching screw produced the 'Thất bại' modal with 'Trở lại'.", "status": "observed" },
+    { "claim": "The failure action returned to the selector at display level 2/highest unlocked, not directly to a retry board.", "status": "observed-with-action-context", "note": "The selector JPEG is shared with other route end states; the route is established by the recorded action sequence." },
+    { "claim": "Files 01 through 04 prove a true simultaneous sub-frame reservation race.", "status": "not-claimed", "note": "Inputs were sequential; filenames are legacy labels only." },
+    { "claim": "The seventh image is a committed fifth tray screw.", "status": "not-claimed", "note": "The image still shows an enlarged/in-flight screw; the later failure modal proves terminal outcome, not its exact commit frame." },
+    { "claim": "Reservation suppression under truly simultaneous taps matches static logic.", "status": "constrained-unobservable" }
+  ],
+  "limitations": [
+    "The true sub-frame race remains anchored only by compiled static logic.",
+    "No event-level commit timestamp or audio trace exists."
+  ]
+}

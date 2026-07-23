@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage3-correct-opening-eof-whitespace",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage3-correct-opening-eof-whitespace.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 510,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.832Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/project/failures/stage3-opening-eof-whitespace-20260722.md",
+      "purpose": "Failure stage3-opening-eof-whitespace-20260722: git diff --cached --check found exactly one extra blank line at EOF in the completed Stage 3 opening document; remove only that byte and correct bound receipt metadata.",
+      "required": true,
+      "sha256": "d12b3b6729471f286faa48a54ff2e471f3e05e23db1f89194f54f65dca06e2f3",
+      "tokenEstimate": 510
+    }
+  ]
+}

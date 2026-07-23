@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-current-reference-rebase-input",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Developer withdrawal, new portrait evidence inventory and original runtime/source authority for the reference corrective owner.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 30000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Canonical failure, surviving direct intent and gate hold.",
+      "required": true,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
+    },
+    {
+      "path": ".agent-work/intake/user-portrait-targets-20260720.json",
+      "purpose": "Byte, dimension, hash, path and provisional checkpoint inventory for the eleven new PNGs.",
+      "required": true,
+      "sha256": "7048185bdebc4c17e9176764e2f6076824b13aa766a64c2ba17064ba3f83983a",
+      "tokenEstimate": 1097
+    },
+    {
+      "path": "docs/reference/evidence/runtime/README.md",
+      "purpose": "Runtime evidence usage and limitation boundary.",
+      "required": true,
+      "sha256": "793bc875403cbe4488886493cf7e578fd8399f4d53884aaf074eae9d98469492",
+      "tokenEstimate": 278
+    },
+    {
+      "path": "docs/reference/evidence/runtime/capture-manifest.json",
+      "purpose": "Normalized runtime integrity and REF-RT checkpoint authority.",
+      "required": true,
+      "sha256": "ee119ee7a8ae19c717f51052483d1413ae7c24e869eb123fda8808b096a5b50f",
+      "tokenEstimate": 897
+    },
+    {
+      "path": "docs/reference/evidence/runtime/source-capture-manifest.json",
+      "purpose": "Original Chrome capture metadata and checkpoint filenames.",
+      "required": true,
+      "sha256": "8167eb1f649552090b629e82d577c58431960834a2beae9f5397408ac420a916",
+      "tokenEstimate": 1317
+    },
+    {
+      "path": "docs/reference/evidence/runtime/source-artifact-inventory.json",
+      "purpose": "Original runtime artifact hashes and byte inventory.",
+      "required": true,
+      "sha256": "0632f0fc6147358386311adca8655c8aac4435da16e57cc245df5592ae4651ab",
+      "tokenEstimate": 3169
+    },
+    {
+      "path": "docs/reference/product/RUNTIME-EVIDENCE.md",
+      "purpose": "Existing bounded interpretation of REF-RT-001 through REF-RT-012.",
+      "required": true,
+      "sha256": "8bc8c8295d0c9eb99954c2bd4a9fa57557c3227e600ff3d106b9fec2a31d13c3",
+      "tokenEstimate": 2185
+    },
+    {
+      "path": "inputs/game-reference/manifest.yaml",
+      "purpose": "Original package artifact authority retained after supplement withdrawal.",
+      "required": true,
+      "sha256": "ecc31a6e58bd0f2462793855b8b9f0c8af98a0490d2705b573932efa2cf1e334",
+      "tokenEstimate": 344
+    },
+    {
+      "path": "inputs/game-reference/README.md",
+      "purpose": "Original playable package identity and launch boundary.",
+      "required": true,
+      "sha256": "c7adac1dfc74f2f943c1b0006c4e6e60c2cc9aaf5b4fd1a125ca4ff673ad669c",
+      "tokenEstimate": 74
+    },
+    {
+      "path": "inputs/game-reference/rights/USAGE.md",
+      "purpose": "Original package usage authorization retained by the developer.",
+      "required": true,
+      "sha256": "906f0b7450ef0955eaafa32f1d5a3382b389835710aa1182b0486b5d9c590615",
+      "tokenEstimate": 81
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.854Z"
+}

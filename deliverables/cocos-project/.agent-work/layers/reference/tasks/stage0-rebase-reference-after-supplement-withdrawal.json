@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-rebase-reference-after-supplement-withdrawal",
+  "layerId": "reference",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Rebase reference authority after supplement withdrawal",
+  "acceptanceIds": [
+    "REF-WITHDRAW-001",
+    "REF-RUNTIME-QC-001",
+    "REF-NEW-TARGET-001",
+    "REF-SOURCE-RETAIN-001",
+    "REF-USER-INTENT-001",
+    "REF-COVERAGE-GAP-001",
+    "REF-CONFLICT-WITHDRAW-001",
+    "REF-DOWNSTREAM-001",
+    "REF-CONFIG-001",
+    "REF-ELEMENT-001",
+    "REF-LEVEL-001",
+    "REF-INTAKE-001",
+    "REF-ANALYSIS-001",
+    "REF-COVERAGE-001",
+    "REF-FLOW-001",
+    "REF-ASSET-001"
+  ],
+  "plannedWritePaths": [
+    "docs/reference/SOURCES.md",
+    "docs/reference/GAMEPLAY.md",
+    "docs/reference/UI-FLOW.md",
+    "docs/reference/META.md",
+    "docs/reference/INTAKE.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/CONFLICTS.md",
+    "docs/reference/PORTING.md",
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/reference/evidence",
+    "docs/reference/product",
+    "docs/reference/base-layer",
+    "docs/reference/gearbox",
+    "docs/reference/retention"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "reference",
+    "corrective-stage0-reference-local-verification-corrective",
+    "corrective-stage0-correct-level-config-baseline",
+    "corrective-stage0-rebase-reference-after-supplement-withdrawal",
+    "stage0-current-reference-rebase-input"
+  ],
+  "tokenBudget": 60000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-reference-intake",
+      "stage0-reference-local-verification-corrective",
+      "stage0-correct-level-config-baseline"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage0-correct-level-config-baseline",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "completionEvidencePaths": [
+    "docs/reference/INTAKE.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/CONFLICTS.md",
+    "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+    "docs/reference/base-layer/source-config-census.json",
+    "docs/reference/base-layer/source-layout-census.json",
+    "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+    "docs/reference/evidence/runtime/capture-manifest.json",
+    "docs/reference/REVIEW-GUIDE.md",
+    ".agent-work/layers/reference/receipts/stage0-rebase-reference-after-supplement-withdrawal-20260720.json"
+  ]
+}

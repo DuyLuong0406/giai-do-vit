@@ -1,0 +1,345 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cocos-foundation.local/schemas/agent-work/quality-check-v1.json",
+  "title": "Independent Game Output Quality Check",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "producerTaskId",
+    "producerLayerId",
+    "reviewerLayerId",
+    "status",
+    "reviewRounds",
+    "findings"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,95}$"
+    },
+    "producerTaskId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,95}$"
+    },
+    "producerLayerId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "reviewerLayerId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "evidenceMode": {
+      "type": "string",
+      "enum": ["chrome-visual", "logic-only"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["preflight-blocked", "ready-for-implementation", "fix-required", "passed"]
+    },
+    "creativeFreedomPercent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "targetOutputPackPath": { "type": "string", "minLength": 1 },
+    "resourceReportPath": { "type": "string", "minLength": 1 },
+    "resourceStatus": { "type": "string", "enum": ["pass", "blocked"] },
+    "approvalEvidencePath": { "type": "string", "minLength": 1 },
+    "approvalEvidenceSha256": { "$ref": "#/definitions/sha256" },
+    "verificationPlanPath": { "type": "string", "minLength": 1 },
+    "verificationPlanSha256": { "$ref": "#/definitions/sha256" },
+    "executionPreflightPath": { "type": "string", "minLength": 1 },
+    "executionPreflightSha256": { "$ref": "#/definitions/sha256" },
+    "preflightStatus": { "type": "string", "enum": ["pass", "blocked"] },
+    "modeTransitions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/modeTransition" }
+    },
+    "reviewRounds": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/definitions/playerVisibleReviewRound" },
+          { "$ref": "#/definitions/logicOnlyReviewRound" }
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/finding" }
+    }
+  },
+  "definitions": {
+    "playerVisibleReviewRound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "round",
+        "verdict",
+        "comparisonReportPath",
+        "browser",
+        "runtime",
+        "viewport",
+        "scenarioIds",
+        "evidencePaths",
+        "dimensions",
+        "findingIds",
+        "reviewedAt"
+      ],
+      "properties": {
+        "round": { "type": "integer", "minimum": 1 },
+        "verdict": { "type": "string", "enum": ["fix-required", "pass"] },
+        "comparisonReportPath": { "type": "string", "minLength": 1 },
+        "browser": { "const": "google-chrome" },
+        "runtime": { "type": "string", "enum": ["cocos-browser-preview", "standalone-web"] },
+        "viewport": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "scenarioIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidencePaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visual", "gameFeel", "balancing"],
+          "properties": {
+            "visual": { "type": "string", "enum": ["pass", "fail", "not-applicable"] },
+            "gameFeel": { "type": "string", "enum": ["pass", "fail", "not-applicable"] },
+            "balancing": { "type": "string", "enum": ["pass", "fail", "not-applicable"] }
+          }
+        },
+        "findingIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "reviewedAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "logicOnlyReviewRound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "round",
+        "verdict",
+        "verificationReportPath",
+        "verificationReportSha256",
+        "scenarioIds",
+        "checks",
+        "evidence",
+        "findingIds",
+        "reviewedAt"
+      ],
+      "properties": {
+        "round": { "type": "integer", "minimum": 1 },
+        "verdict": { "type": "string", "enum": ["fix-required", "pass"] },
+        "verificationReportPath": { "type": "string", "minLength": 1 },
+        "verificationReportSha256": { "$ref": "#/definitions/sha256" },
+        "scenarioIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["logic", "runtime", "build"],
+          "properties": {
+            "logic": { "type": "string", "enum": ["pass", "fail"] },
+            "runtime": { "type": "string", "enum": ["pass", "fail"] },
+            "build": { "type": "string", "enum": ["pass", "fail"] }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["logic", "runtime", "build"],
+          "properties": {
+            "logic": { "$ref": "#/definitions/evidencePathBucket" },
+            "runtime": { "$ref": "#/definitions/evidencePathBucket" },
+            "build": { "$ref": "#/definitions/evidencePathBucket" }
+          }
+        },
+        "findingIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "reviewedAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidencePathBucket": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/immutableEvidenceArtifact" }
+    },
+    "immutableEvidenceArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/definitions/sha256" }
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "modeTransition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "transitionReportPath", "transitionReportSha256", "changedAt"],
+      "properties": {
+        "from": { "type": "string", "enum": ["chrome-visual", "logic-only"] },
+        "to": { "type": "string", "enum": ["chrome-visual", "logic-only"] },
+        "transitionReportPath": { "type": "string", "minLength": 1 },
+        "transitionReportSha256": { "$ref": "#/definitions/sha256" },
+        "changedAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "round",
+        "dimension",
+        "severity",
+        "status",
+        "summary",
+        "ownerLayerId",
+        "evidencePaths"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,95}$" },
+        "round": { "type": "integer", "minimum": 1 },
+        "dimension": {
+          "type": "string",
+          "enum": ["resource", "visual", "game-feel", "balancing", "logic", "runtime", "build"]
+        },
+        "severity": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "ownerLayerId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+        "evidencePaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "resolvedAt": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "evidenceMode": { "const": "logic-only" } },
+        "required": ["evidenceMode"]
+      },
+      "then": {
+        "required": [
+          "approvalEvidencePath",
+          "approvalEvidenceSha256",
+          "verificationPlanPath",
+          "verificationPlanSha256",
+          "executionPreflightPath",
+          "executionPreflightSha256",
+          "preflightStatus"
+        ],
+        "not": {
+          "anyOf": [
+            { "required": ["creativeFreedomPercent"] },
+            { "required": ["targetOutputPackPath"] },
+            { "required": ["resourceReportPath"] },
+            { "required": ["resourceStatus"] }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "creativeFreedomPercent",
+          "targetOutputPackPath",
+          "resourceReportPath",
+          "resourceStatus"
+        ],
+        "not": {
+          "anyOf": [
+            { "required": ["approvalEvidencePath"] },
+            { "required": ["approvalEvidenceSha256"] },
+            { "required": ["verificationPlanPath"] },
+            { "required": ["verificationPlanSha256"] },
+            { "required": ["executionPreflightPath"] },
+            { "required": ["executionPreflightSha256"] },
+            { "required": ["preflightStatus"] }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidenceMode": { "const": "logic-only" },
+          "status": { "const": "preflight-blocked" }
+        },
+        "required": ["evidenceMode", "status"]
+      },
+      "then": { "properties": { "preflightStatus": { "const": "blocked" } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidenceMode": { "const": "logic-only" },
+          "status": { "enum": ["ready-for-implementation", "fix-required", "passed"] }
+        },
+        "required": ["evidenceMode", "status"]
+      },
+      "then": { "properties": { "preflightStatus": { "const": "pass" } } }
+    },
+    {
+      "if": {
+        "properties": { "evidenceMode": { "const": "logic-only" } },
+        "required": ["evidenceMode"]
+      },
+      "else": {
+        "allOf": [
+          {
+            "if": {
+              "properties": { "status": { "const": "preflight-blocked" } },
+              "required": ["status"]
+            },
+            "then": { "properties": { "resourceStatus": { "const": "blocked" } } }
+          },
+          {
+            "if": {
+              "properties": { "status": { "enum": ["ready-for-implementation", "fix-required", "passed"] } },
+              "required": ["status"]
+            },
+            "then": { "properties": { "resourceStatus": { "const": "pass" } } }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "enum": ["fix-required", "passed"] } },
+        "required": ["status"]
+      },
+      "then": { "properties": { "reviewRounds": { "minItems": 1 } } }
+    }
+  ]
+}

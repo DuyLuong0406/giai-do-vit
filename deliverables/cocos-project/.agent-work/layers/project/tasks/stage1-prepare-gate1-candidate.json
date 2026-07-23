@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-prepare-gate1-candidate",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Reconcile corrected Stage 1 and prepare the Gate 1 candidate",
+  "acceptanceIds": [
+    "PRJ-S1-GATE1-CANDIDATE-001",
+    "PRJ-S1-GATE1-OWNER-CHAIN-001",
+    "PRJ-S1-GATE1-TEST-EVIDENCE-001",
+    "PRJ-S2-READINESS-BOUNDARY-001",
+    "PRJ-FL-GATE1-CANDIDATE-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/GATE-1-CANDIDATE-20260721.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "base-layer",
+    "neutral-contracts",
+    "retention-level-progression",
+    "gearbox",
+    "stage1-selector-gearbox-handoff",
+    "corrective-stage1-correct-selector-progression-flow",
+    "corrective-stage1-correct-base-shuffle-draw-source-parity"
+  ],
+  "tokenBudget": 150000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-reconcile-selector-progression-authority",
+      "stage1-correct-base-shuffle-draw-source-parity",
+      "stage1-revalidate-neutral-run-after-base-shuffle-parity",
+      "stage1-refreeze-player-level-access-contract",
+      "stage1-refreeze-session-level-progression-from-selector-evidence",
+      "stage1-record-session-progression-learning",
+      "stage1-correct-selector-progression-flow"
+    ],
+    "requestIds": [
+      "stage1-session-level-progression-contract-20260721",
+      "stage1-selector-challenge-gearbox-contract-20260721"
+    ]
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/project/receipts/stage1-prepare-gate1-candidate-20260721.json",
+    "docs/project/GATE-1-CANDIDATE-20260721.md"
+  ]
+}

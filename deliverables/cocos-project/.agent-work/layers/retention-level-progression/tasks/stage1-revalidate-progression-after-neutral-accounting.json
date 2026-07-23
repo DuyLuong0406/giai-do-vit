@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-revalidate-progression-after-neutral-accounting",
+  "layerId": "retention-level-progression",
+  "kind": "revalidation",
+  "status": "invalidated",
+  "title": "Revalidate progression documents after neutral output-accounting correction",
+  "acceptanceIds": [
+    "RET-CON-001"
+  ],
+  "plannedWritePaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md"
+  ],
+  "contextPackIds": [
+    "stage1-level-progression-request",
+    "neutral-contracts",
+    "retention-level-progression",
+    "level-progression-contract"
+  ],
+  "tokenBudget": 50000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-freeze-level-progression-contract",
+      "stage1-correct-neutral-output-accounting"
+    ],
+    "requestIds": [
+      "stage1-freeze-level-progression-contract-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    ".agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json"
+  ],
+  "invalidation": {
+    "failureId": "S1-RET-FINITE-CATALOG-DRIFT",
+    "summary": "Historical progression leaks an unbounded frontier and manufactures index 10 after final clear while retaining an unapproved negative legacy fallback.",
+    "evidencePath": ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
+    "invalidatedAt": "2026-07-20T08:32:48.780Z"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-base-contract-learning-20260720-receipt",
+  "targetTaskId": "stage1-record-base-contract-learning",
+  "producedAt": "2026-07-20T13:49:26.109+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "FIX_READY",
+  "acceptanceIds": [
+    "PRJ-FL-S1-BASE-001"
+  ],
+  "source": {
+    "requestId": "stage1-base-contract-framework-learning-20260720",
+    "requestPath": ".agent-work/requests/stage1-base-contract-framework-learning-20260720.json",
+    "sourceTaskId": "stage1-freeze-config-driven-base-contract",
+    "auditedReceiptPath": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json"
+  },
+  "checkpoint": {
+    "id": "stage1-base-contract-learning-20260720",
+    "kind": "task",
+    "stageOrGate": "Stage 1 Base contract revalidation",
+    "taskId": "stage1-record-base-contract-learning",
+    "outcome": "entries-recorded",
+    "entryIds": [
+      "FW-CAP-002"
+    ]
+  },
+  "learning": {
+    "entryId": "FW-CAP-002",
+    "category": "add-missing",
+    "projectStatus": "open",
+    "frameworkDisposition": "pending",
+    "observation": "The pinned game-kit BaseLayer.run fixes its failure type to BaseRunError, whose closed code union cannot represent level-not-found, invalid-level-config or level-config-integrity. The game therefore requires a project-local extension union and local Base interface/adapter.",
+    "recommendation": "Add a backward-compatible typed Base error extension point, or document and test an explicit project-local extension pattern that preserves domain failures without converting them to runtime-error.",
+    "exactByteDigestPracticeDisposition": "Preserved as verified project evidence without a duplicate keep-good entry because FW-PROC-003 and FW-PROC-004 already record the reusable independent contract/semantic audit practice."
+  },
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-base-contract-learning-20260720.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 27987,
+      "sha256": "84bb3547fcf6dc62b48dd35ea706ff9f1ef569dd2ce4c08c76c9e59da9d578f6"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": ".agent-work/requests/stage1-base-contract-framework-learning-20260720.json",
+      "bytes": 1680,
+      "sha256": "7b1fcff4cfda190aed0808131c45068c68b5ee4997701a1123350b778f45bd88"
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json",
+      "bytes": 8230,
+      "sha256": "7605afffd0a2b17947f4dba33780c0447cf8b79c71c07f7c993c5498a8fdb407"
+    },
+    {
+      "path": "assets/game-kit/src/core/Gearbox.ts",
+      "bytes": 3098,
+      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b"
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "bytes": 16940,
+      "sha256": "37e2e685ea4a985f2f05ee5e0c9671feed587e994d7427f5d1cd35fe360c2560"
+    }
+  ],
+  "hydration": {
+    "tokenEstimate": 42656,
+    "tokenBudget": 50000,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "stage1-approved-gate0-base-handoff",
+      "stage1-base-to-neutral-config-driven-run",
+      "stage1-base-contract-learning-evidence"
+    ]
+  },
+  "verification": [
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-base-contract-learning-20260720",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=7; entries=8; actions=0; pendingEntries=8."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=5, all context-entry-active-output repin warnings for the active project-learning and neutral-contract tasks; activeTasks=2; frameworkRequests=0."
+    },
+    {
+      "command": "PowerShell JSON parse and SHA-256 audit",
+      "exitCode": 0,
+      "result": "Receipt parsed as JSON; FRAMEWORK-IMPROVEMENTS.yaml remained 27,987 bytes with SHA-256 84bb3547fcf6dc62b48dd35ea706ff9f1ef569dd2ce4c08c76c9e59da9d578f6."
+    },
+    {
+      "command": "git diff --check -- docs/project/FRAMEWORK-IMPROVEMENTS.yaml .agent-work/layers/project/receipts/stage1-record-base-contract-learning-20260720.json",
+      "exitCode": 0,
+      "result": "No whitespace errors; Git emitted only the informational LF-to-CRLF working-copy notice."
+    }
+  ],
+  "boundaries": {
+    "gate1": "closed",
+    "stage2": "closed",
+    "runtimeImplementation": "closed",
+    "solver": "closed",
+    "qualityControl": "closed",
+    "baseAcceptanceFinalized": false,
+    "frameworkMutationAuthorized": false,
+    "frameworkMutationPerformed": false,
+    "frameworkChangeRequestCreated": false
+  },
+  "taskLifecycle": {
+    "completedByWorker": false,
+    "taskManifestEdited": false,
+    "requestLifecycleEdited": false,
+    "stageStateEdited": false,
+    "staged": false,
+    "commitCreated": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "frameworkRepositoryEdited": false,
+    "gameKitEdited": false
+  },
+  "orchestratorNext": [
+    "Audit checkpoint stage1-base-contract-learning-20260720 and entry FW-CAP-002 against the accepted request and Base preliminary receipt.",
+    "Repin affected context packs after accepting the report change.",
+    "Complete task lifecycle and request receipt routing only after independent audit; do not infer Gate 1, Stage 2 or runtime approval."
+  ]
+}

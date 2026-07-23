@@ -1,0 +1,31 @@
+{
+  "name": "giai-do-vit",
+  "uuid": "34f07c5a-ade3-46d5-9f4c-3175ac7c3721",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "example": "node tools/run-typescript.mjs examples/vertical-slice/run.ts",
+    "validate:agent-workspace": "node tools/agent-workspace.mjs validate",
+    "refresh:context-packs": "node tools/agent-workspace.mjs refresh --all",
+    "quality:preflight": "node tools/agent-workspace.mjs quality-preflight",
+    "quality:review": "node tools/agent-workspace.mjs quality-review",
+    "validate:framework-learning": "node tools/project-framework-learning.mjs validate",
+    "validate:framework-learning:final": "node tools/project-framework-learning.mjs validate --final",
+    "validate:handoff": "node tools/validate-final-handoff.mjs",
+    "test:game-art": "node --test tools/test/game-art-contracts.test.mjs tools/test/game-art-batch.test.mjs",
+    "validate:cocos-skills": "node tools/validate-cocos-skills-package.mjs",
+    "validate:reference-package": "node tools/validate-reference-package.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "yaml": "2.9.0",
+    "tsx": "4.23.1"
+  },
+  "engines": {
+    "node": ">=20.17.0"
+  },
+  "creator": {
+    "version": "3.8.8"
+  }
+}

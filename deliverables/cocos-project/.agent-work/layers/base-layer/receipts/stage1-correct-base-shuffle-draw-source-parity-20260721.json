@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage1-correct-base-shuffle-draw-source-parity-20260721",
+  "taskId": "stage1-correct-base-shuffle-draw-source-parity",
+  "layerId": "base-layer",
+  "agentId": "base-layer-agent",
+  "createdAt": "2026-07-21T17:48:51.0984646+07:00",
+  "status": "FIX_READY",
+  "headAtVerification": "603b97bc81d5b5470a88d20309aacc028d42063a",
+  "lifecycle": {
+    "taskStatus": "active",
+    "agentRuntimeStatus": "running",
+    "completionOwner": "orchestrator",
+    "workerCompletedLifecycle": false,
+    "hydration": {
+      "tokenEstimate": 95549,
+      "tokenBudget": 150000,
+      "readOrderEntryCount": 43,
+      "readOrderCompletedBeforeActivation": true
+    }
+  },
+  "objective": "Correct BL-CON-003 so Base consumes and reports the compiled source shuffle's final index-zero draw/swap while preserving assignments, target queues, catalog facts, logical palette IDs and public contracts.",
+  "cause": {
+    "causedByTaskId": "stage1-refreeze-base-contract-after-reference-rebase",
+    "failureEvidencePath": ".agent-work/layers/base-layer/failures/stage1-base-shuffle-draw-source-parity-20260721.md",
+    "previousTaskDisposition": "invalidated",
+    "incorrectBehavior": {
+      "loop": "index > 0",
+      "shuffleDrawCount": "holeCount - 1",
+      "swapCount": "holeCount - 1"
+    }
+  },
+  "compiledSourceAuthority": {
+    "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/index.5c69d.js",
+    "bytes": 85317,
+    "sha256": "3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907",
+    "symbol": "C_Customs.shuffle",
+    "loopAnchor": "for(var e=t.length-1;e>=0;e--)",
+    "finding": "The source consumes one shuffle draw/swap at every index from N-1 through 0 inclusive."
+  },
+  "correction": {
+    "loop": "index >= 0",
+    "shuffleDrawCount": "holeCount",
+    "swapCount": "holeCount",
+    "totalConstructionDrawCount": "tripleCount + holeCount",
+    "terminalStep": {
+      "index": 0,
+      "swapIndex": 0,
+      "effect": "no-op"
+    },
+    "noRandomDrawAfterTerminalStep": true,
+    "assignmentOrderChanged": false,
+    "targetColorQueueChanged": false,
+    "initialStateDigestChanged": false,
+    "publicTraceShapeChanged": false
+  },
+  "acceptance": {
+    "acceptanceIds": [
+      "BL-CON-003"
+    ],
+    "cases": {
+      "configuredLevels": 10,
+      "seeds": [
+        0,
+        305419896,
+        3735928559
+      ],
+      "boardSeedCases": 30,
+      "replayBuildsPerCase": 2,
+      "sourceParityOraclePerCase": true,
+      "withoutTerminalNoOpOraclePerCase": true
+    },
+    "levelEightPinnedFixtures": [
+      {
+        "levelIndex": 7,
+        "levelId": "level-08",
+        "randomSeed": 0,
+        "assignmentDigest": "96914d7fa6c722290b737198dcd493554803e204edbff3db00846297bac12e43",
+        "targetColorQueueDigest": "2e2330b499754ce9f999658fdb912713eae34b10e5bdcf22b678042ab6105367",
+        "initialStateDigest": "512f23270b39119e76adc364770e03b51f27e02c1df0bab78627f56a01b17e6e"
+      },
+      {
+        "levelIndex": 7,
+        "levelId": "level-08",
+        "randomSeed": 305419896,
+        "assignmentDigest": "357580c5676f4ad3a187fb0b62b27a5a1b443b97005d508c877cb06aaa6f45c3",
+        "targetColorQueueDigest": "894160907713b291d33caab8eceff9f143abf497963a9aabcaeb3581e53b5020",
+        "initialStateDigest": "1683501f6692caf5c71426207e134c7b13b24bf1f2cbaf54dfe184e12ce05bb5"
+      },
+      {
+        "levelIndex": 7,
+        "levelId": "level-08",
+        "randomSeed": 3735928559,
+        "assignmentDigest": "6bc3c1c329ea5759acb55eaa588a78918fb7674de53c6bd8347ce6853dddff5b",
+        "targetColorQueueDigest": "4870ec3e0753e30e32aac01c08c3f76def3017c605b25a9601b0c59e0d93b2d5",
+        "initialStateDigest": "da22d768bc9690c123775da8d94f98a5f1ac5a1710f24344fac570677cfbaa29"
+      }
+    ]
+  },
+  "scope": {
+    "plannedWritePaths": [
+      "assets/app/gameplay/contracts/level-catalog.ts",
+      "docs/base-layer/MECHANICS.md",
+      "docs/base-layer/DATA.md",
+      "docs/base-layer/TECH.md",
+      "docs/base-layer/INPUT-OUTPUT.md",
+      "docs/base-layer/LAB.md",
+      "docs/base-layer/ACCEPTANCE.md",
+      "docs/base-layer/REVIEW-GUIDE.md",
+      "test/base-layer/stage1/level-catalog-contract.test.ts"
+    ],
+    "privateBasePaths": [
+      ".agent-work/layers/base-layer/failures/stage1-base-shuffle-draw-source-parity-20260721.md",
+      ".agent-work/layers/base-layer/tasks/stage1-correct-base-shuffle-draw-source-parity.json",
+      ".agent-work/layers/base-layer/receipts/stage1-correct-base-shuffle-draw-source-parity-20260721.json"
+    ],
+    "unchangedPublicSurfaces": [
+      "exact ten-level catalog",
+      "logical CONFIGURED_PALETTE_IDS order and names",
+      "Base RunInput/RunOutput/BaseRunError shapes",
+      "Neutral public contracts",
+      "Gearbox contracts",
+      "retention progression contracts"
+    ],
+    "excludedOwners": [
+      "project",
+      "neutral-contracts",
+      "gearbox",
+      "retention-level-progression",
+      "quality-control",
+      "reference"
+    ],
+    "gateAndStageBoundary": "Enabling-only corrective Stage 1 work; Gate 1, Stage 2, runtime gameplay and player-visible production remain closed."
+  },
+  "outputs": [
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "beforeSha256": "84e17f9896d2e44d31674d5a3e19c2b3b2889868f5fabd7542746fe0e403b7ce",
+      "afterSha256": "b3c9715ea4ecf210327ad4444622ffae4ae5112732805d8875f844ca1d90d5ba",
+      "bytes": 56671
+    },
+    {
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "beforeSha256": "d2915a7b309b2a83d973943fed8f548b13aecfe60931b5b8d6bf0497788dc02d",
+      "afterSha256": "da01405037afc8a8331d6692a7c94d3a1bb5852ba4b73d4bd67723800dd0d93b",
+      "bytes": 31755
+    },
+    {
+      "path": "docs/base-layer/MECHANICS.md",
+      "beforeSha256": "f37c7d3a07d7b6e8fab84e16d3890dff59cd5f91aea5cd44d56d6c2817edba55",
+      "afterSha256": "e42ffa552345ec4c6c224428338cac54805231473541aae079eff9a0092d107c",
+      "bytes": 7385
+    },
+    {
+      "path": "docs/base-layer/DATA.md",
+      "beforeSha256": "f269d7d6c42e0c724f46e0aa28967b7c99d25730ba6076216f1dad7c1aaed940",
+      "afterSha256": "69d8bd61a7f15f8786bf50e8f417f4b8b511b1b3207373a6a750d932a64705d6",
+      "bytes": 6757
+    },
+    {
+      "path": "docs/base-layer/TECH.md",
+      "beforeSha256": "9345f570b7cd9cf7c9fd535e79e7af673f51696c7f0d0ee3c78b7e6ccbc05003",
+      "afterSha256": "3bc9869ccf626ca7a9ebbe615d17fbf445ad4de4f31d28adf626ebe739237d3a",
+      "bytes": 6555
+    },
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "beforeSha256": "d62436e9960ddae23c4f2530be42d56e1666542ac1c69c785ddfce6ee4b4f346",
+      "afterSha256": "0cbce2cde8bdeb74074e0fcc9dafdc5e817d2f3ca48d4fc9af393be060dfccaf",
+      "bytes": 7874
+    },
+    {
+      "path": "docs/base-layer/LAB.md",
+      "beforeSha256": "05329d982380cc4e289b42b99a8261b16a352357b15895c95bd92ec33322c757",
+      "afterSha256": "60f41a1bc6221d89d8aa092e182aaf1f073425377d62635d7e01622cca0dfec1",
+      "bytes": 5861
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "beforeSha256": "dd489c7a3f651fab9e64a14b5de1ee273366003629cdf22f69899c89bc5ad6e7",
+      "afterSha256": "9e0c837db2540bdd85e8ae16e8ecd3df4c5cc93bcdce585f61a47288f9151b44",
+      "bytes": 13019
+    },
+    {
+      "path": "docs/base-layer/REVIEW-GUIDE.md",
+      "beforeSha256": "26dffc615031b35aafd16326342635bd8401208e4d25a9017e398a43e8847dbd",
+      "afterSha256": "bad315578e29c5b590c0ff4fb4a1a5b46e500511d3429b6d81b29f63d14a6dbd",
+      "bytes": 10425
+    }
+  ],
+  "preservedArtifacts": [
+    {
+      "path": "docs/base-layer/config/level-config.schema.json",
+      "sha256": "79c16dbbdfaecd91db5f918e1ece6d8823abed018c4d5009cb8de855307e3ab3"
+    },
+    {
+      "path": "docs/base-layer/config/level-catalog.proposed.json",
+      "sha256": "3bab8442e93b2bdcbffa2e7c0e3388b7849ffec82051a5ee3bc422e6afd90050",
+      "catalogCanonicalDigest": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52",
+      "catalogFacts": "10 levels; configured 132 plates/498 holes/166 triples; source 8 layouts/104 plates/393 holes/131 triples"
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397"
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb"
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea"
+    }
+  ],
+  "verification": [
+    {
+      "command": "$env:COCOS_TYPESCRIPT_RUNTIME='native'; node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "result": "PASS; 11/11"
+    },
+    {
+      "command": "$env:COCOS_TYPESCRIPT_RUNTIME='tsx'; node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "result": "PASS; 11/11"
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "result": "PASS; Neutral 18/18"
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\gearbox\\stage1\\finite-contract-traces.test.ts",
+      "result": "PASS; Gearbox 10/10"
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\retention\\level-progression\\stage1\\session-progression-contract.test.ts",
+      "result": "PASS; progression 8/8"
+    },
+    {
+      "command": "npm.cmd run example",
+      "result": "PASS; native vertical-slice output score=100, targetReached=true, actions=3, battle-pass progress=100/tier 1 claimed, softCoins=250",
+      "environmentNote": "PowerShell's npm.ps1 alias is disabled by host execution policy; invoking the exact Windows npm.cmd executable is the equivalent npm run example command."
+    },
+    {
+      "command": "node .agent-work\\layers\\base-layer\\scratch\\validate-level-catalog.mjs",
+      "result": "PASS; valid=true, 964 semantic assertions, 10 boards, configured 132/498/166, source 8/104/393/131"
+    },
+    {
+      "command": "node --test --test-isolation=none .agent-work\\layers\\base-layer\\scratch\\level-catalog.test.mjs",
+      "result": "PASS; 1/1"
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "result": "PASS; layered docs valid, one retention feature folder validated"
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --json",
+      "result": "PASS; valid=true, zero errors, one active task; only expected context-entry-active-output repin warnings"
+    },
+    {
+      "command": "rg -n \"^import\" assets\\app\\gameplay\\contracts\\level-catalog.ts",
+      "result": "PASS; exactly one import, game-kit Result only"
+    },
+    {
+      "command": "rg forbidden Base dependency patterns against assets/app/gameplay/contracts/level-catalog.ts",
+      "result": "PASS; zero matches for FeatureRegistry, EventHub, wallet, storage, retention, progression mutation, Neutral contracts, docs, .agent-work, reference inputs or framework checkout paths"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- <nine planned Base output paths>",
+      "result": "PASS; zero whitespace errors"
+    }
+  ],
+  "expectedActiveTaskWarnings": {
+    "code": "context-entry-active-output",
+    "meaning": "Affected context packs must be repinned by the orchestrator before lifecycle completion.",
+    "blockingFixReadyHandoff": false
+  },
+  "stage2VisualBindingHandoff": {
+    "status": "audited-out-of-scope-not-applied",
+    "meaning": "These are source-enum visual resource bindings, not changes to Stage 1 logical palette IDs.",
+    "bindings": [
+      "0 -> pink asset ef/f1",
+      "1 -> yellow asset 76/d3",
+      "2 -> orange asset 40/1d",
+      "3 -> green asset 02/82",
+      "4 -> brown asset 80/24"
+    ]
+  },
+  "reviewGuide": "docs/base-layer/REVIEW-GUIDE.md",
+  "knownLimitations": [
+    "This proves deterministic construction and source RNG trace parity, not legal tap-order solvability.",
+    "No runtime Base, Cocos scene, production Lab, Browser Preview evidence or player-visible QC is produced.",
+    "Catalog media runtime paths remain null and Stage 2 remains closed."
+  ],
+  "handoff": {
+    "disposition": "FIX_READY",
+    "workerMustNotCompleteTask": true,
+    "workerMustNotCommit": true,
+    "nextActions": [
+      "Orchestrator reviews this receipt and the Completion Review Guide.",
+      "Stable project agent records the coherent-deliverable project-to-framework learning checkpoint.",
+      "Orchestrator repins affected context packs and revalidates the invalidated downstream chain.",
+      "Orchestrator alone completes the corrective lifecycle and decides later gate activation."
+    ],
+    "nextUnopenedGate": "Gate 1"
+  }
+}

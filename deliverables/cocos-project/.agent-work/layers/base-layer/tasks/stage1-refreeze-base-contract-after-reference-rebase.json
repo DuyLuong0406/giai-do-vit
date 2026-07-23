@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-refreeze-base-contract-after-reference-rebase",
+  "layerId": "base-layer",
+  "kind": "corrective",
+  "status": "invalidated",
+  "title": "Refreeze the Base contract after the corrected Gate 0 catalog",
+  "acceptanceIds": [
+    "BL-GD-001",
+    "BL-CONFIG-001",
+    "BL-CONFIG-002",
+    "BL-ELEMENT-001",
+    "BL-LEVEL-001",
+    "BL-LEVEL-002",
+    "BL-DURATION-001",
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gameplay/contracts/level-catalog.ts",
+    "docs/base-layer/GD.md",
+    "docs/base-layer/MECHANICS.md",
+    "docs/base-layer/BALANCING.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ELEMENTS.md",
+    "docs/base-layer/UI-UX.md",
+    "docs/base-layer/TECH.md",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/LEVEL-CONFIG.md",
+    "docs/base-layer/LEVEL-CATALOG.md",
+    "docs/base-layer/CONFIG-CENSUS.md",
+    "docs/base-layer/config/level-config.schema.json",
+    "docs/base-layer/config/level-catalog.proposed.json",
+    "docs/base-layer/LAB.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    "test/base-layer/stage1/level-catalog-contract.test.ts"
+  ],
+  "contextPackIds": [
+    "base-layer",
+    "base-contract",
+    "stage0-base-config-baseline",
+    "stage0-reference-config-baseline",
+    "stage1-approved-gate0-base-handoff",
+    "corrective-stage1-refreeze-base-contract-after-reference-rebase"
+  ],
+  "tokenBudget": 150000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-corrected-gate0-approval",
+      "stage0-rebase-source-aligned-base-design",
+      "stage0-rebase-reference-after-supplement-withdrawal",
+      "stage0-rebase-qc-targets-to-current-evidence"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage1-freeze-config-driven-base-contract",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "completionEvidencePaths": [
+    ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "test/base-layer/stage1/level-catalog-contract.test.ts"
+  ],
+  "invalidation": {
+    "failureId": "stage1-base-shuffle-draw-source-parity-20260721",
+    "summary": "Compiled C_Customs consumes the final i=0 Fisher-Yates draw/swap; Base trace incorrectly records N-1.",
+    "evidencePath": ".agent-work/layers/base-layer/failures/stage1-base-shuffle-draw-source-parity-20260721.md",
+    "invalidatedAt": "2026-07-21T10:36:11.582Z"
+  }
+}

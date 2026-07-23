@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-implement-selector-ui-and-cocos-gearbox-lab",
+  "layerId": "gearbox",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Implement the config-driven selector UI and Cocos GearboxLab",
+  "acceptanceIds": [
+    "GBX-S3-UI-CATALOG-001",
+    "GBX-S3-UI-STATES-001",
+    "GBX-S3-UI-LOCKED-001",
+    "GBX-S3-UI-CHALLENGE-001",
+    "GBX-S3-UI-BASE-RETURN-001",
+    "GBX-S3-COCOS-LAB-001",
+    "GBX-S3-RUNTIME-BRIDGE-001",
+    "GBX-S3-IMPORT-001"
+  ],
+  "plannedWritePaths": [
+    ".game-art/ui/gearbox-selector/layout-spec.json",
+    ".game-art/ui/gearbox-selector/runtime-resource-map.json",
+    "assets/app/gearbox/lab/CocosGearboxLabComponent.ts",
+    "assets/app/gearbox/lab/GearboxLab.scene",
+    "assets/app/gearbox/resources/selector",
+    "extensions/gearbox-lab",
+    "test/gearbox/stage3/cocos-gearbox-lab.test.ts",
+    "docs/evidence/gearbox/selector-ui",
+    "docs/gearbox/ACCEPTANCE.md",
+    "docs/gearbox/LAB.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "base-contract",
+    "gearbox",
+    "stage3-gearbox-opening-handoff",
+    "stage3-selector-inventory-output",
+    "stage1-player-level-selector-evidence",
+    "stage1-selector-reference-handoff"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-implement-base-layer-ten-levels",
+      "stage2-reconfigure-and-review-base-logic-only",
+      "stage3-implement-two-phase-gearbox-core",
+      "stage3-inventory-selector-ui",
+      "stage3-audit-cocos-core-metadata",
+      "stage3-own-gearbox-root-metadata",
+      "stage3-adopt-approved-logic-only-qc-contract",
+      "stage3-preflight-selector-ui-and-cocos-gearbox-lab"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "player-visible",
+    "qualityCheckId": "qc-stage3-selector-ui-and-cocos-gearbox-lab",
+    "evidenceMode": "logic-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/02/VERIFICATION.md",
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/02/logic/test-output.txt",
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/02/runtime/cocos-runtime-trace.json",
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/02/build/build-and-boot.txt",
+    "docs/gearbox/STAGE3-REVIEW-GUIDE.md"
+  ],
+  "invalidation": {
+    "failureId": "VISUAL-GBX-UI-20260723",
+    "summary": "Developer visual review found mojibake text, incorrect portrait scaling/letterboxing and selector composition drift across menu states.",
+    "evidencePath": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260723.md",
+    "invalidatedAt": "2026-07-23T08:10:44.280Z"
+  }
+}

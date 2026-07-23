@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-meta-feature-defer-request",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Current corrected approval, completed Base and completed Neutral evidence for re-deciding Stage 1 meta and unsafe-legacy deferrals; the prior request and meta document are historical inputs to reconcile, not completion authority.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 16000,
+  "dependsOn": [
+    "project-core",
+    "framework-learning",
+    "stage1-approved-gate0-base-handoff",
+    "stage1-base-to-neutral-config-driven-run"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/requests/stage1-meta-feature-deferrals-20260720.json",
+      "purpose": "Historical requested behavior and acceptance surface to re-evaluate; its old completed target task and receipt are superseded.",
+      "required": true,
+      "sha256": "1de839a99ed0806c03dfb7c60cc4065a1254638a40707285fb16d75cdd0b9fec",
+      "tokenEstimate": 605
+    },
+    {
+      "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+      "purpose": "Superseded project-owned decision draft that this corrective task must reconcile, not current authority.",
+      "required": true,
+      "sha256": "7eb84cc1c407531e9d4923abb9053ec8064a606a4b5ab15bc07133cdc158088c",
+      "tokenEstimate": 1730
+    },
+    {
+      "path": ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md",
+      "purpose": "Finite-frontier and unsafe-legacy failure evidence that still requires an explicit current project decision.",
+      "required": true,
+      "sha256": "45a2b5cec3f8105beb197aec6ca02b6548350326ebf6eec7a7b8bcd2446e66c7",
+      "tokenEstimate": 1101
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/tasks/stage1-refreeze-neutral-run-after-reference-rebase.json",
+      "purpose": "Completed current Neutral lifecycle and bounded run/catalog acceptance scope.",
+      "required": true,
+      "sha256": "e258ea27267d863bc8d95c43cb4d6e5a27ad8608aacd1fd590f52aa1c4900282",
+      "tokenEstimate": 429
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "purpose": "Current Neutral output hashes, verification, explicit exclusions and project-meta handoff evidence.",
+      "required": true,
+      "sha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810",
+      "tokenEstimate": 3807
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.896Z"
+}

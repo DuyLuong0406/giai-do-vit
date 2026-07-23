@@ -1,0 +1,53 @@
+schemaVersion: 1
+
+package:
+  id: giai-do-vit-provider-archive-20260720
+  title: Giai Do Vit Provider Archive 1079
+  version: "1.0.0"
+  providedBy: project-owner
+  providedAt: 2026-07-20
+  notes: Exact provider ZIP supplied after Gate 0 was reopened; retained byte-for-byte for provenance and equivalence verification against the canonical extracted package.
+
+artifacts:
+  - id: original-source-code
+    category: source-code
+    status: missing
+    notes: The archive contains a compiled Cocos web build, not original Cocos authoring source.
+
+  - id: original-game-design
+    category: game-design
+    status: missing
+
+  - id: original-user-flow
+    category: user-flow
+    status: missing
+
+  - id: original-visual-assets
+    category: art-visual
+    status: partial
+    locationType: path
+    location: archive/giai-do-vit__1079.zip
+    completeness: unknown
+    authority: visual-reference
+    usage: production-approved
+    notes: Assets are embedded in the compiled-build archive; use the canonical extracted package after hash equivalence is verified.
+
+  - id: original-product-link
+    category: product-link
+    status: missing
+
+  - id: provider-playable-archive
+    category: playable-build
+    status: provided
+    locationType: path
+    location: archive/giai-do-vit__1079.zip
+    completeness: complete
+    authority: current-implementation
+    usage: porting-approved
+    platform: web
+    notes: ZIP SHA-256 2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631; 4,690,453 bytes; internal entry giai-do-vit__1079/web/game.choingay.vn/screw-puzzle/index.html.
+
+rights:
+  declarationPath: rights/USAGE.md
+  defaultUsage: porting-approved
+  notes: The project owner explicitly directed Codex to use this reference archive; earlier authorization to port and reuse its code/assets/audio/font remains in force.

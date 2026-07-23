@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage0-reopen-project-baseline",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage0-reopen-project-baseline.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 638,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.828Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+      "purpose": "Failure PRJ-LEVEL-CONFIG-001: Developer reopened Gate 0 and replaced the old eight-layout scope with a proposed ten-level, approximately thirty-minute, fully config-driven baseline.",
+      "required": true,
+      "sha256": "d9d26d21b5fd761fe4262a0f1faf519b1343ede846b5dfe629e43d1f6f52d556",
+      "tokenEstimate": 638
+    }
+  ]
+}

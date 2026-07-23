@@ -31,7 +31,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/project/GATE-3-APPROVAL-20260723.md",
     "docs/project/STAGE-4-OPENING-20260723.md",

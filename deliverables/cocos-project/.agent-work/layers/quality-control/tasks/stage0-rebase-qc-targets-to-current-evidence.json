@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-rebase-qc-targets-to-current-evidence",
+  "layerId": "quality-control",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Rebase QC targets to current portrait and runtime evidence",
+  "acceptanceIds": [
+    "QC-RT-TARGET-001",
+    "QC-RT-COVERAGE-001",
+    "QC-RT-BOUNDARY-001",
+    "QC-RT-VIEWPORT-001",
+    "QC-RT-PREFLIGHT-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/stage0-level-config-baseline"
+  ],
+  "contextPackIds": [
+    "quality-control",
+    "stage0-level-target-source",
+    "corrective-stage0-rebase-qc-targets-to-current-evidence"
+  ],
+  "tokenBudget": 30000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-rebase-reference-after-supplement-withdrawal"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage0-catalog-level-targets",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "completionEvidencePaths": [
+    "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+    "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
+    "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+    "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md",
+    ".agent-work/layers/quality-control/receipts/stage0-rebase-qc-targets-to-current-evidence-20260720.json"
+  ]
+}

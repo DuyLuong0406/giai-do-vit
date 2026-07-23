@@ -33,8 +33,8 @@
       "path": "assets/app/gameplay/presentation/CocosBaseLayerComponent.ts",
       "purpose": "Approved Stage 2 production Base component and public runLevel port consumed structurally by the Gearbox adapter.",
       "required": true,
-      "sha256": "f372c11f1c10a2dd22cc5b2ba330c66a7d0476e9071bb068ea8fa1bb20c6e1ac",
-      "tokenEstimate": 6692
+      "sha256": "bd84446a587a8a1303e00bd4ff6254e9e0054d5f61808b5d3e34d1b261c2d2e9",
+      "tokenEstimate": 6912
     },
     {
       "path": "assets/game-kit/src/core/Gearbox.ts",
@@ -86,5 +86,5 @@
       "tokenEstimate": 1722
     }
   ],
-  "generatedAt": "2026-07-23T07:34:12.950Z"
+  "generatedAt": "2026-07-23T09:16:40.960Z"
 }

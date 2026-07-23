@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "stage4-implement-level-progression-runtime",
+  "layerId": "retention-level-progression",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Implement production level progression retention feature",
+  "acceptanceIds": [
+    "RET-S4-LP-001",
+    "RET-S4-LP-002",
+    "RET-S4-LP-003",
+    "RET-S4-LP-004",
+    "RET-S4-LP-005",
+    "RET-S4-LP-006",
+    "RET-S4-LP-007",
+    "RET-S4-LP-008"
+  ],
+  "plannedWritePaths": [
+    "assets/app/retention/level-progression",
+    "docs/retention/level-progression",
+    "test/retention/level-progression/stage4"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "retention-level-progression",
+    "level-progression-contract",
+    "gearbox",
+    "stage3-gearbox-opening-handoff"
+  ],
+  "tokenBudget": 120000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-refreeze-session-level-progression-from-selector-evidence",
+      "stage3-implement-two-phase-gearbox-core",
+      "stage3-implement-selector-ui-and-cocos-gearbox-lab"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    "docs/retention/level-progression/STAGE4-REVIEW-GUIDE.md",
+    ".agent-work/layers/retention-level-progression/receipts/stage4-implement-level-progression-runtime-20260723.json",
+    "test/retention/level-progression/stage4/level-progression-feature.test.ts"
+  ]
+}

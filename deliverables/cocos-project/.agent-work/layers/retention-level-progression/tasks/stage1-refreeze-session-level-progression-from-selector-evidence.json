@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-refreeze-session-level-progression-from-selector-evidence",
+  "layerId": "retention-level-progression",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Refreeze independent session level progression from selector evidence",
+  "acceptanceIds": [
+    "RET-SESSION-001",
+    "RET-SESSION-002",
+    "RET-SESSION-003",
+    "RET-SESSION-004",
+    "RET-SESSION-005",
+    "RET-SESSION-006",
+    "RET-SESSION-007",
+    "RET-SESSION-008"
+  ],
+  "plannedWritePaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md",
+    "test/retention/level-progression/stage1/session-progression-contract.test.ts",
+    "test/retention/level-progression/stage1/finite-progression-contract.test.ts"
+  ],
+  "contextPackIds": [
+    "retention-level-progression",
+    "stage1-selector-session-progression-handoff"
+  ],
+  "tokenBudget": 80000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-player-level-selector-evidence",
+      "stage1-reconcile-selector-progression-authority",
+      "stage1-refreeze-player-level-access-contract",
+      "stage1-record-player-level-access-learning"
+    ],
+    "requestIds": [
+      "stage1-session-level-progression-contract-20260721",
+      "stage1-remove-stale-progression-policy-test-20260721"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json"
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-level-progression-contract-20260717-receipt",
+  "requestId": "stage1-freeze-level-progression-contract-20260717",
+  "targetTaskId": "stage1-freeze-level-progression-contract",
+  "producedAt": "2026-07-17T07:43:42.2361247Z",
+  "status": "ready-for-review",
+  "acceptanceIds": [
+    "RET-CON-001"
+  ],
+  "changedPaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/retention/level-progression/GD.md",
+      "sha256": "dad5b0b10bc55d0b26e8b2121663dabee2b8bbf802f2615a12ecdae0d12a45b2"
+    },
+    {
+      "path": "docs/retention/level-progression/BALANCING.md",
+      "sha256": "13479a622f241ff8eabd71df141b7cbd28af3c2cf97fd56252427999cbee9a89"
+    },
+    {
+      "path": "docs/retention/level-progression/DATA.md",
+      "sha256": "88f902d9a1a2cf922c1ff56332d547314afb7ab8c923f98626d919c19a524297"
+    },
+    {
+      "path": "docs/retention/level-progression/CONTRACT.md",
+      "sha256": "5009115beeae42e6c88e5eebf02425a8cbce7ee81c08cc31aab4ef7425817012"
+    },
+    {
+      "path": "docs/retention/level-progression/MOCKS.md",
+      "sha256": "130e40ecdbda8ab3f00b044d3ca8009e1415133ce89d11844dc2d7fc3a21f0f9"
+    },
+    {
+      "path": "docs/retention/level-progression/ACCEPTANCE.md",
+      "sha256": "865877e83d5c37509c6e3368fb18d875aa3b516f0b129499f64550d58b10bbd3"
+    },
+    {
+      "path": "docs/retention/level-progression/UI-UX.md",
+      "sha256": "761fe759cd8b02ed2cd950b3490d61d9a51258614ee3a2194e227b386ef8b58b"
+    },
+    {
+      "path": "docs/retention/level-progression/ELEMENTS.md",
+      "sha256": "e6dc00da74a1412d59cbbcba7b88db5d20fdd723fcff4445e9a1c06077cb838c"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project D:\\workspace\\cocos-games\\giai-do-vit --task stage1-freeze-level-progression-contract --json",
+    "tokenEstimate": 27212,
+    "tokenBudget": 36000,
+    "readOrderCount": 21,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "neutral-contracts",
+      "stage1-level-progression-request"
+    ]
+  },
+  "contextPacks": [
+    {
+      "id": "project-core",
+      "manifestPath": ".agent-work/generated/context-packs/project-core.json",
+      "manifestSha256": "2c3249a2d709abc1c4f011254ab726ad4bad838a1e47efffa783a47424cade2c",
+      "generatedAt": "2026-07-17T07:14:14.468Z",
+      "ownEntriesTokenEstimate": 7907
+    },
+    {
+      "id": "reference",
+      "manifestPath": ".agent-work/generated/context-packs/reference.json",
+      "manifestSha256": "d6ee59dcc6db376dd8b89f24cd104740e69a8d160c408f517f4112babd506a2c",
+      "generatedAt": "2026-07-17T07:14:14.468Z",
+      "ownEntriesTokenEstimate": 5952
+    },
+    {
+      "id": "neutral-contracts",
+      "manifestPath": ".agent-work/generated/context-packs/neutral-contracts.json",
+      "manifestSha256": "5d53774fdbe30559a0d79337ca5e42d9525c78866e67854bedcc2e0c0095bb46",
+      "generatedAt": "2026-07-17T07:32:25.280Z",
+      "ownEntriesTokenEstimate": 9943
+    },
+    {
+      "id": "stage1-level-progression-request",
+      "manifestPath": ".agent-work/generated/context-packs/stage1-level-progression-request.json",
+      "manifestSha256": "28b36c96388f3c8a69081f5e45fc2406a1c4208b289cc312f08a486c67745a89",
+      "generatedAt": "2026-07-17T07:29:25.822Z",
+      "ownEntriesTokenEstimate": 5164
+    }
+  ],
+  "verification": [
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated with all eight canonical documents."
+    },
+    {
+      "command": "PowerShell byte, trailing-whitespace and relative Markdown link scan over docs/retention/level-progression/*.md",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "All eight documents are ASCII-only, have no trailing whitespace and contain no broken local file link."
+    },
+    {
+      "command": "git -c core.autocrlf=false diff --no-index --check -- NUL <each of eight planned documents>",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Scoped whitespace check passed for all eight untracked document outputs."
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "11 tests passed; 0 failed. Neutral progression queries, advanced/replay/duplicate/conflict shapes, required save for every success and optional literal-2 handoff boundary remain valid."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=0 after the concurrent base-layer task released and affected packs were repinned."
+    }
+  ],
+  "contractDecisions": [
+    "The feature is simple, permanent and independently executable with fake storage and no concrete Base, Gearbox or platform service.",
+    "V1 owns a non-negative-safe-integer frontier and a durable array ledger of immutable advanced/replay receipts keyed uniquely by runId.",
+    "A new replay changes only the ledger; an identical duplicate changes nothing, but advanced, replay and duplicate success all require the named slot to be saved again.",
+    "The public logical SaveSlot ID is exactly giai-do-vit.level-progression. SaveCoordinator physical-key namespacing remains integration-owned and is not duplicated by the feature.",
+    "Raw C_Screw import is a feature-owned bootstrap around the SaveCoordinator boundary because an envelope migrator cannot read a separate legacy key.",
+    "No-radix parseInt(value) or zero semantics, numeric prefixes and every valid non-negative index including 51 are preserved without a product clamp.",
+    "Negative parsed legacy state reports invalid-legacy-state and falls back to zero only as a proposed Gate 1 policy pending explicit developer approval.",
+    "Visible progression facts are typed inputs to Gearbox-owned selector/result presentation; retention owns no production Cocos nodes and never calls the optional first-clear handoff."
+  ],
+  "reviewGuide": {
+    "objective": "Review one complete Stage 1 specification for the independently testable level-progression feature without treating it as implementation or developer Gate 1 approval.",
+    "expectedEndState": "The reviewer confirms private v1 ownership, one-time exact-parser legacy bootstrap, durable idempotent advanced/replay receipts, save-visible retry semantics, no Base dependency and a presentation boundary that leaves concrete selector/result UI with Gearbox.",
+    "criticalDecisions": [
+      "The v1 ledger persists first executions of both advanced and replay commands; no silent pruning is allowed in v1 because duplicate/conflict behavior must survive reload.",
+      "Every successful command result, including an identical duplicate retry, requires SaveCoordinator to save the public slot again.",
+      "A valid v1 slot prevents all future C_Screw reads; migration is complete only after the v1 save succeeds.",
+      "The negative legacy fallback is deliberately proposed, visible in acceptance evidence and still pending developer Gate 1 approval.",
+      "Visual-approved progression states do not transfer selector/result node or asset ownership away from Gearbox."
+    ],
+    "reviewOrder": [
+      "docs/retention/level-progression/ACCEPTANCE.md",
+      "docs/retention/level-progression/DATA.md",
+      "docs/retention/level-progression/CONTRACT.md",
+      "docs/retention/level-progression/GD.md",
+      "docs/retention/level-progression/BALANCING.md",
+      "docs/retention/level-progression/MOCKS.md",
+      "docs/retention/level-progression/UI-UX.md",
+      "docs/retention/level-progression/ELEMENTS.md",
+      "assets/app/contracts/level-progression.ts",
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      ".agent-work/layers/retention-level-progression/receipts/stage1-freeze-level-progression-contract-20260717.json"
+    ],
+    "verification": [
+      "Run node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs . and expect a pass for one retention folder.",
+      "Run node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts and expect 11/11 passing.",
+      "Run node tools/agent-workspace.mjs validate --project . --full --json and expect valid=true with zero errors and warnings."
+    ],
+    "knownLimitations": [
+      "This headless Stage 1 task writes specifications only; no retention source, feature Lab, feature-owned tests, storage adapter or player-visible Cocos output exists yet.",
+      "The raw C_Screw bootstrap and integration-resolved physical slot key must be implemented and failure-tested in Stage 4/5.",
+      "Reload/parser/index-51 behavior is compiled-build/static evidence rather than instrumented reference runtime evidence.",
+      "Player-visible lock/unlock/first-clear/replay states require later QC preflight and Google Chrome evidence."
+    ],
+    "nextUnopenedGate": "Stage 2 remains unopened until every Stage 1 owner receipt, full gate validation, framework-learning checkpoint and explicit developer Gate 1 approval pass."
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false,
+    "futureVisualMode": "visual-approved"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "Only the eight game-owned retention documents and this private layer receipt were written."
+  }
+}

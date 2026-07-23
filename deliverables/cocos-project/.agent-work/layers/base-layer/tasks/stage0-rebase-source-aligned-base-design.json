@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-rebase-source-aligned-base-design",
+  "layerId": "base-layer",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Rebase the ten-level Base design to current source and portrait evidence",
+  "acceptanceIds": [
+    "BL-GD-001",
+    "BL-CONFIG-001",
+    "BL-CONFIG-002",
+    "BL-ELEMENT-001",
+    "BL-LEVEL-001",
+    "BL-LEVEL-002",
+    "BL-DURATION-001",
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "plannedWritePaths": [
+    "docs/base-layer/GD.md",
+    "docs/base-layer/MECHANICS.md",
+    "docs/base-layer/BALANCING.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ELEMENTS.md",
+    "docs/base-layer/UI-UX.md",
+    "docs/base-layer/TECH.md",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/LEVEL-CONFIG.md",
+    "docs/base-layer/LEVEL-CATALOG.md",
+    "docs/base-layer/CONFIG-CENSUS.md",
+    "docs/base-layer/config/level-config.schema.json",
+    "docs/base-layer/config/level-catalog.proposed.json",
+    "docs/base-layer/LAB.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/base-layer/REVIEW-GUIDE.md"
+  ],
+  "contextPackIds": [
+    "base-layer",
+    "reference",
+    "stage0-reference-config-baseline",
+    "stage0-level-target-source",
+    "stage0-quality-target-baseline",
+    "corrective-stage0-normalize-config-driven-base-design",
+    "corrective-stage0-rebase-source-aligned-base-design"
+  ],
+  "tokenBudget": 90000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-record-withdrawal-and-reopen-gate0",
+      "stage0-rebase-reference-after-supplement-withdrawal",
+      "stage0-rebase-qc-targets-to-current-evidence"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage0-normalize-config-driven-base-design",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "completionEvidencePaths": [
+    "docs/base-layer/GD.md",
+    "docs/base-layer/MECHANICS.md",
+    "docs/base-layer/BALANCING.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ELEMENTS.md",
+    "docs/base-layer/UI-UX.md",
+    "docs/base-layer/TECH.md",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/LEVEL-CONFIG.md",
+    "docs/base-layer/LEVEL-CATALOG.md",
+    "docs/base-layer/CONFIG-CENSUS.md",
+    "docs/base-layer/config/level-config.schema.json",
+    "docs/base-layer/config/level-catalog.proposed.json",
+    "docs/base-layer/LAB.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    ".agent-work/layers/base-layer/receipts/stage0-rebase-source-aligned-base-design-20260720.json"
+  ]
+}

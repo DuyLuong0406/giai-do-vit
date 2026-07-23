@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-record-gate3-approval-open-stage4",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record Gate 3 approval and open Stage 4",
+  "acceptanceIds": [
+    "GATE3-APPROVAL-001",
+    "STAGE4-OPEN-001",
+    "PROJECT-LEARNING-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/GATE-3-APPROVAL-20260723.md",
+    "docs/project/STAGE-4-OPENING-20260723.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "stage3-gearbox-opening-handoff"
+  ],
+  "tokenBudget": 60000,
+  "dependencies": {
+    "taskIds": [
+      "stage3-implement-selector-ui-and-cocos-gearbox-lab",
+      "stage3-implement-two-phase-gearbox-core"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    "docs/project/GATE-3-APPROVAL-20260723.md",
+    "docs/project/STAGE-4-OPENING-20260723.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/gate-3-approval-stage4-opening-20260723.json"
+  ]
+}

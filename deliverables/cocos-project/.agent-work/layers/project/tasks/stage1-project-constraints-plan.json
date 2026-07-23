@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-project-constraints-plan",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Freeze Stage 1 project constraints and ordered implementation plan",
+  "acceptanceIds": [
+    "PRJ-S1-SCOPE-001",
+    "PRJ-S1-ARCH-001",
+    "PRJ-S1-ACCEPT-001",
+    "PRJ-S1-PLAN-001",
+    "PRJ-FL-G1-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "reference",
+    "neutral-contracts",
+    "base-contract",
+    "gearbox",
+    "level-progression-contract",
+    "stage1-gate1-owner-evidence"
+  ],
+  "tokenBudget": 110000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-runtime-framework-learning",
+      "stage0-reference-local-verification-corrective",
+      "stage1-correct-neutral-output-accounting",
+      "stage1-revalidate-base-after-neutral-accounting",
+      "stage1-revalidate-progression-after-neutral-accounting",
+      "stage1-freeze-gearbox-contract"
+    ],
+    "requestIds": [
+      "ref-runtime-learning-20260717",
+      "project-fix-reference-local-verification-20260717",
+      "stage1-freeze-neutral-contracts-20260717",
+      "stage1-freeze-base-run-contract-20260717",
+      "stage1-freeze-gearbox-contract-20260717",
+      "stage1-freeze-level-progression-contract-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md",
+    ".agent-work/layers/project/receipts/stage1-project-constraints-plan-20260717.json"
+  ],
+  "invalidation": {
+    "failureId": "PRJ-LEVEL-CONFIG-001",
+    "summary": "Developer reopened Gate 0 and replaced the old eight-layout scope with a proposed ten-level, approximately thirty-minute, fully config-driven baseline.",
+    "evidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+    "invalidatedAt": "2026-07-20T02:38:36.610Z"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "corrective-visual-base-layer-portrait-20260723",
+  "taskId": "corrective-visual-base-layer-portrait",
+  "layerId": "base-layer",
+  "status": "VERIFIED_BUILD_AND_RUNTIME_SMOKE",
+  "quality": {
+    "mode": "player-visible",
+    "evidenceMode": "logic-only",
+    "visualClaim": false,
+    "manualVisualReview": "developer-owned"
+  },
+  "implementation": {
+    "changedFiles": [
+      "assets/app/gameplay/presentation/CocosBaseLayerComponent.ts"
+    ],
+    "changes": [
+      "Base runtime now uses ResolutionPolicy.SHOW_ALL so the authored 720x1280 portrait composition remains fully visible on narrow browser viewports.",
+      "Base runtime camera clear colour is set to the supplied sky-blue playfield colour, preventing the default grey from leaking into responsive bands.",
+      "Config-driven gameplay, immutable RunInput/RunOutput and Base-owned ports remain unchanged.",
+      "Base presentation strings are verified as valid UTF-8 Vietnamese: Cấp độ and Tiến độ."
+    ]
+  },
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none <all test/base-layer/*.test.ts>",
+      "result": "PASS",
+      "summary": "62 tests passed, 0 failed."
+    },
+    {
+      "command": "Cocos Creator 3.8.8 Build task web-mobile-001 (Web Mobile)",
+      "result": "PASS",
+      "summary": "Fresh build succeeded in 12 seconds and includes both BaseLayerLab.scene and GearboxLab.scene."
+    },
+    {
+      "command": "Cocos Browser Preview runtime smoke",
+      "result": "PASS",
+      "summary": "Gearbox Challenge entered Base Layer level 6; Base tap changed puzzle state; close returned to Gearbox; level 7 showed Chưa mở khóa with disabled Challenge and did not enter Base; zero runtime errors."
+    }
+  ],
+  "artifact": {
+    "path": "build/web-mobile-001",
+    "mainConfigSha256": "0B8BA581F33D8873C25CBAEEFB257300661BDD5F6862D82BCC338BAC1099636F",
+    "indexSha256": "B7D94252FD86ACCB2D516208F661CADCC829B2DA9C6C1C60886DF3E042F4CBBA",
+    "scenes": [
+      "db://assets/app/gameplay/lab/BaseLayerLab.scene",
+      "db://assets/app/gearbox/lab/GearboxLab.scene"
+    ]
+  },
+  "runtimeSmoke": {
+    "previewUrl": "http://127.0.0.1:7456/",
+    "result": "PASS",
+    "errors": 0,
+    "warnings": "Only existing Cocos LabelOutline deprecation warnings were observed.",
+    "logicChecks": [
+      "Gearbox Challenge enters Base Layer",
+      "Base interaction changes puzzle state",
+      "Base close returns to Gearbox",
+      "Locked level 7 keeps Challenge disabled and does not enter Base"
+    ]
+  },
+  "knownLimitations": [
+    "No screenshot or visual QC evidence is produced under the approved logic-only QC policy.",
+    "Developer-owned final visual confirmation against reference evidence remains separate from logic-only QC."
+  ],
+  "nextOwnerAction": "Developer confirms final visual fidelity; orchestrator refreshes handoff and opens Gate 5 review."
+}

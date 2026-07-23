@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-visual-gearbox-preflight",
+  "layerId": "quality-control",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Prepare logic-only QC preflight for corrective Gearbox selector visual task",
+  "acceptanceIds": [
+    "QC-CORRECTIVE-GBX-PREFLIGHT-001",
+    "QC-CORRECTIVE-GBX-LOGIC-BOUNDARY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/corrective-visual-gearbox-selector-menu"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "quality-control",
+    "gearbox",
+    "stage3-gearbox-opening-handoff",
+    "stage3-selector-inventory-output",
+    "corrective-corrective-visual-gearbox-selector-menu"
+  ],
+  "tokenBudget": 160000,
+  "dependencies": {
+    "taskIds": [
+      "corrective-visual-gearbox-selector-menu"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/corrective-visual-gearbox-selector-menu/VERIFICATION-PLAN.md",
+    "docs/quality/corrective-visual-gearbox-selector-menu/EXECUTION-PREFLIGHT.md",
+    ".agent-work/quality/qc-corrective-visual-gearbox-selector-menu.json"
+  ]
+}

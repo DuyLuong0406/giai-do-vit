@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-neutral-contracts-20260717-receipt",
+  "requestId": "stage1-freeze-neutral-contracts-20260717",
+  "targetTaskId": "stage1-freeze-neutral-contracts",
+  "producedAt": "2026-07-17T07:30:00.1669348Z",
+  "status": "ready-for-review",
+  "acceptanceIds": [
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-PROG-001",
+    "NC-PROG-002",
+    "NC-PROG-003",
+    "NC-PROG-004"
+  ],
+  "changedPaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-progression.ts",
+    "assets/app/contracts/first-clear-handoff.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "outputHashes": [
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "sha256": "61cc04b365773af0275afb8737cfa90929ad7bfbd7c47cf17429b0b7fddebfff"
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "sha256": "b03e4cc0537a84a685998d9838575a55c3809b01c282b4fe2e7842c81b5dc61b"
+    },
+    {
+      "path": "assets/app/contracts/first-clear-handoff.ts",
+      "sha256": "b7edf02818ea5df161a333d33d5d59a50fa4515fca4bf0f4f83f349820e5ccca"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "sha256": "9cf06b0de551976a2e80510ec21a2046bd405673658415a9705a97743cc087fe"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "sha256": "1d486cf55b8c0c65d4538b2439a3150ff07a46158b13e3180dd4c392c0961f40"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --task stage1-freeze-neutral-contracts --json",
+    "tokenEstimate": 20371,
+    "tokenBudget": 30000,
+    "readOrderCount": 19,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "stage1-neutral-contract-request"
+    ]
+  },
+  "contextPacks": [
+    {
+      "id": "project-core",
+      "manifestPath": ".agent-work/generated/context-packs/project-core.json",
+      "manifestSha256": "2c3249a2d709abc1c4f011254ab726ad4bad838a1e47efffa783a47424cade2c",
+      "generatedAt": "2026-07-17T07:14:14.468Z",
+      "tokenEstimate": 7907
+    },
+    {
+      "id": "reference",
+      "manifestPath": ".agent-work/generated/context-packs/reference.json",
+      "manifestSha256": "d6ee59dcc6db376dd8b89f24cd104740e69a8d160c408f517f4112babd506a2c",
+      "generatedAt": "2026-07-17T07:14:14.468Z",
+      "tokenEstimate": 5952
+    },
+    {
+      "id": "stage1-neutral-contract-request",
+      "manifestPath": ".agent-work/generated/context-packs/stage1-neutral-contract-request.json",
+      "manifestSha256": "a47a7e9b7886a2c5f0ae39d9ec8509bf7227b82314e802d47a3155a40cd37fb4",
+      "generatedAt": "2026-07-17T07:17:07.519Z",
+      "tokenEstimate": 6512
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "11 tests passed; 0 failed. Exact input keys, uint32 boundaries, mulberry32-v1 vector, terminal invariants including each per-color triple, error/envelope boundaries, progression save/retry semantics and literal-2 handoff all passed."
+    },
+    {
+      "command": "npm.cmd run example",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Pinned vertical-slice cross-feature example completed successfully."
+    },
+    {
+      "command": "git diff --check -- <five planned output paths>",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "No whitespace errors."
+    },
+    {
+      "command": "rg -n \"^import|from '\" assets/app/contracts/*.ts",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "All imports resolve only to the pinned game-kit Result, token, Gearbox and SaveCoordinator primitives or the sibling neutral base-run contract; no concrete feature import exists."
+    },
+    {
+      "command": "PowerShell Select-String ASCII scan over all five outputs",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "No mojibake or non-ASCII character remains."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=0 after the orchestrator refreshed the two concurrently changed request packs."
+    }
+  ],
+  "contractDecisions": [
+    "RunInput is a runtime-enforced frozen object with exactly levelIndex and uint32 randomSeed.",
+    "mulberry32-v1 is a named deterministic contract and production seeds come from an injected capability.",
+    "Normal output is settled factual passed/failed data; confirmed exit remains BaseRunError.cancelled and never enters Post.",
+    "Every remainingByColor value preserves the reference groups of three; aggregate-only validation is insufficient.",
+    "A first progression command, including replay, mutates the private idempotency ledger and requires save; an identical duplicate does not mutate again but safely requires save again because Post cannot infer prior persistence.",
+    "Only an advanced receipt may trigger the optional first-clear handoff after successful required save; opaque value 2 has no currency semantics and handoff failure cannot roll back progression."
+  ],
+  "reviewGuide": {
+    "objective": "Review one executable neutral contract proposal for Gate 1 without treating it as developer Gate 1 approval or gameplay implementation.",
+    "expectedEndState": "The reviewer confirms exact two-field Base input, factual settled output, cancellation outside output, idempotent and save-visible progression, and optional noncritical literal-2 handoff, with all ten NC acceptance IDs covered.",
+    "criticalDecisions": [
+      "Per-color remaining counts, not only their sum, must be divisible by three.",
+      "Replay leaves the unlock frontier and first-clear handoff unchanged but its first execution still adds a persistent idempotency-ledger entry.",
+      "Duplicate retry returns the original receipt without another owner mutation and still saves current state before Post succeeds.",
+      "The Stage 1 surface remains pending developer Gate 1 approval; it supersedes conflicting Stage 0 candidates only after approval."
+    ],
+    "reviewOrder": [
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      "assets/app/contracts/base-run.ts",
+      "assets/app/contracts/level-progression.ts",
+      "assets/app/contracts/first-clear-handoff.ts",
+      "test/contracts/stage1-contracts.test.ts",
+      ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-neutral-contracts-20260717.json"
+    ],
+    "verification": [
+      "Run node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts and expect 11/11 passing.",
+      "Run npm.cmd run example and expect the pinned vertical-slice JSON result with no error.",
+      "Run node tools/agent-workspace.mjs validate --project . --full --json and expect valid=true with zero errors and warnings."
+    ],
+    "knownLimitations": [
+      "This headless Stage 1 task implements no concrete Base, Gearbox, retention state/migration, storage adapter, platform SDK or player-visible flow.",
+      "The package has no npm test script, so the approved scoped TypeScript test runner was used directly.",
+      "No Stage 1 commit or developer Gate 1 approval is created by this receipt; the orchestrator owns both handoffs."
+    ],
+    "nextUnopenedGate": "Stage 2 remains unopened until all Stage 1 owner receipts, gate validators and explicit developer Gate 1 approval pass."
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "Only game-owned neutral contract outputs and this private receipt were written."
+  }
+}

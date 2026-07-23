@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "evidenceSetId": "giai-do-vit-gate0-runtime-20260717",
+  "project": "giai-do-vit",
+  "source": {
+    "captureManifest": "source-capture-manifest.json",
+    "captureManifestSha256": "8167eb1f649552090b629e82d577c58431960834a2beae9f5397408ac420a916",
+    "artifactInventory": "source-artifact-inventory.json",
+    "artifactInventorySha256": "0632f0fc6147358386311adca8655c8aac4435da16e57cc245df5592ae4651ab",
+    "sourceTimestamp": "2026-07-17T05:55:45.882Z",
+    "timestampMeaning": "The export labels this capturedAt; capture start/end and per-artifact absolute timestamps were not recorded."
+  },
+  "runtime": {
+    "tool": "Google Chrome controlled in the same Codex session",
+    "url": "http://127.0.0.1:4173/",
+    "viewport": {
+      "width": 720,
+      "height": 1280,
+      "devicePixelRatio": 1,
+      "orientation": "portrait"
+    },
+    "browserVersion": null,
+    "userAgent": null,
+    "locale": null,
+    "browserMetadataNote": "These values were not exposed by the capture control surface and are intentionally not guessed.",
+    "referenceBuildTreeSha256": "4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3"
+  },
+  "integrity": {
+    "sourceInventoryTrackedFiles": 66,
+    "sourceInventoryMatchedFiles": 66,
+    "jpegFilesInSourceInventory": 64,
+    "canonicalPersistedJpegFiles": 62,
+    "fullViewportJpegFiles": 54,
+    "croppedJpegFiles": 8,
+    "jpegEncoding": "JFIF",
+    "checks": [
+      "byte count",
+      "SHA-256",
+      "JPEG SOI/JFIF/EOI signatures"
+    ],
+    "result": "PASS",
+    "omittedDuplicates": [
+      {
+        "sourcePath": "REF-RT-001-selection.jpg",
+        "canonicalPath": "REF-RT-001/02-level-selector-ready.jpg"
+      },
+      {
+        "sourcePath": "REF-RT-001-splash-0873.jpg",
+        "canonicalPath": "REF-RT-001/01-splash-loading.jpg"
+      }
+    ]
+  },
+  "policy": {
+    "localStorageInspected": false,
+    "localStorageModified": false,
+    "audioAudiblyCaptured": false,
+    "formalToleranceMeasured": false,
+    "perArtifactAbsoluteTimestampsAvailable": false,
+    "identicalFrameRule": "Byte-identical late samples prove a stable/settled observation only; filenames do not establish a separately visible animation phase."
+  },
+  "checkpoints": [
+    { "id": "REF-RT-001", "status": "closed-observed-with-limitations", "metadata": "REF-RT-001/capture.json" },
+    { "id": "REF-RT-002", "status": "closed-constrained-unobservable", "metadata": "REF-RT-002/capture.json" },
+    { "id": "REF-RT-003", "status": "closed-observed", "metadata": "REF-RT-003/capture.json" },
+    { "id": "REF-RT-004", "status": "closed-constrained-unobservable", "metadata": "REF-RT-004/capture.json" },
+    { "id": "REF-RT-005", "status": "closed-constrained-unobservable", "metadata": "REF-RT-005/capture.json" },
+    { "id": "REF-RT-006", "status": "closed-observed-with-limitations", "metadata": "REF-RT-006/capture.json" },
+    { "id": "REF-RT-007", "status": "closed-observed-with-limitations", "metadata": "REF-RT-007/capture.json" },
+    { "id": "REF-RT-008", "status": "closed-constrained-unobservable", "metadata": "REF-RT-008/capture.json" },
+    { "id": "REF-RT-009", "status": "closed-observed-with-limitations", "metadata": "REF-RT-009/capture.json" },
+    { "id": "REF-RT-010", "status": "closed-constrained-unobservable", "metadata": "REF-RT-010/capture.json" },
+    { "id": "REF-RT-011", "status": "closed-observed-with-limitations", "metadata": "REF-RT-011/capture.json" },
+    { "id": "REF-RT-012", "status": "closed-observed-with-limitations", "metadata": "REF-RT-012/capture.json" }
+  ]
+}

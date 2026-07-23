@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-reopen-project-baseline",
+  "layerId": "project",
+  "kind": "corrective",
+  "status": "invalidated",
+  "title": "Reopen and normalize the project Gate 0 baseline for ten config-driven levels",
+  "acceptanceIds": [
+    "PRJ-G0-REOPEN-001",
+    "PRJ-G0-CONFIG-001",
+    "PRJ-G0-LEVELS-001",
+    "PRJ-G0-DURATION-001",
+    "PRJ-G0-TARGETS-001",
+    "PRJ-FL-G0-CORRECTIVE-001",
+    "PRJ-S1-SCOPE-001",
+    "PRJ-S1-ARCH-001",
+    "PRJ-S1-ACCEPT-001",
+    "PRJ-S1-PLAN-001",
+    "PRJ-FL-G1-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "reference",
+    "stage0-reference-config-baseline",
+    "stage0-provider-archive-source",
+    "neutral-contracts",
+    "base-contract",
+    "base-layer",
+    "stage0-base-config-baseline",
+    "framework-learning",
+    "gearbox",
+    "level-progression-contract",
+    "quality-control",
+    "stage0-level-target-source",
+    "stage0-quality-target-baseline",
+    "stage1-gate1-owner-evidence",
+    "corrective-stage0-reopen-project-baseline"
+  ],
+  "tokenBudget": 170000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-runtime-framework-learning",
+      "stage0-reference-local-verification-corrective",
+      "stage1-correct-neutral-output-accounting",
+      "stage1-revalidate-base-after-neutral-accounting",
+      "stage1-revalidate-progression-after-neutral-accounting",
+      "stage1-freeze-gearbox-contract",
+      "stage1-project-constraints-plan",
+      "stage0-correct-level-config-baseline",
+      "stage0-verify-provider-archive-1079",
+      "stage0-catalog-level-targets",
+      "stage0-normalize-config-driven-base-design"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "causedByTaskId": "stage1-project-constraints-plan",
+  "failureEvidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+  "completionEvidencePaths": [
+    ".agent-work/layers/project/receipts/stage0-reopen-project-baseline-20260720.json",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/REVIEW-GUIDE.md"
+  ],
+  "invalidation": {
+    "failureId": "STAGE0-PROJECT-BASELINE-SUPPLEMENT-WITHDRAWN-20260720",
+    "summary": "The project Gate 0 baseline includes withdrawn screenshot authority and target-derived Base choices.",
+    "evidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+    "invalidatedAt": "2026-07-20T10:14:17.459Z"
+  }
+}

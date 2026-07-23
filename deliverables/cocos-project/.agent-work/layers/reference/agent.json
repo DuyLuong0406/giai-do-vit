@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "layerId": "reference",
+  "agentId": "reference-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": "stage1-record-player-level-selector-evidence",
+  "lastHydratedAt": "2026-07-21T07:43:13.297Z"
+}

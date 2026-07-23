@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-record-base-resource-adapter-learning",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record Stage 2 Base resource and adapter checkpoint learning",
+  "acceptanceIds": [
+    "PRJ-FL-S2-RESOURCE-001",
+    "PRJ-FL-S2-ADAPTER-CORRECTIVE-001",
+    "PRJ-FL-S2-EDITOR-BOUNDARY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "framework-learning",
+    "stage2-base-resource-adapter-output",
+    "stage2-base-production-resource-target"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-record-base-domain-learning"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage2-record-base-resource-adapter-learning-20260722.json"
+  ]
+}

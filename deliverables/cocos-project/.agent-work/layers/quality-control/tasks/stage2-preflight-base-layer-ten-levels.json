@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-preflight-base-layer-ten-levels",
+  "layerId": "quality-control",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Prepare independent Stage 2 Base Layer target and resource preflight",
+  "acceptanceIds": [
+    "QC-S2-PREFLIGHT-TARGET-001",
+    "QC-S2-PREFLIGHT-RESOURCE-001",
+    "QC-S2-PREFLIGHT-GEOMETRY-001",
+    "QC-S2-PREFLIGHT-AUTHORITY-001",
+    "QC-S2-PREFLIGHT-BOUNDARY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/stage2-implement-base-layer-ten-levels"
+  ],
+  "contextPackIds": [
+    "stage2-gate1-approved-handoff",
+    "quality-control",
+    "reference",
+    "base-layer",
+    "stage0-reference-config-baseline",
+    "stage0-base-config-baseline",
+    "stage0-level-target-source",
+    "stage0-provider-archive-source"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-gate1-approval-and-open-stage2"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
+    "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md",
+    "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json",
+    ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+    ".agent-work/layers/quality-control/receipts/stage2-preflight-base-layer-ten-levels-20260721.json"
+  ]
+}

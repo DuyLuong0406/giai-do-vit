@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "layerId": "gearbox",
+  "agentId": "gearbox-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": "corrective-visual-gearbox-selector-menu",
+  "lastHydratedAt": "2026-07-23T08:24:05.747Z"
+}

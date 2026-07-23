@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "screenId": "gearbox-selector-playable",
+  "reference": {
+    "path": "../../../../docs/reference/evidence/user-selector-progression-20260721/playable-level-06.png",
+    "rightsDeclaration": "Developer supplied this reference and explicitly authorized reuse of all supplied code and assets for this project.",
+    "width": 570,
+    "height": 861,
+    "notes": "Authoritative playable selector target; 306825 bytes; SHA-256 dbd5f3cd4cc008ea3cd966db0ff07c577ac8cd89cae7dbd2f0d5ef51200aff2e. Exact source bindings: ../source-asset-manifest.json SHA-256 7d8d6a8a207f48b89bc5f76ab76a8980473233798f257d1a0942dea6ac65a030 and ../source-prefab-evidence.json SHA-256 fb37daa8a060316284cfec8e84da5e71a10ab756bb9794ba332d7fd54e121112."
+  },
+  "review": {
+    "status": "approved",
+    "approvedBy": "developer-decision:stage3-selector-art-delegated-auto-approval-20260722",
+    "approvedAt": "2026-07-23T02:05:09.385Z",
+    "contentHash": "sha256:4df109fcb240b708a352b9f99eb32f70118f16fd732b5f40563dca3e589f006e",
+    "notes": [
+      "Delegated auto-approval is permitted only after 100% coverage, zero unresolved elements, confidence >= 0.8, exact file bindings and important missing assets NONE.",
+      "Inventory is audit/enabling output only; no layout specification, asset import or Cocos mutation is authorized by this approval."
+    ]
+  },
+  "coverage": {
+    "minimumRatio": 1,
+    "zones": [
+      {
+        "id": "whole-screen",
+        "name": "Complete playable selector reference",
+        "sourceRect": {
+          "x": 0,
+          "y": 0,
+          "width": 570,
+          "height": 861
+        },
+        "elementIds": [
+          "selector-screen",
+          "selector-background",
+          "selector-instruction-label",
+          "selector-shell",
+          "selector-title-label",
+          "selector-preview-composite",
+          "selected-level-label",
+          "first-clear-panel",
+          "first-clear-heading-label",
+          "reward-tile",
+          "reward-token",
+          "reward-multiplier-label",
+          "challenge-button",
+          "challenge-label",
+          "previous-level-arrow",
+          "next-level-arrow"
+        ],
+        "ignoredRegionIds": []
+      }
+    ]
+  },
+  "elements": [
+    {
+      "id": "selector-screen",
+      "name": "Gearbox selector screen",
+      "category": "screen",
+      "semanticRole": "Root state surface for choosing one configured level.",
+      "componentId": "selector-screen-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 570,
+        "height": 861
+      },
+      "illustration": "element-crops/selector-screen.png",
+      "contentPolicy": "cocos-primitive",
+      "assetStrategy": "runtime",
+      "visibleContent": "Cocos root/canvas composition; no standalone bitmap.",
+      "dynamic": true,
+      "localized": false,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "stretch",
+        "anchor": "full-screen",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": []
+    },
+    {
+      "id": "selector-background",
+      "name": "Selector background",
+      "category": "background-art",
+      "semanticRole": "Flat blue backdrop behind the selector.",
+      "componentId": "selector-background-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 570,
+        "height": 861
+      },
+      "illustration": "element-crops/selector-background.png",
+      "contentPolicy": "existing-asset",
+      "assetStrategy": "existing",
+      "visibleContent": "Exact source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/2e/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png`; 334 bytes; SHA-256 a2e565bf1a229761c60163dd770370f68bdc4c94ea07e63b40f9b38513d36726.",
+      "dynamic": false,
+      "localized": false,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "aspect-fill",
+        "anchor": "full-screen",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-screen"
+    },
+    {
+      "id": "selector-instruction-label",
+      "name": "Selector instruction",
+      "category": "label",
+      "semanticRole": "Instructs left/right level browsing.",
+      "componentId": "selector-instruction-label-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 54,
+        "y": 30,
+        "width": 466,
+        "height": 28
+      },
+      "illustration": "element-crops/selector-instruction-label.png",
+      "contentPolicy": "runtime-text",
+      "assetStrategy": "runtime",
+      "visibleContent": "Runtime Vietnamese text: “Nhấp vào mũi tên trái và phải để chọn cấp độ”.",
+      "dynamic": false,
+      "localized": true,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "pin",
+        "anchor": "top-center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-screen"
+    },
+    {
+      "id": "selector-shell",
+      "name": "Selector shell",
+      "category": "panel",
+      "semanticRole": "Main blue-and-white framed selector panel.",
+      "componentId": "selector-shell-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 44,
+        "y": 125,
+        "width": 513,
+        "height": 708
+      },
+      "illustration": "element-crops/selector-shell.png",
+      "contentPolicy": "existing-asset",
+      "assetStrategy": "existing",
+      "visibleContent": "Exact source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/58/58862f8e-598a-48bb-9263-594473d89b54.e567d.png`; 13243 bytes; SHA-256 c243ea44daf85c9eb3960e47a8a3c629c80e0260233f2cc6683a4ec0650521c5.",
+      "dynamic": false,
+      "localized": false,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "aspect-fit",
+        "anchor": "center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-screen",
+      "nineSlice": {
+        "required": true,
+        "notes": "Use source capInsets [206,157,215,98]."
+      }
+    },
+    {
+      "id": "selector-title-label",
+      "name": "Selector title",
+      "category": "label",
+      "semanticRole": "Names the selected activity.",
+      "componentId": "selector-title-label-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 235,
+        "y": 151,
+        "width": 108,
+        "height": 36
+      },
+      "illustration": "element-crops/selector-title-label.png",
+      "contentPolicy": "runtime-text",
+      "assetStrategy": "runtime",
+      "visibleContent": "Runtime Vietnamese text: “Tháo ốc”.",
+      "dynamic": false,
+      "localized": true,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "top-center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-shell"
+    },
+    {
+      "id": "selector-preview-composite",
+      "name": "Selector preview composite",
+      "category": "decoration",
+      "semanticRole": "Exact supplied preview illustration and dark selected-level band.",
+      "componentId": "selector-preview-composite-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 78,
+        "y": 205,
+        "width": 448,
+        "height": 334
+      },
+      "illustration": "element-crops/selector-preview-composite.png",
+      "contentPolicy": "composite",
+      "assetStrategy": "reuse",
+      "visibleContent": "Exact atomic composite source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/49/493a889f-449f-4950-bc7d-4a970aa2deb4.9cb57.png`; 21887 bytes; SHA-256 060796fea76b60013b46e6043e3d8501a288536aa7619e833ff1d9473e994cc0.",
+      "dynamic": false,
+      "localized": false,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "aspect-fit",
+        "anchor": "upper-center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-shell"
+    },
+    {
+      "id": "selected-level-label",
+      "name": "Selected level label",
+      "category": "label",
+      "semanticRole": "Shows one-based selected catalog level.",
+      "componentId": "selected-level-label-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 207,
+        "y": 493,
+        "width": 156,
+        "height": 41
+      },
+      "illustration": "element-crops/selected-level-label.png",
+      "contentPolicy": "runtime-data",
+      "assetStrategy": "runtime",
+      "visibleContent": "Runtime localized label: “Cấp độ 6”.",
+      "dynamic": true,
+      "localized": true,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "preview-bottom-center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-shell"
+    },
+    {
+      "id": "first-clear-panel",
+      "name": "First-clear reward panel",
+      "category": "panel",
+      "semanticRole": "Frames the first-clear reward information.",
+      "componentId": "first-clear-panel-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 76,
+        "y": 551,
+        "width": 441,
+        "height": 170
+      },
+      "illustration": "element-crops/first-clear-panel.png",
+      "contentPolicy": "existing-asset",
+      "assetStrategy": "existing",
+      "visibleContent": "Exact source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/5b/5b81b4f0-69a5-4d86-9682-e3db9a10b9d5.fe030.png`; 9086 bytes; SHA-256 1686442358c2a9b74addf8445b4783e013e80e715eb9ca96e04a0f46e0ee67b4.",
+      "dynamic": false,
+      "localized": false,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "stretch",
+        "anchor": "lower-center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-shell",
+      "nineSlice": {
+        "required": true,
+        "notes": "Use source capInsets [47,48,46,47]."
+      }
+    },
+    {
+      "id": "first-clear-heading-label",
+      "name": "First-clear heading",
+      "category": "label",
+      "semanticRole": "Labels the first-clear reward.",
+      "componentId": "first-clear-heading-label-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 183,
+        "y": 564,
+        "width": 248,
+        "height": 35
+      },
+      "illustration": "element-crops/first-clear-heading-label.png",
+      "contentPolicy": "runtime-text",
+      "assetStrategy": "runtime",
+      "visibleContent": "Runtime Vietnamese text: “Tiền thưởng lần đầu”.",
+      "dynamic": false,
+      "localized": true,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "top-center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "first-clear-panel"
+    },
+    {
+      "id": "reward-tile",
+      "name": "Reward tile",
+      "category": "panel",
+      "semanticRole": "Frames the visible first-clear token reward.",
+      "componentId": "reward-tile-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 254,
+        "y": 603,
+        "width": 97,
+        "height": 99
+      },
+      "illustration": "element-crops/reward-tile.png",
+      "contentPolicy": "existing-asset",
+      "assetStrategy": "existing",
+      "visibleContent": "Exact source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/48/483d54c0-54cd-4d40-a8a0-bdd036b82a7b.4030d.png`; 11003 bytes; SHA-256 e6d3e08663ed0a5c6d0437c583bfceea273c5bb16db9d369cd626ee1cf0259aa.",
+      "dynamic": false,
+      "localized": false,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "first-clear-panel",
+      "nineSlice": {
+        "required": true,
+        "notes": "Preserve source frame; source capInsets [50,54,53,59]."
+      }
+    },
+    {
+      "id": "reward-token",
+      "name": "Reward token",
+      "category": "icon",
+      "semanticRole": "Shows the supplied first-clear token icon.",
+      "componentId": "reward-token-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 273,
+        "y": 612,
+        "width": 59,
+        "height": 55
+      },
+      "illustration": "element-crops/reward-token.png",
+      "contentPolicy": "existing-asset",
+      "assetStrategy": "existing",
+      "visibleContent": "Exact source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/c1/c1173506-8c5a-44f6-980f-f8daabf763a1.e47bb.png`; 6123 bytes; SHA-256 987ef04e7c30253f3078ca624f62c02fc347c18c4f6e06dc2c903bb578b74f9e.",
+      "dynamic": false,
+      "localized": false,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "aspect-fit",
+        "anchor": "center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "reward-tile"
+    },
+    {
+      "id": "reward-multiplier-label",
+      "name": "Reward multiplier",
+      "category": "label",
+      "semanticRole": "Shows the reference X2 presentation only.",
+      "componentId": "reward-multiplier-label-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 282,
+        "y": 670,
+        "width": 42,
+        "height": 32
+      },
+      "illustration": "element-crops/reward-multiplier-label.png",
+      "contentPolicy": "runtime-data",
+      "assetStrategy": "runtime",
+      "visibleContent": "Runtime text “X2”; presentation only and not an economy grant contract.",
+      "dynamic": true,
+      "localized": false,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "bottom-center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "reward-tile"
+    },
+    {
+      "id": "challenge-button",
+      "name": "Challenge button",
+      "category": "button",
+      "semanticRole": "Starts the selected playable Base Layer run.",
+      "componentId": "challenge-button-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 216,
+        "y": 731,
+        "width": 173,
+        "height": 65
+      },
+      "illustration": "element-crops/challenge-button.png",
+      "contentPolicy": "existing-asset",
+      "assetStrategy": "existing",
+      "visibleContent": "Exact source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/dd/dde723b7-4ff5-4a32-8802-b54df5f3660b.c4b24.png`; 5749 bytes; SHA-256 3f1c6f2e32f05d8a92a8233eee1d3205a907894bba87d24d29d99118ad13d638. Render in supplied enabled color.",
+      "dynamic": true,
+      "localized": false,
+      "interaction": {
+        "type": "tap",
+        "callback": "onChallenge",
+        "notes": "Dispatch the typed start-run action for the selected config ID."
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "bottom-center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-shell"
+    },
+    {
+      "id": "challenge-label",
+      "name": "Challenge label",
+      "category": "label",
+      "semanticRole": "Labels the Challenge control.",
+      "componentId": "challenge-label-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 245,
+        "y": 746,
+        "width": 114,
+        "height": 36
+      },
+      "illustration": "element-crops/challenge-label.png",
+      "contentPolicy": "runtime-text",
+      "assetStrategy": "runtime",
+      "visibleContent": "Runtime Vietnamese text: “Thử thách”.",
+      "dynamic": false,
+      "localized": true,
+      "interaction": {
+        "type": "none"
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "center",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "challenge-button"
+    },
+    {
+      "id": "previous-level-arrow",
+      "name": "Previous level arrow",
+      "category": "button",
+      "semanticRole": "Browses to the previous catalog level.",
+      "componentId": "previous-level-arrow-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 63,
+        "y": 342,
+        "width": 56,
+        "height": 52
+      },
+      "illustration": "element-crops/previous-level-arrow.png",
+      "contentPolicy": "existing-asset",
+      "assetStrategy": "existing",
+      "visibleContent": "Exact source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/ba/ba1efa8c-0506-4aa9-adcb-5cc3fca486ed.13e8b.png`; 6398 bytes; SHA-256 36c7d5dc491ec8232707e05cd3919c5356c081b770f815a88684726936761cd5.",
+      "dynamic": true,
+      "localized": false,
+      "interaction": {
+        "type": "tap",
+        "callback": "onPreviousLevel",
+        "notes": "Move to catalog index 4; never wrap."
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "preview-left",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-shell"
+    },
+    {
+      "id": "next-level-arrow",
+      "name": "Next level arrow",
+      "category": "button",
+      "semanticRole": "Browses to the next catalog level.",
+      "componentId": "next-level-arrow-component",
+      "state": "playable",
+      "sourceRect": {
+        "x": 488,
+        "y": 341,
+        "width": 54,
+        "height": 51
+      },
+      "illustration": "element-crops/next-level-arrow.png",
+      "contentPolicy": "existing-asset",
+      "assetStrategy": "existing",
+      "visibleContent": "Exact source `inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/native/ba/ba1efa8c-0506-4aa9-adcb-5cc3fca486ed.13e8b.png`; 6398 bytes; SHA-256 36c7d5dc491ec8232707e05cd3919c5356c081b770f815a88684726936761cd5.",
+      "dynamic": true,
+      "localized": false,
+      "interaction": {
+        "type": "tap",
+        "callback": "onNextLevel",
+        "notes": "Move to catalog index 6; never wrap."
+      },
+      "responsive": {
+        "mode": "fixed",
+        "anchor": "preview-right",
+        "safeArea": false
+      },
+      "confidence": 0.98,
+      "status": "captured",
+      "questions": [],
+      "parentId": "selector-shell"
+    }
+  ],
+  "ignoredRegions": []
+}

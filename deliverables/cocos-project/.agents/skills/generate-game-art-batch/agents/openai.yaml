@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Game Art Batch"
+  short_description: "Run resumable game-art generation batches"
+  brand_color: "#6D5DFB"
+  default_prompt: "Use $generate-game-art-batch to validate and run a resumable batch of game-art jobs."

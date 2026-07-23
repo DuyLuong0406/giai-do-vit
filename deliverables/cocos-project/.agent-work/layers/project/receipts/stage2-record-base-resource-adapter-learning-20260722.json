@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-record-base-resource-adapter-learning-20260722",
+  "taskId": "stage2-record-base-resource-adapter-learning",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T00:51:44.8597450+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "workerDisposition": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "objective": "Record the non-final Stage 2 project-to-framework learning checkpoint for commit 91187f5: exact 29-artifact resource activation, four externally raised adapter findings and their in-thread corrective recheck, the headless-to-Editor boundary, and the Creator sibling-meta ownership gap, without claiming formal independent QC, Gate 2 or shared-framework mutation.",
+  "acceptanceIds": [
+    "PRJ-FL-S2-RESOURCE-001",
+    "PRJ-FL-S2-ADAPTER-CORRECTIVE-001",
+    "PRJ-FL-S2-EDITOR-BOUNDARY-001"
+  ],
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-FL-S2-RESOURCE-001",
+      "result": "PASS",
+      "evidence": "Checkpoint stage2-base-resource-adapter-verified-learning-20260722 binds verified commit 91187f5b0bdebc6cdac6b13862a4943b41f88c12 to the schema-v2 production activation: 15 logical resource IDs close over exactly 29 unique project byte arrays (22 PNG, five audio, two serialized), exact QC manifest/report fingerprints, visualReviewStatus=not-yet-reviewed and gate2Status=not-approved. Focused resource tests pass 9/9 and the complete Base suite passes 54/54."
+    },
+    {
+      "id": "PRJ-FL-S2-ADAPTER-CORRECTIVE-001",
+      "result": "PASS",
+      "evidence": "FW-PROC-003 is extended for the existing audit/revalidation practice and FW-PROC-007 for activation/lifecycle hardening. A distinct FW-PROC-008 records the engine-isolated adapter seam. Initial external read-only review raised cue-phase, contact-reference-count, concurrent-cleanup/late-callback and missing-TOUCH_END-wrapper findings; the stable Base writer added behavior and exact regressions, root reruns pass adapter 10/10 and Base 54/54, and an external read-only recheck reported all four resolved in-thread. No durable formal independent reviewer/QC receipt exists."
+    },
+    {
+      "id": "PRJ-FL-S2-EDITOR-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "FW-PROC-008 preserves the headless core/thin engine-wrapper boundary and explicitly denies live-cc, scene, prefab, animation, Browser Preview, visual, game-feel, audio, web-build and Gate 2 claims. Existing FW-CAP-004 is extended rather than duplicated for Creator-generated adjacent folder metadata: assets/app.meta, assets/app/gameplay.meta and assets/game-kit.meta exist, but current directory scopes do not establish a clear writer. This task edits neither workspace scopes nor generated metadata and leaves routing unresolved."
+    }
+  ],
+  "verifiedCommit": {
+    "sha": "91187f5b0bdebc6cdac6b13862a4943b41f88c12",
+    "abbrev": "91187f5",
+    "parent": "69a6a2f8d7aa2d0bbf98f3b53ee9f3827a663c45",
+    "subject": "feat: add Stage 2 base resources and adapters",
+    "author": "Codex <codex@openai.com>",
+    "authoredAt": "2026-07-22T00:34:46+07:00",
+    "headAtReview": true
+  },
+  "taskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage2-record-base-resource-adapter-learning.json",
+    "bytes": 790,
+    "sha256": "0ff5b5808b70b7a9791bfd49a9077b669aa038cb0d5b0280666146e9c8e8130b",
+    "statusAtReceiptWrite": "active",
+    "needsRevalidationAtReceiptWrite": false
+  },
+  "agentIdentity": {
+    "path": ".agent-work/layers/project/agent.json",
+    "bytes": 295,
+    "sha256": "8afbd0f70fc4421d35a0a1aaba296527a4cf9b3fee1887ff900d498e79689ca6",
+    "runtimeStatusAtReceiptWrite": "running",
+    "activeTaskId": "stage2-record-base-resource-adapter-learning"
+  },
+  "hydration": {
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage2-gate1-approved-handoff",
+      "stage2-base-domain-output",
+      "stage2-base-production-resource-target",
+      "stage2-base-resource-adapter-output"
+    ],
+    "uniqueReadOrderEntries": 49,
+    "tokenEstimate": 176692,
+    "tokenBudget": 200000,
+    "readEveryEntryCompletelyInExactHydratedOrder": true,
+    "hashMismatchCount": 0,
+    "workspaceManifest": {
+      "path": ".agent-work/workspace.json",
+      "bytes": 3187,
+      "sha256": "f545ef95d4125fc62a270db2b467bbfcf27737eab8f1e0e9a1f28a8efa89fe5b"
+    },
+    "readOrder": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "6f014306cafd8807accece85355d91d180e54f808e5ac5152344226c32ce0983"
+      },
+      {
+        "path": "docs/project/SCOPE.md",
+        "sha256": "d4d0c27f2b76a1f2308a58293f1362aada1fa06e39a25c302f7a809cff76f59e"
+      },
+      {
+        "path": "docs/project/ARCHITECTURE.md",
+        "sha256": "40ce920743cb1a546f0b823fea513435b26ba974b0abc50b0f76d1e9bab55766"
+      },
+      {
+        "path": "docs/project/ACCEPTANCE.md",
+        "sha256": "733aef94736927f4b57fdef7160502cf725689e3ae43fd7ee155960d78f04357"
+      },
+      {
+        "path": "docs/project/QUALITY-POLICY.md",
+        "sha256": "1187c2189f1799452ece9ad66d5784cfb61b19567bd2ed579164a287e25d7bac"
+      },
+      {
+        "path": "docs/project/FRAMEWORK-BOUNDARY.md",
+        "sha256": "c291c9c336dfdeb01ed889239e4d0f6eebf5764d4c3f4c6e94a5d1b51b7ba4ff"
+      },
+      {
+        "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+        "sha256": "51134a99efd8441c1f33f944319353b75225c91b389fe2e3b807651ae7d7716c"
+      },
+      {
+        "path": ".agents/skills/develop-game-in-stages/references/project-framework-learning.md",
+        "sha256": "c3b8531f57ceeaa5f893b20d35751ca370851acc81226a83378eed5e0b787a3a"
+      },
+      {
+        "path": "docs/project/GATE-1-APPROVAL-20260721.md",
+        "sha256": "9dac296ac5a6a9215aeb39b52004f7066a28148525dbd0d5d016c9a2f78ac3f5"
+      },
+      {
+        "path": "docs/project/STAGE-2-PLAN.md",
+        "sha256": "c697d3f46cfbbde5d07cec913d2674465071e28138345b6a00d760dedee1de97"
+      },
+      {
+        "path": ".agent-work/layers/project/receipts/stage1-record-gate1-approval-and-open-stage2-20260721.json",
+        "sha256": "086773de47a5faaedb636694c1364040e30816e387a2b293802df85a20be51c2"
+      },
+      {
+        "path": ".agent-work/workspace.json",
+        "sha256": "f545ef95d4125fc62a270db2b467bbfcf27737eab8f1e0e9a1f28a8efa89fe5b"
+      },
+      {
+        "path": "assets/app/gameplay/GameBaseLayer.ts",
+        "sha256": "4cf6920d7d85a9570cf23efb01a6ea709ac07388fcdd87e3dc6cb116f8b7e695"
+      },
+      {
+        "path": "assets/app/gameplay/config/runtime-config.ts",
+        "sha256": "5d50353a601848d240548c9667e8d021656f5c5f0a71b99b6028df37f8d2250c"
+      },
+      {
+        "path": "assets/app/gameplay/crypto/sha256.ts",
+        "sha256": "334526830c0d0f3ef85181653c1071849855628d88f31d107b89813d1483bb97"
+      },
+      {
+        "path": "assets/app/gameplay/domain/geometry.ts",
+        "sha256": "d065eb766ec6a806f7bf2b5b0721d4bd859e3ded22496af4988da6441f4b9761"
+      },
+      {
+        "path": "assets/app/gameplay/domain/ScrewPuzzleDomain.ts",
+        "sha256": "30098c89cb719adbbcb4bc7ef143283c531b9bdceaf52bdb10823e629ba8a7bf"
+      },
+      {
+        "path": "assets/app/gameplay/domain/ScrewPuzzleSolver.ts",
+        "sha256": "b1b2bfb96ebf7bea4bbed35105600e6f0ceb208e8ab56e31571f6853bf390882"
+      },
+      {
+        "path": "assets/app/gameplay/domain/ScrewPuzzleReplay.ts",
+        "sha256": "2ef529339fa45c6a8c9393de8b9a2f8fd257544481ecce8118c9e48a220e8d30"
+      },
+      {
+        "path": "test/base-layer/stage2/runtime-config.test.ts",
+        "sha256": "4bda0bf711f5173b40ecb09c62fd37ee307c32aca3b6893187e3c08f064c60fc"
+      },
+      {
+        "path": "test/base-layer/stage2/coverage-geometry.test.ts",
+        "sha256": "4e2d4374e4d6bc1d7d7c9ece8274e27a3f3f575d5ffe3ff9a84a92daba9e89fd"
+      },
+      {
+        "path": "test/base-layer/stage2/domain-transactions.test.ts",
+        "sha256": "24ba893949bbf10fd500885bb1e0b3cffb2a42666c5985621ac27e9f51525bb4"
+      },
+      {
+        "path": "test/base-layer/stage2/solver-replay.test.ts",
+        "sha256": "8a658606398ed18705ff2ceb55aefa5f1cdeec4c581293fd371608a9a023b450"
+      },
+      {
+        "path": "test/base-layer/stage2/game-base-layer.test.ts",
+        "sha256": "e399b200526cb7bc7847384d83fcc213850bfd775b704bed7a64ab9bd4fea02b"
+      },
+      {
+        "path": "docs/base-layer/STAGE2-DOMAIN-REVIEW-GUIDE.md",
+        "sha256": "1f9de318adbdb081a1b9f9d8d1c2969f9dd4d378d0f481769f5c093729d17344"
+      },
+      {
+        "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
+        "sha256": "b04e5e1c3e67b9be27e21879071454538379ba78581ba258226595e611e30a4a"
+      },
+      {
+        "path": "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-MANIFEST.json",
+        "sha256": "2f58f01facbc566eeba311d6367ea5b47ec67667915be2ab6e1f60a0ac5b7494"
+      },
+      {
+        "path": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md",
+        "sha256": "bf7e598488b91408e5915bafd738d1ebf114b10b3febd1c3ae4732a6c92bdecf"
+      },
+      {
+        "path": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json",
+        "sha256": "42a8b6245aafa8a7048f0bb8e34e610ba9c08334af4359b67e421e3654e2e328"
+      },
+      {
+        "path": "docs/quality/stage2-implement-base-layer-ten-levels/REVIEW-GUIDE.md",
+        "sha256": "5a13c60208c8d3aef3d44a57b096c3c43abbcc5437202fdfdc8cf8f62c37f417"
+      },
+      {
+        "path": ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+        "sha256": "952ed0d680c088688089dedcf92019f8937c3080da12d777237e9ab0003a5f79"
+      },
+      {
+        "path": "docs/reference/base-layer/ASSET-AUDIT.md",
+        "sha256": "810b26357ab8d84620cd1ad65f9042469fef7e116e0dfc22e4483063e428d94c"
+      },
+      {
+        "path": "docs/reference/base-layer/VISUAL-AUDIT.md",
+        "sha256": "ea6a84a904248133f60ac07fe5e1ef177960f717bf9c048d66ed26f511350e38"
+      },
+      {
+        "path": "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+        "sha256": "8120a3bdc4bce42e9152cb3831931f66fd0911b2a694da80a3ce3fa7342574f6"
+      },
+      {
+        "path": "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+        "sha256": "801e79acdb9678add063dea32ed7e504243020990fb8dc25f41a11ce0d760ec5"
+      },
+      {
+        "path": "docs/reference/base-layer/source-config-census.json",
+        "sha256": "85c1a6387d1c0a6b9f4643bc939b07d686ff97412f74a86db92a39e779a59739"
+      },
+      {
+        "path": "docs/reference/base-layer/source-layout-census.json",
+        "sha256": "a2ebf52a6a7c1162162156bbe13da277da4dfb45e53370ba58880ae6fa58a484"
+      },
+      {
+        "path": "docs/reference/product/RUNTIME-EVIDENCE.md",
+        "sha256": "8bc8c8295d0c9eb99954c2bd4a9fa57557c3227e600ff3d106b9fec2a31d13c3"
+      },
+      {
+        "path": "docs/reference/evidence/runtime/capture-manifest.json",
+        "sha256": "ee119ee7a8ae19c717f51052483d1413ae7c24e869eb123fda8808b096a5b50f"
+      },
+      {
+        "path": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+        "sha256": "d3d4a81f3d5e2d06d352e6781c49e7ce7375a4ccbeb63b6276fd5383dce14240"
+      },
+      {
+        "path": "inputs/game-reference/manifest.yaml",
+        "sha256": "ecc31a6e58bd0f2462793855b8b9f0c8af98a0490d2705b573932efa2cf1e334"
+      },
+      {
+        "path": "inputs/game-reference/rights/USAGE.md",
+        "sha256": "906f0b7450ef0955eaafa32f1d5a3382b389835710aa1182b0486b5d9c590615"
+      },
+      {
+        "path": "assets/app/gameplay/config/runtime-activation.v2.json",
+        "sha256": "b8ad17b3d0c296597aef7b810c2e271f3f1ce784830044d56b2cc932ee1bf1ad"
+      },
+      {
+        "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
+        "sha256": "fe170dbd8802243f4ce2bdc23ce939ed649df80e9a263246126e2fdc2844c5e4"
+      },
+      {
+        "path": "assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts",
+        "sha256": "a61e93de617b7e4b159e2fc17dc4972d78339aa0ccd5af83af1dc45457354bef"
+      },
+      {
+        "path": "assets/app/gameplay/presentation/CocosTouchEndInputPort.ts",
+        "sha256": "bbf6bc0f8e1920a360ad7b0bc859fab8ce9066d2ef98b32da06970ff9e5f7c10"
+      },
+      {
+        "path": "test/base-layer/stage2/cocos-adapters.test.ts",
+        "sha256": "eed6f90a75325db42821830489bf567c00f625539aa0cdb8b8a04757aeb865a5"
+      },
+      {
+        "path": "docs/base-layer/ACCEPTANCE.md",
+        "sha256": "6010c6cf953ccfde4d4dec50c7e62aa521649f0b29f99a1c254324b89e6e6785"
+      },
+      {
+        "path": "docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md",
+        "sha256": "3ef47340ef2c76c3eab83c750391410f3d8fb3088801ebb8607b87a91f5d690f"
+      }
+    ]
+  },
+  "learningCheckpoint": {
+    "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "bytes": 108887,
+    "sha256": "eb33dc29e139abe6908c0589e0699ed4e69e10714115089dc822b86618cc3fd4",
+    "checkpointId": "stage2-base-resource-adapter-verified-learning-20260722",
+    "checkpointCount": 25,
+    "entryCount": 15,
+    "actionCount": 0,
+    "pendingEntryCount": 15,
+    "updatedEntryIds": [
+      "FW-PROC-003",
+      "FW-PROC-007",
+      "FW-CAP-004"
+    ],
+    "createdEntryIds": [
+      "FW-PROC-008"
+    ],
+    "duplicateRootCauseEntriesCreated": 0,
+    "finalReviewPerformed": false
+  },
+  "resourceClosure": {
+    "activationPath": "assets/app/gameplay/config/runtime-activation.v2.json",
+    "activationSha256": "b8ad17b3d0c296597aef7b810c2e271f3f1ce784830044d56b2cc932ee1bf1ad",
+    "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+    "resourceDisposition": "PASS_RESOURCE_PREFLIGHT",
+    "catalogDigest": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52",
+    "logicalResourceIds": 15,
+    "uniqueArtifactPaths": 29,
+    "artifactClasses": {
+      "textures": 22,
+      "audio": 5,
+      "serialized": 2
+    },
+    "visualReviewStatus": "not-yet-reviewed",
+    "gate2Status": "not-approved"
+  },
+  "adapterCorrectiveRecheck": {
+    "initialReviewKind": "external-read-only-in-thread",
+    "durableIndependentReviewerReceiptExists": false,
+    "formalIndependentQcPassClaimed": false,
+    "externalReadOnlyRecheckReportedResolvedInThread": true,
+    "focusedAdapterTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "completeBaseTests": {
+      "passed": 54,
+      "failed": 0
+    },
+    "findings": [
+      {
+        "ordinal": 1,
+        "finding": "Transfer/replacement/drain cues could execute before the required source phase boundary.",
+        "correctiveEvidence": "Split lift-or-shake and flight-or-transition presentation calls place fly and booster cues between phases; contiguous trace assertions pin order and exact counts, including drains and absence of Base win/lose cues."
+      },
+      {
+        "ordinal": 2,
+        "finding": "Multiple engine contacts could clear coverage on the first exit.",
+        "correctiveEvidence": "Stable contactId sets forward only first enter and last exit per hole/plate pair; duplicate, unknown-exit, partial-exit and same/lower/higher-layer cases are executable."
+      },
+      {
+        "ordinal": 3,
+        "finding": "Concurrent cleanup could repeat teardown or allow delayed and retired callbacks to act.",
+        "correctiveEvidence": "Concurrent callers share one cleanup promise; delayed animation, retired input/physics/scheduler callbacks, one disposer sequence, unmount and audio stop are asserted."
+      },
+      {
+        "ordinal": 4,
+        "finding": "No concrete Cocos TOUCH_END adapter existed.",
+        "correctiveEvidence": "The only engine wrapper accepts explicit Node references and Node.EventType.TOUCH_END; the engine-free core proves balanced callback/target identity and idempotent disposal."
+      }
+    ]
+  },
+  "editorBoundary": {
+    "headlessDriverImportsCc": false,
+    "headlessTouchCoreImportsCc": false,
+    "thinEngineWrapperImportsCc": true,
+    "liveCcExecutedByCheckpoint": false,
+    "cocosSceneOrPrefabAnimationAccepted": false,
+    "browserPreviewOrChromeEvidenceAccepted": false,
+    "playerVisibleQcPassClaimed": false,
+    "siblingMetaOwnershipGap": {
+      "reusedEntryId": "FW-CAP-004",
+      "workaroundStatus": "unresolved-pending-orchestrator-routing",
+      "workspaceChangedByTask": false,
+      "metadataChangedByTask": false,
+      "evidence": [
+        {
+          "path": "assets/app.meta",
+          "bytes": 169,
+          "sha256": "fffacf0e7003ac61edecf36091d43c39df74aa831c8a8b25cf63a37882ae5b72"
+        },
+        {
+          "path": "assets/app/gameplay.meta",
+          "bytes": 169,
+          "sha256": "d9159d3cd32b3a0baecec4c5d4574f7325d5213b7388db6811d6f9dd4cbf529d"
+        },
+        {
+          "path": "assets/game-kit.meta",
+          "bytes": 169,
+          "sha256": "b669eb942eca120bc537fc84f28cf38a17f4a50dd09f23b9708221076ea33c25"
+        }
+      ]
+    }
+  },
+  "sourceEvidence": [
+    {
+      "path": "assets/app/gameplay/config/runtime-activation.v2.json",
+      "sha256": "b8ad17b3d0c296597aef7b810c2e271f3f1ce784830044d56b2cc932ee1bf1ad"
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
+      "sha256": "fe170dbd8802243f4ce2bdc23ce939ed649df80e9a263246126e2fdc2844c5e4"
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts",
+      "sha256": "a61e93de617b7e4b159e2fc17dc4972d78339aa0ccd5af83af1dc45457354bef"
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosTouchEndInputPort.ts",
+      "sha256": "bbf6bc0f8e1920a360ad7b0bc859fab8ce9066d2ef98b32da06970ff9e5f7c10"
+    },
+    {
+      "path": "test/base-layer/stage2/runtime-config.test.ts",
+      "sha256": "4bda0bf711f5173b40ecb09c62fd37ee307c32aca3b6893187e3c08f064c60fc"
+    },
+    {
+      "path": "test/base-layer/stage2/cocos-adapters.test.ts",
+      "sha256": "eed6f90a75325db42821830489bf567c00f625539aa0cdb8b8a04757aeb865a5"
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "sha256": "6010c6cf953ccfde4d4dec50c7e62aa521649f0b29f99a1c254324b89e6e6785"
+    },
+    {
+      "path": "docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md",
+      "sha256": "3ef47340ef2c76c3eab83c750391410f3d8fb3088801ebb8607b87a91f5d690f"
+    },
+    {
+      "path": ".agent-work/generated/context-packs/stage2-base-resource-adapter-output.json",
+      "bytes": 3369,
+      "sha256": "6ef39c3bf3c46a8478cd9080dbae373d5b8f3dc6da690dcd1469673c35bff78b"
+    }
+  ],
+  "verification": {
+    "frameworkLearningCheckpoint": "PASS; checkpoint=stage2-base-resource-adapter-verified-learning-20260722; checkpoints=25; entries=15; actions=0; pendingEntries=15",
+    "frameworkLearningNpm": "PASS; npm.cmd run validate:framework-learning; checkpoints=25; entries=15; actions=0; pendingEntries=15",
+    "layeredDocs": "PASS; validated one retention feature folder",
+    "completeBaseSuite": "PASS; native transform-types; tests=54; passed=54; failed=0; solver solved=30, maximumExpanded=93, maximumBeam=1. Initial sandbox attempt failed only because child-process spawn returned EPERM; the required escalated rerun passed.",
+    "focusedResourceActivation": "PASS; tests=9; passed=9; failed=0",
+    "focusedAdapter": "PASS; tests=10; passed=10; failed=0",
+    "workspaceFull": "PASS; valid=true; errors=0; warnings=21 active-output repin warnings; layers=8; agents=8; tasks=60; activeTasks=3; requests=25; qualityChecks=1; frameworkRequests=1; contextPacks=71",
+    "scopedDiffCheck": "PASS; no whitespace errors in docs/project/FRAMEWORK-IMPROVEMENTS.yaml; line-ending notice only",
+    "fullDiffCheck": "PASS; git diff --check exited 0 with line-ending notices only",
+    "receiptJsonParse": "PASS; JSON parsed; acceptanceIds=3; hydrationEntries=49; findings=4; updatedEntries=3; createdEntries=1"
+  },
+  "boundaries": {
+    "nonFinalCheckpoint": true,
+    "resourcePreflightPassRecorded": true,
+    "headlessAdapterTestsPassRecorded": true,
+    "formalIndependentAdapterQcPassRecorded": false,
+    "cocosEditorImportAccepted": false,
+    "cocosSceneAccepted": false,
+    "baseLayerLabAccepted": false,
+    "browserPreviewEvidenceAccepted": false,
+    "playerVisibleQcPassClaimed": false,
+    "gate2Approved": false,
+    "webBuildAccepted": false,
+    "finalHandoffApproved": false,
+    "frameworkRequestCreatedByTask": false,
+    "frameworkMutationAuthorized": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtReceiptWrite": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "receiptWrittenWhileTaskActive": true,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "plannedPublicOutput": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage2-record-base-resource-adapter-learning-20260722.json",
+    "baseLayerOwnedOutputChangedByThisTask": false,
+    "qualityOwnedOutputChangedByThisTask": false,
+    "integrationOwnedOutputChangedByThisTask": false,
+    "creatorGeneratedMetadataChangedByThisTask": false,
+    "workspaceScopeChangedByThisTask": false,
+    "generatedContextPacksChangedByThisTask": false,
+    "frameworkWritePerformed": false,
+    "gitLifecycleChanged": false
+  },
+  "reviewGuide": {
+    "required": false,
+    "rationale": "This Project task records learning evidence only and changes no game behavior, contract, data ownership, persistence, integration or platform implementation."
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_AUDIT",
+    "nextOwner": "orchestrator",
+    "nextAction": "Audit the ledger and receipt, route the unresolved sibling-meta ownership gap without broadening producer authority, refresh/repin affected orchestrator-owned context packs, then decide task completion and Git lifecycle separately.",
+    "nextUnopenedGate": "Gate 2",
+    "doNotInfer": "This receipt does not complete or commit the task, establish a durable independent adapter/QC disposition, approve Creator import metadata, Cocos scene/Lab/Browser Preview/player-visible output, approve Gate 2 or web/final handoff, create or approve a framework request, or authorize shared-framework mutation."
+  }
+}

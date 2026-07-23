@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "reference",
+  "ownerLayerId": "reference",
+  "purpose": "Approved reference intake, evidence map, conflicts and fidelity constraints.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 14000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/reference/INTAKE.md",
+      "purpose": "Validated input status, rights, gaps and presentation readiness.",
+      "required": true,
+      "sha256": "4b05e80b2acff9921b7e5714e9d3dad0e09f200093e78272f7445febcdd51b17",
+      "tokenEstimate": 5258
+    },
+    {
+      "path": "docs/reference/REFERENCE-ANALYSIS.md",
+      "purpose": "Developer and AI reading map for supplied evidence.",
+      "required": true,
+      "sha256": "fe3b2d8a0dcae37494ba77141f4827ab5e8840ffab68419bda9694f9a54d7e49",
+      "tokenEstimate": 3697
+    },
+    {
+      "path": "docs/reference/CONFLICTS.md",
+      "purpose": "Unresolved evidence conflicts and selected resolutions.",
+      "required": true,
+      "sha256": "303e275a9515e4a3156ae15658dcfa77a89386d33ed4e5fa57e8ea43d7fd47e4",
+      "tokenEstimate": 1176
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.845Z"
+}

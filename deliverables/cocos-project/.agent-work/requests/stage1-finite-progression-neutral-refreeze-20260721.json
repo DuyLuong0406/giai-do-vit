@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-finite-progression-neutral-refreeze-20260721",
+  "sourceLayerId": "project",
+  "targetLayerId": "neutral-contracts",
+  "originatingTaskId": "stage1-reconcile-meta-after-reference-rebase",
+  "title": "Refreeze the finite shared progression capability from current Project authority",
+  "requestedBehavior": "Replace the parked concrete progression draft with the smallest catalog-backed shared capability that can represent only configured indices 0 through 9 and an explicit catalog-completed terminal state. Reject unconfigured values and extra fields fail-closed. Preserve current Base and Neutral run/catalog contracts. Do not freeze raw cursor projection unlock first-clear reward idempotency ordering save slot version migration map result routing runtime or private retention policy.",
+  "requestedPaths": [
+    "assets/app/contracts/level-progression.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "acceptanceCriteria": [
+    "The finite domain contains only configured indices 0 through 9 plus explicit catalog completion",
+    "All unconfigured values malformed values and extra fields fail closed through typed results",
+    "No raw cursor projection unlock reward save migration UI route runtime or private retention policy leaks into Neutral",
+    "All existing Base and Neutral run/catalog tests remain green and the six parked progression tests are replaced by current executable evidence"
+  ],
+  "evidencePaths": [
+    "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+    ".agent-work/layers/project/receipts/stage1-reconcile-meta-after-reference-rebase-20260720.json",
+    ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+    ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-freeze-finite-progression-neutral-contract",
+  "receiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json"
+}

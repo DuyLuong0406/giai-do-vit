@@ -1,0 +1,7 @@
+Corrective Gearbox regression evidence
+
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/base-layer/stage2/*.test.ts test/integration/stage5/*.test.ts test/gearbox/stage3/*.test.ts test/retention/level-progression/stage4/*.test.ts
+
+Result: 90 tests passed, 0 failed, 0 skipped.
+The expected offline-storage fixture log was emitted; it did not fail the suite.

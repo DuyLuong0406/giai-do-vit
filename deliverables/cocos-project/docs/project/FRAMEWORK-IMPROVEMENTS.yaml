@@ -1,0 +1,2484 @@
+# Mandatory project-to-framework learning report.
+# Owner: project-agent. Other layers submit observations through cross-layer requests.
+# Update at project start, every gate, every material corrective finding, and final handoff.
+# A framework disposition records review only; it never authorizes framework mutation.
+
+schemaVersion: 1
+project:
+  id: giai-do-vit
+  name: Giai Do Vit
+  frameworkBaseline:
+    gameKitVersion: "0.1.0"
+    frameworkCommit: null
+  status: framework-reviewed
+  startedAt: "2026-07-17T03:10:38.188Z"
+  completedAt: "2026-07-23T14:25:36.7089690+07:00"
+  lastUpdatedAt: "2026-07-23T14:25:36.7089690+07:00"
+ownership:
+  writerLayerId: project
+  writerAgentId: project-agent
+  updatePolicy: gate-and-major-finding
+checkpoints:
+  - id: project-start
+    kind: project-start
+    stageOrGate: project-start
+    taskId: null
+    reviewedAt: "2026-07-17T03:10:38.188Z"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: Report initialized before project evidence was produced.
+  - id: stage0-static-reference-learning
+    kind: task
+    stageOrGate: Stage 0 static reference analysis
+    taskId: stage0-static-framework-learning
+    reviewedAt: "2026-07-17T04:25:18.753Z"
+    outcome: entries-recorded
+    entryIds:
+      - FW-VAL-001
+    rationale: >-
+      The static reference slice has a Completion Review Guide and identifies
+      `level-progression` as an in-scope simple retention feature. The exact
+      read-only reproduction command
+      `node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .`
+      exited 0 and printed `Layered docs validation passed for
+      D:\workspace\cocos-games\giai-do-vit.` followed by `Validated 0 retention
+      feature folder(s).` This checkpoint records the reusable validator gap;
+      runtime closure is still blocked, Gate 0 remains open, and no framework
+      mutation is authorized.
+  - id: gate-0
+    kind: gate
+    stageOrGate: Gate 0 reference evidence ready for developer approval
+    taskId: stage0-runtime-framework-learning
+    reviewedAt: "2026-07-17T06:36:41.137Z"
+    outcome: entries-recorded
+    entryIds:
+      - FW-VAL-001
+      - FW-PROC-001
+      - FW-VAL-002
+      - FW-CAP-001
+      - FW-PROC-002
+    rationale: >-
+      The immutable package has a complete static census and a corrected Google
+      Chrome evidence set: 66 of 66 exported source artifacts passed integrity
+      checks, 62 canonical JPEGs and one console log remain after documented
+      duplicate removal, and REF-RT-001 through REF-RT-012 each have structured
+      capture metadata. Independent audit corrections preserve explicit
+      observed, static-only, constrained-unobservable and not-claimed boundaries.
+      The snapshot-local corrective request
+      `project-fix-reference-local-verification-20260717` also passed package,
+      layered-doc and full-workspace validation from the game root. This learning
+      checkpoint makes the reference slice ready to present for developer Gate 0
+      approval; it does not approve Gate 0, change blocked presentation modes or
+      open Stage 1. Project-owned scope, architecture, acceptance and retention
+      specifications still require their owning tasks, and no framework mutation
+      or framework-change request is authorized.
+  - id: gate-1
+    kind: gate
+    stageOrGate: Gate 1 contract freeze ready for developer review
+    taskId: stage1-project-constraints-plan
+    reviewedAt: "2026-07-17T08:32:20.947Z"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+    rationale: >-
+      An independent contract-coherence audit found that the first completed
+      neutral RunOutput validator accepted an impossible terminal payload whose
+      removed count was lower than the screws already committed to completed
+      boxes plus the temporary tray. The workspace preserved the historical
+      task as invalidated, completed a neutral corrective with an exact
+      regression, revalidated Base and progression evidence, and hydrated the
+      late Gearbox owner against the corrected chain. Focused tests now reject
+      the payload with `removed-accounting`. This checkpoint records the
+      reusable corrective/revalidation practice; it makes Stage 1 ready for
+      developer review but does not approve Gate 1, approve the pending negative
+      legacy-value policy, open Stage 2 or authorize framework mutation.
+  - id: gate-0-corrective-20260720
+    kind: gate
+    stageOrGate: Gate 0 corrective config-driven baseline
+    taskId: stage0-reopen-project-baseline
+    reviewedAt: "2026-07-20T04:35:52.505Z"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-004
+    rationale: >-
+      The reopened Gate 0 now separates the eight authored source layouts from
+      ten explicit proposed product levels, forbids modulo/screenshot/output
+      fallbacks and records a 1,800-second first-clear curve. An independent
+      semantic catalog audit caught a P1 whole-level shuffle defect that could
+      produce non-triple phase inventories, required per-phase complete triples
+      plus phase-local Fisher-Yates, and verified all 39 phase/declared-seed
+      inventories. This checkpoint records the reusable audit practice. It does
+      not approve replacement Gate 0, reopen Stage 1, prove solvability or
+      authorize framework mutation.
+  - id: gate-0-corrective-approved-20260720
+    kind: gate
+    stageOrGate: Replacement Gate 0 approved and Stage 1 contract revalidation active
+    taskId: stage1-activate-approved-replacement-gate0
+    reviewedAt: "2026-07-20T12:24:30.857+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      `PRJ-FL-G0-APPROVAL-001` records the developer decision `Phê duyệt
+      replacement Gate 0, bắt đầu Stage 1` against approved baseline commit
+      `e5a2543e94b8f0280d21ae821a60a69c37292784`. The decision transitions the
+      replacement Gate 0 to approved and activates Stage 1 contract
+      revalidation while Gate 1, Stage 2 and runtime implementation remain
+      closed. This is only a developer decision and project state transition;
+      it adds no reusable framework learning and authorizes no framework
+      mutation.
+  - id: stage1-base-contract-learning-20260720
+    kind: task
+    stageOrGate: Stage 1 Base contract revalidation
+    taskId: stage1-record-base-contract-learning
+    reviewedAt: "2026-07-20T13:44:02.663+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-002
+    rationale: >-
+      Project task `stage1-record-base-contract-learning` consumed accepted
+      request `stage1-base-contract-framework-learning-20260720` from source
+      Base task `stage1-freeze-config-driven-base-contract` and its independently
+      audited preliminary receipt
+      `.agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json`.
+      The evidence shows that the pinned game-kit fixes `BaseLayer.run` to
+      `BaseRunError`, whose code union cannot represent the three required
+      configuration failures, so the game must add a local extension boundary.
+      The exact-byte manifest/resource digest comparison remains verified
+      project evidence; no second learning entry is created because the existing
+      independent contract and semantic audit entries already capture the
+      reusable audit practice. This checkpoint does not finalize the Base task,
+      approve Gate 1, open Stage 2 or runtime/solver/QC work, authorize framework
+      mutation, or create a proposed framework-change request.
+  - id: stage1-base-contract-final-learning-20260720
+    kind: task
+    stageOrGate: Stage 1 Base contract final revalidation
+    taskId: stage1-finalize-base-contract-learning
+    reviewedAt: "2026-07-20T15:07:59.410+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-002
+    rationale: >-
+      This checkpoint reconciles the completed Base task
+      `stage1-freeze-config-driven-base-contract`, its final receipt and the
+      consumed Neutral receipt without rewriting the preliminary checkpoint.
+      `stage1-base-contract-learning-20260720` remains an accurate historical
+      account of the interim Base-owned extension before the Neutral replacement
+      was consumed; its current-product error-shape description is explicitly
+      superseded by the final contract. Neutral
+      `assets/app/contracts/base-run.ts` now owns the game-local extended
+      `BaseRunError`, while Base imports that authority and aliases
+      `ScrewPuzzleBaseRunError = BaseRunError` with no duplicate
+      `BaseRunError | LevelCatalogError` union. The reusable gap remains because
+      the pinned generic game-kit `BaseLayer.run` still fixes its failure type to
+      the closed game-kit `BaseRunError`. This checkpoint does not approve Gate
+      1, open Stage 2 or runtime/solver/QC work, authorize framework mutation, or
+      create a proposed framework-change request.
+  - id: stage1-meta-feature-deferrals-20260720
+    kind: task
+    stageOrGate: Stage 1 meta-feature and legacy deferral decisions
+    taskId: stage1-record-meta-feature-deferrals
+    reviewedAt: "2026-07-20T16:01:19.596+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-005
+    rationale: >-
+      Historical checkpoint preserved for invalidated task
+      `stage1-record-meta-feature-deferrals`. Its accepted request exposed two
+      reusable risks: an unbounded frontier can manufacture absent catalog
+      levels, and an undecided legacy interpretation can mutate user state
+      before product policy exists. Its concrete private/public cursor,
+      high-value projection, parsing, save-version and deferred-feature claims
+      consumed withdrawn authority and are explicitly superseded as current
+      product policy by corrective task
+      `stage1-reconcile-meta-after-reference-rebase`. The entry links remain as
+      historical root-cause provenance only. This checkpoint does not approve
+      Gate 1, open Stage 2/runtime/QC, create a framework request or authorize
+      framework mutation.
+  - id: gate-0-reference-withdrawal-20260720
+    kind: task
+    stageOrGate: Gate 0 reference authority withdrawal correction
+    taskId: stage0-record-withdrawal-and-reopen-gate0
+    reviewedAt: "2026-07-20T17:24:26.330+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-006
+    rationale: >-
+      The developer withdrew `inputs/game-reference-supplement-20260720` after
+      the replacement Gate 0 had been approved against a commit containing that
+      package and supplement-derived decisions. Corrective project evidence now
+      preserves the verbatim historical approval while superseding its current
+      authority, reopens Gate 0, pauses Stage 1 and keeps Gate 1, Stage 2 and
+      runtime closed. Independently current approximate-level, duration and
+      config-only intent is separated from revoked evidence; temporary target
+      authority is limited to original runtime evidence plus eleven inventoried
+      portrait references pending Reference/QC receipts. This non-final
+      checkpoint records a reusable authority-rollback process only. It does
+      not approve a corrected Gate 0, complete any owner correction, create a
+      framework request or authorize framework mutation.
+  - id: gate-0-source-aligned-rebase-ready-20260720
+    kind: gate
+    stageOrGate: Corrected Gate 0 source-aligned candidate ready for developer approval
+    taskId: stage0-reopen-project-after-reference-withdrawal
+    reviewedAt: "2026-07-20T19:49:14.984+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      `PRJ-FL-G0-REBASE-001` reconciles the current Reference, quality-control
+      and Base corrective receipts into one Project candidate: ten explicit
+      complete boards `Customs1..8,Customs3,Customs4`, source/configured counts
+      kept distinct, exact fail-closed catalog lookup, source-aligned tap/
+      three-box/five-tray behavior, bounded runtime/portrait QC authority and a
+      provisional unmeasured 1,800-second curve. This checkpoint adds no new
+      reusable framework root cause: the authority-withdrawal protocol is
+      already recorded by `FW-PROC-006`, while catalog audit history remains
+      preserved by `FW-PROC-004`. It therefore records no-framework-learning
+      rather than duplicating either entry. Corrected Gate 0 is ready for an
+      explicit developer decision but is not approved; Stage 1 stays paused,
+      later gates/runtime stay closed, and no framework request or mutation is
+      created or authorized.
+  - id: gate-0-corrected-approved-20260720
+    kind: gate
+    stageOrGate: Corrected Gate 0 approved and Stage 1 ordered contract refreeze active
+    taskId: stage1-record-corrected-gate0-approval
+    reviewedAt: "2026-07-20T23:10:14.864+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      `PRJ-FL-G0-CORRECTED-APPROVAL-001` records the developer decision
+      `Phê duyệt corrected Gate 0 commit
+      ccef8ae43a765806a73e9452bdc178aad60ad9df, bắt đầu Stage 1` against that
+      exact full corrected baseline commit. This approval is a project decision
+      and state transition only: Gate 0 is approved, Stage 1 is active only for
+      Base -> Neutral -> Gearbox -> finite-progression contract refreeze, and
+      Gate 1, Stage 2, runtime and player-visible work stay closed. It does not
+      validate parked WIP or add a reusable framework root cause. Authority
+      rollback and catalog-audit learning already exist as `FW-PROC-006` and
+      `FW-PROC-004`, so this checkpoint creates no duplicate entry, framework
+      request or framework mutation authority.
+  - id: stage1-base-contract-refreeze-20260720
+    kind: task
+    stageOrGate: Stage 1 corrected Base contract refreeze
+    taskId: stage1-record-refrozen-base-contract-learning
+    reviewedAt: "2026-07-21T00:14:45.019+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-BASE-REFREEZE-001` records accepted request
+      `.agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json`
+      (`de04926d03d2e317aa3186b78d194a32695960fba085c6c0357ce55cda0c4fb9`)
+      from Base task `stage1-refreeze-base-contract-after-reference-rebase` and
+      its independently audited receipt
+      `.agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json`
+      (`6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7`).
+      The audit passed with zero remaining findings after exact regressions made
+      completed boxes derive from complete per-color three-screw groups, required
+      exactly three active target colors while the replacement queue is nonempty,
+      and capped partial target-color groups by active target-box capacity. Native
+      and fallback focused contract runs each passed 11 of 11 tests. This evidence
+      extends existing contract-coherence practice `FW-PROC-003`; it does not
+      create a duplicate entry, complete the Base lifecycle, approve Gate 1, open
+      Stage 2, runtime or player-visible work, create a framework request, or
+      authorize framework mutation.
+  - id: stage1-neutral-run-contract-refreeze-20260720
+    kind: task
+    stageOrGate: Stage 1 corrected Neutral shared run/catalog refreeze
+    taskId: stage1-record-refrozen-neutral-run-learning
+    reviewedAt: "2026-07-21T06:47:15.209+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-NEUTRAL-RUN-REFREEZE-001` records accepted request
+      `.agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json`
+      (`a382a716026f73fd7610028877ec8632f7a3fedbf74a3dc9694c3832707fa2c5`)
+      from Neutral task `stage1-refreeze-neutral-run-after-reference-rebase`
+      and its independently audited receipt
+      `.agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json`
+      (`a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810`).
+      The audit passed with zero remaining findings after mechanical shared-
+      contract parity against the completed Base v2/revision-3 catalog, direct
+      Result and six-group output/error boundaries, seed-reproduced inventory
+      and all three destination-accounting regressions. Native and fallback
+      runs each report 12 active passes, six parked progression skips and zero
+      failures; the unchanged Base suite remains 11 of 11. Progression remains
+      unapproved, skipped and non-current. This evidence extends existing
+      contract-coherence and WIP-preservation practice `FW-PROC-003`; it does
+      not create a duplicate entry, complete the Neutral lifecycle, approve
+      Gate 1, open Stage 2, runtime or player-visible work, create a framework
+      request, or authorize framework mutation.
+  - id: stage1-meta-reconciled-after-reference-rebase-20260721
+    kind: task
+    stageOrGate: Stage 1 corrected finite-product meta decision boundary
+    taskId: stage1-reconcile-meta-after-reference-rebase
+    reviewedAt: "2026-07-21T08:56:42.217+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-005
+      - FW-PROC-006
+    rationale: >-
+      Acceptance `PRJ-FL-S1-META-001` reconciles the invalidated historical meta
+      record against corrected Gate 0 and the completed Base/Neutral receipts.
+      At that checkpoint, authority required only a later catalog-backed
+      progression capability for exact indices `0..9` plus explicit end-of-
+      catalog completion and approved no view/cursor/unlock/save/migration
+      shape. The parked progression source and six skipped tests remain
+      unapproved. All
+      legacy interpretation/migration is held fail-closed before state, storage,
+      capability or product effects, and withdrawn-supplement meta claims are
+      historical rather than future fidelity obligations. This checkpoint
+      corrects and reuses existing finite-catalog, legacy-policy and authority-
+      withdrawal root causes; it creates no duplicate entry, framework request
+      or framework mutation authority. Gate 1, Stage 2, runtime and player-
+      visible production remain closed. The 2026-07-21 selector/session decision
+      now supersedes this checkpoint's product authority while preserving it as
+      learning history.
+  - id: stage1-neutral-finite-progression-contract-20260721
+    kind: task
+    stageOrGate: Stage 1 Neutral finite-progression shared contract
+    taskId: stage1-record-neutral-finite-progression-learning
+    reviewedAt: "2026-07-21T10:27:50.726+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-NEUTRAL-FINITE-PROGRESSION-001` records accepted
+      request
+      `.agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json`
+      (`7e84b94bf7d5446d91d83838a1ee4aa70cca4298bf76bcc9b4f684c10f16ed88`)
+      from Neutral task `stage1-freeze-finite-progression-neutral-contract` and
+      its independently audited receipt
+      `.agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json`
+      (`18df3ef170e4e3b22a995d940f49360bb42cc1d322eddd677a7531292662c4b0`).
+      The audit passed with zero findings; native and tsx focused runs each
+      passed all 18 active tests with zero skips or failures, and the unchanged
+      Base suite passed 11 of 11. The replacement contract proves only an exact-
+      key, catalog-backed resolver for configured indices `0..9` plus the
+      index-free `catalog-completed` value; absent scalars remain unchanged in
+      typed errors and are never normalized. This checkpoint reuses the existing
+      finite-catalog capability and corrective contract-audit entries rather than
+      creating a duplicate. It creates no framework request or mutation authority
+      and approves no concrete progression state, transition, save, compatibility,
+      Gearbox, retention or runtime policy. Gate 1, Stage 2 and player-visible
+      production remain closed, and no task lifecycle completion is claimed.
+      The later selector evidence marks this completed Neutral task for
+      revalidation; its catalog-only resolver remains historical prerequisite
+      evidence, not the corrected state-query/pass-command contract.
+  - id: stage1-minimal-finite-gearbox-contract-20260721
+    kind: task
+    stageOrGate: Stage 1 minimal finite Gearbox contract refreeze
+    taskId: stage1-record-minimal-finite-gearbox-learning
+    reviewedAt: "2026-07-21T13:52:31.191+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-GEARBOX-FINITE-001` records accepted request
+      `.agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json`
+      (`a58680bb1ccd022eb5b15ea67a0555e43fd7bbc8d97a243148b50ad2a23bcd15`)
+      from Gearbox task `stage1-replace-finite-catalog-gearbox-contract` and
+      its audited receipt
+      `.agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json`
+      (`07a77c0d186a896f930605d9077d01fd4fc0f98631706f77f5556f33e9e8177c`).
+      The persisted independent audit by `/root/gearbox_contract_audit` passed
+      with zero remaining findings; the focused Gearbox suite passed 10 of 10,
+      the current Neutral suite 18 of 18 and the unchanged Base suite 11 of 11.
+      Only a catalog-proven `configured-level` result from the injected finite
+      resolver may authorize run identity, seed, immutable two-key Base input
+      and a Base call; terminal or malformed values, own-key extras and absent
+      indices `10` and `51` stop before construction. Preparation validates a
+      successful Base output while creating the canonical envelope, and Post
+      independently revalidates its exact five-key shape and facts; invalid
+      successful output and forged envelopes therefore stop before Post entry,
+      while canonical pass and failure facts remain unchanged with zero
+      downstream effects. This checkpoint reuses the finite-catalog capability
+      and corrective contract-audit entries without duplication. It creates no
+      framework request or mutation authority, approves no Gate 1, Stage 2,
+      runtime or retention work, and claims no task lifecycle completion. The
+      later selector evidence marks this completed zero-downstream-effect
+      Gearbox task for revalidation; it is not current selector/Post acceptance.
+  - id: stage1-selector-progression-authority-20260721
+    kind: task
+    stageOrGate: Stage 1 selector and session-progression authority correction
+    taskId: stage1-reconcile-selector-progression-authority
+    reviewedAt: "2026-07-21T15:06:01.456+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-SELECTOR-PROGRESSION-001` records the accepted
+      developer-authoritative Reference handoff
+      `.agent-work/requests/stage1-player-selector-project-decision-20260721.json`
+      and its selector receipt
+      `.agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json`.
+      Current Project authority now separates Gearbox Preparation's selector,
+      Challenge and final pre-Base query from the retention feature's private
+      session states `locked | playable | completed-replayable`, keeps Base
+      unchanged, and permits only Gearbox Post to submit canonical pass. It
+      freezes exact next-configured advance, final catalog completion with all
+      entries replayable and no advance for completed replay or non-pass paths.
+      The prior meta decision remains byte-identical superseded history, while
+      downstream finite-resolver and zero-effect Gearbox completions require
+      revalidation in the order Neutral contract, independent session feature,
+      Gearbox and cross-owner audit/Base regression. Persistence, default
+      initialization, storage/migration, command ledger, reward/`X2`, runtime
+      details and QC remain unapproved. This checkpoint extends the existing
+      finite-catalog capability and corrective-revalidation entries without a
+      duplicate, framework request or mutation authority. Gate 1, Stage 2,
+      runtime and player-visible production remain closed.
+  - id: stage1-player-level-access-contract-20260721
+    kind: task
+    stageOrGate: Stage 1 Neutral player-level access contract
+    taskId: stage1-record-player-level-access-learning
+    reviewedAt: "2026-07-21T15:51:09.236+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-PLAYER-LEVEL-ACCESS-001` records accepted learning
+      request
+      `.agent-work/requests/stage1-player-level-access-framework-learning-20260721.json`
+      (`8296d151f857c12fc89fa368de61f78aa9a9570afde358691a65eb8f391d2505`)
+      and the independently audited Neutral receipt
+      `.agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json`
+      (`185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6`).
+      Neutral focused evidence passes 18 of 18 with zero skips/failures and the
+      unchanged Base suite passes 11 of 11. Exact output hashes are source
+      `34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea`,
+      contract docs
+      `f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc`
+      and focused test
+      `aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d`.
+      The useful pattern keeps exact per-level typed state and passed-level
+      receipts in Neutral while private session state, transition execution,
+      default initialization and durability stay with later owners or remain
+      deferred. `runId` is correlation only; no ledger or durable idempotency is
+      inferred. Removing the old resolver is an intentional compatibility break,
+      so affected retention and Gearbox work must be corrected through their
+      stable owners instead of silently promoted. This checkpoint reuses and
+      extends `FW-CAP-003` and `FW-PROC-003`; it creates no duplicate entry,
+      action or framework request and grants no framework mutation, Gate 1,
+      Stage 2, runtime or player-visible authority.
+  - id: stage1-session-progression-contract-20260721
+    kind: task
+    stageOrGate: Stage 1 independent session level-progression contract
+    taskId: stage1-record-session-progression-learning
+    reviewedAt: "2026-07-21T16:38:16.631+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-003
+      - FW-PROC-003
+    rationale: >-
+      Acceptance `PRJ-FL-S1-SESSION-PROGRESSION-001` records accepted learning
+      request
+      `.agent-work/requests/stage1-session-progression-framework-learning-20260721.json`
+      (`226942e428e0210044597dff7a2e60fa4410e438effa0be8e3aad5b34dea2641`)
+      and the independently audited retention receipt
+      `.agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json`
+      (`ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d`).
+      Exact anchors are Neutral source
+      `34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea`,
+      retention acceptance docs
+      `6a5a0dbcae2039d23503e69082a0e2c4b45e8948e6e5003445bab9c509387a50`,
+      the active session test
+      `872589b5686c234db769bd91dda6516e3322206e70e29a86c4c79a3de87e08f7`
+      and accepted feature request
+      `41ae0feea71c6e49bfbe85506550840ee32e48ab292ea2e7eaefb1c645fef714`.
+      Post-correction discovery finds only that approved retention test and
+      passes 8 of 8 under both native and tsx execution; Neutral remains 18 of
+      18 and unchanged Base remains 11 of 11. The contract projects exact
+      configured `locked | playable | completed` facts from an explicit private
+      session fixture and serializes passed-level transitions so overlapping
+      calls yield one advance/completion then replay, never double advance.
+      Production initialization, persistence/durability, save/migration,
+      ledger, reward/`X2`, UI, Gearbox, Base runtime and player-visible QC stay
+      explicitly deferred. Independent discovery audit found and, through
+      accepted corrective request
+      `stage1-remove-stale-progression-policy-test-20260721`, removed the
+      obsolete active finite-progression policy test whose save/schema/ledger/
+      `C_Screw` assertions contradicted those deferrals. This checkpoint reuses
+      and extends `FW-CAP-003` and `FW-PROC-003`; it creates no duplicate entry,
+      action or framework request and grants no framework mutation, Gate 1,
+      Stage 2, production feature or runtime authority.
+  - id: stage1-project-ctrl002-awaiting-gearbox-20260721
+    kind: task
+    stageOrGate: Stage 1 Project revalidation before Gearbox
+    taskId: stage1-prepare-gate1-candidate
+    reviewedAt: "2026-07-21T19:18:59.938+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-004
+    rationale: >-
+      Acceptance `PRJ-FL-GATE1-CANDIDATE-001` records the control-plane lesson
+      from independent QC cycle 1 without misreporting its semantic PASS as a
+      Gate 1 PASS. The cycle-1 report
+      `docs/quality/stage1-headless-gate1-coherence/REPORT.md`
+      (`9950cb9fd758bd17803a2be58885a330649e6b92371c46d916728c20144dc9ca`)
+      returned `FIX_REQUIRED` because current manifests retained stale
+      revalidation links even though Base 11/11, Neutral 18/18, session 8/8 and
+      Gearbox 10/10 passed under native and tsx. Stable Neutral then resolved
+      `QC-S1-CTRL-001` through receipt
+      `.agent-work/layers/neutral-contracts/receipts/stage1-revalidate-neutral-run-after-base-shuffle-parity-20260721.json`
+      (`23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837`),
+      directly consuming the Base shuffle correction. The current Project task
+      resolves `QC-S1-CTRL-002` by depending on corrected Base and revalidated
+      Neutral, preserving the selector decision byte-exact and issuing only a
+      conditional handoff. Gearbox `QC-S1-CTRL-003`, a later final Project
+      freeze and independent QC cycle 2 remain required. This checkpoint reuses
+      the existing corrective-revalidation and independent semantic-audit
+      practices in `FW-PROC-003` and `FW-PROC-004`; it creates no duplicate
+      entry, action, framework request or framework mutation authority, and it
+      approves no Gate 1, Stage 2, runtime or player-visible work.
+  - id: stage1-final-gate1-candidate-awaiting-qc-20260721
+    kind: task
+    stageOrGate: Stage 1 final Gate 1 candidate freeze awaiting independent QC
+    taskId: stage1-freeze-final-gate1-candidate
+    reviewedAt: "2026-07-21T20:04:00.1967764+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-004
+    rationale: >-
+      Acceptance `PRJ-FL-FINAL-GATE1-CANDIDATE-001` records the stable Project
+      freeze after every current Stage 1 owner/control revalidation completed.
+      The exact current receipts are Base
+      `c5eaf1d49f29a9976375ee6c344103f47a78353c494eb3ed869f52184cb1fa1f`,
+      Neutral
+      `23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837`,
+      prior Project
+      `c2f61a0dfb890d2e61384845fc0f4fe82ffbfeacdfb91ad4fb3c30cf0455095c`,
+      session progression
+      `ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d`
+      and Gearbox
+      `f8d34599f464f3899ef422c2bb0eb15c984d60f14c5e511ef2deb5fe239b9a2e`.
+      Native and tsx each pass Base 11/11, Neutral 18/18, session 8/8 and
+      Gearbox 10/10, totaling 47/47. Cycle 1 remains immutable
+      `FIX_REQUIRED`; its three controls have later owner resolutions and the
+      frozen candidate is `AWAITING_FINAL_QC` at planned report path
+      `docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md`. This
+      checkpoint reuses the existing corrective-revalidation and
+      independent semantic-audit practices in `FW-PROC-003` and
+      `FW-PROC-004`; it creates no duplicate entry, action or framework
+      request, authorizes no framework mutation, does not approve Gate 1 and
+      does not open Stage 2, runtime or player-visible production.
+  - id: gate-1-approved-stage2-open-20260721
+    kind: gate
+    stageOrGate: Gate 1 approved; Stage 2 Base Layer and QC preflight open
+    taskId: stage1-record-gate1-approval-and-open-stage2
+    reviewedAt: "2026-07-21T21:19:24.2586031+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-004
+    rationale: >-
+      The exact developer decision `Phê duyệt Gate 1, bắt đầu Stage 2`
+      approves frozen Stage 1 commit
+      `ba4a01108ec6bde3dc27d75dcf6785948abc1e8b` after independent cycle-2
+      headless QC PASS. Opening the required Base implementation exposed one
+      reusable generated-workspace mismatch: the Base skill and Lab standard
+      require a feature-owned dockable extension, but the generated Base owner
+      scopes include only gameplay, docs and tests; no owner has global Cocos
+      project/preview/build paths either. The Project task records the gap and
+      blocks producer activation. The orchestrator must grant only
+      `extensions/base-layer-lab`, route future global settings to a narrow
+      Integration/project-setup task and obtain QC Target Output/Resource
+      preflight first. This checkpoint creates no action or framework request,
+      changes no workspace scope, activates no producer and authorizes no
+      framework mutation. Gate 2 and later layers remain closed.
+  - id: stage2-base-domain-verified-learning-20260721
+    kind: task
+    stageOrGate: Stage 2 Base Layer domain checkpoint after independent corrective re-review
+    taskId: stage2-record-base-domain-learning
+    reviewedAt: "2026-07-21T23:31:28.3613465+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-007
+      - FW-CAP-005
+    rationale: >-
+      Acceptance `PRJ-FL-S2-DOMAIN-001` binds this non-final learning
+      checkpoint to verified commit
+      `177e61bf35e40da07f535d9f82149e7b1c21f730` (`feat: implement
+      Stage 2 base domain`). The commit preserves a fail-closed production
+      activation boundary, live asynchronous lifecycle/terminal accounting and
+      checksum-bound legal solver/replay evidence while the complete Stage 1
+      plus Stage 2 Base suite passes 40 of 40 and all 30 level/seed witnesses
+      replay. Acceptance `PRJ-FL-S2-CORRECTIVE-001` records all eight findings
+      and their independent corrective closures by extending the established
+      audit/revalidation practice `FW-PROC-003` and adding the distinct
+      technical practice `FW-PROC-007`; no duplicate root-cause entry is
+      created. Acceptance `PRJ-FL-S2-PREVIEW-GAP-001` records `FW-CAP-005` and
+      the existing game-local request
+      `.agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json`.
+      That request remains `proposed`: this checkpoint grants no framework
+      approval or mutation, production catalog activation, Cocos/Lab or
+      player-visible QC acceptance, Gate 2 approval or final handoff.
+  - id: stage2-base-resource-adapter-verified-learning-20260722
+    kind: task
+    stageOrGate: Stage 2 Base resource and adapter checkpoint after external corrective recheck
+    taskId: stage2-record-base-resource-adapter-learning
+    reviewedAt: "2026-07-22T00:46:53.5329289+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-007
+      - FW-PROC-008
+      - FW-CAP-004
+    rationale: >-
+      Acceptance `PRJ-FL-S2-RESOURCE-001` binds this non-final checkpoint to
+      verified commit `91187f5b0bdebc6cdac6b13862a4943b41f88c12`
+      (`feat: add Stage 2 base resources and adapters`). The schema-v2
+      production activation closes exactly 15 logical resource IDs over 29
+      unique project byte arrays: 22 Base PNGs, five Base audio files, the
+      serialized source pack and its bundle config. It also binds the exact QC
+      resource-manifest/report fingerprints and fails closed on missing,
+      altered, conflicting, extra or falsely promoted visual/Gate evidence.
+      Acceptance `PRJ-FL-S2-ADAPTER-CORRECTIVE-001` records an initial external
+      read-only review that raised four findings covering cue phase order,
+      multi-contact reference counting, coalesced cleanup with inert retired
+      callbacks and the missing concrete `TOUCH_END` wrapper. The stable Base
+      writer added corrective behavior and executable regressions; root reran
+      the focused and complete suites at 10 of 10 and 54 of 54, and an external
+      read-only recheck reported the findings resolved in-thread. No separate
+      durable reviewer receipt or formal independent QC PASS exists. This
+      reuses the established audit practice `FW-PROC-003`, extends the
+      activation/lifecycle practice `FW-PROC-007`, and records the distinct
+      engine-isolated seam as `FW-PROC-008` rather than duplicating either root
+      cause. Acceptance `PRJ-FL-S2-EDITOR-BOUNDARY-001` explicitly records that
+      no live `cc` execution, Cocos scene or prefab/animation reconstruction,
+      Browser Preview, Chrome evidence, visual/game-feel QC, web build or Gate
+      2 approval follows from this headless/source-scan and resource-preflight
+      checkpoint. The same acceptance also reuses `FW-CAP-004`: Creator has
+      generated sibling import metadata such as `assets/app.meta`,
+      `assets/app/gameplay.meta` and `assets/game-kit.meta`, while current layer
+      scopes own directory contents but not those adjacent `<folder>.meta`
+      files and the top-level/game-kit records have no clear writer. The
+      project leaves that workaround unresolved for orchestrator routing and
+      does not edit the workspace or generated metadata here. A durable
+      independent disposition remains required in the later live-Cocos/player-
+      visible QC slice. This checkpoint creates no framework action or request
+      and authorizes no framework mutation.
+  - id: stage2-logic-only-qc-snapshot-decision-20260722
+    kind: task
+    stageOrGate: Stage 2 automated-QC evidence-mode and milestone-review decision
+    taskId: stage2-record-logic-only-qc-and-snapshots
+    reviewedAt: "2026-07-22T08:57:03.9474020+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-006
+    rationale: >-
+      Acceptance `PRJ-QC-LOGIC-ONLY-INTENT-001` records the developer-authored
+      operating direction effective `2026-07-22`: Codex automation runs
+      logic/runtime checks only, performs no screenshot capture and makes no
+      subjective visual-fidelity, game-feel or balancing judgment; the
+      developer owns visual/manual review through isolated milestone snapshots.
+      Acceptance `PRJ-QC-TOOLING-BOUNDARY-001` preserves the current pinned
+      framework truth: the canonical policy and player-visible verdict contract
+      still require Chrome comparison evidence, so
+      `qc-stage2-base-layer-ten-levels` remains `ready-for-implementation`, no
+      logic result or snapshot is promoted to `passed`, and Gate 2 remains open
+      as unmet work but closed/not approved as a verdict. Acceptance
+      `PRJ-SNAPSHOT-MILESTONE-001` defines a later review artifact only under
+      ignored `.agent-work/cache/review-snapshots/<snapshot-id>/project`, built
+      from one exact committed Git object with cache/secret exclusions and a
+      commit/tree/test/Cocos-version/limitation manifest. The artifact is never
+      QC PASS, gate approval, task completion or a release. `FW-CAP-006` records
+      the one reusable missing evidence-mode/snapshot-handoff capability rather
+      than duplicating `FW-CAP-005`'s narrower Browser Preview control gap. This
+      checkpoint creates no action, snapshot or framework request, changes no
+      quality manifest/task mode/workspace/schema/tool/policy and authorizes no
+      framework mutation.
+  - id: stage2-cocos-tool-operating-policy-20260722
+    kind: task
+    stageOrGate: Stage 2 durable Cocos tool operating policy
+    taskId: stage2-record-cocos-tool-operating-policy
+    reviewedAt: "2026-07-22T11:24:36.4266111+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-005
+      - FW-CAP-006
+    rationale: >-
+      Acceptance `PRJ-OPS-COCOS-SKILLS-001` through
+      `PRJ-OPS-QC-TRUTH-001` records the durable developer rule for every future
+      and resumed task: use project-pinned Cocos Skills REST for scene, node,
+      component, asset, console and build operations after exact `/health`
+      identity; use the Codex in-app Browser only for objective web smoke/runtime
+      checks; capture no screenshot QC; keep Computer Use disabled unless the
+      developer explicitly re-enables it for one named action; and request one
+      narrow manual user action when Cocos Skills lacks an API instead of
+      hand-editing scene serialization or taking over the machine. This extends
+      the project evidence for existing Preview/API gap `FW-CAP-005` and
+      logic-only evidence-mode gap `FW-CAP-006` without creating a duplicate
+      root cause or new framework request. At the same checkpoint, the pinned
+      extension's authenticated `POST /skill/build_start` call returned
+      `Build failed to start: Message does not exist: builder - build`; the REST
+      route did not start the Web build. The bounded fallback was one explicit
+      manual Creator Build action, with no Computer Use, followed only by
+      objective artifact/runtime verification. This is additional evidence for
+      `FW-CAP-005`, not QC `PASS` or a new root cause. The rule changes agent
+      operation only: it does not alter the pinned workspace/task/check schemas,
+      quality machine state, framework snapshot or Gate 2 verdict and grants no
+      framework mutation authority.
+  - id: gate-2
+    kind: gate
+    stageOrGate: Gate 2 Base gameplay developer approval; Stage 3 unopened
+    taskId: stage2-record-gate2-approval
+    reviewedAt: "2026-07-22T15:36:40.8549081+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-006
+    rationale: >-
+      The exact developer decision `Phê duyệt Gate 2` approves the Stage 2 Base
+      gameplay at commit `f52f7d334eb58d0e05aacacd499490c7876162a4` and
+      isolated snapshot
+      `20260722T081933Z-f52f7d334eb5-base-layer-stage2`. Objective evidence
+      reports Base 62/62, solver/replay 30/30, focused
+      layout/config/activation/import 16/16 and browser production harness
+      10/10 with zero Base Lab/console errors. Screenshot and subjective
+      visual-fidelity, game-feel and balancing review were intentionally not
+      performed under the approved logic-only rule. The pinned quality check
+      truthfully remains `ready-for-implementation` with zero rounds, and the
+      Base task remains active because mechanical completion would require a
+      fabricated player-visible `PASS`. This checkpoint reuses `FW-CAP-006`
+      rather than duplicating the configurable evidence-mode gap, creates no
+      action/request or framework authority, and leaves Stage 3 unopened
+      pending explicit developer direction.
+  - id: stage3-open-gearbox-20260722
+    kind: task
+    stageOrGate: Stage 3 Gearbox opening and execution handoff
+    taskId: stage3-record-opening-and-plan-gearbox
+    reviewedAt: "2026-07-22T16:51:28.8890108+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-004
+      - FW-CAP-006
+    rationale: >-
+      The exact developer direction opens Stage 3 Gearbox after approved Gate
+      2. Headless Preparation/Post, the production Base adapter and pure same-
+      API GearboxLab are unblocked before Cocos UI reconstruction. UI work must
+      first complete the exhaustive element inventory/report, receive developer
+      content-hash approval, and gain explicit scene, prefab, resource,
+      metadata and extensions/gearbox-lab ownership. This reuses FW-CAP-004's
+      generated-scope/Lab ownership gap. Logic/runtime-only checks, objective
+      in-app Browser smoke and exact-commit review snapshots preserve the
+      machine quality state and reuse FW-CAP-006. No duplicate entry, action,
+      framework request, workspace mutation or framework authority is created;
+      production retention and Stage 4 remain closed.
+  - id: stage3-selector-art-delegation-20260722
+    kind: task
+    stageOrGate: Stage 3 selector art delegated conditional approval
+    taskId: stage3-record-selector-art-delegation
+    reviewedAt: "2026-07-22T19:05:20.3413671+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-004
+    rationale: >-
+      The exact developer sentence permits the workflow to continue
+      automatically when no important supplied art is missing. Project decision
+      `STAGE-3-ART-DECISION-20260722.md` narrows that authority to byte-exact
+      supplied selector PNGs plus runtime text/primitives and requires the later
+      Gearbox inventory task to prove 100 percent semantic coverage, zero
+      unresolved or needs-clarification entries, minimum confidence 0.8,
+      important missing assets NONE and one recorded canonical content hash
+      before stamping decision ID
+      `stage3-selector-art-delegated-auto-approval-20260722`. The current
+      workspace now routes `.game-art/ui/gearbox-selector`,
+      `extensions/gearbox-lab` and `docs/evidence/gearbox/selector-ui` to the
+      stable Gearbox owner and routes adjacent `assets/app/gearbox.meta` to
+      Integration. This reuses the generated scope/Lab/sibling-metadata root
+      cause in `FW-CAP-004`; it adds no duplicate entry, action or framework
+      request. The Project record contains no future inventory hash and grants
+      no generation/reskin/style-probe, layout, Cocos runtime, visual QC,
+      Gate 3, Stage 4 or framework mutation authority.
+  - id: stage3-logic-only-qc-adoption-20260723
+    kind: task
+    stageOrGate: Stage 3 approved logic-only QC control-plane adoption
+    taskId: stage3-adopt-approved-logic-only-qc-contract
+    reviewedAt: "2026-07-23T08:54:42.1491307+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-006
+    rationale: >-
+      The developer approved framework request `logic-only-qc-mode-v1` for
+      branch `codex/logic-only-qc-mode` targeting `main`, then explicitly
+      authorized this game to use logic-only QC temporarily without waiting for
+      framework merge. Project approval
+      `docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md` binds exact reviewed
+      control-plane commit `bdb23b08d9fc25eccdbc37d69c488814e46061e0`, names
+      the developer as separate manual visual-review owner and requires the
+      adoption file's SHA-256 in workspace before mode selection. The exact
+      framework worktree passed `test:agent-workspace` with 14 passes, one
+      Windows symlink skip and zero failures, skill validation 17 of 17,
+      create-game smoke and generated-game full validation with zero errors or
+      warnings. This project-local adoption resolves the prior unsupported-mode
+      blocker for the game without converting screenshots or subjective review
+      into objective evidence: independent QC still requires distinct logic,
+      runtime and build artifacts. Exact-commit snapshots and Project-owned
+      manual review remain outside QC. The narrow exception creates no live
+      framework dependency, changes no GAME_KIT_VERSION, claims no merge,
+      release or framework-wide availability and grants no additional framework
+      authority. It updates existing root cause `FW-CAP-006` rather than adding
+      a duplicate entry/action/request. Gate 3 and Stage 4 remain closed.
+  - id: gate-3
+    kind: gate
+    stageOrGate: Gate 3 Stage 3 Gearbox logic/runtime handoff checkpoint
+    taskId: stage3-implement-selector-ui-and-cocos-gearbox-lab
+    reviewedAt: "2026-07-23T11:42:21.1765381+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-004
+      - FW-CAP-005
+      - FW-CAP-006
+    rationale: >-
+      Stage 3 Gearbox currently has an implementation-ready logic-only QC
+      plan/preflight (`PASS_PLAN_READY` and `PASS_EXECUTION_PREFLIGHT`) and the
+      focused Stage 3 matrix was rerun successfully under both repository
+      runtimes: native transform-types `26/26` and tsx `26/26`, with zero
+      failures or skips. The deterministic selector fixture, two-phase
+      Preparation/Post contracts, failure matrix, production adapter and
+      same-API GearboxLab checks are therefore recorded as current evidence,
+      while the producer task remains active and this checkpoint does not claim
+      Gate 3 approval or open Stage 4. The checkpoint reuses `FW-CAP-004` for
+      feature-owned Lab/scene and generated-metadata ownership, `FW-CAP-005`
+      for the still-unproven Cocos REST scene/build/Preview control boundary,
+      and `FW-CAP-006` for the approved separation of logic/runtime/build
+      automation from developer-owned visual review. No standalone
+      `scene_list`/`debug_errors` output artifact was present, so the project
+      receipt preserves the current read-only observation: identity-verified
+      `/health`, `scene_list` returned `BaseLayerLab` and `GearboxLab`,
+      `debug_get_errors` returned `count=0`, and `scene_context` reported 27
+      nodes with component references. A subsequent build attempt failed with
+      `Message does not exist: builder - build` and the Skills endpoint went
+      offline; no build or Browser Preview success is claimed. The historical
+      `scene_list=0` audit remains context only and is not used to negate the
+      newer observation. The uncommitted
+      `GearboxLab.scene`, `GearboxBuildConfig.json` and adjacent `.meta` paths
+      remain pending producer/orchestrator lifecycle and independent
+      logic/runtime/build verification. No duplicate framework entry, action,
+      framework request, framework mutation, QC PASS, Gate approval or Stage 4
+      transition is created by this checkpoint.
+  - id: gate-3-approved-stage4-open-20260723
+    kind: gate
+    stageOrGate: Gate 3 approved and Stage 4 retention opening
+    taskId: stage3-record-gate3-approval-open-stage4
+    reviewedAt: "2026-07-23T12:00:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      `duyệt và tiếp tục` approves Stage 3 at commit
+      `d8414ad6d8900f6162243173e52c7643800ec7ac` and opens Stage 4. The
+      snapshot preserves 26/26 logic and smoke. No visual claim. Stage 4 is
+      bounded to
+      `level-progression` private state, typed APIs, persistence/migration and
+      independent tests/lab.
+  - id: gate-4-approved-stage5-open-20260723
+    kind: gate
+    stageOrGate: Gate 4 approved and Stage 5 integration opening
+    taskId: stage4-record-gate4-approval-open-stage5
+    reviewedAt: "2026-07-23T13:52:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      The developer decision `duyệt và tiếp tục` approved the completed
+      `level-progression` feature at commits `2a6c6ff` and `6fb1d24` and opened
+      Stage 5. The Stage 4 receipt and 16/16 focused tests establish the
+      feature-owned persistence and idempotency boundary; this decision adds no
+      new reusable framework lesson and authorizes no framework mutation.
+  - id: stage5-complete-gate5-ready-20260723
+    kind: gate
+    stageOrGate: Stage 5 complete and Gate 5 review ready
+    taskId: stage5-record-completion-open-gate5-review
+    reviewedAt: "2026-07-23T15:30:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      Stage 5 integration is complete at implementation commit `8229b74`,
+      task-closure commit `7fd4044` and regression follow-up `3ed5de6`.
+      Integrated logic regression passes 39/39 (5 integration, 26 Gearbox and
+      8 level-progression tests), and full agent-workspace validation reports
+      `valid: true`. The evidence remains logic-only: no screenshot, visual-
+      fidelity, game-feel or balancing claim is made. The integration consumes
+      existing typed contracts without exposing a new reusable framework gap,
+      so this checkpoint records no-framework-learning. Gate 5 is ready for
+      developer review; final handoff and standalone packaging remain closed
+      until that gate is explicitly approved.
+  - id: gate-4
+    kind: gate
+    stageOrGate: Gate 4 retention feature accepted; Stage 5 integration opened
+    taskId: stage4-record-gate4-approval-open-stage5
+    reviewedAt: "2026-07-23T13:52:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      This canonical Gate 4 checkpoint records the developer approval of the
+      independent level-progression feature and the opening of Stage 5. The
+      feature receipt and focused tests passed without introducing a new
+      framework-wide lesson; no framework mutation is authorized.
+  - id: gate-5
+    kind: gate
+    stageOrGate: Gate 5 integration complete ready for developer approval
+    taskId: stage5-record-completion-open-gate5-review
+    reviewedAt: "2026-07-23T15:30:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      This canonical Gate 5 checkpoint points to the Stage 5 completion
+      evidence above: commits `8229b74`, `7fd4044` and `3ed5de6`, the 39/39
+      logic regression and full workspace validation. It records no new
+      reusable framework lesson, makes no visual claim and leaves final
+      handoff closed until explicit developer approval.
+  - id: final-review
+    kind: final
+    stageOrGate: Final framework review and handoff readiness
+    taskId: finalize-project-learning-and-handoff
+    reviewedAt: "2026-07-23T14:25:36.7089690+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-VAL-001
+      - FW-PROC-001
+      - FW-VAL-002
+      - FW-CAP-001
+      - FW-PROC-002
+      - FW-PROC-003
+      - FW-PROC-004
+      - FW-CAP-002
+      - FW-CAP-003
+      - FW-PROC-005
+      - FW-PROC-006
+      - FW-CAP-004
+      - FW-PROC-007
+      - FW-PROC-008
+      - FW-CAP-005
+      - FW-CAP-006
+    rationale: >-
+      The project agent reviewed all sixteen evidence-backed entries against the
+      pinned game-kit 0.1.0/Cocos Creator 3.8.8 baseline and current game-local
+      skills, templates, schemas and tools. Every entry has a non-pending
+      disposition and a linked action or an exact rationale; accepted shared
+      changes remain proposed only. Logic-only QC adoption is explicitly partial
+      because the shared merge is not yet released. Final handoff review is
+      complete without claiming visual approval.
+entries:
+  - id: FW-VAL-001
+    category: validator
+    title: Layered-doc validator false-passes missing in-scope retention feature folders
+    observation: >-
+      During Stage 0 task `stage0-reference-intake`, the reference analysis
+      identified `level-progression` as the only approved persistent feature and
+      classified it as an in-scope simple retention layer. The project-owned
+      `docs/retention` tree still contained only its catalog README and zero
+      feature directories. Nevertheless, the exact command
+      `node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .`
+      exited 0 and printed `Layered docs validation passed for
+      D:\workspace\cocos-games\giai-do-vit.` and `Validated 0 retention feature
+      folder(s).` Inspection of the game-local snapshot shows that the validator
+      enumerates only existing directories and validates each enumerated folder;
+      it does not reconcile the declared in-scope feature catalog with the
+      project-owned retention topology. The result can therefore falsely satisfy
+      the layered-document portion of Gate 0 while a required retention
+      specification is absent.
+    evidencePaths:
+      - docs/reference/REFERENCE-ANALYSIS.md
+      - docs/reference/INTAKE.md
+      - docs/reference/retention/README.md
+      - docs/retention/README.md
+      - .agent-work/requests/ref-static-learning-20260717.json
+    stageObserved: Stage 0 static reference analysis
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Extend layered-doc validation so its expected retention-feature set comes
+      from a project-owned, machine-readable in-scope catalog, or require an
+      explicit validated no-retention declaration. Fail when an in-scope feature
+      is declared but `docs/retention/<feature-id>` or its required specification
+      and balancing files are missing. Preserve zero-feature projects only when
+      the explicit no-retention state is consistent with reference and project
+      scope evidence.
+    affectedFrameworkAreas:
+      - Stage 0 layered-document validator
+      - Retention feature catalog and topology contract
+      - Gate 0 documentation validation
+    candidateFrameworkPaths:
+      - .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs
+      - .agents/skills/develop-game-in-stages/references/layered-doc-structure.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The pinned 0.1.0 framework validator demonstrably accepted zero retention
+        folders while the project had an approved level-progression feature. The
+        recommendation is reusable validator behavior, not product tuning, and
+        remains absent from the named baseline. Accept for framework follow-up;
+        implementation is not authorized by this review.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-RETENTION-VALIDATOR]
+  - id: FW-PROC-001
+    category: keep-good
+    title: Independent runtime-evidence audit prevented observable-fidelity overclaims
+    observation: >-
+      The Stage 0 runtime export was independently audited before the reference
+      slice was presented for approval. The audit verified 66 of 66 source
+      artifacts by byte count and SHA-256, removed two exact duplicate root
+      screenshots from the canonical set, required REF-RT-012 console evidence
+      to be linked, and rejected filenames or byte-identical frames as proof of
+      animation phases, concurrency or route causality. The corrected evidence
+      now distinguishes observed, partial, static-only,
+      constrained-unobservable, not-observed and not-claimed facts. This process
+      preserved useful screenshots while preventing a nominally "100 percent"
+      clone request from silently becoming an exact-source or unmeasured timing
+      claim.
+    evidencePaths:
+      - docs/reference/product/RUNTIME-EVIDENCE.md
+      - docs/reference/evidence/runtime/capture-manifest.json
+      - docs/reference/CONFLICTS.md
+      - docs/reference/REVIEW-GUIDE.md
+      - .agent-work/requests/ref-runtime-learning-20260717.json
+    stageObserved: Gate 0 runtime reference reconciliation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve an independent read-only runtime-evidence audit before every
+      reference-driven Gate 0 approval. Require the producer to correct artifact
+      integrity, duplicate handling, action context and claim boundaries, then
+      rerun validation before the owning reference task completes. Keep the audit
+      separate from producer self-approval and carry every constrained fact into
+      downstream tests and QC targets.
+    affectedFrameworkAreas:
+      - Stage 0 reference intake process
+      - Independent quality-control workflow
+      - Exact-observable fidelity guidance
+    candidateFrameworkPaths:
+      - .agents/skills/intake-game-reference-package/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        Independent runtime-evidence auditing with duplicate handling and explicit
+        claim boundaries is a reusable staged-workflow control. The current
+        project evidence shows it prevented unsupported fidelity claims, so it is
+        accepted as a practice to preserve in the framework baseline.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-REFERENCE-AUDIT]
+  - id: FW-VAL-002
+    category: validator
+    title: Runtime reference evidence has no machine-validated manifest and claim contract
+    observation: >-
+      The pinned game snapshot has validators for the reference package, layered
+      documentation and agent workspace, but no schema or validator for the
+      runtime reference evidence itself. The reference agent and independent
+      auditor therefore had to normalize the capture manifest, reconcile 12
+      per-checkpoint metadata files, verify hashes and JPEG signatures, detect
+      duplicates and downgrade unsupported claims manually. Before correction,
+      a missing console linkage, ambiguous timing labels, duplicate artifacts and
+      legacy filenames could have passed as reviewable evidence without a
+      machine-readable failure.
+    evidencePaths:
+      - docs/reference/product/RUNTIME-EVIDENCE.md
+      - docs/reference/evidence/runtime/capture-manifest.json
+      - docs/reference/evidence/runtime/source-artifact-inventory.json
+      - docs/reference/CONFLICTS.md
+      - docs/reference/REVIEW-GUIDE.md
+    stageObserved: Gate 0 runtime reference reconciliation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add a versioned runtime-reference evidence schema and validator. Require
+      source and canonical inventories, artifact hashes and dimensions, duplicate
+      dispositions, browser and viewport provenance with explicit unavailable
+      reasons, one metadata record per checkpoint, ordered actions, artifact
+      links, typed claim statuses, limitations and integrity totals. Validation
+      should reject missing links, inconsistent counts, unsupported status
+      transitions and claims that lack an allowed evidence class.
+    affectedFrameworkAreas:
+      - Reference evidence schemas
+      - Stage 0 validators
+      - Runtime capture handoff
+    candidateFrameworkPaths:
+      - schemas/agent-work/runtime-reference-evidence.schema.json
+      - tools/validate-reference-runtime-evidence.mjs
+      - .agents/skills/intake-game-reference-package/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The 0.1.0 baseline has no machine contract for runtime reference evidence,
+        and the project had to perform integrity and claim checks manually. A
+        versioned manifest validator is framework-wide and directly supported by
+        the recorded evidence; accept for a future shared implementation.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-RETENTION-VALIDATOR]
+  - id: FW-CAP-001
+    category: add-missing
+    title: Reference capture lacks reproducible instrumentation for non-visual runtime facts
+    observation: >-
+      Chrome screenshots closed representative visible paths, but the capture
+      surface did not expose browser version, user agent, locale, absolute
+      per-action timestamps, audio output, localStorage state, event ordering,
+      true simultaneous input, modal pause state or formal motion tolerances.
+      Consequently storage parser cases, reload persistence, reward-event order,
+      reservation races, plate physics, audio mix and several timing claims remain
+      static-only or constrained-unobservable and must become downstream test
+      obligations rather than reference facts.
+    evidencePaths:
+      - docs/reference/product/RUNTIME-EVIDENCE.md
+      - docs/reference/evidence/runtime/capture-manifest.json
+      - docs/reference/REFERENCE-ANALYSIS.md
+      - docs/reference/REVIEW-GUIDE.md
+    stageObserved: Gate 0 runtime reference reconciliation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Provide an opt-in reference capture harness and skill procedure that records
+      browser identity, timestamped input/action traces, console and network
+      context, storage snapshots, application events, audio capture status and
+      repeatable timing samples. Include deterministic multi-input and persistence
+      probes where rights and runtime access allow them. When instrumentation is
+      unavailable, generate explicit constrained-unobservable records and
+      downstream acceptance obligations automatically instead of encouraging
+      visual inference.
+    affectedFrameworkAreas:
+      - Reference runtime capture tooling
+      - Exact-observable clone workflow
+      - Downstream QC target generation
+    candidateFrameworkPaths:
+      - .agents/skills/intake-game-reference-package/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/flow-slice-evidence.md
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        Browser identity, action timing, storage and event instrumentation are
+        reusable evidence capabilities, and their absence forced constrained
+        claims in this project. The recommendation is compatible with the
+        current staged skills and should be added as opt-in tooling without
+        weakening static-only boundaries; accept for framework follow-up.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-REFERENCE-AUDIT]
+  - id: FW-PROC-002
+    category: process
+    title: Review-guide verification commands can escape the generated game snapshot
+    observation: >-
+      The completed Stage 0 reference Review Guide initially instructed reviewers
+      to run from `D:\cocos-framework`, even though this generated game owns a
+      pinned local snapshot and explicitly forbids live tooling dependencies on an
+      adjacent framework checkout. Project review detected the conflict after
+      reference-task completion. Cross-layer request
+      `project-fix-reference-local-verification-20260717` invalidated the historical
+      task, restarted the same stable reference agent and corrected every command
+      to run from the game root. The corrective receipt records package validation
+      `valid-with-gaps` with zero errors/warnings, layered-doc PASS, full workspace
+      validation with zero errors/warnings and no remaining `cocos-framework`
+      reference in reference Markdown.
+    evidencePaths:
+      - docs/reference/REVIEW-GUIDE.md
+      - docs/project/FRAMEWORK-BOUNDARY.md
+      - .agent-work/requests/project-fix-reference-local-verification-20260717.json
+      - .agent-work/layers/reference/receipts/project-fix-reference-local-verification-20260717.json
+    stageObserved: Gate 0 completion review
+    impact: high
+    recurrenceRisk: medium
+    recommendation: >-
+      Require every generated-game Review Guide to declare the game Git root as
+      its working directory and use only snapshot-local tools and skills. Add a
+      validator check that rejects external framework-checkout paths, implicit
+      live dependencies and verification commands that cannot run from the game
+      root. Preserve the corrective-task protocol when a completed guide violates
+      this invariant.
+    affectedFrameworkAreas:
+      - Completion Review Guide generation
+      - Generated-game repository isolation
+      - Agent workspace validation
+    candidateFrameworkPaths:
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - tools/agent-workspace.mjs
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        Generated-game review commands escaping to a live framework checkout is
+        an isolation defect. The corrective task proved the game-root-only rule
+        and the recommendation is directly reusable in templates and validators;
+        accept it as a preserve-and-enforce process requirement.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-GAME-ROOT-REVIEWS]
+  - id: FW-PROC-003
+    category: keep-good
+    title: Contract-coherence audit and corrective revalidation stopped an invalid terminal invariant at Gate 1
+    observation: >-
+      After the original neutral Stage 1 task completed, an independent
+      read-only coherence audit reproduced a terminal failure payload with
+      `removedScrewCount: 5`, three completed boxes and five committed tray
+      screws that the validator incorrectly accepted. The workspace invalidated
+      the historical neutral task instead of rewriting it, created corrective
+      task `stage1-correct-neutral-output-accounting`, added the lower bound
+      `removedScrewCount >= completedTargetBoxCount * 3 +
+      temporaryTrayCommittedCount` and an exact regression, then completed
+      targeted Base and progression revalidations. Gearbox hydrated the entire
+      corrected evidence chain and specified zero downstream effects for that
+      invalid envelope. The focused test runner reports 11 passing tests and the
+      historical payload now fails with invariant `removed-accounting`. During
+      the corrected post-reference Base refreeze, an independent audit then found
+      three more adversarial destination-accounting gaps. The corrected contract
+      now derives completed target boxes from complete three-screw groups in the
+      per-color matched facts, requires exactly three active target colors whenever
+      the replacement queue remains nonempty, and rejects partial target-color
+      groups beyond active target-box capacity. Exact regressions reject these
+      cases with `destination-completed-box-accounting`,
+      `destination-queue-replacement-accounting` and
+      `destination-active-color-capacity`; native and fallback focused runs each
+      report 11 passing tests and the independent audit has zero remaining
+      findings. The current Neutral refreeze then proved mechanical parity with
+      that completed Base authority: the full-catalog v2/revision-3 identity,
+      constants, arrays and canonical digest align; the exact seed reproduces
+      frozen-start inventory; direct Result carries only the six factual output
+      groups or one of six typed errors; and the same three destination
+      regressions reach their named invariants. Its independent audit reports
+      zero remaining findings, native and fallback runs each report 12 active
+      passes plus six parked skips and zero failures, and the unchanged Base
+      suite remains 11 of 11. The owner preserved progression source bytes and
+      all six progression test bodies as explicit `test.skip` evidence while
+      excluding them from the active tally, so historical WIP remained
+      reviewable without becoming current authority. The succeeding finite-
+      progression correction then explicitly superseded the rejected cursor/save
+      request instead of trimming it in place. Its replacement shared contract
+      exposes only one frozen, side-effect-free `resolve` query, revalidates exact
+      own keys at the capability boundary and asks the injected catalog for exact
+      availability. Provider throws and malformed facts fail closed; configured
+      indices `0..9` resolve, while `10`, `51` and the maximum safe integer remain
+      unchanged in typed `level-not-configured` errors. Its independent audit has
+      zero findings, native and tsx runs each report 18 active passes with zero
+      skips or failures, and the unchanged Base suite remains 11 of 11. Gearbox
+      corrective task `stage1-replace-finite-catalog-gearbox-contract` then
+      consumed that resolver as its only configured-entry authority: run
+      identity, seed, immutable two-key Base input and the Base call occur only
+      after `configured-level` proof;
+      terminal or malformed values, own-key extras and absent indices `10` and
+      `51` stop before construction. Preparation validates successful Base
+      output when it creates the canonical envelope, and Post independently
+      revalidates the exact five-key envelope. Base errors, cancellation,
+      invalid successful output and forged envelopes therefore stop before Post,
+      while canonical pass and failure facts remain unchanged with zero
+      downstream effects. The persisted independent Gearbox audit reports zero
+      findings; the focused Gearbox, Neutral and Base suites pass 10 of 10, 18
+      of 18 and 11 of 11 respectively. New developer-authoritative selector
+      evidence then changed the product boundary after those audited
+      completions: locked must disable Challenge and make zero Base calls,
+      playable and completed entries remain enabled, Preparation owns selector
+      presentation and a final query, the progression feature owns private
+      session state, and Post alone submits canonical pass. The workspace
+      preserved the prior Project meta document and downstream receipts,
+      invalidated/superseded their authority through linked evidence, marked the
+      affected Neutral and Gearbox tasks for revalidation, and restored the
+      owner order before implementation. This is another application of the
+      same preserve-invalidate-rehydrate-audit practice rather than a new root
+      cause. The following Neutral corrective then replaced the catalog-only
+      resolver with the exact two-method player-level access boundary:
+      per-level `locked | playable | completed` state plus passed-level
+      `advanced | catalog-completed | replay` receipt. Its independent evidence
+      passes 18 of 18 Neutral tests and the unchanged Base suite remains 11 of
+      11. The removed resolver/types are an intentional compatibility break;
+      downstream retention and Gearbox must rehydrate and correct their own
+      outputs rather than inherit an apparently compatible surface. This again
+      validates the existing corrective owner-routing practice, not a distinct
+      root cause. The independent retention follow-up then proved why a
+      discovery-level audit must accompany focused owner tests: although the new
+      session contract passed, the active Stage 1 glob still contained an
+      obsolete finite-progression policy test asserting deferred save/schema,
+      command-ledger, persistence, migration and `C_Screw` behavior. An accepted
+      corrective removed only that stale active artifact while preserving its
+      byte/hash evidence in the owner receipt. Post-fix native and tsx discovery
+      each find one approved file and pass 8 of 8; the current Neutral and
+      unchanged Base regressions pass 18 of 18 and 11 of 11. This is the same
+      independent audit, explicit correction and downstream revalidation
+      practice, now applied to test-discovery authority rather than a new root
+      cause. Stage 2 then reused this same practice after the first runnable
+      Base domain checkpoint. Independent corrective re-review closed eight
+      adversarial gaps before the checkpoint was committed: unapproved
+      candidate activation, cancellation-before-cleanup, synchronous
+      replacement/drain accounting, immediate last-screw plate deletion,
+      static coverage, lone-surrogate SHA-256 encoding, terminally mutable late
+      callbacks and incomplete transform checksums. Each closure has a named
+      regression, the full Base suite passes 40 of 40, all 30 level/seed cases
+      replay, and the Review Guide preserves the headless-only boundary. This
+      extends the existing corrective-audit root cause rather than creating a
+      second process entry. The next Base resource/adapter checkpoint applied
+      the same read-only audit loop before Editor work. An initial external
+      review raised four concrete findings: fly/booster cues could occur before
+      their source phase boundary, a first contact exit could clear another
+      still-live engine contact, concurrent cleanup could repeat teardown or
+      permit retired callbacks to act, and no concrete Cocos `TOUCH_END`
+      wrapper existed. The stable Base writer added split animation phases with
+      trace assertions, stable-contact reference counts, one coalesced teardown
+      promise with inert late callbacks, and an explicit-node engine wrapper
+      over a pure binding core. Root reruns report the focused and complete Base
+      suites at 10 of 10 and 54 of 54, and an external read-only recheck
+      reported the four findings resolved in-thread. No separate durable
+      reviewer receipt or formal player-visible QC PASS was created, so the
+      evidence remains headless/source-scan only and does not approve a Cocos
+      scene, Browser Preview, visual output or Gate 2.
+    evidencePaths:
+      - .agent-work/failures/stage1-neutral-run-output-removed-accounting.md
+      - .agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json
+      - .agent-work/layers/base-layer/receipts/stage1-revalidate-base-after-neutral-accounting-20260717.json
+      - .agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json
+      - .agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json
+      - test/contracts/stage1-contracts.test.ts
+      - .agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json
+      - .agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json
+      - docs/base-layer/REVIEW-GUIDE.md
+      - assets/app/gameplay/contracts/level-catalog.ts
+      - test/base-layer/stage1/level-catalog-contract.test.ts
+      - .agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json
+      - assets/app/contracts/base-run.ts
+      - assets/app/contracts/level-catalog.ts
+      - docs/contracts/STAGE-1-CONTRACTS.md
+      - .agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json
+      - assets/app/contracts/level-progression.ts
+      - .agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json
+      - .agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json
+      - docs/gearbox/ACCEPTANCE.md
+      - test/gearbox/stage1/finite-contract-traces.test.ts
+      - .agent-work/failures/stage1-player-level-selector-evidence-20260721.md
+      - .agent-work/requests/stage1-player-selector-project-decision-20260721.json
+      - .agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json
+      - docs/reference/evidence/user-selector-progression-20260721/manifest.json
+      - docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md
+      - .agent-work/layers/neutral-contracts/tasks/stage1-freeze-finite-progression-neutral-contract.json
+      - .agent-work/layers/gearbox/tasks/stage1-replace-finite-catalog-gearbox-contract.json
+      - .agent-work/requests/stage1-player-selector-progression-neutral-contract-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json
+      - .agent-work/requests/stage1-player-level-access-framework-learning-20260721.json
+      - .agent-work/requests/stage1-session-level-progression-contract-20260721.json
+      - .agent-work/requests/stage1-remove-stale-progression-policy-test-20260721.json
+      - .agent-work/requests/stage1-session-progression-framework-learning-20260721.json
+      - .agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json
+      - docs/retention/level-progression/ACCEPTANCE.md
+      - test/retention/level-progression/stage1/session-progression-contract.test.ts
+      - docs/base-layer/ACCEPTANCE.md
+      - docs/base-layer/STAGE2-DOMAIN-REVIEW-GUIDE.md
+      - test/base-layer/stage2/runtime-config.test.ts
+      - test/base-layer/stage2/domain-transactions.test.ts
+      - test/base-layer/stage2/game-base-layer.test.ts
+      - docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md
+      - assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+      - assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts
+      - assets/app/gameplay/presentation/CocosTouchEndInputPort.ts
+      - test/base-layer/stage2/cocos-adapters.test.ts
+      - .agent-work/generated/context-packs/stage2-base-resource-adapter-output.json
+    stageObserved: Stage 1 contract corrections through the Stage 2 Base resource/adapter corrective recheck
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve a read-only cross-owner coherence audit before every contract
+      gate. When a completed upstream contract fails, keep its history,
+      invalidate it, add an exact executable regression in the corrective task,
+      revalidate only downstream owners that consumed the changed fact, and
+      require later owners to hydrate the corrective receipts before work.
+      Report the original failure, corrected invariant and remaining developer
+      decisions in the gate Review Guide. For destination accounting, retain
+      adversarial fixtures that independently derive completed boxes from
+      per-color complete triples, require three active target colors while a
+      replacement queue is nonempty, and cap partial target-color groups by
+      active target-box capacity. Require a shared-contract owner to prove
+      mechanical parity with the exact current upstream hashes, constants and
+      executable adversarial invariants. When downstream WIP shares an evidence
+      file, preserve its source hash and test bodies but register them as skipped,
+      exclude them from the current acceptance tally, and require their stable
+      owner to rehydrate and authorize them in a later task. When a rejected
+      contract request is replaced, preserve it as drift evidence and create an
+      explicitly accepted superseding request rather than silently narrowing the
+      rejected artifact. Bind the replacement to exact output hashes, independently
+      audit its exclusions, and require both TypeScript execution paths to pass
+      with no parked skips before that replacement becomes current acceptance.
+      At the coordinator boundary, require configured resolver proof before any
+      run construction or Base invocation, validate successful Base output when
+      forming the canonical completion envelope, then independently revalidate
+      exact envelope keys and facts at Post entry. Preserve zero-effect fixtures
+      for Base errors, cancellation, invalid successful output and forged or
+      mismatched envelopes. When later developer evidence changes an already
+      audited product boundary, preserve the old outputs, mark every affected
+      downstream task for revalidation, establish the corrected owner order and
+      require fresh hydration. For selector flows, audit presentation-time
+      versus final pre-Base query, locked zero-call behavior, private feature-
+      state ownership, pass-only Post submission and the unchanged Base suite.
+      When a corrective intentionally removes a consumed contract surface,
+      record the break explicitly, mark downstream consumers for revalidation
+      and route each stable owner after new hydration; a passing upstream suite
+      must never be treated as proof that stale consumers still compile or
+      preserve the new semantics. Audit the complete owner test-discovery glob,
+      not only the new focused file. If a superseded active test asserts revoked
+      or deferred policy, preserve its exact path/hash in corrective evidence,
+      remove it from the active discovery tree only through an accepted owner-
+      routed correction, then rerun discovery under every supported TypeScript
+      path plus the exact affected upstream regressions. Apply the same
+      independent re-review after a runnable Base domain checkpoint:
+      adversarially probe production candidate activation, cleanup precedence,
+      asynchronous lifecycle accounting, physical-removal semantics, live
+      transformed coverage, portable hashing, terminal callback inertness and
+      checksum completeness. Bind every closure to a named regression and
+      preserve the explicit boundary between a headless domain PASS and later
+      Cocos/player-visible acceptance.
+      For a pre-Editor Cocos-facing adapter checkpoint, additionally probe cue
+      placement at every animation phase boundary, first-enter/last-exit
+      behavior under duplicate and overlapping engine contacts, concurrent and
+      repeated cleanup, retired input/physics/scheduler callbacks, and the
+      existence of an actual engine input wrapper. Require the stable owner to
+      add exact regressions and rerun the complete suite; distinguish an
+      in-thread read-only recheck from a durable independent QC disposition.
+    affectedFrameworkAreas:
+      - Stage-gate contract review
+      - Corrective task and downstream revalidation workflow
+      - Context-pack dependency and hydration guidance
+      - Completion Review Guide evidence
+      - Stage 2 Base domain corrective re-review
+      - Stage 2 Cocos-facing adapter corrective recheck
+    candidateFrameworkPaths:
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - tools/agent-workspace.mjs
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The independent coherence audit, historical invalidation and targeted
+        downstream revalidation stopped an impossible terminal invariant and was
+        reused across later gates. This is a framework process worth preserving;
+        accept the recommendation without authorizing shared mutation here.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-CONTRACT-AUDIT]
+  - id: FW-PROC-004
+    category: keep-good
+    title: Independent semantic catalog audit caught a phase-breaking shuffle defect before implementation
+    observation: >-
+      The first ten-level candidate created complete color triples for the whole
+      level, shuffled that global inventory and then sliced it across configured
+      phases. An independent semantic audit reproduced Level 3 seed 0 phase-1
+      per-color counts of yellow=2, green=4, pink=6, orange=5 and brown=4, so a
+      phase could not complete all colors in match-size-three groups. The Base
+      owner corrected the design to create complete triples per phase, apply a
+      phase-local Fisher-Yates shuffle and continue one PRNG stream through
+      configured phase order. The validator now checks 13 phases under three
+      declared seeds (39 inventories) and reports 1,518 semantic assertions.
+      The evidence deliberately calls this triple-count-compatible rather than
+      solvable and keeps a later solver/legal-replay obligation.
+    evidencePaths:
+      - docs/base-layer/LEVEL-CONFIG.md
+      - docs/base-layer/config/level-catalog.proposed.json
+      - docs/base-layer/ACCEPTANCE.md
+      - docs/base-layer/REVIEW-GUIDE.md
+      - .agent-work/layers/base-layer/receipts/stage0-normalize-config-driven-base-design-20260720.json
+      - .agent-work/layers/base-layer/scratch/validate-level-catalog.mjs
+    stageObserved: Gate 0 corrective config-driven baseline
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve an independent semantic audit for authored multi-phase catalogs
+      before contract approval. Require validation at the same ownership scope
+      as the mechanic invariant, include declared deterministic seed matrices,
+      retain an exact regression for the faulty algorithm, and distinguish
+      inventory compatibility from legal-play solvability. Route findings back
+      to the stable layer owner and revalidate downstream consumers only after
+      the corrected contract is approved.
+    affectedFrameworkAreas:
+      - Stage 0 config-driven Base design workflow
+      - Level catalog semantic validation guidance
+      - Independent contract and balancing audit
+      - Completion Review Guide evidence
+    candidateFrameworkPaths:
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The phase-local inventory audit caught a mechanic-breaking shuffle before
+        implementation and supplied an exact regression. Authored catalog audits
+        with deterministic seed matrices are reusable framework practice;
+        accept for preservation in staged implementation guidance.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-CONTRACT-AUDIT]
+  - id: FW-CAP-002
+    category: add-missing
+    title: Pinned Base layer contract cannot express typed game-specific run failures
+    observation: >-
+      The preliminary Stage 1 evidence for task
+      `stage1-freeze-config-driven-base-contract` correctly found that the exact
+      catalog boundary requires `level-not-found`, `invalid-level-config` and
+      `level-config-integrity` before player interaction and without a completed
+      run envelope. At that interim point, before the Neutral replacement was
+      consumed, Base formed a local `ScrewPuzzleBaseRunError = BaseRunError |
+      LevelCatalogError`; checkpoint `stage1-base-contract-learning-20260720`
+      and its preliminary receipt remain the historical record of that state.
+      The completed Neutral replacement and final Base revalidation explicitly
+      supersede only that current-product shape: Neutral
+      `assets/app/contracts/base-run.ts` now owns the game-local extended
+      `BaseRunError` as the game-kit error plus the three configuration failures,
+      and Base `assets/app/gameplay/contracts/level-catalog.ts` imports it and
+      defines `ScrewPuzzleBaseRunError = BaseRunError`. Base aliases the same
+      constituent configuration error interfaces; it no longer creates a
+      duplicate `BaseRunError | LevelCatalogError` authority. The reusable gap
+      nevertheless remains: pinned `assets/game-kit/src/core/Gearbox.ts`
+      declares `BaseLayer.run` as `Promise<Result<TOutput, BaseRunError>>`, and
+      its game-kit `BaseRunError.code` is closed to `cancelled`, `invalid-input`
+      and `runtime-error`. The game must therefore keep its explicit local
+      `ScrewPuzzleBaseLayer` boundary to preserve typed failures. No game-kit or
+      shared framework file was changed.
+    evidencePaths:
+      - assets/game-kit/src/core/Gearbox.ts
+      - assets/app/contracts/base-run.ts
+      - assets/app/gameplay/contracts/level-catalog.ts
+      - docs/base-layer/INPUT-OUTPUT.md
+      - .agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json
+      - .agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-final-20260720.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json
+      - .agent-work/requests/stage1-base-contract-framework-learning-20260720.json
+      - .agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json
+    stageObserved: Stage 1 Base contract revalidation
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add a backward-compatible typed error extension point to the reusable Base
+      layer contract, for example a third generic error parameter constrained by
+      the common Base error shape and defaulted to `BaseRunError`. Document and
+      test how generated games extend the union with domain-specific
+      pre-interaction failures while preserving cancellation and runtime-error
+      handling, and ensure Gearbox can propagate those errors without forming a
+      `CompletedRun`. If the shared interface remains closed, publish an equally
+      explicit project-local interface/adapter pattern in the Base implementation
+      guidance so games do not erase typed failures into `runtime-error`.
+    affectedFrameworkAreas:
+      - Game-kit BaseLayer and BaseRunError contracts
+      - Gearbox error propagation contract
+      - Base Layer implementation guidance and examples
+      - Contract tests for generated games
+    candidateFrameworkPaths:
+      - packages/game-kit/src/core/Gearbox.ts
+      - packages/game-kit/test/Gearbox.test.ts
+      - .agents/skills/implement-base-layer/SKILL.md
+      - templates/cocos-game/assets/app/contracts
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The pinned BaseLayer contract fixes a closed generic error type while the
+        exact catalog boundary needs typed game-specific pre-interaction errors.
+        The gap is framework-owned and remains present in game-kit 0.1.0; accept
+        the backward-compatible extension-point recommendation.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-BASE-ERROR-EXTENSION]
+  - id: FW-CAP-003
+    category: add-missing
+    title: Finite catalogs need catalog-backed progression and explicit completion without absent levels
+    observation: >-
+      The effective historical progression contract exposed an unbounded
+      `highestUnlockedLevelIndex`, treated every lower scalar as playable and
+      advanced final configured level 9 to public index 10. It also preserved a
+      legacy scalar 51 as display level 52. That behavior conflicts with the
+      current exact catalog domain `0..9`. An invalidated corrective draft then
+      proposed a particular private cursor, public projection and high-value
+      compatibility policy; reference authority withdrawal removed those
+      product specifics from current authority. Corrective Project evidence now
+      requires only injected exact catalog availability, configured indices
+      `0..9` and completion without an absent next level. The succeeding Neutral
+      correction implements exactly that shared minimum as two exact variants:
+      catalog-proven `configured-level` and index-free `catalog-completed`. The
+      frozen resolver revalidates exact own keys, preserves absent scalar values
+      in typed failures, performs no frontier/modulo/clamp/projection/default
+      normalization and fails closed when its catalog provider throws or returns
+      malformed facts. It deliberately defines no concrete progression owner,
+      public view, private state, transition, unlock/first-clear receipt, save,
+      compatibility or migration policy. The rejected cursor/save request and
+      parked implementation remain historical drift evidence and were explicitly
+      superseded rather than trimmed into acceptance. Downstream Gearbox
+      corrective task `stage1-replace-finite-catalog-gearbox-contract` proves
+      the corresponding consumer boundary: scalar validity alone never
+      authorizes Base entry. Only the injected resolver's catalog-proven
+      `configured-level` result permits run identity, seed, immutable two-key
+      input construction and a Base call; terminal or malformed values, own-key
+      extras and absent indices `10` and `51` stop before those effects. Its
+      persisted independent audit reports zero findings, with 10 of 10 Gearbox
+      traces, 18 of 18 Neutral regressions and 11 of 11 unchanged Base
+      regressions passing. The newer developer selector evidence supplies the
+      previously deferred project-specific session policy: each configured
+      entry is privately `locked`, `playable` or `completed-replayable`; current
+      passes advance exactly the next configured entry; final index `9`
+      completes the catalog with all entries replayable; completed replay and
+      all non-pass paths do not advance. It also separates configured-catalog
+      proof from session state: Preparation owns selector presentation and a
+      final query, the feature owns state, Post alone submits pass, and Base is
+      unchanged. This session authority still approves no default initial state,
+      persistence, migration, command ledger or reward behavior, so the prior
+      resolver and zero-effect Gearbox require owner-routed correction rather
+      than silent extension. The corrected Neutral contract now demonstrates
+      the minimum reusable separation: `getLevelState` returns one exact frozen
+      per-level state, while `recordPassedLevel` returns one exact frozen
+      `advanced`, `catalog-completed` or `replay` receipt. No receipt exposes a
+      next index, `runId` is correlation only, and the contract exports neither
+      private session state nor durability. Its focused suite passes 18 of 18
+      and the unchanged Base suite passes 11 of 11. The independent retention
+      owner now demonstrates the corresponding private boundary without a
+      concrete Base: construction requires an explicit validated in-progress or
+      catalog-completed fixture, per-level queries project only exact configured
+      `locked | playable | completed` facts, and one serialized command tail
+      keeps state read, receipt validation and commit atomic. Overlapping passes
+      for the same current level therefore produce one `advanced` or
+      `catalog-completed` receipt followed by `replay`, never two advances.
+      Native and tsx discovery each pass the sole approved retention file 8 of
+      8, while Neutral remains 18 of 18 and Base 11 of 11. The feature exports
+      no production default, durability, save/migration, ledger, reward/`X2`, UI,
+      Gearbox or Base-runtime policy, completing the intended separation between
+      Neutral typed shapes, private session execution and still-deferred durable
+      ownership.
+    evidencePaths:
+      - .agent-work/failures/stage1-finite-level-progression-drift-20260720.md
+      - docs/project/STAGE-1-META-DECISIONS-20260720.md
+      - docs/project/ACCEPTANCE.md
+      - docs/base-layer/INPUT-OUTPUT.md
+      - docs/contracts/STAGE-1-CONTRACTS.md
+      - .agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json
+      - .agent-work/requests/stage1-neutral-finite-progression-framework-learning-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json
+      - assets/app/contracts/level-progression.ts
+      - test/contracts/stage1-contracts.test.ts
+      - .agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json
+      - .agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json
+      - docs/gearbox/ACCEPTANCE.md
+      - test/gearbox/stage1/finite-contract-traces.test.ts
+      - .agent-work/failures/stage1-player-level-selector-evidence-20260721.md
+      - .agent-work/requests/stage1-player-selector-project-decision-20260721.json
+      - .agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json
+      - docs/reference/evidence/user-selector-progression-20260721/manifest.json
+      - docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md
+      - .agent-work/requests/stage1-player-selector-progression-neutral-contract-20260721.json
+      - .agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json
+      - .agent-work/requests/stage1-player-level-access-framework-learning-20260721.json
+      - .agent-work/requests/stage1-session-level-progression-contract-20260721.json
+      - .agent-work/requests/stage1-session-progression-framework-learning-20260721.json
+      - .agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json
+      - docs/retention/level-progression/DATA.md
+      - docs/retention/level-progression/CONTRACT.md
+      - docs/retention/level-progression/ACCEPTANCE.md
+      - test/retention/level-progression/stage1/session-progression-contract.test.ts
+    stageObserved: Stage 1 finite progression, Gearbox and selector/session contract authority
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add a finite-catalog progression pattern to retention guidance and
+      templates. Require catalog availability as an injected typed fact, forbid
+      scalar-frontier/modulo/clamp/projection fallbacks, require an explicit
+      completion meaning that cannot name an absent level, and separate that
+      generic finite invariant from project-specific public/private state,
+      unlock, save and migration policy. Require exact-own-key revalidation at
+      both factory and capability boundaries, preserve unconfigured scalars in
+      typed errors and fail closed on thrown or malformed catalog facts. Preserved
+      WIP must remain excluded from acceptance until its stable owner rehydrates
+      and replaces or explicitly reconciles it. Require each downstream
+      coordinator to resolve catalog availability before constructing run
+      identity, seed or input and before invoking Base; scalar validity alone is
+      never configured availability, and terminal, malformed or unconfigured
+      outcomes must stop with zero construction and zero Base calls. When new
+      developer evidence changes a product boundary after audited completion,
+      keep the old documents/receipts byte-stable, mark every affected
+      downstream task for revalidation, re-establish one explicit owner order
+      and require each stable owner to hydrate the new authority. For selector
+      flows, audit presentation-time query versus final pre-command query,
+      locked zero-call behavior, private-state ownership and pass-only Post
+      submission alongside the unchanged Base regression. Keep three boundaries
+      explicit in templates: exact catalog availability, Neutral per-level typed
+      state/pass-receipt shapes, and feature-owned private session/durability.
+      Require frozen exact outputs, no inferred next index and an explicit
+      statement when a correlation ID does not authorize a ledger or durable
+      idempotency policy. For the private session layer, require an explicit
+      validated fixture rather than an inferred production default, project
+      exact configured per-level states, and serialize state-read, receipt
+      validation and commit so overlapping same-level commands cannot advance
+      twice. Keep production initialization, persistence, rewards and UI behind
+      later separately approved owner tasks.
+    affectedFrameworkAreas:
+      - Retention progression contract guidance and templates
+      - Finite catalog capability integration
+      - Migration and public-view acceptance fixtures
+      - Gate 1 cross-owner coherence audit
+    candidateFrameworkPaths:
+      - .agents/skills/implement-retention-feature/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - templates/cocos-game/docs/retention
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The project required a finite catalog-backed progression invariant and
+        explicitly rejected absent-level scalar frontiers. This generic contract
+        boundary is reusable independently of product unlock policy and is not
+        fully supplied by the pinned baseline; accept the recommendation.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-FINITE-PROGRESSION]
+  - id: FW-PROC-005
+    category: process
+    title: A fail-closed legacy policy hold prevents unapproved user-state effects
+    observation: >-
+      Historical evidence observed legacy parsing, while invalidated progression
+      proposals added defaulting, raw-cursor, high-value projection, save-slot
+      and migration behavior before current product authority existed. Those
+      concrete policies are not current. The corrected Project decision approves
+      no parsing/default mapping, cursor preservation, slot/version or migration
+      rule. Until a stable owner receives a separately approved policy, every
+      legacy interpretation/import path is held before owner-state installation,
+      storage write/rewrite/delete, capability publication or product mapping.
+      This is a Project decision hold, not a frozen runtime error code or schema.
+    evidencePaths:
+      - .agent-work/failures/stage1-finite-level-progression-drift-20260720.md
+      - docs/project/STAGE-1-META-DECISIONS-20260720.md
+      - docs/project/ACCEPTANCE.md
+      - docs/project/STAGE-1-PLAN.md
+      - .agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md
+    stageObserved: Stage 1 legacy-policy correction after reference rebase
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Require retention migration guidance to separate observed legacy bytes or
+      parsing from approved product interpretation. With no approved policy,
+      stop before owner-state installation, storage writes/deletes, capability
+      publication or product mapping. Only the later stable owner may choose a
+      typed result and schema/migration behavior, backed by zero-side-effect
+      rejection fixtures and actual shipped-version evidence.
+    affectedFrameworkAreas:
+      - Retention migration and persistence guidance
+      - Legacy import fixtures and zero-effect acceptance
+      - Feature capability readiness contract
+      - Versioning guidance for unshipped schemas
+    candidateFrameworkPaths:
+      - .agents/skills/implement-retention-feature/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - templates/cocos-game/docs/retention
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The fail-closed legacy-policy hold prevented unapproved state, storage and
+        capability effects while authority was incomplete. This is a reusable
+        retention safety process and should be preserved in framework guidance;
+        accept without deciding product-specific migration policy.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-FINITE-PROGRESSION]
+  - id: FW-PROC-006
+    category: process
+    title: Reference authority withdrawal must roll back dependent gates without erasing history
+    observation: >-
+      During corrective task `stage0-record-withdrawal-and-reopen-gate0`, the
+      developer withdrew `inputs/game-reference-supplement-20260720` after the
+      replacement Gate 0 approval had named full commit
+      `e5a2543e94b8f0280d21ae821a60a69c37292784`. That commit and later Stage 1
+      work contained catalog, presentation and target claims derived from the
+      withdrawn package. Simply deleting or ignoring the package would leave a
+      factual approval record that still appeared to authorize downstream work;
+      rewriting the record would destroy audit history. The project instead
+      preserved the approval sentence/time/commit with a supersession banner,
+      reopened Gate 0, paused Stage 1, closed later gates/runtime and separated
+      direct developer intent from revoked evidence. Temporary target authority
+      is bounded to original runtime evidence plus an intake inventory of eleven
+      portrait references until stable Reference and QC owners issue corrective
+      receipts.
+    evidencePaths:
+      - .agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md
+      - .agent-work/intake/user-portrait-targets-20260720.json
+      - docs/reference/evidence/runtime/capture-manifest.json
+      - docs/project/GATE-0-APPROVAL-20260720.md
+      - docs/project/GATE-0-CORRECTIVE.md
+      - docs/project/ACCEPTANCE.md
+    stageObserved: Gate 0 reference authority withdrawal correction
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add an explicit reference-authority withdrawal procedure to the staged
+      workflow. It should preserve the original approval and receipts, identify
+      the earliest affected gate and downstream dependency closure, mark that
+      approval superseded as current authority, pause later stages, separate
+      still-current direct product intent from revoked evidence, and require
+      corrective receipts from every owning layer before a new explicit gate
+      approval. Validators should reject an active later stage when its approved
+      evidence package has been withdrawn, while never rewriting historical
+      checkpoint facts.
+    affectedFrameworkAreas:
+      - Stage and gate authority lifecycle
+      - Reference intake withdrawal and evidence provenance
+      - Corrective dependency and context-pack workflow
+      - Completion Review Guide and project-learning checkpoints
+    candidateFrameworkPaths:
+      - .agents/skills/intake-game-reference-package/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - tools/agent-workspace.mjs
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        Reference withdrawal required preserving historical approvals while
+        rolling back downstream authority and pausing affected stages. The
+        project evidence demonstrates a reusable audit-control procedure; accept
+        it for the staged workflow and validators.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-AUTHORITY-WITHDRAWAL]
+  - id: FW-CAP-004
+    category: add-missing
+    title: Generated layer scopes omit required Labs, global Cocos setup and sibling import-metadata ownership
+    observation: >-
+      At the explicit Gate 1 to Stage 2 transition, the game-local
+      `implement-base-layer` skill required a project-owned dockable Base Layer
+      Lab and the Lab standard required feature-specific panel code inside a
+      feature-owned extension package. The generated workspace assigned the
+      stable Base owner only `assets/app/gameplay`, `docs/base-layer` and
+      `test/base-layer`; `extensions/base-layer-lab` was outside its scope and
+      every other layer scope. The repository also had no `project.json`,
+      `settings`, `profiles` or `build-templates` source paths, and no declared
+      owner for future project-wide Browser Preview/web-build settings. A
+      producer following the skill therefore could not satisfy its mandatory
+      Lab within declared ownership, while casually adding global settings to
+      Base would violate layer isolation. The Project task recorded the exact
+      gap, left workspace mutation to the orchestrator and blocked Base
+      activation until ownership and QC preflight are explicit. The first
+      Creator import then exposed the same ownership-model gap at a finer
+      boundary. Creator generated `assets/app.meta`,
+      `assets/app/gameplay.meta`, `assets/game-kit.meta` and sibling folder
+      metadata. A scope such as `assets/app/gameplay` owns the directory's
+      contents but not the adjacent `assets/app/gameplay.meta`; the top-level
+      `assets/app.meta` and copied-framework `assets/game-kit.meta` likewise
+      have no unambiguous stable writer. These files are source import metadata,
+      not disposable cache, but the current workspace cannot route them without
+      either an ownership exception or an over-broad producer scope. The game
+      leaves the workaround unresolved for orchestrator routing and records no
+      workspace or metadata edit in this Project checkpoint.
+    evidencePaths:
+      - .agent-work/workspace.json
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/lab-standard.md
+      - docs/project/GATE-1-APPROVAL-20260721.md
+      - docs/project/STAGE-2-PLAN.md
+      - docs/project/ARCHITECTURE.md
+      - .agent-work/layers/integration/receipts/stage2-configure-cocos-project-settings-blocked-20260722.json
+      - assets/app.meta
+      - assets/app/gameplay.meta
+      - assets/game-kit.meta
+    stageObserved: Gate 1 approval through the first Stage 2 Creator import boundary
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Make generated layer workspaces express their required feature-owned Lab
+      extension paths before producer activation. At minimum, give Base a
+      project-owned `extensions/base-layer-lab` scope or provide a validated
+      task-declared equivalent, and do the same consistently for other layers
+      whose skills mandate Labs. Separately define a narrow owner/task pattern
+      for global Cocos project, Browser Preview and web-build settings so those
+      files do not drift into a gameplay layer. Extend workspace/task validation
+      to compare planned write paths and skill-mandated deliverables with owned
+      scopes, failing activation when a required path is unowned. Model Cocos
+      folder-import ownership explicitly as a directory plus its adjacent
+      `<folder>.meta`, or assign generated source metadata to one narrow import
+      owner; detect unowned sibling metadata immediately after Creator refresh
+      instead of silently granting the nearest layer. Preserve QC's independent
+      Target Output/Resource preflight as a separate activation prerequisite
+      rather than widening producer authority.
+    affectedFrameworkAreas:
+      - Generated workspace layer scopes
+      - Base Layer and other feature Lab scaffolding
+      - Cocos project/preview/build setup ownership
+      - Creator-generated sibling folder metadata ownership
+      - Task activation and planned-write-path validation
+    candidateFrameworkPaths:
+      - templates/cocos-game/.agent-work/workspace.json
+      - tools/create-game.mjs
+      - tools/agent-workspace.mjs
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/lab-standard.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        Generated scopes omitted feature Labs and global Cocos ownership even
+        though the applicable skills required them. This is a template/workspace
+        generation gap with direct recurrence risk, so accept the layer-scope
+        and owner-pattern recommendation.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-LAYER-SCOPES]
+  - id: FW-PROC-007
+    category: keep-good
+    title: Fail-closed activation and checksum-bound lifecycle replay hardened the Base domain before presentation
+    observation: >-
+      Verified commit `177e61bf35e40da07f535d9f82149e7b1c21f730`
+      reached an independent headless PASS only after eight concrete defects
+      were closed. First, a candidate catalog could execute despite
+      `runtimeApproved=false` and null media paths; production now requires a
+      separate exact digest/resource-bound `RuntimeCatalogActivation`, while
+      verification uses an explicitly named fixture and grants no activation.
+      Second, cancellation could settle before cleanup and hide a cleanup
+      failure; one driver session now cleans up exactly once before output or
+      cancellation, and cleanup failure wins as a typed runtime error. Third,
+      replacement and drain were synchronous and uncounted; both now expose
+      pending lifecycle actions and active counters that gate terminal
+      settlement. Fourth, the last screw deleted a plate immediately; plates
+      remain active and blocking through release/fall and are removed only at
+      strict `localY < -900`. Fifth, coverage was static; inclusive world-space
+      contact now follows live x/y/rotation/non-uniform-scale transforms and
+      strictly higher layers. Sixth, portable SHA-256 encoded a lone UTF-16
+      surrogate incorrectly; UTF-8 replacement semantics are pinned by a
+      standard digest. Seventh, seven late transfer/lifecycle/physics callback
+      categories could mutate a terminal state; every category is now inert.
+      Eighth, snapshots/checksums omitted x, rotation and scale; checksums now
+      bind full transforms, dynamics/local-y, contacts and pending work. The
+      legal solver uses only public lifecycle APIs and emits identity,
+      destination and before/after-checksum records; replay revalidates every
+      action, terminal checksum and factual-output digest. The complete Base
+      suite passes 40 of 40 and all 30 configured level/seed witnesses replay,
+      but this evidence intentionally proves no production activation, Cocos
+      presentation, Lab, Browser Preview or player-visible QC. Verified commit
+      `91187f5b0bdebc6cdac6b13862a4943b41f88c12` then extended the same
+      fail-closed boundary from logical identities to exact production resource
+      bytes. Its schema-v2 activation binds the catalog digest, immutable QC
+      resource-manifest/report fingerprints, 15 nonempty logical closures and
+      exactly 29 unique project artifacts: 22 Base PNGs, five Base audio files,
+      the serialized pack and the bundle config. Production construction hashes
+      every supplied `Uint8Array` and rejects missing, altered, conflicting or
+      extra artifacts as well as any activation that falsely claims visual
+      review or Gate 2 approval. The full Base suite now passes 54 of 54 while
+      activation still states `visualReviewStatus=not-yet-reviewed` and
+      `gate2Status=not-approved`; exact byte closure is resource preflight, not
+      Cocos-import or player-visible evidence.
+    evidencePaths:
+      - docs/base-layer/ACCEPTANCE.md
+      - docs/base-layer/STAGE2-DOMAIN-REVIEW-GUIDE.md
+      - assets/app/gameplay/GameBaseLayer.ts
+      - assets/app/gameplay/config/runtime-config.ts
+      - assets/app/gameplay/crypto/sha256.ts
+      - assets/app/gameplay/domain/geometry.ts
+      - assets/app/gameplay/domain/ScrewPuzzleDomain.ts
+      - assets/app/gameplay/domain/ScrewPuzzleSolver.ts
+      - assets/app/gameplay/domain/ScrewPuzzleReplay.ts
+      - test/base-layer/stage2/runtime-config.test.ts
+      - test/base-layer/stage2/domain-transactions.test.ts
+      - test/base-layer/stage2/solver-replay.test.ts
+      - test/base-layer/stage2/game-base-layer.test.ts
+      - assets/app/gameplay/config/runtime-activation.v2.json
+      - docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json
+      - docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md
+      - docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md
+    stageObserved: Stage 2 Base Layer domain checkpoint S2-BL-00 through the resource-preflight activation checkpoint
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve this as the default Base-domain implementation checklist. Keep
+      candidate verification construction visibly separate from production
+      activation, bind activation to exact catalog and resource identities and
+      fail before creating a driver/session on any mismatch. Reserve a
+      destination before source removal, represent adapter-delayed transfer,
+      replacement, drain and physical plate settlement as explicit idempotent
+      lifecycle work, and allow factual terminals only after every reservation
+      and callback settles. Include live full-transform coverage and physical
+      removal thresholds in the authoritative domain state. Make all late
+      callbacks terminally inert and checksum every fact that can affect a
+      later legal action or terminal result. Require portable UTF-8/hash vectors
+      and a deterministic legal solver artifact whose replay checks exact
+      catalog/start identity, destinations, before/after checksums, terminal and
+      output digest through public production APIs. Keep solver/headless PASS
+      separate from Cocos adapter, resource and player-visible QC acceptance,
+      and run the independent corrective practice in `FW-PROC-003` before
+      promoting either boundary. When resource preflight opens, bind production
+      activation to the exact QC authority fingerprints and a closed set of
+      actual project bytes, hash every byte array at the construction boundary,
+      require a nonempty closure for every logical media ID, reject
+      missing/conflicting/extra files and encode negative visual/Gate status
+      explicitly. Never treat source-byte closure as proof that Cocos imported
+      metadata, scene wiring, runtime rendering or game feel passed.
+    affectedFrameworkAreas:
+      - Base Layer production activation guidance
+      - Asynchronous domain lifecycle and terminal integrity
+      - Deterministic solver and replay evidence
+      - Headless-to-player-visible stage handoff
+      - Exact resource-byte closure and QC-preflight activation
+    candidateFrameworkPaths:
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        Fail-closed activation, lifecycle cleanup ordering, checksum-bound replay
+        and exact resource closure materially hardened the Base domain while
+        keeping presentation acceptance separate. The checklist is reusable for
+        future Base implementations; accept it as framework guidance.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-BASE-LIFECYCLE]
+  - id: FW-PROC-008
+    category: keep-good
+    title: Engine-isolated adapter cores made Cocos orchestration testable before Editor mutation
+    observation: >-
+      Verified commit `91187f5b0bdebc6cdac6b13862a4943b41f88c12`
+      establishes a reusable pre-Editor seam around the public Base session.
+      `CocosBaseRunDriver` owns orchestration through injected input,
+      scheduling, physics, presentation and audio ports without importing
+      `cc`; the touch binding core is likewise engine-free. The only `cc`
+      import lives in a thin `CocosTouchEndInputPort` wrapper that accepts
+      explicit node references, uses `Node.EventType.TOUCH_END` and performs no
+      scene traversal or name lookup. An initial external read-only review
+      raised four adapter findings: cue execution occurred before the required
+      animation midpoint, overlapping contacts were not reference-counted,
+      concurrent cleanup and retired callbacks were unsafe, and the concrete
+      `TOUCH_END` wrapper was absent. The stable Base writer split transfer,
+      drain and replacement phases around their exact cues, introduced stable
+      contact-ID first-enter/last-exit forwarding, coalesced cleanup behind one
+      promise with inert late callbacks, and added the explicit-node wrapper
+      over balanced pure-core registration. Root reruns report 10 of 10 focused
+      adapter tests and 54 of 54 complete Base tests; an external read-only
+      recheck reported all four findings resolved in-thread. No durable formal
+      reviewer receipt exists, and these tests neither execute `cc` nor prove
+      Cocos scene wiring, timing, rendering, audio, Browser Preview, visual QC
+      or Gate 2. That explicit boundary is part of the practice rather than a
+      limitation to hide.
+    evidencePaths:
+      - assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+      - assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts
+      - assets/app/gameplay/presentation/CocosTouchEndInputPort.ts
+      - test/base-layer/stage2/cocos-adapters.test.ts
+      - docs/base-layer/ACCEPTANCE.md
+      - docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md
+      - .agent-work/generated/context-packs/stage2-base-resource-adapter-output.json
+    stageObserved: Stage 2 Base resource/adapter checkpoint before Cocos Editor construction
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Preserve a headless-testable orchestration core for every Cocos-facing
+      Base adapter and isolate engine imports in the smallest concrete wrapper.
+      Inject serialized/composition-root node references explicitly; forbid
+      scene traversal and name-based lookup. Register and remove the same event,
+      callback and target identities, make disposal idempotent, and keep input
+      disabled until every required listener/port is ready. Model animation
+      phases around source-observable cue boundaries, reference-count engine
+      contacts by stable identity, coalesce concurrent cleanup, await pending
+      work, and make retired callbacks inert. Require source scans plus fake-port
+      regressions for phase order, exact cue counts, duplicate/partial contact
+      exits, rollback, lifecycle errors, cancellation and delayed teardown.
+      Label this evidence headless/source-scan only; require a separate durable
+      live-Cocos and player-visible QC disposition before scene, game-feel or
+      Gate claims.
+    affectedFrameworkAreas:
+      - Base Layer Cocos adapter implementation guidance
+      - Engine-import isolation and explicit node binding
+      - Contact lifecycle and cleanup regression evidence
+      - Pre-Editor versus live-Cocos acceptance terminology
+    candidateFrameworkPaths:
+      - .agents/skills/implement-base-layer/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - .agents/skills/develop-game-in-stages/references/layer-agent-task-context.md
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The engine-isolated adapter core and explicit-node wrapper made Cocos
+        orchestration testable before Editor mutation and closed concrete contact
+        and cleanup defects. This is a reusable architecture/process pattern;
+        accept it for preservation with live-Cocos evidence kept separate.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-BASE-LIFECYCLE]
+  - id: FW-CAP-005
+    category: add-missing
+    title: Pinned Skills For Cocos cannot provide reliable Web build and Browser Preview control
+    observation: >-
+      The project-pinned Skills For Cocos extension version 1.3.0 authenticates
+      the active Cocos Creator project and advertises scene/build/screenshot
+      operations. During Stage 2 on `2026-07-22`, however, its authenticated
+      `POST /skill/build_start` call returned `Build failed to start: Message
+      does not exist: builder - build`, so the REST route did not start the Web
+      build. The extension also has no project-safe operation to launch Browser
+      Preview or query the preview's current URL and readiness. Together these
+      defects leave the build-to-runtime control path incomplete. Older Project
+      plans described a qualified Creator-GUI plus Chrome-current-tab fallback,
+      but the durable developer policy now keeps Computer Use disabled unless
+      one named action is explicitly re-enabled, requests one manual user action
+      when the REST operation is absent or fails at this capability boundary,
+      and reserves the Codex in-app Browser for objective web smoke/runtime
+      checks without screenshot QC. The current package therefore cannot satisfy
+      the preferred reproducible control path by itself and does not authorize
+      desktop takeover. The game-local request
+      `.agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json`
+      records the preview portion with status `proposed`; the later build
+      regression is recorded in the project operating decision and this entry
+      without creating a second root-cause entry or silently broadening that
+      request. This evidence grants no shared-framework approval or mutation.
+    evidencePaths:
+      - .agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json
+      - docs/project/STAGE-2-PLAN.md
+      - docs/project/QUALITY-POLICY.md
+      - docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md
+      - docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md
+      - extensions/skills-for-cocos/cocos-skills~/SKILL.md
+      - extensions/skills-for-cocos/source/skills/SceneSkills.ts
+      - extensions/skills-for-cocos/source/skills/BuildSkills.ts
+      - extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts
+    stageObserved: Stage 2 Cocos Web build and Browser Preview runtime preflight
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Repair the authenticated `build_start` operation against Cocos Creator
+      3.8.8's supported builder API and return an explicit job/result identity,
+      output path and actionable failure state. Add project-identity-bound
+      operations that launch Browser Preview for an explicitly selected saved
+      scene and return the current URL plus readiness/error state without a
+      guessed port. The combined capability must isolate concurrent Creator
+      instances, preserve the existing access-token boundary and report
+      actionable build, timeout, scene-save, launch and readiness failures.
+      Generated games should default to project-bound REST for Cocos operations
+      and the Codex in-app Browser for objective web smoke/runtime; an absent or
+      capability-failing operation should yield one narrow manual user action,
+      never automatic desktop takeover, hand-edited scene serialization or
+      screenshot QC. Until an explicitly approved framework request is merged
+      and released, games must retain their pinned snapshot and keep the
+      machine-QC mismatch explicit rather than weakening evidence rules.
+    affectedFrameworkAreas:
+      - Skills For Cocos Web build control and error contract
+      - Skills For Cocos Browser Preview control
+      - Multi-instance project identity and preview discovery
+      - Cocos Browser Preview QC evidence workflow
+    candidateFrameworkPaths:
+      - templates/cocos-game/extensions/skills-for-cocos/source/skills/SceneSkills.ts
+      - templates/cocos-game/extensions/skills-for-cocos/source/skills/BuildSkills.ts
+      - templates/cocos-game/extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts
+      - .agents/skills/verify-game-output-quality/SKILL.md
+    projectStatus: open
+    frameworkDisposition:
+      decision: accepted
+      rationale: >-
+        The pinned Skills For Cocos build and Browser Preview routes failed in
+        Cocos Creator 3.8.8, and two game-local proposed requests preserve the
+        exact failure evidence. The capability is framework-owned and remains
+        unresolved in the pinned baseline; accept the repair outcome while
+        leaving implementation under the existing request approval process.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-COCOS-BUILD, ACT-FW-COCOS-PREVIEW]
+  - id: FW-CAP-006
+    category: add-missing
+    title: Quality workflow lacks configurable logic-only automation and exact-commit manual-review snapshots
+    observation: >-
+      On `2026-07-22` the developer directed future Codex automated QC to run
+      logic/runtime checks only, with no Codex screenshot capture or subjective
+      visual-fidelity, game-feel or balancing judgment, and assigned visual/
+      manual evaluation to the developer through isolated milestone snapshots.
+      The pinned project cannot represent that division of responsibility. Its
+      canonical quality policy, workspace defaults and quality artifact
+      contract define player-visible `passed` through a latest Google Chrome
+      review whose applicable visual, game-feel and balancing dimensions pass
+      with no open findings. The current
+      `qc-stage2-base-layer-ten-levels` record is therefore truthfully retained
+      at `ready-for-implementation`: logic/runtime PASS and developer snapshot
+      review cannot be written into the existing verdict without weakening or
+      falsifying the schema. The project also has no versioned snapshot schema
+      or tool that exports a filtered project from one exact committed Git
+      object, proves commit/tree/materialization identity, excludes caches and
+      secrets before export, records objective test/Cocos-version/limitation
+      evidence and preserves a separate developer manual-review disposition.
+      Project policy now defines that artifact under ignored
+      `.agent-work/cache/review-snapshots`, but creates no snapshot and grants it
+      no QC, gate, lifecycle or release meaning. This root cause is distinct
+      from `FW-CAP-005`, which concerns launching/discovering Browser Preview;
+      adding Preview control would not provide configurable evidence ownership
+      or an exact-commit developer-review handoff. On `2026-07-23`, the
+      developer approved the bounded control-plane request and separately
+      authorized immediate project use of exact commit
+      `bdb23b08d9fc25eccdbc37d69c488814e46061e0` without waiting for merge.
+      The game-local snapshot can now machine-represent `logic-only` with
+      SHA-pinned Project approval and distinct QC-owned logic/runtime/build
+      evidence. This resolves the immediate unsupported-mode blocker for this
+      game, while the shared-framework merge/release and a versioned snapshot
+      schema/tool remain open; no visual claim, GAME_KIT_VERSION change or
+      framework-wide availability is inferred.
+    evidencePaths:
+      - docs/project/QC-LOGIC-ONLY-DECISION-20260722.md
+      - docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md
+      - docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md
+      - docs/project/SNAPSHOT-POLICY.md
+      - docs/project/STAGE-2-PLAN.md
+      - docs/project/ACCEPTANCE.md
+      - docs/project/QUALITY-POLICY.md
+      - .agent-work/workspace.json
+      - .agent-work/quality/qc-stage2-base-layer-ten-levels.json
+      - .agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json
+      - docs/project/GATE-2-APPROVAL-20260722.md
+      - .agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json
+    stageObserved: Stage 2 automated-QC operating-model decision through Stage 3 project-local control-plane adoption
+    impact: high
+    recurrenceRisk: high
+    recommendation: >-
+      Add a backward-compatible, versioned quality evidence-mode contract. Keep
+      the current automated Chrome/player-visible mode as the default, and add
+      an explicitly selected logic/runtime-automation plus developer-manual-
+      review mode whose role ownership, evidence requirements, verdict states,
+      gate semantics and invalidation behavior are machine validated. Never
+      translate missing screenshots or subjective review into a logic PASS;
+      record objective automation results and the developer decision as
+      separate typed facts, then derive overall readiness only under the
+      selected approved mode. Add a project-safe milestone snapshot schema and
+      tool that operates on an explicit commit/tree rather than the worktree,
+      exports only selected committed blobs below an ignored game-local cache,
+      rejects caches/secrets before materialization, verifies the selected-path
+      digest and writes commit, tree, tests, Cocos version, known limitations and
+      non-QC/non-release flags. Require immutable new snapshot IDs after fixes
+      and keep framework requests, framework mutation, Git lifecycle and gate
+      approval under their existing separate authorities.
+    affectedFrameworkAreas:
+      - Quality-check schema and verdict lifecycle
+      - Player-visible versus logic/runtime evidence-mode configuration
+      - Developer manual-review decision contract
+      - Exact-commit milestone snapshot schema and tooling
+      - Gate validation and Completion Review Guide handoff
+    candidateFrameworkPaths:
+      - schemas/agent-work/quality-check.schema.json
+      - tools/agent-workspace.mjs
+      - tools/create-review-snapshot.mjs
+      - .agents/skills/verify-game-output-quality/SKILL.md
+      - .agents/skills/develop-game-in-stages/SKILL.md
+      - templates/cocos-game/.agent-work/workspace.json
+    projectStatus: open
+    frameworkDisposition:
+      decision: partially-accepted
+      rationale: >-
+        The project-local logic-only QC adoption and exact-commit snapshot policy
+        resolve this game's immediate operating-model blocker, but the shared
+        schema, validator and snapshot tool remain unmerged and unavailable in
+        game-kit 0.1.0. Accept the evidence-mode direction and project boundary;
+        leave the framework contract/tooling as an explicit follow-up.
+      decidedAt: "2026-07-23T14:25:36.7089690+07:00"
+      decidedBy: project-agent
+      revisitWhen: null
+      actionIds: [ACT-FW-LOGIC-QC]
+frameworkReview:
+  status: reviewed
+  reviewedAt: "2026-07-23T14:25:36.7089690+07:00"
+  reviewedBy: project-agent
+  baselineReviewed: >-
+    Pinned game-kit 0.1.0 snapshot, Cocos Creator 3.8.8, and the game-local
+    develop-game-in-stages, implement-base-layer, implement-retention-feature,
+    verify-game-output-quality and workspace validator revisions present in this
+    repository; no shared framework commit is recorded in .game-kit-version.json.
+  summary: >-
+    Final review found reusable practices and framework gaps accepted for
+    follow-up, plus one quality-control item partially accepted because the
+    project-local logic-only mode is active while its shared schema/tool request
+    is still unmerged. All entries are resolved with linked actions or exact
+    rationales; none authorizes mutation of D:/cocos-framework. The project is
+    framework-reviewed and ready for final handoff. QC remains logic-only:
+    objective tests, runtime and build evidence pass, while visual/manual
+    confirmation remains developer-owned and unclaimed here.
+  actionChecklist:
+    - id: ACT-FW-RETENTION-VALIDATOR
+      sourceEntryIds: [FW-VAL-001, FW-VAL-002]
+      action: extend-skill
+      title: Add machine-validated retention and runtime-reference evidence contracts
+      priority: high
+      owner: framework maintainers
+      targetAreas: [layered-doc validator, runtime-reference evidence schema, staged reference intake]
+      acceptanceCriteria:
+        - Validator fails when an approved retention feature has no required docs folder while explicit no-retention declarations remain valid.
+        - Versioned runtime evidence manifests validate hashes, provenance, checkpoint links, duplicate disposition, claim status and limitations.
+        - Tests cover missing links, integrity totals, unsupported claims and duplicate artifacts.
+      status: pending
+      rationale: Accepted because both failures are reusable machine-validation gaps proven by project evidence.
+      frameworkRequestId: null
+    - id: ACT-FW-REFERENCE-AUDIT
+      sourceEntryIds: [FW-PROC-001, FW-CAP-001]
+      action: create-skill
+      title: Preserve independent runtime-evidence audit and add opt-in capture instrumentation
+      priority: high
+      owner: framework maintainers
+      targetAreas: [reference intake audit, browser/runtime capture harness, claim-boundary documentation]
+      acceptanceCriteria:
+        - Workflow requires an independent read-only audit before Gate 0 and preserves observed versus constrained claims.
+        - Opt-in captures record browser identity, action timestamps, storage/events and explicit unavailable reasons without inventing evidence.
+        - Tests demonstrate duplicate handling and unsupported-claim rejection.
+      status: pending
+      rationale: Accepted as a reusable evidence-quality control and optional instrumentation capability.
+      frameworkRequestId: null
+    - id: ACT-FW-GAME-ROOT-REVIEWS
+      sourceEntryIds: [FW-PROC-002]
+      action: extend-skill
+      title: Enforce game-root-only review commands in generated projects
+      priority: high
+      owner: framework maintainers
+      targetAreas: [review-guide templates, workspace validator, generated-game isolation rules]
+      acceptanceCriteria:
+        - Generated Review Guides declare the game Git root and use snapshot-local tools only.
+        - Validation rejects adjacent framework checkout paths, live imports and unresolved external commands.
+        - A corrective-task regression preserves history and proves the repaired guide.
+      status: pending
+      rationale: Accepted because the isolation defect recurred in a generated project and was fixed by a reusable rule.
+      frameworkRequestId: null
+    - id: ACT-FW-CONTRACT-AUDIT
+      sourceEntryIds: [FW-PROC-003, FW-PROC-004]
+      action: preserve
+      title: Preserve cross-owner contract and semantic catalog audits
+      priority: high
+      owner: framework maintainers
+      targetAreas: [staged gate workflow, contract-coherence audits, deterministic catalog validation]
+      acceptanceCriteria:
+        - Every contract gate has an independent coherence audit and exact executable regression path.
+        - Multi-phase catalogs are tested with declared seed matrices at the mechanic ownership boundary.
+        - Historical invalidation and downstream revalidation are recorded without rewriting prior receipts.
+      status: pending
+      rationale: Accepted as proven process controls that prevented invalid contracts and phase-breaking content.
+      frameworkRequestId: null
+    - id: ACT-FW-BASE-ERROR-EXTENSION
+      sourceEntryIds: [FW-CAP-002]
+      action: extend-skill
+      title: Add typed game-specific Base run error extension point
+      priority: high
+      owner: framework maintainers
+      targetAreas: [game-kit BaseLayer contract, base-layer skill, contract tests]
+      acceptanceCriteria:
+        - BaseLayer exposes a backward-compatible generic error extension defaulting to BaseRunError.
+        - Generated games represent catalog/configuration failures before a run envelope without duplicating framework errors.
+        - Cancellation and runtime-error compatibility tests remain green.
+      status: pending
+      rationale: Accepted because the closed generic error boundary is a framework contract gap with a precise compatibility remedy.
+      frameworkRequestId: null
+    - id: ACT-FW-FINITE-PROGRESSION
+      sourceEntryIds: [FW-CAP-003, FW-PROC-005]
+      action: extend-skill
+      title: Add finite-catalog progression and fail-closed migration guidance
+      priority: high
+      owner: framework maintainers
+      targetAreas: [retention templates, persistence/migration guidance, progression contract tests]
+      acceptanceCriteria:
+        - Templates require injected catalog availability and explicit end-of-catalog completion with no absent-level fallback.
+        - Legacy parsing cannot install state, write storage or publish capabilities before approved policy.
+        - Fixtures cover malformed, unsupported and legacy inputs with zero side effects.
+      status: pending
+      rationale: Accepted as a generic finite-state and safety invariant while product unlock policy remains game-owned.
+      frameworkRequestId: null
+    - id: ACT-FW-AUTHORITY-WITHDRAWAL
+      sourceEntryIds: [FW-PROC-006]
+      action: extend-skill
+      title: Add reference-authority withdrawal and downstream gate rollback procedure
+      priority: high
+      owner: framework maintainers
+      targetAreas: [staged workflow, gate validator, reference authority receipts]
+      acceptanceCriteria:
+        - Withdrawn packages preserve original approvals and mark dependent gates superseded.
+        - Procedure computes downstream dependency closure and pauses later stages until corrected receipts exist.
+        - Validation distinguishes current authority from historical evidence.
+      status: pending
+      rationale: Accepted because the project needed this rollback to preserve audit truth without erasing history.
+      frameworkRequestId: null
+    - id: ACT-FW-LAYER-SCOPES
+      sourceEntryIds: [FW-CAP-004]
+      action: extend-layer-template
+      title: Generate feature-owned Labs and global Cocos ownership scopes
+      priority: high
+      owner: framework maintainers
+      targetAreas: [generated layer workspace scopes, Lab extension templates, project-wide Cocos setup ownership]
+      acceptanceCriteria:
+        - Base and retention templates include mandated Lab extension paths before activation.
+        - Global project, preview and import metadata paths have one declared owner/task pattern.
+        - Workspace validation rejects undeclared writes and sibling-layer ownership overlap.
+      status: pending
+      rationale: Accepted because generated scope omissions are a repeatable template defect, not a one-off product choice.
+      frameworkRequestId: null
+    - id: ACT-FW-BASE-LIFECYCLE
+      sourceEntryIds: [FW-PROC-007, FW-PROC-008]
+      action: preserve
+      title: Preserve fail-closed Base lifecycle and engine-isolated adapter patterns
+      priority: high
+      owner: framework maintainers
+      targetAreas: [Base implementation guidance, Cocos adapter architecture, lifecycle and replay tests]
+      acceptanceCriteria:
+        - Production activation verifies exact catalog/resource closure before creating a session.
+        - Adapter cores remain engine-free with explicit node binding and idempotent cleanup.
+        - Tests cover late callbacks, contact identity, phase cues, checksum replay and live-Cocos handoff boundaries.
+      status: pending
+      rationale: Accepted as a demonstrated high-value implementation checklist; no presentation claim is inferred.
+      frameworkRequestId: null
+    - id: ACT-FW-COCOS-BUILD
+      sourceEntryIds: [FW-CAP-005]
+      action: implement
+      title: Repair project-bound Skills For Cocos Web build_start
+      priority: high
+      owner: framework maintainers
+      targetAreas: [Skills For Cocos BuildSkills, Cocos Creator 3.8 builder integration, build result/error contract]
+      acceptanceCriteria:
+        - build_start calls supported Cocos 3.8 builder/add-task and returns job, output and actionable failure state.
+        - Authenticated project identity and concurrent-instance isolation remain enforced.
+        - Tests boot a fresh Web Mobile artifact and retain an objective trace.
+      status: pending
+      rationale: Accepted; the game-local builder request preserves the exact reusable failure and remains proposed only.
+      frameworkRequestId: cocos-skills-builder-message-v1
+    - id: ACT-FW-COCOS-PREVIEW
+      sourceEntryIds: [FW-CAP-005]
+      action: implement
+      title: Add project-safe Browser Preview launch and readiness discovery
+      priority: high
+      owner: framework maintainers
+      targetAreas: [Skills For Cocos SceneSkills, Browser Preview control, objective runtime smoke workflow]
+      acceptanceCriteria:
+        - A saved scene launch returns current URL/readiness/error without guessing a port.
+        - Concurrent Creator instances cannot cross-talk.
+        - Failure falls back to one explicit manual action and never desktop takeover or screenshot QC fabrication.
+      status: pending
+      rationale: Accepted; the game-local preview request is proposed and not an authorization to mutate the shared framework.
+      frameworkRequestId: cocos-skills-browser-preview-control-v1
+    - id: ACT-FW-LOGIC-QC
+      sourceEntryIds: [FW-CAP-006]
+      action: extend-skill
+      title: Release a versioned logic-only QC and exact-commit snapshot contract
+      priority: high
+      owner: framework maintainers
+      targetAreas: [quality-check schemas and validator, review-snapshot tooling, staged handoff skills]
+      acceptanceCriteria:
+        - Logic-only and player-visible modes are explicit, typed and independently validated; missing screenshots never become visual PASS.
+        - Snapshot tooling exports one exact commit/tree, excludes caches/secrets, records hashes/tests/Cocos version and creates immutable IDs after fixes.
+        - Existing player-visible Chrome mode remains backward compatible and logic-only-qc-mode-v1 is merged/released before default use.
+      status: pending
+      rationale: Partially accepted because project-local adoption is complete while the shared request remains mr-open and unmerged.
+      frameworkRequestId: logic-only-qc-mode-v1

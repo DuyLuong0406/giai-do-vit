@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-config-driven-run-contract-20260720",
+  "sourceLayerId": "base-layer",
+  "targetLayerId": "neutral-contracts",
+  "originatingTaskId": "stage1-freeze-config-driven-base-contract",
+  "title": "Revalidate the config-driven neutral Base run boundary",
+  "requestedBehavior": "Revalidate the neutral config-driven Base run boundary against approved catalog 1.0.1-gate0-approved. Keep RunInput exactly readonly levelIndex plus uint32 randomSeed. Add a neutral level-catalog surface that owns and re-exports LevelIndex and exposes only a frozen ten-entry identity/availability summary while Base keeps LevelCatalogRepository and LevelDefinition private. Replace NC-RUN-004 with a detached frozen factual RunOutput containing outcome; resolved level and catalog identity; catalog-manifest digest and level-definition exact-byte digest; phaseCount and completedPhaseCount; global total matched rack-committed remaining and removed counts; a dynamic byPalette record for every configured palette; and zero transient reservation transfer match/removal counts. The trusted packaged manifest must bind one expected digest to each exact 0..9/level-01..level-10 identity under its independently computed catalog digest. The outer adapter must separately SHA-256 the complete raw bytes returned for each project-owned packaged level-definition resource before parsing with algorithm sha256-exact-packaged-level-definition-bytes-v1 and no newline normalization or reserialization. Validate the actual digest records' exact shape order identity algorithm and lowercase digest then compare expected versus actual; mismatch must be level-config-integrity and produce no completed envelope. Freeze only matching level-definition digests into availability and output identity. Require global and palette conservation; top-level and palette sums to agree; every palette total and matched count divisible by match size 3 while palette remaining and rack counts need not be; pass to clear every phase with all screws matched and no rack or remaining screws; and failed/rack-full to have exactly five committed rack screws with every rack palette below 3 plus remaining screws and completedPhaseCount strictly less than phaseCount. Exclude optional action rotation and lock counters from normal output. Keep catalog/config and geometry out of RunInput and RunOutput. Forbid modulo default generated screenshot OCR scene and prior-output fallbacks. Freeze typed level-not-found invalid-level-config and level-config-integrity failures so config failure produces no completed envelope.",
+  "requestedPaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-catalog.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "acceptanceCriteria": [
+    "Replacement NC-RUN-004 freezes exact output fields and pass/fail/common invariants from docs/base-layer/INPUT-OUTPUT.md",
+    "NC-CATALOG-001 owns and re-exports LevelIndex and freezes exactly ten level identity/availability entries without exposing Base repository or definitions",
+    "NC-CATALOG-002 proves exact 0..9 availability plus catalog-manifest-bound expected versus independently computed actual level-resource digest integrity with no modulo default generated screenshot OCR scene or prior-output fallback",
+    "RunInput remains exactly levelIndex and uint32 randomSeed while catalog data is neither input nor output",
+    "Output global and palette sums agree and every palette total and matched count is divisible by 3",
+    "failed/rack-full requires rackCommittedScrewCount 5 and every rack palette below 3 and remainingScrewCount above 0 and completedPhaseCount below phaseCount",
+    "pass requires all phases complete and matched total with rack remaining reservations transfers and pending removals at zero",
+    "Config lookup validation and expected-versus-actual resource digest integrity errors are typed and never form a completed run envelope",
+    "Focused neutral tests cover exact shape immutability lookup manifest and resource mutation or newline drift rejection conservation pass failure and forbidden fields/fallbacks"
+  ],
+  "evidencePaths": [
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/LEVEL-CONFIG.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "assets/app/gameplay/contracts/level-catalog.ts",
+    "test/base-layer/stage1/level-catalog-contract.test.ts",
+    "docs/base-layer/config/level-catalog.proposed.json"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-replace-config-driven-neutral-run-contract",
+  "receiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json"
+}

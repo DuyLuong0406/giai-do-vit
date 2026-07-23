@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-neutral-contracts",
+  "layerId": "neutral-contracts",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Freeze neutral run, progression and first-clear contracts for Gate 1",
+  "acceptanceIds": [
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-PROG-001",
+    "NC-PROG-002",
+    "NC-PROG-003",
+    "NC-PROG-004"
+  ],
+  "plannedWritePaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-progression.ts",
+    "assets/app/contracts/first-clear-handoff.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "contextPackIds": [
+    "stage1-neutral-contract-request"
+  ],
+  "tokenBudget": 30000,
+  "dependencies": {
+    "taskIds": [],
+    "requestIds": [
+      "stage1-freeze-neutral-contracts-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-progression.ts",
+    "assets/app/contracts/first-clear-handoff.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts",
+    ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-neutral-contracts-20260717.json"
+  ],
+  "invalidation": {
+    "failureId": "S1-NC-RUN-004-REMOVED-ACCOUNTING",
+    "summary": "Failure RunOutput accounting allowed removedScrewCount below completedTargetBoxCount*3 plus committed tray screws; add invariant, regression test and document it.",
+    "evidencePath": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+    "invalidatedAt": "2026-07-17T07:53:37.383Z"
+  }
+}

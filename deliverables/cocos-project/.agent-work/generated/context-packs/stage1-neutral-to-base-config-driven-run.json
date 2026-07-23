@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-neutral-to-base-config-driven-run",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Audited Neutral-to-Base handoff for final Base revalidation against the exact ten-level catalog, frozen-start output context, canonical Base completion and five-key envelope.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 55000,
+  "dependsOn": [
+    "stage1-base-to-neutral-config-driven-run"
+  ],
+  "entries": [
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "purpose": "Neutral canonical ten-level identity, availability and exact-byte digest proof consumed by Base.",
+      "required": true,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "tokenEstimate": 6113
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "purpose": "Neutral RunInput, snapshot-bound output context, canonical completion, terminal invariants and envelope contract.",
+      "required": true,
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397",
+      "tokenEstimate": 7442
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "purpose": "Owning contract specification, lifecycle matrix, review guide and deferred downstream boundaries.",
+      "required": true,
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc",
+      "tokenEstimate": 4720
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "purpose": "Executable Neutral acceptance and regression evidence, including rejection of the frozen-snapshot exploit.",
+      "required": true,
+      "sha256": "aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d",
+      "tokenEstimate": 10597
+    },
+    {
+      "path": ".agent-work/requests/stage1-config-driven-run-contract-20260720.json",
+      "purpose": "Completed Base-to-Neutral request and receipt routing.",
+      "required": true,
+      "sha256": "872dbf58950c6db7414e2173603da32a6c8919a38a5aa1efd7f5aee1baffa833",
+      "tokenEstimate": 1183
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-replace-config-driven-neutral-run-contract-20260720.json",
+      "purpose": "Independently audited Neutral delivery hashes, corrections, verification and Base handoff limitations.",
+      "required": true,
+      "sha256": "3a414eac0b1c87d5e89c97fcb8344d7497ed723c9fb447429c985992b37e4e46",
+      "tokenEstimate": 2746
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.907Z"
+}

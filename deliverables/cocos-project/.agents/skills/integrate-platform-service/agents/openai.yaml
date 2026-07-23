@@ -1,0 +1,4 @@
+interface:
+  display_name: "Integrate Platform Service"
+  short_description: "Connect ads, audio, storage, and SDKs"
+  default_prompt: "Use $integrate-platform-service to integrate this platform SDK behind the game-kit contract."

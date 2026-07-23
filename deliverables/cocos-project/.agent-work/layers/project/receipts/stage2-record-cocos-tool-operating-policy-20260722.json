@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-record-cocos-tool-operating-policy-20260722",
+  "taskId": "stage2-record-cocos-tool-operating-policy",
+  "layerId": "project",
+  "createdAt": "2026-07-22T11:26:28.6906661+07:00",
+  "objective": "Persist the developer's durable Cocos tool operating rule in project-core policy without changing machine QC state, Gate 2 or another layer.",
+  "disposition": "POLICY_PERSISTED_READY_FOR_CONTROL_PLANE_COMPLETION",
+  "acceptance": [
+    {
+      "id": "PRJ-OPS-COCOS-SKILLS-001",
+      "result": "PASS",
+      "evidence": "QUALITY-POLICY.md and the linked decision require project-pinned Cocos Skills REST for scene, node, component, asset, console and build operations after exact /health identity verification."
+    },
+    {
+      "id": "PRJ-OPS-BROWSER-SMOKE-001",
+      "result": "PASS",
+      "evidence": "The Codex in-app Browser is limited to objective web smoke/runtime checks; screenshot QC and subjective review are prohibited."
+    },
+    {
+      "id": "PRJ-OPS-COMPUTER-USE-001",
+      "result": "PASS",
+      "evidence": "Computer Use is disabled unless the developer explicitly re-enables one named action, and that permission expires after the action."
+    },
+    {
+      "id": "PRJ-OPS-MANUAL-FALLBACK-001",
+      "result": "PASS",
+      "evidence": "A missing Cocos Skills API requires one narrow manual user action rather than hand-edited scene/prefab serialization, guessed metadata or machine takeover."
+    },
+    {
+      "id": "PRJ-OPS-QC-TRUTH-001",
+      "result": "PASS",
+      "evidence": "The existing quality check remains ready-for-implementation with zero review rounds; no docs/quality or .agent-work/quality file was changed and Gate 2 remains closed."
+    },
+    {
+      "id": "PRJ-FL-COCOS-TOOL-POLICY-001",
+      "result": "PASS",
+      "evidence": "Checkpoint stage2-cocos-tool-operating-policy-20260722 validates and reuses FW-CAP-005 plus FW-CAP-006 without creating an entry, action, framework request or mutation authority."
+    }
+  ],
+  "publicEvidence": [
+    {
+      "path": "docs/project/QUALITY-POLICY.md",
+      "sha256": "96315bd9e4e21b2b528023e93b9406260342f8d84442108dfd75a5dba0bbc758"
+    },
+    {
+      "path": "docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md",
+      "sha256": "a53cab5de359bb7d7532885fc8d9ea9df90497826a510cccb76db5aa0ee8324c"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "sha256": "6b922a19364d39e53c4dcf1eba2ebcdd879a557645e6d4d0109ee13573a9e041"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "sha256": "7966bb921e6fbbcba18552d39da9ebf1614be683a159f5c3dea63c4202f01b0b"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --json",
+      "result": "PASS: valid=true; only expected active-output repin warnings plus unrelated concurrent Base output warning."
+    },
+    {
+      "command": "node tools/project-framework-learning.mjs validate --project . --checkpoint stage2-cocos-tool-operating-policy-20260722",
+      "result": "PASS: checkpoints=27, entries=16, actions=0, pendingEntries=16."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "result": "PASS: layered docs valid; one retention feature folder validated."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS: no whitespace errors."
+    }
+  ],
+  "qualityTruth": {
+    "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+    "machineStatus": "ready-for-implementation",
+    "reviewRoundCount": 0,
+    "machineQualityArtifactsChanged": false,
+    "gate2Approved": false
+  },
+  "scope": {
+    "frameworkFilesChanged": false,
+    "otherLayerOutputChangedByThisTask": false,
+    "qualityMachineArtifactsChanged": false,
+    "stagedOrCommitted": false,
+    "unrelatedConcurrentDirtyWorkPreserved": true
+  },
+  "sourceHeadObserved": "92c7e0e63c1924cf3c9eedf79f1b410dc9b8e8ae",
+  "frameworkLearningCheckpoint": "stage2-cocos-tool-operating-policy-20260722",
+  "frameworkLearningEntryIds": [
+    "FW-CAP-005",
+    "FW-CAP-006"
+  ],
+  "nextUnopenedGate": "Gate 2",
+  "doNotInfer": "This receipt does not pass machine QC, approve Gate 2, authorize Computer Use, create a framework request, mutate the shared framework, stage files or create a commit."
+}

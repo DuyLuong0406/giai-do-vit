@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "layerId": "project",
+  "agentId": "project-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": "finalize-project-learning-and-handoff",
+  "lastHydratedAt": "2026-07-23T07:23:30.075Z"
+}

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-project-constraints-plan-20260717-receipt",
+  "targetTaskId": "stage1-project-constraints-plan",
+  "producedAt": "2026-07-17T08:36:57.9313765Z",
+  "lastUpdatedAt": "2026-07-17T08:41:10.6666641Z",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "PRJ-S1-SCOPE-001",
+    "PRJ-S1-ARCH-001",
+    "PRJ-S1-ACCEPT-001",
+    "PRJ-S1-PLAN-001",
+    "PRJ-FL-G1-001"
+  ],
+  "changedPaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/SCOPE.md",
+      "sha256": "eec01db4d4d351810947335eb620054b0be172ddd3c9a69f9ed29d42d23998a4"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "sha256": "07ada56aaedbf0653566c204b8caac5c33103e4e221b76398ef981d432846e74"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "sha256": "a735b5e82fbefee62a76ab46793f45344af210a26e44d625a8c5dcaa39d27830"
+    },
+    {
+      "path": "docs/project/KPI.md",
+      "sha256": "e00284cd10e7bf6307e469cdec66ccb341d23b2478a813add3b7e8733e5de917"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "sha256": "1abf0a4a97e509f4ac9600a7871dc53c4557b1df8a0d4bcc54d70c8b96190bb8"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "sha256": "90e33fda6f1f90576d20dbefb5dd2d79ce571efb5e3d2164455ee2315ecd3cb7"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "94b1a9768cdad8d3cb215236bf087afc4c4d3b949fb558f0fa69aface955683e"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage1-project-constraints-plan --json",
+    "tokenEstimate": 75610,
+    "tokenBudget": 110000,
+    "readOrderCount": 49,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "neutral-contracts",
+      "base-contract",
+      "gearbox",
+      "level-progression-contract",
+      "stage1-upstream-revalidation-evidence",
+      "stage1-gate1-owner-evidence"
+    ]
+  },
+  "ownerLifecycle": {
+    "neutralContracts": {
+      "requestId": "stage1-freeze-neutral-contracts-20260717",
+      "requestStatus": "completed",
+      "historicalTaskId": "stage1-freeze-neutral-contracts",
+      "historicalTaskStatus": "invalidated",
+      "failureId": "S1-NC-RUN-004-REMOVED-ACCOUNTING",
+      "correctiveTaskId": "stage1-correct-neutral-output-accounting",
+      "correctiveTaskStatus": "completed",
+      "correctiveReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json"
+    },
+    "baseLayer": {
+      "requestId": "stage1-freeze-base-run-contract-20260717",
+      "requestStatus": "completed",
+      "taskId": "stage1-freeze-base-run-contract",
+      "taskStatus": "completed",
+      "revalidationTaskId": "stage1-revalidate-base-after-neutral-accounting",
+      "revalidationStatus": "completed",
+      "needsRevalidation": false,
+      "revalidationReceiptPath": ".agent-work/layers/base-layer/receipts/stage1-revalidate-base-after-neutral-accounting-20260717.json"
+    },
+    "levelProgression": {
+      "requestId": "stage1-freeze-level-progression-contract-20260717",
+      "requestStatus": "completed",
+      "taskId": "stage1-freeze-level-progression-contract",
+      "taskStatus": "completed",
+      "revalidationTaskId": "stage1-revalidate-progression-after-neutral-accounting",
+      "revalidationStatus": "completed",
+      "needsRevalidation": false,
+      "revalidationReceiptPath": ".agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json"
+    },
+    "gearbox": {
+      "requestId": "stage1-freeze-gearbox-contract-20260717",
+      "requestStatus": "completed",
+      "taskId": "stage1-freeze-gearbox-contract",
+      "taskStatus": "completed",
+      "needsRevalidation": false,
+      "receiptPath": ".agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json"
+    }
+  },
+  "correctiveDecision": {
+    "failureId": "S1-NC-RUN-004-REMOVED-ACCOUNTING",
+    "failureEvidencePath": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+    "invariant": "removedScrewCount >= completedTargetBoxCount * 3 + temporaryTrayCommittedCount",
+    "errorInvariant": "removed-accounting",
+    "result": "The exact under-accounted historical payload is rejected before a completed envelope or any Post effect; valid pass and failure fixtures remain accepted.",
+    "historyPolicy": "The invalidated original task and receipt remain preserved; current authority comes from the corrective output and completed downstream revalidations."
+  },
+  "pendingDeveloperDecision": {
+    "id": "negative-legacy-c-screw-policy",
+    "proposal": "Apply no-radix parseInt(value) or zero first; when the parsed result is negative report invalid-legacy-state and fall back to zero.",
+    "status": "pending-gate-1-approval",
+    "gateApproved": false
+  },
+  "orchestratorReviewCorrection": {
+    "finding": "The task acceptance ID PRJ-FL-G1-001 was not explicitly indexed by the first project acceptance draft or receipt.",
+    "result": "PRJ-FL-G1-001 now maps to the validated gate-1 checkpoint and FW-PROC-003 in FRAMEWORK-IMPROVEMENTS.yaml; the receipt lists all five task acceptance IDs.",
+    "durability": "Project task completion is documented as evidence completion and canonical-pack repinning only; it does not approve Gate 1 or open Stage 2.",
+    "verification": "Five project documents, five task acceptance IDs and the receipt were audited with zero missing links, IDs or status checks; Gate 1 learning and full workspace validation passed; scoped diff check reported no whitespace error."
+  },
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "11 tests passed and 0 failed, including the corrected removed-accounting regression and every NC-RUN/NC-PROG contract case."
+    },
+    {
+      "command": "npm.cmd run example",
+      "exitCode": 0,
+      "result": "The pinned cross-feature vertical-slice example completed successfully."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered documentation passed and one retention feature folder was validated."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true with zero errors. Twelve context-entry-active-output warnings belong only to this active project task and require orchestrator repinning before completion."
+    },
+    {
+      "command": "node tools/project-framework-learning.mjs validate --project . --checkpoint gate-1",
+      "exitCode": 0,
+      "result": "Gate 1 learning validation passed with four checkpoints, six entries and no action that authorizes framework mutation."
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "result": "No whitespace error; Git emitted only existing LF-to-CRLF working-copy notices."
+    },
+    {
+      "command": "PowerShell project-document local-link and Gate 1 status audit",
+      "exitCode": 0,
+      "result": "Five final project documents checked; missing links=0, status failures=0 and task acceptance-ID omissions=0. PRJ-S1-SCOPE-001, PRJ-S1-ARCH-001, PRJ-S1-ACCEPT-001, PRJ-S1-PLAN-001 and PRJ-FL-G1-001 are all indexed. The focused runner is present, the obsolete package-level test command is absent, the corrected invariant and complete lifecycle are indexed, the negative policy is pending, Gate 1 is not approved and Stage 2 remains unopened."
+    }
+  ],
+  "frameworkLearning": {
+    "checkpointId": "gate-1",
+    "entryIds": [
+      "FW-PROC-003"
+    ],
+    "outcome": "entries-recorded",
+    "frameworkMutationAuthorized": false
+  },
+  "reviewGuide": {
+    "objective": "Review the complete Stage 1 contract freeze and corrective history without treating documentation as gameplay implementation or developer approval.",
+    "expectedEndState": "One executable neutral boundary aligns Base, Gearbox and progression owner documents; the removed-accounting defect is corrected and revalidated; automated headless evidence passes; the developer can explicitly decide the negative legacy edge and Gate 1.",
+    "criticalDecisions": [
+      "Base input is exactly levelIndex and uint32 randomSeed; Base derives display/layout and uses mulberry32-v1.",
+      "Normal output is factual settled pass/fail; confirmed exit is cancelled with no envelope or Post; no normal timeout exists.",
+      "Terminal removed-screw accounting is a lower bound and the invalidated history remains visible.",
+      "Progression is idempotent and Post orders command, required save, optional advanced-only handoff and result presentation.",
+      "Opaque value 2 is non-economic and optional handoff failure is noncritical.",
+      "Negative parsed legacy C_Screw diagnostic plus fallback zero remains pending explicit developer Gate 1 approval."
+    ],
+    "reviewOrder": [
+      "docs/project/ACCEPTANCE.md",
+      "docs/project/ARCHITECTURE.md",
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      "docs/base-layer/INPUT-OUTPUT.md",
+      "docs/base-layer/ACCEPTANCE.md",
+      "docs/gearbox/FLOW.md",
+      "docs/gearbox/ACCEPTANCE.md",
+      "docs/retention/level-progression/DATA.md",
+      "docs/retention/level-progression/ACCEPTANCE.md",
+      ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+      "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "docs/project/STAGE-1-PLAN.md"
+    ],
+    "knownLimitations": [
+      "Stage 1 implements no Base, Gearbox or progression runtime, Cocos scene, Lab, player-visible QC or standalone build.",
+      "Audio mix, sub-frame input, physics/easing and other constrained reference facts remain later test/QC obligations.",
+      "Portal auth, ranking, ads, analytics and wallet/economy remain outside the baseline.",
+      "The task is still active; context packs must be repinned and the task inspected before completion."
+    ],
+    "stageCommit": "none; orchestrator-owned after review and developer decision",
+    "nextUnopenedGate": "Gate 2 / Base Layer implementation remains unopened until explicit Gate 1 approval."
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false
+  },
+  "taskLifecycle": {
+    "taskCompletedByWorker": false,
+    "commitCreatedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stage2OpenedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "The Gate 1 learning entry records a reusable keep-good process observation only and grants no shared framework authority."
+  }
+}

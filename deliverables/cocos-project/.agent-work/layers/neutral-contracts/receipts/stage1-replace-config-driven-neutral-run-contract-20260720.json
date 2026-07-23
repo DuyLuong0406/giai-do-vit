@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-replace-config-driven-neutral-run-contract-20260720-receipt",
+  "targetTaskId": "stage1-replace-config-driven-neutral-run-contract",
+  "causedByTaskId": "stage1-correct-neutral-output-accounting",
+  "failureEvidencePath": ".agent-work/failures/stage1-config-driven-neutral-contract-drift-20260720.md",
+  "requestId": "stage1-config-driven-run-contract-20260720",
+  "producedAt": "2026-07-20T14:19:22.7109047+07:00",
+  "status": "fix-ready-for-independent-audit",
+  "taskLifecycle": {
+    "completed": false,
+    "staged": false,
+    "committed": false,
+    "gate1Claimed": false,
+    "stage2Opened": false
+  },
+  "acceptanceIds": [
+    "NC-CATALOG-001",
+    "NC-CATALOG-002",
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-RUN-007",
+    "NC-RUN-008",
+    "NC-RUN-009",
+    "NC-RUN-010"
+  ],
+  "preservedRegressionIds": [
+    "NC-PROG-001",
+    "NC-PROG-002",
+    "NC-PROG-003",
+    "NC-PROG-004"
+  ],
+  "independentAuditFixes": [
+    {
+      "priority": "P1",
+      "finding": "Output validation accepted an internally consistent forged level-01 terminal with fake digests, one phase, three screws and an invented palette because no frozen-start expectation was supplied.",
+      "resolution": "Added a canonical exact-shape validation context derived from canonical catalog evidence plus output-relevant frozen Base snapshot facts; output and envelope validation now bind exact identity/digests, phase count, palette order/IDs and configured totals. The exact exploit is an executable rejection case."
+    },
+    {
+      "priority": "P1",
+      "finding": "The cross-layer Base success wrapper was only a readonly interface and could carry mutable, hidden, symbol or foreign fields.",
+      "resolution": "Added createScrewPuzzleBaseRunCompletion() and a branded canonical two-key completion; the factory requires canonical context, revalidates and detaches output, freezes the wrapper and rejects hidden, symbol and foreign keys. A typed ScrewPuzzleBaseLayer success mock exercises the boundary."
+    }
+  ],
+  "changedPaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-catalog.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "outputHashes": [
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "bytes": 34769,
+      "sha256": "5df451355c7a404eb77e197779f2bcf69c56248f17e86712f6ccc73696aa08f6"
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "bytes": 14033,
+      "sha256": "43c782608a5b735c36e7c669a133a04364cf58d9180387dc4e219ef4e2912339"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "bytes": 19313,
+      "sha256": "589775515565c9500f36f5951e260999721301de7eff61890755fdf8bd84b455"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "bytes": 40004,
+      "sha256": "f175cda6ea15612de8d391b82ef7b8b3ad925e6402ef53ed5fcd56df8445ea23"
+    }
+  ],
+  "unchangedForeignContracts": [
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "hydratedSha256": "b03e4cc0537a84a685998d9838575a55c3809b01c282b4fe2e7842c81b5dc61b",
+      "actualSha256": "b03e4cc0537a84a685998d9838575a55c3809b01c282b4fe2e7842c81b5dc61b",
+      "match": true
+    },
+    {
+      "path": "assets/app/contracts/first-clear-handoff.ts",
+      "hydratedSha256": "b7edf02818ea5df161a333d33d5d59a50fa4515fca4bf0f4f83f349820e5ccca",
+      "actualSha256": "b7edf02818ea5df161a333d33d5d59a50fa4515fca4bf0f4f83f349820e5ccca",
+      "match": true
+    }
+  ],
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-replace-config-driven-neutral-run-contract --json",
+    "contextPackOrder": [
+      "project-core",
+      "neutral-contracts",
+      "stage1-approved-gate0-base-handoff",
+      "stage1-base-to-neutral-config-driven-run",
+      "corrective-stage1-replace-config-driven-neutral-run-contract"
+    ],
+    "tokenEstimate": 48424,
+    "tokenBudget": 80000,
+    "readOrderCount": 21,
+    "readEveryEntryInOrder": true,
+    "hashValidationPassed": true,
+    "rehydratedAfterIndependentAudit": true
+  },
+  "contractDecisions": [
+    "LevelIndex moved to the neutral catalog surface and remains any non-negative safe scalar; availability is a separate exact catalog fact.",
+    "The catalog capability exposes only one immutable ten-entry identity/availability summary for indices 0..9, IDs level-01..level-10, display numbers 1..10 and revision 2.",
+    "Catalog digest is SHA-256 of exact packaged manifest bytes carried beside the bytes; each expected definition digest is compared with an independently computed exact resource-byte digest before canonicalization.",
+    "RunInput remains exactly immutable levelIndex plus uint32 randomSeed; mulberry32-v1 and the seed-source capability remain unchanged.",
+    "The old Customs, target-box, fixed-color and temporary-tray surface was removed without aliases.",
+    "A canonical validation context is created from a canonical exact-byte catalog summary plus exact output-relevant frozen Base snapshot facts; it is separate from RunInput/RunOutput and carries no geometry or gameplay configuration.",
+    "RunOutput now carries only exact executed identity, phase facts, global conservation, dynamic per-palette accounting and zero terminal transients, and must match the context's exact digests, phase count, palette order/IDs and totals.",
+    "ScrewPuzzleBaseLayer success is a branded frozen exact two-key completion produced by createScrewPuzzleBaseRunCompletion(); hidden, symbol, foreign and mutable wrapper payloads fail closed.",
+    "Passed/all-phases-cleared and failed/rack-full are the only normal outcomes; cancellation, config failures and runtime faults create no output or envelope.",
+    "The exported game-local BaseRunError and ScrewPuzzleBaseLayer extend the pinned framework boundary without modifying game-kit.",
+    "CompletedRun keeps exactly five keys and reports input-output identity mismatch through its dedicated field.",
+    "Palette IDs are stable ASCII serialized identifiers; whitespace, control characters and locale-dependent text fail validation.",
+    "Progression and first-clear source files are byte-identical to hydration; their complete four behavioral regression groups remain executable but are not promoted to current finite-progression or active-handoff approval."
+  ],
+  "verification": [
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "20 passed, 0 failed: NC-CATALOG-001/002, NC-RUN-001..010, canonical context/wrapper/exploit cases and preserved NC-PROG-001..004 regressions."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "8 passed, 0 failed: approved Base-private catalog identity, exact lookup, exact-byte drift and isolation consumer evidence remains green."
+    },
+    {
+      "command": "npm.cmd run example",
+      "exitCode": 0,
+      "result": "Game-local vertical-slice example completed and printed its run, battle-pass and soft-coin fixture output."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; three context-entry-active-output warnings only, expected for the active neutral task before repin/completion."
+    },
+    {
+      "command": "git diff --check plus exact whitespace/final-newline audit over the four owned output paths",
+      "exitCode": 0,
+      "result": "No whitespace errors; all four files have a final newline. Git emitted informational LF-to-CRLF notices only."
+    },
+    {
+      "command": "PowerShell acceptance/export/forbidden-symbol audit",
+      "exitCode": 0,
+      "result": "All 12 current and four preserved IDs occur in docs and focused tests; validation-context/completion factories and the exact exploit fixture are present; six invalidated source declarations/fields are absent from production base-run.ts."
+    },
+    {
+      "command": "PowerShell unchanged-contract SHA-256 audit",
+      "exitCode": 0,
+      "result": "level-progression.ts and first-clear-handoff.ts exactly match their hydrated hashes."
+    },
+    {
+      "command": "PowerShell typed-fixture audit",
+      "exitCode": 0,
+      "result": "No any or Record<string, any> occurs in the owned production or focused test files; mutable output fixtures use explicit field interfaces."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+    "objective": "Review the exact ten-level identity/availability boundary, frozen-start output binding, canonical Base completion, factual terminal contract and preserved out-of-scope regression evidence.",
+    "expectedEndState": "Neutral contract is config-driven and strict; Base/other owners can revalidate detached output against canonical configured facts without neutral geometry, retention or runtime leakage.",
+    "nextUnopenedGate": "Gate 1",
+    "stageCommit": "No worker commit; lifecycle, repin and Stage 1 commit remain orchestrator-owned."
+  },
+  "knownLimitations": [
+    "The Base owner must consume this receipt, rehydrate and finalize its blocked Stage 1 acceptance; this worker does not edit Base-owned files.",
+    "The Base-private repository remains responsible for creating the validation context from its already validated detached frozen snapshot and for returning success only through the canonical completion factory.",
+    "Gearbox and level-progression still require separate finite-catalog revalidation by their stable owners.",
+    "Economy, energy, shop, rewards, hard badges, result/map mechanics and negative legacy C_Screw policy remain decision-pending and unauthorized.",
+    "No standalone TypeScript compiler or generated Cocos tsconfig exists in this game snapshot; verification used the game-local native TypeScript runtime, focused consumers and example runner.",
+    "No Base runtime, solver/legal replay, Cocos scene, Browser Preview, Chrome evidence, player-duration cohort or player-visible QC PASS is produced or claimed."
+  ],
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcPassClaimed": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "currentHeadDuringReceipt": "e1d380153436a9e59b2738ad9d054dd5aaaa428f",
+    "gameLocalImportsOnly": true,
+    "externalFrameworkReadOrWrite": false,
+    "gameKitMutation": false,
+    "rawReferencePackageMutation": false,
+    "foreignLayerWrite": false
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-correct-neutral-output-accounting-20260717-receipt",
+  "targetTaskId": "stage1-correct-neutral-output-accounting",
+  "causedByTaskId": "stage1-freeze-neutral-contracts",
+  "failureId": "S1-NC-RUN-004-REMOVED-ACCOUNTING",
+  "failureEvidencePath": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+  "producedAt": "2026-07-17T07:58:04.1375665Z",
+  "status": "ready-for-review",
+  "acceptanceIds": [
+    "NC-RUN-004"
+  ],
+  "changedPaths": [
+    "assets/app/contracts/base-run.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "outputHashes": [
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "sha256": "be1ae374a4662e0d74fbca36423c8b49f4d4d7076387db4b0d391299dbb7a698"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "sha256": "c31d5ca8224afc607e450fb690fba6d4c6209616761c3f66f90ab00036a0cc70"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "sha256": "b80486311674f341e726fedd16ef15dcb253835421e9706bf942f4324df3f1d4"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --task stage1-correct-neutral-output-accounting --json",
+    "tokenEstimate": 29072,
+    "tokenBudget": 30000,
+    "readOrderCount": 24,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "stage1-neutral-contract-request",
+      "neutral-contracts",
+      "corrective-stage1-correct-neutral-output-accounting"
+    ]
+  },
+  "contextPacks": [
+    {
+      "id": "project-core",
+      "manifestPath": ".agent-work/generated/context-packs/project-core.json",
+      "manifestSha256": "2c3249a2d709abc1c4f011254ab726ad4bad838a1e47efffa783a47424cade2c",
+      "generatedAt": "2026-07-17T07:14:14.468Z",
+      "tokenEstimate": 7907
+    },
+    {
+      "id": "reference",
+      "manifestPath": ".agent-work/generated/context-packs/reference.json",
+      "manifestSha256": "d6ee59dcc6db376dd8b89f24cd104740e69a8d160c408f517f4112babd506a2c",
+      "generatedAt": "2026-07-17T07:14:14.468Z",
+      "tokenEstimate": 5952
+    },
+    {
+      "id": "stage1-neutral-contract-request",
+      "manifestPath": ".agent-work/generated/context-packs/stage1-neutral-contract-request.json",
+      "manifestSha256": "392ece6126cebedc63b5dfdbc2169e3e1adcd69fa2fb77c163ae4a635bf12ae6",
+      "generatedAt": "2026-07-17T07:32:49.132Z",
+      "tokenEstimate": 6540
+    },
+    {
+      "id": "neutral-contracts",
+      "manifestPath": ".agent-work/generated/context-packs/neutral-contracts.json",
+      "manifestSha256": "5d53774fdbe30559a0d79337ca5e42d9525c78866e67854bedcc2e0c0095bb46",
+      "generatedAt": "2026-07-17T07:32:25.280Z",
+      "tokenEstimate": 9943
+    },
+    {
+      "id": "corrective-stage1-correct-neutral-output-accounting",
+      "manifestPath": ".agent-work/generated/context-packs/corrective-stage1-correct-neutral-output-accounting.json",
+      "manifestSha256": "276bbe55bb3aae8314e410256971ce0a489bdfd5494448d9514326c069ce2e15",
+      "generatedAt": "2026-07-17T07:53:37.381Z",
+      "tokenEstimate": 484
+    }
+  ],
+  "correction": {
+    "before": "The confirmed impossible failure payload returned ok=true because only tray occupancy was compared with removedScrewCount.",
+    "invariant": "removedScrewCount >= completedTargetBoxCount * 3 + temporaryTrayCommittedCount",
+    "errorInvariant": "removed-accounting",
+    "after": "The exact payload returns invalid-run-output with invariant removed-accounting; valid pass and failure fixtures still pass.",
+    "rationale": "Every completed target box accounts for three screws removed from authored plates, and each committed tray slot accounts for another disjoint removed screw. Partially filled target boxes may raise the factual removed count above this lower bound."
+  },
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "11 tests passed and 0 failed; the exact impossible failure payload is rejected while valid pass/fail fixtures remain accepted."
+    },
+    {
+      "command": "node --no-warnings --experimental-transform-types --input-type=module -e <exact failure reproduction>",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Returned ok=false with code invalid-run-output and invariant removed-accounting."
+    },
+    {
+      "command": "npm.cmd run example",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Pinned cross-feature vertical-slice example completed successfully."
+    },
+    {
+      "command": "git diff --check -- assets/app/contracts/base-run.ts docs/contracts/STAGE-1-CONTRACTS.md test/contracts/stage1-contracts.test.ts",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "No whitespace errors."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "valid=true; errors=0. Expected active-output warnings remain for this corrective and the concurrently active Gearbox task until the orchestrator completes and repins them."
+    }
+  ],
+  "reviewGuide": {
+    "objective": "Confirm the historical NC-RUN-004 accounting defect is fixed without changing any other neutral contract behavior.",
+    "expectedEndState": "Impossible terminal failures cannot under-report screws already accounted for by completed boxes plus committed tray slots; all prior valid fixtures and unrelated contract tests remain green.",
+    "criticalDecision": "The new equation is a lower bound, not equality, because partially filled target boxes can also contain removed screws.",
+    "reviewOrder": [
+      ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+      "assets/app/contracts/base-run.ts",
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      "test/contracts/stage1-contracts.test.ts",
+      ".agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json"
+    ],
+    "verification": [
+      "Run the focused TypeScript test and expect 11/11 passing.",
+      "Run the exact reproduction and expect invariant removed-accounting.",
+      "Run the full workspace validator and expect valid=true; active-output warnings clear after orchestrator completion and repinning."
+    ],
+    "knownLimitations": [
+      "This headless correction does not implement or visually verify Base gameplay.",
+      "Completed downstream Base and Gearbox contract evidence still requires orchestrator-owned revalidation.",
+      "The invalidated historical task and its receipt remain preserved; this receipt does not rewrite them or approve Gate 1."
+    ],
+    "nextUnopenedGate": "Stage 2 remains unopened until corrective completion, downstream revalidation, all Gate 1 checks and explicit developer approval."
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "This correction is game-local and changes only the three scoped neutral outputs plus this private receipt."
+  }
+}

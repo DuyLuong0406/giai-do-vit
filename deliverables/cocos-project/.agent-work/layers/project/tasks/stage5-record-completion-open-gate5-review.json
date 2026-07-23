@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "stage5-record-completion-open-gate5-review",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record Stage 5 integration completion and prepare Gate 5 review",
+  "acceptanceIds": [
+    "STAGE5-COMPLETE-001",
+    "GATE5-REVIEW-001",
+    "PROJECT-LEARNING-003"
+  ],
+  "plannedWritePaths": [
+    "docs/project/STAGE-5-COMPLETION-20260723.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "integration",
+    "retention-level-progression",
+    "gearbox"
+  ],
+  "tokenBudget": 80000,
+  "dependencies": {
+    "taskIds": [
+      "stage5-integrate-real-capabilities"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/STAGE-5-COMPLETION-20260723.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ]
+}

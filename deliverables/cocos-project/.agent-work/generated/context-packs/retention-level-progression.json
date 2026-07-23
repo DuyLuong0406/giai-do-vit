@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "retention-level-progression",
+  "ownerLayerId": "retention-level-progression",
+  "purpose": "Complete pinned level-progression design, data, contract, fixtures, acceptance and presentation boundary for its stable owner.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 22000,
+  "dependsOn": [
+    "project-core",
+    "neutral-contracts"
+  ],
+  "entries": [
+    {
+      "path": "docs/retention/level-progression/GD.md",
+      "purpose": "Player purpose, rules, lifecycle and exclusions.",
+      "required": true,
+      "sha256": "5c19ced6a06914d205fcd37553ae8f941def9e42b4395a756118bd0e20827b56",
+      "tokenEstimate": 718
+    },
+    {
+      "path": "docs/retention/level-progression/BALANCING.md",
+      "purpose": "Fixed compatibility constants and explicit no-tuning decision.",
+      "required": true,
+      "sha256": "94d610665150fd7a9f0a5050db3581ed092fcef0cce5da1bb82592c52f7d0132",
+      "tokenEstimate": 472
+    },
+    {
+      "path": "docs/retention/level-progression/DATA.md",
+      "purpose": "Explicit private session fixture, state projection and deferred durability policy.",
+      "required": true,
+      "sha256": "006ac292a00224e68130058946fea93c23fe5c0fcf20c5ba44495acc5c965f50",
+      "tokenEstimate": 961
+    },
+    {
+      "path": "docs/retention/level-progression/CONTRACT.md",
+      "purpose": "Neutral query and command interpretation plus serialized session transitions and exclusions.",
+      "required": true,
+      "sha256": "453ac8ceba6ef24b2ae0485d2af6e8761465a39ed2a0247b036a7fd455df9a9f",
+      "tokenEstimate": 1295
+    },
+    {
+      "path": "docs/retention/level-progression/MOCKS.md",
+      "purpose": "Explicit in-progress and catalog-completed session fixtures and independent mocks.",
+      "required": true,
+      "sha256": "49a6ce04d59f93e0ef766f75dca6436742de6f033e8fb54eb6a4e0b9aeabf44e",
+      "tokenEstimate": 880
+    },
+    {
+      "path": "docs/retention/level-progression/ACCEPTANCE.md",
+      "purpose": "RET-SESSION-001 through RET-SESSION-008 evidence and Review Guide.",
+      "required": true,
+      "sha256": "6c4cf2d7c2cb93e1502ed6c955cf77f89724fdaad4f54cc3f6c74810e7de1d6b",
+      "tokenEstimate": 880
+    },
+    {
+      "path": "docs/retention/level-progression/UI-UX.md",
+      "purpose": "Typed visible-state boundary and future QC obligations.",
+      "required": true,
+      "sha256": "e2ca77fd32e60a2330abc7a5c5722257937ec9ac902b9140f719c3ae45023c3d",
+      "tokenEstimate": 674
+    },
+    {
+      "path": "docs/retention/level-progression/ELEMENTS.md",
+      "purpose": "Semantic element inventory and concrete presentation ownership.",
+      "required": true,
+      "sha256": "b07675f52dad63d952a0e6f4c25faeed409281361bc326be98ec608b22ea8a23",
+      "tokenEstimate": 612
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.848Z"
+}

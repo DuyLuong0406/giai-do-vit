@@ -1,0 +1,5 @@
+interface:
+  display_name: "Lock Game Art Style"
+  short_description: "Build a verifiable project style contract"
+  brand_color: "#6D5DFB"
+  default_prompt: "Use $lock-game-art-style to derive and prove a style contract from approved references."

@@ -1,0 +1,1 @@
+{"version":3,"file":"AsyncMode.js","sourceRoot":"","sources":["../../source/core/AsyncMode.ts"],"names":[],"mappings":";;;AAAA,qCAAkC;AAElC;;;;GAIG;AACH,MAAa,SAAS;IACpB,MAAM,KAAK,SAAS;QAClB,OAAO,eAAM,CAAC,GAAG,CAAC,cAAc,CAAC,CAAC;IACpC,CAAC;IAED,MAAM,KAAK,SAAS,CAAC,KAAc;QACjC,eAAM,CAAC,GAAG,CAAC,cAAc,EAAE,KAAK,CAAC,CAAC;IACpC,CAAC;CACF;AARD,8BAQC"}

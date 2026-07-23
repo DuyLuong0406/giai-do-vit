@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "provenance": "inferred-compiled-build-static",
+  "authorityBoundary": "This is a normalized census of the supplied compiled playable build. It is evidence, not original authoring source and not an approved project-owned level catalog.",
+  "sources": {
+    "playableBuildTreeSha256": "4fbc7824260b7f4f404c9076c1fda7a0b814b2339efc5655dadf11e9490fe5b3",
+    "compiledBundle": {
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/index.5c69d.js",
+      "sha256": "3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907",
+      "bytes": 85317
+    },
+    "mainSerializedPack": {
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+      "sha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca",
+      "bytes": 70972
+    },
+    "mainBundleConfig": {
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+      "sha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5",
+      "bytes": 5460
+    },
+    "settings": {
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/src/settings.7db10.js",
+      "sha256": "9f904293cf5ec121404ce212457f108fa38c5f511b83c05986c7f8046b20ee2c",
+      "bytes": 460
+    },
+    "boot": {
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/main.80791.js",
+      "sha256": "b99934581c825ec2d509e73ada35d0b2f3c75cbe9c797c57b96049aacc027567",
+      "bytes": 5000
+    }
+  },
+  "build": {
+    "platform": "web-mobile",
+    "orientation": "portrait",
+    "designResolution": { "width": 720, "height": 1280 },
+    "launchScene": "db://assets/Scene/helloworld.fire",
+    "frameRate": 60,
+    "retina": true,
+    "resizeWithBrowser": true,
+    "showFpsOnlyInDebug": true,
+    "androidDownloader": { "maxConcurrency": 2, "maxRequestsPerFrame": 2 },
+    "groups": ["default", "xxltopmap", "cropimage", "xxltop2", "group4"],
+    "collisionMatrix": [
+      [true, false, false, null, false],
+      [false, false, false],
+      [false, false, false],
+      [false, false, false, false],
+      [false, false, false, false, true]
+    ],
+    "authoredFrameRate30": false,
+    "note": "The only authored boot target found is main.80791.js frameRate: 60; no authored setFrameRate(30) exists in either immutable package."
+  },
+  "bundle": {
+    "main": {
+      "paths": 0,
+      "types": 0,
+      "uuids": 155,
+      "scenes": 1,
+      "packs": { "045dda00b": 61, "0fbac74ab": 92 },
+      "redirects": 2,
+      "importVersionPairs": 2,
+      "nativeVersionPairs": 68,
+      "nativeFiles": { "png": 61, "mp3": 5, "ogg": 2 }
+    },
+    "internal": {
+      "paths": 17,
+      "types": 2,
+      "uuids": 18,
+      "scenes": 0,
+      "pack0967AssetCount": 18,
+      "nativeVersionPairs": 1
+    },
+    "compiledPackShape": {
+      "propertyKeys": 40,
+      "typeDefinitions": 47,
+      "templates": 116,
+      "assets": 92
+    }
+  },
+  "globalGameplayConstants": {
+    "tryMode": false,
+    "startIndex": 4,
+    "endIndex": 4,
+    "colors": [
+      { "id": 0, "name": "yellow" },
+      { "id": 1, "name": "green" },
+      { "id": 2, "name": "pink" },
+      { "id": 3, "name": "orange" },
+      { "id": 4, "name": "brown" }
+    ],
+    "firstClearRewardTable": { "5": 2, "10": 2, "20": 2, "30": 2, "40": 2, "60": 2 },
+    "notifications": ["OPEN_SCREW", "FULL_BOX", "PASS_CUSTOMS", "BACK_CUSTOMS", "ENTER_CUSTOMS"],
+    "soundEnum": ["Success_Screw", "Fly_Screw", "Open_Screw", "Ban", "Success", "Failed"]
+  },
+  "board": {
+    "activeTargetBoxes": { "count": 3, "slotsPerBox": 3, "xPositions": [-178, 0, 178] },
+    "temporaryTray": { "count": 1, "slots": 5, "xPositions": [-128, -64, 0, 64, 128] },
+    "colorsAreGenerated": true,
+    "colorGeneration": "Choose one of five colors once per triple, append three equal values, globally Fisher-Yates shuffle, then assign in reverse hole traversal.",
+    "matchingDestination": "First active matching-color target box with a free/unreserved slot; otherwise first temporary slot.",
+    "failure": "All five temporary slots committed and no outstanding reservation.",
+    "pass": "Every remainingByColor count is <= 0.",
+    "progress": {
+      "updateTrigger": "FULL_BOX",
+      "bar": "1 - remaining / total",
+      "labelPercent": "100 - ceil(remaining / total * 100)"
+    },
+    "plateActivation": {
+      "visibleWhenLayerAtLeast": "top - 3",
+      "dynamicWhenLayerAtLeast": "top - 1",
+      "maintenancePollSeconds": 1,
+      "destroyBelowLocalY": -900
+    },
+    "transfer": {
+      "liftRotateSeconds": 0.4,
+      "liftScale": 1.5,
+      "rotationDegrees": 360,
+      "translationDuration": "distance / 2400",
+      "settleSeconds": 0.2
+    },
+    "inputRotationGesture": false,
+    "runCountdownTimer": false
+  },
+  "levels": {
+    "authoredLayoutCount": 8,
+    "catalog": "docs/reference/base-layer/source-layout-census.json",
+    "detailsDirectory": "docs/reference/base-layer/source-layouts",
+    "directSelection": "levelIndex 0..7 -> Customs1..Customs8",
+    "repeatSelection": "levelIndex > 7 -> customsList[levelIndex % (customsList.length - 1) + 1]",
+    "repeatConsequence": "Because customsList is zero-based, displayed levels 9..15 map to Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2; that order repeats forever and Customs1 never repeats.",
+    "totalPlateInstances": 104,
+    "allAuthoredInstanceRotationZDegrees": 0
+  },
+  "progression": {
+    "storageKey": "C_Screw",
+    "loadRule": "parseInt(value) || 0",
+    "highestUnlockedIsZeroBased": true,
+    "selectorArrowBounds": { "minimumDisplayedLevel": 1, "maximumDisplayedLevel": 51 },
+    "unlockRule": "On first clear at or beyond the currently stored highest-unlocked index, increment once and save.",
+    "firstClearExternalEvent": "C_GameEnd(2)",
+    "walletOrCoinBalanceInCore": false
+  },
+  "audioAssets": [
+    { "name": "ban", "assetIndex": 13, "uuid": "245CbgAYpPerBL5wpvaMQ+", "format": "mp3", "durationSeconds": 0.287347 },
+    { "name": "fly_back", "assetIndex": 34, "uuid": "4eWgK+31tIUJdAKVhqqiZv", "format": "mp3", "durationSeconds": 0.365167 },
+    { "name": "bg", "assetIndex": 35, "uuid": "58FnbJY2FNI5j/4gl2sbcm", "format": "mp3", "durationSeconds": 89.82, "loop": true, "playOnLoad": true },
+    { "name": "lose", "assetIndex": 53, "uuid": "997R5mF3NFUrI5qKFU27CR", "format": "ogg", "durationSeconds": 1.854694 },
+    { "name": "booster_collect", "assetIndex": 75, "uuid": "d9ZuG7R19C2KO4Gav+S5Dh", "format": "mp3", "durationSeconds": 1.274 },
+    { "name": "treasurebox_click", "assetIndex": 76, "uuid": "daKRhDQZNHFahWkoMZDZFh", "format": "mp3", "durationSeconds": 0.521667 },
+    { "name": "win", "assetIndex": 82, "uuid": "e9dBjeGL1KIY2Hk2s0tjqO", "format": "ogg", "durationSeconds": 3.108571 }
+  ],
+  "presentation": {
+    "sourceCopyExamples": ["Cấp độ : N", "Tiến độ N%", "Chiến thắng", "Tiền thưởng lần đầu", "Thất bại", "Thật đáng tiếc"],
+    "standaloneFontAsset": false,
+    "resultRewardPresentation": "First-clear X2 panel and external C_GameEnd(2); replay has no first-clear reward panel."
+  },
+  "coverage": {
+    "everyPackageFile": "docs/reference/product/file-census.json",
+    "assetMapping": "docs/reference/base-layer/ASSET-AUDIT.md",
+    "elementMapping": "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+    "levelEvidence": "docs/reference/base-layer/LEVEL-EVIDENCE.md"
+  }
+}

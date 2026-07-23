@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-gearbox-contract-20260717-receipt",
+  "requestId": "stage1-freeze-gearbox-contract-20260717",
+  "targetTaskId": "stage1-freeze-gearbox-contract",
+  "producedAt": "2026-07-17T08:23:47.4485461Z",
+  "status": "ready-for-review",
+  "acceptanceIds": [
+    "PRE-CON-001",
+    "PRE-CON-002",
+    "POST-CON-001",
+    "POST-CON-002",
+    "POST-CON-003",
+    "POST-CON-004"
+  ],
+  "changedPaths": [
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/ACCEPTANCE.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/gearbox/FLOW.md",
+      "sha256": "68795918e5b55c868e31d309bd1e6196675262e631557306137fc99b33f0bd49"
+    },
+    {
+      "path": "docs/gearbox/PREPARATION.md",
+      "sha256": "b1ab7c59d6fd5c75114e8ccb69e727b4be6655f8ebddb2d1828ca5650064c1fe"
+    },
+    {
+      "path": "docs/gearbox/POST.md",
+      "sha256": "8abcf2e4c1e5c6260a3249bfa697e679fadec65dc4ffd51ee94f4cc95038f39b"
+    },
+    {
+      "path": "docs/gearbox/DATA.md",
+      "sha256": "d72648179be19f9af97010e1af4203fafa140d79d96c14cba3c1534eadcd9496"
+    },
+    {
+      "path": "docs/gearbox/ACCEPTANCE.md",
+      "sha256": "8043625236d4d5bf98fd51fe449145bf68222c67cf0696f71a16e82d14aff457"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project D:\\workspace\\cocos-games\\giai-do-vit --task stage1-freeze-gearbox-contract --json",
+    "tokenEstimate": 44498,
+    "tokenBudget": 52000,
+    "readOrderCount": 35,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "base-contract",
+      "gearbox",
+      "neutral-contracts",
+      "level-progression-contract",
+      "reference",
+      "stage1-gearbox-contract-request",
+      "stage1-upstream-revalidation-evidence"
+    ]
+  },
+  "contextPacks": [
+    {
+      "id": "project-core",
+      "manifestPath": ".agent-work/generated/context-packs/project-core.json",
+      "manifestSha256": "2c3249a2d709abc1c4f011254ab726ad4bad838a1e47efffa783a47424cade2c"
+    },
+    {
+      "id": "base-contract",
+      "manifestPath": ".agent-work/generated/context-packs/base-contract.json",
+      "manifestSha256": "c863d13c82c530b89519d855b52fad12117b65bf20249d22d39d0b97e58cab5c"
+    },
+    {
+      "id": "gearbox",
+      "manifestPath": ".agent-work/generated/context-packs/gearbox.json",
+      "manifestSha256": "f5a2be33a827a9b4063fc82f3ff54dab9ced6ae34c551516b73f1139c6329c34"
+    },
+    {
+      "id": "neutral-contracts",
+      "manifestPath": ".agent-work/generated/context-packs/neutral-contracts.json",
+      "manifestSha256": "ac277ceec87a0e54e965252f4149774b7de8596e65269a3dda4c4d8994be5bc8"
+    },
+    {
+      "id": "level-progression-contract",
+      "manifestPath": ".agent-work/generated/context-packs/level-progression-contract.json",
+      "manifestSha256": "adec4640b5c590f50d3fbf85fe1188aec13dcd589ba32137574e22070bfd58a4"
+    },
+    {
+      "id": "reference",
+      "manifestPath": ".agent-work/generated/context-packs/reference.json",
+      "manifestSha256": "d6ee59dcc6db376dd8b89f24cd104740e69a8d160c408f517f4112babd506a2c"
+    },
+    {
+      "id": "stage1-gearbox-contract-request",
+      "manifestPath": ".agent-work/generated/context-packs/stage1-gearbox-contract-request.json",
+      "manifestSha256": "8a0dda22d8f564d44ce7662ef1d6ac0d0412653d685b5e18dc97c74907d5d1fb"
+    },
+    {
+      "id": "stage1-upstream-revalidation-evidence",
+      "manifestPath": ".agent-work/generated/context-packs/stage1-upstream-revalidation-evidence.json",
+      "manifestSha256": "be148e699349db19202e39410c6aa494305e742183e5d546c64626fa1d486fcf"
+    }
+  ],
+  "upstreamRevalidation": {
+    "failureId": "S1-NC-RUN-004-REMOVED-ACCOUNTING",
+    "failureEvidencePath": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+    "correctedInvariant": "removedScrewCount >= completedTargetBoxCount * 3 + temporaryTrayCommittedCount",
+    "errorInvariant": "removed-accounting",
+    "historicalNeutralTask": {
+      "taskId": "stage1-freeze-neutral-contracts",
+      "status": "invalidated"
+    },
+    "correctiveTask": {
+      "taskId": "stage1-correct-neutral-output-accounting",
+      "status": "completed",
+      "needsRevalidation": false,
+      "receiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json"
+    },
+    "baseRevalidation": {
+      "taskId": "stage1-revalidate-base-after-neutral-accounting",
+      "status": "completed",
+      "needsRevalidation": false,
+      "receiptPath": ".agent-work/layers/base-layer/receipts/stage1-revalidate-base-after-neutral-accounting-20260717.json"
+    },
+    "progressionRevalidation": {
+      "taskId": "stage1-revalidate-progression-after-neutral-accounting",
+      "status": "completed",
+      "needsRevalidation": false,
+      "receiptPath": ".agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json"
+    },
+    "hashAudit": {
+      "pinnedEvidenceFilesChecked": 4,
+      "pinnedEvidenceMismatches": 0,
+      "receiptOutputsChecked": 15,
+      "receiptOutputMismatches": 0
+    },
+    "gearboxAlignment": [
+      "Preparation and the end-to-end flow now identify an under-accounted normal Base payload as invalid-envelope and skip Post.",
+      "Post defensively revalidates the same envelope and performs no command, save, handoff or presentation effect on removed-accounting failure.",
+      "Gearbox data retains the nested invariant only as diagnostic trace detail and never owns or redefines Base counters.",
+      "PRE-CON-002 carries the exact historical impossible payload as an executable future no-Post-effects regression."
+    ]
+  },
+  "acceptanceMap": [
+    {
+      "id": "PRE-CON-001",
+      "result": "specified",
+      "futureTestPaths": [
+        "test/gearbox/stage3/preparation-normal.test.ts",
+        "test/gearbox/stage3/selector-boundaries.test.ts"
+      ]
+    },
+    {
+      "id": "PRE-CON-002",
+      "result": "specified",
+      "futureTestPaths": [
+        "test/gearbox/stage3/preparation-errors.test.ts",
+        "test/gearbox/stage3/cancellation-skip.test.ts",
+        "test/gearbox/stage3/invalid-envelope.test.ts"
+      ]
+    },
+    {
+      "id": "POST-CON-001",
+      "result": "specified",
+      "futureTestPaths": [
+        "test/gearbox/stage3/post-failed.test.ts"
+      ]
+    },
+    {
+      "id": "POST-CON-002",
+      "result": "specified",
+      "futureTestPaths": [
+        "test/gearbox/stage3/post-passed-order.test.ts"
+      ]
+    },
+    {
+      "id": "POST-CON-003",
+      "result": "specified",
+      "futureTestPaths": [
+        "test/gearbox/stage3/post-receipt-variants.test.ts"
+      ]
+    },
+    {
+      "id": "POST-CON-004",
+      "result": "specified",
+      "futureTestPaths": [
+        "test/gearbox/stage3/post-failures.test.ts",
+        "test/gearbox/stage3/post-retry-idempotency.test.ts"
+      ]
+    }
+  ],
+  "contractDecisions": [
+    "Gearbox remains exactly two phases: Preparation and Post; busy handling, Base and top-level routing remain boundaries, not phases.",
+    "Preparation queries progression, preserves no-clamp frontier initialization and the index-51/display-52 arrow edge, then creates one runId and injected uint32 seed for the exact frozen Base input.",
+    "Only a validated normal passed or failed envelope enters Post; cancellation, Base errors and invalid removed-accounting data create no envelope and skip Post.",
+    "A valid factual failure presents the reference failure route with zero progression, save or handoff effects.",
+    "A pass orders idempotent recordPassedLevel, required successful save, optional advanced-only handoff and receipt-owned result presentation.",
+    "Replay never hands off; duplicate advanced may retry the same first-clear identity; literal value 2 remains opaque and non-economic.",
+    "Command/save failures are critical and same-envelope retry-safe; optional handoff failure is diagnostic and noncritical without rollback."
+  ],
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "11 tests passed and 0 failed, including corrected NC-RUN-004 terminal accounting and all NC-PROG contract cases."
+    },
+    {
+      "command": "npm.cmd run example",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "The pinned cross-feature vertical-slice example completed successfully."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "Layered docs validation passed and validated one retention feature folder."
+    },
+    {
+      "command": "PowerShell Gearbox Markdown link, anchor, ASCII, trailing-whitespace, acceptance-section and exact-regression audit",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "All five documents are ASCII-clean; trailing-whitespace, missing-path, missing-anchor and acceptance-structure findings are zero. All exact removed-accounting regression checks are true."
+    },
+    {
+      "command": "git diff --check and exact planned-path comparison for the five Gearbox documents",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "No whitespace errors; the changed Gearbox document set equals the five planned paths with no missing or unexpected file. Git emitted only existing LF-to-CRLF working-copy notices."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "workingDirectory": "D:\\workspace\\cocos-games\\giai-do-vit",
+      "exitCode": 0,
+      "result": "valid=true and errors=0. Five expected context-entry-active-output warnings identify only this active Gearbox task's planned documents pending orchestrator completion and repinning."
+    }
+  ],
+  "transientConditionsResolved": [
+    "The sandboxed focused contract run could not spawn the Node test worker and returned EPERM; the approved non-sandboxed rerun passed 11 of 11 tests.",
+    "The first local-link audit found one brittle fragment derived from a mojibake reference heading; the evidence link now targets the same existing reference file without that fragment, and the final link/anchor audit has zero findings."
+  ],
+  "reviewGuide": {
+    "objective": "Review the complete Gearbox-owned Gate 1 contract and prove that one normal Base envelope crosses exactly Preparation then Post without leaking puzzle or retention ownership.",
+    "expectedEndState": "The reviewer can trace normal, cancelled, errored, failed, first-clear, replay, duplicate and retry paths through six testable acceptance IDs; the corrected removed-accounting payload is rejected with no Post effects; Stage 3 can implement against one unambiguous two-phase boundary.",
+    "criticalDecisions": [
+      "The index-51/display-52 initialization and asymmetric right-arrow edge are preserved without putting display/layout data in RunInput.",
+      "The corrected removed-screw equation is consumed through canonical validation and nested diagnostics, not redefined as Gearbox-owned state.",
+      "Cancellation and Base errors never manufacture failure output or enter Post.",
+      "Valid factual failure has no progression/save/handoff effect and routes through a new selector query.",
+      "Passed-run success requires command then accepted save before optional advanced-only handoff and receipt-owned result presentation.",
+      "Same-envelope retries depend on durable progression and platform idempotency; they never rerun Base or roll back committed state.",
+      "Opaque value 2 is not currency, inventory or a local reward grant."
+    ],
+    "reviewOrder": [
+      "docs/gearbox/ACCEPTANCE.md - confirm all six IDs have fixture/input, actions, oracle, future Stage 3 paths and evidence, especially the exact removed-accounting regression.",
+      "docs/gearbox/FLOW.md - confirm exactly two phases and the complete normal/error/retry route matrix.",
+      "docs/gearbox/PREPARATION.md - confirm selector, runId, seed, unchanged Base input/envelope and cancellation/error skip semantics.",
+      "docs/gearbox/POST.md - confirm failure isolation and command/save/handoff/result ordering plus retry criticality.",
+      "docs/gearbox/DATA.md - confirm transient ownership, stable envelope identity, trace and no persistence/private-state leakage.",
+      "assets/app/contracts/base-run.ts and docs/contracts/STAGE-1-CONTRACTS.md - confirm canonical field shapes and corrected removed-accounting invariant.",
+      ".agent-work/layers/base-layer/receipts/stage1-revalidate-base-after-neutral-accounting-20260717.json and .agent-work/layers/retention-level-progression/receipts/stage1-revalidate-progression-after-neutral-accounting-20260717.json - confirm upstream alignment.",
+      ".agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json - confirm output hashes and verification evidence."
+    ],
+    "verification": [
+      "Run the focused Stage 1 contract test and expect 11/11 passing.",
+      "Run npm.cmd run example and expect the pinned vertical slice to complete.",
+      "Run the layered-doc validator and expect PASS for one retention folder.",
+      "Run full workspace validation and expect valid=true with zero errors; active-output warnings clear only after orchestrator completion and repinning.",
+      "Inspect PRE-CON-002 and confirm the exact removed=5/completedBoxes=3/tray=5 payload fails with removed-accounting before every Post effect.",
+      "Compare the five current document SHA-256 values with outputHashes and expect exact equality."
+    ],
+    "knownLimitations": [
+      "This headless Stage 1 delivery implements no Gearbox TypeScript runtime, Cocos selector/result scene, GearboxLab or Stage 3 tests.",
+      "Player-visible selector, modal and result fidelity still requires later QC preflight and Google Chrome evidence from Cocos Browser Preview.",
+      "Reference save/event order was not instrumented; the command-save-handoff order is the explicit project Gate 1 transaction decision.",
+      "The negative legacy progression policy remains pending explicit developer Gate 1 approval and is not owned or changed by Gearbox.",
+      "The worker does not complete task/request lifecycle state, repin orchestrator-owned packs, create a stage commit or approve Gate 1."
+    ],
+    "stageCommit": "none; the orchestrator owns the eventual verified Gate 1 commit",
+    "nextUnopenedGate": "Stage 2 remains unopened until all Gate 1 owner evidence, validators, framework-learning checkpoint and explicit developer Gate 1 approval pass."
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false
+  },
+  "taskLifecycle": {
+    "taskCompletedByWorker": false,
+    "requestCompletedByWorker": false,
+    "gateApprovedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "Only five game-owned Gearbox documents and this private Gearbox receipt were written."
+  }
+}

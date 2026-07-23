@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage3-qc-review-round1-selector-ui-20260723",
+  "taskId": "qc-stage3-selector-ui-and-cocos-gearbox-lab",
+  "layerId": "quality-control",
+  "createdAt": "2026-07-23T11:48:10+07:00",
+  "status": "FIX_REQUIRED",
+  "verdict": "fix-required",
+  "reviewReport": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/VERIFICATION.md",
+  "reviewReportSha256": "49667aa5ba186c33d634478a113bc458bf76fbeb51f918b521f2bffb05d98e0b",
+  "checks": { "logic": "pass", "runtime": "pass", "build": "fail" },
+  "evidence": {
+    "logic": {
+      "path": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/logic/test-output.txt",
+      "sha256": "693287daf760b4568e6f095087e2543516823f82144cb3abbd4c3eb629f01d34"
+    },
+    "runtime": {
+      "path": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/runtime/cocos-runtime-trace.json",
+      "sha256": "11329d878bb2fdca9a3f59139b7216fddb012ff7150114e5b5ba8a79e28b6834"
+    },
+    "build": {
+      "path": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/build/build-and-boot.txt",
+      "sha256": "6aec1783088350abddc4a355c462e97501271a33848565f4a39563916dbcbc93"
+    }
+  },
+  "findingIds": ["QC-S3-BUILD-001"],
+  "summary": "Stage 3 logic 26/26 and prior identity-verified read-only Cocos scene/debug audit pass. Fresh build is blocked by Message does not exist: builder - build; no standalone boot claimed."
+}

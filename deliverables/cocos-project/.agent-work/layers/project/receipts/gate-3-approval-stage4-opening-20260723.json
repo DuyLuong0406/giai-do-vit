@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "gate-3-approval-stage4-opening-20260723",
+  "taskId": "stage3-record-gate3-approval-open-stage4",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "status": "PASS",
+  "objective": "Record the developer-approved Gate 3 decision and open Stage 4 for the level-progression retention feature.",
+  "decision": {
+    "developerDirection": "duyệt và tiếp tục",
+    "gate": "Gate 3",
+    "stage4Opened": true,
+    "approvedCommit": "d8414ad6d8900f6162243173e52c7643800ec7ac",
+    "snapshot": ".agent-work/cache/review-snapshots/20260723T053541Z-d8414ad6d890-stage3-gearbox-gate3-ready"
+  },
+  "evidence": {
+    "stage3Logic": "26/26 PASS native transform-types and 26/26 PASS tsx",
+    "runtime": "Fresh Cocos Web Mobile smoke booted Base/Gearbox ready markers with no console/runtime error markers",
+    "buildBoundary": "Skills REST build_start remains unsupported: Message does not exist: builder - build; no build or Browser Preview success claimed",
+    "qcMode": "logic-only; no screenshot, visual, game-feel or balancing PASS"
+  },
+  "stage4Scope": {
+    "feature": "level-progression",
+    "mode": "headless",
+    "requirements": [
+      "private progression state",
+      "typed queries and commands",
+      "persistence and migration",
+      "independent tests and same-API lab"
+    ],
+    "closed": ["rewards/economy", "other retention features", "final integration", "framework mutation"]
+  },
+  "validation": {
+    "workspace": "PASS; node tools/agent-workspace.mjs validate --project . --full (warnings only for context-pack repin)",
+    "projectLearning": "PASS; node tools/project-framework-learning.mjs validate --project . --checkpoint gate-3-approved-stage4-open-20260723"
+  },
+  "changedPaths": [
+    "docs/project/GATE-3-APPROVAL-20260723.md",
+    "docs/project/STAGE-4-OPENING-20260723.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/gate-3-approval-stage4-opening-20260723.json"
+  ],
+  "boundaries": {
+    "gate3Approved": true,
+    "stage4Open": true,
+    "qualityPassClaimed": false,
+    "visualReviewClaimed": false,
+    "frameworkMutationAuthorized": false
+  }
+}

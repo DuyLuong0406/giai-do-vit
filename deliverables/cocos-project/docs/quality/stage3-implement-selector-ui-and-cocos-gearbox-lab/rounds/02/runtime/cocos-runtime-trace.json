@@ -1,0 +1,37 @@
+{
+  "checkId": "qc-stage3-selector-ui-and-cocos-gearbox-lab",
+  "reviewRound": 2,
+  "bucket": "runtime",
+  "date": "2026-07-23",
+  "mode": "logic-only",
+  "source": "fresh standalone boot at http://127.0.0.1:4183/web-mobile/index.html",
+  "observedAt": "2026-07-23T05:25:38Z",
+  "runtimeFacts": {
+    "readyMarker": "GIAI_DO_VIT_BASE_LAB_READY",
+    "trace": {
+      "kind": "gearbox",
+      "event": "TRACE",
+      "query": { "levelIndex": 5 },
+      "selection": { "state": "playable", "displayNumber": 6, "challengeEnabled": true }
+    },
+    "readyScenario": "default-in-progress-level-6",
+    "errors": [],
+    "unhandledRejections": 0,
+    "browserConsoleErrors": 0
+  },
+  "title": "Cocos Creator | giai-do-vit",
+  "cocosIdentity": {
+    "projectName": "giai-do-vit",
+    "editorVersion": "3.8.8",
+    "instanceId": "giaidovit_A4005F85",
+    "tokenLogged": false
+  },
+  "claimsBoundary": {
+    "screenshots": false,
+    "viewportClaim": false,
+    "visualJudgement": false,
+    "gameFeelJudgement": false,
+    "balancingJudgement": false
+  },
+  "runtimeVerdict": "pass"
+}

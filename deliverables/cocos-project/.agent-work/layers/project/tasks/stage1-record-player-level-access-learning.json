@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-player-level-access-learning",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record Neutral player-level access framework learning checkpoint",
+  "acceptanceIds": [
+    "PRJ-FL-S1-PLAYER-LEVEL-ACCESS-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "framework-learning",
+    "stage1-player-level-access-learning-evidence"
+  ],
+  "tokenBudget": 60000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-reconcile-selector-progression-authority",
+      "stage1-refreeze-player-level-access-contract"
+    ],
+    "requestIds": [
+      "stage1-player-level-access-framework-learning-20260721"
+    ]
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/project/receipts/stage1-record-player-level-access-learning-20260721.json"
+  ]
+}

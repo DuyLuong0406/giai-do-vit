@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-refrozen-base-contract-learning-evidence",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Current independently audited Base refreeze evidence for the mandatory project-owned Stage 1 framework-learning checkpoint.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 80000,
+  "dependsOn": [
+    "project-core",
+    "framework-learning",
+    "stage1-approved-gate0-base-handoff"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
+      "required": true,
+      "sha256": "53f62c2f5e873f119cc53275244fd89b9157aeb016fd3da8cc1c7eb22c88ce2f",
+      "tokenEstimate": 37456
+    },
+    {
+      "path": ".agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json",
+      "purpose": "Evidence-backed Base-to-project learning request and explicit non-authorization boundary.",
+      "required": true,
+      "sha256": "709c9263583ca0c901d18a0c946454cbf5b5639989b857f2441288a9da219e13",
+      "tokenEstimate": 346
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+      "purpose": "Current Base verification, independent PASS, three resolved adversarial findings, output hashes and project-learning handoff.",
+      "required": true,
+      "sha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7",
+      "tokenEstimate": 4835
+    },
+    {
+      "path": "docs/base-layer/REVIEW-GUIDE.md",
+      "purpose": "Completion Review Guide defining the refrozen Base objective, risks, verification and next closed gate.",
+      "required": true,
+      "sha256": "bad315578e29c5b590c0ff4fb4a1a5b46e500511d3429b6d81b29f63d14a6dbd",
+      "tokenEstimate": 2607
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "purpose": "Concrete Base-local typed contract, catalog integrity boundary and factual output validation evidence.",
+      "required": true,
+      "sha256": "b3c9715ea4ecf210327ad4444622ffae4ae5112732805d8875f844ca1d90d5ba",
+      "tokenEstimate": 14168
+    },
+    {
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "purpose": "Executable contract and adversarial regression evidence supporting any learning disposition.",
+      "required": true,
+      "sha256": "da01405037afc8a8331d6692a7c94d3a1bb5852ba4b73d4bd67723800dd0d93b",
+      "tokenEstimate": 7939
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.911Z"
+}

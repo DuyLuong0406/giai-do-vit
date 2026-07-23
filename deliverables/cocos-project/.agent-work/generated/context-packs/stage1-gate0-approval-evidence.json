@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-gate0-approval-evidence",
+  "ownerLayerId": "project",
+  "purpose": "Compact corrected Gate 0 evidence required to record developer approval of commit ccef8ae43a765806a73e9452bdc178aad60ad9df and activate Stage 1 without reviving historical Stage 1 authority.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 14000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": "docs/project/GATE-0-CORRECTIVE.md",
+      "purpose": "Replacement Gate 0 decision surface and open-gate statement awaiting developer approval.",
+      "required": true,
+      "sha256": "50eb0dab042f0de5a68a7e71d8d4bba5898998753a2a6d88ba0cca72b1786a9d",
+      "tokenEstimate": 2590
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Replacement Stage 1 owner order, dependencies and Gate 1 evidence plan.",
+      "required": true,
+      "sha256": "df9d97f3d7198fe4e743f63f2018f68ca67a2b952984097df8a4aea49aa4f0a7",
+      "tokenEstimate": 2056
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "purpose": "Developer review order, verification commands, limitations and next unopened gate for the replacement baseline.",
+      "required": true,
+      "sha256": "3dd90bf659cc628251a766d7f7d111fdb5b5dabe23f51ec096d4f795a80ef8ee",
+      "tokenEstimate": 1260
+    },
+    {
+      "path": ".agent-work/layers/project/tasks/stage0-reopen-project-after-reference-withdrawal.json",
+      "purpose": "Completed lifecycle record for the corrected Gate 0 project task after supplement withdrawal.",
+      "required": true,
+      "sha256": "982236210c52829990822bf3e65871544422a49619ac992c2f62c0e24808d234",
+      "tokenEstimate": 579
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage0-reopen-project-after-reference-withdrawal-20260720.json",
+      "purpose": "Completion evidence, decisions, validation results and known gaps for corrected Gate 0 baseline commit ccef8ae43a765806a73e9452bdc178aad60ad9df.",
+      "required": true,
+      "sha256": "f3edc61c57885710470cdfe98297a18c5493ba62dd6f6be9651c78c26252219f",
+      "tokenEstimate": 4021
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.883Z"
+}

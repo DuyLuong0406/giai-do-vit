@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-correct-selector-progression-flow-20260721-receipt",
+  "targetTaskId": "stage1-correct-selector-progression-flow",
+  "producedAt": "2026-07-21T17:18:47.9703419+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "headless",
+  "acceptanceIds": [
+    "PRE-CON-001",
+    "PRE-CON-002",
+    "PRE-FIN-001",
+    "PRE-FIN-002",
+    "PRE-FIN-003",
+    "POST-CON-001",
+    "POST-CON-002",
+    "POST-FIN-001",
+    "POST-FIN-002",
+    "POST-FIN-003"
+  ],
+  "acceptanceResult": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "result": "PASS"
+  },
+  "acceptanceOutcomes": [
+    {
+      "id": "PRE-CON-001",
+      "result": "PASS",
+      "evidence": "The frozen Gearbox contract object exposes exactly Preparation and Post."
+    },
+    {
+      "id": "PRE-CON-002",
+      "result": "PASS",
+      "evidence": "The exact frozen selector projection carries catalog label/preview bindings and remains unchanged; the event trace proves the final same-index getLevelState query occurs before run identity, seed, input and Base."
+    },
+    {
+      "id": "PRE-FIN-001",
+      "result": "PASS",
+      "evidence": "Browsing visits only configured indices 0..9 and performs zero Base calls; the explicit evidence trace moves playable index 5 to locked index 6 with a disabled Challenge."
+    },
+    {
+      "id": "PRE-FIN-002",
+      "result": "PASS",
+      "evidence": "Locked, stale-to-locked, typed query error, malformed state, mismatched configured state and unconfigured outcomes all stop before construction with Base count zero."
+    },
+    {
+      "id": "PRE-FIN-003",
+      "result": "PASS",
+      "evidence": "Playable index 5 and completed/replayable index 0 each receive display and final queries, then one exact frozen levelIndex/randomSeed input and one Base call."
+    },
+    {
+      "id": "POST-CON-001",
+      "result": "PASS",
+      "evidence": "Post revalidates and preserves the canonical five-key envelope; an extra-key candidate fails before Post entry and before any progression command."
+    },
+    {
+      "id": "POST-CON-002",
+      "result": "PASS",
+      "evidence": "recordPassedLevel is the sole declared downstream command, receives exact runId/levelIndex facts and causes no Post getLevelState query or Gearbox-owned progression mutation."
+    },
+    {
+      "id": "POST-FIN-001",
+      "result": "PASS",
+      "evidence": "A canonical factual pass invokes recordPassedLevel exactly once; validated receipt and typed-error cases are each surfaced as the exact returned Result."
+    },
+    {
+      "id": "POST-FIN-002",
+      "result": "PASS",
+      "evidence": "A canonical temporary-tray-settled-full failure is preserved and invokes recordPassedLevel zero times."
+    },
+    {
+      "id": "POST-FIN-003",
+      "result": "PASS",
+      "evidence": "Cancellation, Base error, invalid successful output, incomplete envelope, extra-key forgery and invalid factual-output forgery all retain progression command count zero."
+    }
+  ],
+  "authority": {
+    "correctedGate0Baseline": "ccef8ae43a765806a73e9452bdc178aad60ad9df",
+    "acceptedRequestPath": ".agent-work/requests/stage1-selector-challenge-gearbox-contract-20260721.json",
+    "acceptedRequestSha256": "f901420f68fa6d06f6d07d0c6e1ceb229eada932fef000d8681167b96060c6f4",
+    "projectDecisionPath": "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+    "projectDecisionSha256": "91dec6e7e4c40993125c4d9036443526fcb02abcd96ae5cc2e29f8135d702704",
+    "neutralContractPath": "assets/app/contracts/level-progression.ts",
+    "neutralContractSha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+    "neutralReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+    "neutralReceiptSha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6",
+    "retentionReceiptPath": ".agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json",
+    "retentionReceiptSha256": "ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d",
+    "projectLearningReceiptPath": ".agent-work/layers/project/receipts/stage1-record-session-progression-learning-20260721.json",
+    "projectLearningReceiptSha256": "eab5bbd5af688ac62d8169ec1a74d33f5d1434808de5326eee7e51f77ead8bc1"
+  },
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project D:\\workspace\\cocos-games\\giai-do-vit --task stage1-correct-selector-progression-flow --json",
+    "contextPackCount": 10,
+    "readOrderEntries": 40,
+    "readEveryEntryCompletelyInOrderBeforeEditing": true,
+    "resumeHydrationValidatedBeforeEditing": true,
+    "activeTaskManifestReread": true,
+    "tokenEstimate": 76346,
+    "tokenBudget": 90000,
+    "skillsApplied": [
+      ".agents/skills/develop-game-in-stages/SKILL.md"
+    ]
+  },
+  "behaviorFreeze": {
+    "gearboxPhases": [
+      "Preparation",
+      "Post"
+    ],
+    "configuredBrowseDomain": "exact indices 0..9",
+    "selectorProjection": [
+      "selectedLevelIndex",
+      "selectedLevelLabel.displayNumber",
+      "boardPreview.levelId/sourceLayoutId",
+      "stateKind",
+      "challengeEnabled",
+      "previous/next arrow availability"
+    ],
+    "finalAuthorization": "getLevelState is called for the exact selected index immediately before run construction; only playable or completed authorizes Base",
+    "lockedBaseCalls": 0,
+    "baseInputKeys": [
+      "levelIndex",
+      "randomSeed"
+    ],
+    "postEnvelopeKeys": [
+      "runId",
+      "input",
+      "output",
+      "startedAtMs",
+      "endedAtMs"
+    ],
+    "postCommand": "recordPassedLevel(runId, levelIndex) exactly once for canonical factual pass only",
+    "zeroCommandPaths": [
+      "canonical factual failure",
+      "cancellation",
+      "Base error",
+      "invalid output",
+      "invalid envelope",
+      "forgery"
+    ]
+  },
+  "changedPaths": [
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/LAB.md",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage1/finite-contract-traces.test.ts",
+    ".agent-work/layers/gearbox/receipts/stage1-correct-selector-progression-flow-20260721.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/gearbox/FLOW.md",
+      "bytes": 3882,
+      "sha256": "d5b45c66639560fde57955c0a2356b905609c87d5732661c7f9af94cd03a6bfd"
+    },
+    {
+      "path": "docs/gearbox/PREPARATION.md",
+      "bytes": 3759,
+      "sha256": "b76dd4b82fad3c8ca9563f4913ca4caf837d7e1dbb172225ad4f461d3f0abb1b"
+    },
+    {
+      "path": "docs/gearbox/POST.md",
+      "bytes": 2500,
+      "sha256": "6c0b2c4923eab87170f8bd7dca7a4837f482ffab4aa0cfb502e025a15028843b"
+    },
+    {
+      "path": "docs/gearbox/DATA.md",
+      "bytes": 2775,
+      "sha256": "edb9e3d8fda9d2a84776521222bce28dee6c40ad1b7f41dde8ce331a6b3b3313"
+    },
+    {
+      "path": "docs/gearbox/LAB.md",
+      "bytes": 2643,
+      "sha256": "ffc3ef859a0d613f7378d816bd9cd8d2dc91694763c681cdb37241581be15383"
+    },
+    {
+      "path": "docs/gearbox/ACCEPTANCE.md",
+      "bytes": 5451,
+      "sha256": "8c54b2177f8bb4466b6f35fbf1ca8006f0d52ad28332019af469083ad8051dc9"
+    },
+    {
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "bytes": 39069,
+      "sha256": "664a4eea189b40e9cd7c6823ee41af762d45dcbf7b2101edfb61fc69020b9f13"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\gearbox\\stage1\\finite-contract-traces.test.ts",
+      "runtime": "native-transform-types",
+      "exitCode": 0,
+      "result": "PASS; tests=10; passed=10; failed=0; skipped=0."
+    },
+    {
+      "command": "$env:COCOS_TYPESCRIPT_RUNTIME='tsx'; node tools\\run-typescript.mjs --test test\\gearbox\\stage1\\finite-contract-traces.test.ts",
+      "runtime": "tsx",
+      "exitCode": 0,
+      "result": "PASS; tests=10; passed=10; failed=0; skipped=0."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "PASS; tests=18; passed=18; failed=0; skipped=0."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\retention\\level-progression\\stage1\\*.test.ts",
+      "exitCode": 0,
+      "result": "PASS; discoveredFiles=1; tests=8; passed=8; failed=0; skipped=0."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "PASS; tests=11; passed=11; failed=0; skipped=0."
+    },
+    {
+      "command": "npm.cmd run example",
+      "exitCode": 0,
+      "result": "PASS."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; one retention feature folder validated."
+    },
+    {
+      "command": "PowerShell seven-public-output deferred-surface scan",
+      "exitCode": 0,
+      "result": "PASS; files=7; forbiddenHits=0."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- docs/gearbox test/gearbox/stage1/finite-contract-traces.test.ts",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --json",
+      "exitCode": 0,
+      "result": "PASS; valid=true; errors=0; expected context-entry-active-output warnings remain until orchestrator lifecycle handling."
+    },
+    {
+      "command": "PowerShell receipt JSON and seven declared output hash audit",
+      "exitCode": 0,
+      "result": "PASS; receipt parsed; outputHashesChecked=7; mismatches=0."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- scoped Gearbox docs, test and corrective receipt",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors across the complete declared worker scope."
+    }
+  ],
+  "explicitLimits": [
+    "No production selector nodes, scene, presenter or player-visible acceptance is included.",
+    "No concrete Base implementation is included.",
+    "No private progression-state implementation or direct mutation is included.",
+    "No durable storage, economy, first-clear value transfer or compatibility behavior is selected.",
+    "No Gate 1 approval, Stage 2 opening or task completion is claimed."
+  ],
+  "reviewGuide": {
+    "path": "docs/gearbox/ACCEPTANCE.md",
+    "objective": "Review exact two-phase selector authorization and canonical pass-only progression handoff.",
+    "expectedEndState": "All ten Gearbox tests pass under native and tsx; Neutral 18/18, session discovery 8/8 and Base 11/11 remain green; locked and every invalid path fail closed.",
+    "stageCommit": "pending-orchestrator-review",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "wroteOnlyPlannedGearboxOutputsAndPrivateGearboxReceipt": true,
+    "frameworkWritePerformed": false,
+    "foreignLayerWritePerformed": false,
+    "gitLifecycleChanged": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "gate1ClaimedByWorker": false,
+    "stage2OpenedByWorker": false
+  },
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Independently audit the seven outputs and this receipt, rerun scoped checks, then handle task lifecycle and the Gate 1 candidate only if accepted.",
+    "doNotInfer": "No lifecycle completion, Git action, Gate 1 approval, Stage 2, production runtime, player-visible PASS, framework request or framework mutation is granted."
+  }
+}

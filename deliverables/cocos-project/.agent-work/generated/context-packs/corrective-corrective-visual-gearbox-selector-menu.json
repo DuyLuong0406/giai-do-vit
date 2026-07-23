@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-visual-gearbox-selector-menu",
+  "ownerLayerId": "gearbox",
+  "purpose": "Failure evidence for corrective task corrective-visual-gearbox-selector-menu.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 368,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.825Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260723.md",
+      "purpose": "Failure VISUAL-GBX-UI-20260723: Developer visual review found mojibake text, incorrect portrait scaling/letterboxing and selector composition drift across menu states.",
+      "required": true,
+      "sha256": "1098de9177ed4dc77a92aceacf3fab7a4b8e761ce173ae591fff2dfd88967d30",
+      "tokenEstimate": 368
+    }
+  ]
+}

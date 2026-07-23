@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-011",
+  "objective": "Observe exit confirmation, cancel/resume and confirm/return routing.",
+  "status": "closed-observed-with-limitations",
+  "actions": [
+    "Open the exit modal during an active run.",
+    "Choose 'Tiếp tục' and observe the board again.",
+    "Open the modal again, choose 'Từ bỏ' and observe the selector."
+  ],
+  "artifacts": [
+    "01-exit-confirmation-modal.jpg",
+    "02-cancel-resumes-board.jpg",
+    "03-confirm-returns-selector.jpg"
+  ],
+  "observations": [
+    { "claim": "The modal displayed 'Thật đáng tiếc', confirmation copy, green 'Từ bỏ' and yellow 'Tiếp tục'.", "status": "observed" },
+    { "claim": "Cancel restored the board and confirm returned to the selector.", "status": "observed-with-action-context" },
+    { "claim": "Underlying gameplay input was blocked and all timers/physics were paused while the modal was open.", "status": "not-tested" }
+  ],
+  "limitations": [
+    "No input-blocking or pause-state probe was performed.",
+    "The selector end-state image is byte-identical to other routes; route proof depends on action context."
+  ]
+}

@@ -1,0 +1,183 @@
+Quality check: qc-stage2-base-layer-ten-levels
+Scenario: S2-LOGIC-BASE-62
+Evidence mode: logic-only
+Project HEAD at execution: ceb054bffbe43686de68e5c54c5742fbc5ab151b
+Node: v24.17.0
+Result: PASS
+
+=== Native complete Base suite ===
+Command: $env:COCOS_TYPESCRIPT_RUNTIME='native'; node tools/run-typescript.mjs --test test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts
+Exit code: 0
+--- raw output ---
+[typescript-runtime] native transform-types on v24.17.0
+✔ Stage 1 separates corrected Gate 0 workflow approval from catalog facts (1.7693ms)
+✔ canonical catalog digest ignores formatting/key order but rejects semantic and array-order drift (20.565ms)
+✔ catalog contract freezes exact v2/revision-3 IDs, mappings, totals, provenance and duration (2.5908ms)
+✔ catalog contract detaches definitions and exact lookup has no fallback (3.2897ms)
+✔ RunInput accepts only immutable levelIndex/randomSeed and validates scalar domains (0.4843ms)
+✔ all ten levels reproduce whole-board inventory and target queues for three seeds (45.6672ms)
+✔ catalog media remains source evidence with null runtime paths and five Base cues (0.3578ms)
+✔ factual pass output is frozen, identity-bound and contains no downstream decisions (5.0146ms)
+✔ factual failure requires five settled tray commits, remaining screws and conservation (4.0916ms)
+✔ cancel/runtime failures are typed no-output alternatives to normal completion (2.0514ms)
+✔ Base contract is independent and contains no withdrawn Neutral authority (2.3909ms)
+✔ headless adapter core isolates Cocos and excludes non-Base feature imports (1.6255ms)
+✔ Cocos input wrapper uses explicit TOUCH_END nodes and its pure seam disposes once (9.3791ms)
+✔ source timing contract is immutable and schedules the one-second plate poll (139.2924ms)
+✔ Lab cancellation uses the same driver decision and stays idempotent (1.8948ms)
+✔ Cocos-facing ports drive a complete level through public Base callbacks (46.0825ms)
+✔ replacement drain runs lift then one fly cue then flight for each tray screw (4.2343ms)
+✔ coverage contacts reject without mutation, play ban, and cleanup on cancel (11.3875ms)
+✔ coverage contacts are reference-counted by stable identity and preserve layer semantics (4.207ms)
+✔ concurrent cleanup shares one teardown and makes delayed or retired callbacks inert (6.8898ms)
+✔ failed transfer animation rolls back its reservation and remains cancellable (5.8962ms)
+✔ failed box lifecycle is a typed adapter error and still cleans every port (31.8857ms)
+✔ Cocos Base component composes only the production config/run/driver APIs (12.643ms)
+✔ concrete Cocos ports project config nodes and never own puzzle rules (1.2467ms)
+✔ JsonAsset reserialization preserves every digest-bound layout and resource JSON byte (40.6775ms)
+✔ BaseLayerLab delegates to the production component and freezes ten-level controls (0.6352ms)
+✔ Editor-generated Base SpriteFrame metadata matches all 22 QC import contracts (9.9526ms)
+✔ all 29 QC-authorized Base resource bytes remain exact (16.3041ms)
+✔ checkpoint scripts and every current Base asset have Editor-generated metadata (14.1979ms)
+✔ polygon contact includes exact shared edges and corners (1.9756ms)
+✔ coverage contact applies plate translation, rotation and non-uniform scale (0.296ms)
+✔ plate bands are inclusive top..top-3 visible and top..top-1 tappable (58.2922ms)
+✔ covered rejection is immutable and only active strictly-higher plate blockers count (26.8056ms)
+✔ destination reservation precedes source removal and transfer failure rolls back once (1.6285ms)
+✔ headless tap settles explicit lifecycles once and emits a checksum-bound action row (2.1456ms)
+✔ full or reserved tray rejects even a matching target-box player tap (1.2282ms)
+✔ fifth settled tray screw fails only after outstanding work settles (2.9441ms)
+✔ replacement activation drains matching tray screws in box/slot order (1.9145ms)
+✔ final box, replacement and falling plate callbacks gate factual terminal output (249.4457ms)
+✔ released plate remains active/blocking until strict below-minus-900 maintenance removal (0.762ms)
+✔ live world-transform coverage enters on exact edge, exits on separation and ignores same/lower (0.6286ms)
+✔ authoritative x/rotation/scale transforms change checksum even when contact topology does not (0.7631ms)
+✔ typed cancellation rolls back pending reservations and is idempotent no-output (7.4874ms)
+✔ GameBaseLayer validates first, runs one driver session and returns factual output (294.7752ms)
+✔ verification-only candidate fails before driver/session in production Base (0.5562ms)
+✔ activated source still performs exact lookup before driver/session (0.1432ms)
+✔ driver cancellation returns typed no-output and cleanup still runs once (0.6694ms)
+✔ cleanup failure overrides cancellation and never claims settled cleanup (0.517ms)
+✔ one active run rejects overlap without disturbing the first run (5.2595ms)
+✔ driver exception is contained as typed runtime error and cleanup is attempted (0.6878ms)
+✔ portable SHA-256 matches UTF-8 standard vectors (2.1412ms)
+✔ portable SHA-256 hashes packaged binary bytes (0.2874ms)
+✔ portable SHA-256 fallback matches standard replacement semantics (0.5429ms)
+✔ unapproved authoring candidate cannot create a production repository (9.9301ms)
+✔ QC-bound activation verifies every copied resource byte before production use (46.2979ms)
+✔ activation artifact closure is exactly the QC-approved Base source inventory (22.6098ms)
+✔ production activation fails closed on absent, drifted, or undeclared resource bytes (31.2698ms)
+✔ runtime package validates exact catalog/layout bytes and prepares all 10x3 boards (123.0191ms)
+✔ runtime package fails closed before interaction on missing, duplicate or drifted layout data (10.8714ms)
+✔ legal solver and checksum replay pass the complete 10x3 configured matrix (1569.9784ms)
+ℹ {"solved":30,"maximumExpanded":93,"maximumBeam":1}
+✔ solver artifact is deterministic and timing is an injected non-checksum fact (279.9072ms)
+✔ replay rejects identity, action checksum and destination tampering (4.6069ms)
+ℹ tests 62
+ℹ suites 0
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2753.8308
+--- end raw output ---
+
+=== tsx complete Base suite ===
+Command: $env:COCOS_TYPESCRIPT_RUNTIME='tsx'; node tools/run-typescript.mjs --test test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts
+Exit code: 0
+--- raw output ---
+[typescript-runtime] tsx fallback on v24.17.0
+✔ Stage 1 separates corrected Gate 0 workflow approval from catalog facts (2.7214ms)
+✔ canonical catalog digest ignores formatting/key order but rejects semantic and array-order drift (16.5056ms)
+✔ catalog contract freezes exact v2/revision-3 IDs, mappings, totals, provenance and duration (2.0391ms)
+✔ catalog contract detaches definitions and exact lookup has no fallback (2.7267ms)
+✔ RunInput accepts only immutable levelIndex/randomSeed and validates scalar domains (0.4232ms)
+✔ all ten levels reproduce whole-board inventory and target queues for three seeds (34.1159ms)
+✔ catalog media remains source evidence with null runtime paths and five Base cues (0.2754ms)
+✔ factual pass output is frozen, identity-bound and contains no downstream decisions (2.6606ms)
+✔ factual failure requires five settled tray commits, remaining screws and conservation (5.7145ms)
+✔ cancel/runtime failures are typed no-output alternatives to normal completion (1.5344ms)
+✔ Base contract is independent and contains no withdrawn Neutral authority (1.1138ms)
+✔ headless adapter core isolates Cocos and excludes non-Base feature imports (1.6049ms)
+✔ Cocos input wrapper uses explicit TOUCH_END nodes and its pure seam disposes once (25.9205ms)
+✔ source timing contract is immutable and schedules the one-second plate poll (44.0164ms)
+✔ Lab cancellation uses the same driver decision and stays idempotent (3.9079ms)
+✔ Cocos-facing ports drive a complete level through public Base callbacks (17.2905ms)
+✔ replacement drain runs lift then one fly cue then flight for each tray screw (3.0123ms)
+✔ coverage contacts reject without mutation, play ban, and cleanup on cancel (5.9128ms)
+✔ coverage contacts are reference-counted by stable identity and preserve layer semantics (2.4997ms)
+✔ concurrent cleanup shares one teardown and makes delayed or retired callbacks inert (7.651ms)
+✔ failed transfer animation rolls back its reservation and remains cancellable (5.3423ms)
+✔ failed box lifecycle is a typed adapter error and still cleans every port (6.5159ms)
+✔ Cocos Base component composes only the production config/run/driver APIs (15.8669ms)
+✔ concrete Cocos ports project config nodes and never own puzzle rules (1.201ms)
+✔ JsonAsset reserialization preserves every digest-bound layout and resource JSON byte (27.3377ms)
+✔ BaseLayerLab delegates to the production component and freezes ten-level controls (0.7199ms)
+✔ Editor-generated Base SpriteFrame metadata matches all 22 QC import contracts (13.5429ms)
+✔ all 29 QC-authorized Base resource bytes remain exact (7.5391ms)
+✔ checkpoint scripts and every current Base asset have Editor-generated metadata (15.7972ms)
+✔ polygon contact includes exact shared edges and corners (1.3459ms)
+✔ coverage contact applies plate translation, rotation and non-uniform scale (0.3648ms)
+✔ plate bands are inclusive top..top-3 visible and top..top-1 tappable (33.2119ms)
+✔ covered rejection is immutable and only active strictly-higher plate blockers count (32.7047ms)
+✔ destination reservation precedes source removal and transfer failure rolls back once (1.9481ms)
+✔ headless tap settles explicit lifecycles once and emits a checksum-bound action row (1.2216ms)
+✔ full or reserved tray rejects even a matching target-box player tap (1.4073ms)
+✔ fifth settled tray screw fails only after outstanding work settles (3.1757ms)
+✔ replacement activation drains matching tray screws in box/slot order (2.6635ms)
+✔ final box, replacement and falling plate callbacks gate factual terminal output (218.6996ms)
+✔ released plate remains active/blocking until strict below-minus-900 maintenance removal (0.5886ms)
+✔ live world-transform coverage enters on exact edge, exits on separation and ignores same/lower (0.5547ms)
+✔ authoritative x/rotation/scale transforms change checksum even when contact topology does not (0.8152ms)
+✔ typed cancellation rolls back pending reservations and is idempotent no-output (6.6625ms)
+✔ GameBaseLayer validates first, runs one driver session and returns factual output (257.9051ms)
+✔ verification-only candidate fails before driver/session in production Base (0.1823ms)
+✔ activated source still performs exact lookup before driver/session (0.1187ms)
+✔ driver cancellation returns typed no-output and cleanup still runs once (0.5763ms)
+✔ cleanup failure overrides cancellation and never claims settled cleanup (0.5268ms)
+✔ one active run rejects overlap without disturbing the first run (5.2759ms)
+✔ driver exception is contained as typed runtime error and cleanup is attempted (0.7134ms)
+✔ portable SHA-256 matches UTF-8 standard vectors (1.9372ms)
+✔ portable SHA-256 hashes packaged binary bytes (0.3071ms)
+✔ portable SHA-256 fallback matches standard replacement semantics (0.5949ms)
+✔ unapproved authoring candidate cannot create a production repository (8.656ms)
+✔ QC-bound activation verifies every copied resource byte before production use (37.0714ms)
+✔ activation artifact closure is exactly the QC-approved Base source inventory (19.8261ms)
+✔ production activation fails closed on absent, drifted, or undeclared resource bytes (42.0284ms)
+✔ runtime package validates exact catalog/layout bytes and prepares all 10x3 boards (95.1282ms)
+✔ runtime package fails closed before interaction on missing, duplicate or drifted layout data (12.2626ms)
+✔ legal solver and checksum replay pass the complete 10x3 configured matrix (2606.7839ms)
+ℹ {"solved":30,"maximumExpanded":93,"maximumBeam":1}
+✔ solver artifact is deterministic and timing is an injected non-checksum fact (526.8099ms)
+✔ replay rejects identity, action checksum and destination tampering (4.747ms)
+ℹ tests 62
+ℹ suites 0
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3503.4145
+--- end raw output ---
+
+=== Independent solver/replay rerun ===
+Command: $env:COCOS_TYPESCRIPT_RUNTIME='native'; node tools/run-typescript.mjs --test test/base-layer/stage2/solver-replay.test.ts
+Exit code: 0
+--- raw output ---
+[typescript-runtime] native transform-types on v24.17.0
+✔ legal solver and checksum replay pass the complete 10x3 configured matrix (1924.4868ms)
+ℹ {"solved":30,"maximumExpanded":93,"maximumBeam":1}
+✔ solver artifact is deterministic and timing is an injected non-checksum fact (277.2405ms)
+✔ replay rejects identity, action checksum and destination tampering (3.4652ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2701.4093
+--- end raw output ---
+
+Machine summary: native 62/62; tsx 62/62; solver/replay 3/3; solved 30/30; maximumExpanded=93; maximumBeam=1; failed=0; skipped=0.

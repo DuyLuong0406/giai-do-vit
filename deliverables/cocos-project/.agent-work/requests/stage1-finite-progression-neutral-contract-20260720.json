@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-finite-progression-neutral-contract-20260720",
+  "sourceLayerId": "retention-level-progression",
+  "targetLayerId": "neutral-contracts",
+  "originatingTaskId": "stage1-replace-finite-level-progression-contract",
+  "title": "Freeze finite ten-level public progression capability",
+  "requestedBehavior": "Replace the stale unbounded public frontier with an exact frozen view containing only highestPlayableUnlockedLevelIndex guaranteed configured 0..9 and campaignStatus in-progress or catalog-completed. Provide typed configured-level states locked, current-first-clear and cleared-replayable with typed not-configured query error. Define exact receipts: advanced only for first clears 0..8 with newlyUnlockedLevelIndex 1..9, catalog-completed only for first clear 9 with no new index, and replay only for configured 0..9. Expose no raw cursor fields. Support primitive validation and idempotency-conflict including scalar-valid attempted 10 or 51. Require the exact version-1 progression save slot for every committed and duplicate success and keep save verification fail-closed. Expose no handoff, reward, map, result UI or runtime behavior.",
+  "requestedPaths": [
+    "assets/app/contracts/level-progression.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "acceptanceCriteria": [
+    "NC-PROG-FIN-001 freezes the exact finite view with no raw cursor",
+    "NC-PROG-FIN-002 exposes typed configured states and rejects unconfigured 10 or 51",
+    "NC-PROG-FIN-003 freezes exact advanced catalog-completed and replay receipts without level 10",
+    "NC-PROG-FIN-004 freezes primitive validation and conflict-capable typed command errors",
+    "NC-PROG-FIN-005 requires exact slot version 1 save for every committed or duplicate success and fails closed on contradictory SaveReport",
+    "NC-PROG-FIN-006 rejects extras and all legacy handoff reward map result or runtime leaks while preserving catalog and run regressions"
+  ],
+  "evidencePaths": [
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    ".agent-work/layers/retention-level-progression/tasks/stage1-replace-finite-level-progression-contract.json",
+    ".agent-work/requests/stage1-finite-level-progression-contract-20260720.json",
+    "docs/gearbox/ACCEPTANCE.md",
+    ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md"
+  ],
+  "status": "rejected",
+  "targetTaskId": "stage1-freeze-finite-progression-neutral-contract",
+  "rejectionReason": "Superseded as current authority by stage1-finite-progression-neutral-refreeze-20260721 after the independently audited Project meta correction rejected its concrete cursor, unlock, save-slot/version and migration policy. The historical request is retained only as drift evidence."
+}

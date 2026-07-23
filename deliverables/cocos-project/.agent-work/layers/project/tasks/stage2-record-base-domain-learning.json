@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-record-base-domain-learning",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record Stage 2 Base domain checkpoint framework learning",
+  "acceptanceIds": [
+    "PRJ-FL-S2-DOMAIN-001",
+    "PRJ-FL-S2-CORRECTIVE-001",
+    "PRJ-FL-S2-PREVIEW-GAP-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "framework-learning",
+    "stage2-base-domain-output",
+    "stage2-cocos-project-setup"
+  ],
+  "tokenBudget": 150000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-gate1-approval-and-open-stage2"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage2-record-base-domain-learning-20260721.json"
+  ]
+}

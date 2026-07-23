@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-inventory-selector-ui-20260723-receipt",
+  "targetTaskId": "stage3-inventory-selector-ui",
+  "producedAt": "2026-07-23T02:10:26.390Z",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "READY",
+  "workerDisposition": "PASS",
+  "qualityMode": "enabling-only",
+  "acceptanceIds": [
+    "GBX-S3-ART-INV-001",
+    "GBX-S3-ART-TRACE-001",
+    "GBX-S3-ART-STATE-001",
+    "GBX-S3-ART-APPROVAL-001",
+    "GBX-S3-ART-MISSING-001",
+    "GBX-S3-ART-REPORT-001"
+  ],
+  "acceptanceResult": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "result": "PASS"
+  },
+  "acceptanceOutcomes": [
+    {
+      "id": "GBX-S3-ART-INV-001",
+      "result": "PASS",
+      "evidence": "Three schema-valid inventories contain 16 completed, 16 playable and 17 locked elements with 100% reference coverage."
+    },
+    {
+      "id": "GBX-S3-ART-TRACE-001",
+      "result": "PASS",
+      "evidence": "Every reused bitmap is bound to an exact project-relative source path, byte length and SHA-256 in source-asset-manifest.json."
+    },
+    {
+      "id": "GBX-S3-ART-STATE-001",
+      "result": "PASS",
+      "evidence": "Completed, playable and locked state deltas are independently inventoried; navigation, callout and disabled-Challenge roles match recovered source behavior."
+    },
+    {
+      "id": "GBX-S3-ART-APPROVAL-001",
+      "result": "PASS",
+      "evidence": "All three inventories were draft-built, then stamped by developer-decision:stage3-selector-art-delegated-auto-approval-20260722 and rerun with --require-approved using exact semantic hashes."
+    },
+    {
+      "id": "GBX-S3-ART-MISSING-001",
+      "result": "PASS",
+      "evidence": "Important missing assets NONE; ten supplied PNGs are reused, zero replacement bitmaps generated, and all remaining roles are runtime text/primitives."
+    },
+    {
+      "id": "GBX-S3-ART-REPORT-001",
+      "result": "PASS",
+      "evidence": "Required builder output exists for all three states; 55 PNG crops/reference/contact-sheet files plus three UI-ELEMENT-REPORT.md files were generated without runtime screenshot QC."
+    }
+  ],
+  "approval": {
+    "decisionId": "stage3-selector-art-delegated-auto-approval-20260722",
+    "approvedAt": "2026-07-23T02:05:09.385Z",
+    "semanticSetHash": "sha256:4b670513fb8d80f783e0ba21d79655766e951fd1806220b574ec385cd66f1dae",
+    "conditions": {
+      "coverageRatio": 1,
+      "unresolvedElementCount": 0,
+      "minimumConfidence": 0.98,
+      "importantMissingAssets": "NONE"
+    }
+  },
+  "changedPaths": [
+    ".game-art/ui/gearbox-selector",
+    "docs/gearbox/ART-RESOURCE-REVIEW.md",
+    ".agent-work/layers/gearbox/receipts/stage3-inventory-selector-ui-20260723.json"
+  ],
+  "outputHashes": [
+    { "path": ".game-art/ui/gearbox-selector/source-asset-manifest.json", "bytes": 7847, "sha256": "7d8d6a8a207f48b89bc5f76ab76a8980473233798f257d1a0942dea6ac65a030" },
+    { "path": ".game-art/ui/gearbox-selector/source-prefab-evidence.json", "bytes": 4267, "sha256": "fb37daa8a060316284cfec8e84da5e71a10ab756bb9794ba332d7fd54e121112" },
+    { "path": ".game-art/ui/gearbox-selector/inventory-set.json", "bytes": 3586, "sha256": "57feafb6259113590ce844790a002fcc7339e99d952aed77504b1b16ee5c306e" },
+    { "path": ".game-art/ui/gearbox-selector/completed/ui-element-inventory.json", "bytes": 19205, "sha256": "d8e82bd36ba16bcb0362ccec3bdaa66af7e00cac539ce9c59c7a3cb022a6e306" },
+    { "path": ".game-art/ui/gearbox-selector/playable/ui-element-inventory.json", "bytes": 19242, "sha256": "7978b229ca1e5975affb408f43ae511f7f8d8227e7043682baaf7e9f71d0abd7" },
+    { "path": ".game-art/ui/gearbox-selector/locked/ui-element-inventory.json", "bytes": 20395, "sha256": "ede9c5abd609099b081ba721271fe91b0353f5bc80411786824f2270d0289dd6" },
+    { "path": ".game-art/ui/gearbox-selector/completed/review/UI-ELEMENT-REPORT.md", "bytes": 16991, "sha256": "80467a688e72f3a6ff8bb6789353fbf734ee3ba8f8101f1a14054b1c521cf0ec" },
+    { "path": ".game-art/ui/gearbox-selector/playable/review/UI-ELEMENT-REPORT.md", "bytes": 16942, "sha256": "c2026048eedcc39a81032167305c79cdc8c8cfecd2cb41604ee28a33fc83dce9" },
+    { "path": ".game-art/ui/gearbox-selector/locked/review/UI-ELEMENT-REPORT.md", "bytes": 18003, "sha256": "447f590501a1e550637a720887183a1ac8133d5a2be72025c40105a3a4ed772e" },
+    { "path": "docs/gearbox/ART-RESOURCE-REVIEW.md", "bytes": 1728, "sha256": "3ca3efe867793398df21f5f4dd2504742d100fef8faa1cf3aa2181fbcdf41a90" }
+  ],
+  "verification": [
+    {
+      "command": "uv run --with pillow python .agents/skills/generate-game-ui-art/scripts/build-element-report.py --self-test",
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "build-element-report.py --require-approved for completed, playable and locked inventories",
+      "exitCode": 0,
+      "result": "PASS; coverage=1.0; unresolved=0; semantic hashes match approval stamps."
+    },
+    {
+      "command": "Ajv 2020 validation against schemas/game-art/ui-element-inventory.schema.json",
+      "exitCode": 0,
+      "result": "PASS; 3/3 inventories valid."
+    },
+    {
+      "command": "PowerShell exact supplied source/reference byte and SHA-256 audit",
+      "exitCode": 0,
+      "result": "PASS; checked=17; failed=0."
+    },
+    {
+      "command": "PowerShell inventory-set semantic hash and bound file audit",
+      "exitCode": 0,
+      "result": "PASS; set hash, two source bindings, three inventory files and three reports match."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --json",
+      "exitCode": 0,
+      "result": "PASS; valid=true; errors=0; warnings=0."
+    }
+  ],
+  "hydration": {
+    "taskId": "stage3-inventory-selector-ui",
+    "readOrderEntries": 42,
+    "readEveryEntryCompletelyInOrderBeforeEditing": true,
+    "skillApplied": ".agents/skills/generate-game-ui-art/SKILL.md"
+  },
+  "explicitLimits": [
+    "No layout-spec.json was created.",
+    "No source art was imported or generated.",
+    "No Cocos scene, node, component or asset mutation was performed.",
+    "No runtime screenshot or visual QC evidence was captured.",
+    "No Stage 3 or Gate 3 completion is claimed."
+  ],
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "frameworkWritePerformed": false,
+    "foreignLayerWritePerformed": false,
+    "gitLifecycleChanged": false
+  },
+  "handoff": {
+    "nextOwner": "orchestrator",
+    "nextAction": "Open the config-driven Gearbox selector Cocos UI implementation task using the approved inventory set.",
+    "doNotInfer": "Inventory approval is not player-visible QC, Cocos implementation, Gate approval, asset import or permission to change another layer."
+  }
+}

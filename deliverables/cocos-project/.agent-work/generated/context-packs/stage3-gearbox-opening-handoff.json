@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-gearbox-opening-handoff",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Narrow Stage 3 opening authority, exact production Base port, game-kit two-phase orchestration primitives and reusable Stage 1 Gearbox traces required by the stable Gearbox writer.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 30000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": "docs/project/STAGE-3-OPENING-20260722.md",
+      "purpose": "Exact developer authority opening Stage 3 while keeping Gate 3 and Stage 4 closed.",
+      "required": true,
+      "sha256": "aed151e5adc648b4cd31c459b1746bc65af86fc44267fca5628758ba666ee0e1",
+      "tokenEstimate": 1073
+    },
+    {
+      "path": "docs/project/STAGE-3-PLAN.md",
+      "purpose": "Project-owned two-phase Gearbox objective, failure matrix, Lab boundary and UI approval prerequisite.",
+      "required": true,
+      "sha256": "97b194d2af8ea289ffc1000c03d924ad02934b8184828db4e796c68192e74c78",
+      "tokenEstimate": 2226
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage3-record-opening-and-plan-gearbox-20260722.json",
+      "purpose": "Completed Project handoff receipt with hydration and logic-only evidence boundaries.",
+      "required": true,
+      "sha256": "0aa1a75af80cedcda0e014aed0959f1ca5d6049b5706613d9654e36dd054da77",
+      "tokenEstimate": 1387
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosBaseLayerComponent.ts",
+      "purpose": "Approved Stage 2 production Base component and public runLevel port consumed structurally by the Gearbox adapter.",
+      "required": true,
+      "sha256": "bd84446a587a8a1303e00bd4ff6254e9e0054d5f61808b5d3e34d1b261c2d2e9",
+      "tokenEstimate": 6912
+    },
+    {
+      "path": "assets/game-kit/src/core/Gearbox.ts",
+      "purpose": "Pinned generic two-phase Gearbox, busy guard and completion event behavior.",
+      "required": true,
+      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
+      "tokenEstimate": 775
+    },
+    {
+      "path": "assets/game-kit/src/core/EventHub.ts",
+      "purpose": "Pinned noncritical post-commit event behavior and handler isolation.",
+      "required": true,
+      "sha256": "5845b05ae1a0e12a1b8be78833c429bff37dff0cc33be4266c6eba03d7875d24",
+      "tokenEstimate": 425
+    },
+    {
+      "path": "assets/game-kit/src/core/result.ts",
+      "purpose": "Pinned typed Result factories used by both Gearbox phases.",
+      "required": true,
+      "sha256": "e7f343ee27a6afc5947fb375a90bb1d714e6ef71397b1106f5e1d340fcf48b46",
+      "tokenEstimate": 119
+    },
+    {
+      "path": "assets/game-kit/src/core/SaveCoordinator.ts",
+      "purpose": "Pinned save report semantics adapted behind the injected Gearbox save port.",
+      "required": true,
+      "sha256": "657589de8406b579e41409f009ec89161e2b20042e8b988220f2bdac8c17d889",
+      "tokenEstimate": 1156
+    },
+    {
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "purpose": "Accepted pure selector, Preparation and Post trace semantics to lift into production without changing rules.",
+      "required": true,
+      "sha256": "664a4eea189b40e9cd7c6823ee41af762d45dcbf7b2101edfb61fc69020b9f13",
+      "tokenEstimate": 9768
+    },
+    {
+      "path": "docs/project/STAGE-3-ART-DECISION-20260722.md",
+      "purpose": "Completed Project authority for conditional reuse-only selector inventory approval and exact no-missing boundary.",
+      "required": true,
+      "sha256": "8e9194a581102750c0306cefc3663d0660f3a6ab792c6b334b21be3f924d6702",
+      "tokenEstimate": 1241
+    },
+    {
+      "path": ".agent-work/layers/project/receipts/stage3-record-selector-art-delegation-20260722.json",
+      "purpose": "Completed Project receipt proving delegated decision, validations and intentionally pending future inventory hash.",
+      "required": true,
+      "sha256": "a62e3943dc34b415b4176e11de164e2c5948a9f3d19c4bcd2cd2215fdf157c96",
+      "tokenEstimate": 1722
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.960Z"
+}

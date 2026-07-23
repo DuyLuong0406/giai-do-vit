@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-gearbox-contract",
+  "layerId": "gearbox",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Freeze Preparation and Post contracts for Gate 1",
+  "acceptanceIds": [
+    "PRE-CON-001",
+    "PRE-CON-002",
+    "POST-CON-001",
+    "POST-CON-002",
+    "POST-CON-003",
+    "POST-CON-004"
+  ],
+  "plannedWritePaths": [
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/ACCEPTANCE.md"
+  ],
+  "contextPackIds": [
+    "gearbox",
+    "neutral-contracts",
+    "base-contract",
+    "level-progression-contract",
+    "stage1-gearbox-contract-request",
+    "stage1-upstream-revalidation-evidence"
+  ],
+  "tokenBudget": 52000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-freeze-neutral-contracts",
+      "stage1-correct-neutral-output-accounting",
+      "stage1-freeze-base-run-contract",
+      "stage1-revalidate-base-after-neutral-accounting",
+      "stage1-revalidate-progression-after-neutral-accounting"
+    ],
+    "requestIds": [
+      "stage1-freeze-gearbox-contract-20260717"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/ACCEPTANCE.md",
+    ".agent-work/layers/gearbox/receipts/stage1-freeze-gearbox-contract-20260717.json"
+  ],
+  "invalidation": {
+    "failureId": "S1-GB-FINITE-CATALOG-DRIFT",
+    "summary": "Historical Gearbox exposes levels 0..50 and 51 plus source-layout output and an unapproved handoff instead of the approved exact 0..9 catalog boundary.",
+    "evidencePath": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
+    "invalidatedAt": "2026-07-20T08:15:40.720Z"
+  }
+}

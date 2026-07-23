@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-visual-base-layer-portrait",
+  "producerTaskId": "corrective-visual-base-layer-portrait",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-visual-base-layer-portrait/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "70928e532f95285195db4033879fda0f0d21cb77151b37c12de75a615be4461a",
+  "executionPreflightPath": "docs/quality/corrective-visual-base-layer-portrait/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "227c3e116045cb69a2d5cb0c8a0ea10d7be04916b89f24735ccdee67af73ce66",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-visual-base-layer-portrait/LOGIC-REPORT.md",
+      "verificationReportSha256": "8e831035a10e91a8da1bfb127f2c0aaf44b800032094235aadc817207e5f96df",
+      "scenarioIds": [
+        "base-gearbox-to-base",
+        "base-screw-interaction",
+        "base-close-return"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-visual-base-layer-portrait/LOGIC-REPORT.md",
+            "sha256": "8e831035a10e91a8da1bfb127f2c0aaf44b800032094235aadc817207e5f96df"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-visual-base-layer-portrait/REGRESSION-TESTS.txt",
+            "sha256": "dd4a715cfb0c95dde351e2c793fe7b1876d6161e9e1a03a3d453fe1bc0443276"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-visual-base-layer-portrait/BUILD-MANIFEST.txt",
+            "sha256": "6282b42e31034a11c4a3bda0521db094f0fe951ee4dcc814bd9d6b9bfb5b0890"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-23T09:16:07.928Z"
+    }
+  ],
+  "findings": []
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-replace-config-driven-neutral-run-contract",
+  "ownerLayerId": "neutral-contracts",
+  "purpose": "Failure evidence for corrective task stage1-replace-config-driven-neutral-run-contract.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 597,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.831Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage1-config-driven-neutral-contract-drift-20260720.md",
+      "purpose": "Failure S1-NC-CONFIG-DRIVEN-DRIFT: Approved ten-level config-driven Base contract invalidates the historical Customs1..8 target-box temporary-tray neutral boundary.",
+      "required": true,
+      "sha256": "b9cda5ae20442197c140ce5b56ad0a64a07939d321124a4e80608a966ebcf12a",
+      "tokenEstimate": 597
+    }
+  ]
+}

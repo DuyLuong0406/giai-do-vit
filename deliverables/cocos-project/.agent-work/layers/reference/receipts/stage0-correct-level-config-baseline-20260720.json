@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-correct-level-config-baseline-20260720-receipt",
+  "targetTaskId": "stage0-correct-level-config-baseline",
+  "failureId": "REF-LEVEL-CONFIG-001",
+  "failureEvidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+  "producedAt": "2026-07-20T03:08:57.9302447Z",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "REF-CONFIG-001",
+    "REF-ELEMENT-001",
+    "REF-LEVEL-001",
+    "REF-TARGET-001",
+    "REF-CONFLICT-001",
+    "REF-INTAKE-001",
+    "REF-ANALYSIS-001",
+    "REF-COVERAGE-001",
+    "REF-FLOW-001",
+    "REF-ASSET-001"
+  ],
+  "changedPaths": [
+    "docs/reference/SOURCES.md",
+    "docs/reference/GAMEPLAY.md",
+    "docs/reference/INTAKE.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/CONFLICTS.md",
+    "docs/reference/PORTING.md",
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/reference/base-layer/MECHANICS.md",
+    "docs/reference/base-layer/BALANCING.md",
+    "docs/reference/base-layer/CONFIG-CENSUS.md",
+    "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+    "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+    "docs/reference/base-layer/source-config-census.json",
+    "docs/reference/base-layer/source-layout-census.json",
+    "docs/reference/base-layer/source-layouts/level-01.json",
+    "docs/reference/base-layer/source-layouts/level-02.json",
+    "docs/reference/base-layer/source-layouts/level-03.json",
+    "docs/reference/base-layer/source-layouts/level-04.json",
+    "docs/reference/base-layer/source-layouts/level-05.json",
+    "docs/reference/base-layer/source-layouts/level-06.json",
+    "docs/reference/base-layer/source-layouts/level-07.json",
+    "docs/reference/base-layer/source-layouts/level-08.json",
+    "docs/reference/evidence/targets-20260720/manifest.json",
+    "docs/reference/evidence/targets-20260720/README.md",
+    ".agent-work/layers/reference/scratch/decode-cocos2-compiled.mjs"
+  ],
+  "outputHashes": [
+    { "path": "docs/reference/INTAKE.md", "sha256": "11e8334629157c93265d8b5125f136322d5e85aeb9eadebce68564fc198ed101" },
+    { "path": "docs/reference/REFERENCE-ANALYSIS.md", "sha256": "fb37a55b10971e6f50a53f1b8b1cfee0fb7fe75fa502c833f516ad5729f9d907" },
+    { "path": "docs/reference/CONFLICTS.md", "sha256": "0a9ef8ecfc3f9608698dbf50c3906f523b1476d2352398a811ce6dbfa2454b06" },
+    { "path": "docs/reference/REVIEW-GUIDE.md", "sha256": "877a6a1ad3c6c11b87a210f0c2ab05ed69bfde324b3e37356b2cbeec72882d82" },
+    { "path": "docs/reference/base-layer/CONFIG-CENSUS.md", "sha256": "399787f29bae8061fe34b38ad2db533857a41ef98107f9b5edacf659e14d279b" },
+    { "path": "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md", "sha256": "39aa6c8445f6bde6c30f15618c73deafaf5f80ce4a84d8ce39cd5cf5a517f301" },
+    { "path": "docs/reference/base-layer/LEVEL-EVIDENCE.md", "sha256": "73961c94442e6672542533518b44c2c28a53c836ec2dc0c9ea57dc0c60571a96" },
+    { "path": "docs/reference/base-layer/source-config-census.json", "sha256": "33c3c790af765ebe6fa822db58787b6461b0399ffaa123006dcf06e25e9e532d" },
+    { "path": "docs/reference/base-layer/source-layout-census.json", "sha256": "abf24c486ee0668a992b3f7b928a6826b83c8d8615affac0cab15cffd2b5d27f" },
+    { "path": "docs/reference/evidence/targets-20260720/manifest.json", "sha256": "ef81b57f5b00bdcffe04d36f0da3ac6b89c7ccb3ecf70a6e720675dd53e8f008" }
+  ],
+  "normalizedFindings": {
+    "sourceAuthoredLayoutCount": 8,
+    "sourcePlateInstanceCount": 104,
+    "sourceHoleCount": 393,
+    "sourceLayoutRepeatRule": "For levelIndex > 7, cycle Customs2..Customs8; Customs1 never repeats.",
+    "requestedProjectLevelCount": 10,
+    "requestedFirstClearPlayMinutesApproximate": 30,
+    "targetArtifactCount": 15,
+    "targetUniqueHashCount": 13,
+    "sourceFrameRate": 60,
+    "authoredFrameRate30Found": false,
+    "levelAuthority": "Validated immutable project-owned LevelDefinition only; screenshots and RunOutput are never level data."
+  },
+  "targetOnlyConflictTopics": [
+    "countdown-timer",
+    "coin-wallet-and-plus-50",
+    "drag-to-rotate",
+    "numeric-lock-key-obstacle",
+    "ordered-multi-step-levels",
+    "seven-visible-tray-sockets-and-two-locks",
+    "progression-map-energy-shop-hard-tag",
+    "epic-emoji-result-presentation"
+  ],
+  "verification": [
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference --json",
+      "exitCode": 0,
+      "result": "status=valid-with-gaps; errors=0; warnings=0; declared completeness gaps only."
+    },
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference-supplement-20260720 --json",
+      "exitCode": 0,
+      "result": "status=valid-with-gaps; errors=0; warnings=0; declared supplemental gaps only."
+    },
+    {
+      "command": "PowerShell JSON/layout/target/source-hash audit",
+      "exitCode": 0,
+      "result": "11 JSON files parsed; layouts=8; plates=104; holes=393; rotated plates=0; targets=15; unique target hashes=13; target hash failures=0; all five source artifact hashes/byte counts matched; frameRate=60 and authoredFrameRate30=false."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered documentation validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs refresh --project D:\\workspace\\cocos-games\\giai-do-vit --pack reference",
+      "exitCode": 0,
+      "result": "reference pack refreshed; token estimate 8155."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs refresh --project D:\\workspace\\cocos-games\\giai-do-vit --pack stage1-base-contract-request",
+      "exitCode": 0,
+      "result": "dependent pack repinned; token estimate 9274."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project D:\\workspace\\cocos-games\\giai-do-vit --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=0; layers=8; agents=8; tasks=16; activeTasks=1; contextPacks=24 before completion."
+    }
+  ],
+  "reviewGuide": {
+    "objective": "Approve a corrected evidence baseline that separates the eight-layout source from the ten-level intended product and enforces config-only level loading.",
+    "expectedEndState": "All source config/elements/layouts and target conflicts are traceable; the developer can decide the replacement Gate 0 without pixels or runtime output becoming data.",
+    "reviewOrder": [
+      "docs/reference/INTAKE.md",
+      "docs/reference/base-layer/CONFIG-CENSUS.md",
+      "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+      "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+      "docs/reference/evidence/targets-20260720/manifest.json",
+      "docs/reference/CONFLICTS.md",
+      "docs/reference/REFERENCE-ANALYSIS.md",
+      "docs/reference/REVIEW-GUIDE.md"
+    ],
+    "knownLimitations": [
+      "No original authoring source/GD/user flow exists; compiled static evidence is never exact-source.",
+      "No complete board visual target exists for levels 6-10 and no visual target exists at all for level 10.",
+      "Target-only mechanics require project-owned typed rules and replacement Gate 0 approval.",
+      "Reference completion does not authorize Stage 1 or implement Cocos runtime code."
+    ],
+    "stageCommit": "none; orchestrator-owned after replacement Gate 0 review",
+    "nextUnopenedGate": "Stage 1 remains unopened until explicit replacement Gate 0 approval."
+  },
+  "taskLifecycle": {
+    "taskCompletedByWorker": true,
+    "commitCreatedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stage1OpenedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalToolsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-audit-headless-gate1-coherence-cycle2-20260721-receipt",
+  "targetTaskId": "stage1-audit-headless-gate1-coherence-cycle2",
+  "producedAt": "2026-07-21T20:29:52.7577636+07:00",
+  "status": "PASS",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "workerDisposition": "PASS",
+  "qualityMode": "headless",
+  "auditCycle": "final-candidate-cycle-2",
+  "acceptanceIds": [
+    "QC-S1-C2-AUTHORITY-001",
+    "QC-S1-C2-HASH-001",
+    "QC-S1-C2-SEMANTICS-001",
+    "QC-S1-C2-TESTS-001",
+    "QC-S1-C2-INTEGRITY-001",
+    "QC-S1-C2-BOUNDARY-001"
+  ],
+  "acceptanceResult": {
+    "total": 6,
+    "passed": 6,
+    "fixRequired": 0,
+    "result": "PASS"
+  },
+  "acceptanceOutcomes": [
+    {
+      "id": "QC-S1-C2-AUTHORITY-001",
+      "result": "PASS",
+      "evidence": "Base corrective, Neutral run revalidation, Neutral player access, Project preparation, session progression and Gearbox revalidation are completed and current-ready. The Project public-freeze task is intentionally active and unreceipted until QC handoff."
+    },
+    {
+      "id": "QC-S1-C2-HASH-001",
+      "result": "PASS",
+      "evidence": "All eight supplied public freeze hashes match exactly; current chain task/receipt hashes and historical cycle-1 task/report/receipt hashes were independently recomputed."
+    },
+    {
+      "id": "QC-S1-C2-SEMANTICS-001",
+      "result": "PASS",
+      "evidence": "Exact ten-level catalog, N-draw source-parity shuffle, exact-index selector authorization, finite session progression, Preparation/Post effects and every zero-effect rejection path are coherent."
+    },
+    {
+      "id": "QC-S1-C2-TESTS-001",
+      "result": "PASS",
+      "evidence": "Base 11/11, Neutral 18/18, progression 8/8 and Gearbox 10/10 passed under both native transform-types and tsx: 47/47 per runtime with zero failures and zero skips."
+    },
+    {
+      "id": "QC-S1-C2-INTEGRITY-001",
+      "result": "PASS",
+      "evidence": "Layered docs, final learning checkpoint, full workspace, UTF-8, local links, diff hygiene, import boundaries, reparse points, forbidden dependencies and focused-test suppression checks passed."
+    },
+    {
+      "id": "QC-S1-C2-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "Headless evidence only; QC changed only its report and private receipt and did not change producer output or lifecycle, framework files, player-visible artifacts, Git lifecycle, Gate 1 or Stage 2."
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage1-audit-headless-gate1-coherence-cycle2 --json",
+    "contextPackCount": 17,
+    "readOrderEntryCount": 78,
+    "readOrderEntriesCompleted": 78,
+    "readOrderCompletion": "78/78",
+    "readEveryEntryCompletelyInGeneratedOrder": true,
+    "completedBeforeFirstReportOrReceiptEdit": true,
+    "tokenEstimate": 160490,
+    "tokenBudget": 200000,
+    "skillsApplied": [
+      ".agents/skills/develop-game-in-stages/SKILL.md",
+      ".agents/skills/verify-game-output-quality/SKILL.md"
+    ]
+  },
+  "scope": {
+    "repositoryHeadInspected": "603b97bc81d5b5470a88d20309aacc028d42063a",
+    "branch": "codex/giai-do-vit-staged-port",
+    "playerVisibleOutput": false,
+    "publicFreezeTaskId": "stage1-freeze-final-gate1-candidate",
+    "publicFreezeTaskState": "active",
+    "publicFreezeReceiptExpectedBeforeQcHandoff": false,
+    "publicFreezeBytesChangedDuringAudit": false,
+    "gate1Approved": false,
+    "stage2Opened": false
+  },
+  "taskIdentity": {
+    "cycle2TaskPath": ".agent-work/layers/quality-control/tasks/stage1-audit-headless-gate1-coherence-cycle2.json",
+    "cycle2TaskSha256AfterActivation": "b1c8d0ed18f04e6b5c5afb2bd7f2240802fbbd5355c86be4458e02b115e2115d",
+    "publicFreezeTaskPath": ".agent-work/layers/project/tasks/stage1-freeze-final-gate1-candidate.json",
+    "publicFreezeTaskSha256": "2459c203a6cdb5b680c68277d5fac319296851a9b5914fbc9bf6ec6d9e08a5f9"
+  },
+  "authorityChain": [
+    {
+      "role": "base-shuffle-corrective",
+      "taskSha256": "ff1a10906835965d4e805a649702173d462143512a777e0edf4237ff341ae449",
+      "receiptSha256": "c5eaf1d49f29a9976375ee6c344103f47a78353c494eb3ed869f52184cb1fa1f",
+      "state": "completed-current-ready"
+    },
+    {
+      "role": "neutral-run-revalidation",
+      "taskSha256": "4bf1c1a0e011972c5c6840080c9dfa3c24e4a4740efc04845ad81773798e06e9",
+      "receiptSha256": "23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837",
+      "state": "completed-current-ready"
+    },
+    {
+      "role": "neutral-player-access",
+      "taskSha256": "90106e5826bd2cdabdeabae039dbd65169a011fcaf1252875be07c4034dbf0f8",
+      "receiptSha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6",
+      "state": "completed-current-ready"
+    },
+    {
+      "role": "project-gate1-preparation",
+      "taskSha256": "97676bb360036cfcc4e9134c9b2a5f894b2518ae12437d9b550ce7beceb09378",
+      "receiptSha256": "c2f61a0dfb890d2e61384845fc0f4fe82ffbfeacdfb91ad4fb3c30cf0455095c",
+      "state": "completed-current-ready"
+    },
+    {
+      "role": "session-level-progression",
+      "taskSha256": "d827f686f4082d810c8192aea4d6bb1264e31a050b6e0a7d693a1f784dc19aa5",
+      "receiptSha256": "ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d",
+      "state": "completed-current-ready"
+    },
+    {
+      "role": "gearbox-revalidation",
+      "taskSha256": "b028a4c4d1eb47f1f2120bd37e34c2e7e4853326edcc257e6b8288214976317f",
+      "receiptSha256": "f8d34599f464f3899ef422c2bb0eb15c984d60f14c5e511ef2deb5fe239b9a2e",
+      "state": "completed-current-ready"
+    }
+  ],
+  "publicFreezeHashes": [
+    {
+      "path": "docs/project/SCOPE.md",
+      "bytes": 14800,
+      "sha256": "3f64afb619edc29c6116c564c1e80eebd6fef37613c778b448771b8306032662"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "bytes": 11584,
+      "sha256": "3e3b9ee42c7075962ca6767213d52973e8dd01e814b6ba261077c41b0f517df7"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 22554,
+      "sha256": "ece883b96ad530d97be10e9f2e2079d23080107467eef61470473b91c9426366"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "bytes": 7655,
+      "sha256": "97d7772b22d415a9a4f76d8e323771a081b4c68e85cdd63b7430ece0e178c4aa"
+    },
+    {
+      "path": "docs/project/GATE-1-CANDIDATE-20260721.md",
+      "bytes": 8101,
+      "sha256": "1037ea6e093e0f1f5d44ae2d43741805f94f6bc379ba7685c07e5ec748bf7572"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 7821,
+      "sha256": "c96e4334a96889d4147448e3433170b7efedbb37a807da32e907c2cba10742a5"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 80672,
+      "sha256": "4cdd0427051e65c9a412d48866d25e1f1de66916f77b14eb2b6ca166f5f20ea1"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 6403,
+      "sha256": "1321226fd4c78b35cdd791a7db9cac740ce42a441c8890f4ad032c99d6357462"
+    }
+  ],
+  "cycle1Identity": {
+    "taskSha256": "04d00f983696664721503cff4c583b4f581644dbb29be53feb70c64bb701ed14",
+    "reportSha256": "9950cb9fd758bd17803a2be58885a330649e6b92371c46d916728c20144dc9ca",
+    "receiptSha256": "adb76b064f83a67e9cbb95ffe56493050f09f8dc7f4a9ad32b21b526c887ca1a",
+    "historicalEvidenceRewritten": false,
+    "resolvedFindings": [
+      {
+        "id": "QC-S1-CTRL-001",
+        "resolutionReceiptSha256": "23584106a1f1e01a536e6959cc73f1d237c0fb5d570a4a457697707a566f1837"
+      },
+      {
+        "id": "QC-S1-CTRL-002",
+        "resolutionReceiptSha256": "c2f61a0dfb890d2e61384845fc0f4fe82ffbfeacdfb91ad4fb3c30cf0455095c"
+      },
+      {
+        "id": "QC-S1-CTRL-003",
+        "resolutionReceiptSha256": "f8d34599f464f3899ef422c2bb0eb15c984d60f14c5e511ef2deb5fe239b9a2e"
+      }
+    ]
+  },
+  "semanticAudit": {
+    "configuredLevelCount": 10,
+    "configuredIndices": "0..9",
+    "fallbackLevel10Or51": false,
+    "baseShuffle": {
+      "shuffleDraws": "N for N holes",
+      "swapIterations": "N for N holes",
+      "terminalStep": "index 0, swapIndex 0, no-op",
+      "totalConstructionDraws": "tripleCount + holeCount",
+      "assignmentsUnchanged": true,
+      "targetColorQueueUnchanged": true,
+      "oracleCases": "10 configured boards x 3 seeds"
+    },
+    "preparation": {
+      "sameIndexRequeryBeforeBase": true,
+      "lockedOrInvalidBaseCalls": 0,
+      "playableBaseCalls": 1,
+      "completedReplayableBaseCalls": 1,
+      "baseInputKeys": [
+        "levelIndex",
+        "randomSeed"
+      ]
+    },
+    "post": {
+      "canonicalPassProgressionCalls": 1,
+      "failureCancelErrorInvalidForgedProgressionCalls": 0
+    },
+    "sessionProgression": {
+      "current0Through8AdvancesExactlyOne": true,
+      "current9CompletesCatalog": true,
+      "completedReplayDoesNotAdvance": true,
+      "level10Created": false,
+      "overlappingSameLevelDoubleAdvance": false
+    },
+    "result": "PASS"
+  },
+  "testMatrix": [
+    {
+      "suite": "Base",
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "native": "PASS 11/11",
+      "tsx": "PASS 11/11"
+    },
+    {
+      "suite": "Neutral",
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "native": "PASS 18/18",
+      "tsx": "PASS 18/18"
+    },
+    {
+      "suite": "session-progression",
+      "path": "test/retention/level-progression/stage1/session-progression-contract.test.ts",
+      "native": "PASS 8/8",
+      "tsx": "PASS 8/8"
+    },
+    {
+      "suite": "Gearbox",
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "native": "PASS 10/10",
+      "tsx": "PASS 10/10"
+    }
+  ],
+  "verification": [
+    {
+      "command": "npm.cmd run example",
+      "exitCode": 0,
+      "result": "PASS; framework regression only; score=100, targetReached=true, actions=3, battlePassProgress=100, claimedTier=1, softCoins=250."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; one retention feature folder."
+    },
+    {
+      "command": "node tools/project-framework-learning.mjs validate --project . --checkpoint stage1-final-gate1-candidate-awaiting-qc-20260721",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=22, entries=11, actions=0, pendingEntries=11."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "PASS; valid=true, errors=0, warnings=23, layers=8, agents=8, tasks=54, activeTasks=2, requests=25. All warnings are expected context-entry-active-output warnings for the active Project freeze and require repin before producer completion."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors."
+    },
+    {
+      "command": "strict UTF-8/BOM/mojibake and local Markdown link audit",
+      "exitCode": 0,
+      "result": "PASS; eight public outputs strict UTF-8 without BOM/mojibake; seven public Markdown files contain 47 local links with 0 missing."
+    },
+    {
+      "command": "assets/app runtime import resolution and literal cross-root scan",
+      "exitCode": 0,
+      "result": "PASS; 21 imports, 20 game-local relative, one allowed bare cc import, zero outside-root imports, and no cocos-framework, D:\\cocos-framework or file:// literal."
+    },
+    {
+      "command": "reparse-point, Base forbidden-dependency and focused-test suppression scans",
+      "exitCode": 0,
+      "result": "PASS; no reparse points, forbidden Base cross-layer dependencies, test.skip, test.only, test.todo or skip:true."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md",
+      "bytes": 13283,
+      "sha256": "5124ab6a4fa1d0d32805b13ff940b576ce1ee0d807e6aab6495176d31ee3e3cd"
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/quality/stage1-headless-gate1-coherence-cycle2/REPORT.md",
+    "objective": "Let the developer decide Gate 1 against the exact frozen Stage 1 bytes while preserving the boundary to later player-visible runtime QC.",
+    "expectedEndState": "The developer approves or rejects Gate 1 against the frozen hashes; only explicit approval permits producer completion, the stage commit and Stage 2 opening.",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "boundaries": {
+    "targetOutputPackRequired": false,
+    "resourceReportRequired": false,
+    "cocosBrowserPreviewCaptured": false,
+    "googleChromeEvidenceCaptured": false,
+    "visualComparisonPerformed": false,
+    "playerVisiblePassClaimed": false,
+    "gate1Approved": false,
+    "stage2Opened": false,
+    "runtimeAccepted": false,
+    "standaloneWebAccepted": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stageOpenedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "wroteOnlyQualityDocsAndPrivateQualityWorkspace": true,
+    "producerOutputChanged": false,
+    "frameworkWritePerformed": false,
+    "rawReferenceChanged": false,
+    "gitLifecycleChanged": false
+  },
+  "handoff": {
+    "status": "PASS",
+    "nextOwner": "orchestrator",
+    "nextAction": "Verify report and receipt identities, resolve active-output repinning as required by lifecycle, present the exact frozen candidate for the developer Gate 1 decision, and keep Stage 2 closed until explicit approval.",
+    "doNotInfer": "Headless PASS does not grant task completion, Gate 1 approval, Stage 2 opening, runtime acceptance, player-visible PASS, Git action, framework request or framework mutation."
+  }
+}

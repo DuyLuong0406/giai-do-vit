@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage2-reconcile-current-cocos-checkpoint-20260722",
+  "taskId": "stage2-reconcile-current-cocos-checkpoint",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T01:32:08.2840443+07:00",
+  "revisedAt": "2026-07-22T01:43:57.8815135+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "workerDisposition": "READY_FOR_ORCHESTRATOR_AUDIT",
+  "objective": "Reconcile the current Stage 2 Project state after the verified Base domain, resource/adapter and bounded Cocos import/compile checkpoints; record exact metadata ownership and the pinned scene/Preview tooling boundary; keep Base source/component/Lab work unblocked while truthfully gating first-scene Save As and Preview on desktop access; and make no scene, Lab, visual PASS, web-build or Gate 2 claim.",
+  "acceptanceIds": [
+    "PRJ-S2-STATUS-001",
+    "PRJ-S2-META-ROUTING-001",
+    "PRJ-S2-NEXT-SLICE-001"
+  ],
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-S2-STATUS-001",
+      "result": "PASS_BOUNDED_CHECKPOINT",
+      "evidence": "Gate 1 remains approved; the Base producer is active after QC preflight. Commit 177e61bf35e40da07f535d9f82149e7b1c21f730 verifies the headless domain, 91187f5b0bdebc6cdac6b13862a4943b41f88c12 verifies exact resources/adapters, and ab0ec014d90ceaf2250be6411e8138977547cf96 verifies only 29/29 resource SHA, 22/22 exact SpriteFrames, 11/11 scripts, 61/61 Base subtree metadata closure, 105/105 unique primary/subasset UUIDs and zero compiler/console errors. The independent read-only re-audit passed the same bounded import/compile claim; context was repinned at ba6072816515b6fc3add2bd5c00e618e5a374eec."
+    },
+    {
+      "id": "PRJ-S2-META-ROUTING-001",
+      "result": "PASS_WORK_CONTROL",
+      "evidence": "Neutral completed and committed exactly four contract metas at 5c0a7c4f743d0c7fa5fbc03af9fd125e62491b35. Integration settings remains active/BLOCKED_IN_PROGRESS on Windows unlock. The exact 28 global/sibling/game-kit metadata follow-up remains ready and depends on settings completion."
+    },
+    {
+      "id": "PRJ-S2-NEXT-SLICE-001",
+      "result": "PASS_CAPABILITY_AWARE_ORDERED_HANDOFF",
+      "evidence": "Base-owned production Component/adapter and BaseLayerLab extension source plus headless tests may continue immediately. Desktop unlock is required for Integration Project Settings, Base's first Creator Save As and Preview launch. Pinned REST may construct and scene_save only after a scene asset exists; Preview URL discovery and capture use the Creator-GUI/Google-Chrome fallback because the extension has no Preview or screenshot capability. Independent QC and a smoke-tested Base-only web build precede any Gate 2 candidate. Gearbox runtime, retention implementation and Gate 2 remain closed."
+    }
+  ],
+  "taskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage2-reconcile-current-cocos-checkpoint.json",
+    "bytes": 896,
+    "sha256": "f2179e26ffab07e1d0c1921e1b0da8b0b53314fa95375f74ec91d815e14bfd33",
+    "statusAtReceiptWrite": "active",
+    "needsRevalidationAtReceiptWrite": false,
+    "plannedPublicOutputs": [
+      "docs/project/STAGE-2-PLAN.md",
+      "docs/project/ARCHITECTURE.md",
+      "docs/project/ACCEPTANCE.md",
+      "docs/project/REVIEW-GUIDE.md"
+    ]
+  },
+  "agentIdentity": {
+    "path": ".agent-work/layers/project/agent.json",
+    "bytes": 289,
+    "sha256": "eb52698a694850fb208ca562e5441bbf260dbdfc00ae921e20b5ab4b96e55e96",
+    "runtimeStatusAtReceiptWrite": "running",
+    "activeTaskId": "stage2-reconcile-current-cocos-checkpoint"
+  },
+  "hydration": {
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage2-gate1-approved-handoff",
+      "stage2-base-domain-output",
+      "stage2-base-production-resource-target",
+      "stage2-base-resource-adapter-output",
+      "stage2-cocos-project-setup"
+    ],
+    "uniqueReadOrderEntries": 55,
+    "tokenEstimate": 185185,
+    "tokenBudget": 195000,
+    "readEveryEntryCompletelyInExactHydratedOrderBeforeEditing": true,
+    "hashMismatchCountAtHydration": 0,
+    "currentOutputRepinOwnedByWorker": false
+  },
+  "authorityChain": [
+    {
+      "kind": "gate1-approved-baseline",
+      "commit": "ba4a01108ec6bde3dc27d75dcf6785948abc1e8b"
+    },
+    {
+      "kind": "base-headless-domain",
+      "commit": "177e61bf35e40da07f535d9f82149e7b1c21f730"
+    },
+    {
+      "kind": "base-resource-adapters",
+      "commit": "91187f5b0bdebc6cdac6b13862a4943b41f88c12"
+    },
+    {
+      "kind": "base-cocos-import-compile-only",
+      "commit": "ab0ec014d90ceaf2250be6411e8138977547cf96"
+    },
+    {
+      "kind": "base-context-repin",
+      "commit": "ba6072816515b6fc3add2bd5c00e618e5a374eec"
+    },
+    {
+      "kind": "neutral-four-meta-completion",
+      "commit": "5c0a7c4f743d0c7fa5fbc03af9fd125e62491b35"
+    },
+    {
+      "kind": "project-reconciliation-activation-head",
+      "commit": "c66ff0a352c31ce9979e30d5499f8c97993b48b1"
+    }
+  ],
+  "publicOutputs": [
+    {
+      "path": "docs/project/STAGE-2-PLAN.md",
+      "bytes": 14986,
+      "sha256": "a906faabe3a552c5b735c28606f2ba3ba3c518d24ddced7bfd162e24f0ccf6ad"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "bytes": 19427,
+      "sha256": "3f8551f47a6bacfd32e044f44213c6feadefe113dd23c52aaae050ff46e35a53"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 33017,
+      "sha256": "560001599ebb161f432c680a8f84bb147f7b46000a29a5580eb501e9cab92d21"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 12708,
+      "sha256": "85d57d5ce652956233a87bf6b2e631ff8706fad7939f9c9aae21873137dbd027"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "bytes": 26567,
+      "sha256": "ed512af36a8cc434af9931876e1b9862ecbfc9478b3f350eb16d77b40b55f800"
+    },
+    {
+      "path": "docs/base-layer/STAGE2-COCOS-IMPORT-COMPILE-RECEIPT.md",
+      "bytes": 3855,
+      "sha256": "72da7ac6c5587b9f6046245e30ce7d5e91790ad259ebeb158a7106c2aea04531"
+    },
+    {
+      "path": "test/base-layer/stage2/cocos-import-contract.test.ts",
+      "bytes": 7816,
+      "sha256": "5ddd438351d920a248276f86664275da89f5ffbd29ac53871d3cdb52954490bb"
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage2-register-neutral-cocos-import-metadata-20260722.json",
+      "bytes": 9270,
+      "sha256": "65a657bea0f1b94b987a45fa33365a113f0677500550725a615ef9d11331d344"
+    },
+    {
+      "path": ".agent-work/layers/integration/receipts/stage2-configure-cocos-project-settings-blocked-20260722.json",
+      "bytes": 4475,
+      "sha256": "c61a8eb0f71f73c70d0c441c3a4e43cffcbf1a8b6138539ebb2fc3665239d24d"
+    },
+    {
+      "path": "extensions/skills-for-cocos/package.json",
+      "bytes": 1849,
+      "sha256": "49a345d85b01c82f8fefbff032d5f0980b7367a6d8c97b4d2c44a70c96469435"
+    },
+    {
+      "path": "extensions/skills-for-cocos/source/skills/SceneSkills.ts",
+      "bytes": 7476,
+      "sha256": "11742478bae13b3328d5b5640fe81c875d12878707bde34f6c4106bb91d11e6a"
+    },
+    {
+      "path": "extensions/skills-for-cocos/source/core/SceneBridge.ts",
+      "bytes": 2508,
+      "sha256": "9a48d40cb3e5267b74d88c2ee086e077791024d73762da3f4c9f529195528953"
+    },
+    {
+      "path": "extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts",
+      "bytes": 2099,
+      "sha256": "de3e34563d82095fc617c4c45a61baa903aff0f26093b0b01b9462a15d312e5c"
+    },
+    {
+      "path": "extensions/skills-for-cocos/cocos-skills~/skills/scene/SKILL.md",
+      "bytes": 2063,
+      "sha256": "0709a41cf8f9c3ad865c3fb5512df9f9f2af421d7872466df66bdb9362e2f04e"
+    },
+    {
+      "path": "extensions/skills-for-cocos/cocos-skills~/skills/screenshot/SKILL.md",
+      "bytes": 791,
+      "sha256": "cc0c7eca0496c04e0bba267e3cd1cf48af4608dafbbf3d58181b9af8ea943f86"
+    }
+  ],
+  "metadataRouting": {
+    "baseSubtreeImportCheckpoint": "PASS_BOUNDED_ONLY",
+    "neutralFourContractMetas": "COMPLETED_COMMITTED_5c0a7c4",
+    "integrationProjectSettings": "ACTIVE_BLOCKED_IN_PROGRESS_WINDOWS_UNLOCK_REQUIRED",
+    "integrationExact28MetaFollowup": "READY_DEPENDS_ON_SETTINGS",
+    "creatorGeneratedMetadataHandAuthoredByTask": false
+  },
+  "pinnedCocosToolingBoundary": {
+    "auditedAt": "2026-07-22T01:43:52.2471527+07:00",
+    "auditMode": "PROJECT_LOCAL_SOURCE_PLUS_AUTHENTICATED_READ_ONLY_PORT_1922",
+    "accessTokenLoggedOrPersisted": false,
+    "health": {
+      "status": "ok",
+      "service": "CocosSkills",
+      "extensionVersion": "1.3.0",
+      "editorVersion": "3.8.8",
+      "projectName": "giai-do-vit",
+      "projectPath": "D:/workspace/cocos-games/giai-do-vit",
+      "instanceId": "giaidovit_A4005F85",
+      "port": 1922
+    },
+    "manifest": {
+      "queriedMode": "full-auto",
+      "skillCount": 112,
+      "sceneSkills": [
+        "scene_context",
+        "scene_save",
+        "scene_reload",
+        "scene_open",
+        "scene_close",
+        "scene_list"
+      ],
+      "sceneCreatePresent": false,
+      "sceneSaveAsPresent": false,
+      "browserPreviewLaunchPresent": false,
+      "browserPreviewCurrentUrlPresent": false,
+      "screenshotScenePresent": true
+    },
+    "sourceSemantics": {
+      "sceneSaveHasPathOrCreateParameter": false,
+      "sceneSaveCallsOnlyCurrentSceneSaveMessage": true,
+      "screenshotSceneResult": "not_supported_in_cocos",
+      "browserPreviewNamedSkillCount": 0
+    },
+    "liveScene": {
+      "editorContextScene": null,
+      "sceneContextIdentity": "current",
+      "nodeCount": 2,
+      "selectionCount": 0,
+      "nodes": [
+        {
+          "name": "Main Light",
+          "uuid": "0e94HM8fJHLZzcFyNHqWPY",
+          "path": "Main Light",
+          "active": true
+        },
+        {
+          "name": "Main Camera",
+          "uuid": "c15I8iSjRD8o9fwj/lXEja",
+          "path": "Main Camera",
+          "active": true
+        }
+      ],
+      "sceneAssetCount": 0,
+      "disposition": "UNTITLED_UNPERSISTED_TWO_NODE_SCENE"
+    },
+    "desktopLockImplications": {
+      "integrationProjectSettingsUiBlocked": true,
+      "firstSceneCreatorSaveAsBlocked": true,
+      "creatorPreviewLaunchBlocked": true,
+      "baseOwnedSourceComponentLabExtensionBlocked": false,
+      "headlessTestsBlocked": false,
+      "supportedRestAssetImportAndReadOnlyInspectionBlocked": false,
+      "unsavedSceneMutationCountsAsDurableEvidence": false
+    },
+    "requiredFallback": {
+      "firstScenePersistence": "Unlock desktop and use Cocos Creator Save As; after scene_list resolves the asset, REST node/component operations plus scene_save may persist later edits.",
+      "preview": "Launch through Cocos Creator GUI, discover the actual current URL from Google Chrome without guessing, and capture QC evidence in Chrome.",
+      "frameworkGapRequest": ".agent-work/framework-requests/cocos-skills-browser-preview-control-v1.json",
+      "frameworkGapRequestStatus": "proposed-no-mutation-authority"
+    }
+  },
+  "verification": {
+    "completeBaseSuite": "PASS; native transform-types; tests=57; passed=57; failed=0; skipped=0; solver solved=30, maximumExpanded=93, maximumBeam=1. Initial sandbox attempt failed only because child-process spawn returned EPERM; the authorized rerun passed.",
+    "focusedImportTsx": "PASS; project wrapper with COCOS_TYPESCRIPT_RUNTIME=tsx; tests=3; passed=3; failed=0; skipped=0.",
+    "focusedImportRawDiagnostic": "A non-authoritative direct node --import tsx --test diagnostic produced no output and was terminated; the repository-owned wrapper command above completed and is the recorded verification path.",
+    "pinnedToolingSourceAudit": "PASS; project package is Skills For Cocos 1.3.0; SceneSkills/SceneBridge expose context/save/reload/open/close/list with current-scene save only and no create/Save As/Preview surface; ScreenshotSkills returns not_supported_in_cocos.",
+    "authenticatedToolManifestAudit": "PASS; exact port-1922 giai-do-vit instance; full-auto skills=112; scene skills=6 exact; scene_create=false; scene_save_as=false; Preview launch/current-URL named skills=0; screenshot_scene present only as the verified unsupported stub.",
+    "authenticatedLiveSceneAudit": "PASS; editor context has no scene asset identity; scene_context=current with nodeCount=2, Main Light and Main Camera active, selectionCount=0; scene_list count=0.",
+    "layeredDocs": "PASS; validated one retention feature folder.",
+    "workspaceFull": "PASS; valid=true; errors=0; warnings=7 current-task active-output repin warnings; layers=8; agents=8; tasks=63; activeTasks=3; requests=27; qualityChecks=1; frameworkRequests=1; contextPacks=71.",
+    "scopedDiffCheck": "PASS; zero whitespace errors.",
+    "utf8Links": "PASS; all four public outputs are strict UTF-8 without BOM/replacement character and every added local Markdown link resolves.",
+    "acceptanceIdCardinality": "PASS; each of PRJ-S2-STATUS-001, PRJ-S2-META-ROUTING-001 and PRJ-S2-NEXT-SLICE-001 occurs exactly once in docs/project/ACCEPTANCE.md.",
+    "commitResolution": "PASS; Gate 1, three Base checkpoints, repin, Neutral completion and current activation HEAD all resolve as commits."
+  },
+  "frameworkLearningBoundary": {
+    "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "bytes": 108887,
+    "sha256": "eb33dc29e139abe6908c0589e0699ed4e69e10714115089dc822b86618cc3fd4",
+    "editedByThisTask": false,
+    "reason": "The task explicitly excludes framework-learning mutation; prior Stage 2 learning remains preserved."
+  },
+  "boundaries": {
+    "gate1Approved": true,
+    "baseProducerActive": true,
+    "resourcePreflightPassRecorded": true,
+    "cocosImportCompileBoundedPassRecorded": true,
+    "independentReadOnlyImportReauditPassRecorded": true,
+    "baseOwnedSourceComponentLabExtensionWorkUnblockedNow": true,
+    "desktopLockGloballyBlocksBaseWork": false,
+    "firstSavedSceneExists": false,
+    "restCanCreateOrSaveAsFirstScene": false,
+    "creatorSaveAsRequiredAfterUnlock": true,
+    "restBrowserPreviewLaunchOrCurrentUrlSupported": false,
+    "restScreenshotCaptureSupported": false,
+    "creatorGuiAndChromeFallbackRequired": true,
+    "productionCocosComponentAccepted": false,
+    "cocosSceneAccepted": false,
+    "baseLayerLabAccepted": false,
+    "browserPreviewEvidenceAccepted": false,
+    "playerVisibleQcPassClaimed": false,
+    "baseOnlyWebBuildAccepted": false,
+    "gate2Approved": false,
+    "gearboxRuntimeOpened": false,
+    "retentionImplementationOpened": false,
+    "frameworkMutationAuthorized": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtReceiptWrite": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "receiptWrittenWhileTaskActive": true,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "publicOutputsChangedByTask": 4,
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage2-reconcile-current-cocos-checkpoint-20260722.json",
+    "baseLayerOwnedOutputChangedByThisTask": false,
+    "neutralOwnedOutputChangedByThisTask": false,
+    "integrationOwnedOutputChangedByThisTask": false,
+    "qualityOwnedOutputChangedByThisTask": false,
+    "controlPlaneManifestChangedByThisTask": false,
+    "creatorGeneratedMetadataChangedByThisTask": false,
+    "frameworkWritePerformed": false,
+    "gitLifecycleChanged": false
+  },
+  "reviewGuide": {
+    "required": true,
+    "path": "docs/project/REVIEW-GUIDE.md",
+    "rationale": "This reconciliation changes the current Stage 2 execution, owner-routing and review boundary presented to developers."
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_AUDIT",
+    "nextOwner": "orchestrator",
+    "nextAction": "Audit the four Project docs and this receipt, refresh/repin affected orchestrator-owned context packs, then decide staging, commit and task completion separately.",
+    "nextProductionSequence": "Continue Base production Component/adapter and BaseLayerLab extension source plus headless tests now. After desktop unlock, finish Integration settings and then its exact 28-meta audit; use Creator Save As for the first Base scene; construct/save that persisted asset through supported REST; launch Preview through Creator GUI and discover/capture it in Google Chrome; run independent QC; create and smoke-test the Base-only web build; only then assemble a Gate 2 candidate.",
+    "nextUnopenedGate": "Gate 2",
+    "doNotInfer": "This receipt does not complete or commit the task, treat the untitled two-node scene as persisted, claim REST can create/Save As a first scene or control/capture Preview, globally block Base source work on the desktop lock, accept a production scene/Lab, record Browser Preview or player-visible QC PASS, accept a web build, open Gearbox/retention, approve Gate 2, update framework learning or authorize framework mutation."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-selector-challenge-gearbox-contract-20260721",
+  "sourceLayerId": "project",
+  "targetLayerId": "gearbox",
+  "originatingTaskId": "stage1-reconcile-selector-progression-authority",
+  "title": "Correct Gearbox selector and Challenge flow from player-level access evidence",
+  "requestedBehavior": "Keep exactly two Gearbox phases. Preparation owns ephemeral selector browsing selected level label preview and Challenge enablement. Arrow browsing visits configured levels only and never invokes Base. Query getLevelState for the selected level; locked disables Challenge and cannot enter Base while playable and completed are eligible. Immediately before every eligible Challenge attempt re-query state; locked stale-to-locked invalid or unconfigured outcomes invoke Base zero times; playable or completed invokes Base exactly once with the immutable two-key input. Post preserves the canonical five-key envelope and calls recordPassedLevel exactly once only for a canonical factual pass; fail cancel Base error invalid output or forged envelope call it zero times. Gearbox owns no private progression state persistence save migration reward X2 or Base implementation. Stage 1 remains headless contracts and traces only.",
+  "requestedPaths": [
+    "docs/gearbox/FLOW.md",
+    "docs/gearbox/PREPARATION.md",
+    "docs/gearbox/POST.md",
+    "docs/gearbox/DATA.md",
+    "docs/gearbox/LAB.md",
+    "docs/gearbox/ACCEPTANCE.md",
+    "test/gearbox/stage1/finite-contract-traces.test.ts"
+  ],
+  "acceptanceCriteria": [
+    "PRE-CON-001 exactly two phases",
+    "PRE-CON-002 selector state is ephemeral and final availability is re-queried",
+    "PRE-FIN-001 browsing configured levels never invokes Base",
+    "PRE-FIN-002 locked stale invalid and unconfigured selections invoke Base zero times",
+    "PRE-FIN-003 playable and completed selections invoke Base exactly once after final query",
+    "POST-CON-001 canonical five-key envelope is preserved",
+    "POST-CON-002 passed-level command is sole downstream dependency",
+    "POST-FIN-001 canonical pass invokes command exactly once and surfaces typed result",
+    "POST-FIN-002 canonical failure invokes command zero times",
+    "POST-FIN-003 cancel error invalid output and forged envelope invoke command zero times"
+  ],
+  "evidencePaths": [
+    "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+    "assets/app/contracts/level-progression.ts",
+    ".agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json",
+    ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json"
+  ],
+  "status": "accepted",
+  "targetTaskId": "stage1-correct-selector-progression-flow"
+}

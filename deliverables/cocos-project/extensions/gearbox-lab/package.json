@@ -1,0 +1,42 @@
+{
+  "package_version": 2,
+  "name": "gearbox-lab",
+  "version": "1.0.0",
+  "title": "Gearbox Lab",
+  "description": "Thin Cocos Creator controls for the Stage 3 Gearbox runtime bridge.",
+  "author": "giai-do-vit",
+  "editor": ">=3.8.0",
+  "main": "./dist/main.js",
+  "contributions": {
+    "menu": [
+      {
+        "path": "i18n:menu.develop",
+        "label": "Gearbox Lab/Open",
+        "message": "open-panel"
+      }
+    ],
+    "messages": {
+      "open-panel": {
+        "methods": [
+          "openPanel"
+        ]
+      }
+    },
+    "panel": {
+      "default": {
+        "title": "Gearbox Lab",
+        "type": "dockable",
+        "main": "./dist/panels/default/index.js",
+        "size": {
+          "min-width": 360,
+          "min-height": 420,
+          "width": 420,
+          "height": 640
+        }
+      }
+    },
+    "scene": {
+      "script": "./dist/scene.js"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-inventory-selector-ui",
+  "layerId": "gearbox",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Inventory and delegated-approve the reuse-only Stage 3 selector UI art",
+  "acceptanceIds": [
+    "GBX-S3-ART-INV-001",
+    "GBX-S3-ART-TRACE-001",
+    "GBX-S3-ART-STATE-001",
+    "GBX-S3-ART-APPROVAL-001",
+    "GBX-S3-ART-MISSING-001",
+    "GBX-S3-ART-REPORT-001"
+  ],
+  "plannedWritePaths": [
+    ".game-art/ui/gearbox-selector",
+    "docs/gearbox/ART-RESOURCE-REVIEW.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "gearbox",
+    "reference",
+    "quality-control",
+    "stage0-current-reference-rebase-input",
+    "stage1-selector-reference-handoff",
+    "stage3-gearbox-opening-handoff"
+  ],
+  "tokenBudget": 180000,
+  "dependencies": {
+    "taskIds": [
+      "stage3-record-selector-art-delegation",
+      "stage3-audit-cocos-core-metadata",
+      "stage3-implement-two-phase-gearbox-core"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/gearbox/receipts/stage3-inventory-selector-ui-20260723.json",
+    ".game-art/ui/gearbox-selector/inventory-set.json",
+    "docs/gearbox/ART-RESOURCE-REVIEW.md"
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cocos-foundation.local/schemas/agent-work/project-framework-improvement-report-v1.json",
+  "title": "Project Framework Improvement Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "project",
+    "ownership",
+    "checkpoints",
+    "entries",
+    "frameworkReview"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "frameworkBaseline",
+        "status",
+        "startedAt",
+        "completedAt",
+        "lastUpdatedAt"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,95}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "frameworkBaseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gameKitVersion", "frameworkCommit"],
+          "properties": {
+            "gameKitVersion": { "type": ["string", "null"], "minLength": 1 },
+            "frameworkCommit": { "type": ["string", "null"], "minLength": 7 }
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "ready-for-framework-review", "framework-reviewed"]
+        },
+        "startedAt": { "type": ["string", "null"], "minLength": 1 },
+        "completedAt": { "type": ["string", "null"], "minLength": 1 },
+        "lastUpdatedAt": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["writerLayerId", "writerAgentId", "updatePolicy"],
+      "properties": {
+        "writerLayerId": { "const": "project" },
+        "writerAgentId": { "type": "string", "minLength": 1 },
+        "updatePolicy": { "const": "gate-and-major-finding" }
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/checkpoint" }
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entry" }
+    },
+    "frameworkReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewedAt",
+        "reviewedBy",
+        "baselineReviewed",
+        "summary",
+        "actionChecklist"
+      ],
+      "properties": {
+        "status": { "type": "string", "enum": ["pending", "in-review", "reviewed"] },
+        "reviewedAt": { "type": ["string", "null"], "minLength": 1 },
+        "reviewedBy": { "type": ["string", "null"], "minLength": 1 },
+        "baselineReviewed": { "type": ["string", "null"], "minLength": 1 },
+        "summary": { "type": "string", "maxLength": 10000 },
+        "actionChecklist": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/action" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "stageOrGate",
+        "taskId",
+        "reviewedAt",
+        "outcome",
+        "entryIds",
+        "rationale"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,95}$" },
+        "kind": { "type": "string", "enum": ["project-start", "gate", "task", "incident", "final"] },
+        "stageOrGate": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "taskId": { "type": ["string", "null"], "minLength": 1 },
+        "reviewedAt": { "type": "string", "minLength": 1 },
+        "outcome": { "type": "string", "enum": ["entries-recorded", "no-framework-learning"] },
+        "entryIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,95}$" }
+        },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 4000 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "outcome": { "const": "entries-recorded" } }, "required": ["outcome"] },
+          "then": { "properties": { "entryIds": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "outcome": { "const": "no-framework-learning" } }, "required": ["outcome"] },
+          "then": { "properties": { "entryIds": { "maxItems": 0 } } }
+        }
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "title",
+        "observation",
+        "evidencePaths",
+        "stageObserved",
+        "impact",
+        "recurrenceRisk",
+        "recommendation",
+        "affectedFrameworkAreas",
+        "candidateFrameworkPaths",
+        "projectStatus",
+        "frameworkDisposition"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,95}$" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "keep-good",
+            "fix",
+            "remove",
+            "add-missing",
+            "new-skill",
+            "extend-skill",
+            "new-layer-template",
+            "extend-layer-template",
+            "tooling",
+            "validator",
+            "documentation",
+            "process",
+            "architecture",
+            "other"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "observation": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "evidencePaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "stageObserved": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "impact": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "recurrenceRisk": { "type": "string", "enum": ["high", "medium", "low"] },
+        "recommendation": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "affectedFrameworkAreas": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+        },
+        "candidateFrameworkPaths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "projectStatus": { "type": "string", "enum": ["open", "superseded", "withdrawn"] },
+        "frameworkDisposition": { "$ref": "#/definitions/disposition" }
+      }
+    },
+    "disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "rationale",
+        "decidedAt",
+        "decidedBy",
+        "revisitWhen",
+        "actionIds"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "partially-accepted",
+            "rejected",
+            "deferred",
+            "duplicate",
+            "not-framework-scope"
+          ]
+        },
+        "rationale": { "type": ["string", "null"], "minLength": 1, "maxLength": 12000 },
+        "decidedAt": { "type": ["string", "null"], "minLength": 1 },
+        "decidedBy": { "type": ["string", "null"], "minLength": 1 },
+        "revisitWhen": { "type": ["string", "null"], "minLength": 1, "maxLength": 4000 },
+        "actionIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,95}$" }
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceEntryIds",
+        "action",
+        "title",
+        "priority",
+        "owner",
+        "targetAreas",
+        "acceptanceCriteria",
+        "status",
+        "rationale",
+        "frameworkRequestId"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,95}$" },
+        "sourceEntryIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,95}$" }
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "preserve",
+            "implement",
+            "remove",
+            "investigate",
+            "document",
+            "create-skill",
+            "extend-skill",
+            "add-layer-template",
+            "extend-layer-template",
+            "no-action"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "owner": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetAreas": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+        },
+        "acceptanceCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+        },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "deferred", "completed", "cancelled"] },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "frameworkRequestId": { "type": ["string", "null"], "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-configure-cocos-project-settings",
+  "layerId": "integration",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Configure the Stage 2 Cocos Creator portrait project settings",
+  "acceptanceIds": [
+    "INT-S2-PROJECT-IDENTITY-001",
+    "INT-S2-PORTRAIT-SETTINGS-001",
+    "INT-S2-SETUP-EVIDENCE-001"
+  ],
+  "plannedWritePaths": [
+    "settings/v2/packages",
+    "docs/integration/cocos/STAGE2-PROJECT-SETUP.md"
+  ],
+  "contextPackIds": [
+    "stage2-cocos-project-setup"
+  ],
+  "tokenBudget": 80000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-gate1-approval-and-open-stage2"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "settings/v2/packages/project.json",
+    "docs/integration/cocos/STAGE2-PROJECT-SETUP.md",
+    ".agent-work/layers/integration/receipts/stage2-configure-cocos-project-settings-20260722.json"
+  ]
+}

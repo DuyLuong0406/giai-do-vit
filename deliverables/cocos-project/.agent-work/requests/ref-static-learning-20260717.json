@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-static-learning-20260717",
+  "sourceLayerId": "reference",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage0-reference-intake",
+  "title": "Record Stage 0 static reference learning",
+  "requestedBehavior": "Add a major-deliverable checkpoint and record that layered-doc validation can pass with zero retention feature folders even after reference analysis identifies level-progression",
+  "requestedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "Checkpoint links the static reference review guide and validator evidence",
+    "Entry describes the zero-retention false-pass risk without authorizing framework mutation"
+  ],
+  "evidencePaths": [
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/INTAKE.md"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage0-static-framework-learning",
+  "receiptPath": ".agent-work/layers/project/receipts/ref-static-learning-20260717.json"
+}

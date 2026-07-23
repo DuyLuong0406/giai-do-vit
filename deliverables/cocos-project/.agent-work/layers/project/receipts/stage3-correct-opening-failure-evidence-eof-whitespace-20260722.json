@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage3-correct-opening-failure-evidence-eof-whitespace-20260722",
+  "taskId": "stage3-correct-opening-failure-evidence-eof-whitespace",
+  "layerId": "project",
+  "agentId": "project-agent",
+  "createdAt": "2026-07-22T17:33:51.5248942+07:00",
+  "status": "PASS",
+  "handoffStatus": "READY_FOR_ORCHESTRATOR_REFRESH_RESTAGE_AND_AUDIT",
+  "workerDisposition": "CORRECTED_WORKTREE_READY_FOR_ORCHESTRATOR_REFRESH_RESTAGE",
+  "objective": "Preserve the completed first corrective failure, remove only the extra trailing LF from its Project-owned failure evidence, update that receipt's bound evidence identity, and leave the corrected Stage 3 opening and every Gearbox semantic unchanged.",
+  "causedBy": {
+    "taskId": "stage3-correct-opening-eof-whitespace",
+    "failureId": "stage3-opening-failure-evidence-eof-whitespace-20260722",
+    "failureEvidencePath": ".agent-work/layers/project/failures/stage3-opening-failure-evidence-eof-whitespace-20260722.md",
+    "failureEvidenceBytes": 1773,
+    "failureEvidenceSha256": "5c984d6c9ce9cf10671547923c2789707a338f2e2f59caf8ce5d1a2eacca95d8",
+    "failureEvidenceTrailingLfCount": 1
+  },
+  "taskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage3-correct-opening-failure-evidence-eof-whitespace.json",
+    "bytes": 1823,
+    "sha256": "77d30c106006504750ae64f115bea49d95e2a8e624f10b61e139f0c148c9cbb6",
+    "statusAtReceiptWrite": "active",
+    "needsRevalidationAtReceiptWrite": false
+  },
+  "invalidatedSourceTaskIdentity": {
+    "path": ".agent-work/layers/project/tasks/stage3-correct-opening-eof-whitespace.json",
+    "bytes": 2479,
+    "sha256": "40c4a2018d4a557f5b66b544109970f46ddb5ea46ad585de2cf68c31f14eff32",
+    "statusAtReceiptWrite": "invalidated"
+  },
+  "hydration": {
+    "uniqueReadOrderEntries": 46,
+    "readEveryEntryCompletelyInExactHydratedOrder": true,
+    "tokenEstimate": 134557,
+    "tokenBudget": 190000,
+    "contextPackIds": [
+      "project-core",
+      "framework-learning",
+      "quality-control",
+      "reference",
+      "base-layer",
+      "base-contract",
+      "gearbox",
+      "neutral-contracts",
+      "retention-level-progression",
+      "stage2-gate1-approved-handoff",
+      "corrective-stage3-correct-opening-eof-whitespace",
+      "corrective-stage3-correct-opening-failure-evidence-eof-whitespace"
+    ]
+  },
+  "failureEvidenceCorrection": {
+    "path": ".agent-work/layers/project/failures/stage3-opening-eof-whitespace-20260722.md",
+    "before": {
+      "bytes": 2039,
+      "sha256": "8488b517c4e4f648df6bb7814936e490d1fd07f43d8cb4ef84c9cc09900f4299",
+      "tailHex": "0a0a"
+    },
+    "after": {
+      "bytes": 2038,
+      "sha256": "d12b3b6729471f286faa48a54ff2e471f3e05e23db1f89194f54f65dca06e2f3",
+      "tailHex": "0a"
+    },
+    "byteDelta": -1,
+    "afterEqualsBeforePrefix": true,
+    "removedByteHex": "0a",
+    "nonEofBytesChanged": false,
+    "meaningChanged": false
+  },
+  "boundFirstCorrectiveReceiptCorrection": {
+    "path": ".agent-work/layers/project/receipts/stage3-correct-opening-eof-whitespace-20260722.json",
+    "before": {
+      "bytes": 6214,
+      "sha256": "627deec30799114c662ee2eb8ca2467768bf023fc15d12ef36bd5bcba6248f88"
+    },
+    "after": {
+      "bytes": 6530,
+      "sha256": "eec26481f399386a8a8c0a467bf2dbb15109f34ac29a23be9eb6feb0328d3ecf"
+    },
+    "updatedFacts": [
+      "bound failure-evidence bytes",
+      "bound failure-evidence SHA-256",
+      "linked second-corrective verification truth"
+    ]
+  },
+  "openingDocumentPreservation": {
+    "path": "docs/project/STAGE-3-OPENING-20260722.md",
+    "bytes": 3741,
+    "sha256": "d2ff5dffa0a8bc158ff9c0a18b3fb42ef169a6b8e81abdf88943340a3a26bdb0",
+    "tailHex": "0a",
+    "changedByThisCorrective": false
+  },
+  "authoredCorrectivePaths": [
+    ".agent-work/layers/project/failures/stage3-opening-eof-whitespace-20260722.md",
+    ".agent-work/layers/project/receipts/stage3-correct-opening-eof-whitespace-20260722.json",
+    ".agent-work/layers/project/receipts/stage3-correct-opening-failure-evidence-eof-whitespace-20260722.json"
+  ],
+  "workflowGeneratedPaths": [
+    ".agent-work/layers/project/tasks/stage3-correct-opening-eof-whitespace.json",
+    ".agent-work/layers/project/tasks/stage3-correct-opening-failure-evidence-eof-whitespace.json",
+    ".agent-work/layers/project/agent.json",
+    ".agent-work/generated/context-packs/corrective-stage3-correct-opening-eof-whitespace.json",
+    ".agent-work/generated/context-packs/corrective-stage3-correct-opening-failure-evidence-eof-whitespace.json"
+  ],
+  "verification": {
+    "exactByteProof": "PASS; 2038-byte result equals the 2039-byte before prefix exactly and removes only final 0a",
+    "changedMarkdownTrailingLf": "PASS; both changed/new failure-evidence Markdown files end in exactly one 0a with non-0a penultimate bytes; the unchanged opening document has the same property",
+    "receiptJson": "PASS; the updated first corrective receipt and this second corrective receipt parse after final copy",
+    "scopedDiffCheck": "PASS; exact four corrective evidence/receipt paths report no whitespace error",
+    "wholeWorktreeDiffCheck": "PASS; git -c core.safecrlf=false diff --check exits zero",
+    "simulatedCachedDiffCheck": "PASS; an alternate temporary Git index based on HEAD and populated with the exact four corrective paths reports zero cached whitespace errors while leaving the real index untouched",
+    "actualCachedDiffCheck": "PENDING ORCHESTRATOR RESTAGE; worker is forbidden to stage and the real index still contains prior bytes",
+    "frameworkLearning": "PASS; checkpoint=stage3-open-gearbox-20260722; checkpoints=29; entries=16; actions=0; pendingEntries=16",
+    "layeredDocs": "PASS; one retention feature folder",
+    "workspace": "PASS after orchestrator refreshed corrective-stage3-correct-opening-eof-whitespace; valid=true; errors=0; warnings=0; layers=8; agents=8; tasks=71; activeTasks=3; contextPacks=75",
+    "gearboxMutation": "PASS; no Gearbox or Stage 3 opening path was authored by this corrective"
+  },
+  "taskLifecycle": {
+    "sourceTaskPreservedAsInvalidated": true,
+    "correctiveTaskActiveAtReceiptWrite": true,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksEditedByWorker": false,
+    "contextPacksRefreshedByWorker": false,
+    "contextPacksRefreshedByOrchestrator": true,
+    "lifecycleOwner": "orchestrator"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "frameworkWritePerformed": false,
+    "rawReferenceChanged": false,
+    "openingDocumentChangedByThisCorrective": false,
+    "gearboxOutputChangedByCorrectiveWorker": false,
+    "gitLifecycleChangedByCorrectiveWorker": false
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_REFRESH_RESTAGE_AND_AUDIT",
+    "nextOwner": "orchestrator",
+    "nextAction": "Refresh stale Stage 3 Project context packs after the changed failure-evidence and first-corrective-receipt identities, restage only the exact Project/control-plane paths, run git diff --cached --check, and retain corrective lifecycle control.",
+    "nextUnopenedGate": "Gate 3",
+    "doNotInfer": "This receipt does not stage or commit files, complete the corrective task, edit Gearbox, change Stage 3 authority, approve Cocos UI, open Stage 4 or authorize framework mutation."
+  }
+}

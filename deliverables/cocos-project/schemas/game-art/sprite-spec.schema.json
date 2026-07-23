@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aps.vnggames.net/schemas/game-art/sprite-spec.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "canvas", "alpha", "pivot", "occupiedBounds", "atlas"],
+  "properties": {
+    "schemaVersion": { "const": 1 }, "sourceAsset": { "type": "string" },
+    "canvas": { "$ref": "#/$defs/size" }, "alpha": { "type": "boolean" },
+    "pivot": { "$ref": "#/$defs/point" },
+    "occupiedBounds": { "type": "object", "required": ["x", "y", "width", "height"], "properties": { "x": { "type": "integer", "minimum": 0 }, "y": { "type": "integer", "minimum": 0 }, "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+    "nineSlice": { "type": "object", "required": ["left", "right", "top", "bottom"], "properties": { "left": { "type": "integer", "minimum": 0 }, "right": { "type": "integer", "minimum": 0 }, "top": { "type": "integer", "minimum": 0 }, "bottom": { "type": "integer", "minimum": 0 } }, "additionalProperties": false },
+    "atlas": { "type": ["string", "null"] }, "gameplayFootprint": { "type": "string" }
+  },
+  "$defs": {
+    "size": { "type": "object", "required": ["width", "height"], "properties": { "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+    "point": { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 } }, "additionalProperties": false }
+  }
+}

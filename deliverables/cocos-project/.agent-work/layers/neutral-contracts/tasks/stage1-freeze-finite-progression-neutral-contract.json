@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-finite-progression-neutral-contract",
+  "layerId": "neutral-contracts",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Freeze the finite ten-level progression capability in Neutral contracts",
+  "acceptanceIds": [
+    "NC-CATALOG-001",
+    "NC-CATALOG-002",
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-RUN-007",
+    "NC-RUN-008",
+    "NC-RUN-009",
+    "NC-RUN-010",
+    "NC-PROG-FIN-001",
+    "NC-PROG-FIN-002",
+    "NC-PROG-FIN-003",
+    "NC-PROG-FIN-004",
+    "NC-PROG-FIN-005",
+    "NC-PROG-FIN-006"
+  ],
+  "plannedWritePaths": [
+    "assets/app/contracts/level-progression.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "neutral-contracts",
+    "stage1-finite-progression-neutral-request"
+  ],
+  "tokenBudget": 70000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-refreeze-neutral-run-after-reference-rebase",
+      "stage1-reconcile-meta-after-reference-rebase"
+    ],
+    "requestIds": [
+      "stage1-finite-progression-neutral-refreeze-20260721"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    "assets/app/contracts/level-progression.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts",
+    ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json",
+    ".agent-work/layers/project/receipts/stage1-record-neutral-finite-progression-learning-20260721.json"
+  ],
+  "invalidation": {
+    "failureId": "S1-NEUTRAL-SELECTOR-STATE-20260721",
+    "summary": "The catalog-only resolver cannot represent locked playable completed-replayable states or the pass-only progression command required by the new Project authority.",
+    "evidencePath": ".agent-work/failures/stage1-player-level-selector-evidence-20260721.md",
+    "invalidatedAt": "2026-07-21T08:17:46.413Z"
+  }
+}

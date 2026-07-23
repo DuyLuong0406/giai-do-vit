@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-player-level-access-framework-learning-20260721",
+  "sourceLayerId": "neutral-contracts",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage1-refreeze-player-level-access-contract",
+  "title": "Record player-level access contract learning",
+  "requestedBehavior": "Add one non-final project learning checkpoint for the independently audited Neutral selector/progression contract. Reuse or extend existing entries for typed finite capability boundaries and corrective owner routing; do not duplicate root causes. Record the useful pattern that per-level availability and pass receipts belong in Neutral while private session state and durability stay outside. Record no framework request or mutation authority. Preserve Gate 1 and Stage 2 closed.",
+  "requestedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "One checkpoint records the Neutral 18/18 and Base 11/11 evidence",
+    "Existing framework entries are reused without duplicate IDs",
+    "No framework request mutation gate or runtime authority is created"
+  ],
+  "evidencePaths": [
+    ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+    "assets/app/contracts/level-progression.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "status": "accepted",
+  "targetTaskId": "stage1-record-player-level-access-learning"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement Base Layer"
+  short_description: "Build an independent typed gameplay layer"
+  default_prompt: "Use $implement-base-layer to implement the documented gameplay run contract."

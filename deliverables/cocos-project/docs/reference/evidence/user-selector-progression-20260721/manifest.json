@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "evidenceSetId": "user-selector-progression-20260721",
+  "providedBy": "project-owner",
+  "providedAt": "2026-07-21",
+  "authority": "developer-authoritative-reference",
+  "usage": "reference-and-qc-only",
+  "integrity": {
+    "fileCount": 3,
+    "sourceFilesInspectedAtOriginalDetail": 3,
+    "exactByteCopies": 3,
+    "matchedByteCount": 3,
+    "matchedDimensions": 3,
+    "matchedSha256": 3,
+    "uniqueSha256": 3,
+    "transformationsApplied": 0,
+    "result": "PASS"
+  },
+  "semanticBoundary": {
+    "developerInstruction": "Locked is disabled and cannot enter Base; current/playable and completed/replayable are enabled and may enter Base.",
+    "gearboxPreparationOwns": [
+      "selector presentation",
+      "left/right browsing intent",
+      "selected-level label and board preview",
+      "challenge enablement",
+      "final availability check before Base start"
+    ],
+    "levelProgressionOwns": [
+      "private campaign/progression facts",
+      "typed capability response used to present locked, current/playable, or completed/replayable state"
+    ],
+    "baseMustNotOwn": [
+      "selector state",
+      "unlock or completion state",
+      "replay policy",
+      "reward or private progression facts"
+    ],
+    "catalogBoundary": "Only configured project indices 0..9 may be selected or classified; no absent level may be manufactured."
+  },
+  "visibleSharedFacts": [
+    "portrait Vietnamese selector presentation",
+    "selected-level label",
+    "illustrated board preview",
+    "left/right arrow surfaces subject to the sampled lower bound",
+    "first-clear presentation marked X2",
+    "Thử thách action surface"
+  ],
+  "mustNotSupply": [
+    "executable level configuration or exact preview geometry",
+    "production art or Cocos runtime assets",
+    "responsive rules, hitboxes, animation, timing, audio, or pixel tolerances",
+    "reward eligibility, currency, amount granted, wallet, or transaction semantics",
+    "save ordering, persistence schema, storage slot/version, or migration behavior"
+  ],
+  "storageDurability": "Not established by these screenshots; persistence requirement, durability, schema, save order, slot/version, recovery, and migration remain separate Project/implementation decisions.",
+  "files": [
+    {
+      "id": "USER-SELECTOR-STATE-001",
+      "acceptanceId": "REF-SELECTOR-STATE-001",
+      "path": "locked-level-07.png",
+      "checkpoint": "selector-level-07-locked",
+      "sourceAttachment": "C:/Users/CPU13197/AppData/Local/Temp/codex-clipboard-34d79179-b0bc-405f-9999-21c582c4a58b.png",
+      "bytes": 198034,
+      "width": 568,
+      "height": 876,
+      "sha256": "40feeaba1c23703d5b5e8ab67c20b27884029354760b5462f643a5a4f84cb8b9",
+      "semanticState": "locked",
+      "challengeEnabled": false,
+      "baseStartAllowed": false,
+      "observation": "Cấp độ 7, Chưa mở khóa, both arrows, illustrated preview, X2 panel, and a grey Thử thách button are visible.",
+      "notEstablished": "Input handling, hitbox, pressed state, preview-to-config identity, transition timing, reward transaction, persistence, or responsive behavior."
+    },
+    {
+      "id": "USER-SELECTOR-STATE-002",
+      "acceptanceId": "REF-SELECTOR-STATE-002",
+      "path": "playable-level-06.png",
+      "checkpoint": "selector-level-06-current-playable",
+      "sourceAttachment": "C:/Users/CPU13197/AppData/Local/Temp/codex-clipboard-1ae7091a-6c26-42cf-876f-28f437722c32.png",
+      "bytes": 306825,
+      "width": 570,
+      "height": 861,
+      "sha256": "dbd5f3cd4cc008ea3cd966db0ff07c577ac8cd89cae7dbd2f0d5ef51200aff2e",
+      "semanticState": "current-playable",
+      "challengeEnabled": true,
+      "baseStartAllowed": true,
+      "observation": "Cấp độ 6, both arrows, illustrated preview, X2 panel, and a green Thử thách button are visible; no lock/completion callout is visible.",
+      "notEstablished": "Why this level is current, input handling, preview-to-config identity, transition timing, reward transaction, persistence, or responsive behavior."
+    },
+    {
+      "id": "USER-SELECTOR-STATE-003",
+      "acceptanceId": "REF-SELECTOR-STATE-003",
+      "path": "completed-level-01.png",
+      "checkpoint": "selector-level-01-completed-replayable",
+      "sourceAttachment": "C:/Users/CPU13197/AppData/Local/Temp/codex-clipboard-9daccc6a-3710-49b7-bb95-99754cae6d4a.png",
+      "bytes": 305904,
+      "width": 558,
+      "height": 863,
+      "sha256": "7e45f45d6724c1c58d5622ff3013fa117798065d6ad5ccf15651c9777102ce9d",
+      "semanticState": "completed-replayable",
+      "challengeEnabled": true,
+      "baseStartAllowed": true,
+      "observation": "Cấp độ 1, Đã vượt ải, right arrow, illustrated preview, X2 panel, and a green Thử thách button are visible; no left arrow is visible at this sampled lower bound.",
+      "notEstablished": "Replay result, reward eligibility, input handling, preview-to-config identity, transition timing, persistence, or responsive behavior."
+    }
+  ]
+}

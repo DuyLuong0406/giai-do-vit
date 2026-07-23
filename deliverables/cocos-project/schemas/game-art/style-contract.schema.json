@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aps.vnggames.net/schemas/game-art/style-contract.schema.json",
+  "title": "Game Art Style Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "styleId", "name", "references", "visualLanguage", "promptBlock", "constraints", "contractHash"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "styleId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "intent": { "type": "string", "maxLength": 500 },
+    "references": {
+      "type": "array", "minItems": 1, "maxItems": 20,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "path", "rights", "observations"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+          "path": { "type": "string", "minLength": 1 },
+          "rights": { "enum": ["owned", "licensed", "public-domain", "reference-only"] },
+          "observations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "visualLanguage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["medium", "shape", "line", "color", "lighting", "texture", "composition", "ui"],
+      "properties": {
+        "medium": { "type": "string", "minLength": 1 },
+        "shape": { "type": "string", "minLength": 1 },
+        "line": { "type": "string", "minLength": 1 },
+        "color": { "type": "string", "minLength": 1 },
+        "lighting": { "type": "string", "minLength": 1 },
+        "texture": { "type": "string", "minLength": 1 },
+        "composition": { "type": "string", "minLength": 1 },
+        "ui": { "type": "string", "minLength": 1 }
+      }
+    },
+    "palette": { "type": "array", "maxItems": 24, "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" } },
+    "promptBlock": { "type": "string", "minLength": 20 },
+    "negativePrompt": { "type": "string" },
+    "constraints": {
+      "type": "object", "additionalProperties": false,
+      "required": ["platform", "camera", "aspectRatios", "readabilityScale"],
+      "properties": {
+        "platform": { "type": "string", "minLength": 1 },
+        "camera": { "type": "string", "minLength": 1 },
+        "aspectRatios": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9]+:[0-9]+$" } },
+        "readabilityScale": { "type": "string", "minLength": 1 },
+        "technical": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "contractHash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

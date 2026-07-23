@@ -4,6 +4,6 @@
   "agentId": "gearbox-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage3-implement-selector-ui-and-cocos-gearbox-lab",
-  "lastHydratedAt": "2026-07-23T03:27:08.006Z"
+  "lastHydratedTaskId": "corrective-visual-gearbox-selector-menu",
+  "lastHydratedAt": "2026-07-23T08:24:05.747Z"
 }

@@ -1,0 +1,20 @@
+Stage 3 logic review command
+Command: node --import tsx --test test/gearbox/stage3/*.test.ts
+Working directory: D:/workspace/cocos-games/giai-do-vit
+Execution: outside sandbox (sandbox run returned Windows spawn EPERM)
+Date: 2026-07-23
+
+Result: PASS
+Tests: 26
+Passed: 26
+Failed: 0
+Skipped: 0
+Cancelled: 0
+
+Objective coverage observed:
+- Cocos Base adapter scalar forwarding, malformed/throwing-port fail-closed behavior, and no transitive cc import.
+- Selector fixture projection (completed 0..4, playable 5, locked 6..9), finite browse, locked zero-Base stop, exact frozen input, and replay/effect ordering.
+- Busy/cancel/error release, factual failure preservation, catalog-completed boundary, production bridge shape, imported-resource closure, dockable Lab delegation, deterministic Lab scenarios and ten-level comparison.
+- Preparation/Post phase contract, command/save/event/navigation ordering, committed-but-unpersisted save failure, duplicate pass replay, and invalid/mismatched scalar rejection.
+
+No test failure or required skip was observed in this run.

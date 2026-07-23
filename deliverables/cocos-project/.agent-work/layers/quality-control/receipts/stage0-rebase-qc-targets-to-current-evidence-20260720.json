@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-rebase-qc-targets-to-current-evidence-20260720-receipt",
+  "targetTaskId": "stage0-rebase-qc-targets-to-current-evidence",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "producedAt": "2026-07-20T11:34:28.1561375Z",
+  "status": "FIX_READY",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "QC-RT-TARGET-001",
+    "QC-RT-COVERAGE-001",
+    "QC-RT-BOUNDARY-001",
+    "QC-RT-VIEWPORT-001",
+    "QC-RT-PREFLIGHT-001"
+  ],
+  "changedPaths": [
+    "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+    "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
+    "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+    "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+      "byteSize": 11662,
+      "sha256": "f62d7743ec13efd19f475463b0fdc5fdf091b4a6429df458266577d17a1ff78e"
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
+      "byteSize": 15085,
+      "sha256": "80352edf801cf878ae1948249670922200b522494ddc0d3075c28a0235a4886d"
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+      "byteSize": 8191,
+      "sha256": "454dbbd2aa7017e30b5f7a30ea6d653a2d6d50d117136d8525f723f14c5b55fe"
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md",
+      "byteSize": 6134,
+      "sha256": "279f859116a330a551889193779add5c0a28bccae6ae2891d9dff81be5daad53"
+    }
+  ],
+  "hydration": {
+    "recordedAt": "2026-07-20T11:23:59.040Z",
+    "contextPackOrder": [
+      "project-core",
+      "quality-control",
+      "stage0-level-target-source",
+      "corrective-stage0-rebase-qc-targets-to-current-evidence"
+    ],
+    "readOrderCount": 14,
+    "readEveryEntryInOrder": true,
+    "entryHashMismatchesBeforeWrite": 0,
+    "tokenEstimate": 20084,
+    "tokenBudget": 30000
+  },
+  "normalizedTargets": {
+    "runtimeVisualIds": "REF-RT-001..011",
+    "runtimeConsoleOnly": {
+      "id": "REF-RT-012",
+      "visualTarget": false
+    },
+    "portraitIds": "USER-PORTRAIT-001..011",
+    "portraitArtifactCount": 11,
+    "portraitUniqueSha256Count": 11,
+    "portraitCoverageCountsLevels1Through10": [
+      0,
+      0,
+      5,
+      4,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "level3Coverage": "selector, displayed progress 0/31/84-with-browser-controls, first-clear result",
+    "level4Coverage": "selector, displayed progress 0/68, first-clear result with one confetti sample",
+    "level5Coverage": "selector and first-clear result; no gameplay target",
+    "runtimeCaptureProfile": {
+      "width": 720,
+      "height": 1280,
+      "devicePixelRatio": 1,
+      "orientation": "portrait",
+      "appliesOnlyToOriginalRuntimeEvidence": true
+    },
+    "portraitDimensionMeaning": "native PNG canvas metadata only",
+    "portrait004Normalization": {
+      "status": "pending-provenance-crop",
+      "sourcePreserved": true,
+      "cropCreatedByTask": false
+    }
+  },
+  "boundary": {
+    "runtimeSuppliesBoundedGenericBehaviorOnly": true,
+    "pixelsAreExecutableConfig": false,
+    "pixelsProveCompleteOrExactGeometry": false,
+    "pixelsAreProductionAssets": false,
+    "pixelsProveRewardOrPersistence": false,
+    "creativeFreedomPercent": 20,
+    "futureActualRuntime": "Cocos Browser Preview in Google Chrome",
+    "futureCaptureMetadataIncludesConfigRevisionSeedAndScenario": true,
+    "approximateThirtyMinuteBalanceStatus": "BLOCKED"
+  },
+  "preflight": {
+    "catalogEvidenceIntegrity": "PASS",
+    "productionResourcePreflight": "BLOCKED_NOT_STARTED",
+    "missingProductionEvidence": [
+      "scenes",
+      "prefabs",
+      "isolated runtime assets",
+      "fonts",
+      "audio mapping",
+      "Cocos import settings"
+    ],
+    "machineQualityCheckCreated": false,
+    "playerVisiblePassGranted": false
+  },
+  "verification": [
+    {
+      "command": "PowerShell TARGET-MANIFEST JSON, ID, coverage, source and portrait byte/dimension/SHA audit",
+      "exitCode": 0,
+      "result": "JSON parsed; 12 runtime IDs, 11 portrait IDs, 11 unique portrait hashes, coverage 0/0/5/4/2/0/0/0/0/0, source hashes and preflight boundary all matched."
+    },
+    {
+      "command": "PowerShell Markdown local-link audit",
+      "exitCode": 0,
+      "result": "Three Markdown files checked; broken links=0."
+    },
+    {
+      "command": "Retired target namespace, withdrawn path and feature-token scan",
+      "exitCode": 0,
+      "result": "stale matches=0 across the four active QC artifacts."
+    },
+    {
+      "command": "Active ID namespace scan",
+      "exitCode": 0,
+      "result": "Only the five current QC acceptance IDs, REF-RT-001..012 and USER-PORTRAIT-001..011 are present."
+    },
+    {
+      "command": "git diff --check -- docs/quality/stage0-level-config-baseline",
+      "exitCode": 0,
+      "result": "No whitespace errors."
+    },
+    {
+      "command": "git diff --name-only -- docs/quality/stage0-level-config-baseline",
+      "exitCode": 0,
+      "result": "Exactly the four planned QC artifacts changed."
+    },
+    {
+      "command": "PowerShell output hash and EOF audit",
+      "exitCode": 0,
+      "result": "All four file sizes and SHA-256 values match outputHashes; every file ends with exactly one LF."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project D:\\workspace\\cocos-games\\giai-do-vit --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; four expected active-output warnings require orchestrator repin before completion."
+    }
+  ],
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "gateApprovedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalToolsOnly": true,
+    "producerOrReferenceFilesChanged": false,
+    "frameworkFilesChanged": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "taskId": "stage4-record-gate4-approval-open-stage5",
+  "layerId": "project",
+  "status": "PASS",
+  "acceptanceIds": [
+    "GATE4-APPROVAL-001",
+    "STAGE5-OPEN-001",
+    "PROJECT-LEARNING-002"
+  ],
+  "changedPaths": [
+    "docs/project/GATE-4-APPROVAL-20260723.md",
+    "docs/project/STAGE-5-OPENING-20260723.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage4-record-gate4-approval-open-stage5-20260723.json"
+  ],
+  "sourceCommits": [
+    "2a6c6ff0038f3696823f6c2278c65479fa41d406",
+    "6fb1d24"
+  ],
+  "verification": {
+    "retentionReceipt": "PASS",
+    "focusedTests": "16 passed, 0 failed, 0 skipped",
+    "layeredDocs": "passed",
+    "workspace": "passed --full",
+    "projectLearning": "passed --checkpoint gate-4"
+  },
+  "decision": {
+    "developerDirection": "duyệt và tiếp tục",
+    "gate4": "approved",
+    "stage5": "opened",
+    "qcMode": "logic-only",
+    "visualClaim": false
+  },
+  "limitations": [
+    "No visual, game-feel or balancing PASS is claimed by logic-only QC.",
+    "Stage 5 integration and final handoff are not complete."
+  ],
+  "nextGate": "Gate 5 after integrated vertical slice"
+}

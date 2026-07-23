@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-reference-config-baseline",
+  "ownerLayerId": "reference",
+  "purpose": "Pinned source config census, Base element mapping, authored layout evidence, current portrait targets and bounded runtime evidence for the reopened Gate 0.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 18000,
+  "dependsOn": [
+    "reference",
+    "stage0-level-target-source"
+  ],
+  "entries": [
+    {
+      "path": "docs/reference/base-layer/CONFIG-CENSUS.md",
+      "purpose": "Canonical source config surfaces, constants, precedence and source-versus-project authority boundary.",
+      "required": true,
+      "sha256": "17bd2c02312a32f962b145c93f0de4f8ea94072bc796ec55d6c356b3cf4c30f7",
+      "tokenEstimate": 2220
+    },
+    {
+      "path": "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+      "purpose": "Complete Base element to source/config/runtime correspondence and ownership boundaries.",
+      "required": true,
+      "sha256": "8120a3bdc4bce42e9152cb3831931f66fd0911b2a694da80a3ce3fa7342574f6",
+      "tokenEstimate": 2358
+    },
+    {
+      "path": "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+      "purpose": "Eight source-authored layouts, approximately ten-level product intent, config load sequence and readiness gaps.",
+      "required": true,
+      "sha256": "801e79acdb9678add063dea32ed7e504243020990fb8dc25f41a11ce0d760ec5",
+      "tokenEstimate": 1943
+    },
+    {
+      "path": "docs/reference/base-layer/source-config-census.json",
+      "purpose": "Machine-readable normalized build, gameplay, progression, audio and presentation config census.",
+      "required": true,
+      "sha256": "85c1a6387d1c0a6b9f4643bc939b07d686ff97412f74a86db92a39e779a59739",
+      "tokenEstimate": 1863
+    },
+    {
+      "path": "docs/reference/base-layer/source-layout-census.json",
+      "purpose": "Machine-readable aggregate catalog for the eight decoded source layouts.",
+      "required": true,
+      "sha256": "a2ebf52a6a7c1162162156bbe13da277da4dfb45e53370ba58880ae6fa58a484",
+      "tokenEstimate": 1201
+    },
+    {
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+      "purpose": "Normalized eleven-image portrait target manifest and reference/QC-only boundary.",
+      "required": true,
+      "sha256": "d3d4a81f3d5e2d06d352e6781c49e7ce7375a4ccbeb63b6276fd5383dce14240",
+      "tokenEstimate": 2056
+    },
+    {
+      "path": "docs/reference/evidence/runtime/capture-manifest.json",
+      "purpose": "Normalized runtime build integrity and bounded REF-RT checkpoint authority.",
+      "required": true,
+      "sha256": "ee119ee7a8ae19c717f51052483d1413ae7c24e869eb123fda8808b096a5b50f",
+      "tokenEstimate": 897
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.862Z"
+}

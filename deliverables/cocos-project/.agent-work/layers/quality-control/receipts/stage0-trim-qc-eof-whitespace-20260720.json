@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-trim-qc-eof-whitespace-20260720-receipt",
+  "targetTaskId": "stage0-trim-qc-eof-whitespace",
+  "producedAt": "2026-07-20T05:00:03.6511893Z",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "QC-FORMAT-001"
+  ],
+  "changedPaths": [
+    "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+    "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md",
+    "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md"
+  ],
+  "inputHashes": [
+    {
+      "path": "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+      "sha256": "c13bb2fa5547bf0a8550aaa0c8299f5a6988b577861d85d03ca4ebd8c77ece48",
+      "byteSize": 7916
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md",
+      "sha256": "47f7c5182a585c62efa6a95e0f82f9b1ebfbffe75949eb16c6d80aa65dfeb8c4",
+      "byteSize": 4701
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+      "sha256": "c0451cd811eedd6679673949c7616f0a2084bfe57d389a0f4c735824261c67e3",
+      "byteSize": 14479
+    }
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+      "sha256": "8c78ae3f12c2f2886af9cb2f059cf59beed7ad872ec183d37d743c24e1c3ca32",
+      "byteSize": 7915,
+      "trailingLfCount": 1
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md",
+      "sha256": "d0e0e17e7d62db391424d12f36a1ad9f9878d947680c5ad25fdf9a101d4c2c3b",
+      "byteSize": 4700,
+      "trailingLfCount": 1
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+      "sha256": "b11deb022495c91c909260eff55ee001748213b70099de8e44a98c245e4421d9",
+      "byteSize": 14478,
+      "trailingLfCount": 1
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project D:\\workspace\\cocos-games\\giai-do-vit --task stage0-trim-qc-eof-whitespace --json",
+    "hydratedAt": "2026-07-20T04:55:35.685Z",
+    "contextPackOrder": [
+      "project-core",
+      "quality-control",
+      "stage0-level-target-source",
+      "stage0-quality-target-baseline"
+    ],
+    "readOrderCount": 13,
+    "readEveryEntryInOrder": true,
+    "tokenEstimate": 20495,
+    "tokenBudget": 25000
+  },
+  "mechanicalOnly": {
+    "value": true,
+    "statement": "Removed exactly one trailing blank line from each planned Markdown file and preserved all nonblank content, ordering and meaning.",
+    "bytesRemovedPerFile": 1,
+    "contentMeaningChanged": false,
+    "lineEndingAfterChange": "exactly one LF"
+  },
+  "verification": [
+    {
+      "command": "git diff --check -- <three planned paths>",
+      "exitCode": 0,
+      "result": "The working-tree patch contains no whitespace errors."
+    },
+    {
+      "command": "git diff --ignore-blank-lines --exit-code -- <three planned paths>",
+      "exitCode": 0,
+      "result": "There are no nonblank content changes."
+    },
+    {
+      "command": "git diff --numstat -- <three planned paths>",
+      "exitCode": 0,
+      "result": "Each path reports 0 additions and 1 deletion; the deletion is the terminal blank line."
+    },
+    {
+      "command": "PowerShell byte-tail and SHA-256 audit",
+      "exitCode": 0,
+      "result": "Each output ends with one 0A byte, its preceding byte is 2E, each file is exactly one byte smaller, and every SHA-256 matches outputHashes."
+    }
+  ],
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalToolsOnly": true,
+    "frameworkFilesChanged": false
+  }
+}

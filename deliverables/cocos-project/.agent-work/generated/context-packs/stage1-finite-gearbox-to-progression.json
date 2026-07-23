@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-finite-gearbox-to-progression",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Finite Gearbox consumer request and draft evidence for the progression corrective owner.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 24000,
+  "dependsOn": [
+    "project-core",
+    "neutral-contracts"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/requests/stage1-finite-level-progression-contract-20260720.json",
+      "purpose": "Routed Gearbox-to-progression observable contract request.",
+      "required": true,
+      "sha256": "f91d95f6e5e52eea74b9c25c45a31b72cdc7516de63579132a0d43ce614f5630",
+      "tokenEstimate": 755
+    },
+    {
+      "path": ".agent-work/failures/stage1-finite-catalog-gearbox-drift-20260720.md",
+      "purpose": "Why the historical unbounded Gearbox contract was invalidated.",
+      "required": true,
+      "sha256": "c8f29636a5f03d4037105365c1726396bcbcd5c42891ad058f5a8eb70a8aa600",
+      "tokenEstimate": 833
+    },
+    {
+      "path": ".agent-work/layers/gearbox/tasks/stage1-replace-finite-catalog-gearbox-contract.json",
+      "purpose": "Blocked finite Gearbox consumer task and acceptance surface.",
+      "required": true,
+      "sha256": "eba8980ecc6b5702948cf0bb161e362bea043cec26ae2c999c5b7cbc6c894c5e",
+      "tokenEstimate": 634
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "purpose": "Current project-owned Stage 1 work order and closed later gates.",
+      "required": true,
+      "sha256": "df9d97f3d7198fe4e743f63f2018f68ca67a2b952984097df8a4aea49aa4f0a7",
+      "tokenEstimate": 2056
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "purpose": "Canonical exact ten-level availability authority.",
+      "required": true,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "tokenEstimate": 6113
+    },
+    {
+      "path": "docs/gearbox/PREPARATION.md",
+      "purpose": "Finite selector and start-state consumer draft.",
+      "required": true,
+      "sha256": "49a6166c6a40ed1fcba7a5eedd8afa52cf1b20afc15f3831906379a8c6a8ef77",
+      "tokenEstimate": 1005
+    },
+    {
+      "path": "docs/gearbox/ACCEPTANCE.md",
+      "purpose": "Exact progression behavior required by Gearbox acceptance traces.",
+      "required": true,
+      "sha256": "dc646d1d0f4da8346142c29a54586e792286852f7b5f22cae1355baf2705551a",
+      "tokenEstimate": 1918
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.879Z"
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-004",
+  "objective": "Sample an accepted matching screw transfer into an active target box.",
+  "status": "closed-constrained-unobservable",
+  "actions": [
+    "Tap an uncovered green screw while a green target box is active.",
+    "Capture representative before, lift/scale, flight, insertion and settled windows."
+  ],
+  "artifacts": [
+    "01-before-matching-green.jpg",
+    "02-lift-and-scale.jpg",
+    "03-flight.jpg",
+    "04-insert.jpg",
+    "05-settle.jpg",
+    "06-post-settle.jpg"
+  ],
+  "reportedRelativeSampleMs": [462, 619, 759, 961, 1268],
+  "observations": [
+    { "claim": "The uncovered matching screw enlarged/lifted, travelled to the matching box and remained inserted.", "status": "observed" },
+    { "claim": "Late settle samples are separately visible motion phases.", "status": "not-claimed", "note": "Some late files are byte-identical and prove only the settled end state." },
+    { "claim": "Exact easing, rotation, touch-lock interval and audio cue timing/volume match static constants.", "status": "constrained-unobservable" }
+  ],
+  "limitations": [
+    "Relative sample labels are not instrumented animation timestamps.",
+    "Audio was not audibly captured and no formal motion tolerance was derived."
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-finite-progression-neutral-contract-20260721-receipt",
+  "targetTaskId": "stage1-freeze-finite-progression-neutral-contract",
+  "producedAt": "2026-07-21T09:36:43.2912408+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "headless",
+  "acceptanceIds": [
+    "NC-CATALOG-001",
+    "NC-CATALOG-002",
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-RUN-007",
+    "NC-RUN-008",
+    "NC-RUN-009",
+    "NC-RUN-010",
+    "NC-PROG-FIN-001",
+    "NC-PROG-FIN-002",
+    "NC-PROG-FIN-003",
+    "NC-PROG-FIN-004",
+    "NC-PROG-FIN-005",
+    "NC-PROG-FIN-006"
+  ],
+  "acceptanceResult": {
+    "activeIds": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "preservedRunCatalogPassed": 12,
+    "currentFiniteProgressionPassed": 6,
+    "baseRegressionPassed": 11,
+    "baseRegressionFailed": 0
+  },
+  "baselineAuthority": {
+    "correctedGate0ApprovalId": "PRJ-G0-CORRECTED-APPROVAL-001",
+    "approvedBaselineCommit": "ccef8ae43a765806a73e9452bdc178aad60ad9df",
+    "repositoryHeadAtHandoff": "603b97bc81d5b5470a88d20309aacc028d42063a",
+    "currentRequest": {
+      "path": ".agent-work/requests/stage1-finite-progression-neutral-refreeze-20260721.json",
+      "sha256": "03f400a6c798cd1d07b2c45625b0f04ac36e2949c78aea8e15b69e77ae6d9d21",
+      "status": "accepted"
+    },
+    "projectDecision": {
+      "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+      "sha256": "7eb84cc1c407531e9d4923abb9053ec8064a606a4b5ab15bc07133cdc158088c"
+    },
+    "projectReceipt": {
+      "path": ".agent-work/layers/project/receipts/stage1-reconcile-meta-after-reference-rebase-20260720.json",
+      "sha256": "dbb0a6c9da5b0fc1923ea398ec8ad0feab7a1f5de55ac18ade06dd54aedb3cf7"
+    },
+    "rejectedHistoricalRequest": {
+      "path": ".agent-work/requests/stage1-finite-progression-neutral-contract-20260720.json",
+      "sha256": "5e49a9421b3c8e0d7de3163b006dd5899ea2dde5472b847eabe6f821986c673d",
+      "status": "rejected",
+      "reusedAsCurrentAuthority": false
+    },
+    "workflowState": {
+      "correctedGate0": "APPROVED",
+      "stage1": "ACTIVE_ORDERED_CONTRACT_REFREEZE_ONLY",
+      "gate1": "CLOSED",
+      "stage2": "CLOSED",
+      "runtimeGameplay": "CLOSED",
+      "playerVisibleProduction": "CLOSED"
+    }
+  },
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-freeze-finite-progression-neutral-contract --json",
+    "contextPackOrder": [
+      "project-core",
+      "neutral-contracts",
+      "stage1-finite-progression-neutral-request"
+    ],
+    "readOrderEntries": 17,
+    "readEveryEntryCompletelyInOrder": true,
+    "activeTaskManifestRead": true,
+    "neutralAgentRecordRead": true,
+    "requiredArchitectureDocsRead": [
+      "docs/architecture/overview.md",
+      "docs/architecture/data-and-communication.md",
+      "docs/architecture/gearbox.md",
+      "docs/architecture/layer-agent-context-model.md"
+    ],
+    "projectLocalSkillRead": ".agents/skills/develop-game-in-stages/SKILL.md",
+    "tokenBudget": 70000
+  },
+  "changedPaths": [
+    "assets/app/contracts/level-progression.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "preTaskOutputHashes": [
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "sha256": "98a43c69f385a0e1b779cf2ed75ae0ef9ef5669e0538b0ccf64c5df15c511c69"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "sha256": "7959a2e332e314648604d6c73b1b9936252ed711980f3aa88584dc8400280ee9"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "sha256": "f546fef326e5909a0e0e3bbc12282bb61dc2b57b706e7493d1b77935b196cd47"
+    }
+  ],
+  "outputHashes": [
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "bytes": 6830,
+      "sha256": "535822171fca1d76bac90c704e7a84fc598d764b2528609aba3ddd72c0ce091c"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "bytes": 16917,
+      "sha256": "23323dd1c679420b3ccfc3d22c8a4cde8e8afe063df1d972f72f7030ec40d32b"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "bytes": 37867,
+      "sha256": "2e7173532b9dbac2636535d4227bdbe38e5c613abea688ade5ce91a641afd2e9"
+    }
+  ],
+  "preservedUpstreamHashes": [
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397"
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb"
+    },
+    {
+      "path": "assets/app/contracts/first-clear-handoff.ts",
+      "sha256": "b7edf02818ea5df161a333d33d5d59a50fa4515fca4bf0f4f83f349820e5ccca"
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "sha256": "84e17f9896d2e44d31674d5a3e19c2b3b2889868f5fabd7542746fe0e403b7ce"
+    },
+    {
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "sha256": "d2915a7b309b2a83d973943fed8f548b13aecfe60931b5b8d6bf0497788dc02d"
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+      "sha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7"
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "sha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810"
+    }
+  ],
+  "contractFreeze": {
+    "request": {
+      "variants": [
+        "configured-level with scalar LevelIndex",
+        "catalog-completed with no index"
+      ],
+      "exactOwnKeys": true,
+      "detachedAndFrozen": true,
+      "typedFactory": "createLevelProgressionRequest"
+    },
+    "value": {
+      "variants": [
+        "configured-level with catalog-proven ConfiguredLevelIndex",
+        "catalog-completed with exactly kind"
+      ],
+      "configuredIndices": "0..9 only",
+      "catalogCompletedHasLevelIndex": false,
+      "catalogCompletedHasNextLevelIndex": false,
+      "detachedAndFrozen": true
+    },
+    "catalogDependency": {
+      "interface": "LevelCatalogCapability",
+      "method": "getAvailability",
+      "injected": true,
+      "scalarFrontierInference": false,
+      "providerThrowOrMalformedFactFailsClosed": true
+    },
+    "errors": {
+      "malformed": "invalid-level-progression-value",
+      "unconfigured": "level-not-configured",
+      "unconfiguredValuesPreserved": [10, 51, 9007199254740991],
+      "normalizationAllowed": false
+    },
+    "capability": {
+      "token": "giai-do-vit.level-progression",
+      "methods": ["resolve"],
+      "sideEffectFree": true,
+      "revalidatesTypedInput": true,
+      "frozenAdapter": true
+    },
+    "explicitlyExcluded": [
+      "cursor or projection",
+      "public view or current/private owner state",
+      "lock, unlock, clear, first-clear or replay policy",
+      "transition command or receipt",
+      "run identity, idempotency or ordering",
+      "save requirement, slot, version or report",
+      "legacy parsing or migration",
+      "reward, economy, map, result, route or handoff",
+      "Gearbox, retention implementation or runtime behavior"
+    ]
+  },
+  "verification": [
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "PASS under native transform-types; tests=18; passed=18; failed=0; skipped=0."
+    },
+    {
+      "command": "$env:COCOS_TYPESCRIPT_RUNTIME='tsx'; node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "PASS under tsx fallback; tests=18; passed=18; failed=0; skipped=0."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "PASS; unchanged Base-owner suite tests=11; passed=11; failed=0; skipped=0."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; layered docs valid; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --json",
+      "exitCode": 0,
+      "result": "PASS; valid=true; errors=0; seven expected active-output repin warnings only."
+    },
+    {
+      "command": "PowerShell acceptance, isolation, scope and authority-hash audit",
+      "exitCode": 0,
+      "result": "PASS; active IDs=18; progression IDs=6; progression skips=0; forbidden production-policy hits=0; first-clear/Base/Neutral authority hashes exact."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- three task-owned public outputs",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+    "objective": "Review preserved Base/run/catalog parity plus only the minimum typed finite catalog resolver.",
+    "expectedEndState": "Exactly 18 current Neutral acceptance IDs pass with zero skips and the unchanged Base suite remains 11/11 PASS.",
+    "stageCommit": "pending-orchestrator-review",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "projectLearningHandoff": {
+    "required": true,
+    "status": "recommended-before-neutral-lifecycle-completion",
+    "targetOwner": "project-agent",
+    "suggestedCheckpoint": "stage1-neutral-finite-progression-contract-20260721",
+    "reason": "This coherent deliverable replaces a rejected policy-heavy WIP with a smaller catalog-backed shared capability, activates six acceptance IDs and updates the Completion Review Guide. Only the stable project-agent may update project learning.",
+    "recommendedLearning": [
+      "Preserve the practice of superseding rejected contract requests explicitly instead of trimming them in place.",
+      "Preserve catalog capability injection and exact-own-key revalidation for finite shared domains.",
+      "Record that a minimal value resolver can unblock contract coherence without prematurely freezing owner state, transitions or persistence."
+    ],
+    "evidencePaths": [
+      "assets/app/contracts/level-progression.ts",
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      "test/contracts/stage1-contracts.test.ts",
+      ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json"
+    ],
+    "neutralWorkerEditedProjectLearning": false,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false
+  },
+  "independentAudit": {
+    "status": "PASS",
+    "completedAt": "2026-07-21T09:36:00+07:00",
+    "auditor": "base-contract-audit",
+    "scope": "Read-only authority, semantic/source, exact-hash, acceptance, regression, isolation, lifecycle and diff audit.",
+    "remainingFindings": 0,
+    "producerFilesEditedByAuditor": false,
+    "result": "PASS; exact output hashes preserved; Neutral native and tsx each 18/18 PASS with 0 FAIL and 0 SKIP; Base 11/11 PASS; exact catalog-backed 0..9 plus one-key index-free catalog-completed verified; typed malformed, unconfigured and extra-field failures verified; no rejected cursor/view/unlock/first-clear/reward/idempotency/save/migration/map/result/route/runtime/private-retention surface; diff-check clean; task/agent lifecycle and Git unchanged."
+  },
+  "knownLimitations": [
+    "The resolver validates the finite shared value domain; it deliberately does not decide when or why catalog completion occurs.",
+    "No concrete progression owner state, transition, command, persistence or compatibility policy exists.",
+    "No Gearbox, retention implementation, Base runtime, Cocos scene, Browser Preview, player-visible QC or standalone build is authorized or produced.",
+    "The catalog artifact remains runtimeApproved=false and the 1,800-second curve remains provisional without the required measured player cohort.",
+    "Workspace warnings require later orchestrator-owned context-pack repinning; this worker was forbidden from refresh or lifecycle actions."
+  ],
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcPassClaimed": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "branch": "codex/giai-do-vit-staged-port",
+    "plannedPublicOutputsOnly": true,
+    "privateReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-finite-progression-neutral-contract-20260721.json",
+    "frameworkWritePerformed": false,
+    "gameKitMutation": false,
+    "rawReferencePackageMutation": false,
+    "foreignLayerWrite": false,
+    "firstClearHandoffEdited": false,
+    "baseOrCatalogContractEditedByThisTask": false,
+    "generatedContextPacksEditedByWorker": false,
+    "runtimeOrPlayerVisibleFilesEdited": false,
+    "externalFrameworkDependencyOrMutation": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "laterLayerOwnerActivatedByWorker": false,
+    "gate1ClaimedByWorker": false,
+    "stage2OpenedByWorker": false
+  },
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Accept the clean independent audit, route the required project-agent learning checkpoint, then decide Neutral lifecycle and context-pack repinning without opening Gate 1 by inference.",
+    "doNotInfer": "No concrete progression, Gearbox or retention policy, Gate 1 approval, Stage 2/runtime authority, player-visible QC PASS, task completion, stage/commit action, context-pack refresh or framework mutation is granted by this worker receipt."
+  }
+}

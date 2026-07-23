@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-base-contract-learning-evidence",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Audited Base contract evidence for the project-owned Stage 1 framework-learning checkpoint.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 65000,
+  "dependsOn": [
+    "project-core",
+    "stage1-base-to-neutral-config-driven-run"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
+      "required": true,
+      "sha256": "53f62c2f5e873f119cc53275244fd89b9157aeb016fd3da8cc1c7eb22c88ce2f",
+      "tokenEstimate": 37456
+    },
+    {
+      "path": ".agent-work/requests/stage1-base-contract-framework-learning-20260720.json",
+      "purpose": "Evidence-backed Base-to-project learning request and non-authorization boundary.",
+      "required": true,
+      "sha256": "b52b2fcf18e9f90073e0dfa2c81afbc66f2de9a77041155fa44846744d833982",
+      "tokenEstimate": 447
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-freeze-config-driven-base-contract-preliminary-20260720.json",
+      "purpose": "Audited Base verification, framework candidate and limitations.",
+      "required": true,
+      "sha256": "7605afffd0a2b17947f4dba33780c0447cf8b79c71c07f7c993c5498a8fdb407",
+      "tokenEstimate": 2058
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "purpose": "Concrete local Base error extension and digest integrity boundary.",
+      "required": true,
+      "sha256": "b3c9715ea4ecf210327ad4444622ffae4ae5112732805d8875f844ca1d90d5ba",
+      "tokenEstimate": 14168
+    },
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "purpose": "Owning explanation of the pinned framework error gap and local compatibility pattern.",
+      "required": true,
+      "sha256": "007e7141efc9a923795b6ea125d1e3a78fd3178cee34ccf953f87e3d3fb5d003",
+      "tokenEstimate": 2041
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.865Z"
+}

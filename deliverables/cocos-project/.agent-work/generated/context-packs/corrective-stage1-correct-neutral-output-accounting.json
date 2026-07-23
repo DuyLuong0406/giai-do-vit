@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage1-correct-neutral-output-accounting",
+  "ownerLayerId": "neutral-contracts",
+  "purpose": "Failure evidence for corrective task stage1-correct-neutral-output-accounting.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 484,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.829Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+      "purpose": "Failure S1-NC-RUN-004-REMOVED-ACCOUNTING: Failure RunOutput accounting allowed removedScrewCount below completedTargetBoxCount*3 plus committed tray screws; add invariant, regression test and document it.",
+      "required": true,
+      "sha256": "19dcae4dd5aeb53c482c2e45bc26e6ecc65fa6ca9fc0232ed27a803281892a90",
+      "tokenEstimate": 484
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "evidenceSetId": "user-portrait-targets-20260720",
+  "providedBy": "project-owner",
+  "providedAt": "2026-07-20",
+  "authority": "visual-reference",
+  "usage": "reference-and-qc-only",
+  "integrity": {
+    "fileCount": 11,
+    "matchedByteCount": 11,
+    "matchedDimensions": 11,
+    "matchedSha256": 11,
+    "uniqueSha256": 11,
+    "result": "PASS"
+  },
+  "boundary": {
+    "maySupport": [
+      "bounded player-visible target composition",
+      "visible copy, color, silhouette, layering, and sampled progress/result presentation"
+    ],
+    "mustNotSupply": [
+      "executable level configuration",
+      "complete or exact geometry",
+      "interaction or transition rules",
+      "timing or animation cadence",
+      "reward, persistence, or progression transactions",
+      "production art or Cocos runtime assets"
+    ],
+    "coverage": "Partial selectors/gameplay/results for levels 3-5; level 5 has no gameplay checkpoint; levels 1-2 and 6+ are absent.",
+    "normalization": "USER-PORTRAIT-004 includes browser chrome. Browser UI must be excluded by an explicitly recorded QC crop before comparison. Other clipping/occlusion remains part of each record's limitation."
+  },
+  "files": [
+    {
+      "id": "USER-PORTRAIT-001",
+      "path": "01-level-03-selector.png",
+      "checkpoint": "level-03-selector",
+      "bytes": 212943,
+      "width": 617,
+      "height": 905,
+      "sha256": "7a84ef557c3d1566af8bb4ba940f8fa85711f5c903f85b7553b629d8d9f36e7e",
+      "observation": "Portrait level-3 selector: Vietnamese arrow instruction, Tháo ốc card, four colored preview boxes, plate preview, first-clear X2 panel, and Thử thách button are visible.",
+      "notEstablished": "Arrow/start behavior, unlock state, reward grant, catalog mapping, and complete preview geometry."
+    },
+    {
+      "id": "USER-PORTRAIT-002",
+      "path": "02-level-03-gameplay-00.png",
+      "checkpoint": "level-03-gameplay-displayed-progress-000",
+      "bytes": 231712,
+      "width": 620,
+      "height": 908,
+      "sha256": "91f8275b61b1326d44e525bbbe4c13ddd0aa84ff5f293f78489b78aac23126af",
+      "observation": "Level 3, displayed progress 0%; three empty three-hole colored boxes, five gray circles, close control, layered plate silhouettes, colored screws, gray holes, and carton/progress label are visible.",
+      "notEstablished": "Destination roles, tray capacity, input, matching, color generation, and complete authoritative board geometry."
+    },
+    {
+      "id": "USER-PORTRAIT-003",
+      "path": "03-level-03-gameplay-31.png",
+      "checkpoint": "level-03-gameplay-displayed-progress-031",
+      "bytes": 204516,
+      "width": 619,
+      "height": 915,
+      "sha256": "ffa1bfe62d947bce712b7097790d92ffa85f0bbfe43c2da69be4b6890eeb321a",
+      "observation": "Level 3, displayed progress 31%; one brown box is visibly full, a pink box holds two screws, five gray circles remain visible, and the board differs from the 0% frame.",
+      "notEstablished": "Temporal causality, removal order, percentage formula, or the rule producing the visible box/board state."
+    },
+    {
+      "id": "USER-PORTRAIT-004",
+      "path": "04-level-03-gameplay-84-browser.png",
+      "checkpoint": "level-03-gameplay-displayed-progress-084-browser-capture",
+      "bytes": 76734,
+      "width": 620,
+      "height": 951,
+      "sha256": "9578b09184971bd7de065663953b60a8804f54d982625b6185b39ca4532a54b0",
+      "observation": "Level 3, displayed progress 84%; two boxes, three orange screws, two gray circles, and no board are visible below an included Chrome address bar.",
+      "limitation": "Contains browser chrome and address bar. The game region requires an approved crop; the missing board cannot be interpreted as complete geometry or a removal rule.",
+      "notEstablished": "Viewport identity, board terminal state, box/tray roles, transition timing, or gameplay causality."
+    },
+    {
+      "id": "USER-PORTRAIT-005",
+      "path": "05-level-03-first-clear-result.png",
+      "checkpoint": "level-03-first-clear-result",
+      "bytes": 274493,
+      "width": 616,
+      "height": 910,
+      "sha256": "a2460e82c191611201047828de74ac4774ee2023ce3f190f916c253b3438f7cd",
+      "observation": "A dimmed level-3 screen is covered by a victory panel with crown/trumpets, Chiến thắng, Tiền thưởng lần đầu, X2, and Tiếp tục; no confetti is visible in this sampled frame.",
+      "notEstablished": "Reward grant, persistence, continue routing, animation duration, or audio."
+    },
+    {
+      "id": "USER-PORTRAIT-006",
+      "path": "06-level-04-selector.png",
+      "checkpoint": "level-04-selector",
+      "bytes": 224857,
+      "width": 620,
+      "height": 907,
+      "sha256": "c7572ca530b8fc2161ffbe33281239827840195d37df9d3f4dfaf4f6e31f3156",
+      "observation": "Portrait selector using the same visible template as USER-PORTRAIT-001, labeled Cấp độ 4.",
+      "notEstablished": "Whether the preview is level-specific, selector interaction, unlock state, reward grant, or catalog mapping."
+    },
+    {
+      "id": "USER-PORTRAIT-007",
+      "path": "07-level-04-gameplay-00.png",
+      "checkpoint": "level-04-gameplay-displayed-progress-000",
+      "bytes": 287106,
+      "width": 617,
+      "height": 914,
+      "sha256": "d8ee9bec88ef35ed1638b30acd96741f361c54bf459c28b157ea1d8ebe8b8d8d",
+      "observation": "Level 4, displayed progress 0%; three empty three-hole boxes and a dense overlapping multi-color plate/screw board are visible.",
+      "limitation": "The board continues beyond the bottom crop; complete geometry, scroll behavior, and lower elements are unavailable.",
+      "notEstablished": "Input, coverage rules, buffer visibility/capacity, or complete board configuration."
+    },
+    {
+      "id": "USER-PORTRAIT-008",
+      "path": "08-level-04-gameplay-68.png",
+      "checkpoint": "level-04-gameplay-displayed-progress-068",
+      "bytes": 189355,
+      "width": 619,
+      "height": 907,
+      "sha256": "c6f64203996a982d564a6bcca782a8bcade9bfc3cd8b1b836c01f2047a189923",
+      "observation": "Level 4, displayed progress 68%; an orange box holds one screw, a brown box is full, four gray circles are visibly aligned, and remaining plate/screw shapes are visible.",
+      "limitation": "Lower/right board content is clipped and visible circles may be occluded; capacity cannot be inferred safely.",
+      "notEstablished": "Causality, remaining move count, progress formula, or complete board configuration."
+    },
+    {
+      "id": "USER-PORTRAIT-009",
+      "path": "09-level-04-first-clear-result-confetti.png",
+      "checkpoint": "level-04-first-clear-result-confetti-sample",
+      "bytes": 362190,
+      "width": 618,
+      "height": 912,
+      "sha256": "3d5476147f5df5a23b968274cf2c6fa7efae403c01e88a389b71dc7a01c37068",
+      "observation": "A level-4 first-clear victory panel is visible with dense confetti in this single sampled frame.",
+      "notEstablished": "Confetti duration/randomness, animation sequence, reward transaction, continue routing, or audio."
+    },
+    {
+      "id": "USER-PORTRAIT-010",
+      "path": "10-level-05-selector.png",
+      "checkpoint": "level-05-selector",
+      "bytes": 215071,
+      "width": 620,
+      "height": 919,
+      "sha256": "6ae236ef85b82e7c2aa9727d1a57f4569e96b50d50f563b1e833008dcc816596",
+      "observation": "Portrait selector using the same visible template as USER-PORTRAIT-001, labeled Cấp độ 5.",
+      "notEstablished": "Level-5 gameplay, preview specificity, selector interaction, unlock state, reward grant, or catalog mapping."
+    },
+    {
+      "id": "USER-PORTRAIT-011",
+      "path": "11-level-05-first-clear-result.png",
+      "checkpoint": "level-05-first-clear-result",
+      "bytes": 252042,
+      "width": 617,
+      "height": 912,
+      "sha256": "ce2a7c53958540f823cf69d1aaf3908585e803193eaf602e415667ed4eb36b4b",
+      "observation": "A level-5 first-clear victory panel is visible without confetti in this sampled frame.",
+      "limitation": "No level-5 gameplay or final-board checkpoint is supplied.",
+      "notEstablished": "Level-5 geometry/mechanics, confetti rules, reward transaction, continue routing, or audio."
+    }
+  ]
+}

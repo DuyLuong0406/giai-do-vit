@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "gearbox",
+  "ownerLayerId": "gearbox",
+  "purpose": "Preparation/Post behavior, data, Lab traces and acceptance.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 16000,
+  "dependsOn": [
+    "project-core",
+    "base-contract"
+  ],
+  "entries": [
+    {
+      "path": "docs/gearbox/FLOW.md",
+      "purpose": "Complete two-phase sequence and failure paths.",
+      "required": true,
+      "sha256": "54ccb6428e06ead905e6e8bc4a84a2b5147476fcef5d6289f9b6864eb93e188c",
+      "tokenEstimate": 1013
+    },
+    {
+      "path": "docs/gearbox/PREPARATION.md",
+      "purpose": "Preparation behavior and input construction.",
+      "required": true,
+      "sha256": "49a6166c6a40ed1fcba7a5eedd8afa52cf1b20afc15f3831906379a8c6a8ef77",
+      "tokenEstimate": 1005
+    },
+    {
+      "path": "docs/gearbox/POST.md",
+      "purpose": "Post behavior and passed-level command boundary.",
+      "required": true,
+      "sha256": "03dadcf9e4446d9794cf2411a422f8d742ac1d68374c7e8bb95b4affa4c6adff",
+      "tokenEstimate": 978
+    },
+    {
+      "path": "docs/gearbox/DATA.md",
+      "purpose": "Orchestration-owned context and receipts.",
+      "required": true,
+      "sha256": "199f579eff52f228d9f802801a7b6d6c252dfe69aa5de4e695e49477bf0ba31e",
+      "tokenEstimate": 880
+    },
+    {
+      "path": "docs/gearbox/LAB.md",
+      "purpose": "Gearbox trace Lab scenarios.",
+      "required": true,
+      "sha256": "61b4a67ca83d9e02964331033df9307f12641c6452c7181a0e103b9afc3b109d",
+      "tokenEstimate": 641
+    },
+    {
+      "path": "docs/gearbox/ACCEPTANCE.md",
+      "purpose": "Gearbox acceptance IDs.",
+      "required": true,
+      "sha256": "dc646d1d0f4da8346142c29a54586e792286852f7b5f22cae1355baf2705551a",
+      "tokenEstimate": 1918
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.837Z"
+}

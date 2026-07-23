@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aps.vnggames.net/schemas/game-art/background-spec.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "camera", "masterSize", "aspectRatios", "mode", "safeZones", "textureBudgetBytes"],
+  "properties": {
+    "schemaVersion": { "const": 1 }, "camera": { "type": "string", "minLength": 1 },
+    "masterSize": { "type": "object", "required": ["width", "height"], "properties": { "width": { "type": "integer", "minimum": 1, "maximum": 16384 }, "height": { "type": "integer", "minimum": 1, "maximum": 16384 } }, "additionalProperties": false },
+    "aspectRatios": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[0-9]+:[0-9]+$" } },
+    "mode": { "enum": ["static", "tiled", "parallax"] },
+    "safeZones": { "type": "array", "items": { "type": "object", "required": ["id", "x", "y", "width", "height"], "properties": { "id": { "type": "string" }, "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 }, "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }, "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } }, "additionalProperties": false } },
+    "parallaxLayers": { "type": "array", "items": { "type": "object", "required": ["id", "speed"], "properties": { "id": { "type": "string" }, "speed": { "type": "number", "minimum": 0 } }, "additionalProperties": false } },
+    "textureBudgetBytes": { "type": "integer", "minimum": 1 }
+  }
+}

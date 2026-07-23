@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Game UI Art"
+  short_description: "Inventory, approve, and build Cocos UI art"
+  brand_color: "#6D5DFB"
+  default_prompt: "Use $generate-game-ui-art to inventory every visible element in a layout reference, create the visual developer-review report, and only after approval generate the Cocos UI elements and prefab plan."

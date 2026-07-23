@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-static-learning-20260717-receipt",
+  "requestId": "ref-static-learning-20260717",
+  "targetTaskId": "stage0-static-framework-learning",
+  "acceptanceIds": [
+    "PRJ-FL-001"
+  ],
+  "producedAt": "2026-07-17T04:26:40.258Z",
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "verification": [
+    {
+      "command": "node tools/project-framework-learning.mjs validate --project . --checkpoint stage0-static-reference-learning",
+      "exitCode": 0,
+      "result": "Project framework learning validation passed; checkpoints=2, entries=1, actions=0, pendingEntries=1."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --json",
+      "exitCode": 0,
+      "result": "Workspace valid=true with no errors; expected active-output warning requires the orchestrator to repin affected packs before task completion."
+    }
+  ],
+  "contextPacks": [
+    {
+      "id": "reference",
+      "manifestPath": ".agent-work/generated/context-packs/reference.json",
+      "manifestSha256": "de5729af2882e524a745a0b86f9c654a3c3adbd7447747d8003f71937ec30802",
+      "generatedAt": "2026-07-17T04:20:53.550Z"
+    }
+  ],
+  "gateState": {
+    "gate0": "open",
+    "reason": "Static reference learning is recorded, but runtime closure and player-visible evidence remain blocked."
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "The pending report disposition records learning only and grants no authority to modify the shared framework."
+  }
+}

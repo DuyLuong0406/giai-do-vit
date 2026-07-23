@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-reopen-project-after-reference-withdrawal",
+  "layerId": "project",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Reopen the project baseline after reference withdrawal",
+  "acceptanceIds": [
+    "PRJ-G0-REOPEN-001",
+    "PRJ-G0-CONFIG-001",
+    "PRJ-G0-LEVELS-001",
+    "PRJ-G0-DURATION-001",
+    "PRJ-G0-TARGETS-001",
+    "PRJ-G0-REVIEW-001",
+    "PRJ-FL-G0-CORRECTIVE-001",
+    "PRJ-S1-SCOPE-001",
+    "PRJ-S1-ARCH-001",
+    "PRJ-S1-ACCEPT-001",
+    "PRJ-S1-PLAN-001",
+    "PRJ-FL-G0-REBASE-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "reference",
+    "stage0-reference-config-baseline",
+    "stage0-provider-archive-source",
+    "base-layer",
+    "stage0-base-config-baseline",
+    "framework-learning",
+    "quality-control",
+    "stage0-level-target-source",
+    "stage0-quality-target-baseline",
+    "corrective-stage0-reopen-project-baseline",
+    "corrective-stage0-reopen-project-after-reference-withdrawal"
+  ],
+  "tokenBudget": 170000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-record-withdrawal-and-reopen-gate0",
+      "stage0-rebase-reference-after-supplement-withdrawal",
+      "stage0-rebase-qc-targets-to-current-evidence",
+      "stage0-rebase-source-aligned-base-design"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage0-reopen-project-baseline",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "completionEvidencePaths": [
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/KPI.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md",
+    ".agent-work/layers/project/receipts/stage0-reopen-project-after-reference-withdrawal-20260720.json"
+  ]
+}

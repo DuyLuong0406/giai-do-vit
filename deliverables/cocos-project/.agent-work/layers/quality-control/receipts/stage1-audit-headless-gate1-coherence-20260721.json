@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-audit-headless-gate1-coherence-20260721-receipt",
+  "targetTaskId": "stage1-audit-headless-gate1-coherence",
+  "producedAt": "2026-07-21T18:49:30.614+07:00",
+  "status": "FIX_REQUIRED",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "workerDisposition": "FIX_REQUIRED",
+  "qualityMode": "headless",
+  "auditCycle": "pre-candidate-cycle-1",
+  "acceptanceIds": [
+    "QC-S1-AUTHORITY-001",
+    "QC-S1-HASH-001",
+    "QC-S1-SEMANTICS-001",
+    "QC-S1-TESTS-001",
+    "QC-S1-BOUNDARY-001"
+  ],
+  "acceptanceResult": {
+    "total": 5,
+    "passed": 4,
+    "fixRequired": 1,
+    "result": "FIX_REQUIRED"
+  },
+  "acceptanceOutcomes": [
+    {
+      "id": "QC-S1-AUTHORITY-001",
+      "result": "FIX_REQUIRED",
+      "evidence": "Three current completed authoritative manifests retain needsRevalidation=true and dependencies on invalidated or revalidation-required predecessors."
+    },
+    {
+      "id": "QC-S1-HASH-001",
+      "result": "PASS",
+      "evidence": "Required Base and Gearbox receipt hashes are exact; current Base 9/9, Neutral player-access 3/3, progression 9/9 and Gearbox 7/7 owner output hashes match. Historical shared-document mismatches were traced to later owner work."
+    },
+    {
+      "id": "QC-S1-SEMANTICS-001",
+      "result": "PASS",
+      "evidence": "Exact ten-level catalog, N-draw Base shuffle, unchanged assignments/queues, locked zero-Base, eligible exact-index one-Base, pass-only one progression command and all zero-effect paths passed."
+    },
+    {
+      "id": "QC-S1-TESTS-001",
+      "result": "PASS",
+      "evidence": "Base 11/11, Neutral 18/18, progression 8/8 and Gearbox 10/10 passed under both native transform-types and tsx; supporting validators passed."
+    },
+    {
+      "id": "QC-S1-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "Headless evidence only; no producer output, producer lifecycle, framework file, player-visible artifact, Git, gate or stage state was changed by QC."
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage1-audit-headless-gate1-coherence --json",
+    "lastHydratedAt": "2026-07-21T11:40:08.891Z",
+    "contextPackCount": 16,
+    "contextPackOrder": [
+      "project-core",
+      "quality-control",
+      "reference",
+      "base-layer",
+      "neutral-contracts",
+      "retention-level-progression",
+      "base-contract",
+      "gearbox",
+      "stage1-upstream-revalidation-evidence",
+      "stage1-gate1-owner-evidence",
+      "stage1-player-level-selector-evidence",
+      "stage1-selector-reference-handoff",
+      "stage1-selector-project-to-neutral",
+      "stage1-selector-gearbox-handoff",
+      "corrective-stage1-correct-base-shuffle-draw-source-parity",
+      "corrective-stage1-correct-selector-progression-flow"
+    ],
+    "readOrderEntryCount": 77,
+    "readOrderEntriesCompleted": 77,
+    "readOrderCompletion": "77/77",
+    "readEveryEntryCompletelyInGeneratedOrder": true,
+    "completedBeforeFirstReportOrReceiptEdit": true,
+    "tokenEstimate": 158390,
+    "tokenBudget": 180000,
+    "skillsApplied": [
+      ".agents/skills/develop-game-in-stages/SKILL.md",
+      ".agents/skills/verify-game-output-quality/SKILL.md"
+    ]
+  },
+  "scope": {
+    "repositoryHeadInspected": "603b97bc81d5b5470a88d20309aacc028d42063a",
+    "branch": "codex/giai-do-vit-staged-port",
+    "completedProducerChainAudited": true,
+    "excludedConcurrentProjectTask": "stage1-prepare-gate1-candidate",
+    "excludedUnreceiptedDraftPaths": [
+      "docs/project/SCOPE.md",
+      "docs/project/ARCHITECTURE.md",
+      "docs/project/ACCEPTANCE.md",
+      "docs/project/STAGE-1-PLAN.md"
+    ],
+    "excludedDraftsHashedAsAcceptedOutputs": false,
+    "playerVisibleOutput": false
+  },
+  "authorityReceiptHashes": [
+    {
+      "role": "corrected-gate0",
+      "path": ".agent-work/layers/project/receipts/stage1-record-corrected-gate0-approval-20260720.json",
+      "sha256": "ab37f023f50c501c53e539095e5d10f4538c5a48660273a0f0fba12ff39ae4d6"
+    },
+    {
+      "role": "base-shuffle-corrective",
+      "path": ".agent-work/layers/base-layer/receipts/stage1-correct-base-shuffle-draw-source-parity-20260721.json",
+      "sha256": "c5eaf1d49f29a9976375ee6c344103f47a78353c494eb3ed869f52184cb1fa1f"
+    },
+    {
+      "role": "neutral-run-catalog",
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "sha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810"
+    },
+    {
+      "role": "neutral-player-access",
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+      "sha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6"
+    },
+    {
+      "role": "session-level-progression",
+      "path": ".agent-work/layers/retention-level-progression/receipts/stage1-refreeze-session-level-progression-from-selector-evidence-20260721.json",
+      "sha256": "ea21d5413f961faf173d76af536dcbca2eb029223aeb9095b3b9a14e0b8cbc3d"
+    },
+    {
+      "role": "project-selector-authority",
+      "path": ".agent-work/layers/project/receipts/stage1-reconcile-selector-progression-authority-20260721.json",
+      "sha256": "532c9f26d56082d68d2748eb5dbf740a99b4b8422a980800c06d7d042c3163b6"
+    },
+    {
+      "role": "gearbox-selector-post",
+      "path": ".agent-work/layers/gearbox/receipts/stage1-correct-selector-progression-flow-20260721.json",
+      "sha256": "5fd6cdff16a2d04fe071f10a5ec240e8bbe4fe9cf9914a4412bad36344fd998c"
+    },
+    {
+      "role": "session-progression-learning",
+      "path": ".agent-work/layers/project/receipts/stage1-record-session-progression-learning-20260721.json",
+      "sha256": "eab5bbd5af688ac62d8169ec1a74d33f5d1434808de5326eee7e51f77ead8bc1"
+    }
+  ],
+  "hashAudit": {
+    "currentOwnerOutputSets": [
+      {
+        "owner": "base-layer",
+        "receiptRole": "base-shuffle-corrective",
+        "checked": 9,
+        "matched": 9,
+        "mismatched": 0
+      },
+      {
+        "owner": "neutral-contracts",
+        "receiptRole": "neutral-player-access",
+        "checked": 3,
+        "matched": 3,
+        "mismatched": 0
+      },
+      {
+        "owner": "retention-level-progression",
+        "receiptRole": "session-level-progression",
+        "checked": 9,
+        "matched": 9,
+        "mismatched": 0
+      },
+      {
+        "owner": "gearbox",
+        "receiptRole": "gearbox-selector-post",
+        "checked": 7,
+        "matched": 7,
+        "mismatched": 0
+      }
+    ],
+    "pointInTimeReceipts": [
+      {
+        "role": "corrected-gate0",
+        "checked": 10,
+        "matchedCurrent": 3,
+        "supersededOrLaterChanged": 7,
+        "interpretation": "Corrected approval, corrective record and KPI remain exact; shared Project docs changed in later owner tasks."
+      },
+      {
+        "role": "neutral-run-catalog",
+        "checked": 4,
+        "matchedCurrent": 2,
+        "supersededOrLaterChanged": 2,
+        "interpretation": "base-run.ts and level-catalog.ts remain exact; contract doc and test are covered by the later 3/3 Neutral player-access receipt."
+      },
+      {
+        "role": "project-selector-authority",
+        "checked": 8,
+        "matchedCurrent": 3,
+        "supersededOrLaterChanged": 5,
+        "interpretation": "Selector decision, Review Guide and docs index remain exact; shared Project docs changed in later checkpoints or excluded concurrent drafts."
+      }
+    ],
+    "keyCurrentArtifacts": [
+      {
+        "path": "assets/app/gameplay/contracts/level-catalog.ts",
+        "sha256": "b3c9715ea4ecf210327ad4444622ffae4ae5112732805d8875f844ca1d90d5ba"
+      },
+      {
+        "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+        "sha256": "da01405037afc8a8331d6692a7c94d3a1bb5852ba4b73d4bd67723800dd0d93b"
+      },
+      {
+        "path": "assets/app/contracts/level-catalog.ts",
+        "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb"
+      },
+      {
+        "path": "assets/app/contracts/base-run.ts",
+        "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397"
+      },
+      {
+        "path": "assets/app/contracts/level-progression.ts",
+        "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea"
+      },
+      {
+        "path": "test/contracts/stage1-contracts.test.ts",
+        "sha256": "aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d"
+      },
+      {
+        "path": "test/retention/level-progression/stage1/session-progression-contract.test.ts",
+        "sha256": "872589b5686c234db769bd91dda6516e3322206e70e29a86c4c79a3de87e08f7"
+      },
+      {
+        "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+        "sha256": "664a4eea189b40e9cd7c6823ee41af762d45dcbf7b2101edfb61fc69020b9f13"
+      },
+      {
+        "path": "docs/project/GATE-0-CORRECTED-APPROVAL-20260720.md",
+        "sha256": "601b81d788982be1b834a6e3edc6cd07b0672949d59589dc1588b92bbce0889e"
+      },
+      {
+        "path": "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+        "sha256": "91dec6e7e4c40993125c4d9036443526fcb02abcd96ae5cc2e29f8135d702704"
+      },
+      {
+        "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+        "sha256": "290a73225d30230a29f9244e4c205baf1b05d10cd379395c3c64aa138e516396"
+      }
+    ]
+  },
+  "semanticAudit": {
+    "configuredLevelCount": 10,
+    "configuredIndices": "0..9",
+    "absentFallbackIndices": [
+      10,
+      51
+    ],
+    "baseShuffle": {
+      "shuffleDraws": "N for N holes",
+      "swapIterations": "N for N holes",
+      "terminalStep": "index 0, swapIndex 0, no-op",
+      "totalConstructionDraws": "tripleCount + holeCount",
+      "assignmentsUnchanged": true,
+      "targetColorQueueUnchanged": true,
+      "cases": "10 configured boards x 3 seeds"
+    },
+    "preparation": {
+      "lockedBaseCalls": 0,
+      "playableBaseCalls": 1,
+      "completedReplayableBaseCalls": 1,
+      "eligibleCallsUseExactSelectedIndex": true,
+      "baseInputKeys": [
+        "levelIndex",
+        "randomSeed"
+      ]
+    },
+    "post": {
+      "canonicalPassProgressionCalls": 1,
+      "factualFailureProgressionCalls": 0,
+      "cancellationProgressionCalls": 0,
+      "baseErrorProgressionCalls": 0,
+      "invalidOrForgedProgressionCalls": 0
+    },
+    "sessionProgression": {
+      "current0Through8AdvancesExactlyOne": true,
+      "current9CompletesCatalog": true,
+      "completedReplayDoesNotAdvance": true,
+      "overlappingSameLevelDoubleAdvance": false
+    },
+    "result": "PASS"
+  },
+  "controlPlaneFindings": [
+    {
+      "id": "QC-S1-CTRL-001",
+      "severity": "blocking",
+      "status": "open",
+      "owner": "neutral-contracts-agent",
+      "manifestPath": ".agent-work/layers/neutral-contracts/tasks/stage1-refreeze-neutral-run-after-reference-rebase.json",
+      "manifestSha256": "e04911417556e53a144610590d89362fc05605257a034703dfc2caf2e71726cb",
+      "manifestState": "completed + needsRevalidation=true",
+      "staleDependencies": [
+        "stage1-refreeze-base-contract-after-reference-rebase (invalidated)"
+      ],
+      "requiredAction": "Create a linked corrective revalidation task against the completed Base shuffle correction, hydrate, rerun affected native/tsx tests and hashes, issue a fresh receipt, then let the orchestrator repair dependencies, repin and handle lifecycle."
+    },
+    {
+      "id": "QC-S1-CTRL-002",
+      "severity": "blocking",
+      "status": "open",
+      "owner": "project-agent",
+      "manifestPath": ".agent-work/layers/project/tasks/stage1-reconcile-selector-progression-authority.json",
+      "manifestSha256": "e5e27cce75cc7d97f9dbb508215dbedf226f37d7e60c67a89c156a2d65e9cecd",
+      "manifestState": "completed + needsRevalidation=true",
+      "staleDependencies": [
+        "stage1-refreeze-base-contract-after-reference-rebase (invalidated)",
+        "stage1-refreeze-neutral-run-after-reference-rebase (needsRevalidation=true)",
+        "stage1-reconcile-meta-after-reference-rebase (invalidated)"
+      ],
+      "requiredAction": "After Neutral correction, rehydrate the stable Project candidate against the corrected chain, preserve the exact selector decision, update learning as required, issue candidate evidence, and let the orchestrator resolve historical lifecycle."
+    },
+    {
+      "id": "QC-S1-CTRL-003",
+      "severity": "blocking",
+      "status": "open",
+      "owner": "gearbox-agent",
+      "manifestPath": ".agent-work/layers/gearbox/tasks/stage1-correct-selector-progression-flow.json",
+      "manifestSha256": "70e97b874feefc9a7cd38341814adf9861af75865f8c509e43a3c9de60d0f706",
+      "manifestState": "completed + needsRevalidation=true",
+      "staleDependencies": [
+        "stage1-refreeze-base-contract-after-reference-rebase (invalidated)",
+        "stage1-refreeze-neutral-run-after-reference-rebase (needsRevalidation=true)",
+        "stage1-reconcile-selector-progression-authority (needsRevalidation=true)",
+        "stage1-replace-finite-catalog-gearbox-contract (invalidated)"
+      ],
+      "requiredAction": "After Neutral and Project correction, create a linked Gearbox revalidation task, hydrate against the current chain, verify seven outputs and native/tsx 10/10, issue a fresh receipt, then let the orchestrator repair dependencies, repin and handle lifecycle."
+    }
+  ],
+  "testMatrix": [
+    {
+      "suite": "Base",
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "native": "PASS 11/11",
+      "tsx": "PASS 11/11"
+    },
+    {
+      "suite": "Neutral",
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "native": "PASS 18/18",
+      "tsx": "PASS 18/18"
+    },
+    {
+      "suite": "session-progression",
+      "path": "test/retention/level-progression/stage1/session-progression-contract.test.ts",
+      "native": "PASS 8/8",
+      "tsx": "PASS 8/8"
+    },
+    {
+      "suite": "Gearbox",
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "native": "PASS 10/10",
+      "tsx": "PASS 10/10"
+    }
+  ],
+  "verification": [
+    {
+      "command": "npm.cmd run example",
+      "exitCode": 0,
+      "result": "PASS; score=100, targetReached=true, actions=3, battlePassProgress=100, claimedTier=1, softCoins=250."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; one retention feature folder validated."
+    },
+    {
+      "command": "node tools/project-framework-learning.mjs validate --project .",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=20, entries=11, actions=0, pendingEntries=11."
+    },
+    {
+      "command": "node tools/project-framework-learning.mjs validate --project . --checkpoint stage1-session-progression-contract-20260721",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=20, entries=11, actions=0, pendingEntries=11."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "PASS; valid=true, errors=0, warnings=13; every warning is context-entry-active-output for the excluded active Project draft."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors."
+    },
+    {
+      "command": "Base import/dependency and Neutral deferred-policy scans",
+      "exitCode": 0,
+      "result": "PASS; zero forbidden dependency/policy hits; Base builder has exactly one local game-kit type import."
+    },
+    {
+      "command": "game-owned TypeScript cross-root import scan",
+      "exitCode": 0,
+      "result": "PASS; zero imports from reference inputs, docs, .agent-work or the framework checkout."
+    },
+    {
+      "command": "rg --files test/retention/level-progression/stage1",
+      "exitCode": 0,
+      "result": "PASS; exactly session-progression-contract.test.ts is active; obsolete finite-progression-contract.test.ts is absent."
+    }
+  ],
+  "executionEnvironment": {
+    "initialSandboxedTestFailure": "spawn EPERM",
+    "approvedRerun": "same eight runtime/suite combinations outside sandbox",
+    "approvedRerunResult": "PASS",
+    "productFailure": false
+  },
+  "outputs": [
+    {
+      "path": "docs/quality/stage1-headless-gate1-coherence/REPORT.md",
+      "bytes": 12853,
+      "sha256": "9950cb9fd758bd17803a2be58885a330649e6b92371c46d916728c20144dc9ca"
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/quality/stage1-headless-gate1-coherence/REPORT.md",
+    "objective": "Restore a dependency-clean, fully revalidated Stage 1 owner chain and submit the stable Project candidate to a new independent QC task.",
+    "expectedEndState": "All current authority-chain manifests are current-ready, fresh receipts and hashes match, all regressions stay green, and a later QC task returns PASS or a new owned FIX_REQUIRED.",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "boundaries": {
+    "targetOutputPackRequired": false,
+    "resourceReportRequired": false,
+    "cocosBrowserPreviewCaptured": false,
+    "googleChromeEvidenceCaptured": false,
+    "playerVisiblePassClaimed": false,
+    "gate1Approved": false,
+    "stage2Opened": false,
+    "runtimeAccepted": false,
+    "standaloneWebAccepted": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stageOpenedByWorker": false,
+    "lifecycleOwner": "orchestrator"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "wroteOnlyQualityDocsAndPrivateQualityWorkspace": true,
+    "producerOutputChanged": false,
+    "frameworkWritePerformed": false,
+    "rawReferenceChanged": false,
+    "gitLifecycleChanged": false
+  },
+  "handoff": {
+    "status": "FIX_REQUIRED",
+    "nextOwner": "orchestrator",
+    "nextAction": "Route QC-S1-CTRL-001 through QC-S1-CTRL-003 to the stable owners in order, preserve historical evidence, repin after accepted corrections, stabilize the Project Gate 1 candidate, then create a fresh independent QC task.",
+    "doNotInfer": "Semantic PASS does not grant task completion, Gate 1 approval, Stage 2 opening, runtime acceptance, player-visible PASS, Git action, framework request or framework mutation."
+  }
+}

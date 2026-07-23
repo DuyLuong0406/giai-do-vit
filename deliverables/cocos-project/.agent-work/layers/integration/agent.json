@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "layerId": "integration",
+  "agentId": "integration-agent",
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": "stage5-integrate-real-capabilities",
+  "lastHydratedAt": "2026-07-23T06:50:48.111Z"
+}

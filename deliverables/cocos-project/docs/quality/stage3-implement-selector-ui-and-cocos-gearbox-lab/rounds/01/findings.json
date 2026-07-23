@@ -1,0 +1,12 @@
+[
+  {
+    "id": "QC-S3-BUILD-001",
+    "dimension": "build",
+    "severity": "critical",
+    "summary": "Fresh Cocos Web Mobile build unavailable: build_start reports Message does not exist: builder - build.",
+    "ownerLayerId": "gearbox",
+    "evidencePaths": [
+      "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/build/build-and-boot.txt"
+    ]
+  }
+]

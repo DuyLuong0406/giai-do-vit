@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "REF-RT-002",
+  "objective": "Observe selector lock behavior and the arrow-browse bounds.",
+  "status": "closed-constrained-unobservable",
+  "actions": [
+    "Browse from level 1 toward level 2 and trigger the locked state.",
+    "Browse to the upper visible bound and back to the lower bound."
+  ],
+  "artifacts": [
+    "01-level-2-locked-tooltip.jpg",
+    "02-selector-upper-bound-level-51.jpg",
+    "03-selector-lower-bound-level-1.jpg"
+  ],
+  "observations": [
+    { "claim": "Level 2 showed a locked-state message before progression unlocked it.", "status": "observed" },
+    { "claim": "Arrow browsing exposed display levels 1 through 51 and stopped at those handler bounds.", "status": "observed" },
+    { "claim": "Saved index 51 initializes display level 52 and can start.", "status": "static-only", "note": "No localStorage was inspected or modified, so the index-51 state was not runtime-injected." },
+    { "claim": "Malformed, negative and numeric-prefix storage cases match the static parser behavior.", "status": "constrained-unobservable", "note": "Storage subcases were intentionally not injected during this capture." }
+  ],
+  "limitations": [
+    "No persistence or reload mutation test was performed.",
+    "Pressed-state styling and exact hit targets were not measured."
+  ]
+}

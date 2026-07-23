@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-revalidate-base-after-neutral-accounting-20260717-receipt",
+  "targetTaskId": "stage1-revalidate-base-after-neutral-accounting",
+  "revalidatesTaskId": "stage1-freeze-base-run-contract",
+  "causedByTaskId": "stage1-correct-neutral-output-accounting",
+  "failureId": "S1-NC-RUN-004-REMOVED-ACCOUNTING",
+  "failureEvidencePath": ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md",
+  "producedAt": "2026-07-17T08:06:41.4791498Z",
+  "status": "ready-for-review",
+  "acceptanceIds": [
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "changedPaths": [
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ACCEPTANCE.md"
+  ],
+  "unchangedReviewedPaths": [
+    "docs/base-layer/GD.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "sha256": "06e5a9eba2452763e4bad2ff31b272ec0429cbc4e19013d9a4b1ab4118bd8f2f"
+    },
+    {
+      "path": "docs/base-layer/DATA.md",
+      "sha256": "1d7ae5addaee0de44d86f43cd2793c583339b9e993c6d51c7248e08ea4cab5a6"
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "sha256": "d551aeedff53a1e0352f156df0677abf3527208dcce77e17e26df6db05ca1435"
+    },
+    {
+      "path": "docs/base-layer/GD.md",
+      "sha256": "0480352aecc43dfa4d8d30816e97c6d99457ff9be51fdfdd1c571912e250292c"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage1-revalidate-base-after-neutral-accounting --json",
+    "tokenEstimate": 39511,
+    "tokenBudget": 50000,
+    "readOrderCount": 30,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "base-layer",
+      "neutral-contracts",
+      "stage1-base-contract-request",
+      "base-contract"
+    ]
+  },
+  "dependencies": {
+    "originalBaseReceiptPath": ".agent-work/layers/base-layer/receipts/stage1-freeze-base-run-contract-20260717.json",
+    "neutralCorrectiveReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-correct-neutral-output-accounting-20260717.json",
+    "neutralContractPaths": [
+      "assets/app/contracts/base-run.ts",
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      "test/contracts/stage1-contracts.test.ts"
+    ]
+  },
+  "revalidation": {
+    "result": "aligned-with-corrected-neutral-contract",
+    "invariant": "removedScrewCount >= completedTargetBoxCount * 3 + temporaryTrayCommittedCount",
+    "errorInvariant": "removed-accounting",
+    "alignment": [
+      "INPUT-OUTPUT.md now states the lower bound and explains why partially filled targets can make removedScrewCount greater.",
+      "DATA.md now makes the disjoint completed-box and committed-tray accounting a terminal count invariant.",
+      "ACCEPTANCE.md now requires the lower bound in every terminal fixture, records the valid BL-CON-005 terminal removedScrewCount of 15, and maps the historical impossible payload to removed-accounting.",
+      "GD.md already described compatible pass/fail behavior and remains byte-for-byte unchanged from the original Base receipt."
+    ]
+  },
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "11 tests passed and 0 failed; the exact historical impossible payload is rejected with removed-accounting while valid pass/fail outputs remain accepted."
+    },
+    {
+      "command": "npm.cmd run example",
+      "exitCode": 0,
+      "result": "The pinned cross-feature vertical-slice example completed successfully."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed and validated one retention feature folder."
+    },
+    {
+      "command": "git diff --check -- docs/base-layer/INPUT-OUTPUT.md docs/base-layer/DATA.md docs/base-layer/ACCEPTANCE.md",
+      "exitCode": 0,
+      "result": "No whitespace errors; Git emitted only the existing LF-to-CRLF working-copy notices."
+    },
+    {
+      "command": "PowerShell Base document ASCII, local Markdown target, BL-CON section-structure and GD hash audit",
+      "exitCode": 0,
+      "result": "All three changed documents are ASCII-clean; every local Markdown target exists; BL-CON-001 through BL-CON-010 each retain fixture, actions, oracle, future test path and evidence; GD.md retains its original receipt hash."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true and errors=0. Expected context-entry-active-output warnings remain for this active revalidation and the concurrently active Gearbox task until orchestrator completion repins affected packs."
+    }
+  ],
+  "reviewGuide": {
+    "objective": "Revalidate the completed Base-owned Gate 1 boundary against the corrected neutral removed-screw accounting rule without opening Stage 2 implementation.",
+    "expectedEndState": "Every Base terminal contract and future fixture accounts for all screws already committed to completed target boxes and the temporary tray, the historical under-reported failure is rejected, and all other Base decisions remain unchanged.",
+    "criticalDecisions": [
+      "The accounting equation is a lower bound, not equality, because partially filled target boxes can hold additional removed screws.",
+      "The reachable BL-CON-005 fixture begins at removed count 14 and reaches removedScrewCount 15 when the fifth tray screw leaves the final authored hole.",
+      "remainingByColor tracks screws not yet committed into completed triples, so it may include screws already removed from plates and parked in tray or partially filled targets.",
+      "This revalidation changes no gameplay flow, input shape, cancellation/error boundary, retention dependency or Gate 1 approval state."
+    ],
+    "reviewOrder": [
+      ".agent-work/failures/stage1-neutral-run-output-removed-accounting.md - confirm the original impossible output and required correction.",
+      "assets/app/contracts/base-run.ts and docs/contracts/STAGE-1-CONTRACTS.md - confirm the canonical corrected neutral invariant.",
+      "docs/base-layer/INPUT-OUTPUT.md - confirm the Base interpretation matches the neutral lower bound.",
+      "docs/base-layer/DATA.md - confirm run-local counters preserve disjoint completed-box and tray accounting.",
+      "docs/base-layer/ACCEPTANCE.md - confirm BL-CON-005 and the shared harness cover both valid and invalid terminal facts.",
+      ".agent-work/layers/base-layer/receipts/stage1-revalidate-base-after-neutral-accounting-20260717.json - confirm hashes and verification evidence."
+    ],
+    "verification": [
+      "Run the focused TypeScript contract test and expect 11/11 passing, including removed-accounting rejection.",
+      "Run the layered-doc validator and expect PASS.",
+      "Run the full workspace validator and expect valid=true with zero errors; active-output warnings clear only after orchestrator completion and repinning.",
+      "Inspect BL-CON-005 and confirm initial removed count 14 becomes terminal count 15, satisfying 15 >= 3 * 3 + 5."
+    ],
+    "knownLimitations": [
+      "This headless revalidation implements no Base runtime, Cocos scene, Lab, player-visible output or QC evidence.",
+      "MECHANICS.md, BALANCING.md, TECH.md, UI-UX.md, ELEMENTS.md and LAB.md remain unopened Stage 2 implementation/QC work.",
+      "The worker does not complete task lifecycle state, clear historical needsRevalidation, create a stage commit or approve Gate 1; those remain orchestrator/developer actions."
+    ],
+    "stageCommit": "none; the orchestrator owns the eventual verified Gate 1 commit after all owner evidence passes",
+    "nextUnopenedGate": "Stage 2 remains unopened until all Stage 1 owners, Gate 1 validators and explicit developer Gate 1 approval pass."
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "Only three Base-owned documents and this private Base receipt were written."
+  }
+}

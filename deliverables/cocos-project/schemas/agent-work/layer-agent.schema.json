@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cocos-foundation.local/schemas/agent-work/layer-agent-v1.json",
+  "title": "Stable Layer Agent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "layerId",
+    "agentId",
+    "runtimeStatus",
+    "activeTaskId",
+    "lastHydratedTaskId"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "layerId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "agentId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "runtimeStatus": {
+      "type": "string",
+      "enum": ["stopped", "running", "missing"]
+    },
+    "activeTaskId": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z][a-z0-9-]{1,95}$"
+    },
+    "lastHydratedTaskId": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z][a-z0-9-]{1,95}$"
+    },
+    "lastHydratedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "defaultCreativeFreedomPercent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}

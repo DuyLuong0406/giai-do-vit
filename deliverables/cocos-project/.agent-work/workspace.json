@@ -1,0 +1,149 @@
+{
+    "schemaVersion":  1,
+    "projectId":  "giai-do-vit",
+    "orchestratorAgentId":  "main-orchestrator",
+    "generatedContextRoot":  ".agent-work/generated/context-packs",
+    "frameworkChangeControl":  {
+                                   "mode":  "snapshot-only",
+                                   "policyPath":  "docs/project/FRAMEWORK-BOUNDARY.md",
+                                   "requestRoot":  ".agent-work/framework-requests",
+                                   "writePolicy":  "explicit-developer-approval-only",
+                                   "branchPrefix":  "codex/",
+                                   "targetBranch":  "main",
+                                   "reviewMethod":  "merge-request"
+                               },
+    "qualityControl":  {
+                           "layerId":  "quality-control",
+                           "policyPath":  "docs/project/QUALITY-POLICY.md",
+                           "defaultCreativeFreedomPercent":  20,
+                           "previewRuntime":  "cocos-browser-preview",
+                           "evidenceBrowser":  "google-chrome",
+                           "defaultEvidenceMode":  "logic-only",
+                           "logicOnlyApproval":  {
+                                                     "approvedBy":  "project developer",
+                                                     "approvedAt":  "2026-07-23T08:47:46.7810741+07:00",
+                                                     "approvalEvidencePath":  "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+                                                     "approvalEvidenceSha256":  "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+                                                     "manualVisualReviewOwner":  "developer",
+                                                     "snapshotPolicyPath":  "docs/project/SNAPSHOT-POLICY.md"
+                                                 }
+                       },
+    "layers":  [
+                   {
+                       "id":  "project",
+                       "kind":  "project",
+                       "writerAgentId":  "project-agent",
+                       "agentDirectory":  ".agent-work/layers/project",
+                       "writeScopes":  [
+                                           "docs/README.md",
+                                           "docs/project",
+                                           "docs/retention/README.md"
+                                       ]
+                   },
+                   {
+                       "id":  "reference",
+                       "kind":  "reference",
+                       "writerAgentId":  "reference-agent",
+                       "agentDirectory":  ".agent-work/layers/reference",
+                       "writeScopes":  [
+                                           "docs/reference"
+                                       ]
+                   },
+                   {
+                       "id":  "base-layer",
+                       "kind":  "base-layer",
+                       "writerAgentId":  "base-layer-agent",
+                       "agentDirectory":  ".agent-work/layers/base-layer",
+                       "writeScopes":  [
+                                           "assets/app/gameplay",
+                                           "docs/base-layer",
+                                           "test/base-layer",
+                                           "extensions/base-layer-lab"
+                                       ]
+                   },
+                   {
+                       "id":  "gearbox",
+                       "kind":  "gearbox",
+                       "writerAgentId":  "gearbox-agent",
+                       "agentDirectory":  ".agent-work/layers/gearbox",
+                       "writeScopes":  [
+                                           "assets/app/gearbox",
+                                           "docs/gearbox",
+                                           "test/gearbox",
+                                           ".game-art/ui/gearbox-selector",
+                                           "extensions/gearbox-lab",
+                                           "docs/evidence/gearbox/selector-ui"
+                                       ]
+                   },
+                   {
+                       "id":  "neutral-contracts",
+                       "kind":  "neutral-contracts",
+                       "writerAgentId":  "neutral-contracts-agent",
+                       "agentDirectory":  ".agent-work/layers/neutral-contracts",
+                       "writeScopes":  [
+                                           "assets/app/contracts",
+                                           "docs/contracts",
+                                           "test/contracts"
+                                       ]
+                   },
+                   {
+                       "id":  "retention-level-progression",
+                       "kind":  "retention-feature",
+                       "writerAgentId":  "retention-level-progression-agent",
+                       "agentDirectory":  ".agent-work/layers/retention-level-progression",
+                       "writeScopes":  [
+                                           "assets/app/retention/level-progression",
+                                           "docs/retention/level-progression",
+                                           "test/retention/level-progression"
+                                       ]
+                   },
+                   {
+                       "id":  "integration",
+                       "kind":  "integration",
+                       "writerAgentId":  "integration-agent",
+                       "agentDirectory":  ".agent-work/layers/integration",
+                       "writeScopes":  [
+                                           "assets/app/bootstrap",
+                                           "assets/app/platform",
+                                           "docs/integration",
+                                           "test/integration",
+                                           "settings/v2/packages",
+                                           "assets/app.meta",
+                                           "assets/app/bootstrap.meta",
+                                           "assets/app/contracts.meta",
+                                           "assets/app/gameplay.meta",
+                                           "assets/app/platform.meta",
+                                           "assets/game-kit.meta",
+                                           "assets/game-kit/src.meta",
+                                           "assets/game-kit/src/contracts.meta",
+                                           "assets/game-kit/src/contracts/inventory.ts.meta",
+                                           "assets/game-kit/src/contracts/service-tokens.ts.meta",
+                                           "assets/game-kit/src/contracts/services.ts.meta",
+                                           "assets/game-kit/src/core.meta",
+                                           "assets/game-kit/src/core/EventHub.ts.meta",
+                                           "assets/game-kit/src/core/FeatureRegistry.ts.meta",
+                                           "assets/game-kit/src/core/FeatureState.ts.meta",
+                                           "assets/game-kit/src/core/Gearbox.ts.meta",
+                                           "assets/game-kit/src/core/RewardGrantService.ts.meta",
+                                           "assets/game-kit/src/core/SaveCoordinator.ts.meta",
+                                           "assets/game-kit/src/core/result.ts.meta",
+                                           "assets/game-kit/src/core/tokens.ts.meta",
+                                           "assets/game-kit/src/index.ts.meta",
+                                           "assets/game-kit/src/services.meta",
+                                           "assets/game-kit/src/services/BridgeAdsService.ts.meta",
+                                           "assets/game-kit/src/services/defaults.ts.meta",
+                                           "assets/game-kit/src/services/storage.ts.meta",
+                                           "assets/app/gearbox.meta"
+                                       ]
+                   },
+                   {
+                       "id":  "quality-control",
+                       "kind":  "quality-control",
+                       "writerAgentId":  "quality-control-agent",
+                       "agentDirectory":  ".agent-work/layers/quality-control",
+                       "writeScopes":  [
+                                           "docs/quality"
+                                       ]
+                   }
+               ]
+}

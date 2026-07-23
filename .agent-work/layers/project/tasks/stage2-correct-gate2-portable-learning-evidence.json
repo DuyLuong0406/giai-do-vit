@@ -40,7 +40,7 @@
   "quality": {
     "mode": "enabling-only"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "causedByTaskId": "stage2-record-gate2-approval",
   "failureEvidencePath": ".agent-work/layers/project/failures/gate2-ignored-cache-evidence-20260722.md",
   "completionEvidencePaths": [

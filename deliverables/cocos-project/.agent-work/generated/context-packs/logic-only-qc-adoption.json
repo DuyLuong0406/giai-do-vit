@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "logic-only-qc-adoption",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Durable project-owner approval and separate snapshot/manual-review boundary for the temporarily adopted logic-only QC contract.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 4000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+      "purpose": "SHA-256-pinned developer authority for the exact logic-only control-plane adoption.",
+      "required": true,
+      "sha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+      "tokenEstimate": 1377
+    },
+    {
+      "path": "docs/project/SNAPSHOT-POLICY.md",
+      "purpose": "Separate developer manual-review snapshot policy that cannot mutate QC or gate state.",
+      "required": true,
+      "sha256": "32865e435d811f3ce859c03bd2a76d07566a0fb3b9861eceee7b1ecedba6bd23",
+      "tokenEstimate": 1745
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.840Z"
+}

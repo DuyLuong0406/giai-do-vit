@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "corrective-visual-gearbox-selector-menu-20260723",
+  "taskId": "corrective-visual-gearbox-selector-menu",
+  "layerId": "gearbox",
+  "agentId": "gearbox-agent",
+  "createdAt": "2026-07-23T15:30:00+07:00",
+  "status": "VERIFIED_BUILD_AND_RUNTIME_SMOKE",
+  "objective": "Correct Gearbox selector/menu visual presentation without changing typed selector/progression contracts.",
+  "acceptance": [
+    {
+      "id": "GBX-S3-UI-UTF8-001",
+      "result": "PASS",
+      "evidence": "GearboxLab.scene now contains valid UTF-8 strings for first-clear reward, selected level, title, instruction and Challenge; a JSON label scan found no question-mark or replacement-glyph markers."
+    },
+    {
+      "id": "GBX-S3-UI-LAYOUT-001",
+      "result": "PASS",
+      "evidence": "Scene label bounds match the approved selector layout spec, preserving diacritics and two-digit level labels."
+    },
+    {
+      "id": "GBX-S3-UI-RESPONSIVE-001",
+      "result": "PASS",
+      "evidence": "Gearbox Cocos component applies SHOW_ALL at 720x1280 and a light-blue page background; both scene cameras use the matching clear color so portrait letterbox bands do not render dark."
+    },
+    {
+      "id": "GBX-S3-UI-CONTRACT-001",
+      "result": "PASS",
+      "evidence": "SelectorModel, progression contracts and serialized component bindings were not changed."
+    }
+  ],
+  "verification": [
+    {
+      "command": "JSON parse and player-facing label scan",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage3/*.test.ts",
+      "result": "PASS: 28 tests passed, 0 failed"
+    },
+    {
+      "command": "Cocos Creator 3.8.8 Build task web-mobile-001 (Web Mobile)",
+      "result": "PASS: fresh build succeeded in 12 seconds and includes GearboxLab.scene plus BaseLayerLab.scene"
+    },
+    {
+      "command": "Cocos Browser Preview runtime smoke",
+      "result": "PASS: selector labels render correctly; level 6 Challenge enters Base; close returns; level 7 shows Chưa mở khóa and disabled Challenge; zero runtime errors"
+    }
+  ],
+  "artifact": {
+    "path": "build/web-mobile-001",
+    "mainConfigSha256": "0B8BA581F33D8873C25CBAEEFB257300661BDD5F6862D82BCC338BAC1099636F",
+    "indexSha256": "B7D94252FD86ACCB2D516208F661CADCC829B2DA9C6C1C60886DF3E042F4CBBA",
+    "scenes": [
+      "db://assets/app/gameplay/lab/BaseLayerLab.scene",
+      "db://assets/app/gearbox/lab/GearboxLab.scene"
+    ]
+  },
+  "runtimeSmoke": {
+    "previewUrl": "http://127.0.0.1:7456/",
+    "result": "PASS",
+    "errors": 0,
+    "logicChecks": [
+      "Vietnamese selector labels are visible without mojibake",
+      "Playable level 6 Challenge enters Base Layer",
+      "Locked level 7 Challenge is disabled and remains in Gearbox"
+    ]
+  },
+  "files": [
+    "assets/app/gearbox/lab/CocosGearboxLabComponent.ts",
+    "assets/app/gearbox/lab/GearboxLab.scene",
+    "docs/gearbox/CORRECTIVE-VISUAL-20260723.md"
+  ],
+  "boundaries": {
+    "baseLayerFilesChanged": false,
+    "typedContractsChanged": false,
+    "configDrivenBehaviorChanged": false,
+    "screenshotOrVisualQcPerformed": false,
+    "frameworkMutationPerformed": false
+  },
+  "handoff": {
+    "status": "READY_FOR_ORCHESTRATOR_BUILD_AND_BROWSER_SMOKE",
+    "nextOwner": "orchestrator",
+    "nextAction": "Developer confirms final visual fidelity; orchestrator refreshes handoff and opens Gate 5 review."
+  }
+}

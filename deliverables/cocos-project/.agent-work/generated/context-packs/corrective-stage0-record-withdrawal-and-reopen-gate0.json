@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-stage0-record-withdrawal-and-reopen-gate0",
+  "ownerLayerId": "project",
+  "purpose": "Failure evidence for corrective task stage0-record-withdrawal-and-reopen-gate0.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1044,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.827Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Failure STAGE0-GATE0-APPROVAL-SUPERSEDED-20260720: The approved full baseline commit contained the withdrawn supplement, so the approval is historical and Gate 0 must reopen.",
+      "required": true,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "stage1-revalidate-neutral-run-after-base-shuffle-parity-20260721",
+  "taskId": "stage1-revalidate-neutral-run-after-base-shuffle-parity",
+  "layerId": "neutral-contracts",
+  "agentId": "neutral-contracts-agent",
+  "createdAt": "2026-07-21T19:05:12.1659353+07:00",
+  "status": "PASS",
+  "findingId": "QC-S1-CTRL-001",
+  "objective": "Revalidate the current Neutral catalog and Base-run authority against the completed Base shuffle source-parity corrective without changing any public Neutral output.",
+  "lifecycle": {
+    "taskStatus": "active",
+    "agentRuntimeStatus": "running",
+    "completionOwner": "orchestrator",
+    "workerCompletedLifecycle": false,
+    "hydration": {
+      "contextPackOrder": [
+        "project-core",
+        "neutral-contracts",
+        "reference",
+        "base-layer",
+        "corrective-stage1-correct-base-shuffle-draw-source-parity"
+      ],
+      "readOrderEntryCount": 25,
+      "readOrderCompletedInOrderBeforeActivation": true,
+      "tokenEstimate": 63668,
+      "tokenBudget": 150000,
+      "activatedThroughWorkspaceControlPlane": true
+    }
+  },
+  "dependencies": {
+    "taskIds": [
+      "stage1-refreeze-neutral-run-after-reference-rebase",
+      "stage1-correct-base-shuffle-draw-source-parity"
+    ],
+    "requestIds": [],
+    "baseCorrectiveTask": {
+      "taskId": "stage1-correct-base-shuffle-draw-source-parity",
+      "status": "completed",
+      "needsRevalidation": false,
+      "receiptPath": ".agent-work/layers/base-layer/receipts/stage1-correct-base-shuffle-draw-source-parity-20260721.json",
+      "receiptSha256": "c5eaf1d49f29a9976375ee6c344103f47a78353c494eb3ed869f52184cb1fa1f"
+    },
+    "staleDependencyDisposition": "The new revalidation task directly depends on the completed Base corrective, superseding the old Neutral task's historical invalidated-Base dependency for current revalidation. Historical dependency records remain unchanged."
+  },
+  "authorityAudit": {
+    "compiledSource": {
+      "path": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/index.5c69d.js",
+      "sha256": "3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907",
+      "loopAnchor": "for(var e=t.length-1;e>=0;e--)",
+      "result": "PASS"
+    },
+    "baseCorrectiveOutputs": {
+      "declared": 9,
+      "currentHashMatches": 9,
+      "result": "PASS"
+    },
+    "neutralRunReceipt": {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "sha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810",
+      "currentRunCatalogAnchorsMatched": 2,
+      "currentRunCatalogAnchorsDeclared": 2,
+      "result": "PASS"
+    },
+    "neutralPlayerAccessReceipt": {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-player-level-access-contract-20260721.json",
+      "sha256": "185c854b709d0bf911d9ed6df271e82e57a9278457dd115f6d94862c71b091e6",
+      "currentSupersedingOutputsMatched": 3,
+      "currentSupersedingOutputsDeclared": 3,
+      "result": "PASS"
+    }
+  },
+  "publicNeutralOutputs": [
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "bytes": 29766,
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397",
+      "authority": "neutral-run receipt",
+      "changedByThisTask": false
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "bytes": 24451,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb",
+      "authority": "neutral-run receipt",
+      "changedByThisTask": false
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "bytes": 10917,
+      "sha256": "34a342a7161b210f4908ea5697afaf8d409e8df4d60c45b315675eb5a2ad18ea",
+      "authority": "neutral player-access receipt",
+      "changedByThisTask": false
+    },
+    {
+      "path": "assets/app/contracts/first-clear-handoff.ts",
+      "bytes": 1851,
+      "sha256": "b7edf02818ea5df161a333d33d5d59a50fa4515fca4bf0f4f83f349820e5ccca",
+      "authority": "current neutral context anchor",
+      "changedByThisTask": false
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "bytes": 18880,
+      "sha256": "f631dd5d5ac593a183578274df5acb98f81c4410b83ff9f003bbcdf1c88e37cc",
+      "authority": "neutral player-access receipt",
+      "changedByThisTask": false
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "bytes": 42388,
+      "sha256": "aec065f52da754147c4d66d8a9a2349ddbf4145eaa9ba262e4956d92e945d49d",
+      "authority": "neutral player-access receipt",
+      "changedByThisTask": false
+    }
+  ],
+  "baseCorrectiveAudit": {
+    "implementationPath": "assets/app/gameplay/contracts/level-catalog.ts",
+    "implementationSha256": "b3c9715ea4ecf210327ad4444622ffae4ae5112732805d8875f844ca1d90d5ba",
+    "focusedTestPath": "test/base-layer/stage1/level-catalog-contract.test.ts",
+    "focusedTestSha256": "da01405037afc8a8331d6692a7c94d3a1bb5852ba4b73d4bd67723800dd0d93b",
+    "privateSemanticDelta": {
+      "shuffleLoop": "index >= 0",
+      "shuffleDrawCount": "holeCount",
+      "swapCount": "holeCount",
+      "totalConstructionDrawCount": "tripleCount + holeCount",
+      "terminalStep": "index=0, swapIndex=0, no-op",
+      "randomDrawAfterTerminalStep": false
+    },
+    "preserved": {
+      "assignmentOrder": true,
+      "targetColorQueue": true,
+      "initialStateDigest": true,
+      "publicTraceShape": true,
+      "tenLevelCatalogIdentity": true,
+      "neutralRunInputShape": true,
+      "neutralRunOutputShape": true,
+      "neutralBaseRunErrorUnion": true,
+      "neutralCatalogShapes": true
+    },
+    "boardSeedCases": 30,
+    "sourceParityOracleCases": 30,
+    "withoutTerminalNoOpComparisonCases": 30,
+    "levelEightPinnedFixtures": [
+      {
+        "randomSeed": 0,
+        "assignmentDigest": "96914d7fa6c722290b737198dcd493554803e204edbff3db00846297bac12e43",
+        "targetColorQueueDigest": "2e2330b499754ce9f999658fdb912713eae34b10e5bdcf22b678042ab6105367",
+        "initialStateDigest": "512f23270b39119e76adc364770e03b51f27e02c1df0bab78627f56a01b17e6e"
+      },
+      {
+        "randomSeed": 305419896,
+        "assignmentDigest": "357580c5676f4ad3a187fb0b62b27a5a1b443b97005d508c877cb06aaa6f45c3",
+        "targetColorQueueDigest": "894160907713b291d33caab8eceff9f143abf497963a9aabcaeb3581e53b5020",
+        "initialStateDigest": "1683501f6692caf5c71426207e134c7b13b24bf1f2cbaf54dfe184e12ce05bb5"
+      },
+      {
+        "randomSeed": 3735928559,
+        "assignmentDigest": "6bc3c1c329ea5759acb55eaa588a78918fb7674de53c6bd8347ce6853dddff5b",
+        "targetColorQueueDigest": "4870ec3e0753e30e32aac01c08c3f76def3017c605b25a9601b0c59e0d93b2d5",
+        "initialStateDigest": "da22d768bc9690c123775da8d94f98a5f1ac5a1710f24344fac570677cfbaa29"
+      }
+    ],
+    "result": "PASS"
+  },
+  "acceptance": {
+    "acceptanceIds": [
+      "QC-S1-CTRL-001",
+      "NC-CATALOG-001",
+      "NC-CATALOG-002",
+      "NC-RUN-001",
+      "NC-RUN-002",
+      "NC-RUN-003",
+      "NC-RUN-004",
+      "NC-RUN-005",
+      "NC-RUN-006",
+      "NC-RUN-007",
+      "NC-RUN-008",
+      "NC-RUN-009",
+      "NC-RUN-010"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "result": "PASS"
+  },
+  "verification": {
+    "runtimeMatrix": [
+      {
+        "suite": "Neutral",
+        "path": "test/contracts/stage1-contracts.test.ts",
+        "native": "PASS 18/18",
+        "tsx": "PASS 18/18"
+      },
+      {
+        "suite": "Base",
+        "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+        "native": "PASS 11/11",
+        "tsx": "PASS 11/11"
+      },
+      {
+        "suite": "Gearbox",
+        "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+        "native": "PASS 10/10",
+        "tsx": "PASS 10/10"
+      },
+      {
+        "suite": "session progression",
+        "path": "test/retention/level-progression/stage1/session-progression-contract.test.ts",
+        "native": "PASS 8/8",
+        "tsx": "PASS 8/8"
+      }
+    ],
+    "example": "PASS; score=100, targetReached=true, actions=3, battle-pass progress=100/tier 1 claimed, softCoins=250",
+    "layeredDocs": "PASS; one retention feature folder validated",
+    "workspaceFull": {
+      "valid": true,
+      "errors": 0,
+      "warnings": 13,
+      "warningDisposition": "Expected context-entry-active-output warnings owned only by active Project task stage1-prepare-gate1-candidate.",
+      "tasks": 51,
+      "activeTasks": 2
+    },
+    "diffCheck": "PASS; zero whitespace errors on current public Neutral outputs",
+    "forbiddenDependencyScans": {
+      "neutralCrossLayerImportMatches": 0,
+      "baseForbiddenDependencyMatches": 0,
+      "focusedTestSkipOrOnlyMatches": 0,
+      "baseImportCount": 1,
+      "baseOnlyImport": "../../../game-kit/src/core/result.ts",
+      "result": "PASS"
+    }
+  },
+  "manifestDisposition": {
+    "authoritativeManifestPath": ".agent-work/layers/neutral-contracts/tasks/stage1-refreeze-neutral-run-after-reference-rebase.json",
+    "beforeSha256": "e04911417556e53a144610590d89362fc05605257a034703dfc2caf2e71726cb",
+    "afterSha256": "e258ea27267d863bc8d95c43cb4d6e5a27ad8608aacd1fd590f52aa1c4900282",
+    "beforeNeedsRevalidation": true,
+    "afterNeedsRevalidation": false,
+    "onlyFieldChanged": "needsRevalidation",
+    "historicalOrSupersededFlagsCleared": false,
+    "newTaskLifecycleLeftActiveForOrchestrator": true
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "publicNeutralOutputChanged": false,
+    "qcFindingResolved": "QC-S1-CTRL-001",
+    "gate1Claimed": false,
+    "stage2Opened": false
+  },
+  "handoff": {
+    "disposition": "PASS",
+    "workerMustNotCompleteTask": true,
+    "workerCompletedTask": false,
+    "workerCommitted": false,
+    "nextOwner": "orchestrator",
+    "nextAction": "Verify this receipt SHA-256, preserve the new task as the direct Base-corrective dependency bridge, then complete lifecycle and route the dependent Project revalidation.",
+    "nextUnopenedGate": "Gate 1"
+  }
+}

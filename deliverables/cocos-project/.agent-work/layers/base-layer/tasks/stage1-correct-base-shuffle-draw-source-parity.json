@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-correct-base-shuffle-draw-source-parity",
+  "layerId": "base-layer",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Correct Base shuffle draw and swap source parity",
+  "acceptanceIds": [
+    "BL-CON-003"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gameplay/contracts/level-catalog.ts",
+    "docs/base-layer/MECHANICS.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/TECH.md",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/LAB.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    "test/base-layer/stage1/level-catalog-contract.test.ts"
+  ],
+  "contextPackIds": [
+    "base-layer",
+    "base-contract",
+    "stage0-base-config-baseline",
+    "stage0-reference-config-baseline",
+    "stage1-approved-gate0-base-handoff",
+    "corrective-stage1-refreeze-base-contract-after-reference-rebase",
+    "corrective-stage1-correct-base-shuffle-draw-source-parity"
+  ],
+  "tokenBudget": 150000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-corrected-gate0-approval",
+      "stage0-rebase-source-aligned-base-design",
+      "stage0-rebase-reference-after-supplement-withdrawal",
+      "stage0-rebase-qc-targets-to-current-evidence",
+      "stage1-refreeze-base-contract-after-reference-rebase"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage1-refreeze-base-contract-after-reference-rebase",
+  "failureEvidencePath": ".agent-work/layers/base-layer/failures/stage1-base-shuffle-draw-source-parity-20260721.md",
+  "completionEvidencePaths": [
+    ".agent-work/layers/base-layer/receipts/stage1-correct-base-shuffle-draw-source-parity-20260721.json"
+  ]
+}

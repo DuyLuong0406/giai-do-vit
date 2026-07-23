@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "taskId": "stage5-integrate-real-capabilities",
+  "layerId": "integration",
+  "status": "verified",
+  "acceptance": {
+    "INT-S5-001": "pass: canonical shipped catalog validates to ten entries",
+    "INT-S5-002": "pass: real progression, Base adapter, two-phase Gearbox, save and reload compose",
+    "INT-S5-003": "pass: duplicate completed level returns replay without persistence effect",
+    "INT-S5-004": "pass: missing composition returns explicit runtime-not-configured",
+    "INT-S5-005": "pass: GameBootstrap injects serialized catalog and Cocos Base bridge",
+    "INT-S5-006": "pass: typed SaveCoordinator failure remains an explicit Post failure",
+    "INT-S5-007": "pass: feature registration is sealed in the composition root"
+  },
+  "verification": {
+    "command": "node tools/run-typescript.mjs --test test/integration/stage5/*.test.ts",
+    "result": "5/5 passed",
+    "mode": "logic-only",
+    "visualClaim": false
+  },
+  "changedPaths": [
+    "assets/app/bootstrap/createGameRuntime.ts",
+    "assets/app/bootstrap/GameBootstrap.ts",
+    "docs/integration/STAGE5-REVIEW-GUIDE.md",
+    "test/integration/stage5/runtime-composition.test.ts"
+  ],
+  "limitations": [
+    "Default storage is process-local MemoryStorageService; platform storage remains injectable.",
+    "No visual or screenshot acceptance is claimed."
+  ]
+}

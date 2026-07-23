@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-correct-level-config-baseline",
+  "layerId": "reference",
+  "kind": "corrective",
+  "status": "invalidated",
+  "title": "Correct Stage 0 reference baseline for config-driven ten-level scope",
+  "acceptanceIds": [
+    "REF-CONFIG-001",
+    "REF-ELEMENT-001",
+    "REF-LEVEL-001",
+    "REF-TARGET-001",
+    "REF-CONFLICT-001",
+    "REF-INTAKE-001",
+    "REF-ANALYSIS-001",
+    "REF-COVERAGE-001",
+    "REF-FLOW-001",
+    "REF-ASSET-001"
+  ],
+  "plannedWritePaths": [
+    "docs/reference/SOURCES.md",
+    "docs/reference/GAMEPLAY.md",
+    "docs/reference/UI-FLOW.md",
+    "docs/reference/META.md",
+    "docs/reference/INTAKE.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/CONFLICTS.md",
+    "docs/reference/PORTING.md",
+    "docs/reference/REVIEW-GUIDE.md",
+    "docs/reference/evidence",
+    "docs/reference/product",
+    "docs/reference/base-layer",
+    "docs/reference/gearbox",
+    "docs/reference/retention"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "reference",
+    "corrective-stage0-reference-local-verification-corrective",
+    "corrective-stage0-correct-level-config-baseline"
+  ],
+  "tokenBudget": 60000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-reference-intake",
+      "stage0-reference-local-verification-corrective"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage0-reference-local-verification-corrective",
+  "failureEvidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+  "completionEvidencePaths": [
+    "docs/reference/INTAKE.md",
+    "docs/reference/REFERENCE-ANALYSIS.md",
+    "docs/reference/CONFLICTS.md",
+    "docs/reference/base-layer/CONFIG-CENSUS.md",
+    "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+    "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+    "docs/reference/base-layer/source-config-census.json",
+    "docs/reference/base-layer/source-layout-census.json",
+    ".agent-work/layers/reference/receipts/stage0-correct-level-config-baseline-20260720.json"
+  ],
+  "invalidation": {
+    "failureId": "STAGE0-REFERENCE-SUPPLEMENT-WITHDRAWN-20260720",
+    "summary": "Developer withdrew the supplemental package and replaced its target authority with runtime evidence plus eleven new portrait references.",
+    "evidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+    "invalidatedAt": "2026-07-20T10:10:47.668Z"
+  }
+}

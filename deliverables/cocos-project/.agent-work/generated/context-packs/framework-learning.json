@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "framework-learning",
+  "ownerLayerId": "project",
+  "purpose": "Small, explicitly selected context for recording project evidence and reviewing framework-improvement actions without loading unrelated layer history.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 50000,
+  "dependsOn": [
+    "project-core"
+  ],
+  "entries": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "purpose": "Canonical project learning ledger and final framework disposition checklist.",
+      "required": true,
+      "sha256": "53f62c2f5e873f119cc53275244fd89b9157aeb016fd3da8cc1c7eb22c88ce2f",
+      "tokenEstimate": 37456
+    },
+    {
+      "path": ".agents/skills/develop-game-in-stages/references/project-framework-learning.md",
+      "purpose": "Mandatory checkpoint, ownership and final-review procedure.",
+      "required": true,
+      "sha256": "c3b8531f57ceeaa5f893b20d35751ca370851acc81226a83378eed5e0b787a3a",
+      "tokenEstimate": 839
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.833Z"
+}

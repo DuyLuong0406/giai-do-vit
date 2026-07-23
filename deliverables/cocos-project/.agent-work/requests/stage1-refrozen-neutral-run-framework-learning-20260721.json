@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-refrozen-neutral-run-framework-learning-20260721",
+  "sourceLayerId": "neutral-contracts",
+  "targetLayerId": "project",
+  "originatingTaskId": "stage1-refreeze-neutral-run-after-reference-rebase",
+  "title": "Record framework learning from corrected Neutral run refreeze",
+  "requestedBehavior": "Add a project-owned learning checkpoint for the independently audited Neutral shared run/catalog refreeze; reuse existing entries where supported and record reusable contract parity or adversarial validation practice without authorizing framework mutation.",
+  "requestedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "acceptanceCriteria": [
+    "A unique checkpoint names the current Neutral task and audited receipt",
+    "Existing learning entries are reused or updated without unsupported duplication",
+    "No progression approval, framework mutation, Gate 1, Stage 2 or runtime approval is claimed"
+  ],
+  "evidencePaths": [
+    ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-catalog.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "status": "completed",
+  "targetTaskId": "stage1-record-refrozen-neutral-run-learning",
+  "receiptPath": ".agent-work/layers/project/receipts/stage1-record-refrozen-neutral-run-learning-20260721.json"
+}

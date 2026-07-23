@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-normalize-config-driven-base-design-20260720-receipt",
+  "targetTaskId": "stage0-normalize-config-driven-base-design",
+  "causedByTaskId": "stage1-revalidate-base-after-neutral-accounting",
+  "failureEvidencePath": ".agent-work/failures/stage0-level-config-baseline-change-20260720.md",
+  "producedAt": "2026-07-20T04:21:43.8078203Z",
+  "status": "ready-for-review",
+  "acceptanceIds": [
+    "BL-GD-001",
+    "BL-CONFIG-001",
+    "BL-CONFIG-002",
+    "BL-ELEMENT-001",
+    "BL-LEVEL-001",
+    "BL-LEVEL-002",
+    "BL-DURATION-001",
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "changedPaths": [
+    "docs/base-layer/GD.md",
+    "docs/base-layer/MECHANICS.md",
+    "docs/base-layer/BALANCING.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ELEMENTS.md",
+    "docs/base-layer/UI-UX.md",
+    "docs/base-layer/TECH.md",
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/LEVEL-CONFIG.md",
+    "docs/base-layer/LEVEL-CATALOG.md",
+    "docs/base-layer/CONFIG-CENSUS.md",
+    "docs/base-layer/config/level-config.schema.json",
+    "docs/base-layer/config/level-catalog.proposed.json",
+    "docs/base-layer/LAB.md",
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/base-layer/REVIEW-GUIDE.md"
+  ],
+  "privateSupportPaths": [
+    ".agent-work/layers/base-layer/scratch/extract-plate-archetypes.mjs",
+    ".agent-work/layers/base-layer/scratch/validate-level-catalog.mjs",
+    ".agent-work/layers/base-layer/receipts/stage0-normalize-config-driven-base-design-20260720.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/base-layer/GD.md",
+      "sha256": "4599832bc351c44b3fa816212260e9cf0d6423e2cdab7e31b6f7cf1337352321"
+    },
+    {
+      "path": "docs/base-layer/MECHANICS.md",
+      "sha256": "0436ec3fffb357d53f5b5756ab4978f8bc1ff3d784b0728c54c3fccfdee75dc1"
+    },
+    {
+      "path": "docs/base-layer/BALANCING.md",
+      "sha256": "834d79393c8ee7a97c2393d89a7cde2804093c01056b41708c6fa4c8ef802cf0"
+    },
+    {
+      "path": "docs/base-layer/DATA.md",
+      "sha256": "061eafa965006296392c7662c5892348671b493c479f34430a1306cf0ac0bd42"
+    },
+    {
+      "path": "docs/base-layer/ELEMENTS.md",
+      "sha256": "d04932a4b947b1f83fc3fb9686ce5cd4c7fc8eb0c22cfa03f5e0fce29fbcc570"
+    },
+    {
+      "path": "docs/base-layer/UI-UX.md",
+      "sha256": "cac6f3e7dae9a2c7908aa670adf10d9b116d87f86213ad3999ad294247695a13"
+    },
+    {
+      "path": "docs/base-layer/TECH.md",
+      "sha256": "c5bcc955cf2589cd296253a1c982f871201793da9e84575b050a8070ba8b016b"
+    },
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "sha256": "eac9290a859b75e8ae2c923907640fd0bd716a3d0c8a58becdcfb8b39f972215"
+    },
+    {
+      "path": "docs/base-layer/LEVEL-CONFIG.md",
+      "sha256": "52ea42eeb2d97612da70dd46f36449ab93ba386c37b97ef36ac6c7caaa232233"
+    },
+    {
+      "path": "docs/base-layer/LEVEL-CATALOG.md",
+      "sha256": "b84fa1907be8230651916277dc6e222d88c189662f9d144a05b8016081d345e6"
+    },
+    {
+      "path": "docs/base-layer/CONFIG-CENSUS.md",
+      "sha256": "1d0d4a4e0a105a7690e9399fb8ebc24e7624c440f056e4f11630684996182e1b"
+    },
+    {
+      "path": "docs/base-layer/config/level-config.schema.json",
+      "sha256": "73b5ddbc61df27067166e5e9207cba0fa70d3b40b1141c274676c9cad7e73384"
+    },
+    {
+      "path": "docs/base-layer/config/level-catalog.proposed.json",
+      "sha256": "515354118ed65b89a69c9683d58e82af00ba1c9d0fe68afe1080db84bfba6f9d"
+    },
+    {
+      "path": "docs/base-layer/LAB.md",
+      "sha256": "28f111baa01704fac3c603592e6dd9319320a8d8bbf88c7ccb2fee5547445a6a"
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "sha256": "1469b2bb2e62dfed5b1089c05ba51b757b69fdcafc5092e75a43f64ba13dd9f1"
+    },
+    {
+      "path": "docs/base-layer/REVIEW-GUIDE.md",
+      "sha256": "f35e7fbadafddde05d73cd4fde3e169288d2d5c84e2f731d83b09d421a83db0a"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage0-normalize-config-driven-base-design --json",
+    "performedBy": "orchestrator",
+    "tokenEstimate": 68684,
+    "tokenBudget": 90000,
+    "readOrderCount": 43,
+    "readEveryEntryInOrder": true,
+    "stableWorkerRereadAfterResume": true,
+    "contextPackOrder": [
+      "base-layer",
+      "stage1-base-contract-request",
+      "neutral-contracts",
+      "base-contract",
+      "reference",
+      "stage0-reference-config-baseline",
+      "stage0-level-target-source",
+      "stage0-quality-target-baseline",
+      "corrective-stage0-normalize-config-driven-base-design"
+    ]
+  },
+  "dependencies": {
+    "correctedReferenceTaskId": "stage0-correct-level-config-baseline",
+    "providerArchiveTaskId": "stage0-verify-provider-archive-1079",
+    "qualityTargetTaskId": "stage0-catalog-level-targets",
+    "preservedPriorBaseTaskId": "stage1-revalidate-base-after-neutral-accounting",
+    "referenceEvidence": [
+      "docs/reference/base-layer/CONFIG-CENSUS.md",
+      "docs/reference/base-layer/ELEMENT-CONFIG-MAP.md",
+      "docs/reference/base-layer/LEVEL-EVIDENCE.md",
+      "docs/reference/base-layer/source-config-census.json",
+      "docs/reference/base-layer/source-layout-census.json",
+      "docs/reference/evidence/targets-20260720/manifest.json",
+      "docs/reference/evidence/provider-archive-20260720/ARCHIVE-VERIFICATION.md"
+    ],
+    "qualityEvidence": [
+      "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+      "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
+      "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+      "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md"
+    ]
+  },
+  "providerArchiveRevalidation": {
+    "archivePath": "inputs/game-reference-archive-20260720/archive/giai-do-vit__1079.zip",
+    "archiveBytes": 4690453,
+    "archiveSha256": "2204f538ece872e2b608cb51d14bd2d3c7868ae57b1ecac9b99b9c1bef75d631",
+    "exactFileMatches": 99,
+    "mismatches": 0,
+    "archiveOnlyPaths": 0,
+    "canonicalOnlyPayloadPaths": 0,
+    "unsafePaths": 0,
+    "impact": "The archive strengthens provider provenance but changes no Base config, layout, asset, runtime, target-conflict or acceptance conclusion. Rehydration was required; invalidation was not."
+  },
+  "catalogSummary": {
+    "catalogId": "giai-do-vit.base-levels",
+    "configVersion": "1.0.1-gate0-proposed",
+    "status": "replacement-gate-0-proposal",
+    "explicitLevelCount": 10,
+    "levelRevision": 2,
+    "sourceLayoutCount": 8,
+    "configuredPhaseCount": 13,
+    "configuredPlateInstanceCount": 122,
+    "configuredHoleCount": 462,
+    "expectedFirstClearSeconds": 1800,
+    "durationBandSeconds": {
+      "minimum": 1620,
+      "maximum": 1980
+    },
+    "explicitReuse": {
+      "level-09": "Customs2",
+      "level-10": "Customs3"
+    },
+    "typedRegistryCounts": {
+      "safeAreaProfiles": 1,
+      "copyRefs": 3
+    },
+    "screwAssignment": {
+      "scope": "per-phase",
+      "policy": "seeded-per-phase-triples-fisher-yates-reverse-hole-order",
+      "streamOrder": "single-stream-configured-phase-order",
+      "declaredSeedCount": 3,
+      "seededPhaseInventoryChecks": 39
+    },
+    "implicitFallbackAllowed": false,
+    "constructionFromScreenshotOrOutputAllowed": false
+  },
+  "correctiveAuditFindings": [
+    {
+      "severity": "P1",
+      "id": "phase-color-assignment-scope",
+      "finding": "The superseded whole-level shuffle could split complete triples across phases; Level 3 seed 0 phase 1 reproduced yellow=2, green=4, pink=6, orange=5 and brown=4.",
+      "correction": "All ten levels now require per-phase triple inventories and phase-local shuffles while consuming one deterministic stream continuously in configured phase order. The semantic validator checks 13 phases across three declared seeds (39 inventories).",
+      "remainingGate": "Triple-count divisibility is not action-order solvability; Stage 2 still requires a deterministic solver or approved legal replay."
+    },
+    {
+      "severity": "P1",
+      "id": "unresolved-typed-references",
+      "finding": "Safe-area, gameplay/tutorial copy and selected tutorial/QC targets were named but not closed over typed registries and manifest coverage.",
+      "correction": "The schema/catalog now own one typed safe-area profile and three typed English-default copy references. Semantic validation resolves safe-area/copy/tutorial targets, phase targets and level QC target membership plus normalized-manifest level coverage."
+    }
+  ],
+  "verification": [
+    {
+      "command": "node .agent-work\\layers\\base-layer\\scratch\\validate-level-catalog.mjs",
+      "exitCode": 0,
+      "result": "valid=true; AJV draft 2020-12 PASS; configVersion=1.0.1-gate0-proposed; levels=10; phases=13; sourceLayouts=8; expectedFirstClearSeconds=1800; declaredSeeds=3; seededPhaseInventoryChecks=39; legacyGlobalLevel03Seed0Phase01Counts=yellow:2,green:4,pink:6,orange:5,brown:4; semanticAssertions=1518."
+    },
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference --json",
+      "exitCode": 0,
+      "result": "valid-with-gaps; errors=0; warnings=0; six declared original-package gaps."
+    },
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference-supplement-20260720 --json",
+      "exitCode": 0,
+      "result": "valid-with-gaps; errors=0; warnings=0; five declared supplemental-package gaps."
+    },
+    {
+      "command": "node tools\\validate-reference-package.mjs --package inputs\\game-reference-archive-20260720 --json",
+      "exitCode": 0,
+      "result": "valid-with-gaps; errors=0; warnings=0; five declared archive-package gaps."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "Node JSON parse and ten-level summary over schema/catalog",
+      "exitCode": 0,
+      "result": "Both JSON files parsed; indices 0..9, IDs level-01..level-10, phase/plate/hole/duration and QC target summaries were readable."
+    },
+    {
+      "command": "PowerShell Markdown local-link audit over docs/base-layer/*.md",
+      "exitCode": 0,
+      "result": "54 local links across 14 Base documents resolved."
+    },
+    {
+      "command": "PowerShell acceptance-ID audit over docs/base-layer/ACCEPTANCE.md",
+      "exitCode": 0,
+      "result": "17/17 task acceptance IDs present."
+    },
+    {
+      "command": "PowerShell planned-write-path audit",
+      "exitCode": 0,
+      "result": "16/16 planned Base output paths exist."
+    },
+    {
+      "command": "git diff --check -- docs/base-layer .agent-work/layers/base-layer",
+      "exitCode": 0,
+      "result": "No whitespace errors; Git emitted only working-copy line-ending notices."
+    }
+  ],
+  "orchestratorVerificationRequired": [
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "workerResult": "EPERM: operation not permitted, open D:\\workspace\\cocos-games\\giai-do-vit\\.agent-work\\cache\\file-hashes.json",
+      "retryPolicy": "Not retried by the worker. Orchestrator must run after receipt review, task completion and context-pack repinning."
+    }
+  ],
+  "designDecisions": [
+    "Every run input remains exactly immutable levelIndex plus uint32 randomSeed; Base resolves the exact explicit catalog entry before interaction.",
+    "The ten-entry catalog is project-owned proposed design. Eight source layouts remain immutable compiled-build evidence, and Levels 9/10 are explicit objects rather than runtime modulo fallback.",
+    "The target-first unified seven-position rack has five playable and two locked visible positions; matching removes deterministic triples. This deliberately supersedes, pending Gate 0 approval, the source three target boxes plus five-slot tray.",
+    "Levels 2, 5 and 9 explicitly enable rotation; Levels 3 through 5 use proposed ordered phases or locks exactly where catalogued.",
+    "The Levels 2 through 5 300-second display timer clamps at zero and continues. It is never the 30-minute balance budget and never terminal.",
+    "The ten first-clear targets are 90, 120, 180, 180, 210, 180, 210, 240, 180 and 210 seconds, totaling 1,800 seconds with a separately defined playtest protocol.",
+    "Every phase owns a triple-complete color inventory; phase-local shuffles consume one continuous deterministic stream in configured phase order. This is triple-count compatibility only, and Stage 2 still owes a solver or approved legal replay.",
+    "Safe-area, gameplay/tutorial copy and tutorial/QC targets resolve through typed registries and normalized target coverage; missing or mismatched references fail validation.",
+    "Screenshots, OCR, captured scene state and prior RunOutput have zero level-construction authority. Shipping runtime must use a packaged project-owned expanded snapshot.",
+    "Result reactions, +50, coins, map, energy, shop and progression are outside Base; QC metadata does not transfer ownership.",
+    "The earlier neutral TypeScript contract is preserved historical evidence and must be revalidated by its owner after replacement Gate 0 approval."
+  ],
+  "reviewGuide": {
+    "path": "docs/base-layer/REVIEW-GUIDE.md",
+    "objective": "Review an evidence-traceable configuration-only Base design for ten explicit levels and approximately thirty minutes without mistaking Stage 0 validation for runtime or visual approval.",
+    "expectedEndState": "All executable elements and levels are config-owned, output/screenshots are non-authoritative, source-versus-target proposals are explicit, acceptance oracles are complete and Stage 1/2 remain unopened.",
+    "stageCommit": "Orchestrator-owned and pending after all reopened Stage 0 owners and validators pass.",
+    "nextUnopenedGate": "Replacement Gate 0 developer approval; Stage 1 neutral-contract revalidation follows only after approval."
+  },
+  "knownLimitations": [
+    "No Base runtime, Cocos scene, BaseLayerLab implementation, solver/legal replay, gameplay test or standalone web build is produced by this task.",
+    "No Cocos Browser Preview or Google Chrome fidelity/game-feel/balance PASS is claimed.",
+    "Target-only rack, HUD, lock and phase-dot resources, font/copy, actual landscape viewport and Levels 6 through 10 board targets remain future resource/QC blockers.",
+    "Cocos 2-to-3 physics, collision ordering, simultaneous input, transfer easing, audio mix and performance remain Stage 2 evidence obligations.",
+    "The worker does not complete lifecycle state, repin packs, create a stage commit or approve a gate."
+  ],
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false,
+    "targetCatalogAvailable": true,
+    "futurePlayerVisiblePreflight": "blocked"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "shippingRuntimeReadsDocsOrInputs": false,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "All planned writes are Base-owned game documentation/config plus private Base scratch/receipt evidence."
+  }
+}

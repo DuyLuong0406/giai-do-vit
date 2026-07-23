@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-freeze-base-run-contract-20260717-receipt",
+  "requestId": "stage1-freeze-base-run-contract-20260717",
+  "targetTaskId": "stage1-freeze-base-run-contract",
+  "producedAt": "2026-07-17T07:42:11.9843024Z",
+  "status": "ready-for-review",
+  "acceptanceIds": [
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "changedPaths": [
+    "docs/base-layer/INPUT-OUTPUT.md",
+    "docs/base-layer/GD.md",
+    "docs/base-layer/DATA.md",
+    "docs/base-layer/ACCEPTANCE.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/base-layer/INPUT-OUTPUT.md",
+      "sha256": "4a44608b05c9cdf7ae446ce0894bd6162a289bf40b6652073e625a4c2cda47ab"
+    },
+    {
+      "path": "docs/base-layer/GD.md",
+      "sha256": "0480352aecc43dfa4d8d30816e97c6d99457ff9be51fdfdd1c571912e250292c"
+    },
+    {
+      "path": "docs/base-layer/DATA.md",
+      "sha256": "90b3c44c93011f162739eb2151855123256addc82a0f3ef1fcdb02d963ebc5c5"
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "sha256": "babf82c7413ef5520a2ea8e8b34cfdc1a3273cbb46470d12d54c0c0fe6df6d6e"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --task stage1-freeze-base-run-contract --json",
+    "tokenEstimate": 30206,
+    "tokenBudget": 42000,
+    "readOrderCount": 30,
+    "readEveryEntryInOrder": true,
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "base-layer",
+      "neutral-contracts",
+      "stage1-base-contract-request"
+    ]
+  },
+  "consumedNeutralContract": {
+    "taskId": "stage1-freeze-neutral-contracts",
+    "requestId": "stage1-freeze-neutral-contracts-20260717",
+    "receiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-freeze-neutral-contracts-20260717.json",
+    "paths": [
+      "assets/app/contracts/base-run.ts",
+      "assets/app/contracts/level-progression.ts",
+      "assets/app/contracts/first-clear-handoff.ts",
+      "docs/contracts/STAGE-1-CONTRACTS.md"
+    ],
+    "result": "Completed canonical neutral outputs were present in the refreshed neutral-contracts pack and consumed without redefining TypeScript in Base-owned docs."
+  },
+  "verification": [
+    {
+      "command": "git diff --check -- docs/base-layer/INPUT-OUTPUT.md docs/base-layer/GD.md docs/base-layer/DATA.md docs/base-layer/ACCEPTANCE.md",
+      "exitCode": 0,
+      "result": "No whitespace errors; only line-ending conversion notices were emitted by Git."
+    },
+    {
+      "command": "PowerShell non-ASCII scan over the four planned Base docs",
+      "exitCode": 0,
+      "result": "All four Base docs are ASCII-clean; no mojibake or non-ASCII character was found."
+    },
+    {
+      "command": "PowerShell Markdown relative-link and generated-anchor scan over the four planned Base docs",
+      "exitCode": 0,
+      "result": "Every local Markdown target exists and every referenced heading anchor resolves."
+    },
+    {
+      "command": "PowerShell BL-CON section-structure scan over docs/base-layer/ACCEPTANCE.md",
+      "exitCode": 0,
+      "result": "BL-CON-001 through BL-CON-010 each contain fixture/input, actions, oracle, future test path and neutral/reference evidence."
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "11 tests passed and 0 failed; canonical input, seeded random, factual output, cancellation/envelope, progression/save and optional handoff contracts remain green."
+    },
+    {
+      "command": "node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed and validated one retention feature folder."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true, errors=0, layers=8, agents=8, tasks=9 and contextPacks=14. Six expected context-entry-active-output warnings identify these active Base outputs for orchestrator repin during completion."
+    }
+  ],
+  "transientConditionsResolved": [
+    "The first layered-doc run observed the concurrently active retention owner before MOCKS.md and ACCEPTANCE.md landed; the final rerun passed after those owner files arrived.",
+    "The first full workspace run observed a concurrently updated gearbox request pack; the orchestrator refreshed that pack and the final rerun returned valid=true with zero errors.",
+    "A sandboxed Node test attempt could not spawn the native test child process; the approved non-sandboxed run passed 11 of 11 tests."
+  ],
+  "contractDecisions": [
+    "Base consumes the canonical two-field frozen ScrewPuzzleRunInput and derives display/layout identity internally.",
+    "Base creates one mulberry32-v1 stream from randomSeed and never reads Math.random, clock, storage or portal state for gameplay randomness.",
+    "Normal output is a settled factual passed or failed ScrewPuzzleRunOutput; confirmed exit is BaseRunError.cancelled and creates no output.",
+    "Stage 0 layoutId, mutable randomSource and cancelled-output candidates are explicitly superseded only if the developer approves Gate 1.",
+    "Every BL-CON-001 through BL-CON-010 scenario now has a concrete future Stage 2 fixture, action, oracle, test owner path and evidence mapping.",
+    "Base has no Gearbox, progression, persistence, save, first-clear, wallet, portal or other platform dependency, and elapsed time alone never creates a normal terminal outcome."
+  ],
+  "futureTestPaths": [
+    "test/base-layer/stage2/run-input-contract.test.ts",
+    "test/base-layer/stage2/layout-derivation.test.ts",
+    "test/base-layer/stage2/seeded-randomization.test.ts",
+    "test/base-layer/stage2/terminal-output.test.ts",
+    "test/base-layer/stage2/screw-routing.test.ts",
+    "test/base-layer/stage2/cancellation.test.ts",
+    "test/base-layer/stage2/error-boundary.test.ts",
+    "test/base-layer/stage2/base-independence.test.ts"
+  ],
+  "reviewGuide": {
+    "objective": "Review the Base-owned Gate 1 run boundary and independently testable acceptance plan without treating documentation as a Stage 2 gameplay implementation.",
+    "expectedEndState": "The reviewer confirms that one immutable two-field input deterministically initializes the Base run, only settled pass/fail facts leave normally, cancellation and errors stay outside output, all ten BL-CON scenarios are executable in future Stage 2 work, and no concrete retention or platform service is required.",
+    "criticalDecisions": [
+      "Layout and display identity are derived from levelIndex; they are not duplicate inputs.",
+      "mulberry32-v1 plus the fixed reference draw/traversal order replaces a mutable randomSource at the boundary without changing the reference distribution rule.",
+      "Puzzle failure is a normal factual output; confirmed exit is a typed cancellation with no output or Post.",
+      "Terminal output waits for zero reservations/transfers and carries no first-clear, reward, save, platform or navigation decision.",
+      "There is no normal gameplay timeout.",
+      "The Stage 0 candidate boundary is preserved as evidence and is superseded only after explicit Gate 1 approval."
+    ],
+    "reviewOrder": [
+      "docs/contracts/STAGE-1-CONTRACTS.md - confirm the canonical neutral symbols and lifecycle first.",
+      "docs/base-layer/INPUT-OUTPUT.md - confirm field ownership, derivation, output invariants and error matrix.",
+      "docs/base-layer/DATA.md - confirm run-local state, reservation/terminal invariants, cleanup and persistence exclusions.",
+      "docs/base-layer/GD.md - confirm the player loop, pass/fail/cancel boundaries and difficulty intent.",
+      "docs/base-layer/ACCEPTANCE.md - confirm every BL-CON ID has the required Stage 2 fixture/action/oracle/test/evidence map.",
+      ".agent-work/layers/base-layer/receipts/stage1-freeze-base-run-contract-20260717.json - confirm hashes, verification and unopened work."
+    ],
+    "verification": [
+      "Run node tools/run-typescript.mjs --test test/contracts/stage1-contracts.test.ts and expect 11 of 11 passing.",
+      "Run node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs . and expect PASS.",
+      "Run node tools/agent-workspace.mjs validate --project . --full --json and expect valid=true with zero errors; active-output warnings are expected until completion repins the affected packs.",
+      "Inspect docs/base-layer/ACCEPTANCE.md and confirm BL-CON-001 through BL-CON-010 each name fixture/input, actions, oracle, future test path and evidence."
+    ],
+    "knownLimitations": [
+      "This headless Stage 1 task writes no runtime, Cocos scene, Lab, Base test implementation or player-visible output.",
+      "Base-owned MECHANICS.md, BALANCING.md, TECH.md, UI-UX.md, ELEMENTS.md and LAB.md remain Stage 2 implementation/QC work and were outside this task's planned paths.",
+      "Sub-frame reservation races, Cocos 2-to-3 physics, exact easing/audio and layouts 3 through 8 remain documented Stage 2 test/QC obligations.",
+      "No layer task completion, central request edit, stage commit or developer Gate 1 approval is created by this receipt; the orchestrator owns those actions."
+    ],
+    "nextUnopenedGate": "Stage 2 remains unopened until every Stage 1 owner receipt, gate validator and explicit developer Gate 1 approval pass."
+  },
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcManifestRequired": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalImportsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false,
+    "note": "Only four Base-owned docs and this private Base receipt were written."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "provenance": "inferred-compiled-build-static",
+  "authorityBoundary": "Compiled playable-build evidence; not original authoring source.",
+  "source": {
+    "packPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/import/0f/0fbac74ab.25e1b.json",
+    "packSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca",
+    "bundleConfigPath": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/assets/main/config.5c69d.json",
+    "bundleConfigSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5",
+    "packId": "0fbac74ab"
+  },
+  "runtimeSelection": {
+    "directIndices": "levelIndex 0..7 -> Customs1..Customs8",
+    "repeatedIndices": "levelIndex > 7 -> customsList[levelIndex % (customsList.length - 1) + 1]",
+    "consequence": "Because customsList is zero-based, displayed levels 9..15 map to Customs3, Customs4, Customs5, Customs6, Customs7, Customs8, Customs2; that order repeats and Customs1 never repeats.",
+    "anchor": "index.5c69d.js@sha256:3b90957c69888322c8bd029e4f3b7f5958fd2bfb6a24fb181647ac8da9554907::C_GameScrew.initCustoms"
+  },
+  "authoredLayoutCount": 8,
+  "layouts": [
+    {
+      "sourceDisplayLevel": 1,
+      "prefabName": "Customs1",
+      "packAssetIndex": 20,
+      "assetUuid": "31RMqE8m1NHa0Eo4+nuprt",
+      "layerCount": 1,
+      "plateCount": 4,
+      "holeCount": 15,
+      "tripleCount": 5,
+      "tutorialRootNames": [
+        "GodFinger"
+      ],
+      "detailPath": "docs/reference/base-layer/source-layouts/level-01.json",
+      "detailSha256": "d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea"
+    },
+    {
+      "sourceDisplayLevel": 2,
+      "prefabName": "Customs2",
+      "packAssetIndex": 28,
+      "assetUuid": "45u5pBrddOI4gvVb7J2zzx",
+      "layerCount": 3,
+      "plateCount": 6,
+      "holeCount": 24,
+      "tripleCount": 8,
+      "tutorialRootNames": [],
+      "detailPath": "docs/reference/base-layer/source-layouts/level-02.json",
+      "detailSha256": "5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39"
+    },
+    {
+      "sourceDisplayLevel": 3,
+      "prefabName": "Customs3",
+      "packAssetIndex": 80,
+      "assetUuid": "e3UhacjMRKN7qEEJyHNdk6",
+      "layerCount": 8,
+      "plateCount": 15,
+      "holeCount": 57,
+      "tripleCount": 19,
+      "tutorialRootNames": [
+        "GodFinger"
+      ],
+      "detailPath": "docs/reference/base-layer/source-layouts/level-03.json",
+      "detailSha256": "aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80"
+    },
+    {
+      "sourceDisplayLevel": 4,
+      "prefabName": "Customs4",
+      "packAssetIndex": 68,
+      "assetUuid": "bbAvs1mflBha4SJJ0I4Rf2",
+      "layerCount": 4,
+      "plateCount": 13,
+      "holeCount": 48,
+      "tripleCount": 16,
+      "tutorialRootNames": [
+        "GodFinger"
+      ],
+      "detailPath": "docs/reference/base-layer/source-layouts/level-04.json",
+      "detailSha256": "ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd"
+    },
+    {
+      "sourceDisplayLevel": 5,
+      "prefabName": "Customs5",
+      "packAssetIndex": 11,
+      "assetUuid": "239AZhUpNFWLwYLK2F5ORI",
+      "layerCount": 4,
+      "plateCount": 11,
+      "holeCount": 39,
+      "tripleCount": 13,
+      "tutorialRootNames": [],
+      "detailPath": "docs/reference/base-layer/source-layouts/level-05.json",
+      "detailSha256": "b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078"
+    },
+    {
+      "sourceDisplayLevel": 6,
+      "prefabName": "Customs6",
+      "packAssetIndex": 64,
+      "assetUuid": "b7cVqeTypD85NHOVpHuUuv",
+      "layerCount": 4,
+      "plateCount": 13,
+      "holeCount": 48,
+      "tripleCount": 16,
+      "tutorialRootNames": [],
+      "detailPath": "docs/reference/base-layer/source-layouts/level-06.json",
+      "detailSha256": "f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526"
+    },
+    {
+      "sourceDisplayLevel": 7,
+      "prefabName": "Customs7",
+      "packAssetIndex": 26,
+      "assetUuid": "40MZL7QdNMAIyWtuCqKHR2",
+      "layerCount": 6,
+      "plateCount": 18,
+      "holeCount": 69,
+      "tripleCount": 23,
+      "tutorialRootNames": [],
+      "detailPath": "docs/reference/base-layer/source-layouts/level-07.json",
+      "detailSha256": "ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434"
+    },
+    {
+      "sourceDisplayLevel": 8,
+      "prefabName": "Customs8",
+      "packAssetIndex": 44,
+      "assetUuid": "6fdct4bNJBlKoDIRez0koz",
+      "layerCount": 8,
+      "plateCount": 24,
+      "holeCount": 93,
+      "tripleCount": 31,
+      "tutorialRootNames": [],
+      "detailPath": "docs/reference/base-layer/source-layouts/level-08.json",
+      "detailSha256": "de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483"
+    }
+  ]
+}

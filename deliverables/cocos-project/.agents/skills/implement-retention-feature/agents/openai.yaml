@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement Retention Feature"
+  short_description: "Build an owned-state retention module"
+  default_prompt: "Use $implement-retention-feature to implement this retention feature from its design docs."

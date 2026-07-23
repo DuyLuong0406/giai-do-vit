@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-player-level-selector-evidence",
+  "ownerLayerId": "reference",
+  "purpose": "Developer-authoritative Stage 1 selector states and Gearbox entry behavior.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 2000,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.908Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage1-player-level-selector-evidence-20260721.md",
+      "purpose": "Preserve the developer instruction, attachment paths, visible states, architecture interpretation, and stage consequence.",
+      "required": true,
+      "sha256": "dad959ef2416af3ebd7e236cc07e49278bbef760b4b1b77ff17939091e4387d2",
+      "tokenEstimate": 858
+    }
+  ]
+}

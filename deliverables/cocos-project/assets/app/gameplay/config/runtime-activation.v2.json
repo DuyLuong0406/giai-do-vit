@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 2,
+  "status": "resource-preflight-approved",
+  "approval": {
+    "qualityCheckId": "qc-stage2-base-layer-ten-levels",
+    "qualityState": "ready-for-implementation",
+    "resourceStatus": "pass",
+    "resourceDisposition": "PASS_RESOURCE_PREFLIGHT",
+    "resourceManifestPath": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-MANIFEST.json",
+    "resourceManifestSha256": "42a8b6245aafa8a7048f0bb8e34e610ba9c08334af4359b67e421e3654e2e328",
+    "resourceReportPath": "docs/quality/stage2-implement-base-layer-ten-levels/RESOURCE-REPORT.md",
+    "resourceReportSha256": "bf7e598488b91408e5915bafd738d1ebf114b10b3febd1c3ae4732a6c92bdecf",
+    "visualReviewStatus": "not-yet-reviewed",
+    "gate2Status": "not-approved"
+  },
+  "catalogDigest": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52",
+  "resources": [
+    {
+      "id": "audio.background",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/audio/581676c9-6361-4d23-98ff-e20976b1b726.89523.mp3",
+          "contentSha256": "44de66f19ada8b0662a774cbee7beb1e1891d568d4ab5352c51494486871b5fd"
+        }
+      ]
+    },
+    {
+      "id": "audio.ban",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/audio/24e426e0-018a-4f7a-b04b-e70a6f68c43e.6114b.mp3",
+          "contentSha256": "3c836ca8728e641f18ca9cfb712aa31f9121bbba8931a8eebbeeb1a8f58fb28c"
+        }
+      ]
+    },
+    {
+      "id": "audio.booster-collect",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/audio/d966e1bb-475f-42d8-a3b8-19abfe4b90e1.45055.mp3",
+          "contentSha256": "8e52d4ea5801d2cf73f94459c7ba8b6d23464b27d11abf7d8facea01acd78b01"
+        }
+      ]
+    },
+    {
+      "id": "audio.fly-back",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/audio/4e5a02be-df5b-4850-9740-29586aaa266f.bf8e8.mp3",
+          "contentSha256": "cc334d5f3dc5dc116207e2eff29f9fb7ca6ace8f80d7909b72ad7e172d18d758"
+        }
+      ]
+    },
+    {
+      "id": "audio.treasure-click",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/audio/da291843-4193-4715-a856-9283190d9161.6fc7e.mp3",
+          "contentSha256": "8ce259bd62b1bf6258cab16f2f54001f5ae5985e03c9d80242082b2276394a9e"
+        }
+      ]
+    },
+    {
+      "id": "prefab.plate-3h-a",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/86e5c644-e664-49f0-b848-4719e589bff0.424a4.png",
+          "contentSha256": "a922fda6040ddd6763a45a150ce2adb5b5f1b4d01e97d70f59e4d8ad1f86eb83"
+        }
+      ]
+    },
+    {
+      "id": "prefab.plate-3h-b",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/b9c3ab8b-9f7f-4ce5-81e6-3eb9f792b7f0.11797.png",
+          "contentSha256": "2e182b5cd5f5c9f73419211806865a2604c117b254ccec718772693e28c61096"
+        }
+      ]
+    },
+    {
+      "id": "prefab.plate-4h-a",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/7c5d9b65-83fb-4ecb-aa37-5fb49d697c50.0ea8d.png",
+          "contentSha256": "64e813cd9940295afa0dd97469215c1755d5afbd72384345c873065ca0c76ee3"
+        }
+      ]
+    },
+    {
+      "id": "prefab.plate-5h-a",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/bea31e8f-6288-4036-ac1e-ace8bf407a74.6623a.png",
+          "contentSha256": "33ea22b9f1f0a1b6e14d877a8f93f22700f7a77e92ccad8fa2e2827f9e9e47ea"
+        }
+      ]
+    },
+    {
+      "id": "sprite.screw-source-family",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc.png",
+          "contentSha256": "a734edd91e3b47e19f3a6248caa5ec996bac0430c979d481da3b17f6a1fc67ed"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49.png",
+          "contentSha256": "8bdbcb5ab2a787b2f7d2c31cf83ab3d1f2eaed9ed8fc2f586acbc60960ec17f9"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c.png",
+          "contentSha256": "992217fae72ca3d8326d34b8f0f7f6bf89de1859cf1f91a34880b5e8add8e5e0"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/02fc1749-e02a-489f-8a28-30368c117f12.f44fd.png",
+          "contentSha256": "c5b782298a472d609158849a828d9e9b00cf8c427d08d6ad0c7f93e0050a8fe3"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/809e3a37-1722-42ed-8bde-b6ce6518c1df.93b56.png",
+          "contentSha256": "d154acb13f1299649b62801381c244de49ffa24e317fe8cc2ab9d4ad5b584e04"
+        }
+      ]
+    },
+    {
+      "id": "ui.source-gameplay-view",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/2ecbb30f-b984-4916-b77c-8b4455e675bf.435ec.png",
+          "contentSha256": "a2e565bf1a229761c60163dd770370f68bdc4c94ea07e63b40f9b38513d36726"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/637d5151-8994-471b-971a-c66470ea4ab5.31fa5.png",
+          "contentSha256": "208aee8cf3386ad372f275fd08d5e84c137c844748c8bb531149dab8f513a315"
+        }
+      ]
+    },
+    {
+      "id": "ui.source-progress",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/9c050997-0f2c-4709-aa91-c34acfec7fb1.38a71.png",
+          "contentSha256": "e94747459a140a4b2364627f938955522b0aebe65f87c69654cc21513d38820d"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238.png",
+          "contentSha256": "5ee8ac896e3feb96dc145871babcab4cf089c39c616a31449cfb685c58d178be"
+        }
+      ]
+    },
+    {
+      "id": "ui.source-target-box",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/75bedf56-ee26-4284-be1d-9cdb728058d9.4f131.png",
+          "contentSha256": "98ec64b0493414f1d70fd2c68d957a663779ad4b3ce1824add1d4c1447e1d16f"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/f1403a71-4bce-4328-855b-fa075d247f02.7cbd4.png",
+          "contentSha256": "bd42a510cb2819af6d85a6c92b9699a5c9df628bec05bdb6a4c0cc36889d3a9d"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/d3313a73-3b64-40ce-91a9-b1ad6d9af197.d8081.png",
+          "contentSha256": "c274b86ea575b2aa00ecc87bbc679c6e8f85a611623e72df918f787d437c99de"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/1d202f3b-0fe0-4d9f-9ebc-17df3d35f803.716fa.png",
+          "contentSha256": "e7d032ba4c6edf788d3fb6726ff10a22e3ed012366a62d106d810a6b7cc66a5d"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/82305dbb-0f1e-4986-b37f-48f773538518.77a12.png",
+          "contentSha256": "2a2bde5941518542d8f430d1574c9d0b12a4579106d27f8906a2ae655999d002"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/249b54c4-8807-4bb1-82f7-66e7bb07f751.d2997.png",
+          "contentSha256": "ed5f9f96835e1fb4d543aafb55dd4bb7e37044efbdfeced6bc551d4e8ba94f7f"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/52007fe1-854e-4c07-be02-7157ea073156.3b15d.png",
+          "contentSha256": "5e3ba18403e444149bf022afdef749389a54dd6cab35d89908b16c84b49afd31"
+        }
+      ]
+    },
+    {
+      "id": "ui.source-temporary-tray",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/fce6b8c7-d1a7-43c3-8946-6feff1e5dc64.f878c.png",
+          "contentSha256": "cdf811060f7f71331ee4f3cddba28062c15a4da43c04ded43a7584b1eaaf4363"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/52007fe1-854e-4c07-be02-7157ea073156.3b15d.png",
+          "contentSha256": "5e3ba18403e444149bf022afdef749389a54dd6cab35d89908b16c84b49afd31"
+        }
+      ]
+    },
+    {
+      "id": "ui.source-tutorial",
+      "artifacts": [
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/0fbac74ab.25e1b.json",
+          "contentSha256": "02784ae226eafe536d285f9506374a75bf50900b029588af8ace3be020e0ddca"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/serialized/config.5c69d.json",
+          "contentSha256": "97796a609b3d0c357c7d86d81f874268778b700259c6c923fb53ba0daf5dc4b5"
+        },
+        {
+          "runtimePath": "db://assets/app/gameplay/resources/source/textures/3b778370-f9d8-4564-9a0e-931a1d1de7c4.69869.png",
+          "contentSha256": "f5a75f5e43736c23a693db31928ff3c6216c0817f4553c8b05e99d94220afab1"
+        }
+      ]
+    }
+  ]
+}

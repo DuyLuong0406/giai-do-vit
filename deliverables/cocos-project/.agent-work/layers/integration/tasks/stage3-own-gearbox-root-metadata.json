@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-own-gearbox-root-metadata",
+  "layerId": "integration",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Own and audit the Creator-generated Gearbox root metadata",
+  "acceptanceIds": [
+    "INT-S3-GBX-META-001",
+    "INT-S3-GBX-META-002"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gearbox.meta"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "integration",
+    "stage2-cocos-project-setup",
+    "stage3-gearbox-opening-handoff"
+  ],
+  "tokenBudget": 90000,
+  "dependencies": {
+    "taskIds": [
+      "stage3-implement-two-phase-gearbox-core"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "assets/app/gearbox.meta",
+    ".agent-work/layers/integration/receipts/stage3-own-gearbox-root-metadata-20260722.json"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-session-progression-learning",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record session progression correction learning checkpoint",
+  "acceptanceIds": [
+    "PRJ-FL-S1-SESSION-PROGRESSION-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "framework-learning",
+    "stage1-session-progression-learning-evidence"
+  ],
+  "tokenBudget": 100000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-refreeze-session-level-progression-from-selector-evidence"
+    ],
+    "requestIds": [
+      "stage1-session-progression-framework-learning-20260721"
+    ]
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/project/receipts/stage1-record-session-progression-learning-20260721.json"
+  ]
+}

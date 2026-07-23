@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-minimal-finite-gearbox-learning-20260721-receipt",
+  "targetTaskId": "stage1-record-minimal-finite-gearbox-learning",
+  "producedAt": "2026-07-21T13:54:57.790+07:00",
+  "status": "ready-for-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "headless",
+  "acceptanceIds": [
+    "PRJ-FL-S1-GEARBOX-FINITE-001"
+  ],
+  "source": {
+    "requestId": "stage1-minimal-finite-gearbox-framework-learning-20260721",
+    "requestPath": ".agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json",
+    "requestStatus": "accepted",
+    "requestBytes": 1308,
+    "requestSha256": "a58680bb1ccd022eb5b15ea67a0555e43fd7bbc8d97a243148b50ad2a23bcd15",
+    "sourceTaskId": "stage1-replace-finite-catalog-gearbox-contract",
+    "auditedReceiptPath": ".agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json",
+    "auditedReceiptBytes": 9349,
+    "auditedReceiptSha256": "07a77c0d186a896f930605d9077d01fd4fc0f98631706f77f5556f33e9e8177c",
+    "auditedReceiptStatus": "FIX_READY",
+    "auditedReceiptWorkerState": "FIX_READY",
+    "independentAuditStatus": "PASS",
+    "independentAuditorId": "/root/gearbox_contract_audit",
+    "independentAuditCompletedAt": "2026-07-21T06:47:32.4190863Z",
+    "independentAuditRemainingFindings": 0
+  },
+  "checkpoint": {
+    "id": "stage1-minimal-finite-gearbox-contract-20260721",
+    "kind": "task",
+    "stageOrGate": "Stage 1 minimal finite Gearbox contract refreeze",
+    "taskId": "stage1-record-minimal-finite-gearbox-learning",
+    "outcome": "entries-recorded",
+    "entryIds": [
+      "FW-CAP-003",
+      "FW-PROC-003"
+    ],
+    "existingEntriesReused": true,
+    "duplicateEntryCreated": false
+  },
+  "learning": {
+    "existingEntriesUpdated": [
+      {
+        "id": "FW-CAP-003",
+        "category": "add-missing",
+        "supportedReusableOutcome": "A downstream coordinator must treat scalar validity and configured availability as separate facts, and must obtain catalog-backed configured-level proof before constructing run identity, seed, input or invoking Base."
+      },
+      {
+        "id": "FW-PROC-003",
+        "category": "keep-good",
+        "supportedReusableOutcome": "A two-phase coordinator should validate successful Base output while forming its canonical completion envelope and independently revalidate exact keys and facts at the Post boundary."
+      }
+    ],
+    "supportedReusablePractices": [
+      "Use only the injected side-effect-free finite resolver as configured-level authority; terminal, malformed, extra-field and unconfigured outcomes stop before run construction and Base.",
+      "Validate the successful Base result when Preparation creates the canonical envelope, then revalidate the exact five-key envelope at Post entry.",
+      "Keep Base errors, cancellation, invalid successful output and forged envelopes outside Post with zero downstream effects.",
+      "Preserve canonical board-cleared pass and settled-full-tray failure facts unchanged through Post.",
+      "Require a persisted independent audit with exact focused and dependency regression totals before recording the checkpoint."
+    ],
+    "rootCauseDisposition": "The evidence strengthens existing finite-catalog capability gap FW-CAP-003 and corrective contract-audit practice FW-PROC-003; it does not support a duplicate learning entry.",
+    "checkpointCount": 17,
+    "entryCount": 11,
+    "actionCount": 0,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false,
+    "frameworkMutationPerformed": false
+  },
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-minimal-finite-gearbox-learning-20260721.json"
+  ],
+  "preTaskOutputHashes": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 55370,
+      "sha256": "764ec760fd8320bd28efa8a1f6329d4904ff59ed5a14dca68cb7a3c9195b6aa3"
+    }
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 60315,
+      "sha256": "3cce47add2c19fb0b762a1f0f1482b54ff179e3aaa8abbdbf139ed012d59c957"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": ".agent-work/requests/stage1-minimal-finite-gearbox-framework-learning-20260721.json",
+      "bytes": 1308,
+      "sha256": "a58680bb1ccd022eb5b15ea67a0555e43fd7bbc8d97a243148b50ad2a23bcd15"
+    },
+    {
+      "path": ".agent-work/layers/gearbox/receipts/stage1-replace-finite-catalog-gearbox-contract-20260721.json",
+      "bytes": 9349,
+      "sha256": "07a77c0d186a896f930605d9077d01fd4fc0f98631706f77f5556f33e9e8177c"
+    },
+    {
+      "path": "docs/gearbox/ACCEPTANCE.md",
+      "bytes": 4960,
+      "sha256": "40d5f67bb9af763b4faf7c51dcd2e7acc09daa11cba2e50e8239f62717eb0178"
+    },
+    {
+      "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
+      "bytes": 23816,
+      "sha256": "7a971e14dbd84be2b2fd98ab634d4037071d6172114dadd69e4192674e296f95"
+    }
+  ],
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-record-minimal-finite-gearbox-learning --json",
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage1-minimal-finite-gearbox-learning-evidence"
+    ],
+    "readOrderEntries": 12,
+    "readEveryEntryCompletelyInOrder": true,
+    "rehydratedAfterIndependentAuditPersisted": true,
+    "sourceReceiptHashAfterAuditPersist": "07a77c0d186a896f930605d9077d01fd4fc0f98631706f77f5556f33e9e8177c",
+    "tokenEstimate": 36308,
+    "tokenBudget": 100000,
+    "architectureAndSkillRulesReread": true,
+    "activeTaskManifestRead": true,
+    "projectAgentRecordRead": true,
+    "sourceTaskManifestRead": true
+  },
+  "gearboxEvidence": {
+    "activeAcceptanceIds": 10,
+    "activePassed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "focusedGearboxResult": "PASS; 10 passed, 0 failed, 0 cancelled, 0 skipped.",
+    "currentNeutralSuite": "PASS; 18 passed, 0 failed, 0 skipped.",
+    "unchangedBaseSuite": "PASS; 11 passed, 0 failed, 0 skipped.",
+    "independentAudit": "PASS; zero remaining findings; auditor made no edits.",
+    "phaseContract": {
+      "phases": [
+        "Preparation",
+        "Post"
+      ],
+      "configuredAuthority": "Injected finite resolver returning catalog-proven configured-level",
+      "configuredDomain": "0..9",
+      "executableBoundaryFixtures": [
+        0,
+        9
+      ],
+      "unconfiguredFixtures": [
+        10,
+        51
+      ],
+      "runConstructionAfterConfiguredProofOnly": true,
+      "baseInvocationAfterConfiguredProofOnly": true,
+      "terminalAndMalformedStopBeforeConstruction": true,
+      "preparationEnvelopeValidation": true,
+      "postEnvelopeRevalidation": true,
+      "canonicalEnvelopeOwnKeys": [
+        "runId",
+        "input",
+        "output",
+        "startedAtMs",
+        "endedAtMs"
+      ],
+      "invalidBaseSuccessStopsBeforePost": true,
+      "forgedEnvelopeStopsBeforePost": true,
+      "canonicalFactsPreserved": true,
+      "downstreamEffects": 0
+    },
+    "explicitlyNotAuthorized": [
+      "Gate 1 approval or task lifecycle completion",
+      "Stage 2, runtime gameplay or player-visible production",
+      "concrete retention state, transition, persistence or migration policy",
+      "additional Gearbox behavior beyond the accepted minimal two-phase boundary",
+      "framework request or shared framework mutation"
+    ]
+  },
+  "verification": [
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-minimal-finite-gearbox-contract-20260721",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=17; entries=11; actions=0; pendingEntries=11."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "PASS; valid=true; errors=0; expected active-output context repin warnings only."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- docs/project/FRAMEWORK-IMPROVEMENTS.yaml .agent-work/layers/project/receipts/stage1-record-minimal-finite-gearbox-learning-20260721.json",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors."
+    },
+    {
+      "command": "PowerShell JSON parse, exact checkpoint/entry uniqueness, acceptance, lifecycle and SHA-256 parity audit",
+      "exitCode": 0,
+      "result": "PASS; receipt parses; checkpoint is unique; FW-CAP-003 and FW-PROC-003 remain unique; request and evidence hashes match; Project and Gearbox tasks remain active and project-agent remains running."
+    }
+  ],
+  "stageControl": {
+    "correctedGate0": "APPROVED",
+    "stage1": "ACTIVE_ORDERED_CONTRACT_REFREEZE_ONLY",
+    "gate1": "CLOSED",
+    "stage2": "CLOSED",
+    "runtimeGameplay": "CLOSED",
+    "retentionImplementation": "CLOSED",
+    "playerVisibleProduction": "CLOSED",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "taskLifecycle": {
+    "projectTaskStatusAtHandoff": "active",
+    "projectAgentRuntimeStatusAtHandoff": "running",
+    "gearboxSourceTaskStatusObserved": "active",
+    "sourceTaskCompletedByWorker": false,
+    "sourceGateApprovedByWorker": false,
+    "taskManifestEdited": false,
+    "requestLifecycleEdited": false,
+    "agentLifecycleCompletionEdited": false,
+    "contextPacksRepinnedByWorker": false,
+    "downstreamOwnerActivatedByWorker": false,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "plannedProjectOutputEdited": true,
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage1-record-minimal-finite-gearbox-learning-20260721.json",
+    "gearboxOutputEdited": false,
+    "neutralOutputEdited": false,
+    "baseOutputEdited": false,
+    "retentionOutputEdited": false,
+    "foreignLayerEdited": false,
+    "generatedContextPacksEditedByWorker": false,
+    "frameworkRepositoryEdited": false,
+    "gameKitEdited": false,
+    "gitLifecycleEdited": false
+  },
+  "knownLimitations": [
+    "This checkpoint records audited headless Gearbox contract learning only; it does not complete either active task lifecycle.",
+    "The executable Gearbox boundary fixtures prove configured indices 0 and 9 and reject 10 and 51; the injected Neutral resolver remains the authority for the complete configured domain 0..9.",
+    "Post performs no retention command, persistence, reward, progression transition, route or result-screen behavior in this minimal Stage 1 contract.",
+    "No Base runtime, Cocos scene, Browser Preview, player-visible QC or standalone web build is authorized or produced.",
+    "Active-output context packs require later orchestrator-owned repinning before lifecycle completion."
+  ],
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Independently review checkpoint stage1-minimal-finite-gearbox-contract-20260721 and this receipt, then perform any lifecycle or context-pack routing outside this worker scope.",
+    "doNotInfer": "No Gate 1 approval, Stage 2/runtime/player-visible authority, concrete retention policy, task lifecycle completion, context-pack repin, Git action, framework request or framework mutation is granted by this receipt."
+  }
+}

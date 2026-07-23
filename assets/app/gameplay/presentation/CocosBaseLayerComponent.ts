@@ -4,7 +4,9 @@ import {
   AssetManager,
   assetManager,
   AudioClip,
+  Camera,
   Component,
+  Color,
   game,
   JsonAsset,
   Node,
@@ -208,7 +210,13 @@ export class CocosBaseLayerComponent extends Component {
 
   protected override onLoad(): void {
     game.frameRate = 60;
-    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.FIXED_WIDTH);
+    // Preserve the authored 720x1280 portrait composition at every browser
+    // aspect ratio. FIXED_WIDTH expands the design height on narrow screens,
+    // exposing the camera clear colour below the board and cropping the
+    // source composition. SHOW_ALL keeps the complete board/HUD projection
+    // visible and matches the Gearbox portrait policy.
+    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.SHOW_ALL);
+    applyPortraitCameraBackground(this);
     this.#bridge = Object.freeze({
       state: () => this.snapshot(),
       runLevel: (levelIndex: number, randomSeed: number) =>
@@ -436,6 +444,15 @@ export class CocosBaseLayerComponent extends Component {
       }
     }
   }
+}
+
+function applyPortraitCameraBackground(owner: Component): void {
+  // The supplied background art is a 1x1 sky-blue swatch stretched over the
+  // authored canvas. SHOW_ALL may add bands for a narrower browser; use the
+  // same sky colour for the camera clear so the default grey never leaks
+  // into the player-visible frame.
+  const camera = owner.node.scene?.getComponentInChildren(Camera);
+  if (camera) camera.clearColor = new Color(126, 205, 228, 255);
 }
 
 async function loadRuntimeAssets(

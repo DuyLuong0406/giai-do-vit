@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-player-level-selector-evidence-20260721-receipt",
+  "targetTaskId": "stage1-record-player-level-selector-evidence",
+  "failureEvidencePath": ".agent-work/failures/stage1-player-level-selector-evidence-20260721.md",
+  "failureEvidenceSha256": "dad959ef2416af3ebd7e236cc07e49278bbef760b4b1b77ff17939091e4387d2",
+  "producedAt": "2026-07-21T07:45:05.2027604Z",
+  "status": "FIX_READY",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "REF-SELECTOR-STATE-001",
+    "REF-SELECTOR-STATE-002",
+    "REF-SELECTOR-STATE-003",
+    "REF-SELECTOR-BOUNDARY-001",
+    "REF-SELECTOR-DEFER-001"
+  ],
+  "acceptanceOutcomes": [
+    {
+      "id": "REF-SELECTOR-STATE-001",
+      "result": "PASS",
+      "evidence": "USER-SELECTOR-STATE-001 records Level 7, Chưa mở khóa, a grey disabled Thử thách action, and the developer-required no-Base outcome."
+    },
+    {
+      "id": "REF-SELECTOR-STATE-002",
+      "result": "PASS",
+      "evidence": "USER-SELECTOR-STATE-002 records current/playable Level 6 and a green enabled Thử thách action that may start Base after Preparation rechecks availability."
+    },
+    {
+      "id": "REF-SELECTOR-STATE-003",
+      "result": "PASS",
+      "evidence": "USER-SELECTOR-STATE-003 records Level 1, Đã vượt ải, and a green enabled replay action."
+    },
+    {
+      "id": "REF-SELECTOR-BOUNDARY-001",
+      "result": "PASS",
+      "evidence": "Reference docs consistently assign selector presentation, browsing, preview/label, enablement, and the final pre-Base check to Gearbox Preparation; private campaign/progression facts belong to the separate progression capability; Base owns neither."
+    },
+    {
+      "id": "REF-SELECTOR-DEFER-001",
+      "result": "PASS",
+      "evidence": "X2 is recorded as visible-only; economy/grant/wallet/save/migration are not inferred. The new stills explicitly do not prove storage durability, persistence requirements, schema, slot/version, save order, recovery, or migration."
+    }
+  ],
+  "hydration": {
+    "lastHydratedAt": "2026-07-21T07:43:13.297Z",
+    "contextPackOrder": [
+      "project-core",
+      "reference",
+      "stage1-player-level-selector-evidence"
+    ],
+    "readOrderCount": 10,
+    "readEveryEntryInOrder": true,
+    "correctedFailureEvidenceRereadBeforeReceipt": true,
+    "correctedFailureEvidenceSha256": "dad959ef2416af3ebd7e236cc07e49278bbef760b4b1b77ff17939091e4387d2"
+  },
+  "normalizedEvidence": {
+    "evidenceSetId": "user-selector-progression-20260721",
+    "authority": "developer-authoritative-reference",
+    "usage": "reference-and-qc-only",
+    "sourceAttachmentCount": 3,
+    "storedFileCount": 3,
+    "inspectedAtOriginalDetail": 3,
+    "byteIdenticalCopies": 3,
+    "uniqueSha256Count": 3,
+    "transformationsApplied": 0,
+    "states": [
+      {
+        "id": "USER-SELECTOR-STATE-001",
+        "displayLevel": 7,
+        "state": "locked",
+        "challengeEnabled": false,
+        "baseStartAllowed": false
+      },
+      {
+        "id": "USER-SELECTOR-STATE-002",
+        "displayLevel": 6,
+        "state": "current-playable",
+        "challengeEnabled": true,
+        "baseStartAllowed": true
+      },
+      {
+        "id": "USER-SELECTOR-STATE-003",
+        "displayLevel": 1,
+        "state": "completed-replayable",
+        "challengeEnabled": true,
+        "baseStartAllowed": true
+      }
+    ],
+    "sharedVisibleFacts": "Selected-level label, illustrated board preview, applicable left/right arrow surfaces, Thử thách action, and X2 panel.",
+    "catalogBoundary": "Exact configured indices 0..9 only; no absent level may be manufactured."
+  },
+  "changes": {
+    "createdPaths": [
+      "docs/reference/evidence/user-selector-progression-20260721/locked-level-07.png",
+      "docs/reference/evidence/user-selector-progression-20260721/playable-level-06.png",
+      "docs/reference/evidence/user-selector-progression-20260721/completed-level-01.png",
+      "docs/reference/evidence/user-selector-progression-20260721/README.md",
+      "docs/reference/evidence/user-selector-progression-20260721/manifest.json",
+      ".agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json"
+    ],
+    "updatedPaths": [
+      "docs/reference/UI-FLOW.md",
+      "docs/reference/META.md",
+      "docs/reference/gearbox/PREPARATION.md",
+      "docs/reference/gearbox/POST.md",
+      "docs/reference/retention/level-progression/BEHAVIOR.md",
+      "docs/reference/retention/level-progression/USER-FLOW.md",
+      "docs/reference/retention/level-progression/VISUAL-AUDIT.md",
+      "docs/reference/REVIEW-GUIDE.md"
+    ],
+    "deletedPaths": []
+  },
+  "outputHashes": [
+    {
+      "path": "docs/reference/evidence/user-selector-progression-20260721/locked-level-07.png",
+      "sha256": "40feeaba1c23703d5b5e8ab67c20b27884029354760b5462f643a5a4f84cb8b9"
+    },
+    {
+      "path": "docs/reference/evidence/user-selector-progression-20260721/playable-level-06.png",
+      "sha256": "dbd5f3cd4cc008ea3cd966db0ff07c577ac8cd89cae7dbd2f0d5ef51200aff2e"
+    },
+    {
+      "path": "docs/reference/evidence/user-selector-progression-20260721/completed-level-01.png",
+      "sha256": "7e45f45d6724c1c58d5622ff3013fa117798065d6ad5ccf15651c9777102ce9d"
+    },
+    {
+      "path": "docs/reference/evidence/user-selector-progression-20260721/README.md",
+      "sha256": "b9c977aac10d668ec1527e36316d022664cedab3495527e7b5a558e7be3b8d99"
+    },
+    {
+      "path": "docs/reference/evidence/user-selector-progression-20260721/manifest.json",
+      "sha256": "defa174a43a8206f0ebab1540600eb7726734ebbcf0c616bc82aa96632c33c24"
+    },
+    {
+      "path": "docs/reference/UI-FLOW.md",
+      "sha256": "a9403aedba3bcd7af24a4ccc161b666fb773d875256d8730394bee0efb883bfc"
+    },
+    {
+      "path": "docs/reference/META.md",
+      "sha256": "8f7ea642915b7d30920ff51bb804f608762a2f8208758627067d5493ec210923"
+    },
+    {
+      "path": "docs/reference/gearbox/PREPARATION.md",
+      "sha256": "433854a87e4c30779523bc10d6157d20a89a89339e5881542cec2984420663b2"
+    },
+    {
+      "path": "docs/reference/gearbox/POST.md",
+      "sha256": "42ed83d87cc06f819322e3d8258a84581d99b663cca6722d3ec439b7b8c368a4"
+    },
+    {
+      "path": "docs/reference/retention/level-progression/BEHAVIOR.md",
+      "sha256": "022133046e54fcb4cba5e390ccbb56c229de1904792ce6958a47c1f9ff985e6d"
+    },
+    {
+      "path": "docs/reference/retention/level-progression/USER-FLOW.md",
+      "sha256": "58aba011edf4df12f6c71466125ec584f977a3262e631fc1f2c41910e764e1bc"
+    },
+    {
+      "path": "docs/reference/retention/level-progression/VISUAL-AUDIT.md",
+      "sha256": "cd7235caa6a8f4932afa6df15841516e709344e936a106b96e74ba0a3c27d485"
+    },
+    {
+      "path": "docs/reference/REVIEW-GUIDE.md",
+      "sha256": "0aec3f49c89867920fb70a624e23358b9ab419b43b9bfc666ed2db23e073bc32"
+    }
+  ],
+  "limits": [
+    "Still images do not prove arrow/button input handling, hitboxes, pressed states, browse/start animation, timing, audio, responsive rules, native asset identity, or pixel tolerances.",
+    "Board previews do not supply executable configuration, exact geometry, or preview-to-catalog binding.",
+    "X2 does not prove eligibility, currency, grant amount, wallet ownership, transaction success, save ordering, or migration.",
+    "The new evidence does not prove storage durability or approve a persistence requirement/schema/version/recovery policy.",
+    "No Cocos Browser Preview, Google Chrome comparison, production resource preflight, or player-visible PASS exists for this slice."
+  ],
+  "recommendedDownstreamRouting": [
+    {
+      "owner": "project-agent",
+      "purpose": "Reconcile the project Stage 1 boundary and work plan without converting selector stills into persistence or reward authority."
+    },
+    {
+      "owner": "neutral-contracts-agent",
+      "purpose": "Freeze the typed finite progression capability for configured indices 0..9 and preserve deferred storage/economy policy."
+    },
+    {
+      "owner": "gearbox-agent",
+      "purpose": "Replace the historical zero-downstream-effect contract with a corrective selector/Preparation contract that blocks locked Base starts."
+    },
+    {
+      "owner": "level-progression-agent",
+      "purpose": "Own private progression facts and implement only the later approved capability and durability policy."
+    },
+    {
+      "owner": "quality-control-agent",
+      "purpose": "Create a task-specific Target Output Pack and Resource Report before any player-visible selector implementation."
+    }
+  ],
+  "verification": [
+    {
+      "command": "PowerShell manifest/source/stored PNG byte-dimension-SHA audit",
+      "exitCode": 0,
+      "result": "Manifest parsed; 3/3 byte counts, 3/3 dimensions, and 3/3 SHA-256 values matched both manifest and source attachments; 3 unique hashes; all source images inspected at original detail."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "Layered docs validation passed; one retention feature folder validated."
+    },
+    {
+      "command": "PowerShell Markdown local-link audit",
+      "exitCode": 0,
+      "result": "Nine changed Reference Markdown files checked; 21 local links; broken links=0."
+    },
+    {
+      "command": "git diff --check -- docs/reference .agent-work/layers/reference",
+      "exitCode": 0,
+      "result": "No whitespace errors; Git emitted line-ending conversion notices only."
+    },
+    {
+      "command": "authority wording scan",
+      "exitCode": 0,
+      "result": "No new-evidence claim assigns persistence; docs use private campaign/progression facts and explicitly defer durability/schema/save/migration."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/reference/REVIEW-GUIDE.md",
+    "objective": "Review exact selector-state semantics, layer ownership, evidence integrity, and storage/reward deferrals.",
+    "expectedEndState": "Three byte-stable selector records with locked/no-Base, current/playable, and completed/replayable meanings; no persistence or economy inference.",
+    "nextUnopenedGate": "Gate 1; Stage 2 remains closed."
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "gateApprovedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "wroteOnlyReferenceDocsAndPrivateReferenceWorkspace": true,
+    "frameworkFilesChanged": false,
+    "gitLifecycleChanged": false
+  }
+}

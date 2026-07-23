@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+test('GBX-S3-RUNTIME-BRIDGE-001 pure controller has no transitive cc import and Cocos wrapper exposes the exact eight-member bridge', () => {
+  const controller = source(
+    '../../../assets/app/gearbox/lab/GearboxLabController.ts',
+  );
+  const component = source(
+    '../../../assets/app/gearbox/lab/CocosGearboxLabComponent.ts',
+  );
+  assert.doesNotMatch(controller, /from ['"]cc['"]/);
+  assert.match(controller, /new BaseLayerRunAdapter/);
+  assert.match(controller, /new SelectorModel/);
+  assert.match(controller, /new ScrewPuzzlePreparationPhase/);
+  assert.match(controller, /new ScrewPuzzlePostPhase/);
+  assert.match(controller, /new ScrewPuzzleGearbox/);
+  assert.match(component, /from 'cc'/);
+  assert.match(component, /await base\.initializeRuntime\(\)/);
+  assert.match(component, /base\.levelCatalog\.json/);
+  assert.match(component, /__GIAI_DO_VIT_GEARBOX_LAB__/);
+  assert.match(component, /selectorRoot: Node \| null/);
+  assert.match(component, /selectedLevelLabel: Label \| null/);
+  assert.match(component, /challengeButton: Button \| null/);
+  assert.match(component, /challengeLabelOutline: LabelOutline \| null/);
+  assert.match(component, /previousLevelButton: Button \| null/);
+  assert.match(component, /nextLevelButton: Button \| null/);
+  assert.match(component, /lockedStateCallout: Node \| null/);
+  assert.match(component, /completedStateCallout: Node \| null/);
+  assert.match(component, /this\.#setVisibleLayer\('base'\)/);
+  assert.match(component, /this\.#setVisibleLayer\('selector'\)/);
+  assert.match(component, /this\.challengeButtonSprite\.grayscale/);
+  assert.match(component, /this\.challengeButton\.interactable/);
+  assert.match(component, /new Color\(0x35, 0xab, 0x01, 255\)/);
+  assert.match(component, /new Color\(0x67, 0x69, 0x73, 255\)/);
+  assert.match(component, /this\.challengeLabelOutline\.width = 2/);
+  for (const method of [
+    'state',
+    'loadScenario',
+    'select',
+    'previous',
+    'next',
+    'challenge',
+    'cancel',
+    'reset',
+  ]) {
+    assert.match(component, new RegExp(`${method}:`));
+  }
+  assert.doesNotMatch(component, /getChildByName|director\.getScene/);
+});
+
+test('GBX-S3-IMPORT-001 machine specs are approved, finite and map all ten supplied resources without important missing art', () => {
+  const layout = JSON.parse(source(
+    '../../../.game-art/ui/gearbox-selector/layout-spec.json',
+  ));
+  const resources = JSON.parse(source(
+    '../../../.game-art/ui/gearbox-selector/runtime-resource-map.json',
+  ));
+  assert.equal(layout.schemaVersion, 2);
+  assert.equal(layout.inventory.approvalStatus, 'approved');
+  assert.equal(
+    layout.inventory.contentHash,
+    'sha256:4b670513fb8d80f783e0ba21d79655766e951fd1806220b574ec385cd66f1dae',
+  );
+  assert.equal(resources.resources.length, 10);
+  assert.equal(resources.stateRules.catalog.minimumIndex, 0);
+  assert.equal(resources.stateRules.catalog.maximumIndex, 9);
+  assert.equal(resources.stateRules.catalog.wrap, false);
+  assert.equal(resources.summary.reusedBitmapCount, 1);
+  assert.equal(resources.summary.importantMissingAssets, 'NONE');
+  assert.equal(
+    resources.resources.filter((entry: { reuse: boolean }) => entry.reuse)
+      .length,
+    resources.summary.reusedBitmapCount,
+  );
+  const elementIds = new Set(layout.elements.map(
+    (entry: { id: string }) => entry.id,
+  ));
+  assert.equal(resources.layoutRuntime.zOrder.every(
+    (elementId: string) => elementIds.has(elementId),
+  ), true);
+  assert.deepEqual(resources.runtimeMarkers, [
+    'READY',
+    'SELECTION',
+    'BASE_ENTER',
+    'RESULT',
+    'TRACE',
+    'LOCKED_BLOCKED',
+    'CANCELLED',
+    'ERROR',
+  ]);
+  const sliced = new Map(resources.resources
+    .filter((entry: { capInsets: unknown }) => entry.capInsets)
+    .map((entry: { id: string; capInsets: unknown }) =>
+      [entry.id, entry.capInsets]));
+  assert.deepEqual(sliced.get('selector-shell'), {
+    left: 206,
+    right: 215,
+    top: 157,
+    bottom: 98,
+  });
+  assert.deepEqual(sliced.get('first-clear-panel'), {
+    left: 47,
+    right: 46,
+    top: 48,
+    bottom: 47,
+  });
+  for (const entry of resources.resources.filter(
+    (resource: { destinationPath?: string }) => resource.destinationPath,
+  )) {
+    const meta = JSON.parse(source(`../../../${entry.destinationPath}.meta`));
+    const textureMeta = Object.values(meta.subMetas).find(
+      (subMeta: unknown) => (
+        typeof subMeta === 'object'
+        && subMeta !== null
+        && (subMeta as { importer?: string }).importer === 'texture'
+      ),
+    ) as { userData: { wrapModeS: string; wrapModeT: string } } | undefined;
+    assert.ok(textureMeta, `texture sub-meta: ${entry.id}`);
+    assert.equal(textureMeta.userData.wrapModeS, 'clamp-to-edge');
+    assert.equal(textureMeta.userData.wrapModeT, 'clamp-to-edge');
+  }
+});
+
+test('GBX-S3-COCOS-LAB-004 dockable extension delegates to the open production bridge without owning duplicate state', () => {
+  const packageJson = JSON.parse(source(
+    '../../../extensions/gearbox-lab/package.json',
+  ));
+  const main = source('../../../extensions/gearbox-lab/dist/main.js');
+  const scene = source('../../../extensions/gearbox-lab/dist/scene.js');
+  const panel = source(
+    '../../../extensions/gearbox-lab/dist/panels/default/index.js',
+  );
+  assert.equal(packageJson.package_version, 2);
+  assert.equal(packageJson.editor, '>=3.8.0');
+  assert.equal(
+    packageJson.contributions.scene.script,
+    './dist/scene.js',
+  );
+  assert.match(main, /Editor\.Panel\.open\('gearbox-lab'\)/);
+  assert.match(scene, /component\.getLabBridge\(\)/);
+  assert.match(scene, /return bridge\[method\]\(\.\.\.args\)/);
+  assert.doesNotMatch(scene, /currentPlayableLevelIndex\s*=/);
+  assert.match(panel, /'execute-scene-script'/);
+  const scenarioLiteral = panel.match(
+    /const DEFAULT_SCENARIO = Object\.freeze\((\{[\s\S]*?\})\);/,
+  );
+  assert.ok(scenarioLiteral);
+  const defaultScenario = Function(
+    `"use strict"; return (${scenarioLiteral[1]});`,
+  )();
+  assert.deepEqual(defaultScenario, {
+    schemaVersion: 1,
+    scenarioId: 'default-in-progress-level-6',
+    levelIndex: 5,
+    randomSeed: 18,
+    currentPlayableLevelIndex: 5,
+    commandMode: 'success',
+    saveMode: 'success',
+  });
+  for (const method of [
+    'state',
+    'loadScenario',
+    'select',
+    'previous',
+    'next',
+    'challenge',
+    'cancel',
+    'reset',
+  ]) {
+    assert.match(scene, new RegExp(`'${method}'`));
+  }
+});
+
+function source(relativePath: string): string {
+  return readFileSync(new URL(relativePath, import.meta.url), 'utf8');
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-record-cocos-tool-operating-policy",
+  "layerId": "project",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Record the durable Cocos tool operating policy",
+  "acceptanceIds": [
+    "PRJ-OPS-COCOS-SKILLS-001",
+    "PRJ-OPS-BROWSER-SMOKE-001",
+    "PRJ-OPS-COMPUTER-USE-001",
+    "PRJ-OPS-MANUAL-FALLBACK-001",
+    "PRJ-OPS-QC-TRUTH-001",
+    "PRJ-FL-COCOS-TOOL-POLICY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/QUALITY-POLICY.md",
+    "docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning"
+  ],
+  "tokenBudget": 70000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-record-logic-only-qc-and-snapshots"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/project/QUALITY-POLICY.md",
+    "docs/project/COCOS-TOOL-OPERATING-DECISION-20260722.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage2-record-cocos-tool-operating-policy-20260722.json"
+  ]
+}

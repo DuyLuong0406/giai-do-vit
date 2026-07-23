@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-refreeze-neutral-run-after-reference-rebase-20260720-receipt",
+  "targetTaskId": "stage1-refreeze-neutral-run-after-reference-rebase",
+  "producedAt": "2026-07-21T01:02:00.000+07:00",
+  "status": "fix-ready-for-independent-audit",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "headless",
+  "acceptanceIds": [
+    "NC-CATALOG-001",
+    "NC-CATALOG-002",
+    "NC-RUN-001",
+    "NC-RUN-002",
+    "NC-RUN-003",
+    "NC-RUN-004",
+    "NC-RUN-005",
+    "NC-RUN-006",
+    "NC-RUN-007",
+    "NC-RUN-008",
+    "NC-RUN-009",
+    "NC-RUN-010"
+  ],
+  "acceptanceResult": {
+    "activeIds": 12,
+    "passed": 12,
+    "failed": 0,
+    "parkedProgressionIds": 6,
+    "parkedSkipped": 6,
+    "parkedCountedAsCurrentPass": false
+  },
+  "baselineAuthority": {
+    "correctedGate0ApprovalId": "PRJ-G0-CORRECTED-APPROVAL-001",
+    "approvedBaselineCommit": "ccef8ae43a765806a73e9452bdc178aad60ad9df",
+    "baseReceiptPath": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+    "baseReceiptSha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7",
+    "baseContractPath": "assets/app/gameplay/contracts/level-catalog.ts",
+    "baseContractSha256": "84e17f9896d2e44d31674d5a3e19c2b3b2889868f5fabd7542746fe0e403b7ce",
+    "baseTestPath": "test/base-layer/stage1/level-catalog-contract.test.ts",
+    "baseTestSha256": "d2915a7b309b2a83d973943fed8f548b13aecfe60931b5b8d6bf0497788dc02d",
+    "workflowState": {
+      "correctedGate0": "APPROVED",
+      "stage1": "ACTIVE_ORDERED_CONTRACT_REFREEZE_ONLY",
+      "gate1": "CLOSED",
+      "stage2": "CLOSED",
+      "runtimeGameplay": "CLOSED",
+      "playerVisibleProduction": "CLOSED"
+    },
+    "catalogArtifactFactsRemainSeparate": {
+      "schemaVersion": 2,
+      "configVersion": "2.0.0-gate0-candidate-source-aligned",
+      "status": "candidate-awaiting-gate0-approval",
+      "runtimeApproved": false,
+      "entryRevision": 3,
+      "canonicalDigest": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52"
+    }
+  },
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-refreeze-neutral-run-after-reference-rebase --json",
+    "workspaceBeforeHydration": {
+      "valid": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "contextPackOrder": [
+      "project-core",
+      "stage1-approved-gate0-base-handoff",
+      "stage1-base-to-neutral-config-driven-run",
+      "corrective-stage1-replace-config-driven-neutral-run-contract",
+      "corrective-stage1-refreeze-neutral-run-after-reference-rebase"
+    ],
+    "readOrderEntries": 20,
+    "readEveryEntryCompletelyInOrder": true,
+    "activeTaskManifestRead": true,
+    "requiredArchitectureDocsRead": [
+      "docs/architecture/overview.md",
+      "docs/architecture/data-and-communication.md",
+      "docs/architecture/gearbox.md",
+      "docs/architecture/layer-agent-context-model.md"
+    ],
+    "projectLocalSkillsRead": [
+      ".agents/skills/develop-game-in-stages/SKILL.md",
+      ".agents/skills/implement-base-layer/SKILL.md",
+      ".agents/skills/develop-game-in-stages/references/layer-agent-task-context.md",
+      ".agents/skills/develop-game-in-stages/references/flow-slice-evidence.md",
+      ".agents/skills/implement-base-layer/references/contract-checklist.md"
+    ],
+    "tokenEstimate": 54870,
+    "tokenBudget": 80000
+  },
+  "changedPaths": [
+    "assets/app/contracts/base-run.ts",
+    "assets/app/contracts/level-catalog.ts",
+    "docs/contracts/STAGE-1-CONTRACTS.md",
+    "test/contracts/stage1-contracts.test.ts"
+  ],
+  "outputHashes": [
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "bytes": 29766,
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397"
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "bytes": 24451,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "bytes": 13047,
+      "sha256": "7959a2e332e314648604d6c73b1b9936252ed711980f3aa88584dc8400280ee9"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "bytes": 44769,
+      "sha256": "f546fef326e5909a0e0e3bbc12282bb61dc2b57b706e7493d1b77935b196cd47"
+    }
+  ],
+  "contractFreeze": {
+    "catalog": {
+      "schemaVersion": 2,
+      "configVersion": "2.0.0-gate0-candidate-source-aligned",
+      "status": "candidate-awaiting-gate0-approval",
+      "runtimeApproved": false,
+      "entryRevision": 3,
+      "canonicalDigestAlgorithm": "sha256-canonical-json-without-catalogDigest-v1",
+      "canonicalDigest": "757ddf904212faa6922d072fd7ef39900b772bcb3827b67317d111bed82fab52",
+      "canonicalization": "full Base catalog only; remove root catalogDigest; recursively sort object keys; preserve array order; hash canonical UTF-8 JSON",
+      "reducedSummaryClaimsIndependentFullCatalogHash": false,
+      "exactLevelIds": [
+        "level-01", "level-02", "level-03", "level-04", "level-05",
+        "level-06", "level-07", "level-08", "level-09", "level-10"
+      ],
+      "exactSourceLayoutOrder": [
+        "Customs1", "Customs2", "Customs3", "Customs4", "Customs5",
+        "Customs6", "Customs7", "Customs8", "Customs3", "Customs4"
+      ],
+      "sourceTotals": {
+        "layouts": 8,
+        "plates": 104,
+        "holes": 393,
+        "triples": 131
+      },
+      "configuredTotals": {
+        "boards": 10,
+        "plates": 132,
+        "holes": 498,
+        "triples": 166
+      },
+      "provisionalFirstClearSeconds": [
+        75, 105, 200, 175, 150, 175, 235, 310, 200, 175
+      ],
+      "provisionalTotalSeconds": 1800,
+      "runtimeTimeLimitAllowed": false,
+      "definitionsGeometryAndRuntimePathsExcludedFromSummary": true,
+      "exactLookupWithoutFallback": true
+    },
+    "runInput": {
+      "exactKeys": ["levelIndex", "randomSeed"],
+      "levelIndexDomain": "non-negative-safe-integer-with-exact-catalog-lookup",
+      "randomSeedDomain": "uint32",
+      "detachedAndFrozen": true
+    },
+    "deterministicPrimitive": {
+      "prng": "mulberry32-v1-project-normalization",
+      "knownVectorSeed": 305419896,
+      "knownVectorFirstEightUint32": [
+        455919406, 4042750857, 4036713555, 1004527575,
+        3885174651, 3342903291, 1200158424, 1464636653
+      ],
+      "outputContextInventoryReproducedFromExactSeed": true
+    },
+    "runCompletion": {
+      "type": "Result<Readonly<ScrewPuzzleRunOutput>, BaseRunError>",
+      "successWrapperRemoved": true,
+      "validationContextInSuccessPayload": false
+    },
+    "runOutput": {
+      "exactGroups": [
+        "outcome", "resolvedLevel", "board", "byColor", "destination", "settlement"
+      ],
+      "normalOutcomes": [
+        "passed:board-cleared",
+        "failed:temporary-tray-settled-full"
+      ],
+      "canonicalColorOrder": ["yellow", "green", "pink", "orange", "brown"],
+      "errorCodes": [
+        "invalid-input",
+        "level-not-found",
+        "invalid-level-config",
+        "level-config-integrity",
+        "cancelled",
+        "runtime-error"
+      ],
+      "cancellationHasNormalOutput": false,
+      "terminalSettlementCounters": 5,
+      "allTerminalSettlementCountersMustBeZero": true,
+      "destinationRegressionInvariants": [
+        "destination-completed-box-accounting",
+        "destination-queue-replacement-accounting",
+        "destination-active-color-capacity"
+      ],
+      "downstreamAndPrivateFactsExcluded": [
+        "reward", "progression", "save", "route", "geometry",
+        "levelDefinition", "runtimeApprovalClaim", "trace"
+      ]
+    },
+    "completedEnvelope": {
+      "exactKeys": ["runId", "input", "output", "startedAtMs", "endedAtMs"],
+      "metadataOnly": true,
+      "bindsLevelIndex": true,
+      "bindsRandomSeed": true
+    }
+  },
+  "parkedProgressionWip": {
+    "status": "PARKED_UNAPPROVED_NON_CURRENT",
+    "sourcePath": "assets/app/contracts/level-progression.ts",
+    "sourceSha256": "98a43c69f385a0e1b779cf2ed75ae0ef9ef5669e0538b0ccf64c5df15c511c69",
+    "sourceByteIdenticalToHydration": true,
+    "testPath": "test/contracts/stage1-contracts.test.ts",
+    "preservedTestIds": [
+      "NC-PROG-FIN-001",
+      "NC-PROG-FIN-002",
+      "NC-PROG-FIN-003",
+      "NC-PROG-FIN-004",
+      "NC-PROG-FIN-005",
+      "NC-PROG-FIN-006"
+    ],
+    "testRegistration": "test.skip",
+    "executed": false,
+    "countedAsCurrentPass": false,
+    "approvalGranted": false,
+    "note": "The source hash and skipped bodies are preservation evidence only; a later same-owner task must rehydrate and obtain authorization."
+  },
+  "verification": [
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "PASS under native transform-types; tests=18; active passed=12; parked skipped=6; failed=0."
+    },
+    {
+      "command": "$env:COCOS_TYPESCRIPT_RUNTIME='tsx'; node tools\\run-typescript.mjs --test test\\contracts\\stage1-contracts.test.ts",
+      "exitCode": 0,
+      "result": "PASS under tsx fallback; tests=18; active passed=12; parked skipped=6; failed=0."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "PASS; unchanged Base-owner suite tests=11; passed=11; failed=0."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; layered docs valid; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --json",
+      "exitCode": 0,
+      "result": "PASS; valid=true; errors=0; expected active-output repin warnings only."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- four task-owned public outputs",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors; all four outputs end with LF."
+    },
+    {
+      "command": "PowerShell acceptance, stale-production, hash and scope audits",
+      "exitCode": 0,
+      "result": "PASS; exactly 12 active test registrations; six explicit progression skips; no stale phase/rack/revision-2 production vocabulary; progression/Base authority hashes exact; no any in production or focused test fixtures."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+    "objective": "Review direct Result parity with the Base v2/revision-3 authority, exact full-catalog identity, seed-bound factual output and parked progression scope.",
+    "expectedEndState": "Exactly 12 current Neutral acceptance IDs pass while six progression WIP IDs remain skipped and unapproved.",
+    "stageCommit": "No worker commit; orchestration/lifecycle remains owner-controlled.",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "projectLearningHandoff": {
+    "required": true,
+    "status": "required-before-neutral-lifecycle-completion",
+    "targetOwner": "project-agent",
+    "suggestedCheckpoint": "stage1-neutral-run-contract-refreeze-20260720",
+    "reason": "This coherent major deliverable changes shared catalog/run contracts, exact error/output boundaries and the Completion Review Guide. Only the stable project agent may update project learning.",
+    "evidencePaths": [
+      "assets/app/contracts/base-run.ts",
+      "assets/app/contracts/level-catalog.ts",
+      "docs/contracts/STAGE-1-CONTRACTS.md",
+      "test/contracts/stage1-contracts.test.ts",
+      ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json"
+    ],
+    "neutralWorkerEditedProjectLearning": false,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false
+  },
+  "independentAudit": {
+    "status": "PASS",
+    "completedAt": "2026-07-21T01:04:27.166+07:00",
+    "auditor": "base-contract-audit",
+    "scope": "Read-only final byte/hash, Base parity, acceptance, isolation, WIP preservation, lifecycle and receipt audit.",
+    "remainingFindings": 0,
+    "producerFilesEditedByAuditor": false,
+    "result": "PASS; Neutral native and tsx each 12 active PASS / 6 parked SKIP / 0 FAIL; unchanged Base suite 11/11; all shared catalog constants and arrays mechanically match Base v2/revision-3 authority; full-catalog canonical digest/order/totals and seed-reproduced inventory verified; direct Result, exact six-group output, exact six errors and cancellation separation verified; all three destination regressions reach their named invariants; production stale/fallback/private-import scans clean; planned hashes match; Base and candidate anchors unchanged; progression source hash exact and six WIP bodies excluded from current tally; layered docs PASS; workspace valid with zero errors and ten expected active-output repin warnings; diff-check clean; task remains active/FIX_READY with Gate 1, Stage 2 and runtime closed."
+  },
+  "knownLimitations": [
+    "No Base runtime, Cocos scene, gameplay simulation, Gearbox, retention implementation, storage, Browser Preview, Chrome evidence or standalone build is authorized or produced.",
+    "No solver or legal replay proves every seeded board playable; Base-owner deterministic construction evidence is not a solver claim.",
+    "The 1,800-second duration curve remains a provisional tuning hypothesis without the required measured player cohort.",
+    "Progression WIP remains skipped and unapproved; no unlock, reward, save or Post flow may be inferred.",
+    "Workspace validation warnings require later orchestrator-owned context-pack repinning; this worker was explicitly forbidden from refresh/lifecycle actions."
+  ],
+  "quality": {
+    "mode": "headless",
+    "playerVisibleOutputChanged": false,
+    "qcPassClaimed": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "repositoryHeadAtHandoff": "603b97bc81d5b5470a88d20309aacc028d42063a",
+    "branch": "codex/giai-do-vit-staged-port",
+    "frameworkWritePerformed": false,
+    "gameKitMutation": false,
+    "rawReferencePackageMutation": false,
+    "foreignLayerWrite": false,
+    "levelProgressionSourceEdited": false,
+    "baseOwnerFilesEdited": false,
+    "runtimeOrPlayerVisibleFilesEdited": false,
+    "generatedContextPacksEditedByWorker": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "laterLayerOwnerActivatedByWorker": false,
+    "gate1ClaimedByWorker": false,
+    "stage2OpenedByWorker": false
+  },
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Obtain the read-only independent audit, route the required project-agent learning checkpoint, then decide Neutral lifecycle acceptance without opening Gate 1.",
+    "doNotInfer": "No Gate 1 approval, Stage 2/runtime authority, progression approval, player-visible QC PASS, task completion, stage/commit action, context-pack refresh or framework mutation is granted by this receipt."
+  }
+}

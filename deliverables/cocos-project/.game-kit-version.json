@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "kitVersion": "0.1.0",
+  "cocosCreatorVersion": "3.8.8",
+  "files": {
+    "src/contracts/inventory.ts": "dc055fa0e30c5258a4f5cb438fca27492b6b3a4eb86dad3de69f434a2ff4680a",
+    "src/contracts/service-tokens.ts": "24f13ea27eb91b9ed1bac944a14094f2977a94c1ec882fd4c3f9a479ffdf2209",
+    "src/contracts/services.ts": "6562e34a40e3f74bc3c56174707f051962eef46d8bb4323bfb91c2e057ed9cd2",
+    "src/core/EventHub.ts": "5845b05ae1a0e12a1b8be78833c429bff37dff0cc33be4266c6eba03d7875d24",
+    "src/core/FeatureRegistry.ts": "03dcf16f01fcae98c50e70d969b4c8a6039565e6bdd15289fde46d3dd889ccaf",
+    "src/core/FeatureState.ts": "6f8842ba7c384fbd510c00ee859895c7a2157970240f66706adcd2dd8c619d6a",
+    "src/core/Gearbox.ts": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
+    "src/core/result.ts": "e7f343ee27a6afc5947fb375a90bb1d714e6ef71397b1106f5e1d340fcf48b46",
+    "src/core/RewardGrantService.ts": "005eed8a4c15f8038d3967c2f12a8c0ce02b4614210c5299e72ab432581fd617",
+    "src/core/SaveCoordinator.ts": "657589de8406b579e41409f009ec89161e2b20042e8b988220f2bdac8c17d889",
+    "src/core/tokens.ts": "614237a6ead54139d39d399fb10958dce465a5336dd79fd693136850d9626291",
+    "src/index.ts": "ad7f2ebc695ec763939e2604c722176271023f7f0a1bc4bea0b66c82cc12ece9",
+    "src/services/BridgeAdsService.ts": "89526004167e37e43595aa84d97c4b4e8b7beb47e2da0e2c5d408ab9be3ca060",
+    "src/services/defaults.ts": "212d3b0c8a8ec9b8d602696e953f409e49f524b2b5a9066d92a57066cea310f6",
+    "src/services/storage.ts": "41db56cf05ef5a78a5ff13d5f096d911bcf6f5501db8e4f1e264feb54310d5f5"
+  }
+}

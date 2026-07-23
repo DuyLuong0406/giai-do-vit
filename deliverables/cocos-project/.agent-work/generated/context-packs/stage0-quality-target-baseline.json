@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-quality-target-baseline",
+  "ownerLayerId": "quality-control",
+  "purpose": "Pinned current runtime/portrait QC targets, resource gaps and review evidence for the reopened Gate 0 baseline.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 12000,
+  "dependsOn": [
+    "quality-control",
+    "stage0-level-target-source"
+  ],
+  "generatedAt": "2026-07-23T09:16:40.860Z",
+  "entries": [
+    {
+      "path": "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+      "purpose": "Bounded runtime and portrait targets, coverage gaps and future Chrome comparison protocol.",
+      "required": true,
+      "sha256": "f62d7743ec13efd19f475463b0fdc5fdf091b4a6429df458266577d17a1ff78e",
+      "tokenEstimate": 2916
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
+      "purpose": "Machine-readable REF-RT and eleven-image portrait inventory with hashes, dimensions and limitations.",
+      "required": true,
+      "sha256": "80352edf801cf878ae1948249670922200b522494ddc0d3075c28a0235a4886d",
+      "tokenEstimate": 3772
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+      "purpose": "Availability and traceability audit that keeps unresolved Cocos resources/configuration blocked.",
+      "required": true,
+      "sha256": "454dbbd2aa7017e30b5f7a30ea6d653a2d6d50d117136d8525f723f14c5b55fe",
+      "tokenEstimate": 2048
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md",
+      "purpose": "Ordered review and verification commands for the Stage 0 target baseline.",
+      "required": true,
+      "sha256": "279f859116a330a551889193779add5c0a28bccae6ae2891d9dff81be5daad53",
+      "tokenEstimate": 1534
+    }
+  ]
+}

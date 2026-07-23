@@ -1,0 +1,33 @@
+Stage 3 Gate 3 Cocos REST observation — 2026-07-23
+
+Purpose: preserve the boundary for the project-learning checkpoint without
+claiming a live Cocos runtime or persisted-scene PASS.
+
+Standalone REST output files for `scene_list` and `debug_errors` were not
+present in the game repository at checkpoint time, so this receipt preserves
+the current read-only observations that would otherwise be lost. Immediately
+before the later build attempt, `/health` matched
+`projectName=giai-do-vit`, `editorVersion=3.8.8`,
+`instanceId=giaidovit_A4005F85`; `scene_list` returned the `BaseLayerLab` and
+`GearboxLab` scene assets (the GearboxLab UUID began `6b8aa9a4`),
+`debug_get_errors` returned `count=0`, and `scene_context` reported
+`nodeCount=27` with component references. These facts are read-only runtime
+observations, not a build or QC PASS.
+
+The subsequent authenticated build attempt failed with
+`Message does not exist: builder - build`, after which the Skills endpoint
+went offline. No build success, Browser Preview success, or player-visible QC
+PASS is claimed. The earlier durable audit
+`.agent-work/layers/project/receipts/stage2-reconcile-current-cocos-checkpoint-20260722.json`
+remains historical context only (it recorded the then-current
+`scene_list=0` state) and is not used to negate the newer observation.
+
+Current uncommitted producer paths observed for the Stage 3 handoff are:
+
+- `assets/app/gearbox/lab/GearboxLab.scene`
+- `assets/app/gearbox/lab/GearboxLab.scene.meta`
+- `assets/app/gearbox/lab/GearboxBuildConfig.json`
+- `assets/app/gearbox/lab/GearboxBuildConfig.json.meta`
+
+These paths remain pending producer/orchestrator lifecycle and independent
+logic/runtime/build verification. No REST token or secret is recorded here.

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-provider-archive-source",
+  "ownerLayerId": "reference",
+  "purpose": "Pinned manifest, rights and immutable handling notes for the provider-supplied giai-do-vit__1079 ZIP.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 3000,
+  "dependsOn": [],
+  "entries": [
+    {
+      "path": "inputs/game-reference-archive-20260720/manifest.yaml",
+      "purpose": "Validated package declaration and exact archive identity.",
+      "required": true,
+      "sha256": "96437c8952bea61ac7e5fea79b5adf649dda5fbbcb8707955291325bd6cd3773",
+      "tokenEstimate": 458
+    },
+    {
+      "path": "inputs/game-reference-archive-20260720/rights/USAGE.md",
+      "purpose": "Project-owner authorization for analysis and porting of the archive.",
+      "required": true,
+      "sha256": "1a928893d49a7e936d6630509ac125b40940b3e1304f97e084a9aa3b78c7750f",
+      "tokenEstimate": 99
+    },
+    {
+      "path": "inputs/game-reference-archive-20260720/README.md",
+      "purpose": "Immutable archive handling and canonical extraction policy.",
+      "required": true,
+      "sha256": "50a682ffc08e985384403f934235eff8d158bab65c9ddbd55eda99f5ebf5d541",
+      "tokenEstimate": 110
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.859Z"
+}

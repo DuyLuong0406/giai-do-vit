@@ -1,0 +1,179 @@
+{
+    "schemaVersion":  1,
+    "qualityCheckId":  "qc-stage2-base-layer-ten-levels",
+    "scenarioId":  "S2-RUNTIME-BRIDGE-10",
+    "evidenceMode":  "logic-only",
+    "recordedAt":  "2026-07-23T09:36:31.3264662+07:00",
+    "browser":  "Codex in-app Browser",
+    "url":  "http://127.0.0.1:4182/",
+    "executionRoute":  "BaseLayerLab keyboard controls -\u003e production CocosBaseLayerComponent -\u003e typed Base completion boundary",
+    "screenshotEvidence":  false,
+    "bootStates":  [
+                       "loading",
+                       "ready",
+                       "running"
+                   ],
+    "readyMarkers":  1,
+    "runs":  [
+                 {
+                     "levelIndex":  0,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  0,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  1,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  1,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  2,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  2,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  3,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  3,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  4,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  4,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  5,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  5,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  6,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  6,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  7,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  7,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  8,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  8,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 },
+                 {
+                     "levelIndex":  9,
+                     "randomSeed":  0,
+                     "selected":  true,
+                     "run":  true,
+                     "cancel":  true,
+                     "trackedByLab":  true,
+                     "completion":  {
+                                        "levelIndex":  9,
+                                        "randomSeed":  0,
+                                        "ok":  false,
+                                        "errorCode":  "cancelled"
+                                    },
+                     "pass":  true
+                 }
+             ],
+    "aggregate":  {
+                      "configuredLevels":  10,
+                      "passedRuns":  10,
+                      "typedCancelledCompletions":  10,
+                      "trackedByLabCancellations":  10,
+                      "markerErrors":  0,
+                      "consoleErrors":  0,
+                      "pass":  true
+                  },
+    "scopeBoundary":  "No screenshot, visual comparison, viewport claim, game-feel verdict or balancing verdict was captured or evaluated."
+}

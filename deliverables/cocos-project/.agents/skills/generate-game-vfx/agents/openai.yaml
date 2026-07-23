@@ -1,0 +1,5 @@
+interface:
+  display_name: "Generate Game VFX"
+  short_description: "Recreate style-locked Cocos VFX"
+  brand_color: "#6D5DFB"
+  default_prompt: "Use $generate-game-vfx to recreate a referenced effect as a budgeted Cocos VFX plan."

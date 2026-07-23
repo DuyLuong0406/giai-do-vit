@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "cocos-skills-browser-preview-control-v1",
+  "projectId": "giai-do-vit",
+  "status": "proposed",
+  "title": "Expose project-safe Browser Preview launch and current-URL discovery in Skills For Cocos",
+  "problem": "The project-pinned Skills For Cocos extension version 1.3.0 can authenticate the active Cocos Creator project and control scenes/builds, but exposes no capability to launch Browser Preview or query its current URL/readiness. Stage 2 player-visible QC must therefore either violate its recorded extension-query evidence rule or use a qualified Creator-GUI plus Chrome-current-tab fallback. The gap is reusable tooling scope and is not owned by the Base Layer.",
+  "requestedOutcome": "Generated games can ask their pinned Skills For Cocos extension to launch Browser Preview for an explicitly selected saved scene and query the currently running preview URL and readiness status. The behavior must preserve authenticated project identity, isolate concurrent Creator instances, return actionable errors, and never require a guessed port. Google Chrome remains responsible for player-visible capture and QC evidence.",
+  "acceptanceIds": [
+    "PRJ-S2-OPEN-BOUNDARY-001",
+    "BL-GD-001",
+    "BL-CON-010"
+  ],
+  "evidencePaths": [
+    "docs/project/STAGE-2-PLAN.md",
+    "docs/quality/stage2-implement-base-layer-ten-levels/TARGET-OUTPUT.md",
+    "extensions/skills-for-cocos/cocos-skills~/SKILL.md",
+    "extensions/skills-for-cocos/source/skills/SceneSkills.ts",
+    "extensions/skills-for-cocos/source/skills/BuildSkills.ts",
+    "extensions/skills-for-cocos/source/skills/ScreenshotSkills.ts"
+  ],
+  "createdAt": "2026-07-21T22:19:28.3477503+07:00"
+}

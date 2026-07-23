@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-reconcile-selector-progression-authority-20260721-receipt",
+  "targetTaskId": "stage1-reconcile-selector-progression-authority",
+  "producedAt": "2026-07-21T15:10:55.685+07:00",
+  "status": "ready-for-orchestrator-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "qualityMode": "enabling-only",
+  "acceptanceIds": [
+    "PRJ-S1-SELECTOR-OWNERSHIP-001",
+    "PRJ-S1-PROGRESSION-OWNERSHIP-001",
+    "PRJ-S1-BASE-INDEPENDENCE-001",
+    "PRJ-S1-POST-PASS-ONLY-001",
+    "PRJ-S1-COMPLETED-REPLAYABLE-001",
+    "PRJ-S1-X2-VISIBLE-DEFER-001",
+    "PRJ-S1-SELECTOR-CORRECTIVE-ORDER-001",
+    "PRJ-FL-S1-SELECTOR-PROGRESSION-001"
+  ],
+  "acceptanceResult": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "result": "PASS"
+  },
+  "acceptanceOutcomes": [
+    {
+      "id": "PRJ-S1-SELECTOR-OWNERSHIP-001",
+      "result": "PASS",
+      "evidence": "Gearbox Preparation owns configured browsing, selected label, preview, Challenge presentation and the mandatory final same-index query; locked or invalid final facts cause zero Base calls."
+    },
+    {
+      "id": "PRJ-S1-PROGRESSION-OWNERSHIP-001",
+      "result": "PASS",
+      "evidence": "The independent retention feature alone owns and mutates private session states locked, playable and completed-replayable; Neutral owns typed contracts and Gearbox never writes the state directly."
+    },
+    {
+      "id": "PRJ-S1-BASE-INDEPENDENCE-001",
+      "result": "PASS",
+      "evidence": "Base remains unchanged and independently runnable with exact immutable levelIndex/randomSeed input and factual output or typed no-output error."
+    },
+    {
+      "id": "PRJ-S1-POST-PASS-ONLY-001",
+      "result": "PASS",
+      "evidence": "Gearbox Post alone submits the progression command and only for canonical factual pass for the exact started configured level; every non-pass or invalid path submits nothing."
+    },
+    {
+      "id": "PRJ-S1-COMPLETED-REPLAYABLE-001",
+      "result": "PASS",
+      "evidence": "Current playable pass advances exactly the next configured entry; final index 9 completes the catalog with all entries replayable; completed replay and non-pass paths never advance."
+    },
+    {
+      "id": "PRJ-S1-X2-VISIBLE-DEFER-001",
+      "result": "PASS",
+      "evidence": "X2 remains visible presentation only; persistence, default initialization, storage/migration, ledger, rewards, runtime details and QC are explicitly unapproved."
+    },
+    {
+      "id": "PRJ-S1-SELECTOR-CORRECTIVE-ORDER-001",
+      "result": "PASS",
+      "evidence": "The exact order is Reference, Project, Neutral contract, independent session feature, Gearbox, cross-owner audit plus Base regression, learning checkpoint, then Gate 1 candidate."
+    },
+    {
+      "id": "PRJ-FL-S1-SELECTOR-PROGRESSION-001",
+      "result": "PASS",
+      "evidence": "The non-final checkpoint reuses FW-CAP-003 and FW-PROC-003, creates no new entry/action/request and authorizes no framework mutation."
+    }
+  ],
+  "baselineAuthority": {
+    "correctedGate0ApprovalId": "PRJ-G0-CORRECTED-APPROVAL-001",
+    "approvedBaselineCommit": "ccef8ae43a765806a73e9452bdc178aad60ad9df",
+    "repositoryHeadAtHandoff": "603b97bc81d5b5470a88d20309aacc028d42063a",
+    "branch": "codex/giai-do-vit-staged-port",
+    "referenceRequestPath": ".agent-work/requests/stage1-player-selector-project-decision-20260721.json",
+    "referenceRequestSha256": "f70d5396282c1a988f2a045c808aebc66908a8db454a6ca6447988a5fc185197",
+    "referenceReceiptPath": ".agent-work/layers/reference/receipts/stage1-record-player-level-selector-evidence-20260721.json",
+    "referenceReceiptSha256": "1accab90b82380ba58b0e229c074752cf045866795cd2c4c7874843580ca0cc3",
+    "selectorManifestPath": "docs/reference/evidence/user-selector-progression-20260721/manifest.json",
+    "selectorManifestSha256": "defa174a43a8206f0ebab1540600eb7726734ebbcf0c616bc82aa96632c33c24",
+    "currentDecisionPath": "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+    "supersededHistoricalMeta": {
+      "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+      "preTaskSha256": "7eb84cc1c407531e9d4923abb9053ec8064a606a4b5ab15bc07133cdc158088c",
+      "postTaskSha256": "7eb84cc1c407531e9d4923abb9053ec8064a606a4b5ab15bc07133cdc158088c",
+      "byteIdenticalAcrossTask": true,
+      "currentAuthority": false
+    },
+    "workflowState": {
+      "correctedGate0": "APPROVED",
+      "stage1": "ACTIVE_ORDERED_HEADLESS_CORRECTION_ONLY",
+      "gate1": "CLOSED",
+      "stage2": "CLOSED",
+      "runtimeGameplay": "CLOSED",
+      "playerVisibleProduction": "CLOSED"
+    }
+  },
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-reconcile-selector-progression-authority --json",
+    "contextPackCount": 9,
+    "readOrderEntries": 31,
+    "readEveryEntryCompletelyInOrderBeforeEditing": true,
+    "activeTaskManifestRead": true,
+    "tokenEstimate": 86085,
+    "tokenBudget": 110000,
+    "skillsApplied": [
+      ".agents/skills/develop-game-in-stages/SKILL.md"
+    ]
+  },
+  "changedPaths": [
+    "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/STAGE-1-SELECTOR-PROGRESSION-DECISION-20260721.md",
+      "bytes": 9273,
+      "sha256": "91dec6e7e4c40993125c4d9036443526fcb02abcd96ae5cc2e29f8135d702704"
+    },
+    {
+      "path": "docs/project/SCOPE.md",
+      "bytes": 12542,
+      "sha256": "a0396880b088c0c286a4be36279f6df692034cbb01ed3a1430dce4f8716c476e"
+    },
+    {
+      "path": "docs/project/ARCHITECTURE.md",
+      "bytes": 10998,
+      "sha256": "4f91a2a28b9b11c657146d0e995916bb515e25ba9f84f2eeb8bfeb0f57993eb5"
+    },
+    {
+      "path": "docs/project/ACCEPTANCE.md",
+      "bytes": 16774,
+      "sha256": "ed7a12c04e9847ec2680a7520ee91b0b6e8652dcdcc2840bbfd7f3a5bea9a44d"
+    },
+    {
+      "path": "docs/project/STAGE-1-PLAN.md",
+      "bytes": 8167,
+      "sha256": "6a49edae70549e38d8794f4eb77c968d6a55bae9072ca3feb77844a610100fd5"
+    },
+    {
+      "path": "docs/project/REVIEW-GUIDE.md",
+      "bytes": 9436,
+      "sha256": "621dbbcf34a3eac46ec68ca4387b6b6d0d286ef0aa76887c1be3f7ffecb5a08a"
+    },
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 66402,
+      "sha256": "ba481a95deaac244012092ca7b29179eed22d679adfe93f940b8b0e7eeb203a1"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 6683,
+      "sha256": "3d3abe9d913234270ba74c829cad991e210a628ea0f32ccf2f2fd7056fdaa879"
+    }
+  ],
+  "decisionFreeze": {
+    "gearboxPhases": [
+      "Preparation",
+      "Post"
+    ],
+    "preparationOwns": [
+      "configured browsing",
+      "selected-level label",
+      "board preview",
+      "Challenge state presentation",
+      "final same-index pre-Base query"
+    ],
+    "progressionOwnsPrivateSessionStates": [
+      "locked",
+      "playable",
+      "completed-replayable"
+    ],
+    "lockedBaseCalls": 0,
+    "baseExactInputKeys": [
+      "levelIndex",
+      "randomSeed"
+    ],
+    "postIsOnlyPassCommandCaller": true,
+    "advance": "canonical current playable pass at 0..8 advances exactly the next configured catalog index",
+    "finalCompletion": "canonical current playable pass at 9 produces catalog-completed, all configured entries replayable, no index 10",
+    "noAdvance": [
+      "completed replay",
+      "failure",
+      "cancellation",
+      "Base error",
+      "invalid or mismatched completion",
+      "locked or non-configured selection"
+    ],
+    "explicitlyUnapproved": [
+      "persistence or durability",
+      "production default initial state",
+      "storage slot, schema, version, order or recovery",
+      "legacy C_Screw interpretation or migration",
+      "command ledger or durable idempotency beyond session state",
+      "reward, economy or X2 grant behavior",
+      "browse wrap or clamp, timing, hitboxes, animation, audio or responsive runtime",
+      "player-visible QC tolerance or PASS"
+    ]
+  },
+  "learningCheckpoint": {
+    "id": "stage1-selector-progression-authority-20260721",
+    "result": "PASS",
+    "entryIds": [
+      "FW-CAP-003",
+      "FW-PROC-003"
+    ],
+    "checkpointCount": 18,
+    "entryCount": 11,
+    "actionCount": 0,
+    "newEntryCreated": false,
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false,
+    "ledgerPath": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "ledgerSha256": "ba481a95deaac244012092ca7b29179eed22d679adfe93f940b8b0e7eeb203a1"
+  },
+  "unchangedAnchors": [
+    {
+      "path": "docs/project/STAGE-1-META-DECISIONS-20260720.md",
+      "sha256": "7eb84cc1c407531e9d4923abb9053ec8064a606a4b5ab15bc07133cdc158088c"
+    },
+    {
+      "path": "assets/app/gameplay/contracts/level-catalog.ts",
+      "sha256": "84e17f9896d2e44d31674d5a3e19c2b3b2889868f5fabd7542746fe0e403b7ce"
+    },
+    {
+      "path": "test/base-layer/stage1/level-catalog-contract.test.ts",
+      "sha256": "d2915a7b309b2a83d973943fed8f548b13aecfe60931b5b8d6bf0497788dc02d"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-selector-progression-authority-20260721",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=18; entries=11; actions=0; pendingEntries=11."
+    },
+    {
+      "command": "node .agents\\skills\\develop-game-in-stages\\scripts\\validate-layered-docs.mjs .",
+      "exitCode": 0,
+      "result": "PASS; one retention feature folder validated."
+    },
+    {
+      "command": "node tools\\run-typescript.mjs --test test\\base-layer\\stage1\\level-catalog-contract.test.ts",
+      "exitCode": 0,
+      "result": "PASS after sandbox spawn EPERM was rerun under approved execution; tests=11; passed=11; failed=0."
+    },
+    {
+      "command": "PowerShell historical-meta, acceptance-ID and decision-marker audit",
+      "exitCode": 0,
+      "result": "PASS; historical meta SHA-256 exact; 8/8 IDs occur exactly once; 5/5 decision markers present."
+    },
+    {
+      "command": "PowerShell Base/reference hash and downstream needsRevalidation audit",
+      "exitCode": 0,
+      "result": "PASS; Base source/test and Reference receipt hashes exact; Neutral finite and Gearbox historical tasks both needsRevalidation=true."
+    },
+    {
+      "command": "PowerShell local Markdown link audit",
+      "exitCode": 0,
+      "result": "PASS; files=7; localLinks=56; missing=0."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- eight planned documentation outputs",
+      "exitCode": 0,
+      "result": "PASS; no whitespace errors."
+    },
+    {
+      "command": "node tools\\agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 1,
+      "result": "CONTROL_PLANE_RERUN_REQUIRED; sandbox denied write to .agent-work/cache/file-hashes.json with EPERM. Per orchestrator instruction this validator was not escalated and must be rerun by the orchestrator."
+    }
+  ],
+  "reviewGuide": {
+    "path": "docs/project/REVIEW-GUIDE.md",
+    "objective": "Review selector/progression ownership, exact session transitions, historical supersession, explicit deferrals and corrected owner order without opening runtime.",
+    "expectedEndState": "Eight Project acceptance IDs pass; old meta is byte-identical history; next owner is Neutral contracts; later gates remain closed.",
+    "stageCommit": "pending-orchestrator-review",
+    "nextUnopenedGate": "Gate 1"
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "wroteOnlyPlannedProjectDocsAndPrivateProjectReceipt": true,
+    "frameworkWritePerformed": false,
+    "rawReferencePackageMutation": false,
+    "foreignLayerWrite": false,
+    "baseOwnerFileWrite": false,
+    "neutralOwnerFileWrite": false,
+    "gearboxOwnerFileWrite": false,
+    "retentionOwnerFileWrite": false,
+    "gitLifecycleChanged": false
+  },
+  "taskLifecycle": {
+    "taskStatusAtHandoff": "active",
+    "agentRuntimeStatusAtHandoff": "running",
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false,
+    "contextPacksRepinnedByWorker": false,
+    "downstreamOwnerActivatedByWorker": false,
+    "gate1ClaimedByWorker": false,
+    "stage2OpenedByWorker": false
+  },
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Rerun full workspace validation with cache-write authority, review this receipt and current Project decision, then accept lifecycle and route the stable Neutral-contracts owner with refreshed selector authority.",
+    "doNotInfer": "No task completion, stage/commit action, Gate 1 approval, corrected Neutral/feature/Gearbox acceptance, persistence, reward, runtime, QC PASS, framework request or framework mutation is granted by this receipt."
+  }
+}

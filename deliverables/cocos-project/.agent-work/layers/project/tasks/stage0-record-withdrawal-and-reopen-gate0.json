@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-record-withdrawal-and-reopen-gate0",
+  "layerId": "project",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Record supplement withdrawal and reopen Gate 0",
+  "acceptanceIds": [
+    "PRJ-G0-WITHDRAW-001",
+    "PRJ-G0-REOPEN-002",
+    "PRJ-S1-PAUSE-001",
+    "PRJ-S1-HISTORY-002",
+    "PRJ-FL-G0-WITHDRAW-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/GATE-0-APPROVAL-20260720.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "stage1-gate0-approval-evidence",
+    "corrective-stage0-record-withdrawal-and-reopen-gate0",
+    "stage0-current-reference-rebase-input"
+  ],
+  "tokenBudget": 45000,
+  "dependencies": {
+    "taskIds": [
+      "stage0-reopen-project-baseline",
+      "stage1-activate-approved-replacement-gate0"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage1-activate-approved-replacement-gate0",
+  "failureEvidencePath": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+  "completionEvidencePaths": [
+    "docs/project/GATE-0-APPROVAL-20260720.md",
+    "docs/project/GATE-0-CORRECTIVE.md",
+    "docs/project/SCOPE.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/ACCEPTANCE.md",
+    "docs/project/STAGE-1-PLAN.md",
+    "docs/project/REVIEW-GUIDE.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    "docs/README.md",
+    ".agent-work/layers/project/receipts/stage0-record-withdrawal-and-reopen-gate0-20260720.json"
+  ]
+}

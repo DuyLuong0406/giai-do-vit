@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-catalog-level-targets-20260720-receipt",
+  "targetTaskId": "stage0-catalog-level-targets",
+  "producedAt": "2026-07-20T02:48:24.9369869Z",
+  "status": "ready-for-review",
+  "handoffStatus": "ready-for-orchestrator-review",
+  "acceptanceIds": [
+    "QC-TARGET-001",
+    "QC-TARGET-002",
+    "QC-TARGET-003",
+    "QC-TARGET-004"
+  ],
+  "changedPaths": [
+    "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+    "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
+    "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+    "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/quality/stage0-level-config-baseline/TARGET-OUTPUT.md",
+      "sha256": "c0451cd811eedd6679673949c7616f0a2084bfe57d389a0f4c735824261c67e3"
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/TARGET-MANIFEST.json",
+      "sha256": "5147a7ffdaa0368408c32fd7fb5c3753042218ee646c88513cb8a5b05a9c5d94"
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/RESOURCE-REPORT.md",
+      "sha256": "c13bb2fa5547bf0a8550aaa0c8299f5a6988b577861d85d03ca4ebd8c77ece48"
+    },
+    {
+      "path": "docs/quality/stage0-level-config-baseline/REVIEW-GUIDE.md",
+      "sha256": "47f7c5182a585c62efa6a95e0f82f9b1ebfbffe75949eb16c6d80aa65dfeb8c4"
+    }
+  ],
+  "hydration": {
+    "command": "node tools/agent-workspace.mjs hydrate --project . --task stage0-catalog-level-targets --json",
+    "contextPackOrder": [
+      "project-core",
+      "quality-control",
+      "stage0-level-target-source"
+    ],
+    "readOrderCount": 9,
+    "readEveryEntryInOrder": true,
+    "tokenEstimate": 10310,
+    "tokenBudget": 30000
+  },
+  "targetCoverage": {
+    "suppliedArtifactCount": 15,
+    "distinctVisualStateCount": 13,
+    "directGameplayOrResultLevels": [1, 2, 3, 4, 5],
+    "progressionMapOnlyLevels": [6, 7, 8, 9],
+    "levelsWithoutSuppliedImage": [10]
+  },
+  "duplicateFinding": {
+    "equality": "byte-identical",
+    "canonicalArtifactId": "IMG-TGT-012",
+    "duplicateArtifactIds": ["IMG-TGT-013", "IMG-TGT-014"],
+    "byteSize": 73829,
+    "width": 968,
+    "height": 541,
+    "sha256": "a1a9cc342f936940154b05a1f44fe29413f875f005e20193dd5798b5cd36c5e2"
+  },
+  "verification": [
+    {
+      "command": "PowerShell System.Drawing/Get-FileHash manifest audit",
+      "exitCode": 0,
+      "result": "15 artifacts, 10 coverage rows, one duplicate group and zero metadata/hash mismatches."
+    },
+    {
+      "command": "node tools/validate-reference-package.mjs --package inputs/game-reference-supplement-20260720 --json",
+      "exitCode": 0,
+      "result": "status=valid-with-gaps; errors=0; warnings=0; all gaps are declared package completeness gaps."
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --full --json",
+      "exitCode": 0,
+      "result": "valid=true; errors=0; warnings=0 after task completion."
+    },
+    {
+      "command": "git diff --check -- docs/quality/stage0-level-config-baseline",
+      "exitCode": 0,
+      "result": "No whitespace errors."
+    },
+    {
+      "command": "Manual visual inspection at original detail",
+      "exitCode": 0,
+      "result": "All 15 PNGs were reviewed; Level 1-5 target states and the Level 6-9 progression map were catalogued without treating pixels as runtime config."
+    }
+  ],
+  "quality": {
+    "mode": "headless",
+    "catalogVerdict": "pass",
+    "futureRuntimePreflight": "blocked-not-started",
+    "playerVisiblePassGranted": false,
+    "machineQualityCheckCreated": false,
+    "reason": "This task normalizes target evidence only; actual Cocos output, runtime resources and Google Chrome evidence do not exist yet."
+  },
+  "conflictDisposition": {
+    "status": "pending-replacement-gate-0",
+    "topics": [
+      "seven-position-tray-versus-three-target-boxes-and-five-temp-slots",
+      "countdown-labels-versus-no-timeout",
+      "drag-rotation-versus-tap-only-input",
+      "numeric-locks-and-booster",
+      "english-copy-versus-vietnamese-copy",
+      "plus-50-coin-versus-opaque-value-2-no-wallet",
+      "ten-level-map-versus-selector-through-51-and-initialized-52",
+      "landscape-targets-versus-portrait-720x1280-scope"
+    ],
+    "screenshotsReclassifiedAsCompiledFacts": false
+  },
+  "taskLifecycle": {
+    "taskStatus": "completed",
+    "commitCreatedByWorker": false,
+    "gateApprovedByWorker": false,
+    "stage1OpenedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:\\workspace\\cocos-games\\giai-do-vit",
+    "snapshotLocalToolsOnly": true,
+    "externalFrameworkDependency": false
+  },
+  "frameworkMutation": {
+    "performed": false,
+    "frameworkRequestCreated": false
+  }
+}

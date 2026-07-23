@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-finalize-base-contract-learning",
+  "layerId": "project",
+  "kind": "revalidation",
+  "status": "completed",
+  "title": "Reconcile project learning with the completed Stage 1 Base contract",
+  "acceptanceIds": [
+    "PRJ-FL-S1-BASE-FINAL-001"
+  ],
+  "plannedWritePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "framework-learning",
+    "stage1-base-final-learning-evidence"
+  ],
+  "tokenBudget": 65000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-activate-approved-replacement-gate0",
+      "stage1-replace-config-driven-neutral-run-contract",
+      "stage1-freeze-config-driven-base-contract",
+      "stage1-record-base-contract-learning"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": true,
+  "completionEvidencePaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-finalize-base-contract-learning-20260720.json"
+  ]
+}

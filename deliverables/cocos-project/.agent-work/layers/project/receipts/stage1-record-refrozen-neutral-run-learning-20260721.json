@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-record-refrozen-neutral-run-learning-20260721-receipt",
+  "targetTaskId": "stage1-record-refrozen-neutral-run-learning",
+  "producedAt": "2026-07-21T06:48:05.364+07:00",
+  "status": "ready-for-review",
+  "handoffStatus": "FIX_READY",
+  "workerDisposition": "FIX_READY",
+  "acceptanceIds": [
+    "PRJ-FL-S1-NEUTRAL-RUN-REFREEZE-001"
+  ],
+  "source": {
+    "requestId": "stage1-refrozen-neutral-run-framework-learning-20260721",
+    "requestPath": ".agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json",
+    "requestStatus": "accepted",
+    "requestBytes": 1373,
+    "requestSha256": "a382a716026f73fd7610028877ec8632f7a3fedbf74a3dc9694c3832707fa2c5",
+    "sourceTaskId": "stage1-refreeze-neutral-run-after-reference-rebase",
+    "auditedReceiptPath": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+    "auditedReceiptBytes": 15225,
+    "auditedReceiptSha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810",
+    "auditedReceiptStatus": "fix-ready-for-independent-audit",
+    "auditedReceiptHandoffStatus": "FIX_READY",
+    "independentAuditStatus": "PASS",
+    "independentAuditRemainingFindings": 0
+  },
+  "checkpoint": {
+    "id": "stage1-neutral-run-contract-refreeze-20260720",
+    "kind": "task",
+    "stageOrGate": "Stage 1 corrected Neutral shared run/catalog refreeze",
+    "taskId": "stage1-record-refrozen-neutral-run-learning",
+    "outcome": "entries-recorded",
+    "entryIds": [
+      "FW-PROC-003"
+    ],
+    "existingEntryReused": true,
+    "duplicateEntryCreated": false
+  },
+  "learning": {
+    "entryId": "FW-PROC-003",
+    "category": "keep-good",
+    "projectStatus": "open",
+    "frameworkDisposition": "pending",
+    "supportedReusablePractice": [
+      "Mechanically compare a shared Neutral catalog/run surface with the exact current upstream Base hashes, constants, arrays and executable boundaries.",
+      "Carry adversarial upstream invariants into the shared contract and prove that every malformed destination payload reaches the same stable named failure.",
+      "Preserve downstream WIP source bytes and test bodies as explicit skips, exclude them from active acceptance, and require a later same-owner authorization task."
+    ],
+    "rootCauseDisposition": "The parity, adversarial and WIP-preservation evidence extends the existing cross-owner contract-coherence practice in FW-PROC-003; it does not support a duplicate entry.",
+    "frameworkRequestCreated": false,
+    "frameworkMutationAuthorized": false,
+    "frameworkMutationPerformed": false
+  },
+  "changedPaths": [
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+    ".agent-work/layers/project/receipts/stage1-record-refrozen-neutral-run-learning-20260721.json"
+  ],
+  "outputHashes": [
+    {
+      "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
+      "bytes": 49886,
+      "sha256": "0a27cb69b33739c255a1e39741c9f51690296c24d2abe8985fdd7f1e35f37d22"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": ".agent-work/requests/stage1-refrozen-neutral-run-framework-learning-20260721.json",
+      "bytes": 1373,
+      "sha256": "a382a716026f73fd7610028877ec8632f7a3fedbf74a3dc9694c3832707fa2c5"
+    },
+    {
+      "path": ".agent-work/layers/neutral-contracts/receipts/stage1-refreeze-neutral-run-after-reference-rebase-20260720.json",
+      "bytes": 15225,
+      "sha256": "a7f54f88a984cbdd8f4abb9fd21c4e4d906704cab89adbb8dfbfa1811add0810"
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/stage1-refreeze-base-contract-after-reference-rebase-20260720.json",
+      "bytes": 19340,
+      "sha256": "6e8a549030095ea1750ab64bbdf43d0d9425913989b7f2fda918bb229fddb9c7"
+    },
+    {
+      "path": "assets/app/contracts/base-run.ts",
+      "bytes": 29766,
+      "sha256": "059df97c3f9e73ccd1b9cda37eeda92ba151643f0fdb037640bdd0e8180e7397"
+    },
+    {
+      "path": "assets/app/contracts/level-catalog.ts",
+      "bytes": 24451,
+      "sha256": "f0526d75cef0fc97046954a84b50024d91bed855f6725dbe7af390543a7274eb"
+    },
+    {
+      "path": "docs/contracts/STAGE-1-CONTRACTS.md",
+      "bytes": 13047,
+      "sha256": "7959a2e332e314648604d6c73b1b9936252ed711980f3aa88584dc8400280ee9"
+    },
+    {
+      "path": "test/contracts/stage1-contracts.test.ts",
+      "bytes": 44769,
+      "sha256": "f546fef326e5909a0e0e3bbc12282bb61dc2b57b706e7493d1b77935b196cd47"
+    },
+    {
+      "path": "assets/app/contracts/level-progression.ts",
+      "bytes": 18821,
+      "sha256": "98a43c69f385a0e1b779cf2ed75ae0ef9ef5669e0538b0ccf64c5df15c511c69"
+    }
+  ],
+  "hydration": {
+    "command": "node tools\\agent-workspace.mjs hydrate --project . --task stage1-record-refrozen-neutral-run-learning --json",
+    "contextPackOrder": [
+      "project-core",
+      "framework-learning",
+      "stage1-approved-gate0-base-handoff",
+      "stage1-base-to-neutral-config-driven-run",
+      "stage1-refrozen-neutral-run-learning-evidence"
+    ],
+    "readOrderEntries": 26,
+    "readEveryEntryCompletelyInOrder": true,
+    "tokenEstimate": 97862,
+    "tokenBudget": 100000,
+    "activeTaskManifestRead": true,
+    "projectAgentRecordRead": true,
+    "neutralTaskManifestRead": true
+  },
+  "neutralEvidence": {
+    "activeAcceptanceIds": 12,
+    "activePassed": 12,
+    "failed": 0,
+    "parkedProgressionIds": 6,
+    "parkedSkipped": 6,
+    "parkedCountedAsCurrentPass": false,
+    "focusedNativeResult": "PASS; 12 active passed, 6 parked skipped, 0 failed.",
+    "focusedFallbackResult": "PASS; 12 active passed, 6 parked skipped, 0 failed.",
+    "unchangedBaseSuite": "PASS; 11 of 11.",
+    "independentAudit": "PASS; zero remaining findings.",
+    "sharedParity": [
+      "Full-catalog v2/revision-3 identity, constants, arrays, canonical digest and exact availability match the completed Base authority.",
+      "The exact injected seed reproduces the frozen-start color inventory before output validation.",
+      "Direct Result contains the six factual output groups on success or one of six typed errors; cancellation has no normal output.",
+      "All three destination-accounting regressions reach their named invariants."
+    ]
+  },
+  "parkedProgressionWip": {
+    "status": "PARKED_UNAPPROVED_NON_CURRENT",
+    "sourcePath": "assets/app/contracts/level-progression.ts",
+    "sourceSha256": "98a43c69f385a0e1b779cf2ed75ae0ef9ef5669e0538b0ccf64c5df15c511c69",
+    "preservedTestIds": [
+      "NC-PROG-FIN-001",
+      "NC-PROG-FIN-002",
+      "NC-PROG-FIN-003",
+      "NC-PROG-FIN-004",
+      "NC-PROG-FIN-005",
+      "NC-PROG-FIN-006"
+    ],
+    "testRegistration": "test.skip",
+    "executed": false,
+    "countedAsCurrentPass": false,
+    "approvalGranted": false
+  },
+  "verification": [
+    {
+      "command": "node tools\\project-framework-learning.mjs validate --project . --checkpoint stage1-neutral-run-contract-refreeze-20260720",
+      "exitCode": 0,
+      "result": "PASS; checkpoints=14; entries=11; actions=0; pendingEntries=11."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- docs/project/FRAMEWORK-IMPROVEMENTS.yaml .agent-work/layers/project/receipts/stage1-record-refrozen-neutral-run-learning-20260721.json",
+      "exitCode": 0,
+      "result": "PASS; no tracked-diff whitespace errors."
+    },
+    {
+      "command": "PowerShell JSON parse, checkpoint/entry uniqueness, acceptance, evidence SHA-256, test-registration and lifecycle-state coherence audit",
+      "exitCode": 0,
+      "result": "PASS; output/evidence bytes and hashes match; checkpoint and FW-PROC-003 definitions are unique; request=accepted; Neutral audit=PASS with zero findings; tests register exactly 12 active plus 6 progression skips; Project task=active, Project agent=running and Neutral source task=active."
+    },
+    {
+      "command": "PowerShell tab/trailing-whitespace scan and receipt JSON parse",
+      "exitCode": 0,
+      "result": "PASS; ledger and private receipt contain no tabs or trailing whitespace, and the receipt parses as JSON."
+    },
+    {
+      "command": "git status --short -- <owned outputs and exact lifecycle/evidence inputs>",
+      "exitCode": 0,
+      "result": "Owned output scope contains the modified ledger and new private receipt. Project-agent and Neutral-task records remain modified by upstream activation/hydration; the project task, accepted request and audited Neutral receipt remain upstream untracked inputs. No lifecycle completion was run."
+    }
+  ],
+  "stageControl": {
+    "correctedGate0": "APPROVED",
+    "stage1": "ACTIVE_ORDERED_CONTRACT_REFREEZE_ONLY",
+    "progression": "PARKED_UNAPPROVED_SKIPPED_NON_CURRENT",
+    "gate1": "CLOSED",
+    "stage2": "CLOSED",
+    "runtimeGameplay": "CLOSED",
+    "playerVisibleProduction": "CLOSED",
+    "neutralLifecycleCompletedByWorker": false,
+    "nextUnopenedGate": "Gate 1"
+  },
+  "taskLifecycle": {
+    "projectTaskStatusAtHandoff": "active",
+    "projectAgentRuntimeStatusAtHandoff": "running",
+    "neutralSourceTaskStatusObserved": "active",
+    "taskManifestEdited": false,
+    "requestLifecycleEdited": false,
+    "agentLifecycleCompletionEdited": false,
+    "requiredHydrationRecordedActiveTask": true,
+    "contextPacksRepinned": false,
+    "completedByWorker": false,
+    "stagedByWorker": false,
+    "committedByWorker": false
+  },
+  "repositoryIsolation": {
+    "gameRoot": "D:/workspace/cocos-games/giai-do-vit",
+    "plannedProjectOutputEdited": true,
+    "privateReceiptPath": ".agent-work/layers/project/receipts/stage1-record-refrozen-neutral-run-learning-20260721.json",
+    "neutralOutputEdited": false,
+    "baseOutputEdited": false,
+    "progressionOutputEdited": false,
+    "foreignLayerEdited": false,
+    "generatedContextPacksEdited": false,
+    "frameworkRepositoryEdited": false,
+    "gameKitEdited": false
+  },
+  "knownLimitations": [
+    "This checkpoint records audited Stage 1 Neutral shared-contract learning only; it does not complete the Neutral task lifecycle.",
+    "Progression remains unapproved and its six preserved test bodies remain skipped and excluded from current acceptance.",
+    "Gate 1, Stage 2, runtime gameplay, solver, resources, Gearbox, persistence, Cocos Browser Preview, player-visible QC and web packaging remain closed or out of scope.",
+    "No framework-change request exists and no framework mutation is authorized."
+  ],
+  "handoff": {
+    "status": "FIX_READY",
+    "nextOwner": "orchestrator",
+    "nextAction": "Audit checkpoint stage1-neutral-run-contract-refreeze-20260720 and receipt hashes, then perform any lifecycle or context-pack routing outside this worker scope.",
+    "doNotInfer": "No progression approval, Gate 1 approval, Stage 2/runtime/player-visible authority, Neutral lifecycle completion, framework request, framework mutation, stage, commit or context repin action is granted by this worker receipt."
+  }
+}

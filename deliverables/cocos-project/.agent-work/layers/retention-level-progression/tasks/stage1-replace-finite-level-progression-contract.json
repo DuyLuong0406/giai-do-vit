@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "stage1-replace-finite-level-progression-contract",
+  "layerId": "retention-level-progression",
+  "kind": "corrective",
+  "status": "blocked",
+  "title": "Replace progression with finite ten-level cursor campaign and idempotency contracts",
+  "acceptanceIds": [
+    "RET-CON-001",
+    "RET-FIN-001",
+    "RET-FIN-002",
+    "RET-FIN-003",
+    "RET-FIN-004",
+    "RET-FIN-005",
+    "RET-FIN-006"
+  ],
+  "plannedWritePaths": [
+    "docs/retention/level-progression/GD.md",
+    "docs/retention/level-progression/BALANCING.md",
+    "docs/retention/level-progression/DATA.md",
+    "docs/retention/level-progression/CONTRACT.md",
+    "docs/retention/level-progression/MOCKS.md",
+    "docs/retention/level-progression/ACCEPTANCE.md",
+    "docs/retention/level-progression/UI-UX.md",
+    "docs/retention/level-progression/ELEMENTS.md",
+    "test/retention/level-progression/stage1/finite-progression-contract.test.ts"
+  ],
+  "contextPackIds": [
+    "retention-level-progression",
+    "stage1-finite-gearbox-to-progression",
+    "corrective-stage1-replace-finite-level-progression-contract"
+  ],
+  "tokenBudget": 80000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-freeze-level-progression-contract",
+      "stage1-revalidate-progression-after-neutral-accounting",
+      "stage1-freeze-config-driven-base-contract",
+      "stage1-replace-config-driven-neutral-run-contract"
+    ],
+    "requestIds": [
+      "stage1-finite-level-progression-contract-20260720",
+      "stage1-finite-progression-neutral-contract-20260720",
+      "stage1-meta-feature-deferrals-20260720"
+    ]
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage1-revalidate-progression-after-neutral-accounting",
+  "failureEvidencePath": ".agent-work/failures/stage1-finite-level-progression-drift-20260720.md"
+}

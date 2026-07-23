@@ -6,7 +6,9 @@ import {
   Label,
   LabelOutline,
   Node,
+  ResolutionPolicy,
   Sprite,
+  view,
 } from 'cc';
 
 import { err, ok, type Result } from '../../../game-kit/src/core/result.ts';
@@ -139,6 +141,11 @@ export class CocosGearboxLabComponent extends Component {
   #controlsBound = false;
 
   protected override onLoad(): void {
+    // The selector owns the portrait presentation policy. SHOW_ALL keeps the
+    // approved 720x1280 composition intact on narrow and wide browser viewports
+    // while the page background fills the intentional letterbox bands.
+    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.SHOW_ALL);
+    applyPortraitPageBackground();
     this.#bindControls();
     this.#setVisibleLayer('selector');
     this.#bridge = Object.freeze({
@@ -545,4 +552,13 @@ interface GearboxLabGlobalHost {
 
 function gearboxLabHost(): GearboxLabGlobalHost {
   return globalThis as unknown as GearboxLabGlobalHost;
+}
+
+function applyPortraitPageBackground(): void {
+  const documentValue = (globalThis as typeof globalThis & {
+    document?: { body?: { style?: { backgroundColor?: string } } };
+  }).document;
+  if (documentValue?.body?.style) {
+    documentValue.body.style.backgroundColor = '#86d4ea';
+  }
 }

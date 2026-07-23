@@ -3,7 +3,7 @@
   "id": "stage2-implement-base-layer-ten-levels",
   "layerId": "base-layer",
   "kind": "delivery",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Implement the independently runnable ten-level Base Layer",
   "acceptanceIds": [
     "BL-GD-001",
@@ -53,5 +53,11 @@
     "docs/base-layer/ACCEPTANCE.md",
     "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/VERIFICATION.md",
     ".agent-work/quality/qc-stage2-base-layer-ten-levels.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "VISUAL-BASE-UI-20260723",
+    "summary": "Developer visual review found mojibake text, cropped/letterboxed playfield and Base Layer composition drift across gameplay levels.",
+    "evidencePath": ".agent-work/layers/base-layer/failures/visual-review-base-layer-20260723.md",
+    "invalidatedAt": "2026-07-23T08:10:45.885Z"
+  }
 }

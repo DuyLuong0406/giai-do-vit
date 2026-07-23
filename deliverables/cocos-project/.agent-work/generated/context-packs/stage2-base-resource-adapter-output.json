@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-base-resource-adapter-output",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Committed Stage 2 Base resource activation and Cocos-facing adapter checkpoint with externally rechecked corrective regressions and explicit pre-Editor boundaries; no formal QC, visual or Gate 2 PASS is claimed.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 70000,
+  "dependsOn": [
+    "stage2-base-domain-output",
+    "stage2-base-production-resource-target"
+  ],
+  "entries": [
+    {
+      "path": "assets/app/gameplay/config/runtime-activation.v2.json",
+      "purpose": "QC-preflight-bound production resource activation and exact artifact closure.",
+      "required": true,
+      "sha256": "b8ad17b3d0c296597aef7b810c2e271f3f1ce784830044d56b2cc932ee1bf1ad",
+      "tokenEstimate": 3261
+    },
+    {
+      "path": "assets/app/gameplay/config/runtime-config.ts",
+      "purpose": "Byte-verified activation validation and production repository boundary.",
+      "required": true,
+      "sha256": "7ce49be2139c44798c63ffa50f28f2b4736b3585c0ee82a31ef98eeba08c94d0",
+      "tokenEstimate": 9684
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
+      "purpose": "Headless-testable input, presentation, lifecycle, contact, cleanup and audio orchestration.",
+      "required": true,
+      "sha256": "3afa370e9a6ec0fefb065e81d0a6e896d0255846f6b9f4f6b464498ca6092e28",
+      "tokenEstimate": 5086
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts",
+      "purpose": "Pure exact-once TOUCH_END binding/disposal seam.",
+      "required": true,
+      "sha256": "a61e93de617b7e4b159e2fc17dc4972d78339aa0ccd5af83af1dc45457354bef",
+      "tokenEstimate": 879
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosTouchEndInputPort.ts",
+      "purpose": "Isolated Cocos engine wrapper using explicit nodes and Node.EventType.TOUCH_END.",
+      "required": true,
+      "sha256": "f6003e53bd7b7ebba1c21aefe8627afafddb396c3c2557f23ee3a21a8b088139",
+      "tokenEstimate": 499
+    },
+    {
+      "path": "test/base-layer/stage2/runtime-config.test.ts",
+      "purpose": "Resource closure and activation negative-matrix regressions.",
+      "required": true,
+      "sha256": "11bb7ad81c2ea9b91b9504b2c615bb356e38331174040318c3fb7b2ab6e362a5",
+      "tokenEstimate": 3813
+    },
+    {
+      "path": "test/base-layer/stage2/cocos-adapters.test.ts",
+      "purpose": "Cue order, drain, contact reference-count, cleanup, late-callback and TOUCH_END regressions.",
+      "required": true,
+      "sha256": "10e959b114e7c6e323a525ddf157def18d609e625b63704b59cbb1ef1660c598",
+      "tokenEstimate": 9348
+    },
+    {
+      "path": "docs/base-layer/ACCEPTANCE.md",
+      "purpose": "Current 57-test Base acceptance state including bounded Cocos import/compile evidence and explicit visual/Gate 2 exclusions.",
+      "required": true,
+      "sha256": "ed512af36a8cc434af9931876e1b9862ecbfc9478b3f350eb16d77b40b55f800",
+      "tokenEstimate": 6642
+    },
+    {
+      "path": "docs/base-layer/STAGE2-COCOS-IMPORT-COMPILE-RECEIPT.md",
+      "purpose": "Committed bounded Cocos import/compile checkpoint, exact instance evidence and remaining scene/Lab/visual boundaries.",
+      "required": true,
+      "sha256": "72da7ac6c5587b9f6046245e30ce7d5e91790ad259ebeb158a7106c2aea04531",
+      "tokenEstimate": 964
+    },
+    {
+      "path": "test/base-layer/stage2/cocos-import-contract.test.ts",
+      "purpose": "Read-only regression for the 29 resource bytes, 22 SpriteFrame contracts, 11 scripts and Base metadata closure.",
+      "required": true,
+      "sha256": "5ddd438351d920a248276f86664275da89f5ffbd29ac53871d3cdb52954490bb",
+      "tokenEstimate": 1954
+    },
+    {
+      "path": "docs/base-layer/STAGE2-RESOURCE-ADAPTER-REVIEW-GUIDE.md",
+      "purpose": "Completion Review Guide for commit 91187f5 and its next-slice boundaries.",
+      "required": true,
+      "sha256": "3ef47340ef2c76c3eab83c750391410f3d8fb3088801ebb8607b87a91f5d690f",
+      "tokenEstimate": 1442
+    }
+  ],
+  "generatedAt": "2026-07-23T09:16:40.954Z"
+}

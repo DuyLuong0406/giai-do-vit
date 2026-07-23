@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-visual-gearbox-selector-menu",
+  "producerTaskId": "corrective-visual-gearbox-selector-menu",
+  "producerLayerId": "gearbox",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-visual-gearbox-selector-menu/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "b9eee51d93c191323d641de254d8096a240e69fbda1db1c4276463328979f286",
+  "executionPreflightPath": "docs/quality/corrective-visual-gearbox-selector-menu/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "827e2d231d89064dedb7e8e936330ed572523ab30dc7116d5be4ca69e310cf4e",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-visual-gearbox-selector-menu/LOGIC-REPORT.md",
+      "verificationReportSha256": "8c1f4e016f49657128fd9938114ebf664f30270b1de28d2c9f82dc122a837658",
+      "scenarioIds": [
+        "gearbox-level1-challenge",
+        "gearbox-close-return",
+        "gearbox-level7-locked"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-visual-gearbox-selector-menu/LOGIC-REPORT.md",
+            "sha256": "8c1f4e016f49657128fd9938114ebf664f30270b1de28d2c9f82dc122a837658"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-visual-gearbox-selector-menu/REGRESSION-TESTS.txt",
+            "sha256": "06efcd662664fc9e90f93df4fdc54b2cde04e1794cc600663197dff6de70eac0"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-visual-gearbox-selector-menu/BUILD-MANIFEST.txt",
+            "sha256": "1e8e8290ae43d32a319241fdbca2d4f09b53830f5998c0230cc404b96bbca3c3"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-23T09:16:17.922Z"
+    }
+  ],
+  "findings": []
+}

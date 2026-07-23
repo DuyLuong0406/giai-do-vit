@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "stage0-level-target-source",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Pinned developer withdrawal, surviving direct intent, original runtime target authority and new portrait evidence inventory.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 16000,
+  "dependsOn": [],
+  "generatedAt": "2026-07-23T09:16:40.858Z",
+  "entries": [
+    {
+      "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
+      "purpose": "Developer withdrawal, surviving direct scope and gate hold.",
+      "required": true,
+      "sha256": "7451b7e4426d8ca44b1c989ee83450f523e6016d24ab5753983672ce6673fa06",
+      "tokenEstimate": 1044
+    },
+    {
+      "path": ".agent-work/intake/user-portrait-targets-20260720.json",
+      "purpose": "Project-local byte/hash inventory for eleven newly supplied portrait reference images.",
+      "required": true,
+      "sha256": "7048185bdebc4c17e9176764e2f6076824b13aa766a64c2ba17064ba3f83983a",
+      "tokenEstimate": 1097
+    },
+    {
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/manifest.json",
+      "purpose": "Reference-owned normalized observations, limitations and immutable records for the eleven portrait images.",
+      "required": true,
+      "sha256": "d3d4a81f3d5e2d06d352e6781c49e7ce7375a4ccbeb63b6276fd5383dce14240",
+      "tokenEstimate": 2056
+    },
+    {
+      "path": "docs/reference/evidence/user-portrait-targets-20260720/README.md",
+      "purpose": "Reference/QC-only authority, coverage boundary and crop limitations for the portrait set.",
+      "required": true,
+      "sha256": "4cf5f4b4bef83539f26d3006e234eec2286df3108dfa09fbc1cad6e7e86f8656",
+      "tokenEstimate": 680
+    },
+    {
+      "path": "docs/reference/evidence/runtime/capture-manifest.json",
+      "purpose": "Original playable runtime integrity, viewport and checkpoint authority.",
+      "required": true,
+      "sha256": "ee119ee7a8ae19c717f51052483d1413ae7c24e869eb123fda8808b096a5b50f",
+      "tokenEstimate": 897
+    },
+    {
+      "path": "docs/reference/product/RUNTIME-EVIDENCE.md",
+      "purpose": "Bounded interpretation of REF-RT-001 through REF-RT-012 and explicit unknowns.",
+      "required": true,
+      "sha256": "8bc8c8295d0c9eb99954c2bd4a9fa57557c3227e600ff3d106b9fec2a31d13c3",
+      "tokenEstimate": 2185
+    },
+    {
+      "path": ".agent-work/layers/reference/receipts/stage0-rebase-reference-after-supplement-withdrawal-20260720.json",
+      "purpose": "Independent-ready Reference correction receipt and acceptance evidence.",
+      "required": true,
+      "sha256": "901f5b79e74a6d11edfc1f888294f43608765d1010afd5e7719639cf2dcca2cb",
+      "tokenEstimate": 2825
+    },
+    {
+      "path": "inputs/game-reference/manifest.yaml",
+      "purpose": "Original source/playable package authority retained by the developer.",
+      "required": true,
+      "sha256": "ecc31a6e58bd0f2462793855b8b9f0c8af98a0490d2705b573932efa2cf1e334",
+      "tokenEstimate": 344
+    }
+  ]
+}
