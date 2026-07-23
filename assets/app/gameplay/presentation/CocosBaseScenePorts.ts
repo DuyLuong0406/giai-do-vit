@@ -72,6 +72,10 @@ export interface CocosBaseSceneAudio {
   readonly flyBack: AudioClip;
   readonly treasureClick: AudioClip;
   readonly ban: AudioClip;
+  readonly win: AudioClip;
+  readonly lose: AudioClip;
+  readonly win: AudioClip;
+  readonly lose: AudioClip;
 }
 
 export interface CocosBaseScenePortBundle {
@@ -119,14 +123,15 @@ export function createCocosBaseScenePorts(
 ): Readonly<CocosBaseScenePortBundle> {
   const input = new SceneInputPort();
   const physics = new ScenePhysicsPort();
+  const audioPort = new SceneAudioPort(roots.runtimeRoot, audio);
   const presentation = new ScenePresentationPort(
     roots,
     art,
     input,
     options.onResultDismissed,
+    (outcome) => audioPort.playTerminal(outcome),
   );
   const scheduling = new SceneSchedulingPort(owner);
-  const audioPort = new SceneAudioPort(roots.runtimeRoot, audio);
   let disposed = false;
   return Object.freeze({
     ports: Object.freeze({ input, physics, presentation, scheduling, audio: audioPort }),
@@ -354,18 +359,24 @@ class ScenePhysicsPort implements CocosPhysicsPort {
 class SceneAudioPort implements CocosAudioPort {
   readonly #background: AudioSource;
   readonly #effects: AudioSource;
+  readonly #terminal: AudioSource;
   readonly #clips: Readonly<Record<BaseAudioCueId, AudioClip>>;
+  readonly #terminalClips: Readonly<Record<BaseResultOutcome, AudioClip>>;
 
   constructor(node: Node, audio: Readonly<CocosBaseSceneAudio>) {
     this.#background = node.addComponent(AudioSource);
     this.#effects = node.addComponent(AudioSource);
+    this.#terminal = node.addComponent(AudioSource);
     this.#clips = Object.freeze({
       'audio.background': audio.background,
       'audio.booster-collect': audio.boosterCollect,
       'audio.fly-back': audio.flyBack,
       'audio.treasure-click': audio.treasureClick,
       'audio.ban': audio.ban,
+      'audio.win': audio.win,
+      'audio.lose': audio.lose,
     });
+    this.#terminalClips = Object.freeze({ passed: audio.win, failed: audio.lose });
   }
 
   async startBackground(cueId: 'audio.background'): Promise<void> {
@@ -379,9 +390,15 @@ class SceneAudioPort implements CocosAudioPort {
     this.#effects.playOneShot(this.#clips[cueId], 1);
   }
 
+  playTerminal(outcome: BaseResultOutcome): void {
+    this.#terminal.stop();
+    this.#terminal.playOneShot(this.#terminalClips[outcome], 1);
+  }
+
   async stopAll(): Promise<void> {
     this.#background.stop();
     this.#effects.stop();
+    this.#terminal.stop();
   }
 }
 
@@ -404,6 +421,7 @@ class ScenePresentationPort implements CocosPresentationPort {
     private readonly art: Readonly<CocosBaseSceneArt>,
     private readonly input: SceneInputPort,
     private readonly onResultDismissed: ((outcome: BaseResultOutcome) => void) | undefined,
+    private readonly playTerminal: (outcome: BaseResultOutcome) => void,
   ) {}
 
   async mount(
@@ -696,18 +714,24 @@ class ScenePresentationPort implements CocosPresentationPort {
     dim.fillRect(-360, -640, 720, 1280);
     this.#resultRoot = root;
     this.#track(root);
+    this.playTerminal(outcome);
 
     const panel = spriteNode('ResultPanel', this.art.resultPanel, root, 616, 436);
     panel.setPosition(0, -10);
+    panel.setScale(0.9, 0.9, 1);
+    tween(panel).to(0.16, { scale: Vec3.ONE }).start();
     this.#track(panel);
 
     if (outcome === 'passed') {
       const confetti = spriteNode('ResultConfetti', this.art.winConfetti, root, 620, 336);
       confetti.setPosition(0, 170);
+      confetti.setScale(0.82, 0.82, 1);
+      tween(confetti).to(0.28, { scale: Vec3.ONE }).start();
       this.#track(confetti);
       const confettiWide = spriteNode('ResultConfettiWide', this.art.winConfettiWide, root, 620, 336);
       confettiWide.setPosition(0, 168);
       confettiWide.setScale(-1, 1, 1);
+      tween(confettiWide).to(0.28, { scale: new Vec3(-1, 1, 1) }).start();
       this.#track(confettiWide);
     }
     const banner = spriteNode(
@@ -718,6 +742,8 @@ class ScenePresentationPort implements CocosPresentationPort {
       355,
     );
     banner.setPosition(0, 160);
+    banner.setScale(0.82, 0.82, 1);
+    tween(banner).to(0.2, { scale: Vec3.ONE }).start();
     this.#track(banner);
     const title = labelNode(outcome === 'passed' ? 'Chiến thắng' : 'Thất bại', root, 42);
     title.node.setPosition(0, 148);

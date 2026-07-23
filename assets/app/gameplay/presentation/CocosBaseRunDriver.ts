@@ -19,7 +19,9 @@ export type BaseAudioCueId =
   | 'audio.booster-collect'
   | 'audio.fly-back'
   | 'audio.treasure-click'
-  | 'audio.ban';
+  | 'audio.ban'
+  | 'audio.win'
+  | 'audio.lose';
 
 export type PresentationSyncReason =
   | 'transfer-committed'
@@ -186,6 +188,8 @@ export interface CocosPresentationPort {
 export interface CocosAudioPort {
   startBackground(cueId: 'audio.background'): Promise<void>;
   playCue(cueId: Exclude<BaseAudioCueId, 'audio.background'>): Promise<void>;
+  /** Terminal feedback is presentation-only and never participates in a run decision. */
+  playTerminal(outcome: 'passed' | 'failed'): void;
   stopAll(): Promise<void>;
 }
 

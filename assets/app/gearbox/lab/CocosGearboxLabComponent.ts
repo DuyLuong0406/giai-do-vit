@@ -417,7 +417,9 @@ export class CocosGearboxLabComponent extends Component {
           unsubscribe();
           this.#resultDismissUnsubscribe = null;
           if (this.#componentStatus !== 'destroyed') {
-            this.#setVisibleLayer('selector');
+            // Re-render after the terminal action so the selector controls
+            // leave their in-run disabled state before becoming interactive.
+            this.#renderFromController();
           }
         };
         unsubscribe = base.subscribeResultDismissed(onResultDismissed);

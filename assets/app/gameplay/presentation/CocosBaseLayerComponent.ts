@@ -148,6 +148,10 @@ const AUDIO_RESOURCE_PATHS = Object.freeze({
   boosterCollect: 'source/audio/d966e1bb-475f-42d8-a3b8-19abfe4b90e1.45055',
   flyBack: 'source/audio/4e5a02be-df5b-4850-9740-29586aaa266f.bf8e8',
   treasureClick: 'source/audio/da291843-4193-4715-a856-9283190d9161.6fc7e',
+  win: 'source/audio/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e',
+  lose: 'source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999',
+  lose: 'source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999',
+  win: 'source/audio/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e',
 });
 
 const RESOURCE_JSON_PATHS = Object.freeze({
@@ -348,6 +352,9 @@ export class CocosBaseLayerComponent extends Component {
     if (completion.ok && (completion.value.outcome.kind === 'passed'
       || completion.value.outcome.kind === 'failed')) {
       this.#scenePorts?.ports.presentation.showResult(completion.value.outcome.kind);
+      void this.#scenePorts?.ports.audio.playCue(
+        completion.value.outcome.kind === 'passed' ? 'audio.win' : 'audio.lose',
+      );
     }
     if (this.snapshot().state !== 'destroyed') this.#setState('ready');
     return completion;
@@ -604,6 +611,10 @@ async function loadRuntimeAssets(
     ['db://assets/app/gameplay/resources/source/audio/d966e1bb-475f-42d8-a3b8-19abfe4b90e1.45055.mp3', audio.boosterCollect],
     ['db://assets/app/gameplay/resources/source/audio/4e5a02be-df5b-4850-9740-29586aaa266f.bf8e8.mp3', audio.flyBack],
     ['db://assets/app/gameplay/resources/source/audio/da291843-4193-4715-a856-9283190d9161.6fc7e.mp3', audio.treasureClick],
+    ['db://assets/app/gameplay/resources/source/audio/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e.ogg', audio.win],
+    ['db://assets/app/gameplay/resources/source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999.ogg', audio.lose],
+    ['db://assets/app/gameplay/resources/source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999.ogg', audio.lose],
+    ['db://assets/app/gameplay/resources/source/audio/e97418de-18bd-4a21-8d87-936b34b63a8e.f2b4e.ogg', audio.win],
   ]);
 
   const declaredPathSet = new Set<string>();
