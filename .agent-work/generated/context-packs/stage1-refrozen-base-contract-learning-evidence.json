@@ -5,7 +5,7 @@
   "purpose": "Current independently audited Base refreeze evidence for the mandatory project-owned Stage 1 framework-learning checkpoint.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 62000,
+  "maxTokens": 63000,
   "dependsOn": [
     "project-core",
     "framework-learning",
@@ -16,8 +16,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
       "required": true,
-      "sha256": "5ffc3dd224af959c0e10bfc478f701ebf83f18717f292182db3b5741cf61984d",
-      "tokenEstimate": 32101
+      "sha256": "c2115b5ce215ef7643747d5d70a1d1dab89de532a9c61fa57a074c15fc3425f9",
+      "tokenEstimate": 32642
     },
     {
       "path": ".agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json",
@@ -55,5 +55,5 @@
       "tokenEstimate": 7939
     }
   ],
-  "generatedAt": "2026-07-23T06:59:36.781Z"
+  "generatedAt": "2026-07-23T07:10:29.249Z"
 }

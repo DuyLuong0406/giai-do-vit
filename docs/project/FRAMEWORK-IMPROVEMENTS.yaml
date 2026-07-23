@@ -877,7 +877,50 @@ checkpoints:
       bounded to
       `level-progression` private state, typed APIs, persistence/migration and
       independent tests/lab.
-  - {id: gate-4, kind: gate, stageOrGate: Gate4, taskId: null, reviewedAt: "2026-07-23T13:52Z", outcome: no-framework-learning, entryIds: [], rationale: x}
+  - id: gate-4-approved-stage5-open-20260723
+    kind: gate
+    stageOrGate: Gate 4 approved and Stage 5 integration opening
+    taskId: stage4-record-gate4-approval-open-stage5
+    reviewedAt: "2026-07-23T13:52:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      The developer decision `duyệt và tiếp tục` approved the completed
+      `level-progression` feature at commits `2a6c6ff` and `6fb1d24` and opened
+      Stage 5. The Stage 4 receipt and 16/16 focused tests establish the
+      feature-owned persistence and idempotency boundary; this decision adds no
+      new reusable framework lesson and authorizes no framework mutation.
+  - id: stage5-complete-gate5-ready-20260723
+    kind: gate
+    stageOrGate: Stage 5 complete and Gate 5 review ready
+    taskId: stage5-record-completion-open-gate5-review
+    reviewedAt: "2026-07-23T15:30:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      Stage 5 integration is complete at implementation commit `8229b74`,
+      task-closure commit `7fd4044` and regression follow-up `3ed5de6`.
+      Integrated logic regression passes 39/39 (5 integration, 26 Gearbox and
+      8 level-progression tests), and full agent-workspace validation reports
+      `valid: true`. The evidence remains logic-only: no screenshot, visual-
+      fidelity, game-feel or balancing claim is made. The integration consumes
+      existing typed contracts without exposing a new reusable framework gap,
+      so this checkpoint records no-framework-learning. Gate 5 is ready for
+      developer review; final handoff and standalone packaging remain closed
+      until that gate is explicitly approved.
+  - id: gate-5
+    kind: gate
+    stageOrGate: Gate 5 integration complete ready for developer approval
+    taskId: stage5-record-completion-open-gate5-review
+    reviewedAt: "2026-07-23T15:30:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      This canonical Gate 5 checkpoint points to the Stage 5 completion
+      evidence above: commits `8229b74`, `7fd4044` and `3ed5de6`, the 39/39
+      logic regression and full workspace validation. It records no new
+      reusable framework lesson, makes no visual claim and leaves final
+      handoff closed until explicit developer approval.
 entries:
   - id: FW-VAL-001
     category: validator
