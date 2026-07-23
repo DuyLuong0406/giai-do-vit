@@ -13,7 +13,7 @@ project:
   status: active
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: null
-  lastUpdatedAt: "2026-07-23T08:54:42.1491307+07:00"
+  lastUpdatedAt: "2026-07-23T11:42:21.1765381+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -825,6 +825,44 @@ checkpoints:
       release or framework-wide availability and grants no additional framework
       authority. It updates existing root cause `FW-CAP-006` rather than adding
       a duplicate entry/action/request. Gate 3 and Stage 4 remain closed.
+  - id: gate-3
+    kind: gate
+    stageOrGate: Gate 3 Stage 3 Gearbox logic/runtime handoff checkpoint
+    taskId: stage3-implement-selector-ui-and-cocos-gearbox-lab
+    reviewedAt: "2026-07-23T11:42:21.1765381+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-CAP-004
+      - FW-CAP-005
+      - FW-CAP-006
+    rationale: >-
+      Stage 3 Gearbox currently has an implementation-ready logic-only QC
+      plan/preflight (`PASS_PLAN_READY` and `PASS_EXECUTION_PREFLIGHT`) and the
+      focused Stage 3 matrix was rerun successfully under both repository
+      runtimes: native transform-types `26/26` and tsx `26/26`, with zero
+      failures or skips. The deterministic selector fixture, two-phase
+      Preparation/Post contracts, failure matrix, production adapter and
+      same-API GearboxLab checks are therefore recorded as current evidence,
+      while the producer task remains active and this checkpoint does not claim
+      Gate 3 approval or open Stage 4. The checkpoint reuses `FW-CAP-004` for
+      feature-owned Lab/scene and generated-metadata ownership, `FW-CAP-005`
+      for the still-unproven Cocos REST scene/build/Preview control boundary,
+      and `FW-CAP-006` for the approved separation of logic/runtime/build
+      automation from developer-owned visual review. No standalone
+      `scene_list`/`debug_errors` output artifact was present, so the project
+      receipt preserves the current read-only observation: identity-verified
+      `/health`, `scene_list` returned `BaseLayerLab` and `GearboxLab`,
+      `debug_get_errors` returned `count=0`, and `scene_context` reported 27
+      nodes with component references. A subsequent build attempt failed with
+      `Message does not exist: builder - build` and the Skills endpoint went
+      offline; no build or Browser Preview success is claimed. The historical
+      `scene_list=0` audit remains context only and is not used to negate the
+      newer observation. The uncommitted
+      `GearboxLab.scene`, `GearboxBuildConfig.json` and adjacent `.meta` paths
+      remain pending producer/orchestrator lifecycle and independent
+      logic/runtime/build verification. No duplicate framework entry, action,
+      framework request, framework mutation, QC PASS, Gate approval or Stage 4
+      transition is created by this checkpoint.
 entries:
   - id: FW-VAL-001
     category: validator

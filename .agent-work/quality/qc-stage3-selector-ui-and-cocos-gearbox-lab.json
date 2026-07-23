@@ -5,7 +5,7 @@
   "producerLayerId": "gearbox",
   "reviewerLayerId": "quality-control",
   "evidenceMode": "logic-only",
-  "status": "ready-for-implementation",
+  "status": "fix-required",
   "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
   "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
   "verificationPlanPath": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/VERIFICATION-PLAN.md",
@@ -13,6 +13,60 @@
   "executionPreflightPath": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/EXECUTION-PREFLIGHT.md",
   "executionPreflightSha256": "db0934cb05eb08d2b433025f00b8fc5d6a76fc3d290d110043035006a21f388e",
   "preflightStatus": "pass",
-  "reviewRounds": [],
-  "findings": []
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "fix-required",
+      "verificationReportPath": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "49667aa5ba186c33d634478a113bc458bf76fbeb51f918b521f2bffb05d98e0b",
+      "scenarioIds": [
+        "GBX-S3-UI-LOCKED-001",
+        "GBX-S3-UI-CHALLENGE-001",
+        "GBX-S3-COCOS-LAB-003"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "fail"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/logic/test-output.txt",
+            "sha256": "693287daf760b4568e6f095087e2543516823f82144cb3abbd4c3eb629f01d34"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/runtime/cocos-runtime-trace.json",
+            "sha256": "11329d878bb2fdca9a3f59139b7216fddb012ff7150114e5b5ba8a79e28b6834"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/build/build-and-boot.txt",
+            "sha256": "6aec1783088350abddc4a355c462e97501271a33848565f4a39563916dbcbc93"
+          }
+        ]
+      },
+      "findingIds": [
+        "QC-S3-BUILD-001"
+      ],
+      "reviewedAt": "2026-07-23T04:48:10.538Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "QC-S3-BUILD-001",
+      "round": 1,
+      "dimension": "build",
+      "severity": "critical",
+      "status": "open",
+      "summary": "Fresh Cocos Web Mobile build unavailable: build_start reports Message does not exist: builder - build.",
+      "ownerLayerId": "gearbox",
+      "evidencePaths": [
+        "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/build/build-and-boot.txt"
+      ]
+    }
+  ]
 }

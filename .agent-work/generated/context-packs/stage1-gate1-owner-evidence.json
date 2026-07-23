@@ -42,8 +42,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Mandatory project-to-framework learning ledger requiring the Gate 1 checkpoint.",
       "required": true,
-      "sha256": "1409361bc0be62bb26c96210f7fca7c4847cc06750e82b05f2fb3cc9ffa3d3fe",
-      "tokenEstimate": 31325
+      "sha256": "f8e7fd87790da912c54f5a95e9a0174b5458e0aa9b1aeb02d6e13334062fb694",
+      "tokenEstimate": 31906
     },
     {
       "path": "test/contracts/stage1-contracts.test.ts",
@@ -158,5 +158,5 @@
       "tokenEstimate": 3899
     }
   ],
-  "generatedAt": "2026-07-23T01:59:14.147Z"
+  "generatedAt": "2026-07-23T04:47:35.771Z"
 }

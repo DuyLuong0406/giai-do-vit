@@ -13,9 +13,9 @@ resumed tasks in this project, effective `2026-07-22`.
 | Console and build work | Use Cocos Skills REST console/build operations and preserve objective command/result evidence. |
 | Web runtime inspection | Use the Codex in-app Browser for objective boot, input, route, console/runtime-error and machine-readable state checks. |
 | Screenshot QC | Prohibited for Codex. Browser screenshots are not captured or submitted as QC evidence. |
-| Subjective review | Codex does not judge visual fidelity, game feel or balancing. Developer review remains separate. |
+| Subjective review | Codex does not turn visual/game-feel/balance judgment into QC evidence; the producer still implements and checks visual fidelity, while the developer only performs final confirmation. |
 | Computer Use | Disabled unless the developer explicitly re-enables it for one named action. Authorization expires after that action. |
-| Missing Cocos Skills API | Ask the user for exactly one narrow manual action; do not take over the machine or bypass the API by editing scene serialization. |
+| Missing Cocos Skills API | First compose supported Cocos Skills REST operations (including asset creation/import plus scene/node/component wiring). Do not delegate editor execution to the developer or bypass the API by hand-editing scene serialization. A manual action is an exceptional, explicitly approved fallback only when no supported skill route exists. |
 
 This decision supersedes any older Project planning text that names automatic
 Creator-GUI, Chrome-current-tab or Computer Use fallback behavior. Historical
@@ -32,10 +32,14 @@ Computer Use-disabled rules here remain current.
 
 When a required operation is absent from Cocos Skills REST:
 
-1. Stop before mutating the scene, prefab, asset metadata or desktop.
-2. Name one exact user action, its target project/asset and the expected end
-   state. Do not bundle several unrelated GUI actions into one request.
-3. Wait for the user to confirm the outcome. Silence is not approval.
+1. Re-check the supported REST skill catalog and compose an equivalent
+   operation from `asset_create`/`asset_refresh`, scene, node, component and UI
+   skills before considering any manual fallback.
+2. If no supported skill route exists, stop before mutating scene, prefab, asset
+   metadata or desktop and report the exact capability gap; do not silently ask
+   the developer to execute editor work.
+3. A manual action may proceed only after the developer explicitly approves that
+   one named exception. Do not bundle unrelated GUI actions.
 4. Re-run `/health` when project identity matters, then verify the resulting
    state through Cocos Skills REST or the Codex in-app Browser when an objective
    web check exists.

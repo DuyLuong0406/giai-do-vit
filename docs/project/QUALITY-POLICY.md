@@ -7,6 +7,16 @@ mode's plans, preflight, evidence, rounds, reports and findings under
 `docs/quality`; it never edits producer-owned output and a producer never
 self-approves.
 
+### Producer visual responsibility
+
+`logic-only` changes only the QC evidence contract. It does **not** remove the
+producer's responsibility to implement, inspect and correct player-visible
+visuals. The producer must use the approved reference evidence and supplied art
+resources to make layout, asset mapping, state presentation and visual/runtime
+consistency as accurate as possible. The developer's final visual confirmation
+is an additional approval layer; it does not replace implementation or the
+producer's own visual correctness checks.
+
 The project-selected evidence mode is **`logic-only`** under the durable,
 SHA-256-pinned Project approval in
 [`QC-LOGIC-ONLY-ADOPTION-20260723.md`](QC-LOGIC-ONLY-ADOPTION-20260723.md).
@@ -66,12 +76,14 @@ buckets. Findings must cite a hashed artifact from the same failed round.
 
 ## Prohibited automated claims
 
-Codex does not perform interactive visual browser inspection, capture QC
-screenshots, record viewport evidence, or evaluate visual fidelity, game feel
-or balancing. Automated headless browser execution is allowed only for
-objective boot/runtime logs or machine-readable traces, never images. Omitted
-subjective dimensions remain **unassessed**; logic-only `PASS` does not imply
-that they passed or were not applicable.
+QC does not require interactive visual browser inspection, capture QC
+screenshots, record viewport evidence, or use subjective visual/game-feel/
+balancing judgments as acceptance evidence. This does not waive producer-owned
+visual implementation and verification: the producer still checks reference
+alignment, resource mapping, state visibility and layout invariants while
+building the feature. Automated browser execution remains limited to objective
+boot/runtime logs or machine-readable traces for QC. Logic-only `PASS` covers
+logic/runtime/build acceptance only and never implies visual approval.
 
 ## Developer manual review and snapshots
 
@@ -107,9 +119,11 @@ continues unchanged:
   judgment;
 - keep Computer Use disabled unless the developer explicitly re-enables one
   named action; and
-- request exactly one narrow manual action when the REST surface lacks a
-  required operation, rather than hand-editing Cocos serialization or taking
-  over the machine.
+- compose supported Cocos Skills REST operations when the REST surface lacks a
+  convenient single operation (for example, asset creation plus scene/node/
+  component wiring); the developer only confirms the final result and does not
+  execute editor work. A manual action is an exceptional, explicitly approved
+  fallback, never the default.
 
 ## Final baseline handoff
 

@@ -1,0 +1,21 @@
+{
+  "checkId": "qc-stage3-selector-ui-and-cocos-gearbox-lab",
+  "bucket": "runtime",
+  "reviewRound": 1,
+  "date": "2026-07-23",
+  "mode": "logic-only",
+  "claims": { "logicOnlyBoundary": true, "screenshots": false, "visualJudgement": false },
+  "cocosSkills": {
+    "health": {
+      "status": "pass",
+      "identity": { "projectName": "giai-do-vit", "editorVersion": "3.8.8", "instanceId": "giaidovit_A4005F85" },
+      "tokenLogged": false,
+      "evidence": ".agent-work/layers/project/receipts/gate-3-framework-learning-20260723.json"
+    },
+    "scene_list": { "status": "pass", "result": "Read-only result contained BaseLayerLab and GearboxLab" },
+    "scene_context": { "status": "pass", "nodeCount": 27, "result": "Read-only result contained component references" },
+    "debug_errors": { "status": "pass", "count": 0, "operation": "debug_get_errors" }
+  },
+  "runtimeVerdict": "pass",
+  "limitations": ["No Browser Preview screenshot or subjective visual review was performed.", "The endpoint went offline after the subsequent build attempt; no mutation or token was logged."]
+}
