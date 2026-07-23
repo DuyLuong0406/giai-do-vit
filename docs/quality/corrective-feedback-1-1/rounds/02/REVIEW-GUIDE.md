@@ -13,7 +13,8 @@ commit snapshot; automated QC remains logic-only by project policy.
 2. `docs/reference/evidence/` and `.game-art/ui/gearbox-selector/layout-spec.json` — approved source art and selector layout.
 3. `assets/app/gameplay/presentation/CocosBaseScenePorts.ts` and `CocosBaseLayerComponent.ts` — portrait projection, HUD and source UUID palette mapping.
 4. `assets/app/gearbox/lab/CocosGearboxLabComponent.ts` and `assets/app/gearbox/lab/GearboxLab.scene` — selector typography, sizing and state presentation.
-5. `docs/quality/corrective-feedback-1-1/rounds/02/VERIFICATION.md` — objective checks and limitations.
+5. `assets/app/gearbox/lab/GearboxLab.scene` `BaseRuntime` feedback refs — embedded Base integration resources repaired through Cocos Skills.
+6. `docs/quality/corrective-feedback-1-1/rounds/02/VERIFICATION.md` — objective checks and limitations.
 
 ## Expected end state
 
@@ -51,11 +52,14 @@ commit snapshot; automated QC remains logic-only by project policy.
 - The five optional static-label `@property` references in Gearbox remain
   editor-serialized null; the scene's authored labels are UTF-8 and the runtime
   flow does not use forbidden scene-tree lookup.
+- The embedded Gearbox `BaseRuntime` feedback references were repaired in
+  `94d0132`; Preview interaction must be rerun to confirm the result panel path.
 
 ## Commits and next gate
 
 - Base corrective: `02a3ea2` (`fix(base): align gameplay projection with supplied reference`).
 - Gearbox corrective: `b6453d3` (`fix(gearbox): align selector visuals with supplied reference`).
+- Runtime resource wiring: `94d0132` (`fix(runtime): wire feedback art in gearbox base scene`).
 - This review guide and verification record are committed in the final docs
   snapshot commit. The next action is developer visual review and fresh Web
   build; no new stage gate is claimed here.

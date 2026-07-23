@@ -17,6 +17,18 @@ does not claim visual approval; the project uses logic-only QC.
 | Framework-learning validation | PASS — 0 pending entries |
 | Web artifact refresh | BLOCKED — Creator 3.8.8 builder singleton/API issue |
 
+## Runtime smoke correction
+
+The first Cocos Preview interaction exposed a real integration defect: the
+Gearbox scene's embedded `BaseRuntime` had null feedback SpriteFrame refs even
+though `BaseLayerLab.scene` was wired. The references were repaired through the
+Cocos Skills `component_set_reference` API and committed as `94d0132`:
+`resultPanelArt`, win/lose banners, result button, reward icon and confetti
+frames now resolve from supplied source assets.
+
+Preview boot and interaction should be rerun after this commit; the previous
+missing-`resultPanelArt` failure is no longer an acceptable result.
+
 ## Source/resource findings
 
 The gameplay audit found no important missing Base Layer asset. Box and screw
