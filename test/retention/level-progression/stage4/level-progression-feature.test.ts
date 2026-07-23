@@ -30,12 +30,23 @@ test('RET-S4-LP-002 advances exactly one configured level and emits post-commit 
   const events = new EventHub();
   const feature = createFeature(testCatalog(), 5, events);
   const received: string[] = [];
-  events.subscribe(LEVEL_PROGRESSION_CHANGED, (event) => received.push(event.receipt.effect));
-  const result = await feature.recordPassedLevel(mustRunId('advance'), 5);
+  const observedStateInEvent: string[] = [];
+  events.subscribe(LEVEL_PROGRESSION_CHANGED, (event) => {
+    received.push(event.receipt.effect);
+    const state = feature.getLevelState(5);
+    if (state.ok) observedStateInEvent.push(state.value.kind);
+  });
+  const runId = mustRunId('advance');
+  const result = await feature.recordPassedLevel(runId, 5);
   assert.equal(result.ok, true);
   if (result.ok) assert.equal(result.value.effect, 'advanced');
   assert.deepEqual(feature.getLevelState(5), { ok: true, value: { kind: 'completed', levelIndex: 5 } });
   assert.deepEqual(feature.getLevelState(6), { ok: true, value: { kind: 'playable', levelIndex: 6 } });
+  assert.deepEqual(received, ['advanced']);
+  assert.deepEqual(observedStateInEvent, ['completed']);
+  const duplicate = await feature.recordPassedLevel(runId, 5);
+  assert.equal(duplicate.ok, true);
+  if (duplicate.ok) assert.equal(duplicate.value.effect, 'replay');
   assert.deepEqual(received, ['advanced']);
 });
 
@@ -48,6 +59,9 @@ test('RET-S4-LP-003 rejects locked/invalid input without mutation', async () => 
   const invalid = await feature.recordPassedLevel('' as never, 5);
   assert.equal(invalid.ok, false);
   if (!invalid.ok) assert.equal(invalid.error.code, 'invalid-record-passed-level-command');
+  const absent = await feature.recordPassedLevel(mustRunId('absent'), 51);
+  assert.equal(absent.ok, false);
+  if (!absent.ok) assert.equal(absent.error.code, 'level-not-configured');
   assert.deepEqual(feature.readPersistence(), before);
 });
 

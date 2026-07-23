@@ -39,7 +39,7 @@
     "docs/retention/level-progression/CONTRACT.md": "453ac8ceba6ef24b2ae0485d2af6e8761465a39ed2a0247b036a7fd455df9a9f",
     "docs/retention/level-progression/ACCEPTANCE.md": "6c4cf2d7c2cb93e1502ed6c955cf77f89724fdaad4f54cc3f6c74810e7de1d6b",
     "docs/retention/level-progression/STAGE4-REVIEW-GUIDE.md": "fd7af4b4e882dae6c32dfcb18b13badfc5b13d679631b5c234f20c940cccac96",
-    "test/retention/level-progression/stage4/level-progression-feature.test.ts": "0e8215270071c6f0c6956b8d2f98fd9d7e06cadab7266139163d990610d2f577"
+    "test/retention/level-progression/stage4/level-progression-feature.test.ts": "6930de213e8868b8f250c54594c16fd479be41ae92003beca2b5461b01f1e806"
   },
   "limitations": [
     "Logic-only QC; selector/result visual confirmation remains a later integrated task.",
