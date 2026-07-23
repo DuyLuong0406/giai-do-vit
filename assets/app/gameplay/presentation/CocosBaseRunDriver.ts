@@ -173,6 +173,8 @@ export interface CocosPresentationPort {
   animateReplacementTransition(request: Readonly<ReplacementAnimationRequest>): Promise<boolean>;
   animateDrainLift(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
   animateDrainFlight(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
+  /** Presentation-only terminal result overlay. Gameplay output remains factual. */
+  showResult(outcome: 'passed' | 'failed'): void;
   unmount(): Promise<void>;
 }
 

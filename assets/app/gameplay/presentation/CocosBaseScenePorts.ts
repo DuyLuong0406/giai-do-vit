@@ -3,8 +3,10 @@ import {
   AudioSource,
   Color,
   Component,
+  Graphics,
   HorizontalTextAlignment,
   Label,
+  LabelOutline,
   Node,
   Sprite,
   SpriteFrame,
@@ -54,6 +56,13 @@ export interface CocosBaseSceneArt {
   >>;
   readonly screws: Readonly<Record<PaletteId, SpriteFrame>>;
   readonly targetBoxes: Readonly<Record<PaletteId, SpriteFrame>>;
+  readonly resultPanel: SpriteFrame;
+  readonly winBanner: SpriteFrame;
+  readonly loseBanner: SpriteFrame;
+  readonly resultButton: SpriteFrame;
+  readonly rewardIcon: SpriteFrame;
+  readonly winConfetti: SpriteFrame;
+  readonly winConfettiWide: SpriteFrame;
 }
 
 export interface CocosBaseSceneAudio {
@@ -205,6 +214,7 @@ class SceneSchedulingPort implements CocosSchedulingPort {
 class ScenePhysicsPort implements CocosPhysicsPort {
   #listener: ((event: CocosPhysicsEvent) => Promise<void>) | null = null;
   #snapshot: Readonly<DomainSnapshot> | null = null;
+  readonly #motions = new Map<string, { y: number; velocity: number; angle: number }>();
 
   bind(listener: (event: CocosPhysicsEvent) => Promise<void>): () => void {
     this.#listener = listener;
@@ -218,18 +228,46 @@ class ScenePhysicsPort implements CocosPhysicsPort {
 
   async synchronize(snapshot: Readonly<DomainSnapshot>): Promise<void> {
     this.#snapshot = snapshot;
+    const live = new Set(snapshot.plates.map((plate) => plate.id));
+    for (const plate of snapshot.plates) {
+      if (plate.lifecycle === 'released' || plate.lifecycle === 'falling') {
+        const current = this.#motions.get(plate.id);
+        if (!current) {
+          this.#motions.set(plate.id, {
+            y: plate.transform.y,
+            velocity: plate.lifecycle === 'falling' ? 200 : 0,
+            angle: plate.transform.rotationDegrees,
+          });
+        }
+      } else {
+        this.#motions.delete(plate.id);
+      }
+    }
+    for (const id of this.#motions.keys()) if (!live.has(id)) this.#motions.delete(id);
   }
 
   samplePlateMotions(): readonly Readonly<CocosPlateMotionSample>[] {
     const snapshot = this.#snapshot;
     if (!snapshot) return Object.freeze([]);
+    const dt = 1 / 15;
     return Object.freeze(snapshot.plates
       .filter((plate) => plate.lifecycle === 'released' || plate.lifecycle === 'falling')
-      .map((plate) => Object.freeze({
-        plateId: plate.id,
-        transform: Object.freeze({ ...plate.transform, y: -901 }),
-        dynamic: true,
-      })));
+      .map((plate) => {
+        const motion = this.#motions.get(plate.id) ?? {
+          y: plate.transform.y,
+          velocity: 0,
+          angle: plate.transform.rotationDegrees,
+        };
+        motion.velocity = Math.min(2200, motion.velocity + 1800 * dt);
+        motion.y = Math.max(-901, motion.y - motion.velocity * dt);
+        motion.angle += 90 * dt;
+        this.#motions.set(plate.id, motion);
+        return Object.freeze({
+          plateId: plate.id,
+          transform: Object.freeze({ ...plate.transform, y: motion.y, rotationDegrees: motion.angle }),
+          dynamic: true,
+        });
+      }));
   }
 }
 
@@ -279,6 +317,7 @@ class ScenePresentationPort implements CocosPresentationPort {
   #progressLabel: Label | null = null;
   #totalScrews = 0;
   #rootOffsetX = 0;
+  #resultRoot: Node | null = null;
 
   constructor(
     private readonly roots: Readonly<CocosBaseSceneRoots>,
@@ -350,18 +389,28 @@ class ScenePresentationPort implements CocosPresentationPort {
 
   async synchronize(
     snapshot: Readonly<DomainSnapshot>,
-    _reason: PresentationSyncReason,
+    reason: PresentationSyncReason,
   ): Promise<void> {
     for (const plate of snapshot.plates) {
       const node = this.#plateNodes.get(plate.id);
       if (!node) continue;
       node.active = plate.lifecycle !== 'removed';
       if (node.active) {
-        node.setPosition(
+        const target = new Vec3(
           plate.transform.x + this.#rootOffsetX,
           plate.transform.y + BOARD_Y,
+          0,
         );
-        node.angle = plate.transform.rotationDegrees;
+        if (reason === 'maintenance'
+          && (plate.lifecycle === 'released' || plate.lifecycle === 'falling')) {
+          Tween.stopAllByTarget(node);
+          tween(node)
+            .to(0.92, { position: target, angle: plate.transform.rotationDegrees })
+            .start();
+        } else {
+          node.setPosition(target);
+          node.angle = plate.transform.rotationDegrees;
+        }
       }
     }
     for (const hole of snapshot.holes) {
@@ -550,11 +599,71 @@ class ScenePresentationPort implements CocosPresentationPort {
     return settled;
   }
 
+  showResult(outcome: 'passed' | 'failed'): void {
+    this.#disposeResult();
+    const root = new Node('BaseResultOverlay');
+    root.setParent(this.roots.runtimeRoot);
+    root.layer = this.roots.runtimeRoot.layer;
+    root.setSiblingIndex(this.roots.runtimeRoot.children.length - 1);
+    const transform = root.addComponent(UITransform);
+    transform.setContentSize(720, 1280);
+    const dim = root.addComponent(Graphics);
+    dim.fillColor = new Color(28, 39, 57, 166);
+    dim.fillRect(-360, -640, 720, 1280);
+    this.#resultRoot = root;
+    this.#track(root);
+
+    const panel = spriteNode('ResultPanel', this.art.resultPanel, root, 616, 436);
+    panel.setPosition(0, -10);
+    this.#track(panel);
+
+    if (outcome === 'passed') {
+      const confetti = spriteNode('ResultConfetti', this.art.winConfetti, root, 620, 336);
+      confetti.setPosition(0, 170);
+      this.#track(confetti);
+      const confettiWide = spriteNode('ResultConfettiWide', this.art.winConfettiWide, root, 620, 336);
+      confettiWide.setPosition(0, 168);
+      confettiWide.setScale(-1, 1, 1);
+      this.#track(confettiWide);
+    }
+    const banner = spriteNode(
+      'ResultBanner',
+      outcome === 'passed' ? this.art.winBanner : this.art.loseBanner,
+      root,
+      530,
+      355,
+    );
+    banner.setPosition(0, 160);
+    this.#track(banner);
+    const title = labelNode(outcome === 'passed' ? 'Chiến thắng' : 'Thất bại', root, 42);
+    title.node.setPosition(0, 148);
+    title.color = new Color(255, 255, 255, 255);
+    const titleOutline = title.node.addComponent(LabelOutline);
+    titleOutline.width = 4;
+    titleOutline.color = new Color(86, 34, 37, 255);
+    this.#track(title.node);
+    // First-clear rewards belong to Gearbox Post/retention.  The Feedback 1.0
+    // terminal reference intentionally leaves the result panel body empty;
+    // Base only presents the factual win/lose state and action affordance.
+    const button = spriteNode('ResultButton', this.art.resultButton, root, 220, 88);
+    button.setPosition(0, -150);
+    const buttonLabel = labelNode(outcome === 'passed' ? 'Tiếp tục' : 'Trở lại', button, 27);
+    buttonLabel.node.setPosition(0, 0);
+    buttonLabel.color = new Color(255, 255, 255, 255);
+    const buttonOutline = buttonLabel.node.addComponent(LabelOutline);
+    buttonOutline.width = 2;
+    buttonOutline.color = new Color(41, 110, 44, 255);
+    this.#track(button);
+    this.#track(buttonLabel.node);
+    button.on(Node.EventType.TOUCH_END, () => this.#disposeResult(), this);
+  }
+
   async unmount(): Promise<void> {
     this.disposeAll();
   }
 
   disposeAll(): void {
+    this.#disposeResult();
     this.input.disposeAll();
     for (const node of this.#transientNodes) {
       Tween.stopAllByTarget(node);
@@ -569,6 +678,14 @@ class ScenePresentationPort implements CocosPresentationPort {
     this.#traySlotNodes.length = 0;
     this.#progressFill = null;
     this.#progressLabel = null;
+  }
+
+  #disposeResult(): void {
+    if (!this.#resultRoot) return;
+    Tween.stopAllByTarget(this.#resultRoot);
+    if (this.#resultRoot.isValid) this.#resultRoot.destroy();
+    this.#transientNodes.delete(this.#resultRoot);
+    this.#resultRoot = null;
   }
 
   #buildHud(displayNumber: number, snapshot: Readonly<DomainSnapshot>): void {

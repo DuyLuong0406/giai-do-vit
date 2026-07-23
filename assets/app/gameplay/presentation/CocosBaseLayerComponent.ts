@@ -92,6 +92,16 @@ interface SerializedRuntimeConfigAssets {
   ];
 }
 
+interface FeedbackSpriteArt {
+  readonly resultPanel: SpriteFrame;
+  readonly winBanner: SpriteFrame;
+  readonly loseBanner: SpriteFrame;
+  readonly resultButton: SpriteFrame;
+  readonly rewardIcon: SpriteFrame;
+  readonly winConfetti: SpriteFrame;
+  readonly winConfettiWide: SpriteFrame;
+}
+
 const RUNTIME_BUNDLE_NAME = 'base-runtime';
 
 const SPRITE_RESOURCE_PATHS = Object.freeze({
@@ -192,6 +202,27 @@ export class CocosBaseLayerComponent extends Component {
 
   @property({ tooltip: 'Start the inspector level after runtime activation passes.' })
   autoStart = false;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied result panel frame.' })
+  resultPanelArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied win banner frame.' })
+  winBannerArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied lose banner frame.' })
+  loseBannerArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied result action button frame.' })
+  resultButtonArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied first-reward icon frame.' })
+  rewardIconArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied win confetti frame.' })
+  winConfettiArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied wide win confetti frame.' })
+  winConfettiWideArt: SpriteFrame | null = null;
 
   @property({ min: 0, max: 9, step: 1 })
   autoStartLevelIndex = 0;
@@ -308,6 +339,10 @@ export class CocosBaseLayerComponent extends Component {
       );
     }
     this.#lastCompletion = completion;
+    if (completion.ok && (completion.value.outcome.kind === 'passed'
+      || completion.value.outcome.kind === 'failed')) {
+      this.#scenePorts?.ports.presentation.showResult(completion.value.outcome.kind);
+    }
     if (this.snapshot().state !== 'destroyed') this.#setState('ready');
     return completion;
   }
@@ -375,7 +410,10 @@ export class CocosBaseLayerComponent extends Component {
       return error;
     }
     try {
-      const loaded = await loadRuntimeAssets(this.#serializedRuntimeConfigAssets());
+      const loaded = await loadRuntimeAssets(
+        this.#serializedRuntimeConfigAssets(),
+        this.#feedbackSpriteArt(),
+      );
       if (this.#state === 'destroyed') {
         return createBaseRuntimeError(
           'component-destroyed',
@@ -433,6 +471,18 @@ export class CocosBaseLayerComponent extends Component {
     });
   }
 
+  #feedbackSpriteArt(): Readonly<FeedbackSpriteArt> {
+    return Object.freeze({
+      resultPanel: requireSpriteFrameAsset('resultPanelArt', this.resultPanelArt),
+      winBanner: requireSpriteFrameAsset('winBannerArt', this.winBannerArt),
+      loseBanner: requireSpriteFrameAsset('loseBannerArt', this.loseBannerArt),
+      resultButton: requireSpriteFrameAsset('resultButtonArt', this.resultButtonArt),
+      rewardIcon: requireSpriteFrameAsset('rewardIconArt', this.rewardIconArt),
+      winConfetti: requireSpriteFrameAsset('winConfettiArt', this.winConfettiArt),
+      winConfettiWide: requireSpriteFrameAsset('winConfettiWideArt', this.winConfettiWideArt),
+    });
+  }
+
   #setState(state: CocosBaseLayerComponentState): void {
     this.#state = state;
     const snapshot = this.snapshot();
@@ -451,12 +501,17 @@ function applyPortraitCameraBackground(owner: Component): void {
   // authored canvas. SHOW_ALL may add bands for a narrower browser; use the
   // same sky colour for the camera clear so the default grey never leaks
   // into the player-visible frame.
-  const camera = owner.node.scene?.getComponentInChildren(Camera);
-  if (camera) camera.clearColor = new Color(126, 205, 228, 255);
+  const cameras = owner.node.scene?.getComponentsInChildren(Camera) ?? [];
+  for (const camera of cameras) {
+    if (camera.node.activeInHierarchy) {
+      camera.clearColor = new Color(126, 205, 228, 255);
+    }
+  }
 }
 
 async function loadRuntimeAssets(
   configAssets: Readonly<SerializedRuntimeConfigAssets>,
+  feedbackArt: Readonly<FeedbackSpriteArt>,
 ): Promise<Readonly<LoadedRuntimeAssets>> {
   const catalog = configAssets.catalog;
   const activation = configAssets.activation;
@@ -569,6 +624,13 @@ async function loadRuntimeAssets(
       plates: plateFrames,
       screws: screwFrames as Readonly<Record<PaletteId, SpriteFrame>>,
       targetBoxes: boxFrames as Readonly<Record<PaletteId, SpriteFrame>>,
+      resultPanel: feedbackArt.resultPanel,
+      winBanner: feedbackArt.winBanner,
+      loseBanner: feedbackArt.loseBanner,
+      resultButton: feedbackArt.resultButton,
+      rewardIcon: feedbackArt.rewardIcon,
+      winConfetti: feedbackArt.winConfetti,
+      winConfettiWide: feedbackArt.winConfettiWide,
     }),
     audio: Object.freeze(audio),
   });
@@ -683,6 +745,13 @@ function serializeRuntimeError(error: Readonly<BaseRunError>): string {
 function requireJsonAsset(name: string, asset: JsonAsset | null): JsonAsset {
   if (!asset) {
     throw new Error(`Cocos Base scene is missing serialized JsonAsset reference ${name}.`);
+  }
+  return asset;
+}
+
+function requireSpriteFrameAsset(name: string, asset: SpriteFrame | null): SpriteFrame {
+  if (!asset) {
+    throw new Error(`Cocos Base scene is missing supplied feedback SpriteFrame reference ${name}.`);
   }
   return asset;
 }
