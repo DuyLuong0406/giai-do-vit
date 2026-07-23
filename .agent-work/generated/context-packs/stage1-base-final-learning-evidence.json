@@ -14,8 +14,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger whose preliminary Base checkpoint must be reconciled with the completed contract.",
       "required": true,
-      "sha256": "f8e7fd87790da912c54f5a95e9a0174b5458e0aa9b1aeb02d6e13334062fb694",
-      "tokenEstimate": 31906
+      "sha256": "352634636b051f86db84c6f13217a90e1cad5ba5ecd5bb2a9d8c21435eafd078",
+      "tokenEstimate": 32087
     },
     {
       "path": ".agent-work/layers/base-layer/tasks/stage1-freeze-config-driven-base-contract.json",
@@ -67,5 +67,5 @@
       "tokenEstimate": 2041
     }
   ],
-  "generatedAt": "2026-07-23T05:27:34.422Z"
+  "generatedAt": "2026-07-23T06:07:32.550Z"
 }

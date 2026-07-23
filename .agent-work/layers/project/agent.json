@@ -4,6 +4,6 @@
   "agentId": "project-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage3-adopt-approved-logic-only-qc-contract",
-  "lastHydratedAt": "2026-07-23T01:44:08.753Z"
+  "lastHydratedTaskId": "stage3-record-gate3-approval-open-stage4",
+  "lastHydratedAt": "2026-07-23T06:03:14.185Z"
 }

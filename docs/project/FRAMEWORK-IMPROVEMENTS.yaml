@@ -863,6 +863,20 @@ checkpoints:
       logic/runtime/build verification. No duplicate framework entry, action,
       framework request, framework mutation, QC PASS, Gate approval or Stage 4
       transition is created by this checkpoint.
+  - id: gate-3-approved-stage4-open-20260723
+    kind: gate
+    stageOrGate: Gate 3 approved and Stage 4 retention opening
+    taskId: stage3-record-gate3-approval-open-stage4
+    reviewedAt: "2026-07-23T12:00:00+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      `duyệt và tiếp tục` approves Stage 3 at commit
+      `d8414ad6d8900f6162243173e52c7643800ec7ac` and opens Stage 4. The
+      snapshot preserves 26/26 logic and fresh Cocos smoke; REST build remains
+      unsupported. Logic-only QC makes no visual claim. Stage 4 is bounded to
+      `level-progression` private state, typed APIs, persistence/migration and
+      independent tests/lab; no framework mutation is authorized.
 entries:
   - id: FW-VAL-001
     category: validator
