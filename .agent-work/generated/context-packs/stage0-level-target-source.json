@@ -7,7 +7,7 @@
   "immutableToWorkers": true,
   "maxTokens": 16000,
   "dependsOn": [],
-  "generatedAt": "2026-07-23T09:16:40.858Z",
+  "generatedAt": "2026-07-24T07:03:10.940Z",
   "entries": [
     {
       "path": ".agent-work/failures/stage0-reference-supplement-withdrawn-20260720.md",
