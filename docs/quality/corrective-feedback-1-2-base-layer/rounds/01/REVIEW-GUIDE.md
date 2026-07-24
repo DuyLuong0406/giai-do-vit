@@ -75,7 +75,7 @@ emit no challenge request.
 - Generated Cocos caches (`library`, `temp`, `local`), copied framework/vendor
   sources and minified build internals do not need deep review. Verify the
   recorded build digest and entry/settings facts instead.
-- Stage commit: **pending orchestration commit**.
+- Stage commit: **8467d3d500e8fddb11e1bca64015e3bb1e04e6d4**.
 - Status: Feedback 1.2 Base producer task complete; logic-only QC passed with
   zero findings. Next gate is the separate developer visual confirmation; this
   guide does not open a later project gate.
