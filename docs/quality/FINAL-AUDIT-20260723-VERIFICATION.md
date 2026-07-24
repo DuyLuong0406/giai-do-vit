@@ -11,11 +11,11 @@ This is the final independent pre-developer-check audit for `inputs/game-referen
 | Gearbox selection contract | PASS | locked/playable/completed states and Challenge authorization tests |
 | Terminal lifecycle | PASS | result dismissal callback keeps Base overlay visible until Continue/Back |
 | Terminal audio/VFX resources | PASS with source-coverage note | win/lose OGGs and six supplied confetti frames imported; see `docs/reference/base-layer/ASSET-AUDIT.md` |
-| Cocos build | PENDING final clean run | isolated build must be made from the final commit and boot Gearbox |
+| Cocos build | PASS | isolated Cocos Creator 3.8.8 build from `c3bab73`; 189 files; `build/web-mobile-corrective-final/src/settings.json` launches `db://assets/app/gearbox/lab/GearboxLab.scene`; design 720×1280 |
 
 ## Browser smoke matrix
 
-Run against the exact standalone Web directory produced by the final isolated build:
+Run against the exact standalone Web directory produced by the final isolated build. The launch smoke completed on `http://127.0.0.1:4177/` with no warning/error logs and emitted Base READY plus Gearbox READY for playable display level 6. The current browser harness exposed only a canvas for direct Challenge targeting, so terminal-result clicks remain a developer-confirmed visual/manual step.
 
 | Scenario | Expected behavior |
 | --- | --- |
