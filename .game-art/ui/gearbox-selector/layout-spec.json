@@ -302,12 +302,12 @@
     },
     {
       "id": "next-level-arrow",
-      "parentId": "selector-shell",
+      "parentId": "selector-screen",
       "inventoryElementId": "next-level-arrow",
       "type": "button",
       "rect": {
         "x": 260,
-        "y": 133.968,
+        "y": 100.968,
         "width": 75,
         "height": 72
       },
@@ -319,12 +319,12 @@
     },
     {
       "id": "previous-level-arrow",
-      "parentId": "selector-shell",
+      "parentId": "selector-screen",
       "inventoryElementId": "previous-level-arrow",
       "type": "button",
       "rect": {
         "x": -260,
-        "y": 133.968,
+        "y": 100.968,
         "width": 75,
         "height": 72
       },

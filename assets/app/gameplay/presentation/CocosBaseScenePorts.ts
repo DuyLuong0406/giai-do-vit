@@ -125,6 +125,7 @@ const BOX_SLOT_OFFSETS = Object.freeze([
 const TRAY_X = Object.freeze([-128, -64, 0, 64, 128] as const);
 // Packed reference GameScrewView.gameContent transform.
 const BOARD_Y = -163.187;
+const PLATE_SILHOUETTE_ALPHA = 180;
 
 interface HudLayout {
   readonly titleY: number;
@@ -289,10 +290,7 @@ class ScenePhysicsPort implements CocosPhysicsPort {
   #level: Readonly<PreparedRuntimeLevel> | null = null;
   readonly #presentation: ScenePresentationPort;
   readonly #plateBodies = new Map<string, RigidBody2D>();
-  readonly #plateColliders = new Map<string, BoxCollider2D[]>();
-  readonly #supportBodies = new Map<string, RigidBody2D>();
-  readonly #supportColliders = new Map<string, CircleCollider2D>();
-  readonly #supportNodes = new Set<Node>();
+  readonly #plateColliders = new Map<string, Array<BoxCollider2D | CircleCollider2D>>();
 
   constructor(presentation: ScenePresentationPort) { this.#presentation = presentation; }
 
@@ -308,9 +306,25 @@ class ScenePhysicsPort implements CocosPhysicsPort {
     physics.allowSleep = true;
     physics.collisionMatrix[1] = 1;
     physics.collisionMatrix[16] = 16;
-    for (const plate of level.board.plates) this.#attachPlate(plate);
-    const platesById = new Map(level.board.plates.map((plate) => [plate.id, plate]));
-    for (const hole of level.board.holes) this.#attachSupport(level, hole, platesById);
+    // Collider2D.addComponent() initializes a native Box2D fixture immediately
+    // when its node is active. Configuring `group` on that live default fixture
+    // refilters and buffers its proxy a second time; disabling it afterwards
+    // leaves a stale move-buffer entry in Cocos 3.8.8's JS Box2D backend.
+    // Assemble every compound body while its plate node is inactive so the
+    // first native fixture is created only after the final config is enabled.
+    const stagedNodes = level.board.plates.flatMap((plate) => {
+      const node = this.#presentation.plateNode(plate.id);
+      if (!node) return [];
+      const active = node.active;
+      node.active = false;
+      return [{ node, active }];
+    });
+    try {
+      for (const plate of level.board.plates) this.#attachPlate(plate);
+      for (const hole of level.board.holes) this.#attachHoleFixture(hole);
+    } finally {
+      for (const staged of stagedNodes) staged.node.active = staged.active;
+    }
   }
 
   bind(listener: (event: CocosPhysicsEvent) => Promise<void>): () => void {
@@ -340,31 +354,17 @@ class ScenePhysicsPort implements CocosPhysicsPort {
         if (node) node.active = false;
         continue;
       }
-      const dynamic = plate.dynamic === true
-        || plate.lifecycle === 'released' || plate.lifecycle === 'falling';
+      // A secured plate has no invented world-static screw anchors, so native
+      // physics stays Static until its final screw actually releases it.
+      const dynamic = plate.lifecycle === 'released' || plate.lifecycle === 'falling';
       if (!dynamic) {
-        body.type = ERigidBody2DType.Static;
-        const node = this.#presentation.plateNode(plate.id);
-        if (node) {
-          node.setPosition(plate.transform.x + (this.#level?.board.rootOffsetX ?? 0), plate.transform.y + BOARD_Y);
-          node.angle = plate.transform.rotationDegrees;
-        }
+        if (body.type !== ERigidBody2DType.Static) body.type = ERigidBody2DType.Static;
       } else if (body.type !== ERigidBody2DType.Dynamic) {
         body.type = ERigidBody2DType.Dynamic;
         body.wakeUp();
       }
       body.enabled = true;
       for (const collider of colliders) collider.enabled = dynamic;
-    }
-    const platesById = new Map(snapshot.plates.map((plate) => [plate.id, plate]));
-    for (const hole of snapshot.holes) {
-      const body = this.#supportBodies.get(hole.id);
-      const collider = this.#supportColliders.get(hole.id);
-      if (!body || !collider) continue;
-      const plate = platesById.get(hole.plateId);
-      const active = hole.lifecycle === 'present' && plate?.lifecycle !== 'removed';
-      body.enabled = active;
-      collider.enabled = active;
     }
   }
 
@@ -388,8 +388,7 @@ class ScenePhysicsPort implements CocosPhysicsPort {
         return Object.freeze({
           plateId: plate.id,
           transform,
-          dynamic: plate.dynamic === true
-            || plate.lifecycle === 'released' || plate.lifecycle === 'falling',
+          dynamic: this.#plateBodies.get(plate.id)?.type === ERigidBody2DType.Dynamic,
         });
       }));
   }
@@ -405,19 +404,8 @@ class ScenePhysicsPort implements CocosPhysicsPort {
       }
       if (body.isValid) node.removeComponent(body);
     }
-    for (const [holeId, body] of this.#supportBodies) {
-      const node = body.node;
-      if (!node.isValid) continue;
-      const collider = this.#supportColliders.get(holeId);
-      if (collider?.isValid) node.removeComponent(collider);
-      if (body.isValid) node.removeComponent(body);
-    }
-    for (const node of this.#supportNodes) if (node.isValid) node.destroy();
     this.#plateBodies.clear();
     this.#plateColliders.clear();
-    this.#supportBodies.clear();
-    this.#supportColliders.clear();
-    this.#supportNodes.clear();
     this.#snapshot = null;
     this.#level = null;
   }
@@ -433,9 +421,13 @@ class ScenePhysicsPort implements CocosPhysicsPort {
       || plate.archetypeId === 'Plate_4H_1'
       || plate.archetypeId === 'Plate_5H_1';
     body.group = plate.layerIndex % 2 === 0 ? 1 : 16;
-    const colliders: BoxCollider2D[] = [];
+    const colliders: Array<BoxCollider2D | CircleCollider2D> = [];
     for (const spec of COLLIDER_TABLE[plate.archetypeId]) {
       const collider = node.addComponent(BoxCollider2D);
+      // Defense in depth: even if construction is later called with an active
+      // node, disable before any property (especially group) can refilter a
+      // transient default fixture.
+      collider.enabled = false;
       collider.offset = new Vec2(spec.x, spec.y);
       collider.size = new Size(spec.w, spec.h);
       collider.group = body.group;
@@ -443,8 +435,6 @@ class ScenePhysicsPort implements CocosPhysicsPort {
       collider.friction = 0.2;
       collider.restitution = 0;
       collider.sensor = false;
-      collider.enabled = false;
-      collider.apply();
       colliders.push(collider);
     }
     body.enabled = true;
@@ -452,37 +442,23 @@ class ScenePhysicsPort implements CocosPhysicsPort {
     this.#plateColliders.set(plate.id, colliders);
   }
 
-  #attachSupport(
-    level: Readonly<PreparedRuntimeLevel>,
+  #attachHoleFixture(
     hole: Readonly<PreparedRuntimeLevel['board']['holes'][number]>,
-    platesById: ReadonlyMap<string, Readonly<PreparedRuntimeLevel['board']['plates'][number]>>,
   ): void {
-    const plate = platesById.get(hole.plateId);
-    if (!plate) return;
-    const local = transformPoint(hole.localCenter.x, hole.localCenter.y,
-      plate.transform.rotationDegrees, plate.transform.scaleX, plate.transform.scaleY);
-    const node = new Node(`SupportAnchor:${hole.id}`);
-    node.setParent(this.#presentation.plateNode(plate.id)?.parent ?? null);
-    if (!node.parent) return;
-    node.layer = node.parent.layer;
-    node.setPosition(plate.transform.x + level.board.rootOffsetX + local.x,
-      plate.transform.y + BOARD_Y + local.y);
-    const body = node.addComponent(RigidBody2D);
-    body.type = ERigidBody2DType.Static;
-    body.group = plate.layerIndex % 2 === 0 ? 1 : 16;
-    body.enabled = false;
+    const node = this.#presentation.plateNode(hole.plateId);
+    const body = this.#plateBodies.get(hole.plateId);
+    const colliders = this.#plateColliders.get(hole.plateId);
+    if (!node || !body || !colliders) return;
     const collider = node.addComponent(CircleCollider2D);
+    collider.enabled = false;
+    collider.offset = new Vec2(hole.localCenter.x, hole.localCenter.y);
     collider.radius = 27;
     collider.group = body.group;
     collider.density = 1;
     collider.friction = 0.2;
     collider.restitution = 0;
     collider.sensor = false;
-    collider.enabled = false;
-    collider.apply();
-    this.#supportNodes.add(node);
-    this.#supportBodies.set(hole.id, body);
-    this.#supportColliders.set(hole.id, collider);
+    colliders.push(collider);
   }
 }
 
@@ -610,6 +586,16 @@ class ScenePresentationPort implements CocosPresentationPort {
           halfTransform.anchorX = 0;
           halfTransform.anchorY = 0.5;
         }
+        const halfSprite = half.getComponent(Sprite);
+        if (halfSprite) {
+          const tint = halfSprite.color;
+          halfSprite.color = new Color(
+            tint.r,
+            tint.g,
+            tint.b,
+            PLATE_SILHOUETTE_ALPHA,
+          );
+        }
       }
       mirrored.setScale(-1, 1, 1);
       this.#track(normal);
@@ -674,8 +660,7 @@ class ScenePresentationPort implements CocosPresentationPort {
           plate.transform.y + BOARD_Y,
           0,
         );
-        if (plate.dynamic === true
-          || plate.lifecycle === 'released' || plate.lifecycle === 'falling') {
+        if (plate.lifecycle === 'released' || plate.lifecycle === 'falling') {
           // Native PhysicsSystem2D owns dynamic transforms each render frame.
           // Do not overwrite them with a one-second presentation tween.
         } else {
@@ -690,9 +675,8 @@ class ScenePresentationPort implements CocosPresentationPort {
       const destination = this.#screwDestinations.get(hole.id);
       if (hole.lifecycle === 'present') {
         const boardPosition = this.#screwBoardPositions.get(hole.id);
-        // Physics uses invisible static support anchors.  Keep the visible
-        // screw world-fixed while its plate pivots/falls around it; transfer
-        // then reparents this visual proxy to HUD without moving the anchor.
+        // Present screw sprites stay at their authored board positions.
+        // Transfer reparents only the selected visual proxy into the HUD.
         node.setParent(this.roots.boardRoot, false);
         if (boardPosition) node.setPosition(boardPosition);
         node.setScale(Vec3.ONE);
@@ -874,7 +858,7 @@ class ScenePresentationPort implements CocosPresentationPort {
     const destination = Object.freeze({
       kind: 'target-box' as const,
       index: request.action.boxIndex,
-      slot: reservedBoxSlot(request.snapshot, request.action.boxIndex),
+      slot: request.action.boxSlotIndex,
     });
     const target = boxSlotPosition(destination.index, destination.slot);
     const start = node.position;

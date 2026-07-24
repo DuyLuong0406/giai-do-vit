@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "taskId": "revalidate-feedback-1-3-addendum-integrated-web",
+  "layerId": "integration",
+  "status": "verified",
+  "objective": "Revalidate the unchanged Stage 5 composition after the completed Feedback 1.3 plate-transparency Base addendum.",
+  "lifecycle": {
+    "activation": "official agent-workspace hydrate and activate",
+    "contextPacks": 9,
+    "readEntries": 58,
+    "tokenEstimate": 134769,
+    "tokenBudget": 200000
+  },
+  "dependencies": {
+    "stage5TaskId": "stage5-integrate-real-capabilities",
+    "priorIntegrationRevalidation": {
+      "taskId": "revalidate-feedback-1-3-integrated-web",
+      "receiptPath": ".agent-work/layers/integration/receipts/revalidate-feedback-1-3-integrated-web-20260724.json",
+      "receiptSha256": "89f68200bf722c6e64014f24aeadcd9f3bf5cb47298affbcdd400dc5d55154ea"
+    },
+    "baseAddendum": {
+      "taskId": "corrective-feedback-1-3-addendum-plate-transparency",
+      "receiptPath": ".agent-work/layers/base-layer/receipts/corrective-feedback-1-3-addendum-plate-transparency-20260724.json",
+      "receiptSha256": "6019b487b4241b5fa3500741f8359112d93546031ff813250fb118f673a28f87",
+      "qualityCheckPath": ".agent-work/quality/qc-corrective-feedback-1-3-addendum-plate-transparency.json",
+      "qualityCheckSha256": "47d70dd3e17f965f536f00aa7cb8a8089c3e5e0add53983630b4815cd7bf626a",
+      "qualityResult": "PASS"
+    }
+  },
+  "acceptance": {
+    "INT-S5-001": "pass: the canonical shipped catalog still validates to exactly ten entries",
+    "INT-S5-002": "pass: real progression, corrected Base adapter, Gearbox, save and reload still compose",
+    "INT-S5-003": "pass: duplicate completed-level replay still produces no second persistence effect",
+    "INT-S5-004": "pass: missing composition still returns the explicit runtime-not-configured result",
+    "INT-S5-005": "pass: GameBootstrap still injects the serialized catalog and corrected Cocos Base bridge",
+    "INT-S5-006": "pass: the injected SaveCoordinator failure remains an explicit typed Post failure",
+    "INT-S5-007": "pass: capabilities remain resolved in the composition root and the registry remains sealed"
+  },
+  "unchangedIntegrationOutputs": [
+    {
+      "path": "assets/app/bootstrap/createGameRuntime.ts",
+      "sha256": "4cd338a0547092afd571ddf178637f887f17f83c8b8c59f73ef7ca33a275c19d"
+    },
+    {
+      "path": "assets/app/bootstrap/GameBootstrap.ts",
+      "sha256": "0401e2fa9f60857e6326edc7c5efcd8db954a97690c46b779583e952d2f5fafd"
+    },
+    {
+      "path": "test/integration/stage5/runtime-composition.test.ts",
+      "sha256": "32df8a50b6bae0282d7bc8800c93c1ea6e157344b04f9644c2c38253dd325dcf"
+    }
+  ],
+  "upstreamCorrection": {
+    "path": "assets/app/gameplay/presentation/CocosBaseScenePorts.ts",
+    "sha256": "0da476d3e9f002415fd942d1332404b9d328ee0308b353c5728952f177c5d609",
+    "scope": "plate-half Sprite color alpha only; no contract, config, physics, persistence or composition change"
+  },
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/integration/stage5/*.test.ts",
+      "result": "5/5 passed"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts",
+      "result": "71/71 passed"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage1/*.test.ts test/gearbox/stage3/*.test.ts",
+      "result": "37/37 passed"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/retention/level-progression/stage4/*.test.ts",
+      "result": "8/8 passed"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none <all test/**/*.test.ts>",
+      "result": "147/147 passed"
+    },
+    {
+      "command": "npm.cmd run test:game-art",
+      "result": "13/13 passed"
+    },
+    {
+      "command": "npm.cmd run example",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --json",
+      "result": "valid with 0 errors and 0 warnings before completion"
+    }
+  ],
+  "runtime3Evidence": {
+    "verificationPath": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/VERIFICATION.md",
+    "verificationSha256": "f1b577419dbb43760d44062bdecbf6d5819eed2ad4aa8ad4e573a2c2fb771e2e",
+    "objectiveLogicPath": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/OBJECTIVE-LOGIC.md",
+    "objectiveLogicSha256": "f45b281eaccd318e6aef05743095c2c405f09791aaea47722a740b079ee58cf9",
+    "objectiveRuntimePath": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/OBJECTIVE-RUNTIME.md",
+    "objectiveRuntimeSha256": "3391c68a2161e4c11266428a99eca9d4e0af25f2abe915fa02f88ffcc1a8fc02",
+    "objectiveBuildPath": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/OBJECTIVE-BUILD.md",
+    "objectiveBuildSha256": "941896bdd54f0d593a9881bfe003af7cadaaa8db126274eb37df4f4a963f232c",
+    "artifact": "build/web-mobile-feedback13-runtime3",
+    "artifactSha256InventoryDigest": "db1f0425f212d764d3f698a20b563a3356cd6932720d3da5365879f28cdf105f",
+    "artifactFiles": 232,
+    "artifactBytes": 9774449,
+    "compiledMainSha256": "714bfb6eb674e87f5319d8f97e9cad18de77af83f3aab3c6f5eb29b49546640c",
+    "compiledAlpha180Assignments": 1,
+    "creator": "3.8.8",
+    "platform": "web-mobile",
+    "startScene": "db://assets/app/gearbox/lab/GearboxLab.scene",
+    "result": "PASS: all ten selector entries, locked no-op, repeated Base entry, typed idempotent cancellation, more than 12 seconds active runtime, 0 errors and 0 warnings"
+  },
+  "changedPaths": [
+    ".agent-work/layers/integration/tasks/revalidate-feedback-1-3-integrated-web.json",
+    ".agent-work/layers/integration/receipts/revalidate-feedback-1-3-addendum-integrated-web-20260724.json"
+  ],
+  "quality": {
+    "mode": "logic-only",
+    "visualClaim": false,
+    "screenshotEvidenceRequired": false
+  },
+  "limitations": [
+    "This receipt makes no screenshot, pixel-fidelity, artwork, typography, animation-feel or balancing acceptance claim.",
+    "The developer's final visual confirmation remains separate from QC and cannot mutate task, gate or release state by itself."
+  ],
+  "reviewGuide": {
+    "phaseObjective": "Confirm that the plate-transparency Base addendum preserves the typed Stage 5 composition and error-free integrated Runtime3 web flow.",
+    "expectedEndState": "All Stage 5 acceptance IDs remain passing, the prior Integration revalidation no longer needs another check, and Project-layer final handoff revalidation can consume this receipt.",
+    "criticalDecisionsAndRisks": [
+      "The prior completed Integration revalidation was preserved because no Integration-owned defect was proven.",
+      "The addendum is confined to plate-half Sprite alpha and does not change Base contracts, config, physics, persistence or composition.",
+      "Runtime3 is bound by exact inventory digest, file/byte inventory, compiled-main hash and objective runtime trace.",
+      "Visual confirmation remains intentionally outside logic-only QC."
+    ],
+    "orderedReviewPath": [
+      {
+        "path": ".agent-work/layers/integration/receipts/revalidate-feedback-1-3-addendum-integrated-web-20260724.json",
+        "confirm": "acceptance mapping, evidence hashes, Runtime3 identity and logic-only boundary"
+      },
+      {
+        "path": "assets/app/contracts/base-run.ts",
+        "confirm": "unchanged factual Base output and typed error boundary"
+      },
+      {
+        "path": "assets/app/bootstrap/createGameRuntime.ts",
+        "confirm": "unchanged composition, injected capabilities, save ordering and sealed registry"
+      },
+      {
+        "path": "test/integration/stage5/runtime-composition.test.ts",
+        "confirm": "catalog, success, replay and typed failure scenarios"
+      },
+      {
+        "path": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/VERIFICATION.md",
+        "confirm": "independent logic/runtime/build PASS without a visual claim"
+      }
+    ],
+    "nextStep": "Route Project-layer final handoff revalidation to depend on this task and receipt; do not reopen Stage 5 unless new Integration-owned evidence fails."
+  }
+}

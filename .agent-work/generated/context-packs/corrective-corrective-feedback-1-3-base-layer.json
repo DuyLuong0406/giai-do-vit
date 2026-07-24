@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-3-base-layer",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-3-base-layer.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 732,
+  "dependsOn": [],
+  "generatedAt": "2026-07-24T08:28:06.768Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/feedback-1.3-physics-and-box-replacement-20260724.md",
+      "purpose": "Failure F13-PHYS-AND-BOX-001: Feedback 1.3 proves plate physics anchors cause jams and full-box replacement is globally serialized",
+      "required": true,
+      "sha256": "7b17f8eb395a11c352deeed86453fc504971383d8819fa2e6705d7e7af4428b6",
+      "tokenEstimate": 732
+    }
+  ]
+}

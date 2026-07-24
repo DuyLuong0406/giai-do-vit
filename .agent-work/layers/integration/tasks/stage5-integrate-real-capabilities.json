@@ -39,7 +39,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": true,
+  "needsRevalidation": false,
   "completionEvidencePaths": [
     "assets/app/bootstrap/createGameRuntime.ts",
     "assets/app/bootstrap/GameBootstrap.ts",

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "revalidate-feedback-1-3-addendum-integrated-web",
+  "layerId": "integration",
+  "kind": "revalidation",
+  "status": "completed",
+  "title": "Revalidate Stage 5 integrated web after Feedback 1.3 plate-transparency addendum",
+  "acceptanceIds": [
+    "INT-S5-001",
+    "INT-S5-002",
+    "INT-S5-003",
+    "INT-S5-004",
+    "INT-S5-005",
+    "INT-S5-006",
+    "INT-S5-007"
+  ],
+  "plannedWritePaths": [
+    "assets/app/bootstrap",
+    "docs/integration",
+    "test/integration"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "integration",
+    "gearbox",
+    "retention-level-progression",
+    "stage3-gearbox-opening-handoff",
+    "feedback13-addendum-integration-revalidation-handoff"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage5-integrate-real-capabilities",
+      "revalidate-feedback-1-3-integrated-web",
+      "corrective-feedback-1-3-addendum-plate-transparency"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    ".agent-work/layers/integration/receipts/revalidate-feedback-1-3-addendum-integrated-web-20260724.json"
+  ]
+}

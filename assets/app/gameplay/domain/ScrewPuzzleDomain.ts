@@ -87,6 +87,7 @@ export type PendingLifecycleAction =
     readonly kind: 'drain';
     readonly transactionId: string;
     readonly boxIndex: number;
+    readonly boxSlotIndex: number;
     readonly trayIndex: number;
     readonly holeId: string;
     readonly paletteId: PaletteId;
@@ -224,6 +225,7 @@ interface MutableReplacementTransaction {
 interface MutableDrainTransaction {
   readonly id: string;
   readonly boxIndex: number;
+  readonly boxSlotIndex: number;
   readonly trayIndex: number;
   readonly holeId: string;
   readonly paletteId: PaletteId;
@@ -472,6 +474,7 @@ export class ScrewPuzzleDomain {
       slot.reservedTransactionId = null;
       slot.paletteId = transaction.paletteId;
       slot.holeId = transaction.holeId;
+      this.#scheduleAvailableDrains();
     }
     hole.lifecycle = 'removed';
     transaction.status = 'committed';
@@ -509,6 +512,7 @@ export class ScrewPuzzleDomain {
         kind: 'drain',
         transactionId: transaction.id,
         boxIndex: transaction.boxIndex,
+        boxSlotIndex: transaction.boxSlotIndex,
         trayIndex: transaction.trayIndex,
         holeId: transaction.holeId,
         paletteId: transaction.paletteId,
@@ -539,7 +543,7 @@ export class ScrewPuzzleDomain {
     box.committed = 0;
     box.paletteId = transaction.replacementPaletteId;
     box.lifecycle = box.paletteId === null ? 'inactive' : 'active';
-    this.#scheduleNextDrain();
+    this.#scheduleAvailableDrains();
     this.#evaluateTerminal();
     return lifecycleSettlement('settled', transactionId, this.#terminal);
   }
@@ -577,7 +581,7 @@ export class ScrewPuzzleDomain {
     this.#incrementMatched(transaction.paletteId);
     transaction.status = 'settled';
     this.#scheduleReplacementIfFull(box);
-    this.#scheduleNextDrain();
+    this.#scheduleAvailableDrains();
     this.#evaluateTerminal();
     return lifecycleSettlement('settled', transactionId, this.#terminal);
   }
@@ -970,29 +974,30 @@ export class ScrewPuzzleDomain {
     });
   }
 
-  #scheduleNextDrain(): void {
-    if (this.#pendingReplacementCount() > 0 || this.#pendingDrainCount() > 0) return;
+  #scheduleAvailableDrains(): void {
     for (const box of this.#boxes) {
-      if (box.lifecycle !== 'active' || box.paletteId === null
-        || box.committed + box.reserved >= 3) continue;
-      const slot = this.#tray.find(
-        (candidate) => candidate.paletteId === box.paletteId
-          && candidate.reservedTransactionId === null,
-      );
-      if (!slot || slot.paletteId === null || slot.holeId === null) continue;
-      const transactionId = `drain-${this.#lifecycleSequence}`;
-      this.#lifecycleSequence += 1;
-      box.reserved += 1;
-      slot.reservedTransactionId = transactionId;
-      this.#drainTransactions.set(transactionId, {
-        id: transactionId,
-        boxIndex: box.index,
-        trayIndex: slot.index,
-        holeId: slot.holeId,
-        paletteId: slot.paletteId,
-        status: 'pending',
-      });
-      return;
+      if (box.lifecycle !== 'active' || box.paletteId === null) continue;
+      while (box.committed + box.reserved < 3) {
+        const slot = this.#tray.find(
+          (candidate) => candidate.paletteId === box.paletteId
+            && candidate.reservedTransactionId === null,
+        );
+        if (!slot || slot.paletteId === null || slot.holeId === null) break;
+        const transactionId = `drain-${this.#lifecycleSequence}`;
+        this.#lifecycleSequence += 1;
+        const boxSlotIndex = box.committed + box.reserved;
+        box.reserved += 1;
+        slot.reservedTransactionId = transactionId;
+        this.#drainTransactions.set(transactionId, {
+          id: transactionId,
+          boxIndex: box.index,
+          boxSlotIndex,
+          trayIndex: slot.index,
+          holeId: slot.holeId,
+          paletteId: slot.paletteId,
+          status: 'pending',
+        });
+      }
     }
   }
 

@@ -3,7 +3,7 @@
   "id": "corrective-feedback-1-2-gearbox",
   "layerId": "gearbox",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Correct Feedback 1.2 Gearbox selector arrows and title",
   "acceptanceIds": [
     "F12-SEL-001",
@@ -68,5 +68,11 @@
   "failureEvidencePath": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.2.md",
   "completionEvidencePaths": [
     ".agent-work/layers/gearbox/receipts/corrective-feedback-1-2-gearbox-20260724.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "F13-SEL-Z-001",
+    "summary": "Feedback 1.3 proves selector arrows render behind SelectorPreview",
+    "evidencePath": ".agent-work/layers/gearbox/failures/feedback-1.3-selector-arrows-20260724.md",
+    "invalidatedAt": "2026-07-24T07:39:30.313Z"
+  }
 }

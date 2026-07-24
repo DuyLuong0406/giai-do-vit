@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "taskId": "revalidate-feedback-1-3-integrated-web",
+  "layerId": "integration",
+  "status": "verified",
+  "objective": "Revalidate the unchanged Stage 5 composition after the completed Feedback 1.3 Base Layer and Gearbox correctives.",
+  "lifecycle": {
+    "activation": "official agent-workspace activate",
+    "contextPacks": 9,
+    "readEntries": 59,
+    "tokenEstimate": 162257,
+    "tokenBudget": 180000
+  },
+  "dependencies": {
+    "stage5TaskId": "stage5-integrate-real-capabilities",
+    "baseCorrective": {
+      "taskId": "corrective-feedback-1-3-base-layer",
+      "receiptPath": ".agent-work/layers/base-layer/receipts/corrective-feedback-1-3-base-layer-20260724.json",
+      "receiptSha256": "8983bc4d34d075f4162af4132b5810dd3d0b8dd4c7e402652282c262d03c028e",
+      "qualityCheckPath": ".agent-work/quality/qc-corrective-feedback-1-3-base-layer.json",
+      "qualityResult": "PASS"
+    },
+    "gearboxCorrective": {
+      "taskId": "corrective-feedback-1-3-gearbox",
+      "receiptPath": ".agent-work/layers/gearbox/receipts/corrective-feedback-1-3-gearbox-20260724.json",
+      "receiptSha256": "b75c7d76f0d32cc69d52004e8719f7bf5051e54a28164dddfd2c541a98a6b83e",
+      "qualityCheckPath": ".agent-work/quality/qc-corrective-feedback-1-3-gearbox.json",
+      "qualityResult": "PASS"
+    }
+  },
+  "acceptance": {
+    "INT-S5-001": "pass: the canonical shipped catalog still validates to exactly ten entries",
+    "INT-S5-002": "pass: real progression, corrected Base adapter, corrected Gearbox, save and reload compose",
+    "INT-S5-003": "pass: duplicate completed-level replay produces no second persistence effect",
+    "INT-S5-004": "pass: missing composition returns the explicit runtime-not-configured result",
+    "INT-S5-005": "pass: GameBootstrap still injects the serialized catalog and corrected Cocos Base bridge",
+    "INT-S5-006": "pass: the injected SaveCoordinator failure remains an explicit typed Post failure",
+    "INT-S5-007": "pass: capabilities are resolved in the composition root and the registry remains sealed"
+  },
+  "unchangedIntegrationOutputs": [
+    {
+      "path": "assets/app/bootstrap/createGameRuntime.ts",
+      "sha256": "4cd338a0547092afd571ddf178637f887f17f83c8b8c59f73ef7ca33a275c19d"
+    },
+    {
+      "path": "assets/app/bootstrap/GameBootstrap.ts",
+      "sha256": "0401e2fa9f60857e6326edc7c5efcd8db954a97690c46b779583e952d2f5fafd"
+    },
+    {
+      "path": "test/integration/stage5/runtime-composition.test.ts",
+      "sha256": "32df8a50b6bae0282d7bc8800c93c1ea6e157344b04f9644c2c38253dd325dcf"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/integration/stage5/*.test.ts",
+      "result": "5/5 passed"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts",
+      "result": "70/70 passed"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage1/*.test.ts test/gearbox/stage3/*.test.ts",
+      "result": "37/37 passed"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/retention/level-progression/stage4/*.test.ts",
+      "result": "8/8 passed"
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none <all test/**/*.test.ts>",
+      "result": "146/146 passed"
+    },
+    {
+      "command": "npm.cmd run test:game-art",
+      "result": "13/13 passed"
+    },
+    {
+      "command": "npm.cmd run example",
+      "result": "passed"
+    },
+    {
+      "command": "node tools/agent-workspace.mjs validate --project . --json",
+      "result": "valid with 0 errors and 0 warnings before completion"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "runtimeEvidence": {
+    "verificationPath": "docs/quality/feedback-1-3/rounds/02/VERIFICATION.md",
+    "verificationSha256": "e211b5cc1a19ebd4836a650518eaeefd1e338153353ef62890ce0cffe7576aef",
+    "objectiveRuntimePath": "docs/quality/feedback-1-3/rounds/02/OBJECTIVE-RUNTIME.md",
+    "objectiveRuntimeSha256": "d76436cd089a4fc7fc5ea2225f52901c45916a92dc21f05db2bc7df65beff8e9",
+    "objectiveBuildPath": "docs/quality/feedback-1-3/rounds/02/OBJECTIVE-BUILD.md",
+    "objectiveBuildSha256": "badce748bb19a0636fc1dad48a0abd963705ebc1e2e3da632e899d3bd99201e7",
+    "artifact": "build/web-mobile-feedback13-runtime2",
+    "artifactSha256": "ee96f78878fea86e11c83aa8ded0f28497c725c7debcdf703136e09c13efdcb1",
+    "result": "PASS: locked selection no-op, repeated playable Base entry, more than 18.5 seconds active runtime, typed cancel/return, 0 errors and 0 warnings"
+  },
+  "changedPaths": [
+    ".agent-work/layers/integration/tasks/stage5-integrate-real-capabilities.json",
+    ".agent-work/layers/integration/receipts/revalidate-feedback-1-3-integrated-web-20260724.json"
+  ],
+  "quality": {
+    "mode": "logic-only",
+    "visualClaim": false,
+    "screenshotEvidenceRequired": false
+  },
+  "limitations": [
+    "This receipt makes no screenshot or pixel-fidelity acceptance claim.",
+    "The developer's final visual confirmation remains a separate manual-review snapshot step and cannot mutate QC or gate state."
+  ],
+  "reviewGuide": {
+    "phaseObjective": "Confirm that Feedback 1.3 producer changes preserve the typed Stage 5 composition and an error-free integrated web runtime.",
+    "expectedEndState": "All Stage 5 acceptance IDs remain passing, the historical integration task no longer needs revalidation, and Project-layer final handoff revalidation may begin.",
+    "criticalDecisionsAndRisks": [
+      "The completed Stage 5 delivery was preserved because no integration-owned defect was proven.",
+      "The revalidation binds exact upstream receipts, quality PASS records, unchanged integration-source hashes and the runtime2 build digest.",
+      "Visual confirmation is intentionally outside logic-only QC."
+    ],
+    "orderedReviewPath": [
+      {
+        "path": ".agent-work/layers/integration/receipts/revalidate-feedback-1-3-integrated-web-20260724.json",
+        "confirm": "acceptance mapping, evidence hashes and logic-only boundary"
+      },
+      {
+        "path": "assets/app/contracts/base-run.ts",
+        "confirm": "factual Base output and typed error boundary"
+      },
+      {
+        "path": "assets/app/bootstrap/createGameRuntime.ts",
+        "confirm": "composition, injected capabilities, save ordering and sealed registry"
+      },
+      {
+        "path": "test/integration/stage5/runtime-composition.test.ts",
+        "confirm": "catalog, success, replay and typed failure scenarios"
+      },
+      {
+        "path": "docs/quality/feedback-1-3/rounds/02/VERIFICATION.md",
+        "confirm": "independent logic/runtime/build PASS"
+      }
+    ],
+    "nextStep": "Route Project-layer final handoff revalidation; do not reopen Stage 5 unless new integration-owned evidence fails."
+  }
+}

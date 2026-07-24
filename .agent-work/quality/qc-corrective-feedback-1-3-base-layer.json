@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-3-base-layer",
+  "producerTaskId": "corrective-feedback-1-3-base-layer",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/feedback-1-3/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "aab5c3fff7ef5673603957f314c47097d69ce4b8b963cf2042d18769473c69b0",
+  "executionPreflightPath": "docs/quality/feedback-1-3/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "b9c93542886444ff4c75e0dd6c9a0029e922135b69319354f99c02dabb396eea",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "fix-required",
+      "verificationReportPath": "docs/quality/feedback-1-3/rounds/01/BASE-RUNTIME-FIX-REQUIRED.md",
+      "verificationReportSha256": "0974f3c017068134c1079d6029f4615a67b95d77075bac0291a44e4faffd0593",
+      "scenarioIds": [
+        "F13-PHYS-001",
+        "F13-BOX-BATCH-001"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "fail",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/feedback-1-3/rounds/01/BASE-OBJECTIVE-LOGIC.md",
+            "sha256": "32617554a33061bc4e0823e13835af0cd159ef3a2d439f0b7b9b8eacd4483976"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/feedback-1-3/rounds/01/BASE-RUNTIME-FIX-REQUIRED.md",
+            "sha256": "0974f3c017068134c1079d6029f4615a67b95d77075bac0291a44e4faffd0593"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/feedback-1-3/rounds/01/OBJECTIVE-BUILD.md",
+            "sha256": "5593d5845aaa9960e2a0b6a90e6c97d5f4ff3db5be6855f4fcd8b9b8855153fa"
+          }
+        ]
+      },
+      "findingIds": [
+        "QC-F13-BASE-RUNTIME-001"
+      ],
+      "reviewedAt": "2026-07-24T08:43:17.109Z"
+    },
+    {
+      "round": 2,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/feedback-1-3/rounds/02/VERIFICATION.md",
+      "verificationReportSha256": "e211b5cc1a19ebd4836a650518eaeefd1e338153353ef62890ce0cffe7576aef",
+      "scenarioIds": [
+        "F13-PHYS-001",
+        "F13-BOX-BATCH-001"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/feedback-1-3/rounds/02/OBJECTIVE-LOGIC.md",
+            "sha256": "7b20dc22c793cca8d242a037ccf00e97832b639913d33850c6e9c9f099e7d3ae"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/feedback-1-3/rounds/02/OBJECTIVE-RUNTIME.md",
+            "sha256": "d76436cd089a4fc7fc5ea2225f52901c45916a92dc21f05db2bc7df65beff8e9"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/feedback-1-3/rounds/02/OBJECTIVE-BUILD.md",
+            "sha256": "badce748bb19a0636fc1dad48a0abd963705ebc1e2e3da632e899d3bd99201e7"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-24T09:01:03.852Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "QC-F13-BASE-RUNTIME-001",
+      "round": 1,
+      "dimension": "runtime",
+      "severity": "critical",
+      "status": "resolved",
+      "summary": "Real Cocos Web Base runtime repeats a Box2D SetTransform/FindNewContacts failure every frame after BASE_ENTER.",
+      "ownerLayerId": "base-layer",
+      "evidencePaths": [
+        "docs/quality/feedback-1-3/rounds/01/BASE-RUNTIME-FIX-REQUIRED.md"
+      ],
+      "resolvedAt": "2026-07-24T09:01:03.848Z"
+    }
+  ]
+}

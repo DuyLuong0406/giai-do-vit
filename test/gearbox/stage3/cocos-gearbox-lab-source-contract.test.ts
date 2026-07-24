@@ -80,6 +80,29 @@ test('GBX-S3-IMPORT-001 machine specs are approved, finite and map all ten suppl
   const elementIds = new Set(layout.elements.map(
     (entry: { id: string }) => entry.id,
   ));
+  const elementOrder = layout.elements.map(
+    (entry: { id: string }) => entry.id,
+  );
+  const previewOrder = elementOrder.indexOf('selector-preview-composite');
+  assert.notEqual(previewOrder, -1, 'selector preview exists in layout order');
+  for (const arrowId of ['next-level-arrow', 'previous-level-arrow']) {
+    const arrow = layout.elements.find(
+      (entry: { id: string }) => entry.id === arrowId,
+    ) as {
+      parentId: string;
+      rect: { y: number };
+    } | undefined;
+    assert.ok(arrow, `${arrowId} exists`);
+    assert.equal(arrow.parentId, 'selector-screen', `${arrowId} parent`);
+    assert.ok(
+      Math.abs(arrow.rect.y - 100.968) < 1e-6,
+      `${arrowId} root-local y`,
+    );
+    assert.ok(
+      elementOrder.indexOf(arrowId) > previewOrder,
+      `${arrowId} is authored after selector preview`,
+    );
+  }
   const titleElement = layout.elements.find(
     (entry: { id: string }) => entry.id === 'selector-title-label',
   ) as { parentId: string; scenePath: string; rect: { y: number }; text: string };
@@ -136,7 +159,7 @@ test('GBX-S3-IMPORT-001 machine specs are approved, finite and map all ten suppl
   }
 });
 
-test('FB12-SEL-001 selector arrows use packed prefab hierarchy, coordinates, and serialized direction', () => {
+test('FB12-SEL-001 and F13-SEL-Z-001 selector arrows preserve direction and render above preview', () => {
   const scene = JSON.parse(source(
     '../../../assets/app/gearbox/lab/GearboxLab.scene',
   )) as Array<Record<string, unknown>>;
@@ -144,30 +167,44 @@ test('FB12-SEL-001 selector arrows use packed prefab hierarchy, coordinates, and
     entry._name as string,
     { entry, index },
   ]));
-  const shell = byName.get('SelectorShell');
+  const root = byName.get('GearboxSelectorRoot');
+  const preview = byName.get('SelectorPreview');
   const next = byName.get('NextLevelButton');
   const previous = byName.get('PreviousLevelButton');
-  assert.ok(shell);
+  assert.ok(root);
+  assert.ok(preview);
   assert.ok(next);
   assert.ok(previous);
-  const shellPosition = (shell.entry._lpos as { x: number; y: number; z: number });
-  assert.equal(shellPosition.y, -33);
+
+  const rootChildIds = (
+    root.entry._children as Array<{ __id__: number }>
+  ).map((child) => child.__id__);
+  const previewSiblingIndex = rootChildIds.indexOf(preview.index);
+  assert.notEqual(previewSiblingIndex, -1, 'selector preview is a root child');
+
   for (const [label, node, x, scaleX] of [
-    ['next', next.entry, 260, -1],
-    ['previous', previous.entry, -260, 1],
+    ['next', next, 260, -1],
+    ['previous', previous, -260, 1],
   ] as const) {
-    assert.deepEqual(node._parent, { __id__: shell.index }, `${label} parent`);
-    const position = node._lpos as { x: number; y: number; z: number };
-    const scale = node._lscale as { x: number; y: number; z: number };
+    assert.deepEqual(
+      node.entry._parent,
+      { __id__: root.index },
+      `${label} parent`,
+    );
+    const position = node.entry._lpos as { x: number; y: number; z: number };
+    const scale = node.entry._lscale as { x: number; y: number; z: number };
     assert.equal(position.x, x, `${label} local x`);
-    assert.equal(position.y, 133.968, `${label} local y`);
     assert.ok(
-      Math.abs(position.y + shellPosition.y - 100.968) < 1e-6,
-      `${label} world y`,
+      Math.abs(position.y - 100.968) < 1e-6,
+      `${label} root-local y`,
     );
     assert.equal(scale.x, scaleX, `${label} serialized scaleX`);
     assert.equal(scale.y, 1, `${label} serialized scaleY`);
     assert.equal(scale.z, 1, `${label} serialized scaleZ`);
+    assert.ok(
+      rootChildIds.indexOf(node.index) > previewSiblingIndex,
+      `${label} renders after selector preview`,
+    );
   }
 });
 

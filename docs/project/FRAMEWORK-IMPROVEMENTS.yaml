@@ -13,7 +13,7 @@ project:
   status: framework-reviewed
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: "2026-07-23T14:25:36.7089690+07:00"
-  lastUpdatedAt: "2026-07-24T13:56:55.9830971+07:00"
+  lastUpdatedAt: "2026-07-24T16:50:06.4563697+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -994,6 +994,46 @@ checkpoints:
       `.agent-work/layers/base-layer/failures/feedback-1.2-f12.md`,
       `.agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.2.md`
       and `docs/quality/corrective-feedback-1-2-base-layer/rounds/01/VERIFICATION.md`.
+  - id: corrective-feedback-1-3-20260724
+    kind: task
+    stageOrGate: Feedback 1.3 Base Layer and Gearbox corrective checkpoint
+    taskId: corrective-feedback-1-3-base-layer
+    reviewedAt: "2026-07-24T15:26:21.7297500+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      Feedback 1.3 corrects project-specific selector-arrow behavior, native
+      plate physics, concurrent screw/box replacement, and the source-authored
+      plate-half alpha 180 addendum. The linked stable-writer tasks and current
+      objective logic/runtime/build evidence are recorded in
+      `docs/quality/feedback-1-3/rounds/02/VERIFICATION.md` and
+      `docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/VERIFICATION.md`.
+      The in-app Browser objective runtime path passed all ten selector entries,
+      locked no-op, repeated Base entry, typed idempotent cancellation, more
+      than 12 active seconds, and zero errors or warnings. These findings add no
+      reusable framework root cause beyond the existing corrective,
+      engine-adapter and logic-only evidence practices in `FW-PROC-003`,
+      `FW-PROC-008` and `FW-CAP-006`; no duplicate entry or framework request is
+      created. No visual, screenshot, typography, animation-feel, game-feel,
+      balancing or pixel-parity PASS is claimed.
+  - id: feedback-1-3-final-handoff-prebuild-20260724
+    kind: task
+    stageOrGate: Feedback 1.3 final handoff pre-build revalidation
+    taskId: revalidate-feedback-1-3-final-handoff
+    reviewedAt: "2026-07-24T16:50:06.4563697+07:00"
+    outcome: no-framework-learning
+    entryIds: []
+    rationale: >-
+      Base, Gearbox, plate-transparency and both downstream Integration
+      revalidations are complete. The addendum Integration receipt binds all
+      Stage 5 acceptance IDs, 147 passing repository tests, 13 passing game-art
+      tests, the example, and the current logic-only Runtime3 trace. No new
+      reusable framework root cause appears, so no duplicate learning entry or
+      framework request is created. Runtime3 remains corrective evidence only:
+      final deliverables are intentionally not regenerated until the current
+      implementation/control-plane closure has an exact commit and a fresh
+      Cocos Creator 3.8.8 production build. Visual confirmation remains
+      developer-owned and no framework mutation is authorized.
 entries:
   - id: FW-VAL-001
     category: validator

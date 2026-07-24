@@ -344,6 +344,43 @@ test('a distinct-hole burst completes every flight with unique destinations and 
   assert.equal(result.error.code, 'cancelled');
 });
 
+test('async snapshot projection is serialized so an older completion cannot overwrite newer state', async () => {
+  const harness = await startHarness(0, 0);
+  const holeIds = ScrewPuzzleDomain.fromPrepared(harness.prepared).legalTapIds().slice(0, 2);
+  assert.equal(holeIds.length, 2);
+  const firstGate = deferred<void>();
+  const secondGate = deferred<void>();
+  const baseline = harness.physics.synchronizeStartedChecksums.length;
+  harness.physics.synchronizeGates.push(firstGate, secondGate);
+
+  const firstTap = harness.input.tap(holeIds[0]);
+  await waitFor(() => harness.physics.synchronizeStartedChecksums.length === baseline + 1);
+  const secondTap = harness.input.tap(holeIds[1]);
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.equal(
+    harness.physics.synchronizeStartedChecksums.length,
+    baseline + 1,
+    'the second projection waits instead of racing the held first projection',
+  );
+
+  firstGate.resolve(undefined);
+  await waitFor(() => harness.physics.synchronizeStartedChecksums.length === baseline + 2);
+  secondGate.resolve(undefined);
+  await Promise.all([firstTap, secondTap]);
+  assert.equal(harness.physics.lastSnapshot?.holes.some(
+    (hole) => hole.lifecycle === 'reserved',
+  ), false);
+  assert.equal(harness.physics.lastSnapshot?.holes.filter(
+    (hole) => hole.lifecycle === 'removed',
+  ).length, 2);
+
+  harness.input.cancel();
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation completion.');
+  assert.equal(result.error.code, 'cancelled');
+});
+
 test('replacement drain runs lift then one fly cue then flight for each tray screw', async () => {
   const level = mustValue(productionRepository().prepareForProduction(
     Object.freeze({ levelIndex: 0, randomSeed: 0 }) as ScrewPuzzleRunInput,
@@ -378,12 +415,23 @@ test('replacement drain runs lift then one fly cue then flight for each tray scr
     `replacement:transition:${replacement.action.transactionId}`,
   ]);
   for (const request of presentation.drains) {
-    assertContiguousSubsequence(trace, [
-      `drain:lift:${request.action.transactionId}`,
-      'audio:audio.fly-back',
-      `drain:flight:${request.action.transactionId}`,
-    ]);
+    assert.ok(
+      trace.indexOf(`drain:lift:${request.action.transactionId}`)
+        < trace.indexOf(`drain:flight:${request.action.transactionId}`),
+    );
   }
+  assert.equal(new Set(presentation.drains.map(
+    (request) => `${request.action.boxIndex}:${request.action.boxSlotIndex}`,
+  )).size, presentation.drains.length);
+  const drainLiftIndexes = presentation.drains.map((request) =>
+    trace.indexOf(`drain:lift:${request.action.transactionId}`));
+  const drainFlightIndexes = presentation.drains.map((request) =>
+    trace.indexOf(`drain:flight:${request.action.transactionId}`));
+  assert.ok(
+    Math.max(...drainLiftIndexes) < Math.min(...drainFlightIndexes),
+    'all distinct drain claims start before any drain completes',
+  );
+  assert.equal(presentation.syncReasons.filter((reason) => reason === 'drain-settled').length, 2);
 
   input.cancel();
   const decision = await execution;
@@ -392,6 +440,83 @@ test('replacement drain runs lift then one fly cue then flight for each tray scr
   await driver.cleanup(session);
   assert.equal(presentation.unmountCount, 1);
   assert.equal(audio.stopCount, 1);
+});
+
+test('three distinct boxes replace in one max-time wave and settle exactly once', async () => {
+  const level = mustValue(productionRepository().prepareForProduction(
+    Object.freeze({ levelIndex: 0, randomSeed: 0 }) as ScrewPuzzleRunInput,
+  ));
+  const trace: string[] = [];
+  const input = new FakeInputPort(trace);
+  const scheduler = new FakeSchedulingPort(trace);
+  const physics = new FakePhysicsPort(trace);
+  const presentation = new FakePresentationPort(trace);
+  const audio = new FakeAudioPort(trace);
+  const driver = new CocosBaseRunDriver({ input, scheduling: scheduler, physics, presentation, audio });
+  const replacementSettlements = new Map<string, number>();
+  const session = createDomainSession(
+    level,
+    new ScrewPuzzleDomain(syntheticReplacementBatchSeed()),
+    {
+      onReplacementSettlement: (transactionId) => {
+        replacementSettlements.set(
+          transactionId,
+          (replacementSettlements.get(transactionId) ?? 0) + 1,
+        );
+      },
+    },
+  );
+  const execution = driver.execute(session);
+  await waitFor(() => input.bound);
+
+  for (const holeId of ['hole-0', 'hole-1', 'hole-3', 'hole-4', 'hole-6', 'hole-7']) {
+    await input.tap(holeId);
+  }
+  const gates = [0, 1, 2].map((boxIndex) => {
+    const gate = deferred<boolean>();
+    presentation.replacementShakeGates.set(boxIndex, gate);
+    return gate;
+  });
+  const finalTaps = ['hole-2', 'hole-5', 'hole-8'].map((holeId) => input.tap(holeId));
+  await waitFor(() => presentation.replacements.length === 3);
+
+  assert.deepEqual(presentation.replacements.map(
+    (request) => request.action.boxIndex,
+  ).toSorted(), [0, 1, 2]);
+  assert.equal(presentation.replacementTransitions.length, 0);
+  assert.equal(presentation.maxReplacementInFlight, 3);
+  assert.equal(new Set(presentation.replacementStartedTransactionIds).size, 3);
+  assert.equal(replacementSettlements.size, 0, 'no branch settles before the shared barrier');
+  const branchDurations = presentation.replacements.map((request) =>
+    replacementBranchDuration(request));
+  for (const duration of branchDurations) assert.ok(Math.abs(duration - 1.2) < 1e-9);
+  assert.ok(
+    Math.max(...branchDurations) < branchDurations.reduce((sum, duration) => sum + duration, 0),
+    'the dispatch barrier proves wave makespan follows max(branch), not sum(branches)',
+  );
+
+  for (const gate of gates) gate.resolve(true);
+  await Promise.all(finalTaps);
+  assert.equal(presentation.replacementTransitions.length, 3);
+  assert.equal(new Set(presentation.replacementCompletedTransactionIds).size, 3);
+  assert.equal(countCue(audio.cues, 'audio.booster-collect'), 3);
+  assert.equal(presentation.syncReasons.filter(
+    (reason) => reason === 'replacement-settled',
+  ).length, 3);
+  for (const request of presentation.replacements) {
+    assert.equal(replacementSettlements.get(request.action.transactionId), 1);
+  }
+  const state = session.snapshot();
+  assert.equal(state.completedTargetBoxCount, 3);
+  assert.equal(state.activeReplacementCount, 0);
+  assert.equal(state.outstandingReservationCount, 0);
+  assert.deepEqual(state.boxes.map((box) => box.paletteId), ['orange', 'brown', 'yellow']);
+
+  input.cancel();
+  const decision = await execution;
+  assert.equal(decision.ok, true);
+  if (!decision.ok) assert.fail(`Expected cancellation decision: ${decision.error.message}`);
+  await driver.cleanup(session);
 });
 
 test('coverage contacts reject without mutation, play ban, and cleanup on cancel', async () => {
@@ -760,6 +885,9 @@ class FakePhysicsPort implements CocosPhysicsPort {
   disposeCount = 0;
   lastSnapshot: Readonly<DomainSnapshot> | null = null;
   samples: readonly Readonly<CocosPlateMotionSample>[] = Object.freeze([]);
+  readonly synchronizeGates: Deferred<void>[] = [];
+  readonly synchronizeStartedChecksums: string[] = [];
+  readonly synchronizeCompletedChecksums: string[] = [];
 
   constructor(private readonly trace: string[] = []) {}
 
@@ -781,7 +909,11 @@ class FakePhysicsPort implements CocosPhysicsPort {
   }
 
   async synchronize(snapshot: Readonly<DomainSnapshot>): Promise<void> {
+    this.synchronizeStartedChecksums.push(snapshot.checksum);
+    const gate = this.synchronizeGates.shift();
+    if (gate) await gate.promise;
     this.lastSnapshot = snapshot;
+    this.synchronizeCompletedChecksums.push(snapshot.checksum);
     this.trace.push('physics:synchronize');
     this.samples = Object.freeze(snapshot.plates
       .filter((plate) => plate.lifecycle === 'released' || plate.lifecycle === 'falling')
@@ -819,6 +951,11 @@ class FakePresentationPort implements CocosPresentationPort {
   nextReplacementShakeResult = true;
   nextReplacementTransitionResult = true;
   transferLiftGate: Deferred<boolean> | null = null;
+  readonly replacementShakeGates = new Map<number, Deferred<boolean>>();
+  readonly replacementInFlightTransactionIds = new Set<string>();
+  readonly replacementStartedTransactionIds: string[] = [];
+  readonly replacementCompletedTransactionIds: string[] = [];
+  maxReplacementInFlight = 0;
   exitConfirmationHandler: ((onConfirm: () => void) => void) | undefined;
   exitConfirmationReceiver: FakePresentationPort | null = null;
 
@@ -878,8 +1015,19 @@ class FakePresentationPort implements CocosPresentationPort {
   ): Promise<boolean> {
     this.replacements.push(request);
     this.trace.push(`replacement:shake:${request.action.transactionId}`);
-    const result = this.nextReplacementShakeResult;
-    this.nextReplacementShakeResult = true;
+    this.replacementStartedTransactionIds.push(request.action.transactionId);
+    this.replacementInFlightTransactionIds.add(request.action.transactionId);
+    this.maxReplacementInFlight = Math.max(
+      this.maxReplacementInFlight,
+      this.replacementInFlightTransactionIds.size,
+    );
+    const gate = this.replacementShakeGates.get(request.action.boxIndex);
+    const result = gate ? await gate.promise : this.nextReplacementShakeResult;
+    if (!gate) this.nextReplacementShakeResult = true;
+    if (!result) {
+      this.replacementInFlightTransactionIds.delete(request.action.transactionId);
+      this.replacementCompletedTransactionIds.push(request.action.transactionId);
+    }
     return result;
   }
 
@@ -890,6 +1038,8 @@ class FakePresentationPort implements CocosPresentationPort {
     this.trace.push(`replacement:transition:${request.action.transactionId}`);
     const result = this.nextReplacementTransitionResult;
     this.nextReplacementTransitionResult = true;
+    this.replacementInFlightTransactionIds.delete(request.action.transactionId);
+    this.replacementCompletedTransactionIds.push(request.action.transactionId);
     return result;
   }
 
@@ -974,9 +1124,14 @@ function deferred<T>(): Deferred<T> {
   return Object.freeze({ promise, resolve });
 }
 
+interface DomainSessionObserver {
+  readonly onReplacementSettlement?: (transactionId: string) => void;
+}
+
 function createDomainSession(
   level: Readonly<PreparedRuntimeLevel>,
   domain: ScrewPuzzleDomain = ScrewPuzzleDomain.fromPrepared(level),
+  observer?: Readonly<DomainSessionObserver>,
 ): Readonly<BaseRunSession> {
   return Object.freeze({
     level,
@@ -985,8 +1140,10 @@ function createDomainSession(
     settleTransfer: (transactionId: string, succeeded: boolean) =>
       domain.settleTransfer(transactionId, succeeded),
     pendingLifecycleActions: () => domain.pendingLifecycleActions(),
-    settleReplacement: (transactionId: string, succeeded: boolean) =>
-      domain.settleReplacement(transactionId, succeeded),
+    settleReplacement: (transactionId: string, succeeded: boolean) => {
+      observer?.onReplacementSettlement?.(transactionId);
+      return domain.settleReplacement(transactionId, succeeded);
+    },
     settleDrain: (transactionId: string, succeeded: boolean) =>
       domain.settleDrain(transactionId, succeeded),
     updateCoverageContact: (holeId: string, plateId: string, contact: boolean) =>
@@ -1052,6 +1209,66 @@ function syntheticDrainSeed(): Readonly<DomainSeed> {
     })),
   );
   return Object.freeze({ board, targetColorQueue, colorInventory });
+}
+
+function syntheticReplacementBatchSeed(): Readonly<DomainSeed> {
+  const targetColorQueue: readonly PaletteId[] = Object.freeze([
+    'yellow', 'green', 'pink', 'orange', 'brown', 'yellow',
+  ]);
+  const colors: readonly PaletteId[] = Object.freeze(
+    targetColorQueue.flatMap((paletteId) => [paletteId, paletteId, paletteId]),
+  );
+  const holeIds = colors.map((_, index) => `hole-${index}`);
+  const board: RuntimeBoardDefinition = Object.freeze({
+    sourceLayoutId: 'SyntheticReplacementBatch',
+    sourceLayoutDigest: '1'.repeat(64),
+    rootOffsetX: 0,
+    layerCount: 1,
+    plates: Object.freeze([Object.freeze({
+      id: 'plate-0',
+      sourceFileId: 'synthetic-replacement-batch',
+      archetypeId: 'Plate_3H_1',
+      layerIndex: 0,
+      childOrder: 0,
+      transform: Object.freeze({
+        x: 0,
+        y: 0,
+        rotationDegrees: 0,
+        scaleX: 1,
+        scaleY: 1,
+      }),
+      holeIds: Object.freeze(holeIds),
+    })]),
+    holes: Object.freeze(colors.map((paletteId, holeIndex) => Object.freeze({
+      id: `hole-${holeIndex}`,
+      holeIndex,
+      plateId: 'plate-0',
+      layerIndex: 0,
+      localCenter: Object.freeze({ x: holeIndex * 60, y: 0 }),
+      paletteId,
+      blockingPlateIds: Object.freeze([]),
+    }))),
+  });
+  const palette: readonly PaletteId[] = ['yellow', 'green', 'pink', 'orange', 'brown'];
+  const colorInventory: readonly Readonly<PaletteInventoryFact>[] = Object.freeze(
+    palette.map((paletteId) => Object.freeze({
+      paletteId,
+      totalScrewCount: colors.filter((color) => color === paletteId).length,
+    })),
+  );
+  return Object.freeze({ board, targetColorQueue, colorInventory });
+}
+
+function replacementBranchDuration(request: Readonly<ReplacementAnimationRequest>): number {
+  const shake = request.timing.shakeSegmentSeconds.reduce(
+    (sum, seconds) => sum + seconds,
+    0,
+  ) * request.timing.shakeRepeatCount;
+  return shake
+    + request.timing.departureSeconds
+    + request.timing.replacementDelaySeconds
+    + request.timing.replacementEnterSeconds
+    + request.timing.replacementActivationSeconds;
 }
 
 function countCue(

@@ -168,6 +168,18 @@ function collectTypeScriptFiles(directory: string): string[] {
 test('concrete Cocos ports project config nodes and never own puzzle rules', () => {
   const source = readFileSync(PORTS_PATH, 'utf8');
   const driver = readFileSync(DRIVER_PATH, 'utf8');
+  const physicsSource = source.slice(
+    source.indexOf('class ScenePhysicsPort'),
+    source.indexOf('interface ColliderSpec'),
+  );
+  const boxColliderMount = physicsSource.slice(
+    physicsSource.lastIndexOf('#attachPlate('),
+    physicsSource.lastIndexOf('#attachHoleFixture('),
+  );
+  const circleColliderMount = physicsSource.slice(
+    physicsSource.lastIndexOf('#attachHoleFixture('),
+    physicsSource.lastIndexOf('colliders.push(collider)'),
+  );
   assert.match(source, /TRAY_X\s*=\s*Object\.freeze\(\[-128, -64, 0, 64, 128\]/);
   assert.match(source, /BOX_X\s*=\s*Object\.freeze\(\[-178, 0, 178\]/);
   assert.match(source, /configureLevel\(level: Readonly<PreparedRuntimeLevel>\)/);
@@ -181,11 +193,50 @@ test('concrete Cocos ports project config nodes and never own puzzle rules', () 
   assert.match(source, /trayY\s*=\s*top\s*-\s*440/);
   assert.match(source, /splitY:\s*top\s*-\s*500/);
   assert.doesNotMatch(source, /\b(?:BOX_Y|TRAY_Y)\b/);
-  assert.match(source, /#supportBodies\.set\(hole\.id/);
-  assert.match(source, /#supportColliders\.set\(hole\.id/);
-  assert.match(source, /node\.addComponent\(CircleCollider2D\)/);
-  assert.match(source, /node\.addComponent\(BoxCollider2D\)/);
-  assert.match(source, /body\.type\s*=\s*ERigidBody2DType\.Dynamic/);
+  assert.equal((physicsSource.match(/addComponent\(RigidBody2D\)/g) ?? []).length, 1);
+  assert.doesNotMatch(physicsSource, /SupportAnchor|#attachSupport|#supportBodies|#supportColliders|#supportNodes/);
+  assert.doesNotMatch(physicsSource, /new Node\(/);
+  assert.match(physicsSource, /const node = this\.#presentation\.plateNode\(hole\.plateId\)/);
+  assert.match(physicsSource, /const collider = node\.addComponent\(CircleCollider2D\)/);
+  assert.match(physicsSource, /collider\.offset = new Vec2\(hole\.localCenter\.x, hole\.localCenter\.y\)/);
+  assert.match(physicsSource, /collider\.radius = 27/);
+  assert.match(physicsSource, /colliders\.push\(collider\)/);
+  assert.match(physicsSource, /node\.addComponent\(BoxCollider2D\)/);
+  assert.match(physicsSource, /plate\.lifecycle === 'released' \|\| plate\.lifecycle === 'falling'/);
+  assert.doesNotMatch(physicsSource, /const dynamic = plate\.dynamic/);
+  assert.match(physicsSource, /body\.type\s*=\s*ERigidBody2DType\.Dynamic/);
+  assert.match(physicsSource, /body\.gravityScale = 2/);
+  assert.match(physicsSource, /body\.angularDamping = 0\.2/);
+  assert.match(physicsSource, /Plate_3H_2[\s\S]*Plate_4H_1[\s\S]*Plate_5H_1/);
+  assert.match(physicsSource, /plate\.layerIndex % 2 === 0 \? 1 : 16/);
+  assert.match(physicsSource, /for \(const collider of colliders\) collider\.enabled = dynamic/);
+  assert.match(
+    physicsSource,
+    /const stagedNodes[\s\S]*node\.active = false[\s\S]*try \{[\s\S]*#attachPlate[\s\S]*#attachHoleFixture[\s\S]*finally \{[\s\S]*staged\.node\.active = staged\.active/,
+  );
+  for (const [name, block] of [
+    ['box', boxColliderMount],
+    ['circle', circleColliderMount],
+  ] as const) {
+    const addIndex = block.indexOf(`addComponent(${name === 'box' ? 'Box' : 'Circle'}Collider2D)`);
+    const disableIndex = block.indexOf('collider.enabled = false');
+    const groupIndex = block.indexOf('collider.group = body.group');
+    assert.ok(addIndex >= 0, `${name} collider must be mounted`);
+    assert.ok(
+      addIndex < disableIndex && disableIndex < groupIndex,
+      `${name} collider must be disabled before group can refilter a live default fixture`,
+    );
+    assert.doesNotMatch(
+      block,
+      /collider\.apply\(\)/,
+      `${name} collider must not regenerate a native fixture while staged disabled`,
+    );
+  }
+  assert.doesNotMatch(
+    physicsSource,
+    /node\.setPosition\(plate\.transform|node\.angle = plate\.transform/,
+    'PhysicsPort must not dirty scene transforms after native bodies are attached',
+  );
   assert.match(source, /if \(this\.#listener === listener\) this\.#listener = null;[\s\S]*this\.disposeAll\(\);/);
   assert.doesNotMatch(source, /#supportPoints|const centroidX = present\.reduce/);
   assert.doesNotMatch(source, /Math\.max\(-850, motion\.y - motion\.velocity \* dt\)/);
@@ -246,6 +297,48 @@ test('concrete Cocos ports project config nodes and never own puzzle rules', () 
       forbidden,
     );
   }
+});
+
+test('plate silhouettes preserve the supplied reference alpha without tinting other sprites', () => {
+  const source = readFileSync(PORTS_PATH, 'utf8');
+  const mountStart = source.indexOf(
+    'for (const plate of level.board.plates) {',
+    source.indexOf('async mount('),
+  );
+  const holesStart = source.indexOf(
+    'for (const hole of level.board.holes) {',
+    mountStart,
+  );
+  assert.ok(mountStart >= 0, 'mount must retain its config-driven plate loop');
+  assert.ok(holesStart > mountStart, 'plate projection must precede screw projection');
+  const plateProjection = source.slice(mountStart, holesStart);
+  const spriteHelper = source.slice(
+    source.indexOf('function spriteNode('),
+    source.indexOf('function createResultSequence('),
+  );
+
+  assert.match(source, /const PLATE_SILHOUETTE_ALPHA\s*=\s*180;/);
+  assert.equal(
+    (source.match(/PLATE_SILHOUETTE_ALPHA/g) ?? []).length,
+    2,
+    'the reference alpha must remain scoped to one declaration and one plate assignment',
+  );
+  assert.equal(
+    (plateProjection.match(/\bspriteNode\(/g) ?? []).length,
+    2,
+    'each config plate must be reconstructed from exactly two supplied half sprites',
+  );
+  assert.match(plateProjection, /for \(const half of \[normal, mirrored\]\)/);
+  assert.match(plateProjection, /const halfSprite = half\.getComponent\(Sprite\)/);
+  assert.match(
+    plateProjection,
+    /halfSprite\.color = new Color\(\s*tint\.r,\s*tint\.g,\s*tint\.b,\s*PLATE_SILHOUETTE_ALPHA,\s*\)/,
+  );
+  assert.doesNotMatch(
+    spriteHelper,
+    /PLATE_SILHOUETTE_ALPHA/,
+    'the generic sprite helper must leave screws, holes, HUD and target boxes opaque',
+  );
 });
 
 test('terminal victory VFX uses the supplied yanhua and caidai one-shot clip exactly', () => {

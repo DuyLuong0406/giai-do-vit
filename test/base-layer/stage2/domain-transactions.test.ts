@@ -182,11 +182,20 @@ test('replacement activation drains matching tray screws in box/slot order', () 
     assert.fail('Expected explicit replacement callback.');
   }
   domain.settleReplacement(replacement.transactionId, true);
-  assert.equal(domain.snapshot().activeDrainCount, 1);
-  while (domain.pendingLifecycleActions().length > 0) {
-    const action = domain.pendingLifecycleActions()[0];
-    assert.equal(action.kind, 'drain');
-    if (action.kind === 'drain') domain.settleDrain(action.transactionId, true);
+  assert.equal(domain.snapshot().activeDrainCount, 2);
+  const drains = domain.pendingLifecycleActions().filter(
+    (action) => action.kind === 'drain',
+  );
+  assert.deepEqual(drains.map((action) => action.trayIndex), [0, 1]);
+  assert.deepEqual(drains.map((action) => action.boxSlotIndex), [0, 1]);
+  assert.equal(new Set(drains.map(
+    (action) => `${action.boxIndex}:${action.boxSlotIndex}`,
+  )).size, drains.length);
+  for (const action of drains.toReversed()) {
+    assert.equal(domain.settleDrain(action.transactionId, true).kind, 'settled');
+    const checksum = domain.checksum();
+    assert.equal(domain.settleDrain(action.transactionId, true).kind, 'ignored');
+    assert.equal(domain.checksum(), checksum);
   }
   state = domain.snapshot();
   assert.equal(state.completedTargetBoxCount, 1);
@@ -199,6 +208,38 @@ test('replacement activation drains matching tray screws in box/slot order', () 
     lifecycle: 'active',
   });
   assert.equal(state.matchedScrewCount, 5);
+});
+
+test('three distinct full boxes expose one exact-once replacement transaction each', () => {
+  const domain = new ScrewPuzzleDomain(syntheticSeed(
+    ['yellow', 'yellow', 'yellow', 'green', 'green', 'green', 'pink', 'pink', 'pink'],
+    ['yellow', 'green', 'pink'],
+  ));
+  for (let index = 0; index < 9; index += 1) {
+    const transfer = domain.beginTap(`hole-${index}`);
+    assert.equal(transfer.kind, 'accepted');
+    if (transfer.kind !== 'accepted') assert.fail(`Expected hole-${index} to be accepted.`);
+    assert.equal(domain.settleTransfer(transfer.transactionId, true).kind, 'committed');
+  }
+
+  const replacements = domain.pendingLifecycleActions().filter(
+    (action) => action.kind === 'replacement',
+  );
+  assert.deepEqual(replacements.map((action) => action.boxIndex), [0, 1, 2]);
+  assert.equal(new Set(replacements.map((action) => action.transactionId)).size, 3);
+  assert.equal(domain.snapshot().activeReplacementCount, 3);
+  assert.equal(domain.snapshot().completedTargetBoxCount, 0);
+
+  for (const action of replacements) {
+    assert.equal(domain.settleReplacement(action.transactionId, true).kind, 'settled');
+    const checksum = domain.checksum();
+    assert.equal(domain.settleReplacement(action.transactionId, true).kind, 'ignored');
+    assert.equal(domain.checksum(), checksum);
+  }
+  const state = domain.snapshot();
+  assert.equal(state.activeReplacementCount, 0);
+  assert.equal(state.completedTargetBoxCount, 3);
+  assert.equal(state.terminal, 'running', 'released plate settlement still gates terminal output');
 });
 
 test('final box, replacement and falling plate callbacks gate factual terminal output', () => {

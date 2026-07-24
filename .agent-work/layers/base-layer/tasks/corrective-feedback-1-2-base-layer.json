@@ -3,7 +3,7 @@
   "id": "corrective-feedback-1-2-base-layer",
   "layerId": "base-layer",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Correct Feedback 1.2 Base Layer layout, exit, result and motion",
   "acceptanceIds": [
     "BL-GD-001",
@@ -61,5 +61,11 @@
   "completionEvidencePaths": [
     ".agent-work/layers/base-layer/receipts/corrective-feedback-1-2-base-layer-20260724.json",
     "docs/quality/corrective-feedback-1-2-base-layer/rounds/01/VERIFICATION.md"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "F13-PHYS-AND-BOX-001",
+    "summary": "Feedback 1.3 proves plate physics anchors cause jams and full-box replacement is globally serialized",
+    "evidencePath": ".agent-work/layers/base-layer/failures/feedback-1.3-physics-and-box-replacement-20260724.md",
+    "invalidatedAt": "2026-07-24T07:44:31.043Z"
+  }
 }
