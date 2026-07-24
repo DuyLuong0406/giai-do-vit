@@ -181,7 +181,7 @@ export interface CocosPresentationPort {
   animateDrainLift(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
   animateDrainFlight(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
   /** Presentation-only terminal result overlay. Gameplay output remains factual. */
-  showResult(outcome: 'passed' | 'failed'): void;
+  showResult(outcome: 'passed' | 'failed', rewardKind?: CocosResultRewardKind): void;
   /**
    * Optional presentation-owned confirmation before a close/cancel request.
    * Test/fallback ports may omit it and receive the historical immediate
@@ -190,6 +190,9 @@ export interface CocosPresentationPort {
   requestExitConfirmation?(onConfirm: () => void): void;
   unmount(): Promise<void>;
 }
+
+/** Presentation-only reward copy; it never changes Base output or grants. */
+export type CocosResultRewardKind = 'first-clear' | 'replay' | 'none';
 
 export interface CocosAudioPort {
   startBackground(cueId: 'audio.background'): Promise<void>;

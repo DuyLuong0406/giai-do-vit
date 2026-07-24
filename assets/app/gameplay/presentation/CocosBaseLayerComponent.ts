@@ -39,6 +39,7 @@ import {
 import {
   CocosBaseRunDriver,
   type CocosBaseRunPorts,
+  type CocosResultRewardKind,
 } from './CocosBaseRunDriver.ts';
 import {
   createCocosBaseScenePorts,
@@ -258,6 +259,9 @@ export class CocosBaseLayerComponent extends Component {
   #initialization: Promise<Readonly<BaseRunError> | null> | null = null;
   #scenePorts: Readonly<CocosBaseScenePortBundle> | null = null;
   #bridge: Readonly<CocosBaseLayerLabBridge> | null = null;
+  // Presentation-only context. Gearbox Post may set replay before a run;
+  // the default matches the supplied first-clear reference flow.
+  #resultRewardKind: CocosResultRewardKind = 'first-clear';
   readonly #listeners = new Set<CocosBaseLayerStateListener>();
   readonly #resultDismissedListeners = new Set<CocosBaseResultDismissedListener>();
 
@@ -361,7 +365,10 @@ export class CocosBaseLayerComponent extends Component {
     this.#lastCompletion = completion;
     if (completion.ok && (completion.value.outcome.kind === 'passed'
       || completion.value.outcome.kind === 'failed')) {
-      this.#scenePorts?.ports.presentation.showResult(completion.value.outcome.kind);
+      this.#scenePorts?.ports.presentation.showResult(
+        completion.value.outcome.kind,
+        this.#resultRewardKind,
+      );
       void this.#scenePorts?.ports.audio.playCue(
         completion.value.outcome.kind === 'passed' ? 'audio.win' : 'audio.lose',
       );
@@ -381,6 +388,11 @@ export class CocosBaseLayerComponent extends Component {
 
   requestCancel(): boolean {
     return this.#driver?.requestCancel() ?? false;
+  }
+
+  /** Set terminal reward copy/art without changing Base gameplay or grants. */
+  setResultRewardKind(kind: CocosResultRewardKind): void {
+    this.#resultRewardKind = kind;
   }
 
   subscribe(listener: CocosBaseLayerStateListener): () => void {

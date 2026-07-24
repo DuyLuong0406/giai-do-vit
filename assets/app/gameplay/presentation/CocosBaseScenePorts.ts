@@ -29,6 +29,7 @@ import type {
   CocosPhysicsPort,
   CocosPlateMotionSample,
   CocosPresentationPort,
+  type CocosResultRewardKind,
   CocosSchedulingPort,
   DrainAnimationRequest,
   PresentationSyncReason,
@@ -690,7 +691,10 @@ class ScenePresentationPort implements CocosPresentationPort {
     return settled;
   }
 
-  showResult(outcome: BaseResultOutcome): void {
+  showResult(
+    outcome: BaseResultOutcome,
+    rewardKind: CocosResultRewardKind = 'first-clear',
+  ): void {
     this.#disposeResult();
     const root = new Node('BaseResultOverlay');
     root.setParent(this.roots.runtimeRoot);
@@ -748,16 +752,41 @@ class ScenePresentationPort implements CocosPresentationPort {
     titleOutline.width = 4;
     titleOutline.color = new Color(86, 34, 37, 255);
     this.#track(title.node);
-    // Gearbox/Post owns the factual reward grant; Base presents the supplied
-    // first-clear reward tile in the terminal result presentation.
-    if (outcome === 'passed') {
-      const reward = spriteNode('ResultRewardIcon', this.art.rewardIcon, root, 116, 116);
-      reward.setPosition(0, -8);
-      this.#track(reward);
-      const multiplier = labelNode('X2', root, 28, 100);
-      multiplier.node.setPosition(0, -82);
-      multiplier.color = new Color(78, 126, 173, 255);
-      this.#track(multiplier.node);
+    // Gearbox/Post owns the factual reward grant; Base only projects the
+    // supplied presentation context into the terminal result body.
+    if (outcome === 'passed' && rewardKind !== 'none') {
+      const rewardTitle = labelNode(
+        rewardKind === 'first-clear' ? 'Tiền thưởng lần đầu' : 'Đã vượt ải',
+        root,
+        27,
+        480,
+      );
+      rewardTitle.node.setPosition(0, 35);
+      rewardTitle.color = rewardKind === 'first-clear'
+        ? new Color(245, 181, 40, 255)
+        : new Color(93, 133, 173, 255);
+      const rewardTitleOutline = rewardTitle.node.addComponent(LabelOutline);
+      rewardTitleOutline.width = 2;
+      rewardTitleOutline.color = new Color(255, 255, 255, 220);
+      this.#track(rewardTitle.node);
+
+      if (rewardKind === 'first-clear') {
+        const reward = spriteNode('ResultRewardIcon', this.art.rewardIcon, root, 116, 116);
+        reward.setPosition(0, -26);
+        this.#track(reward);
+        const multiplier = labelNode('X2', root, 28, 100);
+        multiplier.node.setPosition(0, -105);
+        multiplier.color = new Color(78, 126, 173, 255);
+        const multiplierOutline = multiplier.node.addComponent(LabelOutline);
+        multiplierOutline.width = 2;
+        multiplierOutline.color = new Color(255, 255, 255, 255);
+        this.#track(multiplier.node);
+      }
+    } else if (outcome === 'failed') {
+      const noReward = labelNode('Chưa có phần thưởng', root, 24, 420);
+      noReward.node.setPosition(0, -20);
+      noReward.color = new Color(98, 112, 126, 255);
+      this.#track(noReward.node);
     }
     const button = spriteNode('ResultButton', this.art.resultButton, root, 220, 88);
     button.setPosition(0, -150);
