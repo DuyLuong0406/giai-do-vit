@@ -404,6 +404,7 @@ class ScenePresentationPort implements CocosPresentationPort {
   #totalScrews = 0;
   #rootOffsetX = 0;
   #resultRoot: Node | null = null;
+  #exitRoot: Node | null = null;
 
   constructor(
     private readonly roots: Readonly<CocosBaseSceneRoots>,
@@ -747,9 +748,17 @@ class ScenePresentationPort implements CocosPresentationPort {
     titleOutline.width = 4;
     titleOutline.color = new Color(86, 34, 37, 255);
     this.#track(title.node);
-    // First-clear rewards belong to Gearbox Post/retention.  The Feedback 1.0
-    // terminal reference intentionally leaves the result panel body empty;
-    // Base only presents the factual win/lose state and action affordance.
+    // Gearbox/Post owns the factual reward grant; Base presents the supplied
+    // first-clear reward tile in the terminal result presentation.
+    if (outcome === 'passed') {
+      const reward = spriteNode('ResultRewardIcon', this.art.rewardIcon, root, 116, 116);
+      reward.setPosition(0, -8);
+      this.#track(reward);
+      const multiplier = labelNode('X2', root, 28, 100);
+      multiplier.node.setPosition(0, -82);
+      multiplier.color = new Color(78, 126, 173, 255);
+      this.#track(multiplier.node);
+    }
     const button = spriteNode('ResultButton', this.art.resultButton, root, 220, 88);
     button.setPosition(0, -150);
     const buttonLabel = labelNode(outcome === 'passed' ? 'Tiếp tục' : 'Trở lại', button, 27);
@@ -766,12 +775,65 @@ class ScenePresentationPort implements CocosPresentationPort {
     }, this);
   }
 
+  requestExitConfirmation(onConfirm: () => void): void {
+    if (this.#exitRoot || this.#resultRoot) return;
+    this.input.setEnabled(false);
+    const root = new Node('BaseExitConfirmation');
+    root.setParent(this.roots.runtimeRoot);
+    root.layer = this.roots.runtimeRoot.layer;
+    root.setSiblingIndex(this.roots.runtimeRoot.children.length - 1);
+    const transform = root.addComponent(UITransform);
+    transform.setContentSize(720, 1280);
+    const dim = root.addComponent(Graphics);
+    dim.fillColor = new Color(28, 39, 57, 166);
+    dim.fillRect(-360, -640, 720, 1280);
+    this.#exitRoot = root;
+    this.#track(root);
+
+    const panel = spriteNode('ExitPanel', this.art.resultPanel, root, 560, 360);
+    panel.setPosition(0, 0);
+    this.#track(panel);
+    const title = labelNode('Thật đáng tiếc', root, 36, 500);
+    title.node.setPosition(0, 105);
+    title.color = new Color(75, 78, 88, 255);
+    this.#track(title.node);
+    const body = labelNode('Bạn có chắc muốn thoát không?', root, 24, 500);
+    body.node.setPosition(0, 46);
+    body.color = new Color(87, 111, 133, 255);
+    this.#track(body.node);
+
+    const keepPlaying = spriteNode('ExitContinueButton', this.art.resultButton, root, 190, 76);
+    keepPlaying.setPosition(-105, -104);
+    this.#track(keepPlaying);
+    const keepLabel = labelNode('Tiếp tục', keepPlaying, 24, 170);
+    keepLabel.node.setPosition(0, 0);
+    keepLabel.color = new Color(255, 255, 255, 255);
+    this.#track(keepLabel.node);
+    keepPlaying.on(Node.EventType.TOUCH_END, () => {
+      this.#disposeExit(true);
+    }, this);
+
+    const abandon = spriteNode('ExitAbandonButton', this.art.resultButton, root, 190, 76);
+    abandon.setPosition(105, -104);
+    abandon.setScale(0.96, 0.96, 1);
+    this.#track(abandon);
+    const abandonLabel = labelNode('Từ bỏ', abandon, 24, 170);
+    abandonLabel.node.setPosition(0, 0);
+    abandonLabel.color = new Color(255, 255, 255, 255);
+    this.#track(abandonLabel.node);
+    abandon.on(Node.EventType.TOUCH_END, () => {
+      this.#disposeExit(false);
+      onConfirm();
+    }, this);
+  }
+
   async unmount(): Promise<void> {
     this.disposeAll();
   }
 
   disposeAll(): void {
     this.#disposeResult();
+    this.#disposeExit(false);
     this.input.disposeAll();
     for (const node of this.#transientNodes) {
       Tween.stopAllByTarget(node);
@@ -794,6 +856,16 @@ class ScenePresentationPort implements CocosPresentationPort {
     if (this.#resultRoot.isValid) this.#resultRoot.destroy();
     this.#transientNodes.delete(this.#resultRoot);
     this.#resultRoot = null;
+  }
+
+  #disposeExit(reenableInput: boolean): void {
+    if (this.#exitRoot) {
+      Tween.stopAllByTarget(this.#exitRoot);
+      if (this.#exitRoot.isValid) this.#exitRoot.destroy();
+      this.#transientNodes.delete(this.#exitRoot);
+      this.#exitRoot = null;
+    }
+    if (reenableInput) this.input.setEnabled(true);
   }
 
   #buildHud(displayNumber: number, snapshot: Readonly<DomainSnapshot>): void {

@@ -182,6 +182,12 @@ export interface CocosPresentationPort {
   animateDrainFlight(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
   /** Presentation-only terminal result overlay. Gameplay output remains factual. */
   showResult(outcome: 'passed' | 'failed'): void;
+  /**
+   * Optional presentation-owned confirmation before a close/cancel request.
+   * Test/fallback ports may omit it and receive the historical immediate
+   * cancellation behaviour.
+   */
+  requestExitConfirmation?(onConfirm: () => void): void;
   unmount(): Promise<void>;
 }
 
@@ -265,7 +271,10 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       if (active.finished) return completion;
       active.disposers.push(this.ports.input.bind({
         onTap: (holeId) => this.#runGuarded(active, () => this.#handleTap(active, holeId)),
-        onCancel: () => this.#finish(active, { kind: 'cancelled' }),
+        onCancel: () => {
+          const confirm = () => this.#finish(active, { kind: 'cancelled' });
+          this.ports.presentation.requestExitConfirmation?.(confirm) ?? confirm();
+        },
       }));
       active.disposers.push(this.ports.physics.bind(
         (event) => this.#runGuarded(active, () => this.#handlePhysics(active, event)),
