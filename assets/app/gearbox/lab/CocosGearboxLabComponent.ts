@@ -255,7 +255,14 @@ export class CocosGearboxLabComponent extends Component {
   >> {
     const controller = this.#readyController();
     if (!controller.ok) return controller;
-    this.#renderSelector(controller.value.state().selection, true);
+    const selection = controller.value.state().selection;
+    // Result presentation is owned by Base, while the selector owns whether
+    // this is a first-clear or replay presentation. Keep this context typed
+    // and presentation-only; progression grants still belong to Gearbox Post.
+    this.baseLayer?.setResultRewardKind(
+      selection.stateKind === 'completed' ? 'replay' : 'first-clear',
+    );
+    this.#renderSelector(selection, true);
     try {
       return await controller.value.challenge();
     } finally {
