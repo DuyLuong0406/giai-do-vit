@@ -29,7 +29,7 @@ import type {
   CocosPhysicsPort,
   CocosPlateMotionSample,
   CocosPresentationPort,
-  type CocosResultRewardKind,
+  CocosResultRewardKind,
   CocosSchedulingPort,
   DrainAnimationRequest,
   PresentationSyncReason,
