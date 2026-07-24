@@ -1,0 +1,26 @@
+Quality check: qc-corrective-feedback-1-1
+Producer task: corrective-feedback-1-1-base-layer
+Scenario: F11-BASE-EXISTING-WEB-BUILD
+Evidence mode: logic-only
+Recorded at: 2026-07-24T13:23:47.4561900+07:00
+Result: PASS
+
+Build operation: reused-existing isolated build; QC performed no rebuild or
+producer mutation.
+Build root: build/web-mobile-corrective-final
+Source commit recorded by final build audit: c3bab73
+Cocos Creator: 3.8.8
+Platform: web-mobile
+Files: 189
+Bytes: 9029298
+Inventory algorithm: relative-path-tab-size-tab-sha256-lf-v1
+Tree SHA-256: 93805ad2264cda031dedd80943a030ac5687982ac4186cae26070542acbe5421
+index.html: present
+Settings: build/web-mobile-corrective-final/src/settings.json
+Launch scene: db://assets/app/gearbox/lab/GearboxLab.scene
+Design resolution: 720 x 1280
+Project bundles: internal, main, base-runtime
+
+The artifact facts were read from the existing standalone build and its
+settings file. This is an objective build-integrity check only; it makes no
+visual or screenshot claim.

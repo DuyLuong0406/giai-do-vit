@@ -19,7 +19,9 @@ export type BaseAudioCueId =
   | 'audio.booster-collect'
   | 'audio.fly-back'
   | 'audio.treasure-click'
-  | 'audio.ban';
+  | 'audio.ban'
+  | 'audio.win'
+  | 'audio.lose';
 
 export type PresentationSyncReason =
   | 'transfer-committed'
@@ -31,7 +33,7 @@ export type PresentationSyncReason =
   | 'maintenance';
 
 export interface SourceMotionTiming {
-  readonly maintenancePollSeconds: 1;
+  readonly maintenancePollSeconds: number;
   readonly transfer: Readonly<{
     readonly liftRotateSeconds: 0.4;
     readonly liftScale: 1.5;
@@ -59,6 +61,9 @@ export interface SourceMotionTiming {
 }
 
 export const SOURCE_MOTION_TIMING: Readonly<SourceMotionTiming> = deepFreeze({
+  // The domain maintenance cadence remains the source-approved one second;
+  // the scene physics adapter integrates the full interval and the
+  // presentation tween renders the motion continuously between callbacks.
   maintenancePollSeconds: 1,
   transfer: {
     liftRotateSeconds: 0.4,
@@ -128,6 +133,8 @@ export interface CocosPlateMotionSample {
 
 export interface CocosPhysicsPort {
   bind(listener: (event: CocosPhysicsEvent) => Promise<void>): () => void;
+  /** Optional level geometry hook used by the Cocos physics adapter. */
+  configureLevel?(level: Readonly<PreparedRuntimeLevel>): void;
   synchronize(snapshot: Readonly<DomainSnapshot>): Promise<void>;
   samplePlateMotions(): readonly Readonly<CocosPlateMotionSample>[];
 }
@@ -158,6 +165,8 @@ export interface DrainAnimationRequest {
 }
 
 export interface CocosPresentationPort {
+  /** Keep the mounted board behind the terminal overlay until its action is tapped. */
+  readonly retainTerminalPresentation?: boolean;
   mount(
     level: Readonly<PreparedRuntimeLevel>,
     snapshot: Readonly<DomainSnapshot>,
@@ -173,8 +182,19 @@ export interface CocosPresentationPort {
   animateReplacementTransition(request: Readonly<ReplacementAnimationRequest>): Promise<boolean>;
   animateDrainLift(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
   animateDrainFlight(request: Readonly<DrainAnimationRequest>): Promise<boolean>;
+  /** Presentation-only terminal result overlay. Gameplay output remains factual. */
+  showResult(outcome: 'passed' | 'failed', rewardKind?: CocosResultRewardKind): void;
+  /**
+   * Optional presentation-owned confirmation before a close/cancel request.
+   * Test/fallback ports may omit it and receive the historical immediate
+   * cancellation behaviour.
+   */
+  requestExitConfirmation?(onConfirm: () => void): void;
   unmount(): Promise<void>;
 }
+
+/** Presentation-only reward copy; it never changes Base output or grants. */
+export type CocosResultRewardKind = 'first-clear' | 'replay' | 'none';
 
 export interface CocosAudioPort {
   startBackground(cueId: 'audio.background'): Promise<void>;
@@ -198,7 +218,17 @@ interface ActiveRun {
   readonly pending: Set<Promise<void>>;
   readonly disposers: Array<() => void>;
   readonly coverageContacts: Map<string, CoverageContactState>;
-  lifecycleTail: Promise<void>;
+  /** Per-hole reservation guard; different holes remain fully concurrent. */
+  readonly inFlightHoles: Set<string>;
+  /** Exact-once lifecycle claim by domain transaction. */
+  readonly lifecyclePipelines: Map<string, Promise<void>>;
+  /** Replacement animation is single-flight per box, not run-wide. */
+  readonly replacementTransactionsByBox: Map<number, string>;
+  /** Animations overlap; authoritative domain settlement alone is ordered. */
+  lifecycleSettlementTail: Promise<void>;
+  lifecycleSettlementFailure: unknown | null;
+  /** Prevent an older async projection from overwriting a newer snapshot. */
+  projectionTail: Promise<void>;
   cleanupPromise: Promise<void> | null;
   finished: boolean;
 }
@@ -240,7 +270,12 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       pending: new Set(),
       disposers: [],
       coverageContacts: new Map(),
-      lifecycleTail: Promise.resolve(),
+      inFlightHoles: new Set(),
+      lifecyclePipelines: new Map(),
+      replacementTransactionsByBox: new Map(),
+      lifecycleSettlementTail: Promise.resolve(),
+      lifecycleSettlementFailure: null,
+      projectionTail: Promise.resolve(),
       cleanupPromise: null,
       finished: false,
     };
@@ -249,13 +284,19 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       const initial = session.snapshot();
       await this.ports.presentation.mount(session.level, initial);
       if (active.finished) return completion;
+      this.ports.physics.configureLevel?.(session.level);
       await this.ports.physics.synchronize(initial);
       if (active.finished) return completion;
       await this.ports.audio.startBackground('audio.background');
       if (active.finished) return completion;
       active.disposers.push(this.ports.input.bind({
         onTap: (holeId) => this.#runGuarded(active, () => this.#handleTap(active, holeId)),
-        onCancel: () => this.#finish(active, { kind: 'cancelled' }),
+        onCancel: () => {
+          const confirm = () => this.#finish(active, { kind: 'cancelled' });
+          if (this.ports.presentation.requestExitConfirmation) {
+            this.ports.presentation.requestExitConfirmation(confirm);
+          } else confirm();
+        },
       }));
       active.disposers.push(this.ports.physics.bind(
         (event) => this.#runGuarded(active, () => this.#handlePhysics(active, event)),
@@ -310,10 +351,15 @@ export class CocosBaseRunDriver implements BaseRunDriver {
     active.disposers.length = 0;
     await Promise.all(Array.from(active.pending).map((pending) =>
       pending.then(() => undefined, () => undefined)));
-    try {
-      await this.ports.presentation.unmount();
-    } catch (cause) {
-      firstFailure ??= cause;
+    const terminal = active.session.snapshot().terminal;
+    const retainTerminal = (terminal === 'passed' || terminal === 'failed')
+      && this.ports.presentation.retainTerminalPresentation === true;
+    if (!retainTerminal) {
+      try {
+        await this.ports.presentation.unmount();
+      } catch (cause) {
+        firstFailure ??= cause;
+      }
     }
     try {
       await this.ports.audio.stopAll();
@@ -325,6 +371,21 @@ export class CocosBaseRunDriver implements BaseRunDriver {
   }
 
   async #handleTap(active: ActiveRun, holeId: string): Promise<void> {
+    // A rapid same-hole burst can deliver multiple TOUCH_END callbacks in a
+    // single frame.  Domain reservation is authoritative, but suppressing a
+    // second presentation operation prevents a rejection tween from fighting
+    // the accepted hole's lift/flight.  This guard is intentionally per-hole;
+    // taps on different holes continue concurrently.
+    if (active.inFlightHoles.has(holeId)) return;
+    active.inFlightHoles.add(holeId);
+    try {
+      await this.#performTap(active, holeId);
+    } finally {
+      active.inFlightHoles.delete(holeId);
+    }
+  }
+
+  async #performTap(active: ActiveRun, holeId: string): Promise<void> {
     if (active.finished) return;
     const transfer = active.session.beginTap(holeId);
     if (transfer.kind === 'rejected') {
@@ -344,6 +405,9 @@ export class CocosBaseRunDriver implements BaseRunDriver {
     // Capture the accepted transaction after beginTap so presentation sees the
     // authoritative reservation and can choose the exact destination slot.
     const snapshot = active.session.snapshot();
+    // Synchronize the accepted reservation before the visual lift. Plate-owned
+    // fixtures follow the plate's authored dynamic band as one compound body.
+    await this.#projectSnapshot(active, snapshot);
 
     await this.ports.audio.playCue('audio.treasure-click');
     if (active.finished) return;
@@ -371,60 +435,129 @@ export class CocosBaseRunDriver implements BaseRunDriver {
   }
 
   async #pumpLifecycle(active: ActiveRun): Promise<void> {
-    active.lifecycleTail = active.lifecycleTail.then(async () => {
-      while (!active.finished) {
-        const action = active.session.pendingLifecycleActions()[0];
-        if (!action) return;
-        if (action.kind === 'replacement') {
-          const request: Readonly<ReplacementAnimationRequest> = {
-            action,
-            snapshot: active.session.snapshot(),
-            timing: this.timing.fullBox,
-          };
-          const shaken = await this.ports.presentation.animateReplacementShake(request);
-          if (active.finished) return;
-          let succeeded = false;
-          if (shaken) {
-            await this.ports.audio.playCue('audio.booster-collect');
-            if (active.finished) return;
-            succeeded = await this.ports.presentation.animateReplacementTransition(request);
-          }
-          if (active.finished) return;
-          const settlement = active.session.settleReplacement(action.transactionId, succeeded);
-          await this.#synchronize(active, 'replacement-settled');
-          if (settlement.kind !== 'settled') {
-            throw new AdapterFault(
-              'base-adapter-replacement',
-              `Replacement ${action.transactionId} did not settle.`,
-            );
-          }
-        } else {
-          const request: Readonly<DrainAnimationRequest> = {
-            action,
-            snapshot: active.session.snapshot(),
-            timing: this.timing.transfer,
-          };
-          const lifted = await this.ports.presentation.animateDrainLift(request);
-          if (active.finished) return;
-          let succeeded = false;
-          if (lifted) {
-            await this.ports.audio.playCue('audio.fly-back');
-            if (active.finished) return;
-            succeeded = await this.ports.presentation.animateDrainFlight(request);
-          }
-          if (active.finished) return;
-          const settlement = active.session.settleDrain(action.transactionId, succeeded);
-          await this.#synchronize(active, 'drain-settled');
-          if (settlement.kind !== 'settled') {
-            throw new AdapterFault(
-              'base-adapter-drain',
-              `Drain ${action.transactionId} did not settle.`,
-            );
-          }
+    while (!active.finished) {
+      const actions = active.session.pendingLifecycleActions();
+      if (actions.length === 0) return;
+      await Promise.all(actions.map((action) => this.#ensureLifecyclePipeline(active, action)));
+    }
+  }
+
+  #ensureLifecyclePipeline(
+    active: ActiveRun,
+    action: Readonly<PendingLifecycleAction>,
+  ): Promise<void> {
+    const claimed = active.lifecyclePipelines.get(action.transactionId);
+    if (claimed) return claimed;
+    if (action.kind === 'replacement') {
+      const boxTransaction = active.replacementTransactionsByBox.get(action.boxIndex);
+      if (boxTransaction && boxTransaction !== action.transactionId) {
+        throw new AdapterFault(
+          'base-adapter-replacement-single-flight',
+          `Box ${action.boxIndex} already owns replacement ${boxTransaction}.`,
+        );
+      }
+      active.replacementTransactionsByBox.set(action.boxIndex, action.transactionId);
+    }
+    const animation = this.#animateLifecycleAction(active, action).then(
+      (succeeded) => Object.freeze({ ok: true as const, succeeded }),
+      (cause) => Object.freeze({ ok: false as const, cause }),
+    );
+    const previousSettlement = active.lifecycleSettlementTail;
+    const pipeline = (async () => {
+      try {
+        const outcome = await animation;
+        await previousSettlement;
+        if (active.finished || active.lifecycleSettlementFailure !== null) return;
+        if (!outcome.ok) throw outcome.cause;
+        await this.#settleLifecycleAction(active, action, outcome.succeeded);
+      } catch (cause) {
+        active.lifecycleSettlementFailure ??= cause;
+        throw cause;
+      } finally {
+        active.lifecyclePipelines.delete(action.transactionId);
+        if (action.kind === 'replacement'
+          && active.replacementTransactionsByBox.get(action.boxIndex) === action.transactionId) {
+          active.replacementTransactionsByBox.delete(action.boxIndex);
         }
       }
-    });
-    await active.lifecycleTail;
+    })();
+    active.lifecyclePipelines.set(action.transactionId, pipeline);
+    // Track each branch independently as well as through its caller's batch:
+    // Promise.all rejects early, but teardown must still await sibling motion.
+    active.pending.add(pipeline);
+    void pipeline.then(
+      () => active.pending.delete(pipeline),
+      () => active.pending.delete(pipeline),
+    );
+    active.lifecycleSettlementTail = pipeline.then(
+      () => undefined,
+      () => undefined,
+    );
+    return pipeline;
+  }
+
+  async #animateLifecycleAction(
+    active: ActiveRun,
+    action: Readonly<PendingLifecycleAction>,
+  ): Promise<boolean> {
+    if (action.kind === 'replacement') {
+      const request: Readonly<ReplacementAnimationRequest> = {
+        action,
+        snapshot: active.session.snapshot(),
+        timing: this.timing.fullBox,
+      };
+      const shaken = await this.ports.presentation.animateReplacementShake(request);
+      if (active.finished) return false;
+      let succeeded = false;
+      if (shaken) {
+        await this.ports.audio.playCue('audio.booster-collect');
+        if (active.finished) return false;
+        succeeded = await this.ports.presentation.animateReplacementTransition(request);
+      }
+      return succeeded;
+    }
+
+    const request: Readonly<DrainAnimationRequest> = {
+      action,
+      snapshot: active.session.snapshot(),
+      timing: this.timing.transfer,
+    };
+    const lifted = await this.ports.presentation.animateDrainLift(request);
+    if (active.finished) return false;
+    let succeeded = false;
+    if (lifted) {
+      await this.ports.audio.playCue('audio.fly-back');
+      if (active.finished) return false;
+      succeeded = await this.ports.presentation.animateDrainFlight(request);
+    }
+    return succeeded;
+  }
+
+  async #settleLifecycleAction(
+    active: ActiveRun,
+    action: Readonly<PendingLifecycleAction>,
+    succeeded: boolean,
+  ): Promise<void> {
+    if (action.kind === 'replacement') {
+      const settlement = active.session.settleReplacement(action.transactionId, succeeded);
+      await this.#synchronize(active, 'replacement-settled');
+      if (settlement.kind !== 'settled') {
+        throw new AdapterFault(
+          'base-adapter-replacement',
+          `Replacement ${action.transactionId} did not settle.`,
+        );
+      }
+      return;
+    }
+
+    const settlement = active.session.settleDrain(action.transactionId, succeeded);
+    await this.#synchronize(active, 'drain-settled');
+    if (settlement.kind !== 'settled') {
+      throw new AdapterFault(
+        'base-adapter-drain',
+        `Drain ${action.transactionId} did not settle.`,
+      );
+    }
   }
 
   async #handlePhysics(active: ActiveRun, event: CocosPhysicsEvent): Promise<void> {
@@ -505,9 +638,27 @@ export class CocosBaseRunDriver implements BaseRunDriver {
     reason: PresentationSyncReason,
   ): Promise<void> {
     const snapshot = active.session.snapshot();
-    await this.ports.physics.synchronize(snapshot);
-    if (active.finished) return;
-    await this.ports.presentation.synchronize(snapshot, reason);
+    await this.#projectSnapshot(active, snapshot, reason);
+  }
+
+  async #projectSnapshot(
+    active: ActiveRun,
+    snapshot: Readonly<DomainSnapshot>,
+    reason?: PresentationSyncReason,
+  ): Promise<void> {
+    const previous = active.projectionTail;
+    const projection = (async () => {
+      await previous;
+      if (active.finished) return;
+      await this.ports.physics.synchronize(snapshot);
+      if (active.finished || reason === undefined) return;
+      await this.ports.presentation.synchronize(snapshot, reason);
+    })();
+    active.projectionTail = projection.then(
+      () => undefined,
+      () => undefined,
+    );
+    await projection;
   }
 
   #runGuarded(active: ActiveRun, operation: () => Promise<void>): Promise<void> {

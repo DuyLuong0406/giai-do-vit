@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import {
   REFERENCE_BUNDLE_CONFIG_SOURCE_ROOT_KEYS,
@@ -56,9 +56,9 @@ test('Cocos Base component composes only the production config/run/driver APIs',
   const bundlePaths = [...new Set(
     source.match(/source\/(?:textures\/[^'\s]+\/spriteFrame|audio\/[^'\s]+|serialized\/[^'\s]+)/g)
       ?? [],
-  )].filter((path) => !/\.(?:png|mp3|json)$/.test(path));
+  )].filter((path) => !/\.(?:png|mp3|ogg|json)$/.test(path));
   assert.equal(bundlePaths.filter((path) => path.includes('/textures/')).length, 22);
-  assert.equal(bundlePaths.filter((path) => path.includes('/audio/')).length, 5);
+  assert.equal(bundlePaths.filter((path) => path.includes('/audio/')).length, 7);
   assert.equal(bundlePaths.filter((path) => path.includes('/serialized/')).length, 2);
   const bundleMeta = JSON.parse(readFileSync(RUNTIME_BUNDLE_META_PATH, 'utf8')) as {
     readonly userData: Readonly<Record<string, unknown>>;
@@ -168,10 +168,83 @@ function collectTypeScriptFiles(directory: string): string[] {
 test('concrete Cocos ports project config nodes and never own puzzle rules', () => {
   const source = readFileSync(PORTS_PATH, 'utf8');
   const driver = readFileSync(DRIVER_PATH, 'utf8');
+  const physicsSource = source.slice(
+    source.indexOf('class ScenePhysicsPort'),
+    source.indexOf('interface ColliderSpec'),
+  );
+  const boxColliderMount = physicsSource.slice(
+    physicsSource.lastIndexOf('#attachPlate('),
+    physicsSource.lastIndexOf('#attachHoleFixture('),
+  );
+  const circleColliderMount = physicsSource.slice(
+    physicsSource.lastIndexOf('#attachHoleFixture('),
+    physicsSource.lastIndexOf('colliders.push(collider)'),
+  );
   assert.match(source, /TRAY_X\s*=\s*Object\.freeze\(\[-128, -64, 0, 64, 128\]/);
   assert.match(source, /BOX_X\s*=\s*Object\.freeze\(\[-178, 0, 178\]/);
-  assert.match(source, /localY|y:\s*-901/);
+  assert.match(source, /configureLevel\(level: Readonly<PreparedRuntimeLevel>\)/);
+  assert.match(source, /PhysicsSystem2D\.instance/);
+  assert.match(source, /fixedTimeStep\s*=\s*1\s*\/\s*60/);
+  assert.match(source, /maxSubSteps\s*=\s*2/);
+  assert.match(source, /function hudLayout\(\): HudLayout/);
+  assert.match(source, /titleY:\s*top\s*-\s*92/);
+  assert.match(source, /closeY:\s*top\s*-\s*62/);
+  assert.match(source, /boxY:\s*top\s*-\s*259/);
+  assert.match(source, /trayY\s*=\s*top\s*-\s*440/);
+  assert.match(source, /splitY:\s*top\s*-\s*500/);
+  assert.doesNotMatch(source, /\b(?:BOX_Y|TRAY_Y)\b/);
+  assert.equal((physicsSource.match(/addComponent\(RigidBody2D\)/g) ?? []).length, 1);
+  assert.doesNotMatch(physicsSource, /SupportAnchor|#attachSupport|#supportBodies|#supportColliders|#supportNodes/);
+  assert.doesNotMatch(physicsSource, /new Node\(/);
+  assert.match(physicsSource, /const node = this\.#presentation\.plateNode\(hole\.plateId\)/);
+  assert.match(physicsSource, /const collider = node\.addComponent\(CircleCollider2D\)/);
+  assert.match(physicsSource, /collider\.offset = new Vec2\(hole\.localCenter\.x, hole\.localCenter\.y\)/);
+  assert.match(physicsSource, /collider\.radius = 27/);
+  assert.match(physicsSource, /colliders\.push\(collider\)/);
+  assert.match(physicsSource, /node\.addComponent\(BoxCollider2D\)/);
+  assert.match(physicsSource, /plate\.lifecycle === 'released' \|\| plate\.lifecycle === 'falling'/);
+  assert.doesNotMatch(physicsSource, /const dynamic = plate\.dynamic/);
+  assert.match(physicsSource, /body\.type\s*=\s*ERigidBody2DType\.Dynamic/);
+  assert.match(physicsSource, /body\.gravityScale = 2/);
+  assert.match(physicsSource, /body\.angularDamping = 0\.2/);
+  assert.match(physicsSource, /Plate_3H_2[\s\S]*Plate_4H_1[\s\S]*Plate_5H_1/);
+  assert.match(physicsSource, /plate\.layerIndex % 2 === 0 \? 1 : 16/);
+  assert.match(physicsSource, /for \(const collider of colliders\) collider\.enabled = dynamic/);
+  assert.match(
+    physicsSource,
+    /const stagedNodes[\s\S]*node\.active = false[\s\S]*try \{[\s\S]*#attachPlate[\s\S]*#attachHoleFixture[\s\S]*finally \{[\s\S]*staged\.node\.active = staged\.active/,
+  );
+  for (const [name, block] of [
+    ['box', boxColliderMount],
+    ['circle', circleColliderMount],
+  ] as const) {
+    const addIndex = block.indexOf(`addComponent(${name === 'box' ? 'Box' : 'Circle'}Collider2D)`);
+    const disableIndex = block.indexOf('collider.enabled = false');
+    const groupIndex = block.indexOf('collider.group = body.group');
+    assert.ok(addIndex >= 0, `${name} collider must be mounted`);
+    assert.ok(
+      addIndex < disableIndex && disableIndex < groupIndex,
+      `${name} collider must be disabled before group can refilter a live default fixture`,
+    );
+    assert.doesNotMatch(
+      block,
+      /collider\.apply\(\)/,
+      `${name} collider must not regenerate a native fixture while staged disabled`,
+    );
+  }
+  assert.doesNotMatch(
+    physicsSource,
+    /node\.setPosition\(plate\.transform|node\.angle = plate\.transform/,
+    'PhysicsPort must not dirty scene transforms after native bodies are attached',
+  );
+  assert.match(source, /if \(this\.#listener === listener\) this\.#listener = null;[\s\S]*this\.disposeAll\(\);/);
+  assert.doesNotMatch(source, /#supportPoints|const centroidX = present\.reduce/);
+  assert.doesNotMatch(source, /Math\.max\(-850, motion\.y - motion\.velocity \* dt\)/);
+  assert.doesNotMatch(source, /Math\.min\(300, motion\.angularVelocity \+ 420 \* dt\)/);
+  assert.match(source, /GameplayBackgroundFill/);
+  assert.match(source, /fillGraphics\.fillColor = new Color\(136, 214, 240, 255\)/);
   assert.match(source, /this\.input\.registerHole\(hole\.id, node\)/);
+  assert.match(source, /node\.parent !== this\.boardRoot/);
   assert.match(source, /this\.#track\(node\)/);
   assert.match(source, /node\.layer\s*=\s*parent\.layer/);
   assert.match(source, /snapshot\.completedTargetBoxCount\s*\*\s*3/);
@@ -182,6 +255,33 @@ test('concrete Cocos ports project config nodes and never own puzzle rules', () 
   assert.match(source, /\(box\?\.committed \?\? 0\) \+ \(box\?\.reserved \?\? 0\) - 1/);
   assert.match(source, /this\.art\.tutorialHand/);
   assert.match(source, /tutorial\.source-god-finger-v1/);
+  assert.match(source, /insetSprite\.type\s*=\s*Sprite\.Type\.SLICED/);
+  assert.match(source, /abandon\.setPosition\(-120, -219\.304\)/);
+  assert.match(source, /keepPlaying\.setPosition\(120, -219\.304\)/);
+  assert.match(source, /Bạn có chắc chắn muốn thoát không\?/);
+  assert.match(source, /labelNode\('Từ bỏ'/);
+  assert.match(source, /labelNode\('Tiếp tục'/);
+  assert.match(source, /ResultRewardTile/);
+  assert.match(source, /this\.art\.resultFlatPanel/);
+  assert.match(source, /rewardKind === 'first-clear'/);
+  assert.match(source, /const panelHeight = firstClear \? 448 : 300/);
+  assert.match(source, /const panelY = firstClear \? -60 : 0/);
+  assert.match(source, /630,\s*\n\s*422,/);
+  assert.match(source, /button\.setPosition\(0, firstClear \? -208\.9 : -5\.206\)/);
+  assert.match(source, /const panel = spriteNode\('ExitPanel',[\s\S]*616, 520\)/);
+  assert.match(source, /rewardTitle\.node\.setPosition\(0, 74\.419\)/);
+  assert.match(source, /multiplier\.node\.setPosition\(0, -75\.662\)/);
+  assert.doesNotMatch(source, /Đã vượt ải|Chưa có phần thưởng/);
+  assert.match(source, /if \(outcome === 'passed'\) this\.#buildWinVfx\(root, firstClear\)/);
+  assert.doesNotMatch(source, /ResultConfettiWide/);
+  assert.match(source, /sprite\.spriteFrame = null/);
+  assert.match(source, /if \(sprite\.isValid\) sprite\.spriteFrame = null/);
+  assert.match(source, /if \(node\.isValid\) node\.active = false/);
+  assert.match(
+    source,
+    /animateReplacementTransition[\s\S]*const boxY = hudLayout\(\)\.boxY/,
+  );
+  assert.match(source, /stopTweensRecursively\(this\.#resultRoot\)/);
   assert.match(source, /Node\.EventType\.TOUCH_END/);
   assert.match(source, /repeatForever\(\)/);
   assert.match(source, /Tween\.stopAllByTarget\(node\);\s*finish\(false\)/);
@@ -196,6 +296,146 @@ test('concrete Cocos ports project config nodes and never own puzzle rules', () 
       new RegExp(`from\\s+['"][^'"]*${forbidden}`, 'i'),
       forbidden,
     );
+  }
+});
+
+test('plate silhouettes preserve the supplied reference alpha without tinting other sprites', () => {
+  const source = readFileSync(PORTS_PATH, 'utf8');
+  const mountStart = source.indexOf(
+    'for (const plate of level.board.plates) {',
+    source.indexOf('async mount('),
+  );
+  const holesStart = source.indexOf(
+    'for (const hole of level.board.holes) {',
+    mountStart,
+  );
+  assert.ok(mountStart >= 0, 'mount must retain its config-driven plate loop');
+  assert.ok(holesStart > mountStart, 'plate projection must precede screw projection');
+  const plateProjection = source.slice(mountStart, holesStart);
+  const spriteHelper = source.slice(
+    source.indexOf('function spriteNode('),
+    source.indexOf('function createResultSequence('),
+  );
+
+  assert.match(source, /const PLATE_SILHOUETTE_ALPHA\s*=\s*180;/);
+  assert.equal(
+    (source.match(/PLATE_SILHOUETTE_ALPHA/g) ?? []).length,
+    2,
+    'the reference alpha must remain scoped to one declaration and one plate assignment',
+  );
+  assert.equal(
+    (plateProjection.match(/\bspriteNode\(/g) ?? []).length,
+    2,
+    'each config plate must be reconstructed from exactly two supplied half sprites',
+  );
+  assert.match(plateProjection, /for \(const half of \[normal, mirrored\]\)/);
+  assert.match(plateProjection, /const halfSprite = half\.getComponent\(Sprite\)/);
+  assert.match(
+    plateProjection,
+    /halfSprite\.color = new Color\(\s*tint\.r,\s*tint\.g,\s*tint\.b,\s*PLATE_SILHOUETTE_ALPHA,\s*\)/,
+  );
+  assert.doesNotMatch(
+    spriteHelper,
+    /PLATE_SILHOUETTE_ALPHA/,
+    'the generic sprite helper must leave screws, holes, HUD and target boxes opaque',
+  );
+});
+
+test('terminal victory VFX uses the supplied yanhua and caidai one-shot clip exactly', () => {
+  const component = readFileSync(COMPONENT_PATH, 'utf8');
+  const ports = readFileSync(PORTS_PATH, 'utf8');
+  const caidaiIds = [
+    'd15d8ea2-0f32-49be-a0c3-4e60e992397d.1dcba',
+    'e5122ef1-777c-4b4b-a046-1dd62a678f9f.73202',
+    'ec6de3dc-32ec-4024-a79c-32706ddd79d5.108f3',
+    'bf494bb6-8022-4e1d-a17e-bbf4e0e09a9c.9f2ab',
+    'b4831fc4-4969-4dd5-ad14-2bb6d18503cc.98f30',
+    'a2e3e680-f788-47c9-b292-67400a86d919.a37c8',
+    '660bd0fd-279b-430e-9503-a797591ad1c0.162cd',
+    '64380bcf-8e03-494e-a603-f8decedeff15.67206',
+    '911da401-d3e9-4820-a65d-c606e8bc2df4.54e1b',
+  ];
+  const yanhuaIds = [
+    '646b05cc-6827-4a5e-86a3-dfc6261a54f2.7c5c0',
+    'c7a17ae7-cdd4-4913-a2c5-7a583ce4eb08.77a42',
+    '08fd83a9-0f23-4c83-a286-6f582ec3f6b5.aec02',
+    '1f323b8b-2be4-4546-b927-958deeeb55c4.9e29f',
+    '232e41de-c817-477c-a016-99e413e68f54.a792c',
+    'a7d3bc19-021d-44ef-a7df-5348aac7e597.ee0d0',
+    '3a89c133-f33d-45b6-9581-9b13abffc67d.2f683',
+    '68946127-18bf-4994-a78b-8c97b9442849.18bd1',
+    'f2bc2448-91cd-4253-8b8a-f7df425e55a0.69aea',
+    '2d062528-7434-4a75-b0c3-4644fbf5840b.ee5e8',
+    'f396fae6-719b-4a4a-8ebb-35b65e3026d4.6bd8c',
+    'b4381538-76e0-4e1f-82f6-4f33d7ea4edb.0ec6d',
+    'e1ca0f3e-47dc-48a1-a488-c62293cc38d6.eab58',
+  ];
+  let previousOffset = -1;
+  for (const id of [...caidaiIds, ...yanhuaIds]) {
+    const offset = component.indexOf(id);
+    assert.ok(offset > previousOffset, `${id} must retain authored frame order`);
+    previousOffset = offset;
+  }
+  for (const id of yanhuaIds) {
+    const assetPath = `assets/app/gameplay/resources/feedback/yanhua/${id}.png`;
+    assert.equal(existsSync(assetPath), true, assetPath);
+    const metaPath = `${assetPath}.meta`;
+    assert.equal(existsSync(metaPath), true, metaPath);
+    const meta = JSON.parse(readFileSync(metaPath, 'utf8')) as {
+      readonly userData?: Readonly<{ type?: string }>;
+      readonly subMetas?: Readonly<Record<
+        string,
+        Readonly<{ importer?: string; name?: string; uuid?: string }>
+      >>;
+    };
+    assert.equal(meta.userData?.type, 'sprite-frame', metaPath);
+    assert.equal(meta.subMetas?.f9941?.importer, 'sprite-frame', metaPath);
+    assert.equal(meta.subMetas?.f9941?.name, 'spriteFrame', metaPath);
+    assert.match(meta.subMetas?.f9941?.uuid ?? '', /@f9941$/, metaPath);
+  }
+  assert.match(component, /winConfettiFrames:\s*Object\.freeze\(Object\.values\(winConfettiFrameRecord\)\)/);
+  assert.match(component, /winFireworkFrames:\s*Object\.freeze\(Object\.values\(winFireworkFrameRecord\)\)/);
+  assert.match(
+    component,
+    /const assets = await Promise\.all\([\s\S]*keys\.map\(\(key\) => loadFromBundle\(bundle, paths\[key\], type\)\)[\s\S]*for \(let index = 0; index < keys\.length; index \+= 1\)[\s\S]*result\[keys\[index\]\] = assets\[index\]/,
+  );
+  assert.match(ports, /group\.setPosition\(0, firstClear \? 202\.514 : 207\.554\)/);
+  assert.match(ports, /\.delay\(11 \/ 6\)[\s\S]*group\.active = false/);
+  const vfxSection = ports.slice(
+    ports.indexOf('#buildWinVfx'),
+    ports.indexOf('requestExitConfirmation'),
+  );
+  assert.doesNotMatch(vfxSection, /repeat(?:Forever)?\(\)/);
+
+  const exactSequences = [
+    ['ResultYanhua1', '121\\.624, 372\\.693', '0\\.7, 0\\.7, 1', '0\\.25', '1 / 24', '0\\.7916666666666666'],
+    ['ResultYanhua2', '-229\\.893, 186\\.387', '0\\.7, 0\\.7, 1', '0\\.75', '1 / 24', '1\\.2916666666666667'],
+    ['ResultYanhua3', '227\\.668, 78\\.282', '0\\.7, 0\\.7, 1', '1\\.25', '1 / 24', '1\\.7916666666666667'],
+    ['ResultCaidai1', '2\\.501, 33\\.826', '1\\.9, 2\\.4, 1', '1 / 12', '1 / 12', '5 / 6'],
+    ['ResultCaidai2', '2\\.501, 135\\.596', '1\\.9, 2\\.4, 1', '1', '1 / 12', '1\\.75'],
+  ] as const;
+  for (const [name, position, scale, start, step, clear] of exactSequences) {
+    assert.match(
+      ports,
+      new RegExp(
+        `'${name}'[\\s\\S]*?new Vec3\\(${position}\\)[\\s\\S]*?`
+        + `new Vec3\\(${scale}\\)[\\s\\S]*?${start.replaceAll('/', '\\/')}\\s*,`
+        + `[\\s\\S]*?${step.replaceAll('/', '\\/')}\\s*,`
+        + `[\\s\\S]*?${clear.replaceAll('/', '\\/')}\\s*,`,
+      ),
+      name,
+    );
+  }
+});
+
+test('terminal presentation art is wired in both standalone and integrated Base scenes', () => {
+  for (const scenePath of [
+    'assets/app/gameplay/lab/BaseLayerLab.scene',
+    'assets/app/gearbox/lab/GearboxLab.scene',
+  ]) {
+    const scene = readFileSync(scenePath, 'utf8');
+    assert.match(scene, /"resultFlatPanelArt"[\s\S]*46b0ebc3-2631-4794-99f8-7644b93b925d@f9941/);
+    assert.match(scene, /"rewardTileArt"[\s\S]*da5e2170-eee6-46b1-bf06-0167d3147a7b@f9941/);
   }
 });
 

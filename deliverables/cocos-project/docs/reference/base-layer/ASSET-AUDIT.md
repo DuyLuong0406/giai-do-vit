@@ -6,10 +6,10 @@ All paths are relative to `inputs/game-reference/web/game.choingay.vn/screw-puzz
 
 | Serialized name/family | Native file(s) | Canvas | Intended use / readiness |
 | --- | --- | --- | --- |
-| `pz_1` | `native/ef/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc.png` | 54×54 | enum 0, yellow |
-| `pz_2` | `native/76/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49.png` | 54×54 | enum 1, green |
-| `pz_3` | `native/40/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c.png` | 54×54 | enum 2, pink |
-| `pz_4` | `native/02/02fc1749-e02a-489f-8a28-30368c117f12.f44fd.png` | 54×54 | enum 3, orange |
+| `pz_1` | `native/ef/ef61cafc-89b4-4330-a254-5b79a787aa73.99ebc.png` | 54×54 | enum 0, pink |
+| `pz_2` | `native/76/7693c3c2-3b42-499d-8ea7-52f1c60e50fe.c9f49.png` | 54×54 | enum 1, yellow |
+| `pz_3` | `native/40/40823b7c-eaf8-4f60-bf97-6db6e364efa2.4958c.png` | 54×54 | enum 2, orange |
+| `pz_4` | `native/02/02fc1749-e02a-489f-8a28-30368c117f12.f44fd.png` | 54×54 | enum 3, green |
 | `pz_5` | `native/80/809e3a37-1722-42ed-8bde-b6ce6518c1df.93b56.png` | 54×54 | enum 4, brown |
 | colored box canvases | `native/1d/...716fa.png`, `native/24/...d2997.png`, `native/75/...4f131.png`, `native/82/...77a12.png`, `native/d3/...d8081.png`, `native/f1/...7cbd4.png` | each 84×240 | target-box frame family; serialized transforms/frames must be preserved |
 | plate/shape surfaces | `native/7c/7c5d9b65-...0ea8d.png`, `native/86/86e5c644-...424a4.png`, `native/be/bea31e8f-...6623a.png` | 156×312, 106×184, 156×312 | plate silhouettes/frames; levels 1/2 rendered linkage reconciled |

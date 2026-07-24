@@ -4,6 +4,6 @@
   "agentId": "integration-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "stage5-integrate-real-capabilities",
-  "lastHydratedAt": "2026-07-23T06:50:48.111Z"
+  "lastHydratedTaskId": "revalidate-feedback-1-3-addendum-integrated-web",
+  "lastHydratedAt": "2026-07-24T09:43:41.884Z"
 }

@@ -27,6 +27,32 @@ release inputs.
 - The final snapshot is an ignored-cache copy of the final handoff commit and
   cannot change QC, gate, release, or task state.
 
+## Final result
+
+**PASS for logic-only final handoff.**
+
+- Implementation source: commit
+  `088bf5583f428c79d5b6845453832225446411aa`, tree
+  `7c6b7fab5e0a32262665c6f748b033d46e6ba5d0`.
+- Cocos Creator 3.8.8 built Web Mobile from an isolated detached worktree at
+  that exact commit. The artifact contains 232 files and 9,774,449 bytes with
+  SHA-256 inventory digest
+  `b599bc630af0e6854af529461bf56a5b4e2bf2fdddb5e5be291cfd6fb2d5c5da`.
+- `deliverables/cocos-project/` is a filtered exact-blob projection of that
+  commit: 1,644 files, 30,639,981 bytes, zero blob mismatches, inventory digest
+  `8812dec6581c8250b5fe2086b45e34111061ecb98faec49df24f6790077716f9`.
+- `deliverables/web-standalone.zip` is 4,551,176 bytes with SHA-256
+  `69182909101816a3a7a530342f79c554d92e810c70afd2b3901adb865f8d4383`.
+  Extraction reproduces all 232 build files, bytes and hashes exactly.
+- Objective runtime smoke on the extracted package verified locked Levels 7
+  and 10 as Challenge no-ops, entered playable Level 6 twice, stayed active
+  for 13.0 and 7.0 seconds, and returned typed confirmed-exit cancellation with
+  `cleanup: settled-idempotent` twice. Final counts were two `BASE_ENTER`, two
+  Base-return traces, zero console warnings/errors and zero error markers.
+- Repository verification passed 147/147 TypeScript tests, 13/13 game-art
+  tests, the example, project-learning final validation and final-handoff
+  validation.
+
 ## Ordered review path
 
 1. This review and
@@ -49,11 +75,13 @@ git diff --check
 After the exact-commit build and packaging:
 
 ```powershell
-node tools/run-typescript.mjs --test --test-isolation=none test/**/*.test.ts
+node tools/run-typescript.mjs --test --test-isolation=none test/contracts/*.test.ts test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts test/gearbox/stage1/*.test.ts test/gearbox/stage3/*.test.ts test/integration/stage5/*.test.ts test/retention/level-progression/stage1/*.test.ts test/retention/level-progression/stage4/*.test.ts
 npm.cmd run test:game-art
 npm.cmd run example
 node tools/agent-workspace.mjs validate --project . --full
 node tools/project-framework-learning.mjs validate --project . --final
+node tools/validate-final-handoff.mjs --project .
+git diff --check
 ```
 
 Also extract `deliverables/web-standalone.zip` into a temporary directory,
@@ -62,10 +90,13 @@ runtime path. Expected: every command passes, both deliverables match the
 recorded inventories/hashes, and the extracted package boots without runtime
 errors.
 
-## Current limitation and next step
+## Known limitation and next step
 
-At this pre-build checkpoint, final deliverables and the final snapshot are
-intentionally pending. The next action is the implementation commit followed
-by the isolated exact-commit production build. Deep review is not required for
-generated build files, Cocos caches, or copied vendor/game-kit files whose
-hashes match the recorded source state.
+Logic-only QC makes no screenshot, artwork, typography, pixel-parity,
+animation-feel, game-feel or balancing acceptance claim. Developer visual
+confirmation remains separate. After the final tracked handoff state is
+committed, create one ignored exact-commit snapshot under
+`.agent-work/cache/review-snapshots/` for manual review; that snapshot is not a
+release or a gate/task/QC decision. Deep review is not required for generated
+build files, Cocos caches, or copied vendor/game-kit files whose hashes match
+the recorded source state.

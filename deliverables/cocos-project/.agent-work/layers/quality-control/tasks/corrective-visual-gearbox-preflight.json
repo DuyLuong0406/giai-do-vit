@@ -31,7 +31,7 @@
   "quality": {
     "mode": "enabling-only"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/quality/corrective-visual-gearbox-selector-menu/VERIFICATION-PLAN.md",
     "docs/quality/corrective-visual-gearbox-selector-menu/EXECUTION-PREFLIGHT.md",

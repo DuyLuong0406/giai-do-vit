@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-1",
+  "producerTaskId": "corrective-feedback-1-1-base-layer",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-1-1/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "86a9a674f2b556539eec094d1e92b773e617969fe44b60dd8c0cd6d051e7fc1c",
+  "executionPreflightPath": "docs/quality/corrective-feedback-1-1/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "9a58446ac24b1141fa196782ea7d03ccf29320a5013114da870d5fbb1f6b6768",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-1/rounds/02/VERIFICATION.md",
+      "verificationReportSha256": "a8d699e7a109d0fcfb66bb1c5d20cd5297b083b84812ce6326a92eeb7897082d",
+      "scenarioIds": [
+        "F11-BASE-FOCUSED-REGRESSION",
+        "F11-BASE-OBJECTIVE-RUNTIME",
+        "F11-BASE-EXISTING-WEB-BUILD"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/rounds/02/logic/test-output.txt",
+            "sha256": "c84bcaa04a6262b56d52b9e70ec9f4201e02aafdc7b027478cef6576a6f6137c"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/rounds/02/runtime/runtime-trace.json",
+            "sha256": "be400bcc1b110f1e20c0fe9c221c047dcddd41c71d4be6c3f1d738d483aae5ae"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/rounds/02/BASE-OBJECTIVE-BUILD.txt",
+            "sha256": "522d756796918bc754e396a60afe7e40b9062a9bba80abf5fc86386e9da1fbe0"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-24T06:27:08.452Z"
+    }
+  ],
+  "findings": []
+}

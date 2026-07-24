@@ -106,6 +106,21 @@ export class CocosGearboxLabComponent extends Component {
   @property({ type: Label, tooltip: 'One-based selected-level label.' })
   selectedLevelLabel: Label | null = null;
 
+  @property({ type: Label, tooltip: 'Selector title label.' })
+  titleLabel: Label | null = null;
+
+  @property({ type: Label, tooltip: 'Selector instruction label.' })
+  instructionLabel: Label | null = null;
+
+  @property({ type: Label, tooltip: 'First-clear reward heading label.' })
+  firstClearHeadingLabel: Label | null = null;
+
+  @property({ type: Label, tooltip: 'Reward multiplier label.' })
+  rewardMultiplierLabel: Label | null = null;
+
+  @property({ type: Label, tooltip: 'Challenge button label.' })
+  challengeLabel: Label | null = null;
+
   @property({ type: Button, tooltip: 'Challenge action bound to Gearbox.' })
   challengeButton: Button | null = null;
 
@@ -139,13 +154,22 @@ export class CocosGearboxLabComponent extends Component {
   #lastError: unknown | null = null;
   #bridge: Readonly<CocosGearboxLabBridge> | null = null;
   #controlsBound = false;
+  // Base resolves its factual run as soon as the terminal overlay is shown.
+  // Keep the overlay-owned Base layer visible until the player dismisses it.
+  #resultDismissalPending = false;
+  #resultDismissUnsubscribe: (() => void) | null = null;
 
   protected override onLoad(): void {
-    // The selector owns the portrait presentation policy. SHOW_ALL keeps the
-    // approved 720x1280 composition intact on narrow and wide browser viewports
-    // while the page background fills the intentional letterbox bands.
-    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.SHOW_ALL);
+    // The packed reference Canvas uses fitWidth=true/fitHeight=false.
+    // FIXED_WIDTH therefore preserves its portrait composition while the
+    // cyan page background fills any intentional top/bottom bands.
+    view.setDesignResolutionSize(720, 1280, ResolutionPolicy.FIXED_WIDTH);
     applyPortraitPageBackground();
+    this.#applyStaticText();
+    // Cocos Creator 3.8 Sprite does not expose the legacy flipX property.
+    // Apply the direction on the owning Node transform so the baked scene
+    // remains correct even before the controller reaches its first render.
+    this.#applyArrowOrientation();
     this.#bindControls();
     this.#setVisibleLayer('selector');
     this.#bridge = Object.freeze({
@@ -235,11 +259,26 @@ export class CocosGearboxLabComponent extends Component {
   >> {
     const controller = this.#readyController();
     if (!controller.ok) return controller;
-    this.#renderSelector(controller.value.state().selection, true);
+    const selection = controller.value.state().selection;
+    // Result presentation is owned by Base, while the selector owns whether
+    // this is a first-clear or replay presentation. Keep this context typed
+    // and presentation-only; progression grants still belong to Gearbox Post.
+    this.baseLayer?.setResultRewardKind(
+      selection.stateKind === 'completed' ? 'replay' : 'first-clear',
+    );
+    this.#renderSelector(selection, true);
     try {
       return await controller.value.challenge();
     } finally {
-      this.#renderFromController();
+      // Gearbox's pure controller returns to its selector view immediately
+      // after Base reports a terminal outcome.  The player-facing Base result
+      // overlay is still active, so do not hide it until its Continue/Back
+      // action invokes the explicit result-dismiss hook.
+      if (this.#resultDismissalPending) {
+        this.#setVisibleLayer('base');
+      } else {
+        this.#renderFromController();
+      }
     }
   }
 
@@ -252,6 +291,9 @@ export class CocosGearboxLabComponent extends Component {
   }
 
   protected override onDestroy(): void {
+    this.#resultDismissUnsubscribe?.();
+    this.#resultDismissUnsubscribe = null;
+    this.#resultDismissalPending = false;
     this.#unbindControls();
     this.#controller?.cancel();
     const host = gearboxLabHost();
@@ -374,12 +416,50 @@ export class CocosGearboxLabComponent extends Component {
     return Object.freeze({
       runLevel: async (levelIndex: number, randomSeed: number) => {
         this.#setVisibleLayer('base');
+        this.#resultDismissUnsubscribe?.();
+        this.#resultDismissUnsubscribe = null;
+        this.#resultDismissalPending = false;
+        let dismissed = false;
+        let unsubscribe = () => undefined;
+        const onResultDismissed = () => {
+          if (dismissed) return;
+          dismissed = true;
+          this.#resultDismissalPending = false;
+          unsubscribe();
+          this.#resultDismissUnsubscribe = null;
+          if (this.#componentStatus !== 'destroyed') {
+            // Re-render after the terminal action so the selector controls
+            // leave their in-run disabled state before becoming interactive.
+            this.#renderFromController();
+          }
+        };
+        unsubscribe = base.subscribeResultDismissed(onResultDismissed);
+        this.#resultDismissUnsubscribe = unsubscribe;
         try {
-          return await base.runLevel(levelIndex, randomSeed);
-        } finally {
+          const completion = await base.runLevel(levelIndex, randomSeed);
+          const hasResultOverlay = completion.ok
+            && (completion.value.outcome.kind === 'passed'
+              || completion.value.outcome.kind === 'failed');
+          if (hasResultOverlay) {
+            // Keep the listener alive; Base invokes it only after the terminal
+            // Continue/Back button removes the overlay.
+            this.#resultDismissalPending = true;
+          } else {
+            unsubscribe();
+            this.#resultDismissUnsubscribe = null;
+            if (this.#componentStatus !== 'destroyed') {
+              this.#setVisibleLayer('selector');
+            }
+          }
+          return completion;
+        } catch (cause) {
+          unsubscribe();
+          this.#resultDismissUnsubscribe = null;
+          this.#resultDismissalPending = false;
           if (this.#componentStatus !== 'destroyed') {
             this.#setVisibleLayer('selector');
           }
+          throw cause;
         }
       },
       cancel: () => base.requestCancel(),
@@ -424,6 +504,39 @@ export class CocosGearboxLabComponent extends Component {
     this.#setVisibleLayer(snapshot.view);
   }
 
+  #applyStaticText(): void {
+    // Keep player-facing Vietnamese in the typed source rather than relying
+    // on the editor's legacy scene-string encoding (which can round-trip
+    // non-ASCII glyphs as replacement characters).
+    const labelAt = (path: readonly string[]): Label | null => {
+      let node: Node | null = this.selectorRoot;
+      for (const segment of path) {
+        node = node?.children.find((child) => child.name === segment) ?? null;
+      }
+      return node?.getComponent(Label) ?? null;
+    };
+    const title = this.titleLabel
+      ?? labelAt(['Title'])
+      ?? labelAt(['SelectorShell', 'Title']);
+    const instruction = this.instructionLabel ?? labelAt(['Instruction']);
+    const firstClearHeading = this.firstClearHeadingLabel
+      ?? labelAt(['FirstClearPanel', 'FirstClearHeading']);
+    const rewardMultiplier = this.rewardMultiplierLabel
+      ?? labelAt(['RewardTile', 'RewardMultiplier']);
+    const challenge = this.challengeLabel
+      ?? labelAt(['ChallengeButton', 'ChallengeLabel']);
+    if (title) title.string = 'Tháo ốc';
+    if (instruction) {
+      instruction.string =
+        'Nhấp vào mũi tên trái và phải để chọn cấp độ';
+    }
+    if (firstClearHeading) {
+      firstClearHeading.string = 'Tiền thưởng lần đầu';
+    }
+    if (rewardMultiplier) rewardMultiplier.string = 'X2';
+    if (challenge) challenge.string = 'Thử thách';
+  }
+
   #renderSelector(
     projection: Readonly<SelectorProjection>,
     running: boolean,
@@ -455,8 +568,22 @@ export class CocosGearboxLabComponent extends Component {
     this.nextLevelButton.node.active = projection.arrows.nextAvailable;
     this.nextLevelButton.interactable =
       projection.arrows.nextAvailable && !running;
+    this.#applyArrowOrientation();
     this.lockedStateCallout.active = projection.stateKind === 'locked';
     this.completedStateCallout.active = projection.stateKind === 'completed';
+  }
+
+  #applyArrowOrientation(): void {
+    const previousNode = this.previousLevelButton?.node;
+    const nextNode = this.nextLevelButton?.node;
+    if (previousNode) {
+      const scale = previousNode.scale;
+      previousNode.setScale(Math.abs(scale.x) || 1, scale.y, scale.z);
+    }
+    if (nextNode) {
+      const scale = nextNode.scale;
+      nextNode.setScale(-(Math.abs(scale.x) || 1), scale.y, scale.z);
+    }
   }
 
   #setVisibleLayer(view: 'selector' | 'base'): void {

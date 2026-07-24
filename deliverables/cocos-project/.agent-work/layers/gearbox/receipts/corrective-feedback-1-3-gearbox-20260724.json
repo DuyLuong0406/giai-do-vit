@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "corrective-feedback-1-3-gearbox-20260724",
+  "taskId": "corrective-feedback-1-3-gearbox",
+  "layerId": "gearbox",
+  "agentId": "gearbox-agent",
+  "createdAt": "2026-07-24T16:02:40.8535653+07:00",
+  "status": "LOGIC_ONLY_VERIFIED",
+  "objective": "Keep both selector arrows above SelectorPreview without changing their positions, directions, commands or Gearbox behavior.",
+  "acceptance": [
+    {
+      "id": "F13-SEL-Z-001",
+      "result": "PASS",
+      "evidence": "Cocos-authored scene and source contract place both arrows as later GearboxSelectorRoot siblings than SelectorPreview at x -260/+260 and y 100.968, with previous scaleX +1 and next scaleX -1."
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage3/*.test.ts",
+      "result": "PASS: 27 tests passed, 0 failed"
+    },
+    {
+      "command": "QC round 02",
+      "result": "PASS: docs/quality/feedback-1-3/rounds/02/VERIFICATION.md"
+    },
+    {
+      "command": "GearboxLab.scene SHA-256",
+      "result": "PASS: 389ccc9d0fda9141048ebc57ecc88cd3e8926bd24a6ace39bad1b05343d23e1e"
+    }
+  ],
+  "boundaries": {
+    "gameplayContractChanged": false,
+    "retentionContractChanged": false,
+    "visualQcPerformed": false,
+    "visualPassClaimed": false,
+    "screenshotEvidenceCreated": false,
+    "frameworkMutationPerformed": false
+  }
+}

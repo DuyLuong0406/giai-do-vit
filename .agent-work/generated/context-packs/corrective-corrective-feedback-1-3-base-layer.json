@@ -7,13 +7,13 @@
   "immutableToWorkers": true,
   "maxTokens": 732,
   "dependsOn": [],
-  "generatedAt": "2026-07-24T08:28:06.768Z",
+  "generatedAt": "2026-07-24T10:11:01.228Z",
   "entries": [
     {
       "path": ".agent-work/layers/base-layer/failures/feedback-1.3-physics-and-box-replacement-20260724.md",
       "purpose": "Failure F13-PHYS-AND-BOX-001: Feedback 1.3 proves plate physics anchors cause jams and full-box replacement is globally serialized",
       "required": true,
-      "sha256": "7b17f8eb395a11c352deeed86453fc504971383d8819fa2e6705d7e7af4428b6",
+      "sha256": "0f3a284b274bb972ff0e9c0081d22afd757e258a444cb98e6d4d44dca593cf6b",
       "tokenEstimate": 732
     }
   ]

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "corrective-feedback-1-2-gearbox-20260724",
+  "taskId": "corrective-feedback-1-2-gearbox",
+  "layerId": "gearbox",
+  "agentId": "gearbox-agent",
+  "createdAt": "2026-07-24T13:30:00+07:00",
+  "status": "LOGIC_ONLY_VERIFIED",
+  "objective": "Record the exact Feedback 1.2 selector arrow hierarchy/direction and title source contract.",
+  "acceptance": [
+    {
+      "id": "F12-SEL-001",
+      "result": "PASS",
+      "evidence": "Source-contract tests and Cocos Skills save/reload confirm SelectorShell parenting, local arrow coordinates, next-arrow scaleX -1, previous-arrow scaleX +1, and the SelectorShell/Title binding."
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --import tsx --test test/gearbox/stage3/cocos-gearbox-lab-source-contract.test.ts test/gearbox/stage3/cocos-gearbox-lab-controller.test.ts test/gearbox/stage3/gearbox-lab.test.ts",
+      "result": "PASS: 13 tests passed, 0 failed"
+    },
+    {
+      "command": "Cocos Skills scene save and reload",
+      "result": "PASS: serialized parent, coordinates, scales, and title path persisted"
+    },
+    {
+      "command": "git diff --check on Gearbox-owned corrected files",
+      "result": "PASS: no whitespace errors"
+    }
+  ],
+  "boundaries": {
+    "gameplayContractChanged": false,
+    "retentionContractChanged": false,
+    "visualQcPerformed": false,
+    "visualPassClaimed": false,
+    "screenshotEvidenceCreated": false,
+    "frameworkMutationPerformed": false
+  }
+}

@@ -34,6 +34,10 @@ test('GBX-S3-RUNTIME-BRIDGE-001 pure controller has no transitive cc import and 
   assert.match(component, /new Color\(0x35, 0xab, 0x01, 255\)/);
   assert.match(component, /new Color\(0x67, 0x69, 0x73, 255\)/);
   assert.match(component, /this\.challengeLabelOutline\.width = 2/);
+  assert.match(component, /#applyArrowOrientation\(\)/);
+  assert.match(component, /previousNode\.setScale\(Math\.abs\(scale\.x\) \|\| 1, scale\.y, scale\.z\)/);
+  assert.match(component, /nextNode\.setScale\(-\(Math\.abs\(scale\.x\) \|\| 1\), scale\.y, scale\.z\)/);
+  assert.match(component, /labelAt\(\['SelectorShell', 'Title'\]\)/);
   for (const method of [
     'state',
     'loadScenario',
@@ -76,6 +80,39 @@ test('GBX-S3-IMPORT-001 machine specs are approved, finite and map all ten suppl
   const elementIds = new Set(layout.elements.map(
     (entry: { id: string }) => entry.id,
   ));
+  const elementOrder = layout.elements.map(
+    (entry: { id: string }) => entry.id,
+  );
+  const previewOrder = elementOrder.indexOf('selector-preview-composite');
+  assert.notEqual(previewOrder, -1, 'selector preview exists in layout order');
+  for (const arrowId of ['next-level-arrow', 'previous-level-arrow']) {
+    const arrow = layout.elements.find(
+      (entry: { id: string }) => entry.id === arrowId,
+    ) as {
+      parentId: string;
+      rect: { y: number };
+    } | undefined;
+    assert.ok(arrow, `${arrowId} exists`);
+    assert.equal(arrow.parentId, 'selector-screen', `${arrowId} parent`);
+    assert.ok(
+      Math.abs(arrow.rect.y - 100.968) < 1e-6,
+      `${arrowId} root-local y`,
+    );
+    assert.ok(
+      elementOrder.indexOf(arrowId) > previewOrder,
+      `${arrowId} is authored after selector preview`,
+    );
+  }
+  const titleElement = layout.elements.find(
+    (entry: { id: string }) => entry.id === 'selector-title-label',
+  ) as { parentId: string; scenePath: string; rect: { y: number }; text: string };
+  assert.equal(titleElement.parentId, 'selector-shell');
+  assert.equal(
+    titleElement.scenePath,
+    'BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/SelectorShell/Title',
+  );
+  assert.equal(titleElement.rect.y, 381.939);
+  assert.equal(titleElement.text, 'Tháo ốc');
   assert.equal(resources.layoutRuntime.zOrder.every(
     (elementId: string) => elementIds.has(elementId),
   ), true);
@@ -119,6 +156,55 @@ test('GBX-S3-IMPORT-001 machine specs are approved, finite and map all ten suppl
     assert.ok(textureMeta, `texture sub-meta: ${entry.id}`);
     assert.equal(textureMeta.userData.wrapModeS, 'clamp-to-edge');
     assert.equal(textureMeta.userData.wrapModeT, 'clamp-to-edge');
+  }
+});
+
+test('FB12-SEL-001 and F13-SEL-Z-001 selector arrows preserve direction and render above preview', () => {
+  const scene = JSON.parse(source(
+    '../../../assets/app/gearbox/lab/GearboxLab.scene',
+  )) as Array<Record<string, unknown>>;
+  const byName = new Map(scene.map((entry, index) => [
+    entry._name as string,
+    { entry, index },
+  ]));
+  const root = byName.get('GearboxSelectorRoot');
+  const preview = byName.get('SelectorPreview');
+  const next = byName.get('NextLevelButton');
+  const previous = byName.get('PreviousLevelButton');
+  assert.ok(root);
+  assert.ok(preview);
+  assert.ok(next);
+  assert.ok(previous);
+
+  const rootChildIds = (
+    root.entry._children as Array<{ __id__: number }>
+  ).map((child) => child.__id__);
+  const previewSiblingIndex = rootChildIds.indexOf(preview.index);
+  assert.notEqual(previewSiblingIndex, -1, 'selector preview is a root child');
+
+  for (const [label, node, x, scaleX] of [
+    ['next', next, 260, -1],
+    ['previous', previous, -260, 1],
+  ] as const) {
+    assert.deepEqual(
+      node.entry._parent,
+      { __id__: root.index },
+      `${label} parent`,
+    );
+    const position = node.entry._lpos as { x: number; y: number; z: number };
+    const scale = node.entry._lscale as { x: number; y: number; z: number };
+    assert.equal(position.x, x, `${label} local x`);
+    assert.ok(
+      Math.abs(position.y - 100.968) < 1e-6,
+      `${label} root-local y`,
+    );
+    assert.equal(scale.x, scaleX, `${label} serialized scaleX`);
+    assert.equal(scale.y, 1, `${label} serialized scaleY`);
+    assert.equal(scale.z, 1, `${label} serialized scaleZ`);
+    assert.ok(
+      rootChildIds.indexOf(node.index) > previewSiblingIndex,
+      `${label} renders after selector preview`,
+    );
   }
 });
 

@@ -29,8 +29,8 @@
       "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
       "purpose": "Headless-testable input, presentation, lifecycle, contact, cleanup and audio orchestration.",
       "required": true,
-      "sha256": "3afa370e9a6ec0fefb065e81d0a6e896d0255846f6b9f4f6b464498ca6092e28",
-      "tokenEstimate": 5086
+      "sha256": "4f5cc44103a0b48203c29ff75a4e4fa29643e8dc48d0ca55e6855a9a2b41223e",
+      "tokenEstimate": 6620
     },
     {
       "path": "assets/app/gameplay/presentation/CocosTouchEndInputPortCore.ts",
@@ -57,8 +57,8 @@
       "path": "test/base-layer/stage2/cocos-adapters.test.ts",
       "purpose": "Cue order, drain, contact reference-count, cleanup, late-callback and TOUCH_END regressions.",
       "required": true,
-      "sha256": "10e959b114e7c6e323a525ddf157def18d609e625b63704b59cbb1ef1660c598",
-      "tokenEstimate": 9348
+      "sha256": "8e17a8883bad3a6b0a2a9625e170e5ce82eda6eaa8ea310839599152bf2f63a9",
+      "tokenEstimate": 12862
     },
     {
       "path": "docs/base-layer/ACCEPTANCE.md",
@@ -89,5 +89,5 @@
       "tokenEstimate": 1442
     }
   ],
-  "generatedAt": "2026-07-23T09:16:40.954Z"
+  "generatedAt": "2026-07-24T09:40:54.051Z"
 }

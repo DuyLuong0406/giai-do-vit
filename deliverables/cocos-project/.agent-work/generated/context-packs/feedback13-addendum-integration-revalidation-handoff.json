@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "feedback13-addendum-integration-revalidation-handoff",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Immutable handoff from the completed Feedback 1.3 plate-transparency addendum into downstream Stage 5 integration revalidation.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 35000,
+  "dependsOn": [
+    "integration"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/layers/integration/failures/feedback-1.3-addendum-upstream-base-revalidation-20260724.md",
+      "purpose": "Upstream-change trigger and preservation boundary; no Integration-owned defect is asserted.",
+      "required": true,
+      "sha256": "498287734a9ef2701b6c3c08cb03158e7ab3e851868d314ef56ebea8d95c4add",
+      "tokenEstimate": 377
+    },
+    {
+      "path": ".agent-work/layers/base-layer/tasks/corrective-feedback-1-3-addendum-plate-transparency.json",
+      "purpose": "Completed Base addendum corrective lifecycle authority.",
+      "required": true,
+      "sha256": "758a094b6b2d4727bb9aa28ac4a2eb5ddd08ee0d998de067978a9fd1b98537ae",
+      "tokenEstimate": 629
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/corrective-feedback-1-3-addendum-plate-transparency-20260724.json",
+      "purpose": "Base producer verification receipt and explicit no-visual-claim boundary.",
+      "required": true,
+      "sha256": "6019b487b4241b5fa3500741f8359112d93546031ff813250fb118f673a28f87",
+      "tokenEstimate": 606
+    },
+    {
+      "path": ".agent-work/quality/qc-corrective-feedback-1-3-addendum-plate-transparency.json",
+      "purpose": "Independent addendum logic-only QC PASS.",
+      "required": true,
+      "sha256": "47d70dd3e17f965f536f00aa7cb8a8089c3e5e0add53983630b4815cd7bf626a",
+      "tokenEstimate": 559
+    },
+    {
+      "path": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/VERIFICATION.md",
+      "purpose": "Current independent addendum logic/runtime/build verdict.",
+      "required": true,
+      "sha256": "f1b577419dbb43760d44062bdecbf6d5819eed2ad4aa8ad4e573a2c2fb771e2e",
+      "tokenEstimate": 319
+    },
+    {
+      "path": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/OBJECTIVE-LOGIC.md",
+      "purpose": "Focused plate-alpha and complete Base regression evidence.",
+      "required": true,
+      "sha256": "f45b281eaccd318e6aef05743095c2c405f09791aaea47722a740b079ee58cf9",
+      "tokenEstimate": 545
+    },
+    {
+      "path": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/OBJECTIVE-RUNTIME.md",
+      "purpose": "Repeated ten-level selector/Base runtime trace with zero errors and warnings.",
+      "required": true,
+      "sha256": "3391c68a2161e4c11266428a99eca9d4e0af25f2abe915fa02f88ffcc1a8fc02",
+      "tokenEstimate": 462
+    },
+    {
+      "path": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/OBJECTIVE-BUILD.md",
+      "purpose": "Fresh Cocos Creator 3.8.8 Runtime3 build identity, compiled alpha assignment and artifact digest.",
+      "required": true,
+      "sha256": "941896bdd54f0d593a9881bfe003af7cadaaa8db126274eb37df4f4a963f232c",
+      "tokenEstimate": 484
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosBaseScenePorts.ts",
+      "purpose": "Corrected shared two-half plate projection with exact local alpha 180.",
+      "required": true,
+      "sha256": "0da476d3e9f002415fd942d1332404b9d328ee0308b353c5728952f177c5d609",
+      "tokenEstimate": 14844
+    },
+    {
+      "path": "test/base-layer/stage2/cocos-components.test.ts",
+      "purpose": "Focused source contract proving plate-only alpha without generic Sprite leakage.",
+      "required": true,
+      "sha256": "5a0d8de8e20f97789fe6539433673b8e729cef5878e206372a30e1e7a6cbbe11",
+      "tokenEstimate": 6950
+    },
+    {
+      "path": ".agent-work/layers/integration/tasks/revalidate-feedback-1-3-integrated-web.json",
+      "purpose": "Preserved completed downstream revalidation now explicitly requiring another check.",
+      "required": true,
+      "sha256": "9171c4049ee0e738829f27d63e4f4d5e1731fea2399b39702ddc3a86527ed38b",
+      "tokenEstimate": 293
+    },
+    {
+      "path": ".agent-work/layers/integration/receipts/revalidate-feedback-1-3-integrated-web-20260724.json",
+      "purpose": "Prior integration receipt used as the exact comparison baseline.",
+      "required": true,
+      "sha256": "89f68200bf722c6e64014f24aeadcd9f3bf5cb47298affbcdd400dc5d55154ea",
+      "tokenEstimate": 1750
+    },
+    {
+      "path": "assets/app/bootstrap/createGameRuntime.ts",
+      "purpose": "Current unchanged Stage 5 composition root under addendum revalidation.",
+      "required": true,
+      "sha256": "4cd338a0547092afd571ddf178637f887f17f83c8b8c59f73ef7ca33a275c19d",
+      "tokenEstimate": 2064
+    },
+    {
+      "path": "assets/app/bootstrap/GameBootstrap.ts",
+      "purpose": "Current unchanged Cocos bootstrap bridge under addendum revalidation.",
+      "required": true,
+      "sha256": "0401e2fa9f60857e6326edc7c5efcd8db954a97690c46b779583e952d2f5fafd",
+      "tokenEstimate": 313
+    },
+    {
+      "path": "test/integration/stage5/runtime-composition.test.ts",
+      "purpose": "Stage 5 semantic integration regression suite.",
+      "required": true,
+      "sha256": "32df8a50b6bae0282d7bc8800c93c1ea6e157344b04f9644c2c38253dd325dcf",
+      "tokenEstimate": 1728
+    }
+  ],
+  "generatedAt": "2026-07-24T09:46:01.097Z"
+}

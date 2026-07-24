@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "corrective-feedback-1-3-addendum-plate-transparency-20260724",
+  "taskId": "corrective-feedback-1-3-addendum-plate-transparency",
+  "layerId": "base-layer",
+  "agentId": "base-layer-agent",
+  "createdAt": "2026-07-24T16:41:14.9226828+07:00",
+  "status": "LOGIC_RUNTIME_BUILD_VERIFIED",
+  "quality": {
+    "mode": "player-visible",
+    "evidenceMode": "logic-only",
+    "visualClaim": false,
+    "screenshotClaim": false,
+    "manualVisualReview": "developer-owned"
+  },
+  "scope": [
+    "Reference-authored alpha 180 applied to exactly the mirrored and normal PlateHalf sprites for every config-driven plate",
+    "Original plate RGB preserved while screws, holes, target boxes, tray, HUD and the shared sprite helper remain opaque",
+    "Sprite color alpha retained across native plate physics lifecycle without UIOpacity or texture mutation"
+  ],
+  "verification": [
+    {
+      "command": "node tools/run-typescript.mjs --test test/base-layer/stage2/cocos-components.test.ts",
+      "result": "PASS",
+      "summary": "7 focused Cocos component tests passed, 0 failed."
+    },
+    {
+      "command": "node tools/run-typescript.mjs --test test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts",
+      "result": "PASS",
+      "summary": "71 complete Base tests passed, 0 failed."
+    },
+    {
+      "command": "npm.cmd run example",
+      "result": "PASS",
+      "summary": "The integrated example completed with its expected factual run and retention projection."
+    },
+    {
+      "command": "Cocos Skills REST health + asset_refresh + debug_get_errors",
+      "result": "PASS",
+      "summary": "The exact giai-do-vit Creator 3.8.8 instance refreshed gameplay assets and reported 0 editor errors."
+    },
+    {
+      "evidencePath": "docs/quality/feedback-1-3-addendum-plate-transparency/rounds/01/VERIFICATION.md",
+      "result": "LOGIC_RUNTIME_BUILD_PASS",
+      "summary": "Independent QC passed F13A-PLATE-ALPHA-001 on a fresh isolated Web Mobile artifact with no findings."
+    }
+  ],
+  "knownLimitations": [
+    "Logic-only QC makes no screenshot, artwork fidelity, typography, pixel-parity, animation-feel or balancing claim.",
+    "Final visual confirmation remains developer-owned."
+  ],
+  "nextAction": "Create an exact-commit project snapshot, then revalidate the integrated web slice and final handoff if their recorded source predates this addendum."
+}

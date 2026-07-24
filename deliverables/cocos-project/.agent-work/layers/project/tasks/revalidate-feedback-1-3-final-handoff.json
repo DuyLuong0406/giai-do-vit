@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "revalidate-feedback-1-3-final-handoff",
+  "layerId": "project",
+  "kind": "revalidation",
+  "status": "active",
+  "title": "Revalidate final handoff after Feedback 1.3 addendum and Stage 5 integrated-web revalidation",
+  "acceptanceIds": [
+    "FINAL-LEARNING-001",
+    "FINAL-HANDOFF-001",
+    "FINAL-HANDOFF-002"
+  ],
+  "plannedWritePaths": [
+    "docs/project/STAGE-5-REVALIDATION-FEEDBACK-1-3-20260724.md",
+    "docs/project/FINAL-HANDOFF-REVIEW-20260724.md",
+    "docs/project/FRAMEWORK-IMPROVEMENTS.yaml"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "framework-learning",
+    "integration",
+    "feedback13-integration-revalidation-handoff",
+    "feedback13-addendum-integration-revalidation-handoff"
+  ],
+  "tokenBudget": 180000,
+  "dependencies": {
+    "taskIds": [
+      "finalize-project-learning-and-handoff",
+      "revalidate-feedback-1-3-integrated-web",
+      "revalidate-feedback-1-3-addendum-integrated-web"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "headless"
+  },
+  "needsRevalidation": false
+}

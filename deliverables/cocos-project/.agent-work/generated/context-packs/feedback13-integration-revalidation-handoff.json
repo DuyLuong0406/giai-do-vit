@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "feedback13-integration-revalidation-handoff",
+  "ownerLayerId": "orchestrator",
+  "purpose": "Narrow immutable handoff from completed Feedback 1.3 Base and Gearbox correctives into Stage 5 integration revalidation.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 60000,
+  "dependsOn": [
+    "integration"
+  ],
+  "entries": [
+    {
+      "path": ".agent-work/layers/integration/failures/feedback-1.3-upstream-correctives-revalidation-20260724.md",
+      "purpose": "Upstream-change trigger and revalidation boundary; this is not an integration defect.",
+      "required": true,
+      "sha256": "9662a9a7a63dce9ab0f3564bfbc51719566be43323d28da399d28864c555ea31",
+      "tokenEstimate": 415
+    },
+    {
+      "path": ".agent-work/layers/base-layer/tasks/corrective-feedback-1-3-base-layer.json",
+      "purpose": "Completed Base corrective lifecycle authority.",
+      "required": true,
+      "sha256": "518b9169410e16ccd1efe8086acc27f122956815d1398eb38fb8ee95a607e72e",
+      "tokenEstimate": 627
+    },
+    {
+      "path": ".agent-work/layers/base-layer/receipts/corrective-feedback-1-3-base-layer-20260724.json",
+      "purpose": "Base producer verification receipt and ownership boundary.",
+      "required": true,
+      "sha256": "8983bc4d34d075f4162af4132b5810dd3d0b8dd4c7e402652282c262d03c028e",
+      "tokenEstimate": 596
+    },
+    {
+      "path": ".agent-work/quality/qc-corrective-feedback-1-3-base-layer.json",
+      "purpose": "Independent Base logic-only QC PASS and resolved runtime finding.",
+      "required": true,
+      "sha256": "132315bcc4ee6927cca604251592296d89404df039e4dca026be7477e7d81832",
+      "tokenEstimate": 953
+    },
+    {
+      "path": ".agent-work/layers/gearbox/tasks/corrective-feedback-1-3-gearbox.json",
+      "purpose": "Completed Gearbox corrective lifecycle authority.",
+      "required": true,
+      "sha256": "479a6f5625548720b3a721fa22e407de7a5ed944032125873d9238f1568ae4d5",
+      "tokenEstimate": 669
+    },
+    {
+      "path": ".agent-work/layers/gearbox/receipts/corrective-feedback-1-3-gearbox-20260724.json",
+      "purpose": "Gearbox producer verification receipt and ownership boundary.",
+      "required": true,
+      "sha256": "b75c7d76f0d32cc69d52004e8719f7bf5051e54a28164dddfd2c541a98a6b83e",
+      "tokenEstimate": 356
+    },
+    {
+      "path": ".agent-work/quality/qc-corrective-feedback-1-3-gearbox.json",
+      "purpose": "Independent Gearbox logic-only QC PASS.",
+      "required": true,
+      "sha256": "aac6794724d6682e7832da86c99ac90d9df72bbcce8dd67e107a77eb6d0b65f9",
+      "tokenEstimate": 504
+    },
+    {
+      "path": "docs/quality/feedback-1-3/rounds/02/VERIFICATION.md",
+      "purpose": "Current independent Feedback 1.3 logic/runtime/build verdict.",
+      "required": true,
+      "sha256": "e211b5cc1a19ebd4836a650518eaeefd1e338153353ef62890ce0cffe7576aef",
+      "tokenEstimate": 309
+    },
+    {
+      "path": "docs/quality/feedback-1-3/rounds/02/OBJECTIVE-RUNTIME.md",
+      "purpose": "Error-free repeated Base entry and typed cancel/return runtime trace.",
+      "required": true,
+      "sha256": "d76436cd089a4fc7fc5ea2225f52901c45916a92dc21f05db2bc7df65beff8e9",
+      "tokenEstimate": 319
+    },
+    {
+      "path": "docs/quality/feedback-1-3/rounds/02/OBJECTIVE-BUILD.md",
+      "purpose": "Fresh Cocos Creator 3.8.8 runtime2 build identity and checksum.",
+      "required": true,
+      "sha256": "badce748bb19a0636fc1dad48a0abd963705ebc1e2e3da632e899d3bd99201e7",
+      "tokenEstimate": 394
+    },
+    {
+      "path": "assets/app/gameplay/domain/ScrewPuzzleDomain.ts",
+      "purpose": "Corrected concurrent replacement and deterministic settlement producer output.",
+      "required": true,
+      "sha256": "374aa6ca63383d1f6e268be9b07e654eda07a584121fc9d429a034ec43a3527a",
+      "tokenEstimate": 10606
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
+      "purpose": "Corrected Base run projection and replacement lifecycle adapter.",
+      "required": true,
+      "sha256": "4f5cc44103a0b48203c29ff75a4e4fa29643e8dc48d0ca55e6855a9a2b41223e",
+      "tokenEstimate": 6620
+    },
+    {
+      "path": "assets/app/gameplay/presentation/CocosBaseScenePorts.ts",
+      "purpose": "Cocos-safe plate physics and compound collider lifecycle.",
+      "required": true,
+      "sha256": "0da476d3e9f002415fd942d1332404b9d328ee0308b353c5728952f177c5d609",
+      "tokenEstimate": 14844
+    },
+    {
+      "path": "assets/app/gearbox/lab/GearboxLab.scene",
+      "purpose": "Cocos-authored Gearbox scene with corrected selector arrow order.",
+      "required": true,
+      "sha256": "389ccc9d0fda9141048ebc57ecc88cd3e8926bd24a6ace39bad1b05343d23e1e",
+      "tokenEstimate": 16339
+    },
+    {
+      "path": ".game-art/ui/gearbox-selector/layout-spec.json",
+      "purpose": "Selector layout contract matching the corrected scene order.",
+      "required": true,
+      "sha256": "bac4c0d43f01f2861df1b0d04784295132568be44c9984f376976e019edd6b01",
+      "tokenEstimate": 1929
+    },
+    {
+      "path": "assets/app/bootstrap/createGameRuntime.ts",
+      "purpose": "Current Stage 5 composition root under revalidation.",
+      "required": true,
+      "sha256": "4cd338a0547092afd571ddf178637f887f17f83c8b8c59f73ef7ca33a275c19d",
+      "tokenEstimate": 2064
+    },
+    {
+      "path": "assets/app/bootstrap/GameBootstrap.ts",
+      "purpose": "Current Cocos bootstrap bridge under revalidation.",
+      "required": true,
+      "sha256": "0401e2fa9f60857e6326edc7c5efcd8db954a97690c46b779583e952d2f5fafd",
+      "tokenEstimate": 313
+    },
+    {
+      "path": "test/integration/stage5/runtime-composition.test.ts",
+      "purpose": "Stage 5 semantic integration regression suite.",
+      "required": true,
+      "sha256": "32df8a50b6bae0282d7bc8800c93c1ea6e157344b04f9644c2c38253dd325dcf",
+      "tokenEstimate": 1728
+    }
+  ],
+  "generatedAt": "2026-07-24T09:46:01.232Z"
+}

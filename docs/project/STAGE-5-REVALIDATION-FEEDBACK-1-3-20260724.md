@@ -23,10 +23,11 @@ and persistence, and typed failures remain contained.
   source-authoritative value 180. Integration contracts and composition are
   unchanged.
 
-Runtime3 is supporting corrective evidence only. It was produced before the
-current source/control-plane closure was committed and is not promoted as the
-final release artifact. Final deliverables require a fresh production build
-from the exact implementation commit.
+Runtime3 remains supporting corrective evidence only. Final handoff instead
+uses the fresh Cocos Creator 3.8.8 production artifact built from exact
+implementation commit `088bf5583f428c79d5b6845453832225446411aa`. Its
+standalone extracted package repeated the locked no-op, two Base entries,
+typed idempotent cancellation and error-free console path.
 
 ## Review path
 
@@ -60,7 +61,7 @@ example PASS, and a valid workspace with zero errors and warnings.
 
 Logic-only QC does not claim screenshot, artwork, typography, pixel parity,
 animation feel, game feel, or balancing approval. Developer visual
-confirmation remains separate. Next, commit the implementation/control-plane
-closure, build Cocos Creator 3.8.8 Web Mobile from that exact commit, regenerate
-both final deliverables, validate extraction/boot, then create the exact-commit
-manual-review snapshot.
+confirmation remains separate. Both final deliverables, extraction/hash
+validation and objective runtime smoke are complete. The remaining mechanical
+step is to commit this tracked handoff state and create its ignored,
+manual-review-only exact-commit snapshot.

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "corrective-feedback-1-1-base-layer-20260724",
+  "taskId": "corrective-feedback-1-1-base-layer",
+  "layerId": "base-layer",
+  "agentId": "base-layer-agent",
+  "createdAt": "2026-07-24T00:00:00+07:00",
+  "status": "LOGIC_ONLY_VERIFIED",
+  "quality": {
+    "mode": "player-visible",
+    "evidenceMode": "logic-only",
+    "visualClaim": false,
+    "screenshotClaim": false,
+    "manualVisualReview": "developer-owned"
+  },
+  "scope": [
+    "Config-driven Base Layer runtime and ten-level production adapter",
+    "Cocos input, presentation, physics, audio, scheduling and supplied one-shot result VFX ports",
+    "Standalone BaseLayerLab and integrated GearboxLab Base runtime wiring"
+  ],
+  "verification": [
+    {
+      "command": "node --import tsx --test test/base-layer/stage2/cocos-adapters.test.ts test/base-layer/stage2/cocos-components.test.ts",
+      "result": "PASS",
+      "summary": "20 focused Base tests passed, 0 failed after the final linked corrective source state."
+    },
+    {
+      "command": "Cocos Skills REST health + texture_set_type + asset_refresh + asset_info + debug_get_errors",
+      "result": "PASS",
+      "summary": "The correct Cocos Creator 3.8.8 project imported all 13 supplied yanhua sources as cc.SpriteFrame assets and reported zero editor errors."
+    },
+    {
+      "evidencePath": "docs/quality/corrective-feedback-1-1/rounds/02/VERIFICATION.md",
+      "result": "LOGIC_RUNTIME_BUILD_EVIDENCE_RECORDED",
+      "summary": "The independent record expressly excludes visual approval."
+    }
+  ],
+  "knownLimitations": [
+    "No visual PASS, screenshot PASS or pixel-parity claim is made under logic-only QC.",
+    "Later Feedback 1.2 evidence supersedes the visual assumptions in this task and requires a linked invalidation/corrective task rather than rewriting this history."
+  ],
+  "nextAction": "After independent logic-only QC records PASS, complete this task, invalidate it against Feedback 1.2 evidence, and execute the linked corrective-feedback-1-2-base-layer task."
+}
