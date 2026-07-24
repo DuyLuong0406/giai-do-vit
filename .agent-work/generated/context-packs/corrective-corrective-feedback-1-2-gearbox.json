@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-2-gearbox",
+  "ownerLayerId": "gearbox",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-2-gearbox.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 256,
+  "dependsOn": [],
+  "generatedAt": "2026-07-24T06:21:14.956Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.2.md",
+      "purpose": "Failure F12-SEL-001: Feedback 1.2 requires exact selector arrow hierarchy/direction and title path bookkeeping; no gameplay contract change.",
+      "required": true,
+      "sha256": "971a064661666965998320bb7cf9c5e540d520b45420da809f00940e45d0f74f",
+      "tokenEstimate": 146
+    }
+  ]
+}

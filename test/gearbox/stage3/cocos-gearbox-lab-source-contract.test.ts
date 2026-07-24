@@ -34,8 +34,10 @@ test('GBX-S3-RUNTIME-BRIDGE-001 pure controller has no transitive cc import and 
   assert.match(component, /new Color\(0x35, 0xab, 0x01, 255\)/);
   assert.match(component, /new Color\(0x67, 0x69, 0x73, 255\)/);
   assert.match(component, /this\.challengeLabelOutline\.width = 2/);
-  assert.match(component, /previousArrow\.flipX = false/);
-  assert.match(component, /nextArrow\.flipX = true/);
+  assert.match(component, /#applyArrowOrientation\(\)/);
+  assert.match(component, /previousNode\.setScale\(Math\.abs\(scale\.x\) \|\| 1, scale\.y, scale\.z\)/);
+  assert.match(component, /nextNode\.setScale\(-\(Math\.abs\(scale\.x\) \|\| 1\), scale\.y, scale\.z\)/);
+  assert.match(component, /labelAt\(\['SelectorShell', 'Title'\]\)/);
   for (const method of [
     'state',
     'loadScenario',
@@ -78,6 +80,16 @@ test('GBX-S3-IMPORT-001 machine specs are approved, finite and map all ten suppl
   const elementIds = new Set(layout.elements.map(
     (entry: { id: string }) => entry.id,
   ));
+  const titleElement = layout.elements.find(
+    (entry: { id: string }) => entry.id === 'selector-title-label',
+  ) as { parentId: string; scenePath: string; rect: { y: number }; text: string };
+  assert.equal(titleElement.parentId, 'selector-shell');
+  assert.equal(
+    titleElement.scenePath,
+    'BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/SelectorShell/Title',
+  );
+  assert.equal(titleElement.rect.y, 381.939);
+  assert.equal(titleElement.text, 'Tháo ốc');
   assert.equal(resources.layoutRuntime.zOrder.every(
     (elementId: string) => elementIds.has(elementId),
   ), true);
@@ -121,6 +133,41 @@ test('GBX-S3-IMPORT-001 machine specs are approved, finite and map all ten suppl
     assert.ok(textureMeta, `texture sub-meta: ${entry.id}`);
     assert.equal(textureMeta.userData.wrapModeS, 'clamp-to-edge');
     assert.equal(textureMeta.userData.wrapModeT, 'clamp-to-edge');
+  }
+});
+
+test('FB12-SEL-001 selector arrows use packed prefab hierarchy, coordinates, and serialized direction', () => {
+  const scene = JSON.parse(source(
+    '../../../assets/app/gearbox/lab/GearboxLab.scene',
+  )) as Array<Record<string, unknown>>;
+  const byName = new Map(scene.map((entry, index) => [
+    entry._name as string,
+    { entry, index },
+  ]));
+  const shell = byName.get('SelectorShell');
+  const next = byName.get('NextLevelButton');
+  const previous = byName.get('PreviousLevelButton');
+  assert.ok(shell);
+  assert.ok(next);
+  assert.ok(previous);
+  const shellPosition = (shell.entry._lpos as { x: number; y: number; z: number });
+  assert.equal(shellPosition.y, -33);
+  for (const [label, node, x, scaleX] of [
+    ['next', next.entry, 260, -1],
+    ['previous', previous.entry, -260, 1],
+  ] as const) {
+    assert.deepEqual(node._parent, { __id__: shell.index }, `${label} parent`);
+    const position = node._lpos as { x: number; y: number; z: number };
+    const scale = node._lscale as { x: number; y: number; z: number };
+    assert.equal(position.x, x, `${label} local x`);
+    assert.equal(position.y, 133.968, `${label} local y`);
+    assert.ok(
+      Math.abs(position.y + shellPosition.y - 100.968) < 1e-6,
+      `${label} world y`,
+    );
+    assert.equal(scale.x, scaleX, `${label} serialized scaleX`);
+    assert.equal(scale.y, 1, `${label} serialized scaleY`);
+    assert.equal(scale.z, 1, `${label} serialized scaleZ`);
   }
 });
 

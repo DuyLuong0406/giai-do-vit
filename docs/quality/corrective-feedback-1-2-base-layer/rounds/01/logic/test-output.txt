@@ -1,0 +1,48 @@
+Quality check: qc-corrective-feedback-1-2-base-layer
+Producer task: corrective-feedback-1-2-base-layer
+Scenario: F12-BASE-LOGIC
+Evidence mode: logic-only
+Recorded at: 2026-07-24T13:44:16.4993828+07:00
+Git HEAD at execution: 9907dbc0882baf9ef5f43590e61f91f1fbd54a83
+Result: PASS
+
+Current corrective source fingerprint
+Roots:
+- assets/app/gameplay
+- assets/app/gearbox
+- test/base-layer/stage2
+- test/gearbox/stage3
+- .game-art/ui/gearbox-selector
+Files: 317
+Bytes: 8807740
+Canonical algorithm: normalized-relative-path TAB byte-length TAB lowercase-file-sha256 LF
+Tree SHA-256: e11be2b6f57b50fd76fa00cbc77a34625729e6220f5dd827ce75fd53fde52308
+
+Focused Base Layer plus Gearbox regression
+Command: node tools/run-typescript.mjs --test --test-isolation=none test/base-layer/stage2/*.test.ts test/gearbox/stage3/*.test.ts
+Exit code: 0
+Tests: 83
+Passed: 83
+Failed: 0
+Cancelled: 0
+Skipped: 0
+Todo: 0
+
+The count is one higher than the earlier 82-test baseline because Feedback 1.2
+adds the exact supplied victory-VFX contract. The final rerun also includes the
+real-receiver exit-confirmation regression that prevents an unbound concrete
+presentation method.
+
+Game-art contract regression
+Command: npm.cmd run test:game-art
+Exit code: 0
+Tests: 13
+Passed: 13
+Failed: 0
+Cancelled: 0
+Skipped: 0
+Todo: 0
+
+Boundary: no screenshot, interactive visual inspection, viewport claim,
+visual verdict, game-feel verdict or balancing verdict was captured or
+evaluated.

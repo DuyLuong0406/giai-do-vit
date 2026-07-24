@@ -100,9 +100,14 @@ interface SerializedRuntimeConfigAssets {
 
 interface FeedbackSpriteArt {
   readonly resultPanel: SpriteFrame;
+  readonly resultFlatPanel: SpriteFrame;
+  readonly rewardTile: SpriteFrame;
+  readonly exitInset: SpriteFrame;
+  readonly brokenHeart: SpriteFrame | null;
   readonly winBanner: SpriteFrame;
   readonly loseBanner: SpriteFrame;
   readonly resultButton: SpriteFrame;
+  readonly exitContinueButton: SpriteFrame;
   readonly rewardIcon: SpriteFrame;
   readonly winConfetti: SpriteFrame;
   readonly winConfettiWide: SpriteFrame;
@@ -153,16 +158,37 @@ const AUDIO_RESOURCE_PATHS = Object.freeze({
   lose: 'source/audio/99ed1e66-1773-4552-b239-a8a154dbb091.2b999',
 });
 
-// Nine supplied 398x216 terminal confetti frames.  They remain runtime-loaded
-// art rather than serialized scene references, so both BaseLab and GearboxLab
-// reuse the exact same source sequence without scene JSON edits.
+// Nine supplied 398x216 terminal confetti frames in source order. They remain
+// runtime-loaded art rather than serialized scene references, so both BaseLab
+// and GearboxLab reuse the exact same source sequence without scene JSON edits.
 const WIN_CONFETTI_FRAME_RESOURCE_PATHS = Object.freeze({
-  burst00: 'feedback/e5122ef1-777c-4b4b-a046-1dd62a678f9f.73202/spriteFrame',
-  burst01: 'feedback/bf494bb6-8022-4e1d-a17e-bbf4e0e09a9c.9f2ab/spriteFrame',
-  burst02: 'feedback/911da401-d3e9-4820-a65d-c606e8bc2df4.54e1b/spriteFrame',
-  burst03: 'feedback/660bd0fd-279b-430e-9503-a797591ad1c0.162cd/spriteFrame',
-  burst04: 'feedback/a2e3e680-f788-47c9-b292-67400a86d919.a37c8/spriteFrame',
-  burst05: 'feedback/ec6de3dc-32ec-4024-a79c-32706ddd79d5.108f3/spriteFrame',
+  burst00: 'feedback/d15d8ea2-0f32-49be-a0c3-4e60e992397d.1dcba/spriteFrame',
+  burst01: 'feedback/e5122ef1-777c-4b4b-a046-1dd62a678f9f.73202/spriteFrame',
+  burst02: 'feedback/ec6de3dc-32ec-4024-a79c-32706ddd79d5.108f3/spriteFrame',
+  burst03: 'feedback/bf494bb6-8022-4e1d-a17e-bbf4e0e09a9c.9f2ab/spriteFrame',
+  burst04: 'feedback/b4831fc4-4969-4dd5-ad14-2bb6d18503cc.98f30/spriteFrame',
+  burst05: 'feedback/a2e3e680-f788-47c9-b292-67400a86d919.a37c8/spriteFrame',
+  burst06: 'feedback/660bd0fd-279b-430e-9503-a797591ad1c0.162cd/spriteFrame',
+  burst07: 'feedback/64380bcf-8e03-494e-a603-f8decedeff15.67206/spriteFrame',
+  burst08: 'feedback/911da401-d3e9-4820-a65d-c606e8bc2df4.54e1b/spriteFrame',
+});
+
+// Thirteen supplied 333x333 firework frames shared by all three delayed
+// yanhua bursts in the packed one-shot result clip.
+const WIN_FIREWORK_FRAME_RESOURCE_PATHS = Object.freeze({
+  frame00: 'feedback/yanhua/646b05cc-6827-4a5e-86a3-dfc6261a54f2.7c5c0/spriteFrame',
+  frame01: 'feedback/yanhua/c7a17ae7-cdd4-4913-a2c5-7a583ce4eb08.77a42/spriteFrame',
+  frame02: 'feedback/yanhua/08fd83a9-0f23-4c83-a286-6f582ec3f6b5.aec02/spriteFrame',
+  frame03: 'feedback/yanhua/1f323b8b-2be4-4546-b927-958deeeb55c4.9e29f/spriteFrame',
+  frame04: 'feedback/yanhua/232e41de-c817-477c-a016-99e413e68f54.a792c/spriteFrame',
+  frame05: 'feedback/yanhua/a7d3bc19-021d-44ef-a7df-5348aac7e597.ee0d0/spriteFrame',
+  frame06: 'feedback/yanhua/3a89c133-f33d-45b6-9581-9b13abffc67d.2f683/spriteFrame',
+  frame07: 'feedback/yanhua/68946127-18bf-4994-a78b-8c97b9442849.18bd1/spriteFrame',
+  frame08: 'feedback/yanhua/f2bc2448-91cd-4253-8b8a-f7df425e55a0.69aea/spriteFrame',
+  frame09: 'feedback/yanhua/2d062528-7434-4a75-b0c3-4644fbf5840b.ee5e8/spriteFrame',
+  frame10: 'feedback/yanhua/f396fae6-719b-4a4a-8ebb-35b65e3026d4.6bd8c/spriteFrame',
+  frame11: 'feedback/yanhua/b4381538-76e0-4e1f-82f6-4f33d7ea4edb.0ec6d/spriteFrame',
+  frame12: 'feedback/yanhua/e1ca0f3e-47dc-48a1-a488-c62293cc38d6.eab58/spriteFrame',
 });
 
 const RESOURCE_JSON_PATHS = Object.freeze({
@@ -228,6 +254,18 @@ export class CocosBaseLayerComponent extends Component {
   @property({ type: SpriteFrame, tooltip: 'Supplied result panel frame.' })
   resultPanelArt: SpriteFrame | null = null;
 
+  @property({ type: SpriteFrame, tooltip: 'Supplied compact replay/fail result panel frame.' })
+  resultFlatPanelArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied first-clear reward tile frame.' })
+  rewardTileArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied pale-blue exit inset frame.' })
+  exitInsetArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied broken-heart exit frame.' })
+  brokenHeartArt: SpriteFrame | null = null;
+
   @property({ type: SpriteFrame, tooltip: 'Supplied win banner frame.' })
   winBannerArt: SpriteFrame | null = null;
 
@@ -236,6 +274,9 @@ export class CocosBaseLayerComponent extends Component {
 
   @property({ type: SpriteFrame, tooltip: 'Supplied result action button frame.' })
   resultButtonArt: SpriteFrame | null = null;
+
+  @property({ type: SpriteFrame, tooltip: 'Supplied yellow exit-resume button frame.' })
+  exitContinueButtonArt: SpriteFrame | null = null;
 
   @property({ type: SpriteFrame, tooltip: 'Supplied first-reward icon frame.' })
   rewardIconArt: SpriteFrame | null = null;
@@ -528,9 +569,14 @@ export class CocosBaseLayerComponent extends Component {
   #feedbackSpriteArt(): Readonly<FeedbackSpriteArt> {
     return Object.freeze({
       resultPanel: requireSpriteFrameAsset('resultPanelArt', this.resultPanelArt),
+      resultFlatPanel: requireSpriteFrameAsset('resultFlatPanelArt', this.resultFlatPanelArt),
+      rewardTile: requireSpriteFrameAsset('rewardTileArt', this.rewardTileArt),
+      exitInset: requireSpriteFrameAsset('exitInsetArt', this.exitInsetArt),
+      brokenHeart: requireSpriteFrameAsset('brokenHeartArt', this.brokenHeartArt),
       winBanner: requireSpriteFrameAsset('winBannerArt', this.winBannerArt),
       loseBanner: requireSpriteFrameAsset('loseBannerArt', this.loseBannerArt),
       resultButton: requireSpriteFrameAsset('resultButtonArt', this.resultButtonArt),
+      exitContinueButton: requireSpriteFrameAsset('exitContinueButtonArt', this.exitContinueButtonArt),
       rewardIcon: requireSpriteFrameAsset('rewardIconArt', this.rewardIconArt),
       winConfetti: requireSpriteFrameAsset('winConfettiArt', this.winConfettiArt),
       winConfettiWide: requireSpriteFrameAsset('winConfettiWideArt', this.winConfettiWideArt),
@@ -550,6 +596,10 @@ export class CocosBaseLayerComponent extends Component {
   }
 
   #emitResultDismissed(outcome: BaseResultOutcome): void {
+    // Base retains its final gameplay projection behind the result overlay so
+    // the player sees the solved/failed board.  Once the terminal action is
+    // tapped, release that projection before Gearbox/Post resumes.
+    void this.#scenePorts?.ports.presentation.unmount();
     for (const listener of this.#resultDismissedListeners) {
       try {
         listener(outcome);
@@ -597,10 +647,16 @@ async function loadRuntimeAssets(
       loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.progressFill, SpriteFrame),
     ]);
   const audio = await loadRecord(runtimeBundle, AUDIO_RESOURCE_PATHS, AudioClip);
-  const [serializedPack, serializedConfig, winConfettiFrameRecord] = await Promise.all([
+  const [
+    serializedPack,
+    serializedConfig,
+    winConfettiFrameRecord,
+    winFireworkFrameRecord,
+  ] = await Promise.all([
     loadFromBundle(runtimeBundle, RESOURCE_JSON_PATHS.serializedPack, JsonAsset),
     loadFromBundle(runtimeBundle, RESOURCE_JSON_PATHS.serializedConfig, JsonAsset),
     loadRecord(runtimeBundle, WIN_CONFETTI_FRAME_RESOURCE_PATHS, SpriteFrame),
+    loadRecord(runtimeBundle, WIN_FIREWORK_FRAME_RESOURCE_PATHS, SpriteFrame),
   ]);
   const activationValue = activation.json as RuntimeCatalogActivation;
 
@@ -692,13 +748,19 @@ async function loadRuntimeAssets(
       screws: screwFrames as Readonly<Record<PaletteId, SpriteFrame>>,
       targetBoxes: boxFrames as Readonly<Record<PaletteId, SpriteFrame>>,
       resultPanel: feedbackArt.resultPanel,
+      resultFlatPanel: feedbackArt.resultFlatPanel,
+      rewardTile: feedbackArt.rewardTile,
+      exitInset: feedbackArt.exitInset,
+      brokenHeart: feedbackArt.brokenHeart,
       winBanner: feedbackArt.winBanner,
       loseBanner: feedbackArt.loseBanner,
       resultButton: feedbackArt.resultButton,
+      exitContinueButton: feedbackArt.exitContinueButton,
       rewardIcon: feedbackArt.rewardIcon,
       winConfetti: feedbackArt.winConfetti,
       winConfettiWide: feedbackArt.winConfettiWide,
       winConfettiFrames: Object.freeze(Object.values(winConfettiFrameRecord)),
+      winFireworkFrames: Object.freeze(Object.values(winFireworkFrameRecord)),
     }),
     audio: Object.freeze(audio),
   });
@@ -741,9 +803,15 @@ async function loadRecord<
 ): Promise<Readonly<Record<Keys, T>>> {
   const result = {} as Record<Keys, T>;
   const keys = Object.keys(paths) as Keys[];
-  await Promise.all(keys.map(async (key) => {
-    result[key] = await loadFromBundle(bundle, paths[key], type);
-  }));
+  // Cocos asset callbacks may resolve in any order. Materialize the loaded
+  // array first, then assign by the authored key order so Object.values()
+  // remains deterministic for animation-frame records.
+  const assets = await Promise.all(
+    keys.map((key) => loadFromBundle(bundle, paths[key], type)),
+  );
+  for (let index = 0; index < keys.length; index += 1) {
+    result[keys[index]] = assets[index];
+  }
   return Object.freeze(result);
 }
 

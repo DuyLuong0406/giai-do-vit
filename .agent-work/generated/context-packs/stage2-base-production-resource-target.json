@@ -56,7 +56,7 @@
       "path": "docs/reference/base-layer/ASSET-AUDIT.md",
       "purpose": "Reference-owned sprite/audio source linkage and missing-resource boundary.",
       "required": true,
-      "sha256": "810b26357ab8d84620cd1ad65f9042469fef7e116e0dfc22e4483063e428d94c",
+      "sha256": "137764db9e4c55698ea3622314a0a09c78f7348177558275a9439df4e7ccdb98",
       "tokenEstimate": 1709
     },
     {
@@ -130,5 +130,5 @@
       "tokenEstimate": 81
     }
   ],
-  "generatedAt": "2026-07-23T09:16:40.949Z"
+  "generatedAt": "2026-07-24T02:36:13.195Z"
 }

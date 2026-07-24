@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-2-base-layer",
+  "producerTaskId": "corrective-feedback-1-2-base-layer",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-1-2-base-layer/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "bbbdd09d55496747cdcb3a77d82f6f6878ff9bf03c44890691c767ea75270150",
+  "executionPreflightPath": "docs/quality/corrective-feedback-1-2-base-layer/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "87fb69e1a9daf1d76c51172d71b7c07169168ece2e319f8dc1cc80f55c47d123",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-2-base-layer/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "95ae8950e6cbadc94ee1036d7f7dd4799688f0b6d4d7dada78553d27b2be0171",
+      "scenarioIds": [
+        "F12-BASE-LOGIC",
+        "F12-BASE-RUNTIME",
+        "F12-BASE-ART-CONTRACT",
+        "F12-BASE-BUILD"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-2-base-layer/rounds/01/logic/test-output.txt",
+            "sha256": "d5ab4dad860f1fc86c80674d4d037274bd81073cb06e1b958d48dd2ab772177a"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-2-base-layer/rounds/01/runtime/runtime-trace.json",
+            "sha256": "4684e4eb1a756a75d801dc815ee8df1a789361430aa28a8902a07e5a9085a642"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-2-base-layer/rounds/01/OBJECTIVE-BUILD-AND-BOOT.txt",
+            "sha256": "5f9c9c13ac6143351c56ab5e87e2acd0422479ffe84045e145eee65b640c19bf"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-24T06:54:13.938Z"
+    }
+  ],
+  "findings": []
+}

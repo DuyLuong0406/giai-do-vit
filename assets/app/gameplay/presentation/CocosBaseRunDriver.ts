@@ -165,6 +165,8 @@ export interface DrainAnimationRequest {
 }
 
 export interface CocosPresentationPort {
+  /** Keep the mounted board behind the terminal overlay until its action is tapped. */
+  readonly retainTerminalPresentation?: boolean;
   mount(
     level: Readonly<PreparedRuntimeLevel>,
     snapshot: Readonly<DomainSnapshot>,
@@ -216,6 +218,8 @@ interface ActiveRun {
   readonly pending: Set<Promise<void>>;
   readonly disposers: Array<() => void>;
   readonly coverageContacts: Map<string, CoverageContactState>;
+  /** Per-hole reservation guard; different holes remain fully concurrent. */
+  readonly inFlightHoles: Set<string>;
   lifecycleTail: Promise<void>;
   cleanupPromise: Promise<void> | null;
   finished: boolean;
@@ -258,6 +262,7 @@ export class CocosBaseRunDriver implements BaseRunDriver {
       pending: new Set(),
       disposers: [],
       coverageContacts: new Map(),
+      inFlightHoles: new Set(),
       lifecycleTail: Promise.resolve(),
       cleanupPromise: null,
       finished: false,
@@ -276,7 +281,9 @@ export class CocosBaseRunDriver implements BaseRunDriver {
         onTap: (holeId) => this.#runGuarded(active, () => this.#handleTap(active, holeId)),
         onCancel: () => {
           const confirm = () => this.#finish(active, { kind: 'cancelled' });
-          this.ports.presentation.requestExitConfirmation?.(confirm) ?? confirm();
+          if (this.ports.presentation.requestExitConfirmation) {
+            this.ports.presentation.requestExitConfirmation(confirm);
+          } else confirm();
         },
       }));
       active.disposers.push(this.ports.physics.bind(
@@ -332,10 +339,15 @@ export class CocosBaseRunDriver implements BaseRunDriver {
     active.disposers.length = 0;
     await Promise.all(Array.from(active.pending).map((pending) =>
       pending.then(() => undefined, () => undefined)));
-    try {
-      await this.ports.presentation.unmount();
-    } catch (cause) {
-      firstFailure ??= cause;
+    const terminal = active.session.snapshot().terminal;
+    const retainTerminal = (terminal === 'passed' || terminal === 'failed')
+      && this.ports.presentation.retainTerminalPresentation === true;
+    if (!retainTerminal) {
+      try {
+        await this.ports.presentation.unmount();
+      } catch (cause) {
+        firstFailure ??= cause;
+      }
     }
     try {
       await this.ports.audio.stopAll();
@@ -347,6 +359,21 @@ export class CocosBaseRunDriver implements BaseRunDriver {
   }
 
   async #handleTap(active: ActiveRun, holeId: string): Promise<void> {
+    // A rapid same-hole burst can deliver multiple TOUCH_END callbacks in a
+    // single frame.  Domain reservation is authoritative, but suppressing a
+    // second presentation operation prevents a rejection tween from fighting
+    // the accepted hole's lift/flight.  This guard is intentionally per-hole;
+    // taps on different holes continue concurrently.
+    if (active.inFlightHoles.has(holeId)) return;
+    active.inFlightHoles.add(holeId);
+    try {
+      await this.#performTap(active, holeId);
+    } finally {
+      active.inFlightHoles.delete(holeId);
+    }
+  }
+
+  async #performTap(active: ActiveRun, holeId: string): Promise<void> {
     if (active.finished) return;
     const transfer = active.session.beginTap(holeId);
     if (transfer.kind === 'rejected') {
@@ -366,6 +393,10 @@ export class CocosBaseRunDriver implements BaseRunDriver {
     // Capture the accepted transaction after beginTap so presentation sees the
     // authoritative reservation and can choose the exact destination slot.
     const snapshot = active.session.snapshot();
+    // Disable that hole's static support before the visual lift. Native
+    // PhysicsSystem2D can therefore pivot/fall the plate in the same frame;
+    // rollback synchronization restores the support if the transfer fails.
+    await this.ports.physics.synchronize(snapshot);
 
     await this.ports.audio.playCue('audio.treasure-click');
     if (active.finished) return;

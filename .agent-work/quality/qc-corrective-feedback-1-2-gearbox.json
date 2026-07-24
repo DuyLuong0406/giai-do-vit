@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-2-gearbox",
+  "producerTaskId": "corrective-feedback-1-2-gearbox",
+  "producerLayerId": "gearbox",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-1-1/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "86a9a674f2b556539eec094d1e92b773e617969fe44b60dd8c0cd6d051e7fc1c",
+  "executionPreflightPath": "docs/quality/corrective-feedback-1-1/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "9a58446ac24b1141fa196782ea7d03ccf29320a5013114da870d5fbb1f6b6768",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-1/rounds/02/FEEDBACK-1-2-LOGIC-VERIFICATION.md",
+      "verificationReportSha256": "09deb02be2043fe1f091c440051df77c8c4fd1db977acab26bc04a0fbfbb0a8d",
+      "scenarioIds": [
+        "F12-SEL-001"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/rounds/02/FEEDBACK-1-2-OBJECTIVE-LOGIC.md",
+            "sha256": "4d37e9e19d48d97ca26b8421acf26378dced20d1461deba3da3f2a448b301410"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/rounds/02/FEEDBACK-1-2-OBJECTIVE-RUNTIME.md",
+            "sha256": "1e66249c6e4a9c7d115458bbe9eaf3d22ac9bdea9ed9086abb401dbc46d44bb3"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/rounds/02/FEEDBACK-1-2-OBJECTIVE-BUILD.md",
+            "sha256": "7cea66ba985d7f1f5a37417e4a48b7b0b05eab91deddb8277257940d25c642d9"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-24T06:20:15.013Z"
+    }
+  ],
+  "findings": []
+}

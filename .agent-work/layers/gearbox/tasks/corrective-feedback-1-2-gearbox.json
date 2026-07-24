@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-feedback-1-2-gearbox",
+  "layerId": "gearbox",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Correct Feedback 1.2 Gearbox selector arrows and title",
+  "acceptanceIds": [
+    "F12-SEL-001",
+    "GBX-S3-UI-CATALOG-001",
+    "GBX-S3-UI-STATES-001",
+    "GBX-S3-UI-LOCKED-001",
+    "GBX-S3-UI-CHALLENGE-001",
+    "GBX-S3-UI-BASE-RETURN-001",
+    "GBX-S3-COCOS-LAB-001",
+    "GBX-S3-RUNTIME-BRIDGE-001",
+    "GBX-S3-IMPORT-001"
+  ],
+  "plannedWritePaths": [
+    ".game-art/ui/gearbox-selector/layout-spec.json",
+    ".game-art/ui/gearbox-selector/runtime-resource-map.json",
+    "assets/app/gearbox/lab/CocosGearboxLabComponent.ts",
+    "assets/app/gearbox/lab/GearboxLab.scene",
+    "assets/app/gearbox/resources/selector",
+    "extensions/gearbox-lab",
+    "test/gearbox/stage3/cocos-gearbox-lab.test.ts",
+    "docs/evidence/gearbox/selector-ui",
+    "docs/gearbox/ACCEPTANCE.md",
+    "docs/gearbox/LAB.md"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "base-contract",
+    "gearbox",
+    "stage3-gearbox-opening-handoff",
+    "stage3-selector-inventory-output",
+    "stage1-player-level-selector-evidence",
+    "stage1-selector-reference-handoff",
+    "corrective-corrective-visual-gearbox-selector-menu",
+    "corrective-corrective-feedback-1-1-gearbox",
+    "corrective-corrective-feedback-1-2-gearbox"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-implement-base-layer-ten-levels",
+      "stage2-reconfigure-and-review-base-logic-only",
+      "stage3-implement-two-phase-gearbox-core",
+      "stage3-inventory-selector-ui",
+      "stage3-audit-cocos-core-metadata",
+      "stage3-own-gearbox-root-metadata",
+      "stage3-adopt-approved-logic-only-qc-contract",
+      "stage3-preflight-selector-ui-and-cocos-gearbox-lab",
+      "stage3-implement-selector-ui-and-cocos-gearbox-lab",
+      "corrective-visual-gearbox-selector-menu",
+      "corrective-feedback-1-1-gearbox"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "player-visible",
+    "qualityCheckId": "qc-corrective-feedback-1-2-gearbox",
+    "evidenceMode": "logic-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "corrective-feedback-1-1-gearbox",
+  "failureEvidencePath": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.2.md",
+  "completionEvidencePaths": [
+    ".agent-work/layers/gearbox/receipts/corrective-feedback-1-2-gearbox-20260724.json"
+  ]
+}

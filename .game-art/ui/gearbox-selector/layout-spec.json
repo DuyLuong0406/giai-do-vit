@@ -286,6 +286,7 @@
       "parentId": "selector-shell",
       "inventoryElementId": "selector-title-label",
       "type": "label",
+      "scenePath": "BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/SelectorShell/Title",
       "rect": {
         "x": 0,
         "y": 381.939,

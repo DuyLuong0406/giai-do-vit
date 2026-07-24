@@ -255,6 +255,95 @@ test('Cocos-facing ports drive a complete level through public Base callbacks', 
   }
 });
 
+test('rapid same-hole taps share one accepted transfer while different holes stay concurrent', async () => {
+  const harness = await startHarness(0, 0);
+  const solution = mustValue(solvePreparedRuntimeLevel(harness.prepared));
+  const firstHole = solution.artifact.actions[0].holeId;
+  const secondHole = solution.artifact.actions.find((action) => action.holeId !== firstHole)?.holeId;
+  assert.ok(secondHole);
+  const liftGate = deferred<boolean>();
+  harness.presentation.transferLiftGate = liftGate;
+
+  const sameA = harness.input.tap(firstHole);
+  const sameB = harness.input.tap(firstHole);
+  // Let both callbacks reach the accepted lift while it is held.  The second
+  // same-hole callback must return without a rejection tween.
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.equal(harness.presentation.transfers.length, 1);
+  assert.equal(harness.presentation.rejections.length, 0);
+
+  // A distinct hole is allowed to begin before the first lifecycle settles;
+  // the per-hole guard must not become a global input lock.
+  const distinct = harness.input.tap(secondHole);
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.equal(harness.presentation.transfers.length, 2);
+
+  liftGate.resolve(true);
+  await Promise.all([sameA, sameB, distinct]);
+
+  harness.input.cancel();
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation completion.');
+});
+
+test('exit confirmation gates cancellation until the modal invokes confirm', async () => {
+  const harness = await startHarness(0, 0);
+  let confirm: (() => void) | null = null;
+  harness.presentation.exitConfirmationHandler = (callback) => { confirm = callback; };
+  let settled = false;
+  void harness.run.then(() => { settled = true; });
+  harness.input.cancel();
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.equal(settled, false, 'cancel must wait behind the visible confirmation modal');
+  assert.strictEqual(
+    harness.presentation.exitConfirmationReceiver,
+    harness.presentation,
+    'driver must invoke the class method with the concrete presentation receiver',
+  );
+  assert.ok(confirm);
+  confirm?.();
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation after confirmation.');
+  assert.equal(result.error.code, 'cancelled');
+});
+
+test('a distinct-hole burst completes every flight with unique destinations and a settled snapshot', async () => {
+  const harness = await startHarness(0, 0);
+  const legalIds = ScrewPuzzleDomain.fromPrepared(harness.prepared).legalTapIds();
+  const burst = legalIds.slice(0, 3).map((holeId) => Object.freeze({ holeId }));
+  assert.equal(new Set(burst.map((action) => action.holeId)).size, burst.length);
+  assert.ok(burst.length >= 2, 'level must expose at least two legal burst holes');
+
+  // Do not await each tap serially: this is the player-visible burst where
+  // independent legal holes may lift/flight/settle concurrently.
+  await Promise.all(burst.map((action) => harness.input.tap(action.holeId)));
+  assert.equal(harness.presentation.transfers.length, burst.length);
+  assert.equal(harness.presentation.transferFlights.length, burst.length);
+  const destinationKeys = harness.presentation.transferFlights.map((request) => {
+    const destination = request.transfer.destination;
+    return destination.kind === 'tray'
+      ? `tray:${destination.index}`
+      : `target-box:${destination.index}:${Math.max(
+        0,
+        Math.min(2, (request.snapshot.boxes[destination.index]?.committed ?? 0)
+          + (request.snapshot.boxes[destination.index]?.reserved ?? 0) - 1),
+      )}`;
+  });
+  assert.equal(new Set(destinationKeys).size, destinationKeys.length);
+  const settled = harness.physics.lastSnapshot;
+  assert.ok(settled);
+  assert.equal(settled.holes.some((hole) => hole.lifecycle === 'reserved'), false);
+  assert.ok(settled.holes.some((hole) => hole.lifecycle === 'removed'));
+
+  harness.input.cancel();
+  const result = await harness.run;
+  assert.equal(result.ok, false);
+  if (result.ok) assert.fail('Expected typed cancellation completion.');
+  assert.equal(result.error.code, 'cancelled');
+});
+
 test('replacement drain runs lift then one fly cue then flight for each tray screw', async () => {
   const level = mustValue(productionRepository().prepareForProduction(
     Object.freeze({ levelIndex: 0, randomSeed: 0 }) as ScrewPuzzleRunInput,
@@ -730,8 +819,16 @@ class FakePresentationPort implements CocosPresentationPort {
   nextReplacementShakeResult = true;
   nextReplacementTransitionResult = true;
   transferLiftGate: Deferred<boolean> | null = null;
+  exitConfirmationHandler: ((onConfirm: () => void) => void) | undefined;
+  exitConfirmationReceiver: FakePresentationPort | null = null;
 
   constructor(private readonly trace: string[] = []) {}
+
+  requestExitConfirmation(onConfirm: () => void): void {
+    this.exitConfirmationReceiver = this;
+    if (this.exitConfirmationHandler) this.exitConfirmationHandler(onConfirm);
+    else onConfirm();
+  }
 
   async mount(
     _level: Parameters<CocosPresentationPort['mount']>[0],

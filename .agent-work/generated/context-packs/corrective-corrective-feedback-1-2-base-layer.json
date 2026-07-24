@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-2-base-layer",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-2-base-layer.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 765,
+  "dependsOn": [],
+  "generatedAt": "2026-07-24T06:37:33.309Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/feedback-1.2-f12.md",
+      "purpose": "Failure feedback-1.2-f12: Feedback 1.2 requires responsive Base layout, exact exit/result states, native motion, and deterministic supplied result VFX.",
+      "required": true,
+      "sha256": "566735e75b3acd421286a8811dac7fce8fa1f58af6b672f298d4b9c7da234744",
+      "tokenEstimate": 765
+    }
+  ]
+}

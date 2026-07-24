@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "layerId": "gearbox",
   "agentId": "gearbox-agent",
-  "runtimeStatus": "running",
-  "activeTaskId": "corrective-feedback-1-1-gearbox",
-  "lastHydratedTaskId": "corrective-feedback-1-1-gearbox",
-  "lastHydratedAt": "2026-07-23T11:07:10.222Z"
+  "runtimeStatus": "stopped",
+  "activeTaskId": null,
+  "lastHydratedTaskId": "corrective-feedback-1-2-gearbox",
+  "lastHydratedAt": "2026-07-24T06:18:11.791Z"
 }

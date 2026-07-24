@@ -166,6 +166,10 @@ export class CocosGearboxLabComponent extends Component {
     view.setDesignResolutionSize(720, 1280, ResolutionPolicy.FIXED_WIDTH);
     applyPortraitPageBackground();
     this.#applyStaticText();
+    // Cocos Creator 3.8 Sprite does not expose the legacy flipX property.
+    // Apply the direction on the owning Node transform so the baked scene
+    // remains correct even before the controller reaches its first render.
+    this.#applyArrowOrientation();
     this.#bindControls();
     this.#setVisibleLayer('selector');
     this.#bridge = Object.freeze({
@@ -511,7 +515,9 @@ export class CocosGearboxLabComponent extends Component {
       }
       return node?.getComponent(Label) ?? null;
     };
-    const title = this.titleLabel ?? labelAt(['Title']);
+    const title = this.titleLabel
+      ?? labelAt(['Title'])
+      ?? labelAt(['SelectorShell', 'Title']);
     const instruction = this.instructionLabel ?? labelAt(['Instruction']);
     const firstClearHeading = this.firstClearHeadingLabel
       ?? labelAt(['FirstClearPanel', 'FirstClearHeading']);
@@ -562,16 +568,22 @@ export class CocosGearboxLabComponent extends Component {
     this.nextLevelButton.node.active = projection.arrows.nextAvailable;
     this.nextLevelButton.interactable =
       projection.arrows.nextAvailable && !running;
-    // The supplied selector arrow art points left. Mirror only the right
-    // navigation button at runtime so scene authoring cannot accidentally
-    // swap the visual direction while the typed previous/next commands stay
-    // unchanged.
-    const previousArrow = this.previousLevelButton.node.getComponent(Sprite);
-    const nextArrow = this.nextLevelButton.node.getComponent(Sprite);
-    if (previousArrow) previousArrow.flipX = false;
-    if (nextArrow) nextArrow.flipX = true;
+    this.#applyArrowOrientation();
     this.lockedStateCallout.active = projection.stateKind === 'locked';
     this.completedStateCallout.active = projection.stateKind === 'completed';
+  }
+
+  #applyArrowOrientation(): void {
+    const previousNode = this.previousLevelButton?.node;
+    const nextNode = this.nextLevelButton?.node;
+    if (previousNode) {
+      const scale = previousNode.scale;
+      previousNode.setScale(Math.abs(scale.x) || 1, scale.y, scale.z);
+    }
+    if (nextNode) {
+      const scale = nextNode.scale;
+      nextNode.setScale(-(Math.abs(scale.x) || 1), scale.y, scale.z);
+    }
   }
 
   #setVisibleLayer(view: 'selector' | 'base'): void {

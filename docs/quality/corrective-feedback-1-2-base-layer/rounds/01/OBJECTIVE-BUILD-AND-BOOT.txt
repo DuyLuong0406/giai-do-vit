@@ -1,0 +1,59 @@
+Quality check: qc-corrective-feedback-1-2-base-layer
+Producer task: corrective-feedback-1-2-base-layer
+Scenario: F12-BASE-BUILD
+Evidence mode: logic-only
+Recorded at: 2026-07-24
+Git HEAD at source verification: 9907dbc0882baf9ef5f43590e61f91f1fbd54a83
+Result: PASS
+
+Isolated source copy
+Root: C:\Users\CPU13197\AppData\Local\Temp\giai-do-vit-f12-final2-20260724-134400
+Files: 716
+Bytes: 4264448
+Tree SHA-256: 01d1cd7aa5b3f402c85bdce53180dfa505cffde2546bb9b02fb0f7c9064b52ab
+Included roots: assets, settings, profiles, extensions, package.json,
+package-lock.json, tsconfig.json, COCOS_CREATOR_VERSION, GAME_KIT_VERSION and
+.game-kit-version.json.
+
+Standalone artifact
+Root: C:\Users\CPU13197\AppData\Local\Temp\giai-do-vit-f12-final2-20260724-134400\build\feedback12-final2-candidate\web-mobile
+Files: 232
+Bytes: 9772814
+Tree SHA-256: 326c63b67c3b97bcf73dbd3d295ee5f313379714f706cd8d03ef63c7ba943221
+Digest algorithm for both roots: enumerate recursive files sorted by absolute
+FullName; preserve relative-path casing and normalize separators to slash;
+emit relative-path TAB lowercase-file-SHA256; join with LF and no trailing LF;
+SHA-256 the UTF-8 bytes without BOM.
+
+Build facts
+- Cocos Creator: 3.8.8
+- Platform: web-mobile production
+- Completion markers: 1
+- Fatal build errors: 0
+- CLI exit code: 36 (known Creator CLI behavior; the build completion marker
+  and complete artifact were independently checked)
+- index.html and required entry files: present
+- Launch scene: db://assets/app/gearbox/lab/GearboxLab.scene
+- Design resolution: 720 x 1280
+- Project bundles: internal, main, base-runtime
+- Feedback 1.2 yanhua assets: 13 of 13 present
+- Build stdout:
+  C:\Users\CPU13197\AppData\Local\Temp\giai-do-vit-f12-final2-20260724-134400\cocos-final2.stdout.log
+- Build stderr:
+  C:\Users\CPU13197\AppData\Local\Temp\giai-do-vit-f12-final2-20260724-134400\cocos-final2.stderr.log
+
+Objective in-app Browser boot smoke
+- Artifact served on localhost port 4182.
+- GearboxLab loaded and emitted Gearbox READY plus BASE_READY.
+- Responsive reload requested at 620 x 910; canvas backing size reported
+  619 x 909 and the same readiness markers were emitted.
+- Playable levels 1 through 6 were each selected. Challenge emitted BASE_ENTER
+  for each, and the real exit modal confirmed the cancel/return route.
+- Locked levels 7 through 10 each reported challengeEnabled=false. Four
+  Challenge taps emitted zero new challenge-requested events.
+- Level 10 reported nextAvailable=false.
+- Final browser warning count: 0.
+- Final browser error count: 0.
+
+Scope boundary: no screenshot, visual-fidelity verdict, typography verdict,
+game-feel verdict or balancing verdict was captured or evaluated.

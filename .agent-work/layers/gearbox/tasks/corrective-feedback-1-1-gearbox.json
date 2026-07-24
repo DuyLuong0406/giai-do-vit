@@ -3,7 +3,7 @@
   "id": "corrective-feedback-1-1-gearbox",
   "layerId": "gearbox",
   "kind": "corrective",
-  "status": "active",
+  "status": "invalidated",
   "title": "Correct Feedback 1.1 Gearbox arrow direction",
   "acceptanceIds": [
     "GBX-S3-UI-CATALOG-001",
@@ -62,5 +62,14 @@
   },
   "needsRevalidation": false,
   "causedByTaskId": "corrective-visual-gearbox-selector-menu",
-  "failureEvidencePath": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.1.md"
+  "failureEvidencePath": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.1.md",
+  "completionEvidencePaths": [
+    ".agent-work/layers/gearbox/receipts/corrective-visual-gearbox-selector-menu-20260723.json"
+  ],
+  "invalidation": {
+    "failureId": "F12-SEL-001",
+    "summary": "Feedback 1.2 requires exact selector arrow hierarchy/direction and title path bookkeeping; no gameplay contract change.",
+    "evidencePath": ".agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.2.md",
+    "invalidatedAt": "2026-07-24T06:05:44.421Z"
+  }
 }

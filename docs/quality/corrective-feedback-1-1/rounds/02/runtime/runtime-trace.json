@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-corrective-feedback-1-1",
+  "producerTaskId": "corrective-feedback-1-1-base-layer",
+  "scenarioId": "F11-BASE-OBJECTIVE-RUNTIME",
+  "evidenceMode": "logic-only",
+  "recordedAt": "2026-07-24T13:23:47.4561900+07:00",
+  "example": {
+    "command": "npm.cmd run example",
+    "exitCode": 0,
+    "score": 100,
+    "targetReached": true,
+    "actions": 3,
+    "battlePassProgress": 100,
+    "claimedTiers": [
+      1
+    ],
+    "softCoins": 250,
+    "pass": true
+  },
+  "cocosSkills": {
+    "health": {
+      "port": 1921,
+      "projectName": "giai-do-vit",
+      "editorVersion": "3.8.8",
+      "instanceId": "giaidovit_A4005F85",
+      "service": "CocosSkills",
+      "serverRunning": true
+    },
+    "debugErrors": {
+      "operation": "debug_get_errors",
+      "limit": 500,
+      "count": 0,
+      "pass": true
+    }
+  },
+  "scopeBoundary": "No screenshot, interactive visual inspection, viewport claim, visual verdict, game-feel verdict or balancing verdict was captured or evaluated."
+}

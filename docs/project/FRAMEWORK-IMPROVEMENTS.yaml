@@ -13,7 +13,7 @@ project:
   status: framework-reviewed
   startedAt: "2026-07-17T03:10:38.188Z"
   completedAt: "2026-07-23T14:25:36.7089690+07:00"
-  lastUpdatedAt: "2026-07-23T14:25:36.7089690+07:00"
+  lastUpdatedAt: "2026-07-24T13:56:55.9830971+07:00"
 ownership:
   writerLayerId: project
   writerAgentId: project-agent
@@ -964,6 +964,36 @@ checkpoints:
       changes remain proposed only. Logic-only QC adoption is explicitly partial
       because the shared merge is not yet released. Final handoff review is
       complete without claiming visual approval.
+  - id: corrective-feedback-1-2-20260724
+    kind: task
+    stageOrGate: Feedback 1.2 Base Layer and Gearbox corrective closeout
+    taskId: corrective-feedback-1-2-base-layer
+    reviewedAt: "2026-07-24T13:56:55.9830971+07:00"
+    outcome: entries-recorded
+    entryIds:
+      - FW-PROC-003
+      - FW-PROC-008
+      - FW-CAP-006
+    rationale: >-
+      Feedback 1.2 preserved the superseded Feedback 1.1 history and routed
+      linked corrective tasks back to the same stable Base Layer and Gearbox
+      writers. The corrective closes `F12-SEL-001`, `F12-LAYOUT-001`,
+      `F12-EXIT-001`, `F12-RESULT-001` and `F12-MOTION-001` with exact
+      regressions for selector direction, composed source art, responsive HUD
+      anchors, exit/result state, concurrent input, native physics teardown and
+      supplied one-shot VFX. Independent logic-only evidence reports 83 focused
+      tests and 13 game-art tests passing, the production example and exact
+      Cocos project instance clean, and a fresh 232-file Web Mobile artifact
+      booting Gearbox plus levels 1-10 with zero browser warnings/errors. This
+      extends the existing corrective/revalidation practice `FW-PROC-003`, the
+      engine-isolated adapter and explicit live-Cocos boundary in `FW-PROC-008`,
+      and the objective-versus-developer-manual evidence split in `FW-CAP-006`;
+      it exposes no distinct reusable framework root cause. The remaining visual
+      comparison is developer-owned and no screenshot, typography, animation
+      feel, pixel-parity or visual PASS claim is made. Evidence is owned by
+      `.agent-work/layers/base-layer/failures/feedback-1.2-f12.md`,
+      `.agent-work/layers/gearbox/failures/visual-review-selector-menu-20260724-feedback-1.2.md`
+      and `docs/quality/corrective-feedback-1-2-base-layer/rounds/01/VERIFICATION.md`.
 entries:
   - id: FW-VAL-001
     category: validator

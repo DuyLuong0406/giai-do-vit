@@ -5,7 +5,7 @@
   "producerLayerId": "gearbox",
   "reviewerLayerId": "quality-control",
   "evidenceMode": "logic-only",
-  "status": "ready-for-implementation",
+  "status": "passed",
   "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
   "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
   "verificationPlanPath": "docs/quality/corrective-feedback-1-1/VERIFICATION-PLAN.md",
@@ -13,6 +13,43 @@
   "executionPreflightPath": "docs/quality/corrective-feedback-1-1/EXECUTION-PREFLIGHT.md",
   "executionPreflightSha256": "9a58446ac24b1141fa196782ea7d03ccf29320a5013114da870d5fbb1f6b6768",
   "preflightStatus": "pass",
-  "reviewRounds": [],
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-1/LOGIC-VERIFICATION.md",
+      "verificationReportSha256": "bac2226c58c7dce5607494b34f38d95a5c0b28349b2bc76d08509a7ccc444763",
+      "scenarioIds": [
+        "F11-SEL-001"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/EXECUTION-PREFLIGHT.md",
+            "sha256": "9a58446ac24b1141fa196782ea7d03ccf29320a5013114da870d5fbb1f6b6768"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/RESOURCE-REPORT.md",
+            "sha256": "0ff88c69fdee45eefd8aab6e9656a5454cfbea0a8be1fe049e62413ca319d04b"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-1/TARGET-OUTPUT.md",
+            "sha256": "4e26f9338a4237b2173d7b2205faaf921a6aba2da2d2c8d3126a44e346b0f47c"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-24T06:05:00.482Z"
+    }
+  ],
   "findings": []
 }
