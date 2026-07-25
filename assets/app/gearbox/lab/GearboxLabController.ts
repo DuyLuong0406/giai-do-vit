@@ -79,10 +79,10 @@ export interface GearboxLabControllerScenario {
 export const DEFAULT_GEARBOX_LAB_SCENARIO =
   Object.freeze<GearboxLabControllerScenario>({
     schemaVersion: GEARBOX_LAB_SCENARIO_SCHEMA_VERSION,
-    scenarioId: 'default-in-progress-level-6',
-    levelIndex: 5,
+    scenarioId: 'default-fresh-level-1',
+    levelIndex: 0,
     randomSeed: 18,
-    currentPlayableLevelIndex: 5,
+    currentPlayableLevelIndex: 0,
     commandMode: 'success',
     saveMode: 'success',
   });

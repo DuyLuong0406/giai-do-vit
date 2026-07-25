@@ -1,0 +1,26 @@
+Feedback 2.0 producer verification
+
+Focused source/scene contract
+command: node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage3/cocos-gearbox-lab-source-contract.test.ts
+result: PASS; 5 passed, 0 failed, 0 skipped
+
+Focused controller/projection contract
+command: node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage3/cocos-gearbox-lab-controller.test.ts
+result: PASS; 9 passed, 0 failed, 0 skipped
+
+Stage 3 Gearbox
+command: node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage3/*.test.ts
+result: PASS; 30 passed, 0 failed, 0 skipped
+
+Complete Gearbox — native transform-types
+command: node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage1/*.test.ts test/gearbox/stage3/*.test.ts
+result: PASS; 40 passed, 0 failed, 0 skipped
+
+Complete Gearbox — tsx fallback
+command: COCOS_TYPESCRIPT_RUNTIME=tsx node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage1/*.test.ts test/gearbox/stage3/*.test.ts
+result: PASS; 40 passed, 0 failed, 0 skipped
+
+Related integration/retention
+command: node tools/run-typescript.mjs --test --test-isolation=none test/integration/stage5/*.test.ts test/retention/level-progression/stage1/*.test.ts test/retention/level-progression/stage4/*.test.ts
+result: PASS; 21 passed, 0 failed, 0 skipped
+note: the expected injected "storage offline" diagnostic is emitted by the passing persistence-failure containment scenario.

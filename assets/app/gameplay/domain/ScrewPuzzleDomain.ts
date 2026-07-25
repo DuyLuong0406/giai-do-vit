@@ -369,7 +369,7 @@ export class ScrewPuzzleDomain {
     if (!hole) return rejected(holeId, 'hole-not-found');
     if (hole.lifecycle !== 'present') return rejected(holeId, 'hole-unavailable');
     const plate = this.#plates.get(hole.definition.plateId);
-    if (!plate || !isPlateActive(plate) || !this.#isTappableLayer(plate.layerIndex)) {
+    if (!plate || !isPlateActive(plate)) {
       return rejected(holeId, 'plate-not-tappable');
     }
     const blockers = Array.from(this.#coverageByHole.get(holeId) ?? []).filter(
@@ -795,7 +795,6 @@ export class ScrewPuzzleDomain {
         return hole?.lifecycle === 'present'
           && plate !== undefined
           && isPlateActive(plate)
-          && this.#isTappableLayer(plate.layerIndex)
           && !Array.from(this.#coverageByHole.get(definition.id) ?? []).some(
             (plateId) => {
               const blocker = this.#plates.get(plateId);
@@ -825,9 +824,7 @@ export class ScrewPuzzleDomain {
     const tappablePlateIds = this.#seed.board.plates
       .filter((plate) => {
         const state = this.#plates.get(plate.id);
-        return state !== undefined && isPlateActive(state)
-        && topActiveLayer !== null
-        && plate.layerIndex >= topActiveLayer - 1;
+        return state !== undefined && isPlateActive(state);
       })
       .map((plate) => plate.id);
     const dynamicPlateIds = this.#seed.board.plates
@@ -1142,10 +1139,6 @@ export class ScrewPuzzleDomain {
     return top;
   }
 
-  #isTappableLayer(layerIndex: number): boolean {
-    const top = this.#topActiveLayer();
-    return top !== null && layerIndex >= top - 1;
-  }
 }
 
 function assertSeed(seed: Readonly<DomainSeed>): void {

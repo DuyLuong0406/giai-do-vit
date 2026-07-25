@@ -42,8 +42,8 @@
       "path": "assets/app/gameplay/domain/ScrewPuzzleDomain.ts",
       "purpose": "Transactional screw puzzle state, lifecycle settlement, live coverage and terminal guards.",
       "required": true,
-      "sha256": "374aa6ca63383d1f6e268be9b07e654eda07a584121fc9d429a034ec43a3527a",
-      "tokenEstimate": 10606
+      "sha256": "374071a2fc236e6304047f5e61e313290b8d814a820b7d4fe7a10ba4cc7590b5",
+      "tokenEstimate": 10524
     },
     {
       "path": "assets/app/gameplay/domain/ScrewPuzzleSolver.ts",
@@ -77,8 +77,8 @@
       "path": "test/base-layer/stage2/domain-transactions.test.ts",
       "purpose": "Transactions, live contacts, plate lifecycle, settlement and terminal guard regressions.",
       "required": true,
-      "sha256": "0b4e22d8c9af52abc4a323765a352bae97f4dfed9857c318d4ead51cfd8559f9",
-      "tokenEstimate": 6023
+      "sha256": "8434b134f7bd39205675261baca9ec30a37560f10a252c0704509778a247627d",
+      "tokenEstimate": 8047
     },
     {
       "path": "test/base-layer/stage2/solver-replay.test.ts",
@@ -102,5 +102,5 @@
       "tokenEstimate": 1321
     }
   ],
-  "generatedAt": "2026-07-24T09:40:53.858Z"
+  "generatedAt": "2026-07-25T12:33:51.533Z"
 }

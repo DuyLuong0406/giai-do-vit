@@ -2,10 +2,10 @@
 
 const DEFAULT_SCENARIO = Object.freeze({
   schemaVersion: 1,
-  scenarioId: 'default-in-progress-level-6',
-  levelIndex: 5,
+  scenarioId: 'default-fresh-level-1',
+  levelIndex: 0,
   randomSeed: 18,
-  currentPlayableLevelIndex: 5,
+  currentPlayableLevelIndex: 0,
   commandMode: 'success',
   saveMode: 'success',
 });
@@ -21,7 +21,7 @@ module.exports = Editor.Panel.define({
         <ui-button id="next">Next</ui-button>
       </div>
       <div class="row">
-        <ui-input id="level" value="5"></ui-input>
+        <ui-input id="level" value="0"></ui-input>
         <ui-button id="select">Select</ui-button>
       </div>
       <div class="row">

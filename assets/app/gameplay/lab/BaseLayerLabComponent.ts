@@ -80,7 +80,7 @@ export class BaseLayerLabComponent extends Component {
     });
     input.on(Input.EventType.KEY_DOWN, this.#onKeyDown, this);
     this.#log('KEYBOARD_READY', {
-      bindings: 'Digit1..Digit0=level, ArrowLeft/ArrowRight=select, Enter=run, Escape=cancel',
+      bindings: 'Digit1..Digit0=level, ArrowLeft/ArrowRight=select, Enter=run, Escape=cancel, D=diagnostics',
       levelIndex: this.levelIndex,
       randomSeed: this.randomSeed,
     });
@@ -290,6 +290,12 @@ export class BaseLayerLabComponent extends Component {
     }
     if (event.keyCode === KeyCode.ENTER) {
       this.runSelected();
+      return;
+    }
+    if (event.keyCode === KeyCode.KEY_D) {
+      this.#log('DIAGNOSTICS', {
+        diagnostics: this.baseLayer?.runtimeDiagnostics() ?? null,
+      });
       return;
     }
     if (event.keyCode === KeyCode.ESCAPE) this.stopRun();

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-corrective-feedback-1-7-base-stale-screw-flash",
+  "round": 1,
+  "evidenceMode": "logic-only",
+  "capturedBy": "main-orchestrator",
+  "independentlyAuditedBy": "quality-control-agent",
+  "captureMethod": "Cocos Skills REST compilation/error checks plus objective standalone boot trace; no images",
+  "projectIdentity": {
+    "service": "CocosSkills",
+    "project": "giai-do-vit",
+    "projectPath": "D:/downloads/CocosProjects/giai-do-vit-dev-lf",
+    "editorVersion": "3.8.8",
+    "instance": "giaidovit_A0992E37",
+    "mode": "full-auto"
+  },
+  "productionCompilation": {
+    "assetRefresh": "success",
+    "debugErrorCount": 0,
+    "reviewedSourceHashes": {
+      "CocosBaseRunDriver.ts": "c86fae8c64eaf7c335baf8bc23b8f062310b70d4265dd1f11aa2c697da2d0ddc",
+      "CocosBaseScenePorts.ts": "2794c094ed008ecbc54beef2d65cdbe98a731952bad209f9635904858a86c438"
+    }
+  },
+  "standaloneBoot": {
+    "artifact": "build/web-mobile-f20",
+    "documentReadyState": "complete",
+    "canvasCount": 1,
+    "browserErrorCount": 0,
+    "browserWarningCount": 0
+  },
+  "deterministicHeldWindowCoverage": {
+    "postDepartureDestinationsRetiredBeforeWait": "pass",
+    "maintenanceSyncCannotReactivate": "pass",
+    "coverageContactSyncCannotReactivate": "pass",
+    "siblingReplacementSettledSyncCannotReactivate": "pass",
+    "successfulEntryContainsNoStaleOwnership": "pass",
+    "rollbackRestoresExactDestinationsAndActiveStateOnce": "pass",
+    "evidenceBucket": "logic/test-output.txt"
+  },
+  "recordedBoundary": "The shipped UI does not expose a public control that pauses a replacement inside the post-departure wait. The race window is therefore exercised by the deterministic production helper/port regression, while this runtime bucket independently proves that the exact reviewed production sources compile, refresh and boot in Cocos and standalone with zero reported errors.",
+  "errors": {
+    "cocos": 0,
+    "browser": 0,
+    "fatal": 0,
+    "uncaught": 0
+  },
+  "result": "pass"
+}

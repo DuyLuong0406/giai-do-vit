@@ -1,0 +1,48 @@
+Feedback 1.6 producer verification
+
+1) Focused controller/source contract
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage3/cocos-gearbox-lab-controller.test.ts test/gearbox/stage3/cocos-gearbox-lab-source-contract.test.ts
+Result: PASS; 13 passed, 0 failed, 0 skipped.
+
+2) Complete Gearbox Stage 3
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage3/*.test.ts
+Result: PASS; 29 passed, 0 failed, 0 skipped.
+
+3) Relevant persistence/integration
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/integration/stage5/*.test.ts test/retention/level-progression/stage1/*.test.ts test/retention/level-progression/stage4/*.test.ts
+Result: PASS; 21 passed, 0 failed, 0 skipped.
+Note: the printed "storage offline" SaveCoordinator diagnostic is the expected typed failure injection in INT-S5-005; the test passed.
+
+4) Combined Gearbox and persistence boundary
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/gearbox/stage1/*.test.ts test/gearbox/stage3/*.test.ts test/integration/stage5/*.test.ts test/retention/level-progression/stage1/*.test.ts test/retention/level-progression/stage4/*.test.ts
+Result: PASS; 60 passed, 0 failed, 0 skipped.
+
+5) Game-art contracts
+Command:
+node --test tools/test/game-art-contracts.test.mjs tools/test/game-art-batch.test.mjs
+Result: PASS; 13 passed, 0 failed, 0 skipped.
+
+6) Vertical-slice example
+Command:
+node tools/run-typescript.mjs examples/vertical-slice/run.ts
+Result: PASS; deterministic example completed.
+
+7) Documentation/workspace/scoped source validation
+Commands:
+node .agents/skills/develop-game-in-stages/scripts/validate-layered-docs.mjs .
+node tools/agent-workspace.mjs validate --project . --json
+git -c core.safecrlf=false diff --check -- assets/app/gearbox docs/gearbox test/gearbox extensions/gearbox-lab docs/evidence/gearbox/selector-ui
+Result: PASS; layered docs valid; workspace valid=true/errors=0; scoped diff check clean. Active-output repin warnings remain expected until orchestrator/QC lifecycle work.
+
+Covered objective facts:
+- cold boot Level 1 playable/Challenge enabled;
+- Level 2 initially locked;
+- fresh Reset/reconstruction discards prior selection/mock progression;
+- Level 1 pass unlocks and runs Level 2 in the same session;
+- runtime/component/editor defaults agree;
+- bounds remain exact 0..9 without wrap;
+- retention save/reload, replay, unlock and catalog completion still pass.

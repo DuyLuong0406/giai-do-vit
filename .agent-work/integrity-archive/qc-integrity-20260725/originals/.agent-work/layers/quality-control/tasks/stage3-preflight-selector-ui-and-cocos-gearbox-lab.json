@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "stage3-preflight-selector-ui-and-cocos-gearbox-lab",
+  "layerId": "quality-control",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Prepare logic-only QC preflight for the Stage 3 selector and Cocos GearboxLab",
+  "acceptanceIds": [
+    "QC-S3-APPROVAL-001",
+    "QC-S3-PLAN-001",
+    "QC-S3-PREFLIGHT-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "quality-control",
+    "gearbox",
+    "stage3-gearbox-opening-handoff",
+    "stage3-selector-inventory-output"
+  ],
+  "tokenBudget": 180000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-reconfigure-and-review-base-logic-only",
+      "stage3-implement-two-phase-gearbox-core",
+      "stage3-inventory-selector-ui",
+      "stage3-adopt-approved-logic-only-qc-contract"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/VERIFICATION-PLAN.md",
+    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/EXECUTION-PREFLIGHT.md",
+    ".agent-work/quality/qc-stage3-selector-ui-and-cocos-gearbox-lab.json"
+  ]
+}

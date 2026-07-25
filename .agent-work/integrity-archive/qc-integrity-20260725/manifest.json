@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-integrity-20260725",
+  "status": "archived-untrusted",
+  "createdAt": "2026-07-25T12:00:00+07:00",
+  "approvalEvidence": "tự động approve",
+  "adoptionPath": "docs/project/QC-INTEGRITY-RECOVERY-ADOPTION-20260725.md",
+  "rules": {
+    "originalBytesPreserved": true,
+    "missingEvidenceRecreated": false,
+    "recordedHashesRepinned": false,
+    "archivedPassMaySatisfyCompletion": false
+  },
+  "files": [
+    {
+      "path": ".agent-work/framework-requests/cocos-skills-builder-message-v1.json",
+      "sha256": "264519ca13f206efe682400e00d3abc89579aa0e05506ab653b25aa40942f2a8",
+      "bytes": 1555
+    },
+    {
+      "path": ".agent-work/generated/context-packs/stage2-base-production-resource-target.json",
+      "sha256": "5f7371021bc11ce50f6785aeb703dca5845627f36adcfa4d35de01667bd8825d",
+      "bytes": 5820
+    },
+    {
+      "path": ".agent-work/layers/base-layer/tasks/stage2-implement-base-layer-ten-levels.json",
+      "sha256": "e1fb69908667f7261dffcdff722edca4e56d199056eb52dff2d98ad6725f319a",
+      "bytes": 1797
+    },
+    {
+      "path": ".agent-work/layers/gearbox/tasks/stage3-implement-selector-ui-and-cocos-gearbox-lab.json",
+      "sha256": "7d3d77f9f2972701c0462605732aec858ca45c524252b35f9b1e5d25d21eebdd",
+      "bytes": 2783
+    },
+    {
+      "path": ".agent-work/layers/gearbox/tasks/corrective-feedback-1-3-gearbox.json",
+      "sha256": "479a6f5625548720b3a721fa22e407de7a5ed944032125873d9238f1568ae4d5",
+      "bytes": 2676
+    },
+    {
+      "path": ".agent-work/layers/quality-control/tasks/stage2-preflight-base-layer-ten-levels.json",
+      "sha256": "5773bbb2f38fae6660b1fa9c0001a26b018e45a5551f0bb74410860e9228c47f",
+      "bytes": 1462
+    },
+    {
+      "path": ".agent-work/layers/quality-control/tasks/stage2-reconfigure-and-review-base-logic-only.json",
+      "sha256": "82395cb93d3f8adbdd63918f78607d9f09d88149de798a3a0e8c0ec47e8ca82c",
+      "bytes": 1394
+    },
+    {
+      "path": ".agent-work/layers/quality-control/tasks/stage3-preflight-selector-ui-and-cocos-gearbox-lab.json",
+      "sha256": "4f0bd6e1b4a6817561a012132292a1a2fc76e8ad58a2c4b0e3914965bdd419a5",
+      "bytes": 1315
+    },
+    {
+      "path": ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+      "sha256": "335f4bb9a2bf2b379e7459575402bb6d2a99e6f5f88390a87462d540325766c3",
+      "bytes": 2616
+    },
+    {
+      "path": ".agent-work/quality/qc-stage3-selector-ui-and-cocos-gearbox-lab.json",
+      "sha256": "f752ddcc1cb6b001b91a440d9edaf8a64e123de1a86fca1eb6372378d0974358",
+      "bytes": 4348
+    }
+  ]
+}

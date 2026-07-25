@@ -1,0 +1,98 @@
+Feedback 1.5 independent QC - round 02 build evidence
+Date: 2026-07-25
+Task: corrective-feedback-1-5-replacement-occlusion-parity
+Evidence mode: logic-only; no images or subjective visual claim
+
+RESULT: PASS
+
+Fresh build
+-----------
+Creator executable:
+C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe
+
+Command options:
+--project D:\downloads\CocosProjects\giai-do-vit-dev-lf
+--build "platform=web-mobile;debug=false;md5Cache=false;outputName=web-mobile-f18;startScene=6b8aa9a4-8892-4c8d-9f4e-e57e43c2b735;logDest=project://temp/builder/log/web-mobile-f18.log"
+
+Creator process exit code: 36 (Creator 3.8.8 BUILD_SUCCESS contract)
+Build log result: Finished in 22 s; builder:build-project-total=22026 ms
+Creator version: 3.8.8
+Platform/debug: web-mobile/false
+Output: build/web-mobile-f18
+Launch scene: db://assets/app/gearbox/lab/GearboxLab.scene
+Project bundles: internal, main, base-runtime
+Main bundle scenes:
+- db://assets/app/gameplay/lab/BaseLayerLab.scene
+- db://assets/app/gearbox/lab/GearboxLab.scene
+
+Artifact inventory
+------------------
+Files: 232
+Bytes: 9,783,767
+Path+size manifest SHA-256:
+9c1a2671e085dcc1407123fa4c8da969af761297ee9eae14a74175c396c4cd94
+
+Content SHA-256:
+- index.html: b7d94252fd86accb2d516208f661cadcc829b2da9c6c1c60886df3e042f4cbba
+- src/settings.json: 4272e364a3e6ecd7d7ea1a67ba21b06572c41fbff3124cb0bb22b9fcf554319f
+- assets/main/config.json: 3b64344d0873901d08a6cd01f8bd8bf3f4d3ba8aec296ce76a511ecc1df5cbb8
+- assets/main/index.js: c49b7f4821df4a3f7c4ccb7b4134c97340a29066927a9743576bb61f1afe9165
+- src/chunks/bundle.js: 2250d792f0d23aa6d23a64d0c66dcd953b3010b1d64434062df6a9e450ee5197
+- assets/base-runtime/config.json: 2184b7f649912b2ee9bf542a79317c0f2102091c5abc40cbd04745fb545ff812
+- assets/base-runtime/index.js: 3999cda4820355404d02936ab06150cef929791f91d514574b3145d3cf733fb2
+- temp/builder/log/web-mobile-f18.log: fce9834ce35df1a3e89d0f81f25bf70cdad458310ab447cb8af8f57667d2364c
+
+Full content-tree hashing was attempted independently twice but exceeded the bounded 30/120-second read windows on this Windows filesystem. The complete path+size inventory plus hashes of entry, settings, both runtime bundles and build log bind the checked artifact without overstating an unavailable full-tree content hash.
+
+Build-log caveat
+----------------
+One debug-level line says the child build-script process exited with SIGTERM. It occurs after:
+- Copy externalScripts success
+- Build project script in 10369 ms success
+
+The next line selects the cached engine, the remaining build stages succeed, Asset DB resumes, the overall task finishes in 22 seconds and the Creator process returns BUILD_SUCCESS=36. This is recorded as child-worker teardown after successful script generation, not as a failed build verdict.
+
+Source identity
+---------------
+HEAD: d1291e85175cf9da62fde2e79aa7563170acb1b9
+Branch: codex/giai-do-vit-staged-port
+Worktree: dirty; this build intentionally contains the reviewed uncommitted corrective source.
+Reviewed producer source/test manifest SHA-256:
+395bcdafdea300f2714d0a375f32905244a817f0708067ef6e4545eb71b8afc1
+
+Relevant dirty paths reviewed:
+- assets/app/gameplay/domain/ScrewPuzzleDomain.ts
+- assets/app/gameplay/lab/BaseLayerLabComponent.ts
+- assets/app/gameplay/presentation/CocosBaseLayerComponent.ts
+- assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+- assets/app/gameplay/presentation/CocosBaseScenePorts.ts
+- test/base-layer/stage2/cocos-adapters.test.ts
+- test/base-layer/stage2/cocos-components.test.ts
+- test/base-layer/stage2/domain-transactions.test.ts
+- docs/base-layer/FEEDBACK-1.5-CORRECTIVE.md
+- docs/base-layer/FEEDBACK-1.5-DIAGNOSTICS-ADDENDUM.md
+- docs/base-layer/FEEDBACK-1.5-EVIDENCE-GAP-RECEIPT.md
+- docs/base-layer/FEEDBACK-1.5-INTEGRATED-DIAGNOSTICS-RECEIPT.md
+- profiles/v2/packages/builder.json
+
+Standalone objective smoke
+--------------------------
+Served entry: http://127.0.0.1:8766/
+Artifact served: exact build/web-mobile-f18 directory
+Boot markers:
+- [GIAI_DO_VIT_BASE_LAB_READY]
+- [GIAI_DO_VIT_GEARBOX_LAB:READY] scenarioId=default-in-progress-level-6, selectedLevelIndex=5
+
+Objective input:
+- Challenge enters Level 6.
+- One top-layer screw tap is accepted.
+- Present-screw count changes 3 -> 2 for the sampled owner.
+- Confirmed return emits cleanup=settled-idempotent and returns to Gearbox.
+
+Console:
+- errors: 0
+- fatal: 0
+- uncaught: 0
+- warnings after boot: 0
+
+No screenshot, viewport claim or subjective presentation judgment was made.

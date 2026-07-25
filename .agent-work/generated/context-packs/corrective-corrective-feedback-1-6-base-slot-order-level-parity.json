@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-6-base-slot-order-level-parity",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-6-base-slot-order-level-parity.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 774,
+  "dependsOn": [],
+  "generatedAt": "2026-07-25T08:33:37.335Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/feedback-1.6-slot-render-order-level-parity-20260725.md",
+      "purpose": "Failure F16-BASE-SLOT-ORDER-001: Temporary tray slots render over the board; levels 1-10 require objective parity revalidation.",
+      "required": true,
+      "sha256": "95f05c3b7206c6f1731b43988361603b5219b139d4cefe0e4bc7893a7d70fc92",
+      "tokenEstimate": 774
+    }
+  ]
+}

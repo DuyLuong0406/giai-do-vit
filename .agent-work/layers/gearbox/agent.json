@@ -4,6 +4,6 @@
   "agentId": "gearbox-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "corrective-feedback-1-3-gearbox",
-  "lastHydratedAt": "2026-07-24T07:54:15.395Z"
+  "lastHydratedTaskId": "corrective-feedback-2-0-gearbox-level-one-previous-button",
+  "lastHydratedAt": "2026-07-25T14:02:28.608Z"
 }

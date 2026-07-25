@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-corrective-feedback-1-4-base-reference-parity",
+  "round": 1,
+  "evidenceMode": "logic-only",
+  "verdict": "pass",
+  "reviewer": "quality-control-agent",
+  "reviewedOn": "2026-07-25",
+  "screenshots": [],
+  "subjectiveDimensionsAssessed": [],
+  "artifacts": {
+    "verification": {
+      "path": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/VERIFICATION.md",
+      "sha256": "0afc01a787de0408ba386cfa367364310532053b07f1628b5251ed1d6b6c7669",
+      "bytes": 2886
+    },
+    "logic": {
+      "path": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/logic/test-output.txt",
+      "sha256": "4b1b8a949713d640ef9d91d57d156cb889e909332d768384ab9463b73a8a5d86",
+      "bytes": 4318
+    },
+    "runtime": {
+      "path": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/runtime/cocos-runtime-trace.json",
+      "sha256": "f65ec33d7cdc710dbd2747e627cb83249a2650439469d45bac2bd63af479dd3c",
+      "bytes": 5065
+    },
+    "build": {
+      "path": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/build/build-and-boot.txt",
+      "sha256": "90dfda5b358cae7083e2feed6f1ac80f6787b069e039d78594512ac8f1041dcc",
+      "bytes": 2413
+    }
+  },
+  "checks": {
+    "logic": "pass",
+    "runtime": "pass",
+    "build": "pass"
+  },
+  "scenarioIds": [
+    "F14-DYNAMIC-PLATES",
+    "F14-SCREW-PINS",
+    "F14-PLATE-HOLES",
+    "F14-LIVE-COVERAGE",
+    "F14-PLATE-ALPHA",
+    "F14-PROGRESS",
+    "F14-REGRESSION"
+  ],
+  "manualVisualReviewOwner": "developer",
+  "manualVisualReviewStatus": "outside-qc-unassessed"
+}

@@ -12,8 +12,8 @@
       "path": "AGENTS.md",
       "purpose": "Repository operating rules.",
       "required": true,
-      "sha256": "fea097553dcd6b6bf82d37861bcf99d8c24bd48c9d19911fd89bd286a06a745f",
-      "tokenEstimate": 3210
+      "sha256": "c0a2b2c349e7020ea8618ca404c298cf08acc1619aca47517e6651b425a3d151",
+      "tokenEstimate": 3180
     },
     {
       "path": "docs/project/SCOPE.md",
@@ -47,9 +47,9 @@
       "path": "docs/project/FRAMEWORK-BOUNDARY.md",
       "purpose": "Snapshot-only repository boundary and approved framework-change workflow.",
       "required": true,
-      "sha256": "39521329f0d24caf1a1995e736137b993714e5ae416261cec03bdc8a00f9572c",
-      "tokenEstimate": 826
+      "sha256": "ca06cc4b0ebef10f08a62b21f6a71bd988802d5aa8d0dc105fb0fdd7a27c9651",
+      "tokenEstimate": 818
     }
   ],
-  "generatedAt": "2026-07-24T10:13:37.469Z"
+  "generatedAt": "2026-07-25T02:47:46.124Z"
 }

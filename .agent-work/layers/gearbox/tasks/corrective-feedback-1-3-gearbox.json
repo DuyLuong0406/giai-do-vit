@@ -3,7 +3,7 @@
   "id": "corrective-feedback-1-3-gearbox",
   "layerId": "gearbox",
   "kind": "corrective",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Correct Feedback 1.3 Gearbox selector arrow render order",
   "acceptanceIds": [
     "F13-SEL-Z-001",
@@ -67,10 +67,16 @@
     "qualityCheckId": "qc-corrective-feedback-1-3-gearbox",
     "evidenceMode": "logic-only"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "causedByTaskId": "corrective-feedback-1-2-gearbox",
   "failureEvidencePath": ".agent-work/layers/gearbox/failures/feedback-1.3-selector-arrows-20260724.md",
   "completionEvidencePaths": [
     ".agent-work/layers/gearbox/receipts/corrective-feedback-1-3-gearbox-20260724.json"
-  ]
+  ],
+  "invalidation": {
+    "failureId": "F16-GBX-START-L1-001",
+    "summary": "Shipped GearboxLab cold boot and Reset select Level 6 instead of developer-required Level 1.",
+    "evidencePath": ".agent-work/layers/gearbox/failures/feedback-1.6-start-level-one-20260725.md",
+    "invalidatedAt": "2026-07-25T08:33:52.544Z"
+  }
 }

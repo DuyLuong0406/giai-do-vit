@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "failureId": "F20-GBX-L1-PREVIOUS-FLASH-001",
+  "hydration": {
+    "taskId": "corrective-feedback-2-0-gearbox-level-one-previous-button",
+    "readOrderCompleted": 47,
+    "readOrderTotal": 47,
+    "mutatedBeforeCompletion": false
+  },
+  "cocos": {
+    "service": "CocosSkills",
+    "skillsVersion": "1.3.0",
+    "mode": "full-auto",
+    "projectName": "giai-do-vit",
+    "projectPath": "D:\\downloads\\CocosProjects\\giai-do-vit-dev-lf",
+    "editorVersion": "3.8.8",
+    "instanceId": "giaidovit_A0992E37",
+    "port": 1921
+  },
+  "sceneMutation": {
+    "method": "Cocos Skills REST node_set_active",
+    "sceneSaveSucceeded": true,
+    "editorSaveAllSucceeded": true,
+    "previousLevelButton": {
+      "path": "BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/PreviousLevelButton",
+      "uuid": "6a8ytfNAtAwKnsK3Sb+mzk",
+      "active": false
+    },
+    "nextLevelButton": {
+      "path": "BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/NextLevelButton",
+      "uuid": "f9n6DM2jpMpZAZljj0IKyq",
+      "active": true
+    }
+  },
+  "sourceContract": {
+    "pendingInitializerRunsBeforeSelectorVisibility": true,
+    "pendingInitializerRunsBeforeAsyncInitialization": true,
+    "pendingInitializerHidesPrevious": true,
+    "pendingInitializerKeepsPreviousNoninteractive": true,
+    "pendingInitializerKeepsNextNoninteractive": true,
+    "renderSelectorOwnsPreviousVisibility": "projection.arrows.previousAvailable",
+    "renderSelectorOwnsNextVisibility": "projection.arrows.nextAvailable"
+  },
+  "projectionFacts": {
+    "level1": {
+      "selectedLevelIndex": 0,
+      "previousAvailable": false,
+      "nextAvailable": true
+    },
+    "level2": {
+      "selectedLevelIndex": 1,
+      "previousAvailable": true,
+      "nextAvailable": true
+    }
+  },
+  "sha256": {
+    "assets/app/gearbox/lab/GearboxLab.scene": "7f7db0647225a50e4541e3d1cef6fd976c28a7e91e4254a904b8e54ce92d463b",
+    "assets/app/gearbox/lab/CocosGearboxLabComponent.ts": "a5c3b3c82bc76a25d138ec716dbfb620625b03a096eff655cefa20760e7ba739",
+    "test/gearbox/stage3/cocos-gearbox-lab-source-contract.test.ts": "df26e2b8809efc3ffbde04db8e22045e1bf46f3f3933c8b6d26bc46cde2cc04c",
+    "test/gearbox/stage3/cocos-gearbox-lab-controller.test.ts": "6bfa6975df3db81c7c127bac98861a5aab61a433bac130a1eaa69aab9b587dd7"
+  }
+}

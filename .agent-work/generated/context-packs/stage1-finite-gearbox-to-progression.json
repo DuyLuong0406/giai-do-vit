@@ -57,9 +57,9 @@
       "path": "docs/gearbox/ACCEPTANCE.md",
       "purpose": "Exact progression behavior required by Gearbox acceptance traces.",
       "required": true,
-      "sha256": "dc646d1d0f4da8346142c29a54586e792286852f7b5f22cae1355baf2705551a",
-      "tokenEstimate": 1918
+      "sha256": "83bcd13df0685bed563e28c54a7e37ecc559275eb3eaa87d0c48448ad94ef649",
+      "tokenEstimate": 2759
     }
   ],
-  "generatedAt": "2026-07-24T10:13:38.050Z"
+  "generatedAt": "2026-07-25T14:26:46.328Z"
 }

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-7-base-stale-screw-flash",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-7-base-stale-screw-flash.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1684,
+  "dependsOn": [],
+  "generatedAt": "2026-07-25T10:35:33.970Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/feedback-1.7-stale-screw-flash-20260725.md",
+      "purpose": "Failure F17-STALE-SCREW-001: Old target-box destination mappings can reactivate departed occupant screws during an interleaved replacement sync.",
+      "required": true,
+      "sha256": "1c64a776664789a4a0a5a37b2e5be56bbe94a2dd9e82ea34fc38d94f9c3938db",
+      "tokenEstimate": 1684
+    }
+  ]
+}

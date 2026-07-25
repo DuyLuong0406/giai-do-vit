@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-4-base-reference-parity",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-4-base-reference-parity.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 841,
+  "dependsOn": [],
+  "generatedAt": "2026-07-25T03:55:39.732Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/feedback-1.4-reference-parity-20260725.md",
+      "purpose": "Failure F14-REFERENCE-PARITY-001: PDF/reference audit disproves current Base parity for hole rendering, live plate/screw physics, coverage synchronization and vertical progress fill.",
+      "required": true,
+      "sha256": "b8e65a2cca6421a66ebe6b54093a9819601a971f222a67b755c9ac36af37122f",
+      "tokenEstimate": 841
+    }
+  ]
+}

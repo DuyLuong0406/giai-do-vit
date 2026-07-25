@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-corrective-feedback-1-6-base-slot-order-level-parity",
+  "round": 1,
+  "evidenceMode": "logic-only",
+  "capturedBy": "main-orchestrator",
+  "independentlyAuditedBy": "quality-control-agent",
+  "captureMethod": "Cocos Skills REST identity/error checks plus objective production bridge traces and physical input; no images",
+  "projectIdentity": {
+    "healthPort": 1921,
+    "service": "CocosSkills",
+    "serviceVersion": "1.3.0",
+    "project": "giai-do-vit",
+    "projectPath": "D:/downloads/CocosProjects/giai-do-vit-dev-lf",
+    "editorVersion": "3.8.8",
+    "instance": "giaidovit_A0992E37",
+    "mode": "full-auto",
+    "cocosErrors": 0
+  },
+  "sceneContext": {
+    "scene": "GearboxLab",
+    "hierarchyNodeCount": 27,
+    "requiredNodes": ["BaseRuntime", "BoardRoot", "HudRoot"],
+    "valid": true
+  },
+  "commonRuntimeInvariant": {
+    "orderedChildren": [
+      "GameplayBackgroundFill",
+      "GameplayBackground",
+      "GameplaySkyFill",
+      "TemporaryTrayBackdropRoot",
+      "BoardRoot",
+      "HudRoot"
+    ],
+    "backgroundIndices": [0, 1, 2],
+    "backdropIndex": 3,
+    "boardIndex": 4,
+    "hudIndex": 5,
+    "invariant": true,
+    "trayParent": "TemporaryTrayBackdropRoot",
+    "slotNames": ["TrayHole:0", "TrayHole:1", "TrayHole:2", "TrayHole:3", "TrayHole:4"],
+    "slotParents": [
+      "TemporaryTrayBackdropRoot",
+      "TemporaryTrayBackdropRoot",
+      "TemporaryTrayBackdropRoot",
+      "TemporaryTrayBackdropRoot",
+      "TemporaryTrayBackdropRoot"
+    ],
+    "targetBoxCount": 3,
+    "targetBoxParents": ["HudRoot", "HudRoot", "HudRoot"]
+  },
+  "fullGameLevel1": {
+    "entryScene": "GearboxLab",
+    "readyScenarioId": "default-fresh-level-1",
+    "selectedLevelIndex": 0,
+    "challengeInput": {"levelIndex": 0, "randomSeed": 18},
+    "legalInputAccepted": true,
+    "sourceHoleLifecycleAfterSettle": "removed",
+    "screwParentAfterSettle": "TargetBox:0",
+    "cancelResult": {"ok": false, "errorCode": "cancelled"},
+    "cleanup": "settled-idempotent",
+    "returnedToDisplayLevel": 1,
+    "browserErrors": 0
+  },
+  "tenLevelProductionLabSweep": {
+    "runtimeSeed": "0x00000000",
+    "rows": [
+      {"index":0,"id":"level-01","source":"Customs1","plates":4,"holes":15,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":1,"id":"level-02","source":"Customs2","plates":6,"holes":24,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":2,"id":"level-03","source":"Customs3","plates":15,"holes":57,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":3,"id":"level-04","source":"Customs4","plates":13,"holes":48,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":4,"id":"level-05","source":"Customs5","plates":11,"holes":39,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":5,"id":"level-06","source":"Customs6","plates":13,"holes":48,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":6,"id":"level-07","source":"Customs7","plates":18,"holes":69,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":7,"id":"level-08","source":"Customs8","plates":24,"holes":93,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":8,"id":"level-09","source":"Customs3","plates":15,"holes":57,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"},
+      {"index":9,"id":"level-10","source":"Customs4","plates":13,"holes":48,"renderInvariant":true,"slotParentCount":5,"targetParentCount":3,"legalInputSettled":true,"cancelErrorCode":"cancelled"}
+    ],
+    "inFlightSample": {
+      "levelIndex": 0,
+      "lifecycle": "reserved",
+      "screwParent": "HudRoot"
+    },
+    "browserErrors": 0
+  },
+  "recordedLimitation": "The production keyboard route selects levels but not a seed, so the ten-level Cocos sweep used seed 0. Exact seed 0x12345678 and 0xdeadbeef behavior is independently covered by the deterministic 30/30 solver/replay matrix. This is sufficient for the objective logic-only check and is not a visual claim.",
+  "result": "pass"
+}

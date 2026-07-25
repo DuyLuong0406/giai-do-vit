@@ -1,0 +1,43 @@
+Feedback 1.8 all-plates-visible — independent QC round 01 build
+Date: 2026-07-25
+Evidence mode: logic-only
+
+Fresh Creator Web Mobile build
+
+- Creator version: 3.8.8
+- Artifact: build/web-mobile-f21
+- Builder log: temp/builder/log/web-mobile-f21.log
+- Completion: `build Task (web-mobile-f21) Finished in (38 s)`
+- Total artifact inventory: 232 files, 9,788,186 bytes
+- Non-media code/config inventory: 149 files, 6,966,518 bytes
+- Media inventory: 83 files, 2,821,668 bytes
+
+The 149/6,966,518 inventory excludes `.png`, `.mp3` and `.ogg` assets; the
+232/9,788,186 inventory is the complete artifact. Both were independently
+recounted from the same fresh build directory.
+
+Artifact hashes
+
+- build/web-mobile-f21/index.html
+  b7d94252fd86accb2d516208f661cadcc829b2da9c6c1c60886df3e042f4cbba
+- build/web-mobile-f21/src/settings.json
+  4272e364a3e6ecd7d7ea1a67ba21b06572c41fbff3124cb0bb22b9fcf554319f
+- temp/builder/log/web-mobile-f21.log
+  9ae7715d552eac6423df363816b03ec8f3f77faa314f9f18d77a069ceaeca5f5
+
+Objective standalone boot
+
+- document title: `Cocos Creator | giai-do-vit`
+- ready state: complete
+- connected canvas elements: 1
+- runtime markers: `BASE_LAB_READY`,
+  `GEARBOX default-fresh-level-1`
+- browser warnings: 0
+- browser errors: 0
+- fatal/uncaught errors: 0
+
+The artifact compiles the reviewed lifecycle-only presentation code and boots
+the shipped production entry successfully. No screenshot, viewport or
+subjective build-quality claim is present.
+
+RESULT: PASS

@@ -1,0 +1,59 @@
+Feedback 1.9 Gearbox cold-boot callout flash — independent QC round 01 logic
+Date: 2026-07-25
+Evidence mode: logic-only
+
+VERDICT: PASS
+
+Independent QC execution
+
+- Cocos Gearbox source/scene contracts: 5 tests, 5 passed, 0 failed.
+- Complete Gearbox Stage 1 + Stage 3: 40 tests, 40 passed, 0 failed.
+- Integration + progression retention: 21 tests, 21 passed, 0 failed.
+  The logged `storage offline` save failure is the suite's intentional typed
+  failure fixture; the containing test passed.
+
+Producer/orchestrator regression evidence reviewed
+
+- Gearbox Stage 3: 30/30 passed.
+- Exact current-source suite: 165/165 passed.
+- Game-art contracts: 13/13 passed.
+- Vertical-slice example: passed.
+- Full workspace validator: valid=true, errors=0; active-output repin warnings
+  only, expected while the producer task remains active.
+- `git diff --check`: passed.
+
+Reviewed SHA-256
+
+- assets/app/gearbox/lab/GearboxLab.scene
+  f849e17f8e636ab11a34fb0236e96d3a7a63ee5e5a255ec623bd2828023161ca
+- assets/app/gearbox/lab/CocosGearboxLabComponent.ts
+  d24edc126055adfeda2331933415409a810325ff124e33834fe360aa306d839c
+- assets/app/gearbox/lab/GearboxLabController.ts
+  02c06aae31697860cf75173f3d6c0a57ae10ace48f7bf3e5caaa17b4384999f9
+- test/gearbox/stage3/cocos-gearbox-lab-source-contract.test.ts
+  77f5aa25a70d009553b3f7dfed9d07f5e61d35e5cf493c93f55bd48a1ccbaf67
+- test/gearbox/stage3/cocos-gearbox-lab-controller.test.ts
+  32f637e4095c4e96b84da47e7b817e6a85eb60cf90c75d130d029d03a2174292
+
+Audited objective facts
+
+- Scene node `StateCallout`, UUID `2crYgJDTpBpJOWFPHFsfPy`, serializes
+  `_active=false`.
+- Scene node `CompletedCallout`, UUID `042zpFlz9H45/AZRbNyfe3`, serializes
+  `_active=false`.
+- Both nodes remain bound to the production component.
+- `onLoad()` invokes `#initializePendingSelectorPresentation()` before
+  `#setVisibleLayer('selector')`, bridge publication and
+  `void this.#initialize()`.
+- The pending initializer synchronously hides both callouts and disables
+  Challenge, Previous and Next interaction.
+- `#renderSelector()` is the later projection-driven activator:
+  locked activates only `StateCallout`, completed activates only
+  `CompletedCallout`, and playable activates neither.
+- Default controller state remains index 0 / display Level 1 / playable /
+  Challenge-enabled; Level 2 is initially locked.
+- Reset, reconstruction, finite 0..9 selection, live progression,
+  Preparation/Post, saving and persistence remain passing.
+
+No logic finding remains open. This file makes no visual, game-feel or
+balancing claim.

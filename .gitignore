@@ -3,7 +3,7 @@ node_modules/
 temp/
 library/
 local/
-build/
+/build/
 profiles/
 native/
 *.log

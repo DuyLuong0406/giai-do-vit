@@ -208,7 +208,136 @@ test('FB12-SEL-001 and F13-SEL-Z-001 selector arrows preserve direction and rend
   }
 });
 
+test('F19/F20 cold boot serializes safe Level-1 defaults and gates controls until the first validated projection', () => {
+  const scene = JSON.parse(source(
+    '../../../assets/app/gearbox/lab/GearboxLab.scene',
+  )) as Array<Record<string, unknown>>;
+  for (const name of ['StateCallout', 'CompletedCallout']) {
+    const node = scene.find((entry) => entry._name === name);
+    assert.ok(node, `${name} exists`);
+    assert.equal(node._active, false, `${name} is serialized inactive`);
+  }
+  const previousLevelButton = scene.find(
+    (entry) => entry._name === 'PreviousLevelButton',
+  );
+  const nextLevelButton = scene.find(
+    (entry) => entry._name === 'NextLevelButton',
+  );
+  assert.ok(previousLevelButton, 'PreviousLevelButton exists');
+  assert.ok(nextLevelButton, 'NextLevelButton exists');
+  assert.equal(
+    previousLevelButton._active,
+    false,
+    'PreviousLevelButton is serialized inactive for the Level-1 lower bound',
+  );
+  assert.equal(
+    nextLevelButton._active,
+    true,
+    'NextLevelButton remains serialized active for Level 1',
+  );
+
+  const component = source(
+    '../../../assets/app/gearbox/lab/CocosGearboxLabComponent.ts',
+  );
+  const onLoadStart = component.indexOf('protected override onLoad(): void {');
+  const onLoadEnd = component.indexOf('\n  state():', onLoadStart);
+  const onLoad = component.slice(onLoadStart, onLoadEnd);
+  const pendingIndex = onLoad.indexOf(
+    'this.#initializePendingSelectorPresentation();',
+  );
+  const selectorVisibleIndex = onLoad.indexOf(
+    "this.#setVisibleLayer('selector');",
+  );
+  const asynchronousInitializeIndex = onLoad.indexOf(
+    'void this.#initialize();',
+  );
+  assert.ok(pendingIndex >= 0, 'pending selector initializer exists in onLoad');
+  assert.ok(
+    pendingIndex < selectorVisibleIndex,
+    'pending selector initializer runs before selector visibility',
+  );
+  assert.ok(
+    pendingIndex < asynchronousInitializeIndex,
+    'pending selector initializer runs before asynchronous initialization',
+  );
+
+  const initializerStart = component.indexOf(
+    '  #initializePendingSelectorPresentation(): void {',
+  );
+  const initializerEnd = component.indexOf(
+    '\n  #applyStaticText(): void {',
+    initializerStart,
+  );
+  const initializer = component.slice(initializerStart, initializerEnd);
+  assert.match(
+    initializer,
+    /this\.lockedStateCallout\.active = false/,
+  );
+  assert.match(
+    initializer,
+    /this\.completedStateCallout\.active = false/,
+  );
+  assert.match(
+    initializer,
+    /this\.previousLevelButton\.node\.active = false/,
+    'PreviousLevelButton is hidden before the first validated projection',
+  );
+  for (const control of [
+    'challengeButton',
+    'previousLevelButton',
+    'nextLevelButton',
+  ]) {
+    assert.match(
+      initializer,
+      new RegExp(`this\\.${control}\\.interactable = false`),
+      `${control} is noninteractive before the first projection`,
+    );
+  }
+
+  const renderStart = component.indexOf('  #renderSelector(');
+  const renderEnd = component.indexOf(
+    '\n  #applyArrowOrientation(): void {',
+    renderStart,
+  );
+  const renderSelector = component.slice(renderStart, renderEnd);
+  assert.match(
+    renderSelector,
+    /this\.challengeButton\.interactable =\s*projection\.challengeEnabled && !running/,
+  );
+  assert.match(
+    renderSelector,
+    /this\.previousLevelButton\.node\.active =\s*projection\.arrows\.previousAvailable/,
+    'validated projection restores Previous visibility for Level 2 and above',
+  );
+  assert.match(
+    renderSelector,
+    /this\.nextLevelButton\.node\.active = projection\.arrows\.nextAvailable/,
+    'validated projection retains ownership of Next visibility',
+  );
+  assert.match(
+    renderSelector,
+    /this\.lockedStateCallout\.active = projection\.stateKind === 'locked'/,
+  );
+  assert.match(
+    renderSelector,
+    /this\.completedStateCallout\.active = projection\.stateKind === 'completed'/,
+  );
+
+  const controller = source(
+    '../../../assets/app/gearbox/lab/GearboxLabController.ts',
+  );
+  assert.match(controller, /scenarioId: 'default-fresh-level-1'/);
+  assert.match(controller, /levelIndex: 0/);
+  assert.match(controller, /currentPlayableLevelIndex: 0/);
+});
+
 test('GBX-S3-COCOS-LAB-004 dockable extension delegates to the open production bridge without owning duplicate state', () => {
+  const controller = source(
+    '../../../assets/app/gearbox/lab/GearboxLabController.ts',
+  );
+  const component = source(
+    '../../../assets/app/gearbox/lab/CocosGearboxLabComponent.ts',
+  );
   const packageJson = JSON.parse(source(
     '../../../extensions/gearbox-lab/package.json',
   ));
@@ -237,13 +366,34 @@ test('GBX-S3-COCOS-LAB-004 dockable extension delegates to the open production b
   )();
   assert.deepEqual(defaultScenario, {
     schemaVersion: 1,
-    scenarioId: 'default-in-progress-level-6',
-    levelIndex: 5,
+    scenarioId: 'default-fresh-level-1',
+    levelIndex: 0,
     randomSeed: 18,
-    currentPlayableLevelIndex: 5,
+    currentPlayableLevelIndex: 0,
     commandMode: 'success',
     saveMode: 'success',
   });
+  assert.match(panel, /<ui-input id="level" value="0"><\/ui-input>/);
+  assert.match(controller, /scenarioId: 'default-fresh-level-1'/);
+  assert.match(controller, /levelIndex: 0/);
+  assert.match(controller, /currentPlayableLevelIndex: 0/);
+  assert.doesNotMatch(controller, /default-in-progress-level-6/);
+  assert.doesNotMatch(panel, /default-in-progress-level-6/);
+  assert.match(
+    component,
+    /reset\(\) \{\s*return this\.loadScenario\(DEFAULT_GEARBOX_LAB_SCENARIO\);\s*\}/,
+  );
+  assert.match(
+    component,
+    /this\.#discardPendingResultDismissal\(\);\s*this\.#controller = replacement\.value;/,
+  );
+  assert.equal(
+    (component.match(
+      /DEFAULT_GEARBOX_LAB_SCENARIO/g,
+    ) ?? []).length,
+    3,
+    'component import, Reset and cold boot use the same default constant',
+  );
   for (const method of [
     'state',
     'loadScenario',

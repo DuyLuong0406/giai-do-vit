@@ -1,5 +1,45 @@
 # Review Guide — Corrective Stage 1 Base shuffle source parity
 
+## Current corrective addendum: Feedback 1.8
+
+Review [FEEDBACK-1.8-CORRECTIVE.md](FEEDBACK-1.8-CORRECTIVE.md), then
+`isPlatePresentationVisible()` in `CocosBaseRunDriver.ts`, the plate loop and
+diagnostics in `CocosBaseScenePorts.ts`, and the F18 adapter/component tests.
+
+Confirm that:
+
+1. presentation activity depends only on `plate.lifecycle !== 'removed'`;
+2. no `visiblePlateIds.has(plate.id)` result gates `Node.active`;
+3. `visibleBySnapshot` remains a legacy-band diagnostic only;
+4. Levels 1–10 project `4, 6, 15, 13, 11, 13, 18, 24, 15, 13` active plates,
+   including Level 3 at `15/15` despite its legacy `8/15` band; and
+5. domain visibility data, `top..top-1` dynamics, true-overlap coverage,
+   hierarchy and screw/hole/box/tray transactions remain unchanged.
+
+Root's focused F18 run passes `4/4`. Complete Base and solver/replay
+regressions, Cocos runtime smoke, Web Mobile build and player-visible QC remain
+pending and must not be inferred from that focused result.
+
+## Earlier corrective addendum: Feedback 1.5
+
+Review the current replacement/occlusion correction before the historical
+Stage 1 material below:
+
+1. Read [FEEDBACK-1.5-CORRECTIVE.md](FEEDBACK-1.5-CORRECTIVE.md) and the linked
+   failure record.
+2. In `CocosBaseScenePorts.ts`, confirm the `replacing` guard precedes every
+   box frame, active-state and transform write.
+3. In `ScrewPuzzleDomain.ts`, confirm `beginTap()` and `legalTapIds()` use only
+   active strictly-higher coverage blockers, with no global top-band gate.
+4. Confirm plate node activity comes exactly from `visiblePlateIds`, while
+   `dynamicPlateIds` remains independent and Plate -> Hole -> Screw parenting
+   is preserved.
+5. Run the focused F15 tests and the complete 10x3 solver/replay matrix.
+
+Expected producer results are 44/44 focused tests, 79/79 complete Base tests,
+and 30/30 solved replay cases. These are logic/source facts; live visual QC and
+Gate 2 remain outside the producer claim.
+
 ## Objective and expected end state
 
 Review the corrective Base-owned `BL-CON-003` change against compiled
@@ -183,3 +223,51 @@ checkpoint to the stable project agent, then accept this Base receipt and route
 the stable Neutral owner. The next unopened gate is **Gate 1**, which remains
 closed until the full Base → Neutral → Gearbox → finite-progression chain,
 independent coherence evidence and explicit developer approval exist.
+
+## Feedback 1.6 corrective review addendum
+
+Review [FEEDBACK-1.6-CORRECTIVE.md](FEEDBACK-1.6-CORRECTIVE.md), then
+`CocosBaseScenePorts.ts`, `CocosBaseRunDriver.ts`, the adapter/component
+source-contract tests, and finally the catalog plus solver/replay tests.
+
+The implementation must keep one runtime-only `TemporaryTrayBackdropRoot`,
+with only `TemporaryTray` and `TrayHole:0..4` below `BoardRoot`. Board screws
+retain `Plate -> Hole -> Screw`; flying/tray-settled screws and target boxes
+remain in `HudRoot`; active result/exit overlays remain last. No serialized
+scene edit is part of this corrective.
+
+The production diagnostic checkpoint is available without default logging:
+
+```js
+globalThis.__GIAI_DO_VIT_BASE_LAB__.diagnostics().renderOrder
+```
+
+Expect three ordered background indices before the backdrop, then board, HUD
+and any active overlay; five backdrop-parented slot rows; three HUD-parented
+target-box controls; and `invariant=true`. This automated review is logic-only
+and cannot claim subjective visual fidelity for incomplete reference coverage.
+
+## Feedback 1.7 stale-screw replacement review
+
+Review [FEEDBACK-1.7-CORRECTIVE.md](FEEDBACK-1.7-CORRECTIVE.md), then the
+`animateReplacementTransition()` implementation in `CocosBaseScenePorts.ts`,
+the pure ownership helpers in `CocosBaseRunDriver.ts`, and the F17 adapter plus
+component source-contract checks.
+
+Confirm the post-departure critical section has no `await` between:
+
+1. exact-identity destination retirement;
+2. old screw-node deactivation; and
+3. the start of the replacement delay.
+
+Hold replacement entry while forcing generic synchronization and confirm no
+old target-box screw becomes active. Then review both terminal branches:
+
+- success: all captured old mappings remain absent;
+- failure: exact captured destination identities, positions and active states
+  are restored, while unrelated/newer mappings are untouched.
+
+Expected automated evidence is focused `4/4`, complete adapter/component
+`33/33`, complete Base `84/84`, and solver/replay `3/3` with `30/30` configured
+level/seed cases solved (`maximumExpanded=93`, `maximumBeam=1`). Runtime visual
+approval still requires an independent Cocos preview/build smoke.

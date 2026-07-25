@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-feedback-1-6-base-slot-order-level-parity",
+  "layerId": "base-layer",
+  "kind": "corrective",
+  "status": "invalidated",
+  "title": "Correct Feedback 1.6 Base temporary-slot ordering and ten-level parity",
+  "acceptanceIds": [
+    "BL-GD-001",
+    "BL-CONFIG-001",
+    "BL-CONFIG-002",
+    "BL-ELEMENT-001",
+    "BL-LEVEL-001",
+    "BL-LEVEL-002",
+    "BL-DURATION-001",
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010",
+    "F13-PHYS-001",
+    "F13-BOX-BATCH-001",
+    "F13A-PLATE-ALPHA-001"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gameplay",
+    "docs/base-layer",
+    "test/base-layer",
+    "extensions/base-layer-lab"
+  ],
+  "contextPackIds": [
+    "stage2-base-domain-output",
+    "stage2-base-resource-adapter-output",
+    "stage2-base-production-resource-target",
+    "stage2-cocos-project-setup",
+    "corrective-corrective-visual-base-layer-portrait",
+    "corrective-corrective-feedback-1-1-base-layer",
+    "corrective-corrective-feedback-1-2-base-layer",
+    "corrective-corrective-feedback-1-3-base-layer",
+    "corrective-corrective-feedback-1-3-addendum-plate-transparency",
+    "corrective-corrective-feedback-1-4-base-reference-parity",
+    "corrective-corrective-feedback-1-5-replacement-occlusion-parity",
+    "corrective-corrective-feedback-1-6-base-slot-order-level-parity"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-gate1-approval-and-open-stage2",
+      "stage2-implement-base-layer-ten-levels",
+      "corrective-visual-base-layer-portrait",
+      "corrective-feedback-1-1-base-layer",
+      "corrective-feedback-1-2-base-layer",
+      "corrective-feedback-1-3-base-layer",
+      "corrective-feedback-1-3-addendum-plate-transparency",
+      "corrective-feedback-1-4-base-reference-parity",
+      "corrective-feedback-1-5-replacement-occlusion-parity"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "player-visible",
+    "qualityCheckId": "qc-corrective-feedback-1-6-base-slot-order-level-parity",
+    "evidenceMode": "logic-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "corrective-feedback-1-5-replacement-occlusion-parity",
+  "failureEvidencePath": ".agent-work/layers/base-layer/failures/feedback-1.6-slot-render-order-level-parity-20260725.md",
+  "completionEvidencePaths": [
+    "docs/base-layer/FEEDBACK-1.6-CORRECTIVE.md",
+    "docs/base-layer/REVIEW-GUIDE.md",
+    "docs/quality/corrective-feedback-1-6-base-slot-order-level-parity/rounds/01/VERIFICATION.md"
+  ],
+  "invalidation": {
+    "failureId": "F17-STALE-SCREW-001",
+    "summary": "Old target-box destination mappings can reactivate departed occupant screws during an interleaved replacement sync.",
+    "evidencePath": ".agent-work/layers/base-layer/failures/feedback-1.7-stale-screw-flash-20260725.md",
+    "invalidatedAt": "2026-07-25T10:35:33.971Z"
+  }
+}

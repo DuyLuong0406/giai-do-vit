@@ -2333,7 +2333,7 @@ entries:
       - docs/project/ACCEPTANCE.md
       - docs/project/QUALITY-POLICY.md
       - .agent-work/workspace.json
-      - .agent-work/quality/qc-stage2-base-layer-ten-levels.json
+      - .agent-work/integrity-archive/qc-integrity-20260725/originals/.agent-work/quality/qc-stage2-base-layer-ten-levels.json
       - .agent-work/layers/project/tasks/stage2-record-logic-only-qc-and-snapshots.json
       - docs/project/GATE-2-APPROVAL-20260722.md
       - .agent-work/layers/base-layer/receipts/stage2-implement-base-layer-ten-levels-20260722.json

@@ -12,7 +12,7 @@
     "BL-CON-010"
   ],
   "evidencePaths": [
-    "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/rounds/01/build/build-and-boot.txt",
+    "docs/project/QC-INTEGRITY-RECOVERY-ADOPTION-20260725.md",
     "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
     "extensions/skills-for-cocos/source/skills/BuildSkills.ts",
     "extensions/skills-for-cocos/source/core/SceneBridge.ts",

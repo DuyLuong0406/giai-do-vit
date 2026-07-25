@@ -28,8 +28,8 @@
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Current Base contract acceptance and negative/error scenarios that Neutral must preserve.",
       "required": true,
-      "sha256": "ed512af36a8cc434af9931876e1b9862ecbfc9478b3f350eb16d77b40b55f800",
-      "tokenEstimate": 6642
+      "sha256": "d698acb3333ddaa0e2e7e877e531f110afd47dbd55eb156a66fff97cd3043ff0",
+      "tokenEstimate": 7830
     },
     {
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
@@ -49,8 +49,8 @@
       "path": "docs/base-layer/REVIEW-GUIDE.md",
       "purpose": "Current Base decisions, verification order, limitations and explicit downstream handoff.",
       "required": true,
-      "sha256": "bad315578e29c5b590c0ff4fb4a1a5b46e500511d3429b6d81b29f63d14a6dbd",
-      "tokenEstimate": 2607
+      "sha256": "ccb4ae8e1b1633440d28ae568ed193d869276972148e978ee2ef63016ec5dc1e",
+      "tokenEstimate": 3649
     },
     {
       "path": ".agent-work/layers/base-layer/tasks/stage1-refreeze-base-contract-after-reference-rebase.json",
@@ -67,5 +67,5 @@
       "tokenEstimate": 4835
     }
   ],
-  "generatedAt": "2026-07-24T09:40:53.752Z"
+  "generatedAt": "2026-07-25T12:33:51.300Z"
 }

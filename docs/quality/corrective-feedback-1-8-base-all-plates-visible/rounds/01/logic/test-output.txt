@@ -1,0 +1,72 @@
+Feedback 1.8 all-plates-visible — independent QC round 01 logic
+Date: 2026-07-25
+Evidence mode: logic-only
+
+VERDICT: PASS
+
+Independent QC execution
+
+1. Focused F18 and production source contract
+   Result: 4 tests, 4 passed, 0 failed.
+   Covered lifecycle-only activity, ten-level initial projection, moving
+   legacy-band independence and the concrete Cocos source contract.
+
+2. Complete Base Stage 1 + Stage 2
+   Result: 86 tests, 86 passed, 0 failed.
+   Solver/replay trace: solved=30, maximumExpanded=93, maximumBeam=1.
+
+3. Exact current-source suite `test/**/*.test.ts`
+   Result: 164 tests, 164 passed, 0 failed.
+
+4. Additional checks
+   - game-art contracts: 13/13 passed;
+   - reference package: valid-with-gaps, 0 errors, 0 warnings;
+   - vertical-slice example: passed;
+   - full agent workspace: valid=true, errors=0; active-output repin warnings
+     only, expected while the producer task remains active;
+   - `git diff --check`: passed.
+
+Reviewed source SHA-256
+
+- assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+  e818f26e9bef953d8a5686122d38c25ec3ae1d0554a6d49dd77cb6651b99870a
+- assets/app/gameplay/presentation/CocosBaseScenePorts.ts
+  513fb60cb8d1d9a40e6ab57280edee234abadbff490cc3e490247d6b64eb8bb5
+- assets/app/gameplay/domain/ScrewPuzzleDomain.ts
+  374071a2fc236e6304047f5e61e313290b8d814a820b7d4fe7a10ba4cc7590b5
+- test/base-layer/stage2/cocos-adapters.test.ts
+  e80558416ee13318e2222be52d8b5b95d7f021134cf109c91370b0d14116d906
+- test/base-layer/stage2/cocos-components.test.ts
+  d15c35c537c37952ec968de0f48fe706ea432c72b8afbbfce64b2a724f1dd5e1
+
+Ten-level initial lifecycle projection
+
+1 level-01 Customs1: 4/4 non-removed active
+2 level-02 Customs2: 6/6 non-removed active
+3 level-03 Customs3: 15/15 non-removed active
+4 level-04 Customs4: 13/13 non-removed active
+5 level-05 Customs5: 11/11 non-removed active
+6 level-06 Customs6: 13/13 non-removed active
+7 level-07 Customs7: 18/18 non-removed active
+8 level-08 Customs8: 24/24 non-removed active
+9 level-09 Customs3: 15/15 non-removed active
+10 level-10 Customs4: 13/13 non-removed active
+
+Audited objective invariants
+
+- `isPlatePresentationVisible(plate)` returns true exactly when lifecycle is
+  not `removed`.
+- Production synchronization assigns plate `Node.active` through that
+  lifecycle-only helper and does not pass `visiblePlateIds`.
+- Secured, released and falling plates remain active even when absent from the
+  moving legacy band.
+- Moving, shrinking or emptying legacy `visiblePlateIds` cannot reveal a plate
+  because the plate was already active.
+- A removed plate is inactive and cannot be reactivated by later band movement.
+- Diagnostics preserve `visibleBySnapshot` as a legacy observation while
+  `active` and `activeInHierarchy` report actual engine state.
+- Domain `visiblePlateIds`, dynamic band `top..top-1`, live higher-overlap
+  coverage and legal taps remain separate and unchanged.
+
+No logic finding remains open. This file makes no visual, game-feel or
+balancing claim.

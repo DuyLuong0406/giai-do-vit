@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-5-replacement-occlusion-parity",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-5-replacement-occlusion-parity.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 2802,
+  "dependsOn": [],
+  "generatedAt": "2026-07-25T06:01:45.745Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/feedback-1.5-replacement-occlusion-parity-20260725.md",
+      "purpose": "Failure F15-REPLACEMENT-OCCLUSION-001: Old-box frame flash during replacement and global top-band rejection of actually exposed screws.",
+      "required": true,
+      "sha256": "944d1b83ac8b791554f9159751661e1ae7fd71d281a7cb9f955c099aea548f8d",
+      "tokenEstimate": 2802
+    }
+  ]
+}

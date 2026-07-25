@@ -1,0 +1,168 @@
+Feedback 1.5 independent QC - round 01 logic evidence
+Date: 2026-07-25
+Task: corrective-feedback-1-5-replacement-occlusion-parity
+Source HEAD: d1291e85175cf9da62fde2e79aa7563170acb1b9
+Evidence mode: logic-only; no images
+
+RESULT: FAIL
+
+All executed logic commands passed, but the locked F15-TRUE-OCCLUSION
+scenario requires exposed static owners at top, top-1, top-2 and top-3. The
+remote-higher acceptance fixture has topActiveLayer=2 and owner layer=0, so it
+directly proves top-2 only; no direct top=3/owner=0 exposed acceptance control
+exists. The objective logic bucket is therefore incomplete and fails QC even
+though the implementation-oriented suites are green.
+
+Runtime
+-------
+Node 24.14.0 from the local Codex distribution was used because node/npm are
+not on PATH.
+
+1. Focused Stage 2
+
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/base-layer/stage2/*.test.ts
+
+Exit: 0
+Duration: 8539.3313 ms
+Tests: 68
+Pass: 68
+Fail/cancelled/skipped/todo: 0/0/0/0
+
+Direct F15 tests that passed:
+- F15-BOX-CONTINUITY generic synchronization cannot mutate a replacing box visual
+- F15-BOX-CONTINUITY null replacements survive forced and sibling syncs then settle inactive once
+- F15-VISIBILITY-HIERARCHY presentation activity exactly follows visiblePlateIds
+- F15-VISIBILITY-HIERARCHY keeps visibility top..top-3 separate from dynamic top..top-1
+- F15-TRUE-OCCLUSION accepts remote higher layers and rejects only a true higher contact
+- F15-TRUE-OCCLUSION falling higher plates block by live overlap, not existence
+- three distinct boxes replace in one max-time wave and settle exactly once
+
+2. Complete TypeScript project suite declared by the verification plan
+
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts test/contracts/*.test.ts test/gearbox/stage1/*.test.ts test/gearbox/stage3/*.test.ts test/integration/stage5/*.test.ts test/retention/level-progression/stage1/*.test.ts test/retention/level-progression/stage4/*.test.ts
+
+Exit: 0
+Duration: 11969.383 ms
+Tests: 155
+Pass: 155
+Fail/cancelled/skipped/todo: 0/0/0/0
+
+The "Save operation failed ... storage offline" line is emitted by the
+intentional save-failure containment test. That test passed and fail=0.
+
+3. Changed producer test files control
+
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/base-layer/stage2/cocos-adapters.test.ts test/base-layer/stage2/cocos-components.test.ts test/base-layer/stage2/domain-transactions.test.ts
+
+Exit: 0
+Duration: 1628.4932 ms
+Tests: 44
+Pass: 44
+Fail/cancelled/skipped/todo: 0/0/0/0
+
+4. Game-art contracts
+
+Command:
+npm.cmd run test:game-art
+
+Exit: 0
+Duration: 1103.9901 ms
+Tests: 13
+Pass: 13
+Fail/cancelled/skipped/todo: 0/0/0/0
+Warnings/errors: none
+
+5. Production example
+
+Command:
+npm.cmd run example
+
+Exit: 0
+Result:
+- transform-types: native
+- score: 100
+- targetReached: true
+- actions: 3
+- season-001 progress: 100
+- claimed tier: 1
+- softCoins: 250
+Warnings/errors: none
+
+6. Diff hygiene
+
+Command:
+git -c safe.directory=D:/downloads/CocosProjects/giai-do-vit-dev-lf diff --check
+
+Exit: 0
+Output: empty
+
+Solver/replay matrix
+--------------------
+Aggregate: 30/30 PASS
+maximumExpanded: 93
+maximumBeam: 1
+Seeds: 0x00000000, 0x12345678, 0xdeadbeef
+
+level 0, seed 0x00000000: PASS
+level 0, seed 0x12345678: PASS
+level 0, seed 0xdeadbeef: PASS
+level 1, seed 0x00000000: PASS
+level 1, seed 0x12345678: PASS
+level 1, seed 0xdeadbeef: PASS
+level 2, seed 0x00000000: PASS
+level 2, seed 0x12345678: PASS
+level 2, seed 0xdeadbeef: PASS
+level 3, seed 0x00000000: PASS
+level 3, seed 0x12345678: PASS
+level 3, seed 0xdeadbeef: PASS
+level 4, seed 0x00000000: PASS
+level 4, seed 0x12345678: PASS
+level 4, seed 0xdeadbeef: PASS
+level 5, seed 0x00000000: PASS
+level 5, seed 0x12345678: PASS
+level 5, seed 0xdeadbeef: PASS
+level 6, seed 0x00000000: PASS
+level 6, seed 0x12345678: PASS
+level 6, seed 0xdeadbeef: PASS
+level 7, seed 0x00000000: PASS
+level 7, seed 0x12345678: PASS
+level 7, seed 0xdeadbeef: PASS
+level 8, seed 0x00000000: PASS
+level 8, seed 0x12345678: PASS
+level 8, seed 0xdeadbeef: PASS
+level 9, seed 0x00000000: PASS
+level 9, seed 0x12345678: PASS
+level 9, seed 0xdeadbeef: PASS
+
+The runner prints the matrix aggregate rather than every row. The rows above
+are the exact deterministic loop of 10 levels by the three fixed seeds that
+completed before the solved===30 assertion.
+
+Source inventory and SHA-256
+----------------------------
+assets/app/gameplay/domain/ScrewPuzzleDomain.ts
+  374071a2fc236e6304047f5e61e313290b8d814a820b7d4fe7a10ba4cc7590b5
+assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+  35b05116ca8c6032cd83caa0c2fb2ab375f00e6d593b4b1ad5b67a866d5a65f7
+assets/app/gameplay/presentation/CocosBaseScenePorts.ts
+  d6a836c45486b088b7d3e705c522efc04d1a0944e2b368acb15f25444ac7ab27
+test/base-layer/stage2/cocos-adapters.test.ts
+  69d6439fa85f67804be1f67f8e3a04c8b62e3d629cd4b5ec1a016724368294a9
+test/base-layer/stage2/domain-transactions.test.ts
+  3f415572adb88830d830c7860d59d941d89ab931cf13916c660a05f795a3e6d3
+test/base-layer/stage2/cocos-components.test.ts
+  41624978bb22690a8e67df8fa3a8330a39d28bd3382fbfc32cf16d0452f403bf
+
+Finding F15-QC-TOP3-001
+-----------------------
+Dimension: logic
+Severity: medium
+Owner: base-layer
+
+Add a deterministic exposed static owner at layer top-3 with an unrelated
+active plate at top and empty live coverage, then assert legalTapIds contains
+the screw and beginTap accepts it. Retain a true strictly-higher overlap
+control, same/lower controls and unchanged-checksum rejection.

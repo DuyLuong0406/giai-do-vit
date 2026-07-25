@@ -164,6 +164,20 @@ The Integration-owned `assets/app/gameplay.meta` remains outside Base scope.
 These rows are Base-worker evidence only. They do not replace independent QC
 or reviewer disposition and do not open Gate 2.
 
+## Feedback 1.5 corrective evidence (independent visual re-review pending)
+
+| Finding | Base-worker corrective evidence |
+| --- | --- |
+| A generic sync could repaint a queued replacement with the completed box's old palette. | While lifecycle is `replacing`, the animation exclusively owns both half frames, active state and transform. Three forced syncs plus a sibling settlement preserve every held replacement visual; all three colored replacements still settle exactly once. A second actual driver/domain run proves two null replacements remain departed during the same sync pressure, settle once and end inactive. |
+| A remote higher global layer could reject an exposed screw. | `beginTap()` and `legalTapIds()` no longer apply the `top-1` physics band. A remote layer-2 control accepts the exposed layer-0 screw; an actual higher contact rejects immutably with its blocker ID. Released/falling live-transform controls prove overlap still blocks and remote existence does not. |
+| Visibility, dynamics and hierarchy could be conflated. | Superseded by F18: presentation activity is lifecycle-only (`lifecycle !== removed`), while legacy `visiblePlateIds` remains diagnostic/solver data, dynamic ownership remains `top..top-1`, and Plate -> Hole -> Screw parenting remains unchanged. |
+
+Focused corrective tests pass 44/44, the full Base suite passes 79/79, and the
+solver/replay matrix solves all 30 configured level/seed cases. See
+[FEEDBACK-1.5-CORRECTIVE.md](FEEDBACK-1.5-CORRECTIVE.md) for the bounded
+verification receipt. Live player-visible re-review remains independent and
+this evidence does not open Gate 2.
+
 ## Earlier independent corrective audit closure
 
 | Finding | Closure verified by independent re-review |
@@ -370,6 +384,65 @@ Expected current results:
   `maximumExpanded=93`, `maximumBeam=1`;
 - workspace validation passes apart from explicitly reported active-output
   repin warnings, and `git diff --check` emits no error.
+
+## Feedback 1.6 temporary-slot render-order evidence
+
+The production presentation owns one runtime-only
+`TemporaryTrayBackdropRoot`. `TemporaryTray` and exactly five empty
+`TrayHole:0..4` nodes live there, behind `BoardRoot`. Present board screws keep
+their plate/hole ancestry; flying and tray-settled screws remain in `HudRoot`;
+target boxes remain in `HudRoot`; and result/exit overlays remain last.
+
+The public production Lab diagnostics now return immutable `renderOrder`
+children, indices, one invariant, tray/slot parent-sibling rows and target-box
+control rows. Focused diagnostic/source checks pass `2/2`, the complete
+adapter/component files pass `32/32`, and the exact catalog plus solver/replay
+files pass `12/12` with all `30/30` level/seed cases solved
+(`maximumExpanded=93`, `maximumBeam=1`). The final complete Base suite passes
+`83/83`.
+
+No catalog, source-layout or serialized scene file was changed. Runtime
+ten-level smoke and a fresh Web Mobile build remain independent QC work, and
+this evidence does not claim pixel-perfect or subjective visual parity.
+
+## Feedback 1.7 stale-screw replacement evidence
+
+Target-box replacement now retires the exact captured old-occupant destination
+ownership and hides those screw nodes synchronously after successful departure,
+before any replacement delay or entry animation. Interleaved generic
+presentation synchronization therefore cannot reactivate the old screws. A
+failed entry restores the exact destination identities, positions and captured
+active states; a successful entry leaves the old mappings absent. Identity
+guards preserve any newer mapping that reuses the same hole ID.
+
+The focused replacement regression passes `4/4`; the complete Cocos
+adapter/component files pass `33/33`; the complete Base suite passes `84/84`;
+and solver/replay passes `3/3` with all `30/30` configured level/seed cases
+solved (`maximumExpanded=93`, `maximumBeam=1`). See
+[FEEDBACK-1.7-CORRECTIVE.md](FEEDBACK-1.7-CORRECTIVE.md) for the exact
+ownership sequence and commands.
+
+This is logic/source-contract evidence only. A fresh Cocos build, ten-level
+runtime smoke and visual comparison remain independent QC work.
+
+## Feedback 1.8 all-plates-visible evidence
+
+Plate presentation is now active for every `secured`, `released` or `falling`
+plate and inactive only after lifecycle `removed`. The legacy
+`visiblePlateIds` (`top..top-3`) projection remains available to diagnostics
+and solver scoring, but no longer gates Cocos `Node.active`.
+
+The ten-level initial projection is
+`4, 6, 15, 13, 11, 13, 18, 24, 15, 13` visible plates respectively. Level 3
+is pinned at `15/15` presentation-visible while its legacy diagnostic band
+remains `8/15`; a moving legacy band cannot reveal an already-visible plate.
+Dynamic ownership (`top..top-1`), true higher-overlap coverage and all domain
+transactions are unchanged.
+
+Root's focused F18 tests pass `4/4`. See
+[FEEDBACK-1.8-CORRECTIVE.md](FEEDBACK-1.8-CORRECTIVE.md). Complete Base,
+solver/replay, Cocos runtime/build and independent QC review remain pending;
+this producer evidence does not claim visual approval or open Gate 2.
 
 ## Quality boundary and gate disposition
 

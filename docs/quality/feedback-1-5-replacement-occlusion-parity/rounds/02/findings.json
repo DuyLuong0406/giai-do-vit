@@ -1,0 +1,11 @@
+{
+  "round": 2,
+  "newFindings": [],
+  "resolvedFindingIds": [
+    "F15-QC-TOP3-001",
+    "F15-QC-RUNTIME-DIAGNOSTICS-001",
+    "F15-QC-FRESH-BUILD-001"
+  ],
+  "result": "pass",
+  "boundary": "Logic/runtime/build only; developer-owned manual visual review remains separate."
+}

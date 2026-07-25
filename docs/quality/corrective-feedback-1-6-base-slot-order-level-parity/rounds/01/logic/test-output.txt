@@ -1,0 +1,70 @@
+Feedback 1.6 Base — independent QC round 01 logic evidence
+Date: 2026-07-25
+QC owner: quality-control-agent
+Producer task: corrective-feedback-1-6-base-slot-order-level-parity
+Evidence mode: logic-only
+
+VERDICT: PASS
+
+Current-source verification reviewed for this round
+
+- Exact source glob `test/**/*.test.ts`: 161 tests, 161 passed, 0 failed.
+- Focused F16 Base checks: 2/2 passed.
+- Base adapter/component checks: 32/32 passed.
+- Catalog + solver/replay checks: 12/12 passed.
+- Complete Base suite: 83/83 passed.
+- Deterministic solver/replay: 30/30 across indices 0..9 and seeds
+  0x00000000, 0x12345678 and 0xdeadbeef; maximumExpanded=93,
+  maximumBeam=1.
+- Existing focused reference parity: 55/55 passed.
+- Game-art contracts: 13/13 passed.
+- Vertical-slice example: passed.
+- Reference-package validator: valid-with-gaps, 0 errors, 0 warnings.
+- Full agent-workspace validator: valid=true, 0 errors; only expected active-task
+  output-repin warnings were reported before QC review.
+- `git diff --check`: passed.
+
+The exact current-source 161/161 result and focused layer totals were captured
+by the orchestrator before the runtime/build smoke. QC independently reran the
+reference validator, game-art contracts, vertical-slice example and diff check,
+and audited the focused assertions and reviewed source bytes. A later
+all-in-one repeat was interrupted by the desktop task boundary and is not
+counted as a second full-suite result.
+
+Reviewed source SHA-256
+
+- assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+  a81067ca963e8b67e2f1ff396c17530233cef5cc9b26719e02cde31ee79d228a
+- assets/app/gameplay/presentation/CocosBaseScenePorts.ts
+  c000a007b8d4d2ee7c02cc0d25b0a56977475885ee9990a330f70697546ed586
+- test/base-layer/stage2/cocos-adapters.test.ts
+  afe769dff4b156e4bc027159fa235609b6009af2107eb08284d028cba6c8f18f
+- test/base-layer/stage2/cocos-components.test.ts
+  e43cccf1de079878ab89aaeaba3262c59638caaf63477e5e921a3ef70a3090d5
+
+Audited implementation facts
+
+- Exactly one runtime-only `TemporaryTrayBackdropRoot` is created and reused.
+- `TemporaryTray` plus `TrayHole:0..4` parent to that backdrop.
+- Root invariant is backgrounds < backdrop < BoardRoot < HudRoot < overlay.
+- Flying/tray-settled screws remain in HudRoot; target-settled screws remain in
+  their TargetBox branch.
+- Diagnostics return immutable ordered roots, indices, one tray row, five slot
+  rows and three target-box control rows.
+- The serialized scenes and level catalog were not rewritten by this task.
+
+Locked Level 1–10 catalog
+
+1 level-01 Customs1 d3f8bf9558c06f13e3aa30644adb3aed3e5f685ee744255783445da2e5e404ea 1/4/15/5
+2 level-02 Customs2 5227e027d1950635faaa73ef373281bea3a631e5cba305a67b728a550429ea39 3/6/24/8
+3 level-03 Customs3 aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80 8/15/57/19
+4 level-04 Customs4 ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd 4/13/48/16
+5 level-05 Customs5 b1b4ca25deca8e2d332bc4437723e6656109a318311ce0c2653ba348395f6078 4/11/39/13
+6 level-06 Customs6 f99fe53f3047a423630f39ff83fd48ecbdbf8674e0b027b8363b1d1ecbed6526 4/13/48/16
+7 level-07 Customs7 ded2c974899290509022d77bd644a159198c136bea99365475b69bee6b39e434 6/18/69/23
+8 level-08 Customs8 de782372537908826d2088b3652a0d753818ba6f49a3d001e189a7bab5656483 8/24/93/31
+9 level-09 Customs3 aacae19f0a8f9da9819c1948514f810777e78a1b6463dbc2d66c104c9e51ab80 8/15/57/19
+10 level-10 Customs4 ff889e188feecb5d41b15f43dbf90b0d22a43158387d62d715ce108b5eddb3bd 4/13/48/16
+
+No logic finding remains open. This evidence makes no visual, game-feel or
+balancing claim.

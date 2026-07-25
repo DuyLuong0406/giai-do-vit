@@ -40,7 +40,7 @@
   "quality": {
     "mode": "headless"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     ".agent-work/layers/integration/receipts/revalidate-feedback-1-3-addendum-integrated-web-20260724.json"
   ]

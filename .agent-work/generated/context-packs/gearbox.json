@@ -43,16 +43,16 @@
       "path": "docs/gearbox/LAB.md",
       "purpose": "Gearbox trace Lab scenarios.",
       "required": true,
-      "sha256": "61b4a67ca83d9e02964331033df9307f12641c6452c7181a0e103b9afc3b109d",
-      "tokenEstimate": 641
+      "sha256": "f8d6260ba9b5e25c67ce6664eaea77e39a6e6232f536fd95f10a2890ed2a0b41",
+      "tokenEstimate": 942
     },
     {
       "path": "docs/gearbox/ACCEPTANCE.md",
       "purpose": "Gearbox acceptance IDs.",
       "required": true,
-      "sha256": "dc646d1d0f4da8346142c29a54586e792286852f7b5f22cae1355baf2705551a",
-      "tokenEstimate": 1918
+      "sha256": "83bcd13df0685bed563e28c54a7e37ecc559275eb3eaa87d0c48448ad94ef649",
+      "tokenEstimate": 2759
     }
   ],
-  "generatedAt": "2026-07-24T09:03:01.445Z"
+  "generatedAt": "2026-07-25T14:26:46.253Z"
 }

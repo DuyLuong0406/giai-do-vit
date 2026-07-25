@@ -1,0 +1,92 @@
+Feedback 1.4 Base reference-parity QC — logic evidence
+Date: 2026-07-25
+Evidence mode: logic-only
+Reviewer: quality-control-agent
+Producer task: corrective-feedback-1-4-base-reference-parity
+Source HEAD before the corrective dirty bundle: d1291e85175cf9da62fde2e79aa7563170acb1b9
+
+CURRENT CORRECTIVE SOURCE IDENTITIES
+dfcaf39fa31e191e913157bd13c02d8bd45d28a01689d7ab1ea3f4a5e753abb7  assets/app/gameplay/presentation/CocosBaseLayerComponent.ts
+81d4130a1f375141cdc7703d0854997e09f87b7428c2ef42fdfd0364f69f1b7d  assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+7edf1fb56c8d2a7f1b2af64dad95ebb75d59bb6e589d8f544eb9e15e6304f38e  assets/app/gameplay/presentation/CocosBaseScenePorts.ts
+6d0a0617172f3a082a32e1d226f3c97652055cd8295125c1daf580b7fcfe993c  test/base-layer/stage2/cocos-adapters.test.ts
+e8fa17ddcd9f5821a4deb223826e5e74c7ef66aae8fd519e6519a46928aee4db  test/base-layer/stage2/cocos-components.test.ts
+
+FULL TYPESCRIPT REGRESSION
+Command:
+node.exe tools/run-typescript.mjs --test --test-concurrency=1
+  test/base-layer/stage1/*.test.ts
+  test/base-layer/stage2/*.test.ts
+  test/contracts/*.test.ts
+  test/gearbox/stage1/*.test.ts
+  test/gearbox/stage3/*.test.ts
+  test/integration/stage5/*.test.ts
+  test/retention/level-progression/stage1/*.test.ts
+  test/retention/level-progression/stage4/*.test.ts
+Runtime: local Codex Node v24
+Result: exit 0; tests 150; pass 150; fail 0; cancelled 0; skipped 0; todo 0.
+Duration: 8883.9332 ms.
+Note: the expected negative persistence fixture emits "Storage write failed";
+INT-S5-005 passes and the process exits 0.
+
+INDEPENDENT FOCUSED CHECKS
+1. Cocos component/source-integrity:
+   CocosCreator.exe tools/run-typescript.mjs --test
+   test/base-layer/stage2/cocos-components.test.ts
+   Result: 7/7 pass, 0 fail, exit 0.
+2. Cocos adapter behavior:
+   CocosCreator.exe tools/run-typescript.mjs --test
+   test/base-layer/stage2/cocos-adapters.test.ts
+   Result: 19/19 pass, 0 fail, exit 0.
+3. Game-art contracts:
+   CocosCreator.exe --test tools/test/game-art-contracts.test.mjs
+   Result: 10/10 pass, 0 fail, exit 0.
+4. Game-art batch:
+   CocosCreator.exe --test tools/test/game-art-batch.test.mjs
+   Result: 3/3 pass, 0 fail, exit 0.
+5. Production example:
+   CocosCreator.exe tools/run-typescript.mjs examples/vertical-slice/run.ts
+   Result: exit 0; score=100; targetReached=true; actions=3; softCoins=250.
+
+OBJECTIVE SCENARIO RESULTS
+PASS F14-DYNAMIC-PLATES
+- Domain refreshes the top and top-minus-one active bands as dynamic.
+- ScenePhysicsPort consumes snapshot.dynamicPlateIds/plate.dynamic and sets
+  the corresponding body to Dynamic without presentation transform overwrite.
+- Current source contract and full regression pass.
+
+PASS F14-SCREW-PINS
+- Pure policy tests prove present/dynamic pins 2 -> 1 -> 0, reservation disables
+  immediately, and rollback to present restores the pin.
+- Source contract proves each support is a non-motored HingeJoint2D connected
+  to a static anchor at the authored hole with collideConnected=false.
+- One enabled hinge on a Dynamic body is the structural pivot constraint;
+  no subjective movement judgment is used.
+- Domain tests prove y=-900 retained and y=-901 removed.
+
+PASS F14-PLATE-HOLES
+- Source contract proves Plate -> Hole -> Screw ownership, persistent hole
+  construction, descendant input gating, HUD transfer and home-hole rollback
+  to local (0,0). Actual-engine facts are in the runtime bucket.
+
+PASS F14-LIVE-COVERAGE
+- Each tap samples live plate transforms before beginTap.
+- Deterministic production-adapter case x=117 rejects as covered with no
+  transfer; x=117.000001 accepts in the same input cycle without a scheduler
+  maintenance tick.
+
+PASS F14-PLATE-ALPHA
+- Source contract passes exact alpha 180 on exactly two plate-half sprites and
+  rejects opacity leakage to hole, screw, HUD, tray, progress, background,
+  terminal or ancestor/container paths.
+
+PASS F14-PROGRESS
+- Pure geometry passes 0/48/96 height at 0/50/100 percent with bottomOffset=0.
+- Source contract passes same SpriteFrame identity, gray base
+  (176,176,176,255), full-color overlay, 148x96 fill and no horizontal scale.
+
+PASS F14-REGRESSION
+- Full TypeScript 150/150, game-art 13/13 and production example all pass.
+
+This file contains no screenshot, viewport evidence or subjective visual,
+game-feel or balancing verdict.

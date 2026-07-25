@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "revalidate-qc-integrity-20260725",
+  "layerId": "quality-control",
+  "kind": "corrective",
+  "status": "completed",
+  "title": "Revalidate objective QC after the 2026-07-25 integrity archive",
+  "acceptanceIds": [
+    "PRJ-QC-INTEGRITY-RECOVERY-001",
+    "PRJ-QC-NO-FABRICATION-001",
+    "PRJ-QC-EVIDENCE-TRACKING-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "quality-control",
+    "logic-only-qc-adoption"
+  ],
+  "tokenBudget": 120000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-reconfigure-and-review-base-logic-only"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "stage2-reconfigure-and-review-base-logic-only",
+  "failureEvidencePath": "docs/project/QC-INTEGRITY-RECOVERY-ADOPTION-20260725.md",
+  "completionEvidencePaths": [
+    "docs/project/QC-INTEGRITY-RECOVERY-ADOPTION-20260725.md",
+    "docs/quality/feedback-1-4-base-reference-parity/rounds/01/VERIFICATION.md",
+    "docs/quality/feedback-1-4-base-reference-parity/rounds/01/EVIDENCE-MANIFEST.json"
+  ]
+}

@@ -1,0 +1,60 @@
+Feedback 1.7 Base stale-screw flash — independent QC round 01 logic
+Date: 2026-07-25
+Evidence mode: logic-only
+
+VERDICT: PASS
+
+Independent QC rerun
+
+1. Focused deterministic F17 regression
+   Command:
+   node --import tsx --test --test-reporter=spec --test-isolation=none
+     --test-name-pattern="F17-"
+     test/base-layer/stage2/cocos-adapters.test.ts
+     test/base-layer/stage2/cocos-components.test.ts
+   Result: 1 test, 1 passed, 0 failed, exit 0.
+
+2. Concrete adapter/component and source-contract suite
+   Command:
+   node --import tsx --test --test-reporter=spec --test-isolation=none
+     test/base-layer/stage2/cocos-adapters.test.ts
+     test/base-layer/stage2/cocos-components.test.ts
+   Result: 33 tests, 33 passed, 0 failed, exit 0.
+
+Producer submission independently reviewed
+
+- Focused corrective group: 4/4 passed.
+- Complete Base suite: 84/84 passed.
+- Deterministic solver/replay: 30/30; maximumExpanded=93, maximumBeam=1.
+- Exact current-source root suite: 162/162 passed.
+
+Reviewed SHA-256
+
+- assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+  c86fae8c64eaf7c335baf8bc23b8f062310b70d4265dd1f11aa2c697da2d0ddc
+- assets/app/gameplay/presentation/CocosBaseScenePorts.ts
+  2794c094ed008ecbc54beef2d65cdbe98a731952bad209f9635904858a86c438
+- test/base-layer/stage2/cocos-adapters.test.ts
+  46497e5d1f7854cd22a5a3eaf59c988b79ea242ac350ad215b17ec93a6a5dbbe
+- test/base-layer/stage2/cocos-components.test.ts
+  551c0cf4a43c045229916e6dbc7d902358b994d2def3f6bd4511d98ac22545e7
+
+Audited objective behavior
+
+- Replacement captures only the current box's occupant destinations.
+- After successful departure and before any replacement wait, the production
+  port calls `retireTargetBoxOccupantDestinations`.
+- The helper deletes only destinations whose current identity exactly matches
+  the captured destination and returns a frozen retired set.
+- Occupant nodes are then inactive before the delay/entry window.
+- Maintenance, coverage-contact and sibling replacement-settled projections
+  cannot find the retired destinations and cannot reactivate the old nodes.
+- Success leaves ownership retired permanently; deletion is not deferred to
+  the end of replacement waits.
+- Failed entry restores the exact captured destinations once, reparents each
+  node and restores its captured active state.
+- Unrelated destinations remain untouched.
+- Existing concurrency, exact-once settlement, F15 continuity, cancellation,
+  ten-level catalog and solver contracts remain passing.
+
+No logic finding remains open. No visual, game-feel or balancing claim is made.

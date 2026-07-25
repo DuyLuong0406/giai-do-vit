@@ -1,0 +1,32 @@
+[
+  {
+    "id": "F15-QC-TOP3-001",
+    "dimension": "logic",
+    "severity": "medium",
+    "summary": "The required exposed top-3 true-occlusion boundary is not directly tested: the remote-higher fixture has top=2 and owner=0. Add top=3/owner=0 acceptance plus true-overlap and same/lower controls.",
+    "ownerLayerId": "base-layer",
+    "evidencePaths": [
+      "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/logic/test-output.txt"
+    ]
+  },
+  {
+    "id": "F15-QC-RUNTIME-DIAGNOSTICS-001",
+    "dimension": "runtime",
+    "severity": "high",
+    "summary": "Production runtime diagnostics cannot record target-box half frames/active/transforms/settlements or the exact presentation-active plate set required by the locked F15 runtime scenarios.",
+    "ownerLayerId": "base-layer",
+    "evidencePaths": [
+      "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/runtime/runtime-trace.json"
+    ]
+  },
+  {
+    "id": "F15-QC-FRESH-BUILD-001",
+    "dimension": "build",
+    "severity": "high",
+    "summary": "No fresh standalone Web Mobile artifact exists: REST build_start calls unsupported builder/build and CLI fallback is blocked by the open Editor asset-db/profile lock.",
+    "ownerLayerId": "base-layer",
+    "evidencePaths": [
+      "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/build/build-and-boot.txt"
+    ]
+  }
+]

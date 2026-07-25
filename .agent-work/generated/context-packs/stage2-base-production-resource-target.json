@@ -46,8 +46,8 @@
       "tokenEstimate": 1075
     },
     {
-      "path": ".agent-work/quality/qc-stage2-base-layer-ten-levels.json",
-      "purpose": "Machine quality status proving logic-only preflight and passed review lifecycle.",
+      "path": ".agent-work/integrity-archive/qc-integrity-20260725/originals/.agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+      "purpose": "Immutable archived copy of the historical Stage 2 QC record; it is untrusted and cannot satisfy current completion.",
       "required": true,
       "sha256": "335f4bb9a2bf2b379e7459575402bb6d2a99e6f5f88390a87462d540325766c3",
       "tokenEstimate": 654
@@ -119,16 +119,16 @@
       "path": "inputs/game-reference/manifest.yaml",
       "purpose": "Canonical supplied package identity and declared entry points.",
       "required": true,
-      "sha256": "ecc31a6e58bd0f2462793855b8b9f0c8af98a0490d2705b573932efa2cf1e334",
-      "tokenEstimate": 344
+      "sha256": "e4f276b8ef025f073f4f7dda6573dfa41768151301e19bb2f16d3b4f7d485831",
+      "tokenEstimate": 331
     },
     {
       "path": "inputs/game-reference/rights/USAGE.md",
       "purpose": "Supplied project-use rights statement.",
       "required": true,
-      "sha256": "906f0b7450ef0955eaafa32f1d5a3382b389835710aa1182b0486b5d9c590615",
-      "tokenEstimate": 81
+      "sha256": "f07a5a9355c570b26133f391d2d965468df349e92bd1879a8de9c7290599f171",
+      "tokenEstimate": 79
     }
   ],
-  "generatedAt": "2026-07-24T07:03:10.992Z"
+  "generatedAt": "2026-07-25T05:34:05.380Z"
 }

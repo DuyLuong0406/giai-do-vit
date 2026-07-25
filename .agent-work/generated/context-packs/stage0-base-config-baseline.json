@@ -50,9 +50,9 @@
       "path": "docs/base-layer/REVIEW-GUIDE.md",
       "purpose": "Ordered review path, validator commands, risks and next unopened gate.",
       "required": true,
-      "sha256": "bad315578e29c5b590c0ff4fb4a1a5b46e500511d3429b6d81b29f63d14a6dbd",
-      "tokenEstimate": 2607
+      "sha256": "ccb4ae8e1b1633440d28ae568ed193d869276972148e978ee2ef63016ec5dc1e",
+      "tokenEstimate": 3649
     }
   ],
-  "generatedAt": "2026-07-24T09:40:53.596Z"
+  "generatedAt": "2026-07-25T12:33:50.913Z"
 }

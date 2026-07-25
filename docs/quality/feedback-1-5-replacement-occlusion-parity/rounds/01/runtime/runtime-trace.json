@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "taskId": "corrective-feedback-1-5-replacement-occlusion-parity",
+  "qualityCheckId": "qc-corrective-feedback-1-5-replacement-occlusion-parity",
+  "round": 1,
+  "evidenceMode": "logic-only",
+  "result": "fail",
+  "imageEvidence": [],
+  "orderedEventSequence": [
+    {
+      "sequence": 1,
+      "scenario": "F15-REFERENCE-SMOKE",
+      "event": "reference-package-validate",
+      "source": "independent-qc-command",
+      "packageId": "giai-do-vit-web-reference",
+      "status": "valid-with-gaps",
+      "errors": 0,
+      "warnings": 0,
+      "gaps": [
+        "original-source-code missing",
+        "original-game-design missing",
+        "original-user-flow missing",
+        "original-product-link missing",
+        "art-visual completeness unknown",
+        "playable-build completeness unknown"
+      ],
+      "command": "node tools/validate-reference-package.mjs --package inputs/game-reference --json"
+    },
+    {
+      "sequence": 2,
+      "scenario": "F15-REFERENCE-SMOKE",
+      "event": "local-mirror-smoke",
+      "source": "objective-live-smoke supplied by project orchestrator",
+      "entryPoint": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/index.html",
+      "status": "limited",
+      "fact": "The local-mirror run reported unresolved assets/main/native requests, so it was not used as the final boot authority."
+    },
+    {
+      "sequence": 3,
+      "scenario": "F15-REFERENCE-SMOKE",
+      "event": "exact-live-origin-boot",
+      "source": "objective-live-smoke supplied by project orchestrator",
+      "origin": "https://game.choingay.vn/screw-puzzle/index.html?widthRatio=0.562218891&sdk-game-info=https%3A%2F%2Fportal-be.choingay.vn%2Fv1%2Fconfigs%2Fsdk%2Fapps%2F1079",
+      "boot": {
+        "splashDisplay": "none",
+        "inputCanvasPresent": true,
+        "fatalCount": 0,
+        "uncaughtCount": 0,
+        "nonfatalErrorCount": 2,
+        "nonfatalErrorCategory": "VNG SDK host-environment errors"
+      },
+      "status": "pass"
+    },
+    {
+      "sequence": 4,
+      "scenario": "F15-PROJECT-RUNTIME-SMOKE",
+      "event": "cocos-project-identity",
+      "source": "independent-qc localhost REST",
+      "health": {
+        "status": "ok",
+        "service": "CocosSkills",
+        "version": "1.3.0",
+        "editorVersion": "3.8.8",
+        "instanceId": "giaidovit_A0992E37",
+        "projectName": "giai-do-vit",
+        "serverRunning": true,
+        "mode": "full-auto",
+        "asyncMode": false,
+        "authRequired": true,
+        "skills": 112
+      },
+      "projectInfo": {
+        "name": "giai-do-vit",
+        "path": "D:\\downloads\\CocosProjects\\giai-do-vit-dev-lf",
+        "editorVersion": "3.8.8"
+      },
+      "status": "pass"
+    },
+    {
+      "sequence": 5,
+      "scenario": "F15-PROJECT-RUNTIME-SMOKE",
+      "event": "base-layer-lab-hierarchy",
+      "source": "independent hierarchy inspection in the same corrective review",
+      "scene": "db://assets/app/gameplay/lab/BaseLayerLab.scene",
+      "uuid": "a3bd469b-dade-422e-b83d-14d70c800ded",
+      "nodeCount": 8,
+      "requiredRootsPresent": [
+        "BaseRuntime",
+        "BoardRoot",
+        "HudRoot"
+      ],
+      "status": "pass"
+    },
+    {
+      "sequence": 6,
+      "scenario": "F15-PROJECT-RUNTIME-SMOKE",
+      "event": "gearbox-lab-hierarchy",
+      "source": "independent hierarchy inspection in the same corrective review",
+      "scene": "db://assets/app/gearbox/lab/GearboxLab.scene",
+      "uuid": "6b8aa9a4-8892-4c8d-9f4e-e57e43c2b735",
+      "nodeCount": 27,
+      "baseRootsPresent": [
+        "BaseRuntime",
+        "BoardRoot",
+        "HudRoot"
+      ],
+      "selectorHierarchyPresent": true,
+      "status": "pass"
+    },
+    {
+      "sequence": 7,
+      "scenario": "F15-PROJECT-RUNTIME-SMOKE",
+      "event": "full-game-preview-entry",
+      "source": "independent-qc HTTP plus objective CUA run supplied by project orchestrator",
+      "origin": "http://127.0.0.1:7456/",
+      "httpStatus": 200,
+      "settingsSceneUuid": "6b8aa9a4-8892-4c8d-9f4e-e57e43c2b735",
+      "status": "pass"
+    },
+    {
+      "sequence": 8,
+      "scenario": "F15-PROJECT-RUNTIME-SMOKE",
+      "event": "full-game-objective-input-flow",
+      "source": "objective CUA run supplied by project orchestrator",
+      "steps": [
+        {
+          "step": 1,
+          "marker": "GEARBOX_READY"
+        },
+        {
+          "step": 2,
+          "action": "Challenge",
+          "levelIndex": 5,
+          "randomSeed": 18
+        },
+        {
+          "step": 3,
+          "marker": "BASE_ENTER"
+        },
+        {
+          "step": 4,
+          "action": "top-layer screw tap",
+          "input": "CUA"
+        },
+        {
+          "step": 5,
+          "action": "confirmed exit"
+        },
+        {
+          "step": 6,
+          "marker": "settled-idempotent"
+        },
+        {
+          "step": 7,
+          "marker": "selector"
+        }
+      ],
+      "console": {
+        "errorCount": 0,
+        "fatalCount": 0,
+        "uncaughtCount": 0,
+        "warnings": [
+          "deprecated LabelOutline",
+          "deprecated MaskType"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "sequence": 9,
+      "scenario": "F15-BOX-CONTINUITY",
+      "event": "mandatory-runtime-checkpoint-audit",
+      "source": "independent-qc production diagnostics audit",
+      "required": [
+        "per-box lifecycle",
+        "both half SpriteFrame identities",
+        "node active",
+        "local/world transform",
+        "sibling synchronization cause",
+        "settlement count"
+      ],
+      "availableFromProductionRuntimeDiagnostics": [
+        "hole parent/local/world",
+        "screw parent/local/world/active",
+        "progress height/bottom/frame identity",
+        "viewport",
+        "plate physics body and pin facts"
+      ],
+      "missing": [
+        "target-box half SpriteFrame identities",
+        "target-box active",
+        "target-box local/world transform",
+        "sibling synchronization cause",
+        "per-box settlement count"
+      ],
+      "status": "fail"
+    },
+    {
+      "sequence": 10,
+      "scenario": "F15-VISIBILITY-HIERARCHY",
+      "event": "mandatory-runtime-checkpoint-audit",
+      "source": "independent-qc production diagnostics audit",
+      "required": [
+        "snapshot visiblePlateIds",
+        "exact presentation-active plate IDs",
+        "Plate -> Hole -> Screw live parent IDs"
+      ],
+      "available": [
+        "hole parent",
+        "screw parent",
+        "screw active"
+      ],
+      "missing": [
+        "snapshot visiblePlateIds in runtime diagnostics",
+        "per-plate presentation active"
+      ],
+      "status": "fail"
+    }
+  ],
+  "runtimeReproductionNotes": {
+    "browserBackend": "unavailable in this QC session",
+    "policy": "No replacement browser, screenshot, viewport or subjective visual claim was fabricated.",
+    "cocosRestBatch": "A combined scene-open/context call timed out; authenticated project_info and localhost health were independently re-run successfully.",
+    "manualVisualReviewOwner": "developer"
+  },
+  "finding": {
+    "id": "F15-QC-RUNTIME-DIAGNOSTICS-001",
+    "dimension": "runtime",
+    "severity": "high",
+    "ownerLayerId": "base-layer",
+    "summary": "The healthy full-game smoke does not expose the locked plan's box continuity and exact plate-visibility runtime facts. Add objective production diagnostics or another machine-readable runtime seam, then capture the three-sibling/null replacement and exact active==visiblePlateIds checkpoints."
+  }
+}

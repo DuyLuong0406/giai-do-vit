@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-implement-base-layer-ten-levels",
+  "layerId": "base-layer",
+  "kind": "delivery",
+  "status": "invalidated",
+  "title": "Implement the independently runnable ten-level Base Layer",
+  "acceptanceIds": [
+    "BL-GD-001",
+    "BL-CONFIG-001",
+    "BL-CONFIG-002",
+    "BL-ELEMENT-001",
+    "BL-LEVEL-001",
+    "BL-LEVEL-002",
+    "BL-DURATION-001",
+    "BL-CON-001",
+    "BL-CON-002",
+    "BL-CON-003",
+    "BL-CON-004",
+    "BL-CON-005",
+    "BL-CON-006",
+    "BL-CON-007",
+    "BL-CON-008",
+    "BL-CON-009",
+    "BL-CON-010"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gameplay",
+    "docs/base-layer",
+    "test/base-layer",
+    "extensions/base-layer-lab"
+  ],
+  "contextPackIds": [
+    "stage2-base-production-design",
+    "stage2-base-domain-output",
+    "stage2-base-resource-adapter-output",
+    "stage2-base-production-resource-target",
+    "stage2-cocos-project-setup"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage1-record-gate1-approval-and-open-stage2"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "player-visible",
+    "qualityCheckId": "qc-stage2-base-layer-ten-levels"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/base-layer/ACCEPTANCE.md",
+    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/VERIFICATION.md",
+    ".agent-work/quality/qc-stage2-base-layer-ten-levels.json"
+  ],
+  "invalidation": {
+    "failureId": "VISUAL-BASE-UI-20260723",
+    "summary": "Developer visual review found mojibake text, cropped/letterboxed playfield and Base Layer composition drift across gameplay levels.",
+    "evidencePath": ".agent-work/layers/base-layer/failures/visual-review-base-layer-20260723.md",
+    "invalidatedAt": "2026-07-23T08:10:45.885Z"
+  }
+}

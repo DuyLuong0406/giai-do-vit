@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-feedback-1-9-gearbox-cold-boot-callout-flash",
+  "layerId": "gearbox",
+  "kind": "corrective",
+  "status": "invalidated",
+  "title": "Correct Feedback 1.9 Gearbox cold-boot selector callout flash",
+  "acceptanceIds": [
+    "F13-SEL-Z-001",
+    "F12-SEL-001",
+    "GBX-S3-UI-CATALOG-001",
+    "GBX-S3-UI-STATES-001",
+    "GBX-S3-UI-LOCKED-001",
+    "GBX-S3-UI-CHALLENGE-001",
+    "GBX-S3-UI-BASE-RETURN-001",
+    "GBX-S3-COCOS-LAB-001",
+    "GBX-S3-RUNTIME-BRIDGE-001",
+    "GBX-S3-IMPORT-001"
+  ],
+  "plannedWritePaths": [
+    "assets/app/gearbox",
+    "docs/gearbox",
+    "test/gearbox",
+    "extensions/gearbox-lab",
+    ".game-art/ui/gearbox-selector/layout-spec.json",
+    ".game-art/ui/gearbox-selector/runtime-resource-map.json",
+    "assets/app/gearbox/resources/selector",
+    "docs/evidence/gearbox/selector-ui"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "base-contract",
+    "gearbox",
+    "stage3-gearbox-opening-handoff",
+    "stage3-selector-inventory-output",
+    "stage1-player-level-selector-evidence",
+    "stage1-selector-reference-handoff",
+    "corrective-corrective-visual-gearbox-selector-menu",
+    "corrective-corrective-feedback-1-1-gearbox",
+    "corrective-corrective-feedback-1-2-gearbox",
+    "corrective-corrective-feedback-1-3-gearbox",
+    "corrective-corrective-feedback-1-6-gearbox-start-level-one",
+    "corrective-corrective-feedback-1-9-gearbox-cold-boot-callout-flash"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-implement-base-layer-ten-levels",
+      "stage2-reconfigure-and-review-base-logic-only",
+      "stage3-implement-two-phase-gearbox-core",
+      "stage3-inventory-selector-ui",
+      "stage3-audit-cocos-core-metadata",
+      "stage3-own-gearbox-root-metadata",
+      "stage3-adopt-approved-logic-only-qc-contract",
+      "stage3-preflight-selector-ui-and-cocos-gearbox-lab",
+      "stage3-implement-selector-ui-and-cocos-gearbox-lab",
+      "corrective-visual-gearbox-selector-menu",
+      "corrective-feedback-1-1-gearbox",
+      "corrective-feedback-1-2-gearbox",
+      "corrective-feedback-1-3-gearbox",
+      "corrective-feedback-1-6-gearbox-start-level-one"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "player-visible",
+    "qualityCheckId": "qc-corrective-feedback-1-9-gearbox-cold-boot-callout-flash",
+    "evidenceMode": "logic-only"
+  },
+  "needsRevalidation": false,
+  "causedByTaskId": "corrective-feedback-1-6-gearbox-start-level-one",
+  "failureEvidencePath": ".agent-work/layers/gearbox/failures/feedback-1.9-cold-boot-completed-flash-20260725.md",
+  "completionEvidencePaths": [
+    "docs/evidence/gearbox/selector-ui/feedback-1.9-cold-boot-callout-flash/REVIEW.md",
+    "docs/gearbox/STAGE3-REVIEW-GUIDE.md",
+    "docs/quality/corrective-feedback-1-9-gearbox-cold-boot-callout-flash/rounds/01/VERIFICATION.md"
+  ],
+  "invalidation": {
+    "failureId": "F20-GBX-LEVEL1-PREVIOUS-FLASH-001",
+    "summary": "PreviousLevelButton is serialized active and pre-ready initialization disables interaction without hiding the node, so Level 1 can flash a nonexistent previous navigation control before its first validated projection.",
+    "evidencePath": ".agent-work/layers/gearbox/failures/feedback-2.0-level-one-previous-button-flash-20260725.md",
+    "invalidatedAt": "2026-07-25T13:59:04.455Z"
+  }
+}

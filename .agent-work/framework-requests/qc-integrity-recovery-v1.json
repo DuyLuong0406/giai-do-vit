@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-integrity-recovery-v1",
+  "projectId": "giai-do-vit",
+  "status": "approved",
+  "title": "Recover historical QC integrity without fabricating evidence",
+  "problem": "The generated game workspace is bootstrap-deadlocked: full validation reports six historical evidence failures, while every supported invalidate, quality-review, hydrate and activate operation prevalidates and refuses to run. Two build logs were never committed because an unanchored build/ ignore rule also ignores nested QC evidence, and one Stage 2 runtime trace does not match its recorded hash. No authentic originals or backups are available, so fabricating files or silently re-pinning hashes would corrupt audit history.",
+  "requestedOutcome": "Add a tested atomic integrity-recovery operation that preserves the corrupt historical artifacts, records the incident, marks affected historical checks/tasks untrusted or invalidated, creates replacement revalidation tasks, and returns the workspace to a valid state without claiming the old checks passed. Anchor the root build ignore rule as /build/ or explicitly unignore nested docs/quality/**/build/** evidence. Update only the validator/CLI, schemas, tests and generated-game template equivalents; do not change game logic.",
+  "acceptanceIds": [
+    "PRJ-QC-INTEGRITY-RECOVERY-001",
+    "PRJ-QC-NO-FABRICATION-001",
+    "PRJ-QC-EVIDENCE-TRACKING-001"
+  ],
+  "evidencePaths": [
+    ".agent-work/framework-requests/qc-integrity-recovery-bootstrap-deadlock-20260725.md",
+    ".agent-work/integrity-archive/qc-integrity-20260725/originals/.agent-work/quality/qc-stage2-base-layer-ten-levels.json",
+    ".agent-work/integrity-archive/qc-integrity-20260725/originals/.agent-work/quality/qc-stage3-selector-ui-and-cocos-gearbox-lab.json",
+    ".gitignore",
+    "tools/agent-workspace.mjs",
+    "schemas/agent-work/task.schema.json",
+    "schemas/agent-work/quality-check.schema.json"
+  ],
+  "createdAt": "2026-07-25T12:00:00+07:00",
+  "approval": {
+    "approvedBy": "project developer",
+    "approvedAt": "2026-07-25T12:00:00+07:00",
+    "approvalEvidence": "tự động approve",
+    "allowedPaths": [
+      "tools/agent-workspace.mjs",
+      "tools/test/agent-workspace.test.mjs",
+      "schemas/agent-work/task.schema.json",
+      "schemas/agent-work/quality-check.schema.json",
+      "templates/cocos-game/.gitignore",
+      "templates/cocos-game/tools/agent-workspace.mjs",
+      "templates/cocos-game/tools/test/agent-workspace.test.mjs",
+      "templates/cocos-game/schemas/agent-work/task.schema.json",
+      "templates/cocos-game/schemas/agent-work/quality-check.schema.json"
+    ],
+    "targetBranch": "main"
+  },
+  "delivery": {
+    "branch": "codex/qc-integrity-recovery",
+    "remote": "origin",
+    "targetBranch": "main"
+  }
+}

@@ -1,0 +1,53 @@
+Feedback 1.4 Base reference-parity QC — build evidence
+Date: 2026-07-25
+Evidence mode: logic-only
+Reviewer: quality-control-agent
+
+ARTIFACT
+Root: build/web-mobile-f17
+Platform: web-mobile
+Cocos engine recorded by settings: 3.8.8
+Launch scene: db://assets/app/gameplay/lab/BaseLayerLab.scene
+Files: 232
+Bytes: 9781468
+Fresh top-level artifact time: 2026-07-25 12:11:10 +07:00
+
+CORE ARTIFACT IDENTITIES
+b7d94252fd86accb2d516208f661cadcc829b2da9c6c1c60886df3e042f4cbba  index.html  2153 bytes
+cf467f0af2a85a823e82e6c4ca0d7fe64043853f1c845b5ff597841020db42d3  src/settings.json  21902 bytes
+2250d792f0d23aa6d23a64d0c66dcd953b3010b1d64434062df6a9e450ee5197  src/chunks/bundle.js  11624 bytes
+
+BUILD EXECUTION BOUNDARY
+- The exact Cocos Creator CLI invocation string and its exit code were not
+  retained in a durable log after the producer build process ended.
+- Do not infer or quote a command and do not claim CLI exit-code semantics.
+- The CLI-produced f17 artifact is directly verified by its fresh file times,
+  engine/platform/launch settings, compiled bundle identity and successful
+  standalone execution below.
+- Cocos Skills REST build_start was unavailable with:
+  "Message does not exist: builder - build".
+- This is a known extension/framework message gap, not reported as a successful
+  REST build.
+
+OBJECTIVE STANDALONE BOOT
+- Served exact directory: build/web-mobile-f17
+- index.html loaded application.js and src/settings.json.
+- settings.json records platform web-mobile, engine 3.8.8, bundle.js and
+  BaseLayerLab.scene as launch scene.
+- Runtime produced a Canvas and exactly one [GIAI_DO_VIT_BASE_LAB_READY].
+- Level 1 cancel returned the component to ready.
+- Selecting levelIndex 2 emitted RUN/running.
+- Runtime remained live for 12 seconds.
+- Browser console: 13 entries, 0 warnings, 0 errors.
+- Actual diagnostics were read from the compiled production bridge; their
+  structured facts are stored in the separate runtime bucket.
+
+RESULT
+PASS — a fresh Web Mobile artifact exists, contains the expected engine,
+entrypoint, launch scene and compiled production bundle, and boots/executes
+without objective warning/error. This is equivalent objective artifact
+verification under the logic-only contract; it is not a claim that REST
+build_start succeeded or that an unretained CLI exit code was zero.
+
+No screenshot, viewport claim or subjective visual/game-feel/balancing
+judgment was used.

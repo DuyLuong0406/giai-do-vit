@@ -4,8 +4,8 @@
   "agentId": "quality-control-agent",
   "runtimeStatus": "stopped",
   "activeTaskId": null,
-  "lastHydratedTaskId": "corrective-visual-base-preflight",
+  "lastHydratedTaskId": "revalidate-qc-integrity-20260725",
   "role": "Independent quality gate owner; applies the approved Chrome visual or logic-only evidence contract and returns FIX_REQUIRED or PASS without editing producer-owned output or making claims outside the selected mode.",
   "defaultCreativeFreedomPercent": 20,
-  "lastHydratedAt": "2026-07-23T08:26:53.526Z"
+  "lastHydratedAt": "2026-07-25T03:56:13.324Z"
 }

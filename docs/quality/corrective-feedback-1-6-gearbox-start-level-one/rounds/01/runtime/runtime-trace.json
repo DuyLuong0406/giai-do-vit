@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-corrective-feedback-1-6-gearbox-start-level-one",
+  "round": 1,
+  "evidenceMode": "logic-only",
+  "capturedBy": "main-orchestrator",
+  "independentlyAuditedBy": "quality-control-agent",
+  "captureMethod": "Cocos Skills REST identity/error checks plus objective production bridge traces and physical input; no images",
+  "projectIdentity": {
+    "healthPort": 1921,
+    "service": "CocosSkills",
+    "serviceVersion": "1.3.0",
+    "project": "giai-do-vit",
+    "projectPath": "D:/downloads/CocosProjects/giai-do-vit-dev-lf",
+    "editorVersion": "3.8.8",
+    "instance": "giaidovit_A0992E37",
+    "mode": "full-auto",
+    "cocosErrors": 0
+  },
+  "coldBoot": {
+    "scene": "GearboxLab",
+    "readyScenarioId": "default-fresh-level-1",
+    "selectedLevelIndex": 0,
+    "displayNumber": 1,
+    "stateKind": "playable",
+    "challengeEnabled": true,
+    "nextLevelStateKind": "locked"
+  },
+  "level1ChallengeAndReturn": {
+    "baseEnter": {"levelIndex": 0, "randomSeed": 18},
+    "legalInputAccepted": true,
+    "sourceHoleLifecycleAfterSettle": "removed",
+    "screwParentAfterSettle": "TargetBox:0",
+    "exitResult": {"ok": false, "errorCode": "cancelled"},
+    "cleanup": "settled-idempotent",
+    "returnedSelection": {
+      "selectedLevelIndex": 0,
+      "displayNumber": 1,
+      "stateKind": "playable",
+      "challengeEnabled": true
+    }
+  },
+  "typedSourceContractCoverage": {
+    "resetAfterBrowse": "pass",
+    "resetAfterLevel1Clear": "pass",
+    "repeatedResetIdempotent": "pass",
+    "destroyAndReconstructStartsIndex0": "pass",
+    "level1ClearUnlocksLevel2InSession": "pass",
+    "level2ChallengeInput": {"levelIndex": 1, "randomSeed": 18},
+    "bounds0Through9NoWrap": "pass",
+    "retentionPersistenceBoundary": "pass"
+  },
+  "errors": {
+    "cocos": 0,
+    "browser": 0,
+    "fatal": 0,
+    "uncaught": 0
+  },
+  "recordedLimitation": "The production standalone trace physically exercised cold boot, Level-1 challenge, accepted input, cancel and return. Reset/reconstruction/live-Level-2 behavior is covered by the current production controller/component source-contract tests rather than a second physical browser sequence. The objective state contract is fully covered and no visual claim is made.",
+  "result": "pass"
+}

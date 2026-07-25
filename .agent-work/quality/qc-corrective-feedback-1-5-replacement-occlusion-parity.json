@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-5-replacement-occlusion-parity",
+  "producerTaskId": "corrective-feedback-1-5-replacement-occlusion-parity",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/feedback-1-5-replacement-occlusion-parity/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "5b450ef8c8359595f940ed0fb5951079724fc02950581c0bd2d6660a5a798918",
+  "executionPreflightPath": "docs/quality/feedback-1-5-replacement-occlusion-parity/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "68a48cec92b1b11a4801593751abe1b96ac4d4c6fdbb455f78e21774ea971cc8",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "fix-required",
+      "verificationReportPath": "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/VERIFICATION-REPORT.md",
+      "verificationReportSha256": "deca8e5e52754fcf6541195b45b60ecebf1ed574c97d017b98951a2592cc250b",
+      "scenarioIds": [
+        "F15-BOX-CONTINUITY",
+        "F15-TRUE-OCCLUSION",
+        "F15-VISIBILITY-HIERARCHY",
+        "F15-REGRESSION",
+        "F15-REFERENCE-SMOKE",
+        "F15-PROJECT-RUNTIME-SMOKE",
+        "F15-BUILD-BOOT"
+      ],
+      "checks": {
+        "logic": "fail",
+        "runtime": "fail",
+        "build": "fail"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/logic/test-output.txt",
+            "sha256": "4d9b6de80b32e554dd5b67ec6c49fbad825ab2b33154e354e7e4da69d098f3b3"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/runtime/runtime-trace.json",
+            "sha256": "da92711cbedd4cb5d3414b16b4f7b8a8b968be4a83eb505d83b8941470ab86ab"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/build/build-and-boot.txt",
+            "sha256": "9876bc1495e58301aa27f99cfa24ff6d28519ae173a6fdf54a773d1574b3c783"
+          }
+        ]
+      },
+      "findingIds": [
+        "F15-QC-TOP3-001",
+        "F15-QC-RUNTIME-DIAGNOSTICS-001",
+        "F15-QC-FRESH-BUILD-001"
+      ],
+      "reviewedAt": "2026-07-25T07:09:34.877Z"
+    },
+    {
+      "round": 2,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/02/VERIFICATION-REPORT.md",
+      "verificationReportSha256": "6e8cd1c34c796cebeed7156df801aebbc33ea623335f6667ddebf6b5b1c3f37a",
+      "scenarioIds": [
+        "F15-BOX-CONTINUITY",
+        "F15-TRUE-OCCLUSION",
+        "F15-VISIBILITY-HIERARCHY",
+        "F15-REGRESSION",
+        "F15-REFERENCE-SMOKE",
+        "F15-PROJECT-RUNTIME-SMOKE",
+        "F15-BUILD-BOOT"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/02/logic/test-output.txt",
+            "sha256": "a8923519985da92c770f285543e3ad4afb16505a3aa829e429ed51b4330f77f9"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/02/runtime/runtime-trace.json",
+            "sha256": "8af52e41a54ee8c4cf9c5ca82195f437a6ce71354a8a8df1eb0fc6076675fffb"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/02/build/build-and-boot.txt",
+            "sha256": "35489a89ff8f39cf949786e35daf6fb307373e47fa9402b878935c046bbafdad"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-25T08:14:42.761Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F15-QC-TOP3-001",
+      "round": 1,
+      "dimension": "logic",
+      "severity": "medium",
+      "status": "resolved",
+      "summary": "The required exposed top-3 true-occlusion boundary is not directly tested: the remote-higher fixture has top=2 and owner=0. Add top=3/owner=0 acceptance plus true-overlap and same/lower controls.",
+      "ownerLayerId": "base-layer",
+      "evidencePaths": [
+        "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/logic/test-output.txt"
+      ],
+      "resolvedAt": "2026-07-25T08:14:42.759Z"
+    },
+    {
+      "id": "F15-QC-RUNTIME-DIAGNOSTICS-001",
+      "round": 1,
+      "dimension": "runtime",
+      "severity": "high",
+      "status": "resolved",
+      "summary": "Production runtime diagnostics cannot record target-box half frames/active/transforms/settlements or the exact presentation-active plate set required by the locked F15 runtime scenarios.",
+      "ownerLayerId": "base-layer",
+      "evidencePaths": [
+        "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/runtime/runtime-trace.json"
+      ],
+      "resolvedAt": "2026-07-25T08:14:42.760Z"
+    },
+    {
+      "id": "F15-QC-FRESH-BUILD-001",
+      "round": 1,
+      "dimension": "build",
+      "severity": "high",
+      "status": "resolved",
+      "summary": "No fresh standalone Web Mobile artifact exists: REST build_start calls unsupported builder/build and CLI fallback is blocked by the open Editor asset-db/profile lock.",
+      "ownerLayerId": "base-layer",
+      "evidencePaths": [
+        "docs/quality/feedback-1-5-replacement-occlusion-parity/rounds/01/build/build-and-boot.txt"
+      ],
+      "resolvedAt": "2026-07-25T08:14:42.760Z"
+    }
+  ]
+}

@@ -28,6 +28,31 @@ The lab runs three modes:
 Post-only mode may mint its canonical envelope through its own runtime
 authority fixture. It does not bypass production Post validation.
 
+## Shipped fresh-session default
+
+The shipped `GearboxLab.scene`, component cold boot, explicit bridge `reset()`
+and dockable editor panel all use the same immutable
+`DEFAULT_GEARBOX_LAB_SCENARIO`:
+
+```text
+scenarioId=default-fresh-level-1
+levelIndex=0
+currentPlayableLevelIndex=0
+```
+
+Therefore every new Lab session starts at display Level 1 in `playable` state
+with Challenge enabled, while Level 2 is initially `locked`. Reset replaces
+the whole controller/mock-progression composition and detaches any pending
+result-dismiss observer from the prior session. Destroying and reconstructing
+the Cocos component creates the same fresh fixture; selection or mock progress
+is not kept in module/global state.
+
+This fresh-session rule does not disable progression inside the live session.
+Passing Level 1 still moves `currentPlayableLevelIndex` to `1`; the player can
+browse to Level 2 and start it through the same Preparation/Base/Post APIs.
+The finite configured bounds remain `0..9` without wrap. Production retention
+and persistence are unchanged because Reset owns only GearboxLab mock state.
+
 ## Trace and comparison digest
 
 The recorder captures ordered query, Base, command, save, event and navigation
@@ -59,7 +84,9 @@ node tools\run-typescript.mjs --test test\gearbox\stage3\*.test.ts
 Remove-Item Env:COCOS_TYPESCRIPT_RUNTIME
 ```
 
-Expected on each runtime: `16/16` passed, zero failed/skipped.
+The current native Stage 3 suite passes `29/29`, including cold boot, Reset,
+component-reconstruction equivalence, Level 1 -> Level 2 live progression and
+finite bounds.
 
 The accepted Stage 1 finite contract traces remain mandatory regression tests;
 the Stage 3 lab does not replace their ten selector/command boundary proofs.

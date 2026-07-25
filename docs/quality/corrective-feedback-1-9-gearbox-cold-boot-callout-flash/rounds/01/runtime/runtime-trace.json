@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-corrective-feedback-1-9-gearbox-cold-boot-callout-flash",
+  "round": 1,
+  "evidenceMode": "logic-only",
+  "capturedBy": "quality-control-agent",
+  "captureMethod": "project-pinned Cocos Skills REST plus objective standalone boot trace; no images",
+  "health": {
+    "service": "CocosSkills",
+    "serviceVersion": "1.3.0",
+    "projectName": "giai-do-vit",
+    "editorVersion": "3.8.8",
+    "instanceId": "giaidovit_A0992E37",
+    "mode": "full-auto"
+  },
+  "projectInfo": {
+    "name": "giai-do-vit",
+    "path": "D:/downloads/CocosProjects/giai-do-vit-dev-lf",
+    "editorVersion": "3.8.8"
+  },
+  "serializedCalloutsAfterRefreshAndSave": [
+    {
+      "name": "StateCallout",
+      "uuid": "2crYgJDTpBpJOWFPHFsfPy",
+      "path": "BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/StateCallout",
+      "active": false
+    },
+    {
+      "name": "CompletedCallout",
+      "uuid": "042zpFlz9H45/AZRbNyfe3",
+      "path": "BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/CompletedCallout",
+      "active": false
+    }
+  ],
+  "startupOrderingContract": {
+    "defensiveInitializerSynchronous": true,
+    "calloutsHiddenBeforeSelectorVisible": true,
+    "calloutsHiddenBeforeAsyncInitialize": true,
+    "challengePreviousNextDisabledBeforeProjection": true,
+    "renderSelectorSoleProjectionActivator": true
+  },
+  "standaloneBoot": {
+    "artifact": "build/web-mobile-f22",
+    "documentTitle": "Cocos Creator | giai-do-vit",
+    "documentReadyState": "complete",
+    "connectedCanvasCount": 1,
+    "markers": ["BASE_LAB_READY", "GEARBOX READY"],
+    "readyScenarioId": "default-fresh-level-1",
+    "selectedLevelIndex": 0,
+    "displayNumber": 1,
+    "stateKind": "playable",
+    "challengeEnabled": true,
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "projectionControls": {
+    "playable": {
+      "stateCalloutActive": false,
+      "completedCalloutActive": false
+    },
+    "locked": {
+      "stateCalloutActive": true,
+      "completedCalloutActive": false
+    },
+    "completed": {
+      "stateCalloutActive": false,
+      "completedCalloutActive": true
+    }
+  },
+  "debugErrors": {
+    "limit": 500,
+    "count": 0
+  },
+  "result": "pass",
+  "limitations": "Pre-READY safety is established by persisted inactive node state plus synchronous production onLoad ordering; READY state is independently observed through the production bridge. No screenshot, viewport or subjective visual claim is recorded."
+}

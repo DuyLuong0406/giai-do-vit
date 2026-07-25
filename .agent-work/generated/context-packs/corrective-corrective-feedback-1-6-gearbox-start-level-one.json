@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-6-gearbox-start-level-one",
+  "ownerLayerId": "gearbox",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-6-gearbox-start-level-one.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 503,
+  "dependsOn": [],
+  "generatedAt": "2026-07-25T08:33:52.543Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/gearbox/failures/feedback-1.6-start-level-one-20260725.md",
+      "purpose": "Failure F16-GBX-START-L1-001: Shipped GearboxLab cold boot and Reset select Level 6 instead of developer-required Level 1.",
+      "required": true,
+      "sha256": "a5491d4d9e107eb0603fab841898c9ee6e4efeea32d6519c84d6a5b9ec0de3d9",
+      "tokenEstimate": 503
+    }
+  ]
+}

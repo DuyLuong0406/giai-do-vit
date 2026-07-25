@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-2-0-gearbox-level-one-previous-button",
+  "producerTaskId": "corrective-feedback-2-0-gearbox-level-one-previous-button",
+  "producerLayerId": "gearbox",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-2-0-gearbox-level-one-previous-button/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "5a27e2d1930c742b1363c32aff9778a9eea59fb828a01c70cbee150d01e56a25",
+  "executionPreflightPath": "docs/quality/corrective-feedback-2-0-gearbox-level-one-previous-button/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "f01489c2c6365a152cacc2a86d914bcab60c4573200187a1f1d7e1d303f7387f",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-2-0-gearbox-level-one-previous-button/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "c76871ec200d7a18dd1ea1a81705e298d2c9ce10d62047b6c0aa1a6741714c00",
+      "scenarioIds": [
+        "F20-SERIALIZED-NAVIGATION",
+        "F20-SYNCHRONOUS-PENDING-STATE",
+        "F20-LEVEL-1-BOUNDS",
+        "F20-LEVEL-2-PLUS",
+        "F20-RESET-RECONSTRUCT",
+        "F20-GEARBOX-REGRESSION",
+        "F20-COCOS-RUNTIME",
+        "F20-FRESH-WEB-BUILD"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-2-0-gearbox-level-one-previous-button/rounds/01/logic/test-output.txt",
+            "sha256": "70a391d6b9d65910344d8243d8e4657b506f4aa92014f592c57ba371865dc3f0"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-2-0-gearbox-level-one-previous-button/rounds/01/runtime/runtime-trace.json",
+            "sha256": "a1cecd17d2af508498a344b502f82c168ed443f66cce8e63929a7dd5a6a6ecc5"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-2-0-gearbox-level-one-previous-button/rounds/01/build/build-and-boot.txt",
+            "sha256": "f52e1275fe96b0e0f81a8a57a0e11b583f6e1c2af7c13a13e0ab694e00dd446f"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-25T14:25:37.511Z"
+    }
+  ],
+  "findings": []
+}

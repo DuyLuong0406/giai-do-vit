@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "taskId": "corrective-feedback-1-5-replacement-occlusion-parity",
+  "qualityCheckId": "qc-corrective-feedback-1-5-replacement-occlusion-parity",
+  "round": 2,
+  "evidenceMode": "logic-only",
+  "result": "pass",
+  "imageEvidence": [],
+  "subjectiveDimensionsAssessed": [],
+  "orderedEventSequence": [
+    {
+      "sequence": 1,
+      "scenario": "F15-REFERENCE-SMOKE",
+      "event": "reference-package-validate",
+      "source": "independent-qc-command",
+      "packageId": "giai-do-vit-web-reference",
+      "status": "valid-with-gaps",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "sequence": 2,
+      "scenario": "F15-REFERENCE-SMOKE",
+      "event": "immutable-local-entry-audit",
+      "source": "objective reference smoke supplied to independent QC",
+      "entryPoint": "inputs/game-reference/web/game.choingay.vn/screw-puzzle/index.html",
+      "status": "limited",
+      "fact": "The local package lacks assets/main/native payloads, so local splash completion is not claimed."
+    },
+    {
+      "sequence": 3,
+      "scenario": "F15-REFERENCE-SMOKE",
+      "event": "exact-live-origin-boot",
+      "source": "objective browser trace supplied to independent QC",
+      "origin": "https://game.choingay.vn/screw-puzzle/index.html",
+      "boot": {
+        "splashHidden": true,
+        "inputCanvasPresent": true,
+        "fatalCount": 0,
+        "uncaughtCount": 0,
+        "nonfatalErrorCount": 2,
+        "nonfatalErrorCategory": "VNG SDK portal-host environment"
+      },
+      "status": "pass"
+    },
+    {
+      "sequence": 4,
+      "scenario": "F15-PROJECT-RUNTIME-SMOKE",
+      "event": "cocos-identity-and-scene-hierarchy",
+      "source": "objective Cocos REST trace plus independent scene JSON audit",
+      "identity": {
+        "projectName": "giai-do-vit",
+        "projectPath": "D:\\downloads\\CocosProjects\\giai-do-vit-dev-lf",
+        "creatorVersion": "3.8.8",
+        "extensionVersion": "1.3.0",
+        "mode": "full-auto",
+        "skills": 112
+      },
+      "baseLayerLab": {
+        "scene": "db://assets/app/gameplay/lab/BaseLayerLab.scene",
+        "nodeCount": 8,
+        "requiredActiveRoots": [
+          "BaseRuntime",
+          "BoardRoot",
+          "HudRoot"
+        ]
+      },
+      "gearboxLab": {
+        "scene": "db://assets/app/gearbox/lab/GearboxLab.scene",
+        "nodeCount": 27,
+        "requiredActiveRoots": [
+          "BaseRuntime",
+          "BoardRoot",
+          "HudRoot"
+        ]
+      },
+      "debugErrorCount": 0,
+      "status": "pass"
+    },
+    {
+      "sequence": 5,
+      "scenario": "F15-PROJECT-RUNTIME-SMOKE",
+      "event": "full-game-level-6-initial-diagnostics",
+      "source": "production KEY_D diagnostics trace supplied to independent QC",
+      "scene": "GearboxLab.scene",
+      "selectedLevelIndex": 5,
+      "counts": {
+        "plates": 13,
+        "targetBoxes": 3,
+        "holes": 48
+      },
+      "plateActivityEqualsVisibleIds": true,
+      "hierarchy": {
+        "checkedHoles": 48,
+        "allPresentScrewsParentedPlateToHoleToScrew": true,
+        "allPresentScrewLocalPositionsZero": true
+      },
+      "status": "pass"
+    },
+    {
+      "sequence": 6,
+      "scenario": "F15-BOX-CONTINUITY",
+      "event": "green-to-pink-replacement-sampling",
+      "source": "production runtime diagnostics sampled during replacement",
+      "oldPaletteId": "green",
+      "replacementPaletteId": "pink",
+      "samplesAfterFirstPinkFrame": 28,
+      "oldFrameReappearanceCount": 0,
+      "activePaletteMismatchCount": 0,
+      "finalLifecycle": "active",
+      "finalDomainPaletteId": "pink",
+      "finalHalfPaletteIds": [
+        "pink",
+        "pink"
+      ],
+      "status": "pass"
+    },
+    {
+      "sequence": 7,
+      "scenario": "F15-TRUE-OCCLUSION",
+      "event": "exact-top-3-runtime-input",
+      "source": "production full-game input and diagnostics trace",
+      "screwId": "Customs6:layer-0:plate-3:660bd0fd-279b-430e-9503-a797591ad1c0.162cd:hole-3",
+      "ownerLayerRelation": "top-3",
+      "higherLayerPlateCountRemaining": 8,
+      "actualHigherOverlap": false,
+      "tapAccepted": true,
+      "finalHoleLifecycle": "removed",
+      "trueOverlapControlRejected": true,
+      "rejectionReason": "covered-by-higher-layer",
+      "status": "pass"
+    },
+    {
+      "sequence": 8,
+      "scenario": "F15-PROJECT-RUNTIME-SMOKE",
+      "event": "full-game-cleanup",
+      "source": "production Gearbox/Base trace",
+      "completion": {
+        "code": "cancelled",
+        "reason": "confirmed-exit",
+        "cleanup": "settled-idempotent"
+      },
+      "browserConsole": {
+        "errorCount": 0,
+        "fatalCount": 0,
+        "uncaughtCount": 0
+      },
+      "status": "pass"
+    }
+  ],
+  "runtimeOrder": [
+    "reference",
+    "BaseLayerLab",
+    "full-game GearboxLab"
+  ],
+  "policyBoundary": "Objective logs and machine-readable facts only. No screenshot, viewport, visual-fidelity, game-feel, balancing or pixel-perfect claim is present."
+}

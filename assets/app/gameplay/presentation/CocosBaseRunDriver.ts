@@ -8,8 +8,12 @@ import type {
 import type { PreparedRuntimeLevel } from '../config/runtime-config.ts';
 import type {
   BeginTapResult,
+  DomainBoxState,
+  DomainPlateState,
   DomainSnapshot,
+  HoleLifecycle,
   PendingLifecycleAction,
+  PlateLifecycle,
   TapRejectionReason,
 } from '../domain/ScrewPuzzleDomain.ts';
 import type { Transform2 } from '../domain/geometry.ts';
@@ -90,6 +94,200 @@ export const SOURCE_MOTION_TIMING: Readonly<SourceMotionTiming> = deepFreeze({
     replacementActivationSeconds: 0.1,
   },
 });
+
+export interface ScrewSupportPinPolicyInput {
+  readonly holeLifecycle: HoleLifecycle;
+  readonly ownerLifecycle: PlateLifecycle;
+  readonly ownerDynamic: boolean;
+}
+
+/** Pure policy shared by the Cocos physics adapter and deterministic tests. */
+export function isScrewSupportPinEnabled(
+  input: Readonly<ScrewSupportPinPolicyInput>,
+): boolean {
+  return input.holeLifecycle === 'present'
+    && input.ownerLifecycle !== 'removed'
+    && input.ownerDynamic;
+}
+
+/**
+ * Replacement animation exclusively owns both half frames, active state and
+ * transform until its two-phase domain transaction settles.
+ */
+export function shouldSynchronizeTargetBoxVisual(
+  box: Readonly<Pick<DomainBoxState, 'lifecycle'>>,
+): boolean {
+  return box.lifecycle !== 'replacing';
+}
+
+export interface TargetBoxOccupantDestination<TDestination> {
+  readonly holeId: string;
+  readonly destination: TDestination;
+}
+
+/**
+ * Retires only the exact captured destination ownership. A later destination
+ * for the same hole is never deleted by a stale replacement branch.
+ */
+export function retireTargetBoxOccupantDestinations<
+  TDestination,
+  TOccupant extends Readonly<TargetBoxOccupantDestination<TDestination>>,
+>(
+  destinations: Map<string, TDestination>,
+  occupants: readonly TOccupant[],
+): readonly TOccupant[] {
+  const retired = occupants.filter((occupant) =>
+    destinations.get(occupant.holeId) === occupant.destination);
+  for (const occupant of retired) destinations.delete(occupant.holeId);
+  return Object.freeze(Array.from(retired));
+}
+
+/** Restores the exact captured ownership when replacement animation rolls back. */
+export function restoreTargetBoxOccupantDestinations<TDestination>(
+  destinations: Map<string, TDestination>,
+  occupants: readonly Readonly<TargetBoxOccupantDestination<TDestination>>[],
+): void {
+  for (const occupant of occupants) {
+    destinations.set(occupant.holeId, occupant.destination);
+  }
+}
+
+/** Pure projection policy: every plate remains visible until it is removed. */
+export function isPlatePresentationVisible(
+  plate: Readonly<Pick<DomainPlateState, 'lifecycle'>>,
+): boolean {
+  return plate.lifecycle !== 'removed';
+}
+
+export interface CocosPresentationParityDiagnostics {
+  readonly plates: readonly Readonly<{
+    readonly plateId: string;
+    readonly lifecycle: string;
+    readonly visibleBySnapshot: boolean;
+    readonly active: boolean;
+    readonly activeInHierarchy: boolean;
+  }>[];
+  readonly targetBoxes: readonly Readonly<{
+    readonly boxIndex: number;
+    readonly lifecycle: string;
+    readonly domainPaletteId: DomainBoxState['paletteId'];
+    readonly active: boolean;
+    readonly activeInHierarchy: boolean;
+    readonly local: Readonly<{
+      readonly x: number;
+      readonly y: number;
+      readonly rotationDegrees: number;
+      readonly scaleX: number;
+      readonly scaleY: number;
+    }>;
+    readonly halves: readonly Readonly<{
+      readonly name: string;
+      readonly active: boolean;
+      readonly activeInHierarchy: boolean;
+      readonly frameId: string | null;
+      readonly framePaletteId: DomainBoxState['paletteId'];
+    }>[];
+  }>[];
+}
+
+/**
+ * Detaches and freezes objective scene checkpoints before exposing them through
+ * the production Lab bridge. It reads projection facts only and owns no rule.
+ */
+export function createCocosPresentationParityDiagnostics(
+  input: Readonly<CocosPresentationParityDiagnostics>,
+): Readonly<CocosPresentationParityDiagnostics> {
+  return deepFreeze({
+    plates: input.plates.map((plate) => ({ ...plate })),
+    targetBoxes: input.targetBoxes.map((box) => ({
+      ...box,
+      local: { ...box.local },
+      halves: box.halves.map((half) => ({ ...half })),
+    })),
+  });
+}
+
+export interface CocosRenderOrderDiagnostics {
+  /** Runtime-root children in concrete sibling/draw order. */
+  readonly orderedChildren: readonly string[];
+  readonly indices: Readonly<{
+    readonly backgrounds: readonly number[];
+    readonly temporaryTrayBackdropRoot: number;
+    readonly boardRoot: number;
+    readonly hudRoot: number;
+    readonly activeOverlay: number | null;
+  }>;
+  /** True only when every background/backdrop/board/HUD/overlay fact agrees. */
+  readonly invariant: boolean;
+  readonly temporaryTray: Readonly<{
+    readonly name: string;
+    readonly parent: string | null;
+    readonly siblingIndex: number;
+  }> | null;
+  readonly traySlots: readonly Readonly<{
+    readonly slotIndex: number;
+    readonly name: string;
+    readonly parent: string | null;
+    readonly siblingIndex: number;
+  }>[];
+  readonly targetBoxes: readonly Readonly<{
+    readonly boxIndex: number;
+    readonly name: string;
+    readonly parent: string | null;
+    readonly siblingIndex: number;
+  }>[];
+}
+
+/**
+ * Detaches and freezes the objective runtime draw-order checkpoint used by the
+ * production Lab bridge. It is diagnostic-only and cannot change gameplay.
+ */
+export function createCocosRenderOrderDiagnostics(
+  input: Readonly<CocosRenderOrderDiagnostics>,
+): Readonly<CocosRenderOrderDiagnostics> {
+  return deepFreeze({
+    orderedChildren: [...input.orderedChildren],
+    indices: {
+      ...input.indices,
+      backgrounds: [...input.indices.backgrounds],
+    },
+    invariant: input.invariant,
+    temporaryTray: input.temporaryTray ? { ...input.temporaryTray } : null,
+    traySlots: input.traySlots.map((slot) => ({ ...slot })),
+    targetBoxes: input.targetBoxes.map((box) => ({ ...box })),
+  });
+}
+
+/** Pure shortcut policy shared by the production component and Node tests. */
+export function isRuntimeDiagnosticsShortcut(
+  keyCode: number,
+  diagnosticsKeyCode: number,
+): boolean {
+  return Number.isFinite(keyCode)
+    && Number.isFinite(diagnosticsKeyCode)
+    && keyCode === diagnosticsKeyCode;
+}
+
+export interface VerticalProgressReveal {
+  readonly ratio: number;
+  readonly height: number;
+  /** The mask's bottom edge remains fixed for every progress value. */
+  readonly bottomOffset: 0;
+}
+
+/** Returns bottom-anchored reveal geometry without depending on Cocos UI. */
+export function verticalProgressReveal(
+  ratio: number,
+  fullHeight = 96,
+): Readonly<VerticalProgressReveal> {
+  const normalized = Number.isFinite(ratio) ? Math.max(0, Math.min(1, ratio)) : 0;
+  const height = Number.isFinite(fullHeight) && fullHeight > 0 ? fullHeight : 0;
+  return Object.freeze({
+    ratio: normalized,
+    height: height * normalized,
+    bottomOffset: 0,
+  });
+}
 
 export interface CocosInputHandlers {
   readonly onTap: (holeId: string) => Promise<void>;
@@ -387,6 +585,10 @@ export class CocosBaseRunDriver implements BaseRunDriver {
 
   async #performTap(active: ActiveRun, holeId: string): Promise<void> {
     if (active.finished) return;
+    // Box2D advances every render frame while the domain maintenance cadence
+    // is intentionally slower. Pull the live transforms into the domain before
+    // reserving so coverage is correct in this exact input cycle.
+    this.#samplePlateMotions(active, false);
     const transfer = active.session.beginTap(holeId);
     if (transfer.kind === 'rejected') {
       if (transfer.reason === 'covered-by-higher-layer') {
@@ -612,6 +814,12 @@ export class CocosBaseRunDriver implements BaseRunDriver {
 
   async #runMaintenance(active: ActiveRun): Promise<void> {
     if (active.finished) return;
+    const changed = this.#samplePlateMotions(active, true);
+    if (changed) await this.#synchronize(active, 'maintenance');
+    this.#finishIfTerminal(active);
+  }
+
+  #samplePlateMotions(active: ActiveRun, settleReleasedPlates: boolean): boolean {
     let changed = false;
     for (const sample of this.ports.physics.samplePlateMotions()) {
       const transformUpdated = active.session.updatePlateTransform(
@@ -623,14 +831,12 @@ export class CocosBaseRunDriver implements BaseRunDriver {
         sample.transform.y,
         sample.dynamic,
       );
-      const settlement = active.session.settlePlateMaintenance(
-        sample.plateId,
-        sample.transform.y,
-      );
+      const settlement = settleReleasedPlates
+        ? active.session.settlePlateMaintenance(sample.plateId, sample.transform.y)
+        : 'retained';
       changed ||= transformUpdated || motionUpdated || settlement === 'removed';
     }
-    if (changed) await this.#synchronize(active, 'maintenance');
-    this.#finishIfTerminal(active);
+    return changed;
   }
 
   async #synchronize(

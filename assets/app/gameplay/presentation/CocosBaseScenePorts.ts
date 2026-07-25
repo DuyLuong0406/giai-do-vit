@@ -4,9 +4,11 @@ import {
   Color,
   Component,
   Graphics,
+  HingeJoint2D,
   HorizontalTextAlignment,
   Label,
   LabelOutline,
+  Mask,
   Node,
   PhysicsSystem2D,
   RigidBody2D,
@@ -39,11 +41,23 @@ import type {
   CocosPresentationPort,
   CocosResultRewardKind,
   CocosSchedulingPort,
+  CocosPresentationParityDiagnostics,
+  CocosRenderOrderDiagnostics,
   DrainAnimationRequest,
   PresentationSyncReason,
   RejectionAnimationRequest,
   ReplacementAnimationRequest,
   TransferAnimationRequest,
+} from './CocosBaseRunDriver.ts';
+import {
+  createCocosPresentationParityDiagnostics,
+  createCocosRenderOrderDiagnostics,
+  isPlatePresentationVisible,
+  isScrewSupportPinEnabled,
+  restoreTargetBoxOccupantDestinations,
+  retireTargetBoxOccupantDestinations,
+  shouldSynchronizeTargetBoxVisual,
+  verticalProgressReveal,
 } from './CocosBaseRunDriver.ts';
 
 export interface CocosBaseSceneRoots {
@@ -58,7 +72,6 @@ export interface CocosBaseSceneArt {
   readonly hole: SpriteFrame;
   readonly close: SpriteFrame;
   readonly progressFrame: SpriteFrame;
-  readonly progressFill: SpriteFrame;
   readonly tutorialHand: SpriteFrame;
   readonly plates: Readonly<Record<
     'Plate_3H_1' | 'Plate_3H_2' | 'Plate_4H_1' | 'Plate_5H_1',
@@ -101,7 +114,76 @@ export interface CocosBaseSceneAudio {
 
 export interface CocosBaseScenePortBundle {
   readonly ports: Readonly<CocosBaseRunPorts>;
+  readonly diagnostics: () => Readonly<CocosBaseRuntimeDiagnostics>;
   readonly dispose: () => void;
+}
+
+export interface CocosBaseRuntimeDiagnostics {
+  readonly renderOrder: CocosRenderOrderDiagnostics;
+  readonly physics: Readonly<{
+    readonly plates: readonly Readonly<{
+      readonly plateId: string;
+      readonly lifecycle: string;
+      readonly bodyType: 'static' | 'kinematic' | 'dynamic' | 'unknown';
+      readonly bodyTypeValue: number;
+      readonly bodyEnabled: boolean;
+      readonly enabledPinCount: number;
+      readonly totalPinCount: number;
+      readonly presentScrewCount: number;
+    }>[];
+    readonly pinTransitions: readonly Readonly<{
+      readonly sequence: number;
+      readonly checksum: string;
+      readonly plates: readonly Readonly<{
+        readonly plateId: string;
+        readonly bodyType: 'static' | 'kinematic' | 'dynamic' | 'unknown';
+        readonly bodyEnabled: boolean;
+        readonly enabledPinCount: number;
+        readonly totalPinCount: number;
+        readonly presentScrewCount: number;
+      }>[];
+    }>[];
+  }>;
+  readonly presentation: Readonly<{
+    /**
+     * Read-only node projection checkpoints. These report both the domain
+     * visibility decision and the concrete Cocos node state.
+     */
+    readonly plates: CocosPresentationParityDiagnostics['plates'];
+    /**
+     * Both target-box halves are reported independently because replacement
+     * owns their frames, active state and transform between generic syncs.
+     */
+    readonly targetBoxes: CocosPresentationParityDiagnostics['targetBoxes'];
+    readonly holes: readonly Readonly<{
+      readonly holeId: string;
+      readonly lifecycle: string;
+      readonly holeParent: string | null;
+      readonly holeLocal: Readonly<{ readonly x: number; readonly y: number }>;
+      readonly holeWorld: Readonly<{ readonly x: number; readonly y: number }>;
+      readonly screwParent: string | null;
+      readonly screwLocal: Readonly<{ readonly x: number; readonly y: number }>;
+      readonly screwWorld: Readonly<{ readonly x: number; readonly y: number }>;
+      readonly screwActive: boolean;
+    }>[];
+    readonly progress: Readonly<{
+      readonly height: number;
+      readonly bottomWorldY: number;
+      readonly sharedSpriteFrame: boolean;
+    }> | null;
+    readonly view: Readonly<{
+      readonly visibleWidth: number;
+      readonly visibleHeight: number;
+      readonly designWidth: number;
+      readonly designHeight: number;
+      readonly scaleX: number;
+      readonly scaleY: number;
+      readonly viewportX: number;
+      readonly viewportY: number;
+      readonly viewportWidth: number;
+      readonly viewportHeight: number;
+    }>;
+  }>;
 }
 
 export type BaseResultOutcome = 'passed' | 'failed';
@@ -180,12 +262,17 @@ export function createCocosBaseScenePorts(
   let disposed = false;
   return Object.freeze({
     ports: Object.freeze({ input, physics, presentation, scheduling, audio: audioPort }),
+    diagnostics: () => Object.freeze({
+      renderOrder: presentation.renderOrderDiagnostics(),
+      physics: physics.diagnostics(),
+      presentation: presentation.diagnostics(),
+    }),
     dispose: () => {
       if (disposed) return;
       disposed = true;
       input.disposeAll();
       scheduling.disposeAll();
-      presentation.disposeAll();
+      presentation.destroy();
       physics.disposeAll();
       void audioPort.stopAll();
     },
@@ -221,7 +308,8 @@ class SceneInputPort implements CocosInputPort {
       const callback = () => {
         // A screw node keeps its listener after transfer, but once reparented
         // to the HUD destination it is no longer an interactive board hole.
-        if (!this.#enabled || this.#handlers !== handlers || node.parent !== this.boardRoot) return;
+        if (!this.#enabled || this.#handlers !== handlers
+          || !isDescendantOf(node, this.boardRoot)) return;
         void handlers.onTap(holeId);
       };
       node.on(Node.EventType.TOUCH_END, callback, this);
@@ -291,6 +379,12 @@ class ScenePhysicsPort implements CocosPhysicsPort {
   readonly #presentation: ScenePresentationPort;
   readonly #plateBodies = new Map<string, RigidBody2D>();
   readonly #plateColliders = new Map<string, Array<BoxCollider2D | CircleCollider2D>>();
+  readonly #supportJoints = new Map<string, HingeJoint2D>();
+  readonly #supportAnchorNodes = new Map<string, Node>();
+  readonly #pinTransitions: Array<CocosBaseRuntimeDiagnostics['physics']['pinTransitions'][number]> = [];
+  #diagnosticSequence = 0;
+  #lastPinTransitionSignature = '';
+  #retainedDiagnostics: CocosBaseRuntimeDiagnostics['physics'] | null = null;
 
   constructor(presentation: ScenePresentationPort) { this.#presentation = presentation; }
 
@@ -322,6 +416,7 @@ class ScenePhysicsPort implements CocosPhysicsPort {
     try {
       for (const plate of level.board.plates) this.#attachPlate(plate);
       for (const hole of level.board.holes) this.#attachHoleFixture(hole);
+      for (const hole of level.board.holes) this.#attachSupportPin(hole);
     } finally {
       for (const staged of stagedNodes) staged.node.active = staged.active;
     }
@@ -336,13 +431,17 @@ class ScenePhysicsPort implements CocosPhysicsPort {
       if (this.#listener === listener) this.#listener = null;
       // Driver teardown may retain the terminal result overlay. Remove native
       // bodies/fixtures now so the visible board freezes at its last sampled
-      // transform instead of continuing to simulate behind the overlay.
-      this.disposeAll();
+      // transform instead of continuing to simulate behind the overlay. Keep
+      // the frozen last-run diagnostics until the next level or full disposal.
+      this.disposeAll(true);
     };
   }
 
   async synchronize(snapshot: Readonly<DomainSnapshot>): Promise<void> {
+    this.#retainedDiagnostics = null;
     this.#snapshot = snapshot;
+    const dynamicPlateIds = new Set(snapshot.dynamicPlateIds);
+    const plateById = new Map(snapshot.plates.map((plate) => [plate.id, plate]));
     for (const plate of snapshot.plates) {
       const body = this.#plateBodies.get(plate.id);
       const colliders = this.#plateColliders.get(plate.id) ?? [];
@@ -354,9 +453,7 @@ class ScenePhysicsPort implements CocosPhysicsPort {
         if (node) node.active = false;
         continue;
       }
-      // A secured plate has no invented world-static screw anchors, so native
-      // physics stays Static until its final screw actually releases it.
-      const dynamic = plate.lifecycle === 'released' || plate.lifecycle === 'falling';
+      const dynamic = plate.dynamic || dynamicPlateIds.has(plate.id);
       if (!dynamic) {
         if (body.type !== ERigidBody2DType.Static) body.type = ERigidBody2DType.Static;
       } else if (body.type !== ERigidBody2DType.Dynamic) {
@@ -366,6 +463,31 @@ class ScenePhysicsPort implements CocosPhysicsPort {
       body.enabled = true;
       for (const collider of colliders) collider.enabled = dynamic;
     }
+    for (const hole of snapshot.holes) {
+      const joint = this.#supportJoints.get(hole.id);
+      if (!joint) continue;
+      const owner = plateById.get(hole.plateId);
+      const enabled = owner !== undefined && isScrewSupportPinEnabled({
+        holeLifecycle: hole.lifecycle,
+        ownerLifecycle: owner.lifecycle,
+        ownerDynamic: owner.dynamic || dynamicPlateIds.has(owner.id),
+      });
+      if (joint.enabled !== enabled) joint.enabled = enabled;
+      if (enabled) this.#plateBodies.get(hole.plateId)?.wakeUp();
+    }
+    this.#recordPinTransition(snapshot);
+  }
+
+  diagnostics(): CocosBaseRuntimeDiagnostics['physics'] {
+    const snapshot = this.#snapshot;
+    if (!snapshot && this.#retainedDiagnostics) return this.#retainedDiagnostics;
+    return Object.freeze({
+      plates: Object.freeze(snapshot ? this.#diagnosticPlateRows(snapshot, true) : []),
+      pinTransitions: Object.freeze(this.#pinTransitions.map((transition) => Object.freeze({
+        ...transition,
+        plates: Object.freeze(transition.plates.map((plate) => Object.freeze({ ...plate }))),
+      }))),
+    });
   }
 
   samplePlateMotions(): readonly Readonly<CocosPlateMotionSample>[] {
@@ -393,12 +515,18 @@ class ScenePhysicsPort implements CocosPhysicsPort {
       }));
   }
 
-  disposeAll(): void {
+  disposeAll(retainDiagnostics = false): void {
+    const retainedDiagnostics = retainDiagnostics && this.#snapshot
+      ? this.diagnostics()
+      : null;
     // Remove native fixtures before their bodies so a level reconfiguration
     // never leaves stale Box2D shapes attached to the reused plate nodes.
     for (const [plateId, body] of this.#plateBodies) {
       const node = body.node;
       if (!node.isValid) continue;
+      for (const joint of this.#supportJoints.values()) {
+        if (joint.node === node && joint.isValid) node.removeComponent(joint);
+      }
       for (const collider of this.#plateColliders.get(plateId) ?? []) {
         if (collider.isValid) node.removeComponent(collider);
       }
@@ -406,8 +534,17 @@ class ScenePhysicsPort implements CocosPhysicsPort {
     }
     this.#plateBodies.clear();
     this.#plateColliders.clear();
+    this.#supportJoints.clear();
+    for (const anchor of this.#supportAnchorNodes.values()) {
+      if (anchor.isValid) anchor.destroy();
+    }
+    this.#supportAnchorNodes.clear();
+    this.#pinTransitions.length = 0;
+    this.#diagnosticSequence = 0;
+    this.#lastPinTransitionSignature = '';
     this.#snapshot = null;
     this.#level = null;
+    this.#retainedDiagnostics = retainedDiagnostics;
   }
 
   #attachPlate(plate: Readonly<PreparedRuntimeLevel['board']['plates'][number]>): void {
@@ -459,6 +596,86 @@ class ScenePhysicsPort implements CocosPhysicsPort {
     collider.restitution = 0;
     collider.sensor = false;
     colliders.push(collider);
+  }
+
+  #attachSupportPin(
+    hole: Readonly<PreparedRuntimeLevel['board']['holes'][number]>,
+  ): void {
+    const plateNode = this.#presentation.plateNode(hole.plateId);
+    const holeNode = this.#presentation.holeNode(hole.id);
+    if (!plateNode || !holeNode) return;
+
+    // Cocos names its native revolute joint HingeJoint2D. The connected body
+    // has no collider: it is only a world-space screw pin, avoiding the old
+    // static circle supports that could jam against the plate fixtures.
+    const anchorNode = new Node(`ScrewPinAnchor:${hole.id}`);
+    anchorNode.setParent(this.#presentation.boardRootNode());
+    anchorNode.layer = this.#presentation.boardRootNode().layer;
+    anchorNode.setWorldPosition(holeNode.worldPosition);
+    const anchorBody = anchorNode.addComponent(RigidBody2D);
+    anchorBody.type = ERigidBody2DType.Static;
+    anchorBody.enabled = true;
+
+    const joint = plateNode.addComponent(HingeJoint2D);
+    joint.enabled = false;
+    joint.connectedBody = anchorBody;
+    joint.anchor = new Vec2(hole.localCenter.x, hole.localCenter.y);
+    joint.connectedAnchor = Vec2.ZERO;
+    joint.collideConnected = false;
+    joint.enableLimit = false;
+    joint.enableMotor = false;
+    this.#supportAnchorNodes.set(hole.id, anchorNode);
+    this.#supportJoints.set(hole.id, joint);
+  }
+
+  #diagnosticPlateRows(
+    snapshot: Readonly<DomainSnapshot>,
+    includeTypeValue: boolean,
+  ): Array<CocosBaseRuntimeDiagnostics['physics']['plates'][number]> {
+    const holesByPlate = new Map<string, string[]>();
+    for (const hole of snapshot.holes) {
+      const ids = holesByPlate.get(hole.plateId) ?? [];
+      ids.push(hole.id);
+      holesByPlate.set(hole.plateId, ids);
+    }
+    return snapshot.plates.map((plate) => {
+      const holeIds = holesByPlate.get(plate.id) ?? [];
+      const body = this.#plateBodies.get(plate.id);
+      const typeValue = body?.type ?? -1;
+      return Object.freeze({
+        plateId: plate.id,
+        lifecycle: plate.lifecycle,
+        bodyType: rigidBodyTypeName(typeValue),
+        bodyTypeValue: includeTypeValue ? typeValue : -1,
+        bodyEnabled: body?.enabled === true,
+        enabledPinCount: holeIds.filter((holeId) =>
+          this.#supportJoints.get(holeId)?.enabled === true).length,
+        totalPinCount: holeIds.filter((holeId) => this.#supportJoints.has(holeId)).length,
+        presentScrewCount: snapshot.holes.filter((hole) =>
+          hole.plateId === plate.id && hole.lifecycle === 'present').length,
+      });
+    });
+  }
+
+  #recordPinTransition(snapshot: Readonly<DomainSnapshot>): void {
+    const plates = this.#diagnosticPlateRows(snapshot, false).map((plate) => Object.freeze({
+      plateId: plate.plateId,
+      bodyType: plate.bodyType,
+      bodyEnabled: plate.bodyEnabled,
+      enabledPinCount: plate.enabledPinCount,
+      totalPinCount: plate.totalPinCount,
+      presentScrewCount: plate.presentScrewCount,
+    }));
+    const signature = JSON.stringify(plates);
+    if (signature === this.#lastPinTransitionSignature) return;
+    this.#lastPinTransitionSignature = signature;
+    this.#diagnosticSequence += 1;
+    this.#pinTransitions.push(Object.freeze({
+      sequence: this.#diagnosticSequence,
+      checksum: snapshot.checksum,
+      plates: Object.freeze(plates),
+    }));
+    if (this.#pinTransitions.length > 32) this.#pinTransitions.shift();
   }
 }
 
@@ -517,42 +734,56 @@ class SceneAudioPort implements CocosAudioPort {
 
 class ScenePresentationPort implements CocosPresentationPort {
   readonly retainTerminalPresentation = true;
+  readonly #temporaryTrayBackdropRoot: Node;
+  readonly #backgroundNodes: Node[] = [];
   readonly #plateNodes = new Map<string, Node>();
+  readonly #holeNodes = new Map<string, Node>();
   readonly #screwNodes = new Map<string, Node>();
   readonly #boxNodes: Node[] = [];
   readonly #boxHalfNodes = new Map<number, readonly [Node, Node]>();
   readonly #traySlotNodes: Node[] = [];
-  readonly #screwBoardPositions = new Map<string, Vec3>();
   readonly #screwDestinations = new Map<string, SettledScrewDestination>();
   readonly #transientNodes = new Set<Node>();
+  #temporaryTray: Node | null = null;
   #progressFill: Node | null = null;
+  #progressFillTransform: UITransform | null = null;
+  #progressBaseSprite: Sprite | null = null;
+  #progressFillSprite: Sprite | null = null;
   #progressLabel: Label | null = null;
+  #snapshot: Readonly<DomainSnapshot> | null = null;
   #totalScrews = 0;
   #rootOffsetX = 0;
   #resultRoot: Node | null = null;
   #exitRoot: Node | null = null;
 
   plateNode(plateId: string): Node | null { return this.#plateNodes.get(plateId) ?? null; }
+  holeNode(holeId: string): Node | null { return this.#holeNodes.get(holeId) ?? null; }
   screwNode(holeId: string): Node | null { return this.#screwNodes.get(holeId) ?? null; }
+  boardRootNode(): Node { return this.roots.boardRoot; }
 
   constructor(
     private readonly roots: Readonly<CocosBaseSceneRoots>,
     private readonly art: Readonly<CocosBaseSceneArt>,
     private readonly input: SceneInputPort,
     private readonly onResultDismissed: ((outcome: BaseResultOutcome) => void) | undefined,
-  ) {}
+  ) {
+    this.#temporaryTrayBackdropRoot = new Node('TemporaryTrayBackdropRoot');
+    this.#temporaryTrayBackdropRoot.setParent(this.roots.runtimeRoot);
+    this.#temporaryTrayBackdropRoot.layer = this.roots.runtimeRoot.layer;
+    this.#enforceRootRenderOrder();
+  }
 
   async mount(
     level: Parameters<CocosPresentationPort['mount']>[0],
     snapshot: Readonly<DomainSnapshot>,
   ): Promise<void> {
     this.disposeAll();
+    this.#snapshot = snapshot;
     this.#totalScrews = level.board.holes.length;
     this.#rootOffsetX = level.board.rootOffsetX;
     this.#buildHud(level.snapshot.identity.levelIndex + 1, snapshot);
     this.#buildTutorial(level);
 
-    const plateById = new Map(level.board.plates.map((plate) => [plate.id, plate]));
     for (const plate of level.board.plates) {
       // Supplied plate art is a single cut half (the straight edge is the
       // image boundary).  The packed reference prefab places the same frame
@@ -610,37 +841,32 @@ class ScenePresentationPort implements CocosPresentationPort {
       this.#track(node);
     }
     for (const hole of level.board.holes) {
-      const plate = plateById.get(hole.plateId);
-      if (!plate) throw new Error(`Missing plate projection for ${hole.id}.`);
-      const local = transformPoint(
-        hole.localCenter.x,
-        hole.localCenter.y,
-        plate.transform.rotationDegrees,
-        plate.transform.scaleX,
-        plate.transform.scaleY,
+      const plateNode = this.#plateNodes.get(hole.plateId);
+      if (!plateNode) throw new Error(`Missing plate projection for ${hole.id}.`);
+      const holeNode = spriteNode(
+        `Hole:${hole.id}`,
+        this.art.hole,
+        plateNode,
+        40,
+        40,
       );
-      const node = spriteNode(
+      holeNode.setPosition(hole.localCenter.x, hole.localCenter.y);
+      this.#holeNodes.set(hole.id, holeNode);
+      this.#track(holeNode);
+      const screwNode = spriteNode(
         `Screw:${hole.id}`,
         this.art.screws[hole.paletteId],
-        this.roots.boardRoot,
+        holeNode,
         54,
         54,
       );
-      node.setPosition(
-        plate.transform.x + level.board.rootOffsetX + local.x,
-        plate.transform.y + BOARD_Y + local.y,
-      );
-      this.#screwBoardPositions.set(hole.id, node.position.clone());
-      this.#screwNodes.set(hole.id, node);
-      this.input.registerHole(hole.id, node);
-      this.#track(node);
+      screwNode.setPosition(Vec3.ZERO);
+      this.#screwNodes.set(hole.id, screwNode);
+      this.input.registerHole(hole.id, screwNode);
+      this.#track(screwNode);
     }
-    let siblingIndex = 0;
-    for (const plate of level.board.plates) {
-      this.#plateNodes.get(plate.id)?.setSiblingIndex(siblingIndex++);
-      for (const holeId of plate.holeIds) {
-        this.#screwNodes.get(holeId)?.setSiblingIndex(siblingIndex++);
-      }
+    for (let siblingIndex = 0; siblingIndex < level.board.plates.length; siblingIndex += 1) {
+      this.#plateNodes.get(level.board.plates[siblingIndex].id)?.setSiblingIndex(siblingIndex);
     }
     await this.synchronize(snapshot, 'maintenance');
   }
@@ -649,18 +875,19 @@ class ScenePresentationPort implements CocosPresentationPort {
     snapshot: Readonly<DomainSnapshot>,
     reason: PresentationSyncReason,
   ): Promise<void> {
+    this.#snapshot = snapshot;
     const layout = hudLayout();
     for (const plate of snapshot.plates) {
       const node = this.#plateNodes.get(plate.id);
       if (!node) continue;
-      node.active = plate.lifecycle !== 'removed';
+      node.active = isPlatePresentationVisible(plate);
       if (node.active) {
         const target = new Vec3(
           plate.transform.x + this.#rootOffsetX,
           plate.transform.y + BOARD_Y,
           0,
         );
-        if (plate.lifecycle === 'released' || plate.lifecycle === 'falling') {
+        if (plate.dynamic) {
           // Native PhysicsSystem2D owns dynamic transforms each render frame.
           // Do not overwrite them with a one-second presentation tween.
         } else {
@@ -674,11 +901,12 @@ class ScenePresentationPort implements CocosPresentationPort {
       if (!node) continue;
       const destination = this.#screwDestinations.get(hole.id);
       if (hole.lifecycle === 'present') {
-        const boardPosition = this.#screwBoardPositions.get(hole.id);
-        // Present screw sprites stay at their authored board positions.
-        // Transfer reparents only the selected visual proxy into the HUD.
-        node.setParent(this.roots.boardRoot, false);
-        if (boardPosition) node.setPosition(boardPosition);
+        const home = this.#holeNodes.get(hole.id);
+        if (!home) throw new Error(`Missing home hole projection for ${hole.id}.`);
+        // A failed transfer returns the screw to its persistent plate-owned
+        // hole. Local zero makes it inherit the plate's live motion again.
+        node.setParent(home, false);
+        node.setPosition(Vec3.ZERO);
         node.setScale(Vec3.ONE);
         node.angle = 0;
         node.active = true;
@@ -696,6 +924,9 @@ class ScenePresentationPort implements CocosPresentationPort {
     for (const box of snapshot.boxes) {
       const node = this.#boxNodes[box.index];
       if (!node) continue;
+      // Replacement animation owns the frame, active state and transform.
+      // A sibling settlement or maintenance sync must leave all three intact.
+      if (!shouldSynchronizeTargetBoxVisual(box)) continue;
       if (box.paletteId) {
         const halves = this.#boxHalfNodes.get(box.index);
         for (const half of halves ?? []) {
@@ -704,7 +935,7 @@ class ScenePresentationPort implements CocosPresentationPort {
         }
       }
       node.active = box.lifecycle !== 'inactive';
-      if (box.lifecycle !== 'replacing') node.setPosition(BOX_X[box.index], layout.boxY);
+      node.setPosition(BOX_X[box.index], layout.boxY);
     }
     this.#updateProgress(snapshot);
   }
@@ -801,7 +1032,12 @@ class ScenePresentationPort implements CocosPresentationPort {
     const boxY = hudLayout().boxY;
     const oldOccupants = Array.from(this.#screwDestinations.entries())
       .filter(([, destination]) =>
-        destination.kind === 'target-box' && destination.index === request.action.boxIndex);
+        destination.kind === 'target-box' && destination.index === request.action.boxIndex)
+      .map(([holeId, destination]) => Object.freeze({
+        holeId,
+        destination,
+        wasActive: this.#screwNodes.get(holeId)?.active === true,
+      }));
     const departed = await animate(node, request.timing.departureSeconds, {
       // Motion timing is authored in the full-box local 0→500 space.  The
       // HUD box itself follows the viewport-relative layout, so both the
@@ -809,11 +1045,15 @@ class ScenePresentationPort implements CocosPresentationPort {
       position: new Vec3(origin.x, boxY + request.timing.departureTargetY, origin.z),
     });
     if (!departed) return false;
-    // Once the full box has left, consume its screws immediately. Do not
-    // serialize the next drain behind stale occupant sprites or a visible
-    // replacement delay.
-    for (const [holeId] of oldOccupants) {
-      const occupant = this.#screwNodes.get(holeId);
+    // Once the full box has left, atomically remove destination ownership and
+    // hide its occupants before any replacement wait. Generic synchronization
+    // can no longer re-place or reactivate them during the held window.
+    const retiredOccupants = retireTargetBoxOccupantDestinations(
+      this.#screwDestinations,
+      oldOccupants,
+    );
+    for (const retired of retiredOccupants) {
+      const occupant = this.#screwNodes.get(retired.holeId);
       if (occupant) occupant.active = false;
     }
     await delay(request.timing.replacementDelaySeconds);
@@ -828,9 +1068,15 @@ class ScenePresentationPort implements CocosPresentationPort {
         position: new Vec3(origin.x, request.timing.replacementEndY + boxY, origin.z),
       });
       if (!entered) {
-        for (const [holeId] of oldOccupants) {
-          const occupant = this.#screwNodes.get(holeId);
-          if (occupant) occupant.active = true;
+        restoreTargetBoxOccupantDestinations(
+          this.#screwDestinations,
+          retiredOccupants,
+        );
+        for (const retired of retiredOccupants) {
+          const occupant = this.#screwNodes.get(retired.holeId);
+          if (!occupant) continue;
+          this.#placeAtDestination(occupant, retired.destination);
+          occupant.active = retired.wasActive;
         }
         return false;
       }
@@ -838,7 +1084,6 @@ class ScenePresentationPort implements CocosPresentationPort {
     } else {
       node.active = false;
     }
-    for (const [holeId] of oldOccupants) this.#screwDestinations.delete(holeId);
     return true;
   }
 
@@ -890,6 +1135,7 @@ class ScenePresentationPort implements CocosPresentationPort {
     fillVisibleRect(dim);
     this.#resultRoot = root;
     this.#track(root);
+    this.#enforceRootRenderOrder();
 
     const firstClear = outcome === 'passed' && rewardKind === 'first-clear';
     // The supplied result panel is a sliced UI surface.  The reference uses a
@@ -1102,6 +1348,7 @@ class ScenePresentationPort implements CocosPresentationPort {
     fillVisibleRect(dim);
     this.#exitRoot = root;
     this.#track(root);
+    this.#enforceRootRenderOrder();
 
     const panel = spriteNode('ExitPanel', this.art.resultPanel, root, 616, 520);
     panel.setPosition(0, -34);
@@ -1183,18 +1430,202 @@ class ScenePresentationPort implements CocosPresentationPort {
     this.input.disposeAll();
     for (const node of this.#transientNodes) {
       Tween.stopAllByTarget(node);
-      if (node.isValid) node.destroy();
+      if (node.isValid) {
+        node.removeFromParent();
+        node.destroy();
+      }
     }
     this.#transientNodes.clear();
     this.#plateNodes.clear();
+    this.#holeNodes.clear();
     this.#screwNodes.clear();
-    this.#screwBoardPositions.clear();
     this.#screwDestinations.clear();
     this.#boxNodes.length = 0;
     this.#boxHalfNodes.clear();
+    this.#backgroundNodes.length = 0;
     this.#traySlotNodes.length = 0;
+    this.#temporaryTray = null;
     this.#progressFill = null;
+    this.#progressFillTransform = null;
+    this.#progressBaseSprite = null;
+    this.#progressFillSprite = null;
     this.#progressLabel = null;
+    this.#snapshot = null;
+  }
+
+  destroy(): void {
+    this.disposeAll();
+    if (!this.#temporaryTrayBackdropRoot.isValid) return;
+    this.#temporaryTrayBackdropRoot.removeFromParent();
+    this.#temporaryTrayBackdropRoot.destroy();
+  }
+
+  diagnostics(): CocosBaseRuntimeDiagnostics['presentation'] {
+    const snapshot = this.#snapshot;
+    const visible = view.getVisibleSize();
+    const design = view.getDesignResolutionSize();
+    const viewport = view.getViewportRect();
+    // Keep the legacy top..top-3 projection observable for diagnostics only.
+    // It must never gate presentation Node.active state.
+    const legacyVisiblePlateIds = new Set(snapshot?.visiblePlateIds ?? []);
+    const progressBaseFrame = this.#progressBaseSprite?.spriteFrame ?? null;
+    const progressFillFrame = this.#progressFillSprite?.spriteFrame ?? null;
+    const parity = createCocosPresentationParityDiagnostics({
+      plates: (snapshot?.plates ?? []).map((plate) => {
+        const node = this.#plateNodes.get(plate.id);
+        return {
+          plateId: plate.id,
+          lifecycle: plate.lifecycle,
+          visibleBySnapshot: legacyVisiblePlateIds.has(plate.id),
+          active: node?.active === true,
+          activeInHierarchy: node?.activeInHierarchy === true,
+        };
+      }),
+      targetBoxes: (snapshot?.boxes ?? []).map((box) => {
+        const node = this.#boxNodes[box.index];
+        return {
+          boxIndex: box.index,
+          lifecycle: box.lifecycle,
+          domainPaletteId: box.paletteId,
+          active: node?.active === true,
+          activeInHierarchy: node?.activeInHierarchy === true,
+          local: {
+            x: node?.position.x ?? 0,
+            y: node?.position.y ?? 0,
+            rotationDegrees: node?.angle ?? 0,
+            scaleX: node?.scale.x ?? 0,
+            scaleY: node?.scale.y ?? 0,
+          },
+          halves: (this.#boxHalfNodes.get(box.index) ?? []).map((half) => {
+            const frame = half.getComponent(Sprite)?.spriteFrame ?? null;
+            return {
+              name: half.name,
+              active: half.active,
+              activeInHierarchy: half.activeInHierarchy,
+              frameId: frame?.uuid ?? null,
+              framePaletteId: targetBoxPaletteId(this.art.targetBoxes, frame),
+            };
+          }),
+        };
+      }),
+    });
+    return Object.freeze({
+      plates: parity.plates,
+      targetBoxes: parity.targetBoxes,
+      holes: Object.freeze((snapshot?.holes ?? []).map((hole) => {
+        const holeNode = this.#holeNodes.get(hole.id);
+        const screwNode = this.#screwNodes.get(hole.id);
+        return Object.freeze({
+          holeId: hole.id,
+          lifecycle: hole.lifecycle,
+          holeParent: holeNode?.parent?.name ?? null,
+          holeLocal: point2(holeNode?.position),
+          holeWorld: point2(holeNode?.worldPosition),
+          screwParent: screwNode?.parent?.name ?? null,
+          screwLocal: point2(screwNode?.position),
+          screwWorld: point2(screwNode?.worldPosition),
+          screwActive: screwNode?.activeInHierarchy === true,
+        });
+      })),
+      progress: this.#progressFill && this.#progressFillTransform
+        ? Object.freeze({
+          height: this.#progressFillTransform.contentSize.height,
+          bottomWorldY: this.#progressFill.worldPosition.y,
+          sharedSpriteFrame: progressBaseFrame !== null
+            && progressFillFrame !== null
+            && progressBaseFrame === progressFillFrame,
+        })
+        : null,
+      view: Object.freeze({
+        visibleWidth: visible.width,
+        visibleHeight: visible.height,
+        designWidth: design.width,
+        designHeight: design.height,
+        scaleX: view.getScaleX(),
+        scaleY: view.getScaleY(),
+        viewportX: viewport.x,
+        viewportY: viewport.y,
+        viewportWidth: viewport.width,
+        viewportHeight: viewport.height,
+      }),
+    });
+  }
+
+  renderOrderDiagnostics(): Readonly<CocosRenderOrderDiagnostics> {
+    const orderedNodes = this.roots.runtimeRoot.children.filter((node) => node.isValid);
+    const orderedChildren = orderedNodes.map((node) => node.name);
+    const backgroundIndices = this.#backgroundNodes
+      .filter((node) => node.isValid && node.parent === this.roots.runtimeRoot)
+      .map((node) => node.getSiblingIndex());
+    const backdropIndex = this.#temporaryTrayBackdropRoot.parent === this.roots.runtimeRoot
+      ? this.#temporaryTrayBackdropRoot.getSiblingIndex()
+      : -1;
+    const boardIndex = this.roots.boardRoot.parent === this.roots.runtimeRoot
+      ? this.roots.boardRoot.getSiblingIndex()
+      : -1;
+    const hudIndex = this.roots.hudRoot.parent === this.roots.runtimeRoot
+      ? this.roots.hudRoot.getSiblingIndex()
+      : -1;
+    const activeOverlay = this.#resultRoot ?? this.#exitRoot;
+    const activeOverlayIndex = activeOverlay?.parent === this.roots.runtimeRoot
+      ? activeOverlay.getSiblingIndex()
+      : null;
+    const temporaryTray = this.#temporaryTray
+      ? {
+        name: this.#temporaryTray.name,
+        parent: this.#temporaryTray.parent?.name ?? null,
+        siblingIndex: this.#temporaryTray.getSiblingIndex(),
+      }
+      : null;
+    const traySlots = this.#traySlotNodes.map((slot, slotIndex) => ({
+      slotIndex,
+      name: slot.name,
+      parent: slot.parent?.name ?? null,
+      siblingIndex: slot.getSiblingIndex(),
+    }));
+    const targetBoxes = this.#boxNodes.map((box, boxIndex) => ({
+      boxIndex,
+      name: box.name,
+      parent: box.parent?.name ?? null,
+      siblingIndex: box.getSiblingIndex(),
+    }));
+    const backdropCount = orderedChildren
+      .filter((name) => name === 'TemporaryTrayBackdropRoot').length;
+    const orderedBackgrounds = backgroundIndices.length === 3
+      && backgroundIndices.every((index, position) =>
+        index >= 0
+        && index < backdropIndex
+        && (position === 0 || backgroundIndices[position - 1] < index));
+    const slotsBehindBoard = temporaryTray?.parent === 'TemporaryTrayBackdropRoot'
+      && traySlots.length === 5
+      && traySlots.every((slot) =>
+        slot.parent === 'TemporaryTrayBackdropRoot'
+        && slot.name === `TrayHole:${slot.slotIndex}`);
+    const targetBoxesInHud = targetBoxes.length === 3
+      && targetBoxes.every((box) =>
+        box.parent === this.roots.hudRoot.name
+        && box.name === `TargetBox:${box.boxIndex}`);
+    const invariant = backdropCount === 1
+      && orderedBackgrounds
+      && backdropIndex < boardIndex
+      && boardIndex < hudIndex
+      && (activeOverlayIndex === null || hudIndex < activeOverlayIndex)
+      && slotsBehindBoard
+      && targetBoxesInHud;
+    return createCocosRenderOrderDiagnostics({
+      orderedChildren,
+      indices: {
+        backgrounds: backgroundIndices,
+        temporaryTrayBackdropRoot: backdropIndex,
+        boardRoot: boardIndex,
+        hudRoot: hudIndex,
+        activeOverlay: activeOverlayIndex,
+      },
+      invariant,
+      temporaryTray,
+      traySlots,
+      targetBoxes,
+    });
   }
 
   #disposeResult(): void {
@@ -1224,6 +1655,7 @@ class ScenePresentationPort implements CocosPresentationPort {
     const layout = hudLayout();
     fillGameplayBands(fillGraphics, layout.splitY);
     backgroundFill.setSiblingIndex(0);
+    this.#backgroundNodes.push(backgroundFill);
     this.#track(backgroundFill);
 
     const background = spriteNode(
@@ -1234,6 +1666,7 @@ class ScenePresentationPort implements CocosPresentationPort {
       1280,
     );
     background.setSiblingIndex(1);
+    this.#backgroundNodes.push(background);
     this.#track(background);
 
     // The reference uses the pale source primitive above the board and the
@@ -1246,7 +1679,9 @@ class ScenePresentationPort implements CocosPresentationPort {
     skyGraphics.fillColor = new Color(220, 246, 255, 255);
     fillGameplaySky(skyGraphics, layout.splitY);
     skyFill.setSiblingIndex(2);
+    this.#backgroundNodes.push(skyFill);
     this.#track(skyFill);
+    this.#enforceRootRenderOrder();
 
     const titlePill = new Node('LevelTitlePill');
     titlePill.setParent(this.roots.hudRoot);
@@ -1312,14 +1747,21 @@ class ScenePresentationPort implements CocosPresentationPort {
       }
     }
 
-    const tray = spriteNode('TemporaryTray', this.art.tray, this.roots.hudRoot, 336, 40);
+    const tray = spriteNode(
+      'TemporaryTray',
+      this.art.tray,
+      this.#temporaryTrayBackdropRoot,
+      336,
+      40,
+    );
     tray.setPosition(0, layout.trayY);
+    this.#temporaryTray = tray;
     this.#track(tray);
     for (let index = 0; index < 5; index += 1) {
       const hole = spriteNode(
         `TrayHole:${index}`,
         this.art.hole,
-        this.roots.hudRoot,
+        this.#temporaryTrayBackdropRoot,
         40,
         40,
       );
@@ -1336,17 +1778,33 @@ class ScenePresentationPort implements CocosPresentationPort {
       96,
     );
     progress.setPosition(278, layout.progressFrameY);
+    const progressSprite = progress.getComponent(Sprite);
+    if (progressSprite) progressSprite.color = new Color(176, 176, 176, 255);
+    this.#progressBaseSprite = progressSprite;
     this.#track(progress);
+    const fillClip = new Node('ProgressFillClip');
+    fillClip.setParent(this.roots.hudRoot);
+    fillClip.layer = this.roots.hudRoot.layer;
+    const fillClipTransform = fillClip.addComponent(UITransform);
+    fillClipTransform.anchorX = 0.5;
+    fillClipTransform.anchorY = 0;
+    fillClipTransform.setContentSize(148, 0);
+    const fillMask = fillClip.addComponent(Mask);
+    fillMask.type = Mask.Type.RECT;
+    fillClip.setPosition(278, layout.progressFrameY - 48);
     const fill = spriteNode(
       'ProgressFill',
-      this.art.progressFill,
-      this.roots.hudRoot,
+      this.art.progressFrame,
+      fillClip,
       148,
-      40,
+      96,
     );
-    fill.setPosition(278, layout.progressY);
-    this.#progressFill = fill;
+    this.#progressFillSprite = fill.getComponent(Sprite);
+    fill.setPosition(0, 48);
+    this.#progressFill = fillClip;
+    this.#progressFillTransform = fillClipTransform;
     this.#track(fill);
+    this.#track(fillClip);
     const progressLabel = labelNode('Tiến độ 0%', this.roots.hudRoot, 26, 190);
     progressLabel.node.setPosition(265, layout.progressY);
     progressLabel.color = new Color(255, 255, 255, 255);
@@ -1355,14 +1813,16 @@ class ScenePresentationPort implements CocosPresentationPort {
     progressOutline.color = new Color(63, 94, 106, 255);
     this.#progressLabel = progressLabel;
     this.#track(progressLabel.node);
+    this.#enforceRootRenderOrder();
   }
 
   #updateProgress(snapshot: Readonly<DomainSnapshot>): void {
     if (this.#totalScrews <= 0) return;
     const completedScrewUnits = snapshot.completedTargetBoxCount * 3;
     const ratio = Math.max(0, Math.min(1, completedScrewUnits / this.#totalScrews));
-    if (this.#progressFill) {
-      this.#progressFill.setScale(Math.max(0.001, ratio), 1, 1);
+    const reveal = verticalProgressReveal(ratio);
+    if (this.#progressFill && this.#progressFillTransform) {
+      this.#progressFillTransform.setContentSize(148, reveal.height);
     }
     if (this.#progressLabel) {
       const percent = Math.floor(ratio * 100);
@@ -1423,6 +1883,26 @@ class ScenePresentationPort implements CocosPresentationPort {
     }
     node.setParent(this.roots.hudRoot, true);
     node.setPosition(traySlotPosition(destination.index));
+  }
+
+  #enforceRootRenderOrder(): void {
+    let siblingIndex = 0;
+    for (const background of this.#backgroundNodes) {
+      if (background.isValid && background.parent === this.roots.runtimeRoot) {
+        background.setSiblingIndex(siblingIndex);
+        siblingIndex += 1;
+      }
+    }
+    this.#temporaryTrayBackdropRoot.setSiblingIndex(siblingIndex);
+    siblingIndex += 1;
+    this.roots.boardRoot.setSiblingIndex(siblingIndex);
+    siblingIndex += 1;
+    this.roots.hudRoot.setSiblingIndex(siblingIndex);
+    for (const overlay of [this.#resultRoot, this.#exitRoot]) {
+      if (overlay?.isValid && overlay.parent === this.roots.runtimeRoot) {
+        overlay.setSiblingIndex(this.roots.runtimeRoot.children.length - 1);
+      }
+    }
   }
 
   #track(node: Node): void {
@@ -1556,20 +2036,15 @@ function reservedBoxSlot(snapshot: Readonly<DomainSnapshot>, boxIndex: number): 
   return Math.max(0, Math.min(2, (box?.committed ?? 0) + (box?.reserved ?? 0) - 1));
 }
 
-function transformPoint(
-  x: number,
-  y: number,
-  rotationDegrees: number,
-  scaleX: number,
-  scaleY: number,
-): Readonly<{ x: number; y: number }> {
-  const radians = rotationDegrees * Math.PI / 180;
-  const sx = x * scaleX;
-  const sy = y * scaleY;
-  return Object.freeze({
-    x: sx * Math.cos(radians) - sy * Math.sin(radians),
-    y: sx * Math.sin(radians) + sy * Math.cos(radians),
-  });
+function targetBoxPaletteId(
+  frames: Readonly<Record<PaletteId, SpriteFrame>>,
+  frame: SpriteFrame | null,
+): PaletteId | null {
+  if (!frame) return null;
+  for (const paletteId of Object.keys(frames) as PaletteId[]) {
+    if (frames[paletteId] === frame) return paletteId;
+  }
+  return null;
 }
 
 function animate(
@@ -1598,6 +2073,28 @@ function animate(
       .call(() => finish(node.isValid))
       .start();
   });
+}
+
+function isDescendantOf(node: Node, ancestor: Node): boolean {
+  let cursor: Node | null = node;
+  while (cursor) {
+    if (cursor === ancestor) return true;
+    cursor = cursor.parent;
+  }
+  return false;
+}
+
+function point2(value: Readonly<Vec3> | undefined): Readonly<{ x: number; y: number }> {
+  return Object.freeze({ x: value?.x ?? 0, y: value?.y ?? 0 });
+}
+
+function rigidBodyTypeName(
+  type: number,
+): 'static' | 'kinematic' | 'dynamic' | 'unknown' {
+  if (type === ERigidBody2DType.Static) return 'static';
+  if (type === ERigidBody2DType.Kinematic) return 'kinematic';
+  if (type === ERigidBody2DType.Dynamic) return 'dynamic';
+  return 'unknown';
 }
 
 function delay(seconds: number): Promise<void> {

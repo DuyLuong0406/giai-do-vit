@@ -1,0 +1,39 @@
+Feedback 1.9 Gearbox cold-boot callout flash — independent QC round 01 build
+Date: 2026-07-25
+Evidence mode: logic-only
+
+Fresh Creator Web Mobile build
+
+- Creator version: 3.8.8
+- Artifact: build/web-mobile-f22
+- Completion: `build Task (web-mobile-f22) Finished in (24 s)`
+- Total inventory: 232 files, 9,788,657 bytes
+- Non-media code/config inventory: 149 files, 6,966,989 bytes
+
+Artifact hashes
+
+- build/web-mobile-f22/index.html
+  b7d94252fd86accb2d516208f661cadcc829b2da9c6c1c60886df3e042f4cbba
+- build/web-mobile-f22/src/settings.json
+  4272e364a3e6ecd7d7ea1a67ba21b06572c41fbff3124cb0bb22b9fcf554319f
+- temp/builder/log/web-mobile-f22.log
+  9531cbb6043cbf8f8ece0919cfebff2b94593013eb798c451506102afdc6da08
+
+Objective standalone boot
+
+- launch: shipped GearboxLab entry
+- document title: `Cocos Creator | giai-do-vit`
+- ready state: complete
+- connected canvas elements: 1
+- `BASE_LAB_READY` emitted
+- Gearbox READY scenario: `default-fresh-level-1`
+- selected index/display: `0` / Level 1
+- selection state: playable; Challenge enabled
+- browser warnings/errors: 0/0
+- fatal/uncaught errors: 0
+
+The build compiles the reviewed scene and synchronous defensive startup code
+and boots the fresh Level-1 projection. No screenshot, viewport or subjective
+build-quality claim is present.
+
+RESULT: PASS

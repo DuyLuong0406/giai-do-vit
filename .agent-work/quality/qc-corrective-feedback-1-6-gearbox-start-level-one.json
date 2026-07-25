@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-6-gearbox-start-level-one",
+  "producerTaskId": "corrective-feedback-1-6-gearbox-start-level-one",
+  "producerLayerId": "gearbox",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-1-6-gearbox-start-level-one/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "f3be69147c2ad621c6da28b80bc84cae478df322a2f1228a010f1969108c8e17",
+  "executionPreflightPath": "docs/quality/corrective-feedback-1-6-gearbox-start-level-one/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "70273ee8e8d3bb0cd3abf028ae53242ffe32de2ae31d71bd974b4ac89db71547",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-6-gearbox-start-level-one/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "16d29d5176ed8f221f55b196cff593d597389ee3aa733930062d4da115095a6c",
+      "scenarioIds": [
+        "F16-GBX-COLD-BOOT",
+        "F16-GBX-RESET",
+        "F16-GBX-RECONSTRUCT",
+        "F16-GBX-LIVE-PROGRESSION",
+        "F16-GBX-DEFAULT-SYNC",
+        "F16-GBX-BOUNDS",
+        "F16-GBX-PERSISTENCE-BOUNDARY",
+        "F16-GBX-FRESH-BUILD"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-6-gearbox-start-level-one/rounds/01/logic/test-output.txt",
+            "sha256": "deebf4f8b59d24b8b4ef8f5cc28078f641856a260e6ee546963d6283b3adfe89"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-6-gearbox-start-level-one/rounds/01/runtime/runtime-trace.json",
+            "sha256": "b8aec286121e57f1882df92e1ba2cf8a31b88ebdbfa9ab38feaffca703818959"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-6-gearbox-start-level-one/rounds/01/build/build-and-boot.txt",
+            "sha256": "1791a97509661d8816b3aead734d0ded5695ec631b779a6014a31da208ef06ed"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-25T10:25:43.070Z"
+    }
+  ],
+  "findings": []
+}

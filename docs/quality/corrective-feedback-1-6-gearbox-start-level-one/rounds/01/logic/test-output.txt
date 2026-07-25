@@ -1,0 +1,63 @@
+Feedback 1.6 Gearbox — independent QC round 01 logic evidence
+Date: 2026-07-25
+QC owner: quality-control-agent
+Producer task: corrective-feedback-1-6-gearbox-start-level-one
+Evidence mode: logic-only
+
+VERDICT: PASS
+
+Current-source verification reviewed for this round
+
+- Exact source glob `test/**/*.test.ts`: 161 tests, 161 passed, 0 failed.
+- Focused controller/source-contract: 13/13 passed.
+- Complete Gearbox Stage 3: 29/29 passed.
+- Integration + retention persistence: 21/21 passed.
+- Combined Gearbox/persistence: 60/60 passed.
+- Game-art contracts: 13/13 passed.
+- Vertical-slice example: passed.
+- Reference-package validator: valid-with-gaps, 0 errors, 0 warnings.
+- Full agent-workspace validator: valid=true, 0 errors; only expected active-task
+  output-repin warnings were reported before QC review.
+- `git diff --check`: passed.
+
+The exact current-source 161/161 and focused totals were captured by the
+orchestrator before runtime/build smoke. QC independently reran the reference
+validator, game-art contracts, vertical-slice example and diff check, and
+audited the focused assertions and reviewed source bytes. A later all-in-one
+repeat was interrupted by the desktop task boundary and is not counted as a
+second full-suite result.
+
+Reviewed source SHA-256
+
+- assets/app/gearbox/lab/GearboxLabController.ts
+  02c06aae31697860cf75173f3d6c0a57ae10ace48f7bf3e5caaa17b4384999f9
+- assets/app/gearbox/lab/CocosGearboxLabComponent.ts
+  f6c064f569f7fd7df33f52788254daa2d0c406ada3f7ecc0468bf3963ce7b4f7
+- extensions/gearbox-lab/dist/panels/default/index.js
+  35bf0e13e2b4f08b3e7257b84f8cad8ab328df600de75aea9dad1cecdbea8aad
+- test/gearbox/stage3/cocos-gearbox-lab-controller.test.ts
+  32f637e4095c4e96b84da47e7b817e6a85eb60cf90c75d130d029d03a2174292
+- test/gearbox/stage3/cocos-gearbox-lab-source-contract.test.ts
+  fd2421eeb02c88cb1640363180169e00f22769467b009b4733dab2e65a23906f
+
+Audited typed behavior
+
+- `DEFAULT_GEARBOX_LAB_SCENARIO` is `default-fresh-level-1`, levelIndex 0,
+  currentPlayableLevelIndex 0.
+- Cold boot and `reset()` use that same immutable default.
+- Default selection is display Level 1, playable, Challenge enabled; Level 2
+  is initially locked.
+- Reset clears the stale result-dismiss observer and cannot restore a previous
+  session asynchronously.
+- Reconstruction creates a new Level-1 controller state.
+- During a live session, clearing Level 1 still unlocks Level 2 and Challenge
+  starts `{levelIndex:1, randomSeed:18}`.
+- Bounds remain 0..9 without wrap; invalid selections retain typed errors.
+- Integration/retention exact-once save, replay, unlock and catalog-completion
+  contracts remain passing.
+- Executable Level-6 defaults were removed; the two remaining stale-literal
+  occurrences are negative source-contract assertions.
+
+No logic finding remains open. Starting every session at Level 1 is the
+developer-requested override of the reference's highest-unlocked startup.
+This evidence makes no visual, game-feel or balancing claim.

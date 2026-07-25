@@ -29,6 +29,28 @@ test('Cocos Base component composes only the production config/run/driver APIs',
   assert.match(source, /RuntimeLevelRepository\.create\(bundle\)/);
   assert.match(source, /__GIAI_DO_VIT_BASE_LAB__/);
   assert.match(source, /\[GIAI_DO_VIT_BASE_LAB_READY\]/);
+  assert.match(source, /diagnostics:\s*\(\)\s*=>\s*this\.runtimeDiagnostics\(\)/);
+  assert.match(source, /return this\.#scenePorts\?\.diagnostics\(\) \?\? null/);
+  assert.match(
+    source,
+    /COCOS_BASE_RUNTIME_DIAGNOSTICS_MARKER\s*=\s*[\r\n\s]*'\[GIAI_DO_VIT_BASE_RUNTIME_DIAGNOSTICS\]'/,
+  );
+  assert.match(
+    source,
+    /input\.on\(Input\.EventType\.KEY_DOWN,\s*this\.#onDiagnosticsKeyDown,\s*this\)/,
+  );
+  assert.match(
+    source,
+    /input\.off\(Input\.EventType\.KEY_DOWN,\s*this\.#onDiagnosticsKeyDown,\s*this\)/,
+  );
+  assert.match(
+    source,
+    /isRuntimeDiagnosticsShortcut\(event\.keyCode,\s*KeyCode\.KEY_D\)/,
+  );
+  assert.match(
+    source,
+    /COCOS_BASE_RUNTIME_DIAGNOSTICS_MARKER[\s\S]*JSON\.stringify\(\{[\s\S]*runtimeDiagnostics:\s*this\.runtimeDiagnostics\(\)/,
+  );
   assert.match(source, /RUNTIME_BUNDLE_NAME\s*=\s*'base-runtime'/);
   assert.match(source, /assetManager\.loadBundle\(name/);
   assert.match(source, /bundle\.load\(path, type/);
@@ -58,6 +80,17 @@ test('Cocos Base component composes only the production config/run/driver APIs',
       ?? [],
   )].filter((path) => !/\.(?:png|mp3|ogg|json)$/.test(path));
   assert.equal(bundlePaths.filter((path) => path.includes('/textures/')).length, 22);
+  assert.doesNotMatch(source, /progressFill/);
+  assert.match(
+    source,
+    /progressLegacyIntegrity:[\s\S]*59a5b89c-ab61-4142-8c07-6694c3c3e390[\s\S]*frameByRuntimePath[\s\S]*59a5b89c-ab61-4142-8c07-6694c3c3e390\.14238\.png', progressLegacyIntegrity/,
+  );
+  const scenePorts = readFileSync(PORTS_PATH, 'utf8');
+  assert.doesNotMatch(
+    scenePorts,
+    /progressLegacyIntegrity|59a5b89c-ab61-4142-8c07-6694c3c3e390/,
+    'the legacy activation texture is integrity-only and must not reach rendered scene art',
+  );
   assert.equal(bundlePaths.filter((path) => path.includes('/audio/')).length, 7);
   assert.equal(bundlePaths.filter((path) => path.includes('/serialized/')).length, 2);
   const bundleMeta = JSON.parse(readFileSync(RUNTIME_BUNDLE_META_PATH, 'utf8')) as {
@@ -193,17 +226,33 @@ test('concrete Cocos ports project config nodes and never own puzzle rules', () 
   assert.match(source, /trayY\s*=\s*top\s*-\s*440/);
   assert.match(source, /splitY:\s*top\s*-\s*500/);
   assert.doesNotMatch(source, /\b(?:BOX_Y|TRAY_Y)\b/);
-  assert.equal((physicsSource.match(/addComponent\(RigidBody2D\)/g) ?? []).length, 1);
-  assert.doesNotMatch(physicsSource, /SupportAnchor|#attachSupport|#supportBodies|#supportColliders|#supportNodes/);
-  assert.doesNotMatch(physicsSource, /new Node\(/);
+  assert.equal((physicsSource.match(/addComponent\(RigidBody2D\)/g) ?? []).length, 2);
+  assert.match(physicsSource, /#attachSupportPin\(hole\)/);
+  assert.match(physicsSource, /new Node\(`ScrewPinAnchor:\$\{hole\.id\}`\)/);
+  assert.match(physicsSource, /plateNode\.addComponent\(HingeJoint2D\)/);
+  assert.match(physicsSource, /joint\.connectedBody = anchorBody/);
+  assert.match(physicsSource, /joint\.collideConnected = false/);
+  assert.match(physicsSource, /isScrewSupportPinEnabled\(\{[\s\S]*holeLifecycle: hole\.lifecycle[\s\S]*ownerDynamic: owner\.dynamic/);
+  assert.doesNotMatch(physicsSource, /anchorNode\.addComponent\(CircleCollider2D\)/);
+  assert.match(physicsSource, /this\.#supportJoints\.get\(holeId\)\?\.enabled === true/);
+  assert.match(physicsSource, /if \(this\.#pinTransitions\.length > 32\) this\.#pinTransitions\.shift\(\)/);
+  assert.match(physicsSource, /checksum:\s*snapshot\.checksum/);
+  assert.match(physicsSource, /this\.disposeAll\(true\)/);
+  assert.match(
+    physicsSource,
+    /const retainedDiagnostics = retainDiagnostics && this\.#snapshot[\s\S]*\? this\.diagnostics\(\)[\s\S]*this\.#retainedDiagnostics = retainedDiagnostics/,
+  );
+  assert.match(
+    physicsSource,
+    /if \(!snapshot && this\.#retainedDiagnostics\) return this\.#retainedDiagnostics/,
+  );
   assert.match(physicsSource, /const node = this\.#presentation\.plateNode\(hole\.plateId\)/);
   assert.match(physicsSource, /const collider = node\.addComponent\(CircleCollider2D\)/);
   assert.match(physicsSource, /collider\.offset = new Vec2\(hole\.localCenter\.x, hole\.localCenter\.y\)/);
   assert.match(physicsSource, /collider\.radius = 27/);
   assert.match(physicsSource, /colliders\.push\(collider\)/);
   assert.match(physicsSource, /node\.addComponent\(BoxCollider2D\)/);
-  assert.match(physicsSource, /plate\.lifecycle === 'released' \|\| plate\.lifecycle === 'falling'/);
-  assert.doesNotMatch(physicsSource, /const dynamic = plate\.dynamic/);
+  assert.match(physicsSource, /const dynamic = plate\.dynamic \|\| dynamicPlateIds\.has\(plate\.id\)/);
   assert.match(physicsSource, /body\.type\s*=\s*ERigidBody2DType\.Dynamic/);
   assert.match(physicsSource, /body\.gravityScale = 2/);
   assert.match(physicsSource, /body\.angularDamping = 0\.2/);
@@ -243,15 +292,102 @@ test('concrete Cocos ports project config nodes and never own puzzle rules', () 
   assert.doesNotMatch(source, /Math\.min\(300, motion\.angularVelocity \+ 420 \* dt\)/);
   assert.match(source, /GameplayBackgroundFill/);
   assert.match(source, /fillGraphics\.fillColor = new Color\(136, 214, 240, 255\)/);
-  assert.match(source, /this\.input\.registerHole\(hole\.id, node\)/);
-  assert.match(source, /node\.parent !== this\.boardRoot/);
+  assert.match(source, /new Node\('TemporaryTrayBackdropRoot'\)/);
+  assert.match(
+    source,
+    /this\.#temporaryTrayBackdropRoot\.setParent\(this\.roots\.runtimeRoot\)/,
+  );
+  assert.match(
+    source,
+    /'TemporaryTray',[\s\S]*this\.#temporaryTrayBackdropRoot,[\s\S]*336,[\s\S]*40/,
+  );
+  assert.match(
+    source,
+    /`TrayHole:\$\{index\}`,[\s\S]*this\.#temporaryTrayBackdropRoot,[\s\S]*40,[\s\S]*40/,
+  );
+  assert.match(
+    source,
+    /this\.#temporaryTrayBackdropRoot\.setSiblingIndex\(siblingIndex\)[\s\S]*this\.roots\.boardRoot\.setSiblingIndex\(siblingIndex\)[\s\S]*this\.roots\.hudRoot\.setSiblingIndex\(siblingIndex\)/,
+  );
+  assert.match(source, /overlay\.setSiblingIndex\(this\.roots\.runtimeRoot\.children\.length - 1\)/);
+  assert.match(source, /renderOrder:\s*presentation\.renderOrderDiagnostics\(\)/);
+  assert.match(source, /presentation\.destroy\(\)/);
+  assert.match(
+    source,
+    /destroy\(\): void \{[\s\S]*this\.disposeAll\(\)[\s\S]*this\.#temporaryTrayBackdropRoot\.removeFromParent\(\)[\s\S]*this\.#temporaryTrayBackdropRoot\.destroy\(\)/,
+  );
+  assert.match(source, /node\.removeFromParent\(\);\s*node\.destroy\(\)/);
+  assert.match(driver, /orderedChildren:\s*\[\.\.\.input\.orderedChildren\]/);
+  assert.match(driver, /backgrounds:\s*\[\.\.\.input\.indices\.backgrounds\]/);
+  assert.match(source, /backdropIndex < boardIndex[\s\S]*boardIndex < hudIndex/);
+  assert.match(source, /traySlots\.length === 5/);
+  assert.match(source, /slot\.parent === 'TemporaryTrayBackdropRoot'/);
+  assert.match(source, /targetBoxes\.length === 3/);
+  assert.match(source, /box\.parent === this\.roots\.hudRoot\.name/);
+  assert.match(source, /`Hole:\$\{hole\.id\}`[\s\S]*this\.art\.hole[\s\S]*plateNode[\s\S]*40,\s*40/);
+  assert.match(source, /`Screw:\$\{hole\.id\}`[\s\S]*this\.art\.screws\[hole\.paletteId\][\s\S]*holeNode[\s\S]*54,\s*54/);
+  assert.match(source, /this\.input\.registerHole\(hole\.id, screwNode\)/);
+  assert.match(source, /isDescendantOf\(node, this\.boardRoot\)/);
+  assert.match(source, /node\.setParent\(home, false\);\s*node\.setPosition\(Vec3\.ZERO\)/);
+  assert.match(driver, /isPlatePresentationVisible\([\s\S]*plate\.lifecycle !== 'removed'/);
+  assert.match(source, /node\.active = isPlatePresentationVisible\(plate\)/);
+  assert.doesNotMatch(source, /node\.active\s*=\s*[^;\r\n]*visiblePlateIds/);
+  assert.doesNotMatch(source, /isPlatePresentationVisible\(plate,\s*visiblePlateIds\)/);
+  assert.match(
+    source,
+    /if \(!shouldSynchronizeTargetBoxVisual\(box\)\) continue;[\s\S]*sprite\.spriteFrame = this\.art\.targetBoxes\[box\.paletteId\][\s\S]*node\.active = box\.lifecycle !== 'inactive'[\s\S]*node\.setPosition\(BOX_X\[box\.index\], layout\.boxY\)/,
+  );
   assert.match(source, /this\.#track\(node\)/);
   assert.match(source, /node\.layer\s*=\s*parent\.layer/);
   assert.match(source, /snapshot\.completedTargetBoxCount\s*\*\s*3/);
   assert.doesNotMatch(source, /snapshot\.remainingBoardScrewCount/);
+  assert.match(source, /progressSprite\.color = new Color\(176, 176, 176, 255\)/);
+  assert.match(source, /'ProgressFill'[\s\S]*this\.art\.progressFrame[\s\S]*148,\s*96/);
+  assert.match(source, /fillClipTransform\.anchorY = 0/);
+  assert.match(source, /fillClipTransform\.setContentSize\(148, 0\)/);
+  assert.match(source, /const reveal = verticalProgressReveal\(ratio\)/);
+  assert.match(source, /this\.#progressFillTransform\.setContentSize\(148, reveal\.height\)/);
+  assert.match(source, /holeWorld:\s*point2\(holeNode\?\.worldPosition\)/);
+  assert.match(source, /screwWorld:\s*point2\(screwNode\?\.worldPosition\)/);
+  assert.match(source, /createCocosPresentationParityDiagnostics\(\{/);
+  assert.match(source, /plates:\s*\(snapshot\?\.plates \?\? \[\]\)\.map/);
+  assert.match(source, /legacyVisiblePlateIds = new Set\(snapshot\?\.visiblePlateIds \?\? \[\]\)/);
+  assert.match(source, /visibleBySnapshot:\s*legacyVisiblePlateIds\.has\(plate\.id\)/);
+  assert.match(source, /active:\s*node\?\.active === true/);
+  assert.match(source, /targetBoxes:\s*\(snapshot\?\.boxes \?\? \[\]\)\.map/);
+  assert.match(source, /lifecycle:\s*box\.lifecycle/);
+  assert.match(source, /domainPaletteId:\s*box\.paletteId/);
+  assert.match(source, /frameId:\s*frame\?\.uuid \?\? null/);
+  assert.match(source, /framePaletteId:\s*targetBoxPaletteId\(this\.art\.targetBoxes, frame\)/);
+  assert.match(source, /rotationDegrees:\s*node\?\.angle \?\? 0/);
+  assert.match(source, /bottomWorldY:\s*this\.#progressFill\.worldPosition\.y/);
+  assert.match(source, /progressBaseFrame !== null[\s\S]*progressFillFrame !== null[\s\S]*progressBaseFrame === progressFillFrame/);
+  assert.match(source, /view\.getViewportRect\(\)/);
+  assert.doesNotMatch(source, /#progressFill\.setScale/);
   assert.match(source, /node\.setParent\(this\.roots\.hudRoot, true\)/);
   assert.match(source, /#screwDestinations\.set\(/);
   assert.match(source, /#placeAtDestination\(/);
+  const replacementTransition = source.slice(
+    source.indexOf('async animateReplacementTransition('),
+    source.indexOf('async animateDrainLift('),
+  );
+  const departureGuard = replacementTransition.indexOf('if (!departed) return false;');
+  const retire = replacementTransition.indexOf('retireTargetBoxOccupantDestinations(');
+  const hide = replacementTransition.indexOf('occupant.active = false;');
+  const replacementDelay = replacementTransition.indexOf(
+    'await delay(request.timing.replacementDelaySeconds);',
+  );
+  assert.ok(departureGuard >= 0 && departureGuard < retire);
+  assert.ok(retire < hide && hide < replacementDelay);
+  assert.match(
+    replacementTransition,
+    /if \(!entered\) \{[\s\S]*restoreTargetBoxOccupantDestinations\([\s\S]*#placeAtDestination\(occupant, retired\.destination\);[\s\S]*occupant\.active = retired\.wasActive;/,
+  );
+  assert.doesNotMatch(
+    replacementTransition.slice(replacementDelay),
+    /#screwDestinations\.delete\(/,
+    'success must not defer old-destination retirement until after replacement waits',
+  );
   assert.match(source, /\(box\?\.committed \?\? 0\) \+ \(box\?\.reserved \?\? 0\) - 1/);
   assert.match(source, /this\.art\.tutorialHand/);
   assert.match(source, /tutorial\.source-god-finger-v1/);
@@ -285,7 +421,11 @@ test('concrete Cocos ports project config nodes and never own puzzle rules', () 
   assert.match(source, /Node\.EventType\.TOUCH_END/);
   assert.match(source, /repeatForever\(\)/);
   assert.match(source, /Tween\.stopAllByTarget\(node\);\s*finish\(false\)/);
-  assert.match(driver, /const transfer = active\.session\.beginTap\(holeId\);[\s\S]*const snapshot = active\.session\.snapshot\(\);/);
+  assert.match(
+    driver,
+    /this\.#samplePlateMotions\(active, false\);\s*const transfer = active\.session\.beginTap\(holeId\);/,
+  );
+  assert.match(driver, /updatePlateTransform[\s\S]*updatePlateMotion[\s\S]*return changed/);
   assert.doesNotMatch(
     source,
     /getChildByName|find\(|querySelector|director\.getScene|scene\.get/,
@@ -583,13 +723,17 @@ test('BaseLayerLab delegates to the production component and freezes ten-level c
     'KeyCode.ARROW_RIGHT',
     'KeyCode.ENTER',
     'KeyCode.ESCAPE',
+    'KeyCode.KEY_D',
   ]) assert.match(source, new RegExp(binding.replace('.', '\\.')));
   for (const marker of [
     'KEYBOARD_READY', 'SELECTION', 'RUN', 'CANCEL_REQUEST', 'STATE', 'COMPLETION',
+    'DIAGNOSTICS',
   ]) {
     assert.match(source, new RegExp(`['"]${marker}['"]`));
   }
   assert.match(source, /if \(!this\.baseLayer\?\.requestCancel\(\)\) return;/);
+  assert.match(source, /runtimeDiagnostics\(\) \?\? null/);
+  assert.match(source, /D=diagnostics/);
   assert.doesNotMatch(source, /GameBaseLayer|RuntimeLevelRepository|ScrewPuzzleDomain/);
   assert.doesNotMatch(
     source,

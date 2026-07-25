@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-4-base-reference-parity",
+  "producerTaskId": "corrective-feedback-1-4-base-reference-parity",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/feedback-1-4-base-reference-parity/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "5493daab36dc837ff798cdc161e424f065a6383305a99adb86362da92467b118",
+  "executionPreflightPath": "docs/quality/feedback-1-4-base-reference-parity/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "0f085cb116097eaf60afd55e558baccb469d2bb2ebf66790874b9bd681a0eb8e",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "0afc01a787de0408ba386cfa367364310532053b07f1628b5251ed1d6b6c7669",
+      "scenarioIds": [
+        "F14-DYNAMIC-PLATES",
+        "F14-SCREW-PINS",
+        "F14-PLATE-HOLES",
+        "F14-LIVE-COVERAGE",
+        "F14-PLATE-ALPHA",
+        "F14-PROGRESS",
+        "F14-REGRESSION"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/logic/test-output.txt",
+            "sha256": "4b1b8a949713d640ef9d91d57d156cb889e909332d768384ab9463b73a8a5d86"
+          },
+          {
+            "path": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/EVIDENCE-MANIFEST.json",
+            "sha256": "6c347742ae2359fa159e3967aa21cd455cc76035a1d2993e0e8968c7bbfd001c"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/runtime/cocos-runtime-trace.json",
+            "sha256": "f65ec33d7cdc710dbd2747e627cb83249a2650439469d45bac2bd63af479dd3c"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/feedback-1-4-base-reference-parity/rounds/01/build/build-and-boot.txt",
+            "sha256": "90dfda5b358cae7083e2feed6f1ac80f6787b069e039d78594512ac8f1041dcc"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-25T05:32:53.228Z"
+    }
+  ],
+  "findings": []
+}

@@ -45,14 +45,13 @@
     "requestIds": []
   },
   "quality": {
-    "mode": "player-visible",
-    "qualityCheckId": "qc-stage2-base-layer-ten-levels"
+    "mode": "enabling-only"
   },
   "needsRevalidation": false,
   "completionEvidencePaths": [
     "docs/base-layer/ACCEPTANCE.md",
     "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/VERIFICATION.md",
-    ".agent-work/quality/qc-stage2-base-layer-ten-levels.json"
+    ".agent-work/integrity-archive/qc-integrity-20260725/originals/.agent-work/quality/qc-stage2-base-layer-ten-levels.json"
   ],
   "invalidation": {
     "failureId": "VISUAL-BASE-UI-20260723",

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-6-base-slot-order-level-parity",
+  "producerTaskId": "corrective-feedback-1-6-base-slot-order-level-parity",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-1-6-base-slot-order-level-parity/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "b29b7a50d70330b36e5ee19f99db6ae70b57c5effaaeda264660b0ddce5dbe39",
+  "executionPreflightPath": "docs/quality/corrective-feedback-1-6-base-slot-order-level-parity/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "add07cb2732b8b2bdb9d85b12d86a234f4228163d154a12100a1862579776b62",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-6-base-slot-order-level-parity/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "d1e9144004be48e460e807b05b4b2222b2eef420b8f8eb185d4fb72ce3882f95",
+      "scenarioIds": [
+        "F16-BASE-ROOT-ORDER",
+        "F16-BASE-SLOT-PARENTS",
+        "F16-BASE-FOREGROUND-SCREWS",
+        "F16-BASE-HUD-STABILITY",
+        "F16-BASE-PERSISTED-SCENES",
+        "F16-BASE-LEVEL-CATALOG",
+        "F16-BASE-SOLVER-REPLAY",
+        "F16-BASE-RUNTIME-TEN",
+        "F16-BASE-FRESH-BUILD"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-6-base-slot-order-level-parity/rounds/01/logic/test-output.txt",
+            "sha256": "a5a2566885aaf94a6bd96cbafe5b5001367e388ca338c6e70b78847bac6c4eb1"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-6-base-slot-order-level-parity/rounds/01/runtime/runtime-trace.json",
+            "sha256": "c48214ffe3b23c5411207197c6dfd947a8a37ce0e647eb5ade366f42a6515541"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-6-base-slot-order-level-parity/rounds/01/build/build-and-boot.txt",
+            "sha256": "809a761f07b962692bdc12575b7d9e080b632839d1983f84e08bc546c6f51f72"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-25T10:25:41.478Z"
+    }
+  ],
+  "findings": []
+}

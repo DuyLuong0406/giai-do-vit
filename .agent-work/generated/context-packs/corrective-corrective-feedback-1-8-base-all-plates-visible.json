@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-8-base-all-plates-visible",
+  "ownerLayerId": "base-layer",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-8-base-all-plates-visible.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1672,
+  "dependsOn": [],
+  "generatedAt": "2026-07-25T11:21:13.109Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/base-layer/failures/feedback-1.8-all-plates-visible-20260725.md",
+      "purpose": "Failure F18-ALL-PLATES-VISIBLE-001: Plate presentation is incorrectly gated by the moving top..top-3 visiblePlateIds band, hiding lower non-removed plates initially and revealing them only after higher plates fall.",
+      "required": true,
+      "sha256": "fd04782d9fafbf422e97f59986cc432bcc44b0efa24142ba11b3b0e14a02a1cc",
+      "tokenEstimate": 1672
+    }
+  ]
+}

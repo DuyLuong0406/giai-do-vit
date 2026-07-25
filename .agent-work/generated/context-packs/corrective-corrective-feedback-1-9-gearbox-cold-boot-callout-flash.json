@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-1-9-gearbox-cold-boot-callout-flash",
+  "ownerLayerId": "gearbox",
+  "purpose": "Failure evidence for corrective task corrective-feedback-1-9-gearbox-cold-boot-callout-flash.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1266,
+  "dependsOn": [],
+  "generatedAt": "2026-07-25T13:17:44.112Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/gearbox/failures/feedback-1.9-cold-boot-completed-flash-20260725.md",
+      "purpose": "Failure F19-COLD-BOOT-CALLOUT-FLASH-001: GearboxLab serialized selector callouts active and hides them only after asynchronous Base initialization, allowing a stale Đã vượt ải frame on Level 1 cold boot.",
+      "required": true,
+      "sha256": "ce49aba4a85ab4ac2531ab69853014b285cd7c7bd0d0fa3a98e946672e14edfe",
+      "tokenEstimate": 1266
+    }
+  ]
+}

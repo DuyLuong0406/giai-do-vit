@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-corrective-feedback-1-8-base-all-plates-visible",
+  "round": 1,
+  "evidenceMode": "logic-only",
+  "capturedBy": "quality-control-agent",
+  "captureMethod": "project-pinned Cocos Skills REST plus objective standalone boot facts; no images",
+  "health": {
+    "status": "ok",
+    "service": "CocosSkills",
+    "serviceVersion": "1.3.0",
+    "editorVersion": "3.8.8",
+    "instanceId": "giaidovit_A0992E37",
+    "projectName": "giai-do-vit",
+    "serverRunning": true,
+    "mode": "full-auto",
+    "authRequired": true
+  },
+  "projectInfo": {
+    "name": "giai-do-vit",
+    "path": "D:/downloads/CocosProjects/giai-do-vit-dev-lf",
+    "editorVersion": "3.8.8"
+  },
+  "sceneContext": {
+    "nodeCount": 27,
+    "requiredNodes": [
+      "BaseLayerCanvas/BaseRuntime",
+      "BaseLayerCanvas/BaseRuntime/BoardRoot",
+      "BaseLayerCanvas/BaseRuntime/HudRoot"
+    ],
+    "requiredNodesActive": true
+  },
+  "debugErrors": {
+    "limit": 500,
+    "count": 0,
+    "logs": []
+  },
+  "productionDiagnosticsContract": {
+    "nodeActivePolicy": "plate.lifecycle !== 'removed'",
+    "legacyVisibleBySnapshotRetained": true,
+    "legacyVisibleBySnapshotGatesNodeActive": false,
+    "actualEngineFields": ["active", "activeInHierarchy"],
+    "level3InitialProjection": {
+      "levelIndex": 2,
+      "source": "Customs3",
+      "nonRemovedCount": 15,
+      "activeCount": 15
+    },
+    "removedPlateActive": false,
+    "dynamicBand": "topActiveLayer..topActiveLayer-1",
+    "coverageRule": "live strictly-higher overlapping plate only",
+    "legalTapRegression": "pass"
+  },
+  "standaloneBoot": {
+    "artifact": "build/web-mobile-f21",
+    "documentTitle": "Cocos Creator | giai-do-vit",
+    "documentReadyState": "complete",
+    "connectedCanvasCount": 1,
+    "markers": [
+      "BASE_LAB_READY",
+      "GEARBOX default-fresh-level-1"
+    ],
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "result": "pass",
+  "limitations": "The runtime bucket records objective identity, scene, diagnostics contract, boot markers and errors. Ten-level lifecycle counts and moving-band/coverage transitions are exercised deterministically through the exact production helper/config paths in the logic bucket. No viewport or subjective visual claim is recorded."
+}

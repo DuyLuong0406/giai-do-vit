@@ -5,7 +5,7 @@
   "purpose": "Narrow immutable handoff from completed Feedback 1.3 Base and Gearbox correctives into Stage 5 integration revalidation.",
   "state": "pinned",
   "immutableToWorkers": true,
-  "maxTokens": 60000,
+  "maxTokens": 70000,
   "dependsOn": [
     "integration"
   ],
@@ -42,8 +42,8 @@
       "path": ".agent-work/layers/gearbox/tasks/corrective-feedback-1-3-gearbox.json",
       "purpose": "Completed Gearbox corrective lifecycle authority.",
       "required": true,
-      "sha256": "479a6f5625548720b3a721fa22e407de7a5ed944032125873d9238f1568ae4d5",
-      "tokenEstimate": 669
+      "sha256": "4da2385fe5da00d60eabc81814007ff41dd09bcda922470b109277f29c13dcbe",
+      "tokenEstimate": 751
     },
     {
       "path": ".agent-work/layers/gearbox/receipts/corrective-feedback-1-3-gearbox-20260724.json",
@@ -84,29 +84,29 @@
       "path": "assets/app/gameplay/domain/ScrewPuzzleDomain.ts",
       "purpose": "Corrected concurrent replacement and deterministic settlement producer output.",
       "required": true,
-      "sha256": "374aa6ca63383d1f6e268be9b07e654eda07a584121fc9d429a034ec43a3527a",
-      "tokenEstimate": 10606
+      "sha256": "374071a2fc236e6304047f5e61e313290b8d814a820b7d4fe7a10ba4cc7590b5",
+      "tokenEstimate": 10524
     },
     {
       "path": "assets/app/gameplay/presentation/CocosBaseRunDriver.ts",
       "purpose": "Corrected Base run projection and replacement lifecycle adapter.",
       "required": true,
-      "sha256": "4f5cc44103a0b48203c29ff75a4e4fa29643e8dc48d0ca55e6855a9a2b41223e",
-      "tokenEstimate": 6620
+      "sha256": "e818f26e9bef953d8a5686122d38c25ec3ae1d0554a6d49dd77cb6651b99870a",
+      "tokenEstimate": 8358
     },
     {
       "path": "assets/app/gameplay/presentation/CocosBaseScenePorts.ts",
       "purpose": "Cocos-safe plate physics and compound collider lifecycle.",
       "required": true,
-      "sha256": "0da476d3e9f002415fd942d1332404b9d328ee0308b353c5728952f177c5d609",
-      "tokenEstimate": 14844
+      "sha256": "513fb60cb8d1d9a40e6ab57280edee234abadbff490cc3e490247d6b64eb8bb5",
+      "tokenEstimate": 19815
     },
     {
       "path": "assets/app/gearbox/lab/GearboxLab.scene",
       "purpose": "Cocos-authored Gearbox scene with corrected selector arrow order.",
       "required": true,
-      "sha256": "389ccc9d0fda9141048ebc57ecc88cd3e8926bd24a6ace39bad1b05343d23e1e",
-      "tokenEstimate": 16339
+      "sha256": "7f7db0647225a50e4541e3d1cef6fd976c28a7e91e4254a904b8e54ce92d463b",
+      "tokenEstimate": 16340
     },
     {
       "path": ".game-art/ui/gearbox-selector/layout-spec.json",
@@ -126,8 +126,8 @@
       "path": "assets/app/bootstrap/GameBootstrap.ts",
       "purpose": "Current Cocos bootstrap bridge under revalidation.",
       "required": true,
-      "sha256": "0401e2fa9f60857e6326edc7c5efcd8db954a97690c46b779583e952d2f5fafd",
-      "tokenEstimate": 313
+      "sha256": "e47f1e3be13095c6020128c827312af3e5871c82deb255ec94bfce501950d354",
+      "tokenEstimate": 311
     },
     {
       "path": "test/integration/stage5/runtime-composition.test.ts",
@@ -137,5 +137,5 @@
       "tokenEstimate": 1728
     }
   ],
-  "generatedAt": "2026-07-24T09:46:01.232Z"
+  "generatedAt": "2026-07-25T14:26:46.183Z"
 }

@@ -7,8 +7,12 @@ import {
   Camera,
   Component,
   Color,
+  EventKeyboard,
   game,
+  input,
+  Input,
   JsonAsset,
+  KeyCode,
   Node,
   ResolutionPolicy,
   SpriteFrame,
@@ -38,6 +42,7 @@ import {
 } from '../contracts/level-catalog.ts';
 import {
   CocosBaseRunDriver,
+  isRuntimeDiagnosticsShortcut,
   type CocosBaseRunPorts,
   type CocosResultRewardKind,
 } from './CocosBaseRunDriver.ts';
@@ -46,10 +51,13 @@ import {
   type CocosBaseSceneArt,
   type CocosBaseSceneAudio,
   type CocosBaseScenePortBundle,
+  type CocosBaseRuntimeDiagnostics,
   type BaseResultOutcome,
 } from './CocosBaseScenePorts.ts';
 
 const { ccclass, property } = _decorator;
+export const COCOS_BASE_RUNTIME_DIAGNOSTICS_MARKER =
+  '[GIAI_DO_VIT_BASE_RUNTIME_DIAGNOSTICS]';
 
 export type CocosBaseLayerComponentState =
   | 'unconfigured'
@@ -75,6 +83,7 @@ export interface CocosBaseLayerLabBridge {
   state(): Readonly<CocosBaseLayerStateSnapshot>;
   runLevel(levelIndex: number, randomSeed: number): Promise<BaseRunCompletion>;
   cancel(): boolean;
+  diagnostics(): Readonly<CocosBaseRuntimeDiagnostics> | null;
 }
 
 interface LoadedRuntimeAssets {
@@ -145,7 +154,9 @@ const SPRITE_RESOURCE_PATHS = Object.freeze({
   close: 'source/textures/637d5151-8994-471b-971a-c66470ea4ab5.31fa5/spriteFrame',
   tutorialHand: 'source/textures/3b778370-f9d8-4564-9a0e-931a1d1de7c4.69869/spriteFrame',
   progressFrame: 'source/textures/9c050997-0f2c-4709-aa91-c34acfec7fb1.38a71/spriteFrame',
-  progressFill: 'source/textures/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238/spriteFrame',
+  // Retained only because the approved activation package includes this byte.
+  // The reference-parity progress UI never receives or renders this frame.
+  progressLegacyIntegrity: 'source/textures/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238/spriteFrame',
 });
 
 const AUDIO_RESOURCE_PATHS = Object.freeze({
@@ -308,6 +319,7 @@ export class CocosBaseLayerComponent extends Component {
 
   protected override onLoad(): void {
     game.frameRate = 60;
+    input.on(Input.EventType.KEY_DOWN, this.#onDiagnosticsKeyDown, this);
     // Match the packed source Canvas contract (fitWidth=true,
     // fitHeight=false): preserve the authored width and allow the design
     // height to expand naturally on portrait browser viewports.
@@ -318,6 +330,7 @@ export class CocosBaseLayerComponent extends Component {
       runLevel: (levelIndex: number, randomSeed: number) =>
         this.runLevel(levelIndex, randomSeed),
       cancel: () => this.requestCancel(),
+      diagnostics: () => this.runtimeDiagnostics(),
     });
     labBridgeHost().__GIAI_DO_VIT_BASE_LAB__ = this.#bridge;
     void this.initializeRuntime().then((error) => {
@@ -471,11 +484,25 @@ export class CocosBaseLayerComponent extends Component {
     });
   }
 
+  runtimeDiagnostics(): Readonly<CocosBaseRuntimeDiagnostics> | null {
+    return this.#scenePorts?.diagnostics() ?? null;
+  }
+
+  #onDiagnosticsKeyDown(event: EventKeyboard): void {
+    if (!isRuntimeDiagnosticsShortcut(event.keyCode, KeyCode.KEY_D)) return;
+    console.info(
+      `${COCOS_BASE_RUNTIME_DIAGNOSTICS_MARKER} ${JSON.stringify({
+        runtimeDiagnostics: this.runtimeDiagnostics(),
+      })}`,
+    );
+  }
+
   get state(): CocosBaseLayerComponentState {
     return this.#state;
   }
 
   protected override onDestroy(): void {
+    input.off(Input.EventType.KEY_DOWN, this.#onDiagnosticsKeyDown, this);
     this.requestCancel();
     const host = labBridgeHost();
     if (host.__GIAI_DO_VIT_BASE_LAB__ === this.#bridge) {
@@ -636,7 +663,7 @@ async function loadRuntimeAssets(
   const screwFrames = await loadRecord(runtimeBundle, SPRITE_RESOURCE_PATHS.screws, SpriteFrame);
   const boxFrames = await loadRecord(runtimeBundle, SPRITE_RESOURCE_PATHS.boxes, SpriteFrame);
   const [targetFallback, background, tray, hole, close, tutorialHand,
-    progressFrame, progressFill] = await Promise.all([
+    progressFrame, progressLegacyIntegrity] = await Promise.all([
       loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.targetFallback, SpriteFrame),
       loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.background, SpriteFrame),
       loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.tray, SpriteFrame),
@@ -644,7 +671,7 @@ async function loadRuntimeAssets(
       loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.close, SpriteFrame),
       loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.tutorialHand, SpriteFrame),
       loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.progressFrame, SpriteFrame),
-      loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.progressFill, SpriteFrame),
+      loadFromBundle(runtimeBundle, SPRITE_RESOURCE_PATHS.progressLegacyIntegrity, SpriteFrame),
     ]);
   const audio = await loadRecord(runtimeBundle, AUDIO_RESOURCE_PATHS, AudioClip);
   const [
@@ -682,7 +709,7 @@ async function loadRuntimeAssets(
     ['db://assets/app/gameplay/resources/source/textures/637d5151-8994-471b-971a-c66470ea4ab5.31fa5.png', close],
     ['db://assets/app/gameplay/resources/source/textures/3b778370-f9d8-4564-9a0e-931a1d1de7c4.69869.png', tutorialHand],
     ['db://assets/app/gameplay/resources/source/textures/9c050997-0f2c-4709-aa91-c34acfec7fb1.38a71.png', progressFrame],
-    ['db://assets/app/gameplay/resources/source/textures/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238.png', progressFill],
+    ['db://assets/app/gameplay/resources/source/textures/59a5b89c-ab61-4142-8c07-6694c3c3e390.14238.png', progressLegacyIntegrity],
   ]);
   const audioByRuntimePath = new Map<string, AudioClip>([
     ['db://assets/app/gameplay/resources/source/audio/581676c9-6361-4d23-98ff-e20976b1b726.89523.mp3', audio.background],
@@ -743,7 +770,6 @@ async function loadRuntimeAssets(
       close,
       tutorialHand,
       progressFrame,
-      progressFill,
       plates: plateFrames,
       screws: screwFrames as Readonly<Record<PaletteId, SpriteFrame>>,
       targetBoxes: boxFrames as Readonly<Record<PaletteId, SpriteFrame>>,

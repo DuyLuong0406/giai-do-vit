@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-8-base-all-plates-visible",
+  "producerTaskId": "corrective-feedback-1-8-base-all-plates-visible",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-1-8-base-all-plates-visible/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "48e6f5feb0272afdb1acc32cf7f56e5a408613da7200a899d76806c390e7190e",
+  "executionPreflightPath": "docs/quality/corrective-feedback-1-8-base-all-plates-visible/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "06cd7bf08f1fcf3f26539f106a9f01cc81b94e5617b12a8c9d2c5fa7e0303ed5",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-8-base-all-plates-visible/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "4ab5be6062d39483ccdbf059dc670c2f14467bcfe3f76ebf0999b5e98a72becc",
+      "scenarioIds": [
+        "F18-INITIAL-TEN-LEVELS",
+        "F18-LEGACY-BAND-INDEPENDENCE",
+        "F18-REMOVED-HIDDEN",
+        "F18-DYNAMIC-BAND-CONTROL",
+        "F18-LIVE-COVERAGE-LEGAL-TAPS",
+        "F18-REGRESSION-MATRIX",
+        "F18-PRODUCTION-RUNTIME",
+        "F18-FRESH-WEB-BUILD"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-8-base-all-plates-visible/rounds/01/logic/test-output.txt",
+            "sha256": "3082406b9781e44ea3f47a65cc6805733cc631056f1f2cb8da4c70f1b645f0ed"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-8-base-all-plates-visible/rounds/01/runtime/runtime-trace.json",
+            "sha256": "b67672a3a021e9cf1d079a4a221974da4a412722f06575b51a9332e163b21e9d"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-8-base-all-plates-visible/rounds/01/build/build-and-boot.txt",
+            "sha256": "35b55ee70aaeb05c1ad60bf4639d6d75fceaafba4fef5cb63629bf23ae17095d"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-25T12:33:04.932Z"
+    }
+  ],
+  "findings": []
+}

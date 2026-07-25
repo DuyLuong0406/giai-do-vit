@@ -170,6 +170,7 @@ export class CocosGearboxLabComponent extends Component {
     // Apply the direction on the owning Node transform so the baked scene
     // remains correct even before the controller reaches its first render.
     this.#applyArrowOrientation();
+    this.#initializePendingSelectorPresentation();
     this.#bindControls();
     this.#setVisibleLayer('selector');
     this.#bridge = Object.freeze({
@@ -223,6 +224,10 @@ export class CocosGearboxLabComponent extends Component {
       printMarker('ERROR', replacement.error);
       return replacement;
     }
+    // A successful scenario replacement is a fresh Lab session. Detach any
+    // terminal-overlay observer from the previous session before publishing
+    // the new Level-1 selector so a late dismissal cannot repaint stale state.
+    this.#discardPendingResultDismissal();
     this.#controller = replacement.value;
     this.#lastError = null;
     this.#componentStatus = 'ready';
@@ -291,9 +296,7 @@ export class CocosGearboxLabComponent extends Component {
   }
 
   protected override onDestroy(): void {
-    this.#resultDismissUnsubscribe?.();
-    this.#resultDismissUnsubscribe = null;
-    this.#resultDismissalPending = false;
+    this.#discardPendingResultDismissal();
     this.#unbindControls();
     this.#controller?.cancel();
     const host = gearboxLabHost();
@@ -466,6 +469,12 @@ export class CocosGearboxLabComponent extends Component {
     });
   }
 
+  #discardPendingResultDismissal(): void {
+    this.#resultDismissUnsubscribe?.();
+    this.#resultDismissUnsubscribe = null;
+    this.#resultDismissalPending = false;
+  }
+
   #bindingError(
     base: CocosBaseLayerComponent,
   ): Readonly<CocosGearboxLabComponentError> | null {
@@ -502,6 +511,17 @@ export class CocosGearboxLabComponent extends Component {
     const snapshot = controller.state();
     this.#renderSelector(snapshot.selection, snapshot.running);
     this.#setVisibleLayer(snapshot.view);
+  }
+
+  #initializePendingSelectorPresentation(): void {
+    if (this.lockedStateCallout) this.lockedStateCallout.active = false;
+    if (this.completedStateCallout) this.completedStateCallout.active = false;
+    if (this.challengeButton) this.challengeButton.interactable = false;
+    if (this.previousLevelButton) {
+      this.previousLevelButton.node.active = false;
+      this.previousLevelButton.interactable = false;
+    }
+    if (this.nextLevelButton) this.nextLevelButton.interactable = false;
   }
 
   #applyStaticText(): void {

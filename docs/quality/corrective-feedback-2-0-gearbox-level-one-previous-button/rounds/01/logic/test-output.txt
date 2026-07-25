@@ -1,0 +1,60 @@
+Feedback 2.0 Level-1 Previous button — independent QC round 01 logic
+Date: 2026-07-25
+Evidence mode: logic-only
+
+VERDICT: PASS
+
+Independent QC execution
+
+- Cocos Gearbox source/scene contracts: 5 tests, 5 passed, 0 failed.
+- Complete Gearbox Stage 1 + Stage 3: 40 tests, 40 passed, 0 failed.
+
+Producer/orchestrator regression evidence reviewed
+
+- Exact current-source suite: 165/165 passed.
+- Game-art contracts: 13/13 passed.
+- Vertical-slice example: passed with score 100 and targetReached=true.
+- Full workspace validator: valid=true, errors=0, activeTasks=1; four expected
+  active-output repin warnings only.
+- `git diff --check`: passed.
+
+Reviewed producer source SHA-256
+
+- assets/app/gearbox/lab/GearboxLab.scene
+  7f7db0647225a50e4541e3d1cef6fd976c28a7e91e4254a904b8e54ce92d463b
+- assets/app/gearbox/lab/CocosGearboxLabComponent.ts
+  a5c3b3c82bc76a25d138ec716dbfb620625b03a096eff655cefa20760e7ba739
+- assets/app/gearbox/lab/GearboxLabController.ts
+  02c06aae31697860cf75173f3d6c0a57ae10ace48f7bf3e5caaa17b4384999f9
+- test/gearbox/stage3/cocos-gearbox-lab-source-contract.test.ts
+  df26e2b8809efc3ffbde04db8e22045e1bf46f3f3933c8b6d26bc46cde2cc04c
+- test/gearbox/stage3/cocos-gearbox-lab-controller.test.ts
+  6bfa6975df3db81c7c127bac98861a5aab61a433bac130a1eaa69aab9b587dd7
+
+Producer handoff evidence independently hashed
+
+- docs/evidence/gearbox/selector-ui/feedback-2.0-level-one-previous-button/REVIEW.md
+  91593c09655a77ba037f60210d7f52bdfdaca43cd274bd44567b76315ceda612
+- state-snapshot.json
+  fd0beb20b41f65d09e47e3b13028d6674f33b95df8376e3571a3fed56d514b24
+- test-output.txt
+  0cdac8f293ed9c036aa64dfcee326470c8651384c0a5ae3b45325bbf66603a56
+
+Audited objective facts
+
+- `PreviousLevelButton`, UUID `6a8ytfNAtAwKnsK3Sb+mzk`, serializes inactive.
+- `NextLevelButton`, UUID `f9n6DM2jpMpZAZljj0IKyq`, remains active.
+- Pending initialization synchronously sets Previous node inactive and all
+  controls noninteractive before selector visibility and async startup.
+- It does not hide Next.
+- Level 1 projects previousAvailable=false and nextAvailable=true.
+- Level 2 projects previousAvailable=true and nextAvailable=true.
+- Indices 1..9 retain Previous; index 9 alone lacks Next; bounds never wrap.
+- `#renderSelector()` remains the post-validation owner of both node states.
+- Reset/reconstruction return to Level 1 with Previous inactive, Next active
+  and the F19 callouts still safely inactive.
+- Challenge, Level-1 default, live progression, Preparation/Post, save and
+  persistence contracts remain passing.
+
+No logic finding remains open. This file makes no visual, game-feel or
+balancing claim.

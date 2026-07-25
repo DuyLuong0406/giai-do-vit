@@ -3,7 +3,7 @@
   "id": "stage2-reconfigure-and-review-base-logic-only",
   "layerId": "quality-control",
   "kind": "delivery",
-  "status": "completed",
+  "status": "invalidated",
   "title": "Reconfigure and independently verify Stage 2 Base under approved logic-only QC",
   "acceptanceIds": [
     "QC-S2-MODE-TRANSITION-001",
@@ -38,8 +38,12 @@
   "needsRevalidation": false,
   "completionEvidencePaths": [
     "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/VERIFICATION.md",
-    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/logic/test-output.txt",
-    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/runtime/runtime-trace.json",
-    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/build/build-and-boot.txt"
-  ]
+    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/logic/test-output.txt"
+  ],
+  "invalidation": {
+    "failureId": "QC-INTEGRITY-20260725",
+    "summary": "Historical Stage 2 runtime/build evidence cannot be authenticated. Original task and QC bytes are preserved in the integrity archive; no missing evidence was recreated and no recorded hash was changed.",
+    "evidencePath": "docs/project/QC-INTEGRITY-RECOVERY-ADOPTION-20260725.md",
+    "invalidatedAt": "2026-07-25T12:00:00+07:00"
+  }
 }

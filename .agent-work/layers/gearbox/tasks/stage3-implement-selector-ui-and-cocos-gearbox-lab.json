@@ -52,9 +52,7 @@
     "requestIds": []
   },
   "quality": {
-    "mode": "player-visible",
-    "qualityCheckId": "qc-stage3-selector-ui-and-cocos-gearbox-lab",
-    "evidenceMode": "logic-only"
+    "mode": "enabling-only"
   },
   "needsRevalidation": false,
   "completionEvidencePaths": [

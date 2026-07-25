@@ -1,0 +1,130 @@
+Feedback 1.5 independent QC - round 02 logic evidence
+Date: 2026-07-25
+Task: corrective-feedback-1-5-replacement-occlusion-parity
+Source HEAD: d1291e85175cf9da62fde2e79aa7563170acb1b9
+Branch: codex/giai-do-vit-staged-port
+Evidence mode: logic-only; no images or subjective visual claim
+
+RESULT: PASS
+
+Runtime
+-------
+Node 24.14.0 from the local Codex distribution:
+C:\Users\User\AppData\Local\OpenAI\Codex\runtimes\cua_node\f8d2abcb7481383b\bin\node.exe
+
+1. Focused Feedback 1.5 regressions
+
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none --test-name-pattern="F15-|three distinct boxes replace" test/base-layer/stage2/domain-transactions.test.ts test/base-layer/stage2/cocos-adapters.test.ts
+
+Exit: 0
+Tests/pass/fail/skipped: 8/8/0/0
+
+Passed direct oracles:
+- generic synchronization cannot mutate a replacing box visual;
+- three distinct boxes replace concurrently and settle exactly once;
+- null replacements survive three forced syncs and sibling settlement, then finish inactive exactly once;
+- presentation active plates exactly follow visiblePlateIds;
+- visibility is top..top-3 and dynamics are top..top-1;
+- remote higher plates do not block, true higher contact does;
+- falling higher plates block by live overlap rather than existence; and
+- an exposed owner exactly at top-3 remains tappable, then a live moved-in higher plate blocks with exact blocker/checksum preservation, and moving it away accepts again.
+
+2. Complete project TypeScript suite
+
+Command:
+node tools/run-typescript.mjs --test --test-isolation=none test/base-layer/stage1/*.test.ts test/base-layer/stage2/*.test.ts test/contracts/*.test.ts test/gearbox/stage1/*.test.ts test/gearbox/stage3/*.test.ts test/integration/stage5/*.test.ts test/retention/level-progression/stage1/*.test.ts test/retention/level-progression/stage4/*.test.ts
+
+Exit: 0
+Duration: 4927.2602 ms
+Tests/pass/fail/cancelled/skipped/todo: 158/158/0/0/0/0
+
+The printed "Save operation failed ... storage offline" stack belongs to the intentional save-failure containment test. That test passed and the runner reported fail=0.
+
+3. Solver/replay matrix
+
+Aggregate: 30/30 PASS
+maximumExpanded: 93
+maximumBeam: 1
+Seeds: 0x00000000, 0x12345678, 0xdeadbeef
+
+level 0, seed 0x00000000: PASS
+level 0, seed 0x12345678: PASS
+level 0, seed 0xdeadbeef: PASS
+level 1, seed 0x00000000: PASS
+level 1, seed 0x12345678: PASS
+level 1, seed 0xdeadbeef: PASS
+level 2, seed 0x00000000: PASS
+level 2, seed 0x12345678: PASS
+level 2, seed 0xdeadbeef: PASS
+level 3, seed 0x00000000: PASS
+level 3, seed 0x12345678: PASS
+level 3, seed 0xdeadbeef: PASS
+level 4, seed 0x00000000: PASS
+level 4, seed 0x12345678: PASS
+level 4, seed 0xdeadbeef: PASS
+level 5, seed 0x00000000: PASS
+level 5, seed 0x12345678: PASS
+level 5, seed 0xdeadbeef: PASS
+level 6, seed 0x00000000: PASS
+level 6, seed 0x12345678: PASS
+level 6, seed 0xdeadbeef: PASS
+level 7, seed 0x00000000: PASS
+level 7, seed 0x12345678: PASS
+level 7, seed 0xdeadbeef: PASS
+level 8, seed 0x00000000: PASS
+level 8, seed 0x12345678: PASS
+level 8, seed 0xdeadbeef: PASS
+level 9, seed 0x00000000: PASS
+level 9, seed 0x12345678: PASS
+level 9, seed 0xdeadbeef: PASS
+
+Every row asserts legal-tap parity, checksum chaining/replay identity, terminal pass, exact board accounting and zero outstanding settlement work.
+
+4. Game-art contracts
+
+Command: npm.cmd run test:game-art
+Exit: 0
+Tests/pass/fail/skipped: 13/13/0/0
+
+5. Production example
+
+Command: npm.cmd run example
+Exit: 0
+Facts: score=100, targetReached=true, actions=3, season-001 progress=100, claimed tier=1, softCoins=250.
+
+6. Reference validator
+
+Command: node tools/validate-reference-package.mjs --package inputs/game-reference --json
+Exit: 0
+Status: valid-with-gaps
+Errors/warnings: 0/0
+Declared gaps: source code, authored game design, authored user flow and product link missing; art/playable completeness unknown.
+
+7. Diff hygiene
+
+Command: git -c safe.directory=D:/downloads/CocosProjects/giai-do-vit-dev-lf diff --check
+Exit: 0
+Output: empty
+
+Independent source/hierarchy review
+-----------------------------------
+- ScrewPuzzleDomain.beginTap() and legalTapIds() consult only active strictly-higher IDs in the actual coverage set; no global top-band gate remains.
+- snapshot visiblePlateIds is top..top-3, tappablePlateIds is every active owner and dynamicPlateIds remains independent.
+- Cocos synchronize skips every box whose lifecycle is replacing. Replacement transition assigns both new frames before reactivation/entry.
+- Engine-active plates follow visiblePlateIds exactly.
+- Runtime mount constructs Plate -> Hole -> Screw. Present/rollback paths reparent the screw to the identical home hole at local zero.
+- Production diagnostics are detached/frozen and expose plate visibility/activity, box lifecycle/palette/activity/transforms/half-frame IDs and Hole/Screw parent/local/world facts.
+
+Reviewed source manifest SHA-256:
+395bcdafdea300f2714d0a375f32905244a817f0708067ef6e4545eb71b8afc1
+
+Individual reviewed hashes:
+- ScrewPuzzleDomain.ts: 374071a2fc236e6304047f5e61e313290b8d814a820b7d4fe7a10ba4cc7590b5
+- CocosBaseRunDriver.ts: 3d73213864a634eee4ce3e383e190c7490017c14d04e64dbb086893b0d232dd9
+- CocosBaseScenePorts.ts: 044b035bc032a37628387bcd37f46a72158ee369b934540f2e9cec6c27f656a2
+- CocosBaseLayerComponent.ts: f7edc78ffe697f985a6f7b8e08e356dd581cbceea81b77a3269f92b0c892b3de
+- BaseLayerLabComponent.ts: 0e777272eacff04361e8a9126f02338a5c3265583026704f43de754e576545ca
+- cocos-adapters.test.ts: b6d7ab6faec18762599e7110b80ea6d0e1e334e3fd9d76ecb7304a2664199af2
+- cocos-components.test.ts: 1fba32c2b483940c558772c4eac6da7c4e489661bde7aced213940932b8dd1e0
+- domain-transactions.test.ts: 8434b134f7bd39205675261baca9ec30a37560f10a252c0704509778a247627d

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "failureOracle": "F16-GBX-START-L1-001",
+  "defaultScenario": {
+    "scenarioId": "default-fresh-level-1",
+    "levelIndex": 0,
+    "randomSeed": 18,
+    "currentPlayableLevelIndex": 0,
+    "commandMode": "success",
+    "saveMode": "success"
+  },
+  "coldBoot": {
+    "selectedLevelIndex": 0,
+    "displayNumber": 1,
+    "stateKind": "playable",
+    "challengeEnabled": true,
+    "level2StateKind": "locked",
+    "previousAvailable": false
+  },
+  "sameSessionAfterLevel1Pass": {
+    "progressionEffect": "advanced",
+    "currentPlayableLevelIndex": 1,
+    "level2StateKind": "playable",
+    "level2ChallengeEnabled": true,
+    "level2RunInput": {
+      "levelIndex": 1,
+      "randomSeed": 18
+    }
+  },
+  "freshResetAndReconstruction": {
+    "selectedLevelIndex": 0,
+    "displayNumber": 1,
+    "stateKind": "playable",
+    "currentPlayableLevelIndex": 0,
+    "level2StateKind": "locked",
+    "retainsPreviousSelectionOrMockProgression": false
+  },
+  "bounds": {
+    "minimumIndex": 0,
+    "maximumIndex": 9,
+    "wrap": false
+  },
+  "persistenceBoundary": "GearboxLab mock/default reset only; production retention and persistence contracts unchanged."
+}

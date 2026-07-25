@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "qualityCheckId": "qc-corrective-feedback-2-0-gearbox-level-one-previous-button",
+  "round": 1,
+  "evidenceMode": "logic-only",
+  "capturedBy": "quality-control-agent",
+  "captureMethod": "project-pinned Cocos Skills REST plus objective standalone boot trace; no images",
+  "health": {
+    "service": "CocosSkills",
+    "serviceVersion": "1.3.0",
+    "projectName": "giai-do-vit",
+    "editorVersion": "3.8.8",
+    "instanceId": "giaidovit_A0992E37",
+    "mode": "full-auto"
+  },
+  "projectInfo": {
+    "name": "giai-do-vit",
+    "path": "D:/downloads/CocosProjects/giai-do-vit-dev-lf",
+    "editorVersion": "3.8.8"
+  },
+  "persistedNavigationNodes": [
+    {
+      "name": "PreviousLevelButton",
+      "uuid": "6a8ytfNAtAwKnsK3Sb+mzk",
+      "path": "BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/PreviousLevelButton",
+      "active": false
+    },
+    {
+      "name": "NextLevelButton",
+      "uuid": "f9n6DM2jpMpZAZljj0IKyq",
+      "path": "BaseLayerCanvas/GearboxLab/GearboxSelectorRoot/NextLevelButton",
+      "active": true
+    }
+  ],
+  "startupOrderingContract": {
+    "pendingInitializerBeforeSelectorVisibility": true,
+    "pendingInitializerBeforeAsyncInitialization": true,
+    "previousNodeHidden": true,
+    "previousNoninteractive": true,
+    "nextNoninteractivePendingProjection": true,
+    "nextNodeRemainsActive": true
+  },
+  "standaloneColdBoot": {
+    "artifact": "build/web-mobile-f23",
+    "documentTitle": "Cocos Creator | giai-do-vit",
+    "documentReadyState": "complete",
+    "connectedCanvasCount": 1,
+    "markers": ["BASE_LAB_READY", "SELECTION", "GEARBOX READY"],
+    "scenarioId": "default-fresh-level-1",
+    "selectedLevelIndex": 0,
+    "displayNumber": 1,
+    "stateKind": "playable",
+    "challengeEnabled": true,
+    "previousAvailable": false,
+    "nextAvailable": true,
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "finiteProjectionContract": {
+    "level1": {
+      "previousAvailable": false,
+      "nextAvailable": true
+    },
+    "level2": {
+      "previousAvailable": true,
+      "nextAvailable": true
+    },
+    "level10": {
+      "previousAvailable": true,
+      "nextAvailable": false
+    },
+    "resetAndReconstruct": {
+      "selectedLevelIndex": 0,
+      "previousAvailable": false,
+      "nextAvailable": true
+    },
+    "noWrap": true
+  },
+  "debugErrors": {
+    "limit": 500,
+    "count": 0
+  },
+  "result": "pass",
+  "limitations": "Cold boot Level-1 state is observed in standalone. Level-2+, upper-bound and reset/reconstruct facts are deterministic production controller/component projections in the logic bucket. No screenshot, viewport or subjective visual claim is recorded."
+}

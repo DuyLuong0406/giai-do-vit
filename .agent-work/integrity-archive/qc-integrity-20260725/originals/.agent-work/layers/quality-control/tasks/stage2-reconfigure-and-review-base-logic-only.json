@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "stage2-reconfigure-and-review-base-logic-only",
+  "layerId": "quality-control",
+  "kind": "delivery",
+  "status": "completed",
+  "title": "Reconfigure and independently verify Stage 2 Base under approved logic-only QC",
+  "acceptanceIds": [
+    "QC-S2-MODE-TRANSITION-001",
+    "QC-S2-LOGIC-PLAN-001",
+    "QC-S2-LOGIC-001",
+    "QC-S2-RUNTIME-001",
+    "QC-S2-BUILD-001",
+    "QC-S2-MANUAL-BOUNDARY-001"
+  ],
+  "plannedWritePaths": [
+    "docs/quality/stage2-implement-base-layer-ten-levels"
+  ],
+  "contextPackIds": [
+    "project-core",
+    "logic-only-qc-adoption",
+    "quality-control",
+    "base-layer",
+    "stage2-gate1-approved-handoff",
+    "stage2-base-domain-output"
+  ],
+  "tokenBudget": 200000,
+  "dependencies": {
+    "taskIds": [
+      "stage2-preflight-base-layer-ten-levels",
+      "stage3-adopt-approved-logic-only-qc-contract"
+    ],
+    "requestIds": []
+  },
+  "quality": {
+    "mode": "enabling-only"
+  },
+  "needsRevalidation": false,
+  "completionEvidencePaths": [
+    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/VERIFICATION.md",
+    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/logic/test-output.txt",
+    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/runtime/runtime-trace.json",
+    "docs/quality/stage2-implement-base-layer-ten-levels/rounds/01/build/build-and-boot.txt"
+  ]
+}

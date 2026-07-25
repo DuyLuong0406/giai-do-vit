@@ -36,6 +36,65 @@ production persistence policy or retention-owned state.
 | `GBX-S3-COMPARE-001` | Comparison digest is deterministic and all ten levels execute. | label-insensitive digest plus `0..9` matrix |
 | `GBX-S3-COCOS-001` | Structural adapter forwards exact scalars and revalidates real Stage 2 Base output without `cc`. | real `GameBaseLayer`/solver integration and source import census |
 
+## Feedback 1.6 fresh Level-1 corrective
+
+Failure oracle `F16-GBX-START-L1-001` is corrected by one shared immutable
+default, `default-fresh-level-1`, with `levelIndex=0` and
+`currentPlayableLevelIndex=0`.
+
+| Scenario | Producer evidence | Result |
+| --- | --- | --- |
+| Cold boot | selected index `0`, display Level 1, `playable`, Challenge enabled; Level 2 is locked | **PASS** |
+| Explicit Reset | component reloads the shared default and drops the prior controller plus pending result-dismiss observer | **PASS** |
+| Reconstruction | two newly composed controllers independently begin at Level 1 after an earlier session browsed and advanced | **PASS** |
+| Live progression | Level 1 pass advances to index `1`; Level 2 becomes playable and starts with exact input `{ levelIndex: 1, randomSeed: 18 }` | **PASS** |
+| Default sync | controller runtime constant, component cold boot/Reset and dockable editor-panel JSON/input all resolve to index `0` | **PASS** |
+| Bounds/persistence | `0..9` remains finite/no-wrap; Stage 5 integration and Stage 1/4 retention tests remain passing | **PASS** |
+
+Producer evidence is under
+[`../evidence/gearbox/selector-ui/feedback-1.6-start-level-one/REVIEW.md`](../evidence/gearbox/selector-ui/feedback-1.6-start-level-one/REVIEW.md).
+Independent QC still owns the objective Cocos runtime and fresh-build buckets;
+this section makes no screenshot or visual-fidelity claim.
+
+## Feedback 1.9 cold-boot callout corrective
+
+Failure oracle `F19-GBX-COLD-BOOT-CALLOUT-001` is corrected at both scene and
+source boundaries:
+
+- Cocos Skills REST set the exact serialized `StateCallout` and
+  `CompletedCallout` nodes inactive, then `scene_save` and `editor_save_all`
+  succeeded against the verified `giai-do-vit` Creator 3.8.8 instance.
+- `onLoad()` synchronously hides both callouts and disables Challenge,
+  Previous and Next before the selector becomes visible or asynchronous Base
+  initialization begins.
+- the first validated Level-1 projection re-enables the appropriate controls;
+  later `locked` and `completed` projections remain the sole callout
+  activators.
+
+Producer evidence is under
+[`../evidence/gearbox/selector-ui/feedback-1.9-cold-boot-callout-flash/REVIEW.md`](../evidence/gearbox/selector-ui/feedback-1.9-cold-boot-callout-flash/REVIEW.md).
+This is source/scene/logic evidence only; it makes no screenshot or visual-QC
+claim.
+
+## Feedback 2.0 Level-1 Previous corrective
+
+Failure oracle `F20-GBX-L1-PREVIOUS-FLASH-001` is corrected without changing
+finite-selector semantics:
+
+- Cocos Skills REST set the exact serialized `PreviousLevelButton` inactive
+  and saved/flushed the scene; `NextLevelButton` remains serialized active.
+- `#initializePendingSelectorPresentation()` synchronously hides Previous and
+  leaves all selector controls noninteractive before selector visibility or
+  asynchronous Base initialization.
+- the validated projection remains the sole later owner: Level 1 projects
+  `previousAvailable=false, nextAvailable=true`, while Level 2 and above
+  restore Previous from `projection.arrows.previousAvailable`.
+
+Producer evidence is under
+[`../evidence/gearbox/selector-ui/feedback-2.0-level-one-previous-button/REVIEW.md`](../evidence/gearbox/selector-ui/feedback-2.0-level-one-previous-button/REVIEW.md).
+This is source/scene/logic evidence only; it makes no screenshot or visual-QC
+claim.
+
 ## Verification commands
 
 Run from `D:\workspace\cocos-games\giai-do-vit`:

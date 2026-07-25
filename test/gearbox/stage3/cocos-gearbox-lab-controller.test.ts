@@ -27,13 +27,34 @@ const catalogValue = JSON.parse(readFileSync(new URL(
   import.meta.url,
 ), 'utf8'));
 
-test('GBX-S3-COCOS-LAB-001 default fixture is completed 0..4, playable 5, locked 6..9 and finite without wrap', () => {
+test('F16-GBX-COLD-BOOT and GBX-S3-COCOS-LAB-001 default fixture starts fresh at playable Level 1 with Level 2 locked and finite bounds', () => {
   const harness = createHarness();
-  assert.equal(harness.controller.state().selection.selectedLevelIndex, 5);
-  assert.equal(harness.controller.state().selection.stateKind, 'playable');
-  assert.equal(harness.controller.select(0).ok, true);
-  assert.equal(harness.controller.state().selection.stateKind, 'completed');
+  const initial = harness.controller.state();
+  assert.deepEqual(initial.scenario, {
+    schemaVersion: 1,
+    scenarioId: 'default-fresh-level-1',
+    levelIndex: 0,
+    randomSeed: 18,
+    currentPlayableLevelIndex: 0,
+    commandMode: 'success',
+    saveMode: 'success',
+  });
+  assert.equal(initial.selection.selectedLevelIndex, 0);
+  assert.equal(initial.selection.selectedLevelLabel.displayNumber, 1);
+  assert.equal(initial.selection.stateKind, 'playable');
+  assert.equal(initial.selection.challengeEnabled, true);
+  assert.equal(initial.selection.arrows.previousAvailable, false);
+  assert.equal(initial.selection.arrows.nextAvailable, true);
+  assert.equal(initial.mockProgression.currentPlayableLevelIndex, 0);
   assert.equal(harness.controller.previous().ok, false);
+  assert.equal(harness.controller.select(1).ok, true);
+  assert.equal(harness.controller.state().selection.stateKind, 'locked');
+  assert.equal(harness.controller.state().selection.challengeEnabled, false);
+  assert.equal(
+    harness.controller.state().selection.arrows.previousAvailable,
+    true,
+  );
+  assert.equal(harness.controller.state().selection.arrows.nextAvailable, true);
   assert.equal(harness.controller.select(9).ok, true);
   assert.equal(harness.controller.state().selection.stateKind, 'locked');
   assert.equal(harness.controller.next().ok, false);
@@ -50,7 +71,7 @@ test('GBX-S3-COCOS-LAB-001 default fixture is completed 0..4, playable 5, locked
 
 test('GBX-S3-UI-LOCKED-001 locked Challenge reaches the typed core rejection with zero Base/Post effects', async () => {
   const harness = createHarness();
-  mustOk(harness.controller.select(6));
+  mustOk(harness.controller.select(1));
   const result = await harness.controller.challenge();
   assert.equal(result.ok, false);
   if (result.ok) assert.fail('Expected locked rejection.');
@@ -68,12 +89,12 @@ test('GBX-S3-UI-CHALLENGE-001 uses exact frozen input and orders advanced Post, 
   assert.equal(first.ok, true);
   if (!first.ok) assert.fail(JSON.stringify(first.error));
   assert.deepEqual(first.value.run.input, {
-    levelIndex: 5,
+    levelIndex: 0,
     randomSeed: 18,
   });
   assert.equal(Object.isFrozen(first.value.run.input), true);
   assert.equal(first.value.post.progressionReceipt?.effect, 'advanced');
-  assert.equal(harness.controller.state().selection.selectedLevelIndex, 5);
+  assert.equal(harness.controller.state().selection.selectedLevelIndex, 0);
   assert.equal(harness.controller.state().selection.stateKind, 'completed');
   assert.deepEqual(orderedPostTrace(harness), [
     'command',
@@ -91,6 +112,70 @@ test('GBX-S3-UI-CHALLENGE-001 uses exact frozen input and orders advanced Post, 
   assert.equal(traceKindCount(harness, 'save'), 1);
   assert.equal(traceKindCount(harness, 'progression-event'), 1);
   assert.equal(traceKindCount(harness, 'navigate'), 1);
+});
+
+test('F16-GBX-LIVE-PROGRESSION Level 1 clear makes Level 2 playable and runnable in the same session', async () => {
+  const harness = createHarness();
+  const level1 = await harness.controller.challenge();
+  assert.equal(level1.ok, true);
+  if (!level1.ok) assert.fail(JSON.stringify(level1.error));
+  assert.equal(level1.value.post.progressionReceipt?.effect, 'advanced');
+  assert.equal(
+    harness.controller.state().mockProgression.currentPlayableLevelIndex,
+    1,
+  );
+
+  const level2Projection = mustOk(harness.controller.next());
+  assert.equal(level2Projection.selectedLevelIndex, 1);
+  assert.equal(level2Projection.selectedLevelLabel.displayNumber, 2);
+  assert.equal(level2Projection.stateKind, 'playable');
+  assert.equal(level2Projection.challengeEnabled, true);
+
+  const level2 = await harness.controller.challenge();
+  assert.equal(level2.ok, true);
+  if (!level2.ok) assert.fail(JSON.stringify(level2.error));
+  assert.deepEqual(level2.value.run.input, {
+    levelIndex: 1,
+    randomSeed: 18,
+  });
+  assert.deepEqual(harness.base.calls, [
+    { levelIndex: 0, randomSeed: 18 },
+    { levelIndex: 1, randomSeed: 18 },
+  ]);
+});
+
+test('F16-GBX-RESET and F16-GBX-RECONSTRUCT fresh controllers never retain selection or mock progression', async () => {
+  const previousSession = createHarness();
+  mustOk(previousSession.controller.select(9));
+  mustOk(previousSession.controller.select(0));
+  const passed = await previousSession.controller.challenge();
+  assert.equal(passed.ok, true);
+  assert.equal(
+    previousSession.controller.state().mockProgression
+      .currentPlayableLevelIndex,
+    1,
+  );
+  mustOk(previousSession.controller.next());
+  assert.equal(
+    previousSession.controller.state().selection.selectedLevelIndex,
+    1,
+  );
+
+  for (const freshSession of [createHarness(), createHarness()]) {
+    const state = freshSession.controller.state();
+    assert.notStrictEqual(
+      freshSession.controller,
+      previousSession.controller,
+    );
+    assert.equal(state.selection.selectedLevelIndex, 0);
+    assert.equal(state.selection.selectedLevelLabel.displayNumber, 1);
+    assert.equal(state.selection.stateKind, 'playable');
+    assert.equal(state.selection.challengeEnabled, true);
+    assert.equal(state.mockProgression.currentPlayableLevelIndex, 0);
+    const level2 = mustOk(freshSession.controller.select(1));
+    assert.equal(level2.stateKind, 'locked');
+    assert.equal(level2.challengeEnabled, false);
+  }
 });
 
 test('GBX-S3-COCOS-LAB-002 busy is core-owned and cancel delegates only to the active Base port', async () => {

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-7-base-stale-screw-flash",
+  "producerTaskId": "corrective-feedback-1-7-base-stale-screw-flash",
+  "producerLayerId": "base-layer",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-1-7-base-stale-screw-flash/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "197c351e974bacd2dc333850f36b8653971fa42889da73b9bec5673cc0ec6a92",
+  "executionPreflightPath": "docs/quality/corrective-feedback-1-7-base-stale-screw-flash/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "1c8af51bb22057ed0c8cb6b890b9650b6fd12b4031a71eefb30e3fe9fef97653",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-7-base-stale-screw-flash/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "43685552e01138ee509b952f57f13122ff0e2f539336628171e314169978b957",
+      "scenarioIds": [
+        "F17-POST-DEPARTURE-RETIRE",
+        "F17-INTERLEAVED-SYNC",
+        "F17-SUCCESS-EMPTY-ENTRY",
+        "F17-ROLLBACK-EXACT-ONCE",
+        "F17-CONCURRENT-BOXES",
+        "F17-PRODUCTION-RUNTIME",
+        "F17-FRESH-WEB-BUILD"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-7-base-stale-screw-flash/rounds/01/logic/test-output.txt",
+            "sha256": "5f97f880f8dacec38f961e3e9d360f8be902a189167beb6ef736478fb605a76d"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-7-base-stale-screw-flash/rounds/01/runtime/runtime-trace.json",
+            "sha256": "f211eaae327c4067c1ae0a7e12fd92a6ab1ca7e3684ba906437dcb6365d5c873"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-7-base-stale-screw-flash/rounds/01/build/build-and-boot.txt",
+            "sha256": "ddc6234d76f9e667bef0e641ec2f894f331f068fb7ed3ca66551165df905049c"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-25T11:07:08.502Z"
+    }
+  ],
+  "findings": []
+}

@@ -33,36 +33,36 @@
       "path": "assets/app/gameplay/presentation/CocosBaseLayerComponent.ts",
       "purpose": "Approved Stage 2 production Base component and public runLevel port consumed structurally by the Gearbox adapter.",
       "required": true,
-      "sha256": "a52da3f04ce35fee8910efcbe3275f9a7333b1821b560132398fc037de779c6e",
-      "tokenEstimate": 9347
+      "sha256": "f7edc78ffe697f985a6f7b8e08e356dd581cbceea81b77a3269f92b0c892b3de",
+      "tokenEstimate": 9616
     },
     {
       "path": "assets/game-kit/src/core/Gearbox.ts",
       "purpose": "Pinned generic two-phase Gearbox, busy guard and completion event behavior.",
       "required": true,
-      "sha256": "3e8ea928d2bfb5f15b031ee08194cb6302c86af31a9732885fc433caa5782d7b",
-      "tokenEstimate": 775
+      "sha256": "dd88e4a6a753936e25f806167ea8ab22266ee1ee0ed1bd3ff9af5a51284db2b5",
+      "tokenEstimate": 749
     },
     {
       "path": "assets/game-kit/src/core/EventHub.ts",
       "purpose": "Pinned noncritical post-commit event behavior and handler isolation.",
       "required": true,
-      "sha256": "5845b05ae1a0e12a1b8be78833c429bff37dff0cc33be4266c6eba03d7875d24",
-      "tokenEstimate": 425
+      "sha256": "aef918cb3a6f523c1a3af6e751a770e630ae0a3db3843604e655145fd50ff0c7",
+      "tokenEstimate": 411
     },
     {
       "path": "assets/game-kit/src/core/result.ts",
       "purpose": "Pinned typed Result factories used by both Gearbox phases.",
       "required": true,
-      "sha256": "e7f343ee27a6afc5947fb375a90bb1d714e6ef71397b1106f5e1d340fcf48b46",
-      "tokenEstimate": 119
+      "sha256": "9a0e4391015fad58c4e3bd34a1280497e7d33d6d01c3ff97abba119e57b715e1",
+      "tokenEstimate": 114
     },
     {
       "path": "assets/game-kit/src/core/SaveCoordinator.ts",
       "purpose": "Pinned save report semantics adapted behind the injected Gearbox save port.",
       "required": true,
-      "sha256": "657589de8406b579e41409f009ec89161e2b20042e8b988220f2bdac8c17d889",
-      "tokenEstimate": 1156
+      "sha256": "e4031aa4687866170e8eeb18ff5f82fbe65e689f0ddd6ad57108b8c3d5142253",
+      "tokenEstimate": 1119
     },
     {
       "path": "test/gearbox/stage1/finite-contract-traces.test.ts",
@@ -86,5 +86,5 @@
       "tokenEstimate": 1722
     }
   ],
-  "generatedAt": "2026-07-24T10:13:39.820Z"
+  "generatedAt": "2026-07-25T14:26:46.470Z"
 }

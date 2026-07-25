@@ -1,0 +1,45 @@
+Feedback 1.6 Base — independent QC round 01 build evidence
+Date: 2026-07-25
+Evidence mode: logic-only
+
+Fresh full-game Web Mobile artifact
+
+- Path: build/web-mobile-f19
+- Creator: 3.8.8
+- CLI exit: 36 (Creator's known successful CLI completion)
+- Files: 232
+- Bytes: 9,787,501
+- Build log: temp/builder/log/web-mobile-f19.log
+- Log result: `build Task (web-mobile-f19) Finished in (26 s)`
+- Launch: shipped GearboxLab scene
+- Standalone boot: READY `default-fresh-level-1`, selected index 0
+- Challenge input: `{levelIndex:0, randomSeed:18}`
+- Base root-order invariant: true
+- Five slot parents: TemporaryTrayBackdropRoot
+- Three target-box parents: HudRoot
+- One legal Level-1 input: accepted and settled
+- Cancel/return: cancelled + settled-idempotent cleanup, returned to Level 1
+- Fatal/uncaught/browser errors: 0
+
+Fresh Base Lab ten-level Web Mobile artifact
+
+- Path: build/web-mobile-f19-base-ten
+- Creator: 3.8.8
+- CLI exit: 36 (Creator's known successful CLI completion)
+- Files: 232
+- Bytes: 9,787,504
+- Build log: temp/builder/log/web-mobile-f19-base-ten.log
+- Log result: `build Task (web-mobile-f19-base-ten) Finished in (28 s)`
+- Launch: BaseLayerLab
+- Standalone production route: indices 0..9 at seed 0
+- Each row: correct level/source/counts, render invariant true, five slot
+  parents on backdrop, three target parents on HudRoot, one solver-first legal
+  input settled under TargetBox:0, Escape returned typed `cancelled`
+- Fatal/uncaught/browser errors: 0
+
+QC independently inspected both artifact inventories and both final build-log
+records. The ten-level runtime seed limitation is recorded in runtime-trace.json;
+the exact requested seed remains covered in the 30/30 deterministic solver
+matrix. No screenshot, viewport or subjective build-quality claim is present.
+
+RESULT: PASS

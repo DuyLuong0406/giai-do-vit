@@ -16,7 +16,7 @@ import type {
 } from '../../../assets/app/gameplay/contracts/level-catalog.ts';
 import { solvePreparedRuntimeLevel } from '../../../assets/app/gameplay/domain/ScrewPuzzleSolver.ts';
 
-test('plate bands are inclusive top..top-3 visible and top..top-1 tappable', () => {
+test('F15-VISIBILITY-HIERARCHY keeps visibility top..top-3 separate from dynamic top..top-1', () => {
   const prepared = mustValue(repository().prepareForVerification({ levelIndex: 7, randomSeed: 0 }));
   const domain = ScrewPuzzleDomain.fromPrepared(prepared);
   const state = domain.snapshot();
@@ -27,8 +27,143 @@ test('plate bands are inclusive top..top-3 visible and top..top-1 tappable', () 
   );
   assert.deepEqual(
     activeLayers(prepared.board, state.tappablePlateIds),
+    [0, 1, 2, 3, 4, 5, 6, 7],
+  );
+  assert.deepEqual(
+    activeLayers(prepared.board, state.dynamicPlateIds),
     [6, 7],
   );
+});
+
+test('F15-TRUE-OCCLUSION accepts remote higher layers and rejects only a true higher contact', () => {
+  const exposed = new ScrewPuzzleDomain(syntheticRemoteHigherPlateSeed());
+  const initial = exposed.snapshot();
+  assert.equal(initial.topActiveLayer, 2);
+  assert.deepEqual(initial.holes.find((hole) => hole.id === 'hole-0')?.blockingPlateIds, []);
+  assert.ok(exposed.legalTapIds().includes('hole-0'));
+  const accepted = exposed.beginTap('hole-0');
+  assert.equal(accepted.kind, 'accepted');
+  if (accepted.kind === 'accepted') exposed.settleTransfer(accepted.transactionId, false);
+
+  const covered = new ScrewPuzzleDomain(syntheticRemoteHigherPlateSeed());
+  assert.equal(covered.updateCoverageContact('hole-0', 'plate-high', true).kind, 'updated');
+  assert.equal(covered.legalTapIds().includes('hole-0'), false);
+  const before = covered.checksum();
+  const rejected = covered.beginTap('hole-0');
+  assert.equal(rejected.kind, 'rejected');
+  if (rejected.kind === 'rejected') {
+    assert.equal(rejected.reason, 'covered-by-higher-layer');
+    assert.deepEqual(rejected.blockingPlateIds, ['plate-high']);
+  }
+  assert.equal(covered.checksum(), before);
+  assert.equal(covered.updateCoverageContact('hole-0', 'plate-low', true).kind, 'ignored');
+  assert.equal(covered.updateCoverageContact('hole-8', 'plate-low', true).kind, 'ignored');
+});
+
+test('F15-TRUE-OCCLUSION falling higher plates block by live overlap, not existence', () => {
+  const overlapping = new ScrewPuzzleDomain(syntheticCoveredSeed());
+  releaseHighPlate(overlapping);
+  assert.equal(
+    overlapping.snapshot().plates.find((plate) => plate.id === 'plate-high')?.lifecycle,
+    'released',
+  );
+  assert.equal(overlapping.updatePlateMotion('plate-high', 0, true), true);
+  assert.equal(
+    overlapping.snapshot().plates.find((plate) => plate.id === 'plate-high')?.lifecycle,
+    'falling',
+  );
+  assert.deepEqual(
+    overlapping.snapshot().holes.find((hole) => hole.id === 'hole-0')?.blockingPlateIds,
+    ['plate-high'],
+  );
+  const overlapChecksum = overlapping.checksum();
+  const blocked = overlapping.beginTap('hole-0');
+  assert.equal(blocked.kind, 'rejected');
+  if (blocked.kind === 'rejected') {
+    assert.equal(blocked.reason, 'covered-by-higher-layer');
+    assert.deepEqual(blocked.blockingPlateIds, ['plate-high']);
+  }
+  assert.equal(overlapping.checksum(), overlapChecksum);
+
+  const remote = new ScrewPuzzleDomain(syntheticRemoteHigherPlateSeed());
+  releaseHighPlate(remote);
+  assert.equal(
+    remote.snapshot().plates.find((plate) => plate.id === 'plate-high')?.lifecycle,
+    'released',
+  );
+  assert.equal(remote.updatePlateMotion('plate-high', 0, true), true);
+  assert.equal(
+    remote.snapshot().plates.find((plate) => plate.id === 'plate-high')?.lifecycle,
+    'falling',
+  );
+  assert.deepEqual(
+    remote.snapshot().holes.find((hole) => hole.id === 'hole-0')?.blockingPlateIds,
+    [],
+  );
+  assert.ok(remote.legalTapIds().includes('hole-0'));
+  const accepted = remote.beginTap('hole-0');
+  assert.equal(accepted.kind, 'accepted');
+  if (accepted.kind === 'accepted') remote.settleTransfer(accepted.transactionId, false);
+});
+
+test('F15-TRUE-OCCLUSION keeps an exposed top-3 owner tappable until a live higher plate overlaps', () => {
+  const domain = new ScrewPuzzleDomain(syntheticTopThreeBoundarySeed());
+  const initial = domain.snapshot();
+  assert.equal(initial.topActiveLayer, 6);
+  assert.deepEqual(
+    initial.visiblePlateIds,
+    ['plate-owner-top-3', 'plate-higher-1', 'plate-higher-2', 'plate-top'],
+  );
+  assert.deepEqual(
+    initial.holes.find((hole) => hole.id === 'hole-0')?.blockingPlateIds,
+    [],
+  );
+  assert.ok(domain.legalTapIds().includes('hole-0'));
+  const initiallyExposed = domain.beginTap('hole-0');
+  assert.equal(initiallyExposed.kind, 'accepted');
+  if (initiallyExposed.kind === 'accepted') {
+    assert.equal(
+      domain.settleTransfer(initiallyExposed.transactionId, false).kind,
+      'rolled-back',
+    );
+  }
+
+  assert.equal(domain.updatePlateTransform('plate-higher-2', {
+    x: 0,
+    y: 0,
+    rotationDegrees: 0,
+    scaleX: 1,
+    scaleY: 1,
+  }), true);
+  assert.deepEqual(
+    domain.snapshot().holes.find((hole) => hole.id === 'hole-0')?.blockingPlateIds,
+    ['plate-higher-2'],
+  );
+  const overlapChecksum = domain.checksum();
+  const blocked = domain.beginTap('hole-0');
+  assert.equal(blocked.kind, 'rejected');
+  if (blocked.kind === 'rejected') {
+    assert.equal(blocked.reason, 'covered-by-higher-layer');
+    assert.deepEqual(blocked.blockingPlateIds, ['plate-higher-2']);
+  }
+  assert.equal(domain.checksum(), overlapChecksum);
+
+  assert.equal(domain.updatePlateTransform('plate-higher-2', {
+    x: 500,
+    y: 0,
+    rotationDegrees: 17,
+    scaleX: 1.1,
+    scaleY: 0.9,
+  }), true);
+  assert.deepEqual(
+    domain.snapshot().holes.find((hole) => hole.id === 'hole-0')?.blockingPlateIds,
+    [],
+  );
+  const exposedAgain = domain.beginTap('hole-0');
+  assert.equal(exposedAgain.kind, 'accepted');
+  if (exposedAgain.kind === 'accepted') {
+    domain.settleTransfer(exposedAgain.transactionId, false);
+  }
 });
 
 test('covered rejection is immutable and only active strictly-higher plate blockers count', () => {
@@ -469,6 +604,81 @@ function syntheticMovingCoverageSeed(): Readonly<DomainSeed> {
   });
 }
 
+function syntheticRemoteHigherPlateSeed(): Readonly<DomainSeed> {
+  const base = syntheticCoveredSeed();
+  return Object.freeze({
+    ...base,
+    board: Object.freeze({
+      ...base.board,
+      layerCount: 3,
+      plates: Object.freeze(base.board.plates.map((plate) => Object.freeze({
+        ...plate,
+        layerIndex: plate.id === 'plate-high' ? 2 : plate.layerIndex,
+        transform: plate.id === 'plate-high'
+          ? Object.freeze({
+            ...plate.transform,
+            x: 500,
+          })
+          : plate.transform,
+      }))),
+      holes: Object.freeze(base.board.holes.map((hole) => Object.freeze({
+        ...hole,
+        layerIndex: hole.plateId === 'plate-high' ? 2 : hole.layerIndex,
+        blockingPlateIds: Object.freeze([]),
+      }))),
+    }),
+  });
+}
+
+function syntheticTopThreeBoundarySeed(): Readonly<DomainSeed> {
+  const colors: PaletteId[] = Array.from({ length: 12 }, () => 'yellow');
+  const base = syntheticSeed(colors, ['yellow', 'yellow', 'yellow', 'yellow']);
+  const plateIds = [
+    'plate-owner-top-3',
+    'plate-higher-1',
+    'plate-higher-2',
+    'plate-top',
+  ] as const;
+  const layers = [3, 4, 5, 6] as const;
+  return Object.freeze({
+    ...base,
+    board: Object.freeze({
+      ...base.board,
+      layerCount: 7,
+      plates: Object.freeze(plateIds.map((id, plateIndex) => Object.freeze({
+        ...base.board.plates[0],
+        id,
+        sourceFileId: `synthetic-${id}`,
+        layerIndex: layers[plateIndex],
+        childOrder: plateIndex,
+        transform: Object.freeze({
+          x: plateIndex === 0 ? 0 : 500,
+          y: 0,
+          rotationDegrees: 0,
+          scaleX: 1,
+          scaleY: 1,
+        }),
+        holeIds: Object.freeze(base.board.holes
+          .slice(plateIndex * 3, plateIndex * 3 + 3)
+          .map((hole) => hole.id)),
+      }))),
+      holes: Object.freeze(base.board.holes.map((hole, holeIndex) => {
+        const plateIndex = Math.floor(holeIndex / 3);
+        return Object.freeze({
+          ...hole,
+          plateId: plateIds[plateIndex],
+          layerIndex: layers[plateIndex],
+          localCenter: Object.freeze({
+            x: (holeIndex % 3) * 60,
+            y: 0,
+          }),
+          blockingPlateIds: Object.freeze([]),
+        });
+      })),
+    }),
+  });
+}
+
 function syntheticFailureLayeredSeed(): Readonly<DomainSeed> {
   const base = syntheticSeed(
     ['green', 'green', 'green', 'green', 'green', 'yellow',
@@ -572,6 +782,20 @@ function activeLayers(
   return [...new Set(board.plates
     .filter((plate) => plateIds.includes(plate.id))
     .map((plate) => plate.layerIndex))];
+}
+
+function releaseHighPlate(domain: ScrewPuzzleDomain): void {
+  for (const holeId of ['hole-6', 'hole-7', 'hole-8']) {
+    const begin = domain.beginTap(holeId);
+    assert.equal(begin.kind, 'accepted');
+    if (begin.kind !== 'accepted') assert.fail(`Expected ${holeId} to be accepted.`);
+    assert.equal(domain.settleTransfer(begin.transactionId, true).kind, 'committed');
+  }
+  for (const action of domain.pendingLifecycleActions()) {
+    if (action.kind === 'replacement') {
+      assert.equal(domain.settleReplacement(action.transactionId, true).kind, 'settled');
+    }
+  }
 }
 
 function strictHigherPair(board: Readonly<RuntimeBoardDefinition>): {

@@ -1,0 +1,37 @@
+Feedback 2.0 Level-1 Previous button — independent QC round 01 build
+Date: 2026-07-25
+Evidence mode: logic-only
+
+Fresh Creator Web Mobile build
+
+- Creator version: 3.8.8
+- Artifact: build/web-mobile-f23
+- Completion: `build Task (web-mobile-f23) Finished in (23 s)`
+- Total inventory: 232 files, 9,788,730 bytes
+
+Artifact hashes
+
+- build/web-mobile-f23/index.html
+  b7d94252fd86accb2d516208f661cadcc829b2da9c6c1c60886df3e042f4cbba
+- build/web-mobile-f23/src/settings.json
+  4272e364a3e6ecd7d7ea1a67ba21b06572c41fbff3124cb0bb22b9fcf554319f
+- temp/builder/log/web-mobile-f23.log
+  83d9d3894b146dfb142c5825533fba8e447508866e913fa5828041cdb904ad2c
+
+Objective standalone boot
+
+- launch: shipped GearboxLab entry
+- document title: `Cocos Creator | giai-do-vit`
+- ready state: complete
+- connected canvas elements: 1
+- markers: `BASE_LAB_READY`, `SELECTION`, Gearbox READY
+- READY scenario: `default-fresh-level-1`, selected index 0
+- Level 1: playable, Challenge enabled, Previous unavailable, Next available
+- browser warnings/errors: 0/0
+- fatal/uncaught errors: 0
+
+The artifact compiles the reviewed inactive Previous scene state and
+synchronous defensive startup while retaining Level-1 Next availability.
+No screenshot, viewport or subjective build-quality claim is present.
+
+RESULT: PASS

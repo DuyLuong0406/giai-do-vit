@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "corrective-corrective-feedback-2-0-gearbox-level-one-previous-button",
+  "ownerLayerId": "gearbox",
+  "purpose": "Failure evidence for corrective task corrective-feedback-2-0-gearbox-level-one-previous-button.",
+  "state": "pinned",
+  "immutableToWorkers": true,
+  "maxTokens": 1201,
+  "dependsOn": [],
+  "generatedAt": "2026-07-25T13:59:04.454Z",
+  "entries": [
+    {
+      "path": ".agent-work/layers/gearbox/failures/feedback-2.0-level-one-previous-button-flash-20260725.md",
+      "purpose": "Failure F20-GBX-LEVEL1-PREVIOUS-FLASH-001: PreviousLevelButton is serialized active and pre-ready initialization disables interaction without hiding the node, so Level 1 can flash a nonexistent previous navigation control before its first validated projection.",
+      "required": true,
+      "sha256": "fdcf728632130302da1af85db3dbbed7c622cd22e6b55ddf14721a825f3610a4",
+      "tokenEstimate": 1201
+    }
+  ]
+}

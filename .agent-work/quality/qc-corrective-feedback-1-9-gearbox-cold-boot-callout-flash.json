@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "qc-corrective-feedback-1-9-gearbox-cold-boot-callout-flash",
+  "producerTaskId": "corrective-feedback-1-9-gearbox-cold-boot-callout-flash",
+  "producerLayerId": "gearbox",
+  "reviewerLayerId": "quality-control",
+  "evidenceMode": "logic-only",
+  "status": "passed",
+  "approvalEvidencePath": "docs/project/QC-LOGIC-ONLY-ADOPTION-20260723.md",
+  "approvalEvidenceSha256": "619c28509cab0942bb3db7aae5dd0768ff5956289e7587f539400860a06d4e5d",
+  "verificationPlanPath": "docs/quality/corrective-feedback-1-9-gearbox-cold-boot-callout-flash/VERIFICATION-PLAN.md",
+  "verificationPlanSha256": "8e4c2c0b5b574ced3e59498ba079aaf3cbfebdbf988bfbfb8d01db1e5cc3be7f",
+  "executionPreflightPath": "docs/quality/corrective-feedback-1-9-gearbox-cold-boot-callout-flash/EXECUTION-PREFLIGHT.md",
+  "executionPreflightSha256": "96eb4934b86854c3bee1592c6c29e7d2ac5ef6d6dbd1c1921fe075b7ccc09b78",
+  "preflightStatus": "pass",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "verdict": "pass",
+      "verificationReportPath": "docs/quality/corrective-feedback-1-9-gearbox-cold-boot-callout-flash/rounds/01/VERIFICATION.md",
+      "verificationReportSha256": "cfaf1f3df43f1587e90b8da207e8115c7b1ca8b74ee55c05e96ffde496f54a60",
+      "scenarioIds": [
+        "F19-SERIALIZED-CALLOUTS-INACTIVE",
+        "F19-SYNCHRONOUS-DEFENSIVE-HIDE",
+        "F19-FRESH-LEVEL-1",
+        "F19-GENUINE-COMPLETED",
+        "F19-GEARBOX-REGRESSION",
+        "F19-COCOS-COLD-BOOT",
+        "F19-FRESH-WEB-BUILD"
+      ],
+      "checks": {
+        "logic": "pass",
+        "runtime": "pass",
+        "build": "pass"
+      },
+      "evidence": {
+        "logic": [
+          {
+            "path": "docs/quality/corrective-feedback-1-9-gearbox-cold-boot-callout-flash/rounds/01/logic/test-output.txt",
+            "sha256": "65a53b6938784fdd8af93c82cca36f10b95b642c61e280a1aaa8e091249e674b"
+          }
+        ],
+        "runtime": [
+          {
+            "path": "docs/quality/corrective-feedback-1-9-gearbox-cold-boot-callout-flash/rounds/01/runtime/runtime-trace.json",
+            "sha256": "424aabdc8e5104e51f9929d8c5e8075a4d427f497497d143c574a977166ce4e8"
+          }
+        ],
+        "build": [
+          {
+            "path": "docs/quality/corrective-feedback-1-9-gearbox-cold-boot-callout-flash/rounds/01/build/build-and-boot.txt",
+            "sha256": "755b6ef924cac8dd72b9e7b71f156b8592decbd055a6f801ebb7507bbba696ee"
+          }
+        ]
+      },
+      "findingIds": [],
+      "reviewedAt": "2026-07-25T13:49:46.692Z"
+    }
+  ],
+  "findings": []
+}

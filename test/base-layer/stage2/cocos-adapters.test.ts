@@ -26,7 +26,16 @@ import { solvePreparedRuntimeLevel } from '../../../assets/app/gameplay/domain/S
 import type { Transform2 } from '../../../assets/app/gameplay/domain/geometry.ts';
 import {
   CocosBaseRunDriver,
+  createCocosPresentationParityDiagnostics,
+  createCocosRenderOrderDiagnostics,
+  isPlatePresentationVisible,
+  isRuntimeDiagnosticsShortcut,
+  isScrewSupportPinEnabled,
+  restoreTargetBoxOccupantDestinations,
+  retireTargetBoxOccupantDestinations,
+  shouldSynchronizeTargetBoxVisual,
   SOURCE_MOTION_TIMING,
+  verticalProgressReveal,
   type BaseAudioCueId,
   type CocosAudioPort,
   type CocosBaseRunPorts,
@@ -64,6 +73,286 @@ test('headless adapter core isolates Cocos and excludes non-Base feature imports
       forbidden,
     );
   }
+});
+
+test('F15-BOX-CONTINUITY generic synchronization cannot mutate a replacing box visual', () => {
+  type BoxVisual = {
+    readonly halfFrames: readonly [string, string];
+    readonly active: boolean;
+    readonly position: readonly [number, number, number];
+    readonly rotation: number;
+    readonly scale: readonly [number, number, number];
+  };
+  let visual: Readonly<BoxVisual> = Object.freeze({
+    halfFrames: Object.freeze(['green', 'green']),
+    active: true,
+    position: Object.freeze([0, 0, 0]),
+    rotation: 0,
+    scale: Object.freeze([1, 1, 1]),
+  });
+  const replacementOwned = visual;
+  const staleProjection: Readonly<BoxVisual> = Object.freeze({
+    halfFrames: Object.freeze(['yellow', 'yellow']),
+    active: true,
+    position: Object.freeze([200, 0, 0]),
+    rotation: 17,
+    scale: Object.freeze([2, 2, 2]),
+  });
+  for (const _reason of ['sibling-settled', 'maintenance', 'coverage-contact']) {
+    if (shouldSynchronizeTargetBoxVisual({ lifecycle: 'replacing' })) {
+      visual = staleProjection;
+    }
+    assert.strictEqual(visual, replacementOwned);
+  }
+
+  visual = Object.freeze({
+    halfFrames: Object.freeze(['brown', 'brown']),
+    active: false,
+    position: Object.freeze([400, 500, 0]),
+    rotation: 0,
+    scale: Object.freeze([1, 1, 1]),
+  });
+  const departedNullReplacement = visual;
+  for (let forcedSync = 0; forcedSync < 3; forcedSync += 1) {
+    if (shouldSynchronizeTargetBoxVisual({ lifecycle: 'replacing' })) {
+      visual = staleProjection;
+    }
+  }
+  assert.strictEqual(visual, departedNullReplacement);
+  assert.equal(shouldSynchronizeTargetBoxVisual({ lifecycle: 'active' }), true);
+  assert.equal(shouldSynchronizeTargetBoxVisual({ lifecycle: 'inactive' }), true);
+});
+
+test('F17-STALE-SCREW retires before held sync, restores rollback, and stays retired on success', () => {
+  const oldA = Object.freeze({ kind: 'target-box' as const, index: 0, slot: 0 });
+  const oldB = Object.freeze({ kind: 'target-box' as const, index: 0, slot: 1 });
+  const unrelated = Object.freeze({ kind: 'temporary-tray' as const, index: 2 });
+  const destinations = new Map<string, typeof oldA | typeof oldB | typeof unrelated>([
+    ['hole-a', oldA],
+    ['hole-b', oldB],
+    ['hole-c', unrelated],
+  ]);
+  const occupants = Object.freeze([
+    Object.freeze({ holeId: 'hole-a', destination: oldA, wasActive: true }),
+    Object.freeze({ holeId: 'hole-b', destination: oldB, wasActive: false }),
+  ]);
+
+  const retired = retireTargetBoxOccupantDestinations(destinations, occupants);
+  assert.equal(destinations.has('hole-a'), false);
+  assert.equal(destinations.has('hole-b'), false);
+  assert.strictEqual(destinations.get('hole-c'), unrelated);
+  assert.deepEqual(
+    retired.map((occupant) => [occupant.holeId, occupant.wasActive]),
+    [['hole-a', true], ['hole-b', false]],
+  );
+  for (const _reason of ['maintenance', 'coverage-contact', 'replacement-settled']) {
+    assert.equal(destinations.has('hole-a'), false);
+    assert.equal(destinations.has('hole-b'), false);
+  }
+
+  const successfulDestinations = new Map(destinations);
+  assert.equal(successfulDestinations.has('hole-a'), false);
+  assert.equal(successfulDestinations.has('hole-b'), false);
+
+  restoreTargetBoxOccupantDestinations(destinations, retired);
+  assert.strictEqual(destinations.get('hole-a'), oldA);
+  assert.strictEqual(destinations.get('hole-b'), oldB);
+  assert.deepEqual(
+    retired.map((occupant) => occupant.wasActive),
+    [true, false],
+    'rollback retains the exact captured node-active state',
+  );
+});
+
+test('F15 runtime parity diagnostics detach immutable box-frame and plate-activity checkpoints', () => {
+  const input = {
+    plates: [{
+      plateId: 'plate-top-3',
+      lifecycle: 'secured',
+      visibleBySnapshot: true,
+      active: true,
+      activeInHierarchy: true,
+    }],
+    targetBoxes: [{
+      boxIndex: 1,
+      lifecycle: 'replacing',
+      domainPaletteId: 'green' as const,
+      active: true,
+      activeInHierarchy: true,
+      local: {
+        x: 0,
+        y: 500,
+        rotationDegrees: 0,
+        scaleX: 1,
+        scaleY: 1,
+      },
+      halves: [
+        {
+          name: 'TargetBoxHalf:1:mirrored',
+          active: true,
+          activeInHierarchy: true,
+          frameId: 'frame-green',
+          framePaletteId: 'green' as const,
+        },
+        {
+          name: 'TargetBoxHalf:1:normal',
+          active: true,
+          activeInHierarchy: true,
+          frameId: 'frame-green',
+          framePaletteId: 'green' as const,
+        },
+      ],
+    }],
+  };
+  const diagnostics = createCocosPresentationParityDiagnostics(input);
+  input.plates[0].active = false;
+  input.targetBoxes[0].local.y = 0;
+  input.targetBoxes[0].halves[0].frameId = 'stale-yellow';
+
+  assert.equal(diagnostics.plates[0].active, true);
+  assert.equal(diagnostics.targetBoxes[0].lifecycle, 'replacing');
+  assert.equal(diagnostics.targetBoxes[0].local.y, 500);
+  assert.deepEqual(
+    diagnostics.targetBoxes[0].halves.map((half) => half.frameId),
+    ['frame-green', 'frame-green'],
+  );
+  assert.equal(Object.isFrozen(diagnostics), true);
+  assert.equal(Object.isFrozen(diagnostics.plates), true);
+  assert.equal(Object.isFrozen(diagnostics.plates[0]), true);
+  assert.equal(Object.isFrozen(diagnostics.targetBoxes), true);
+  assert.equal(Object.isFrozen(diagnostics.targetBoxes[0]), true);
+  assert.equal(Object.isFrozen(diagnostics.targetBoxes[0].local), true);
+  assert.equal(Object.isFrozen(diagnostics.targetBoxes[0].halves), true);
+  assert.equal(Object.isFrozen(diagnostics.targetBoxes[0].halves[0]), true);
+});
+
+test('F16 render-order diagnostics detach and freeze root, slot and HUD facts', () => {
+  const input = {
+    orderedChildren: [
+      'GameplayBackgroundFill',
+      'GameplayBackground',
+      'GameplaySkyFill',
+      'TemporaryTrayBackdropRoot',
+      'BoardRoot',
+      'HudRoot',
+    ],
+    indices: {
+      backgrounds: [0, 1, 2],
+      temporaryTrayBackdropRoot: 3,
+      boardRoot: 4,
+      hudRoot: 5,
+      activeOverlay: null,
+    },
+    invariant: true,
+    temporaryTray: {
+      name: 'TemporaryTray',
+      parent: 'TemporaryTrayBackdropRoot',
+      siblingIndex: 0,
+    },
+    traySlots: Array.from({ length: 5 }, (_, slotIndex) => ({
+      slotIndex,
+      name: `TrayHole:${slotIndex}`,
+      parent: 'TemporaryTrayBackdropRoot',
+      siblingIndex: slotIndex + 1,
+    })),
+    targetBoxes: Array.from({ length: 3 }, (_, boxIndex) => ({
+      boxIndex,
+      name: `TargetBox:${boxIndex}`,
+      parent: 'HudRoot',
+      siblingIndex: boxIndex + 3,
+    })),
+  };
+  const diagnostics = createCocosRenderOrderDiagnostics(input);
+  input.orderedChildren[3] = 'mutated';
+  input.indices.backgrounds[0] = 99;
+  input.traySlots[0].parent = 'HudRoot';
+  input.targetBoxes[0].parent = 'TemporaryTrayBackdropRoot';
+
+  assert.equal(diagnostics.orderedChildren[3], 'TemporaryTrayBackdropRoot');
+  assert.deepEqual(diagnostics.indices.backgrounds, [0, 1, 2]);
+  assert.equal(diagnostics.traySlots[0].parent, 'TemporaryTrayBackdropRoot');
+  assert.equal(diagnostics.targetBoxes[0].parent, 'HudRoot');
+  assert.equal(diagnostics.invariant, true);
+  assert.equal(Object.isFrozen(diagnostics), true);
+  assert.equal(Object.isFrozen(diagnostics.orderedChildren), true);
+  assert.equal(Object.isFrozen(diagnostics.indices), true);
+  assert.equal(Object.isFrozen(diagnostics.indices.backgrounds), true);
+  assert.equal(Object.isFrozen(diagnostics.temporaryTray), true);
+  assert.equal(Object.isFrozen(diagnostics.traySlots), true);
+  assert.equal(Object.isFrozen(diagnostics.traySlots[0]), true);
+  assert.equal(Object.isFrozen(diagnostics.targetBoxes), true);
+  assert.equal(Object.isFrozen(diagnostics.targetBoxes[0]), true);
+});
+
+test('F15 production diagnostics shortcut accepts only the exact configured D key', () => {
+  assert.equal(isRuntimeDiagnosticsShortcut(68, 68), true);
+  assert.equal(isRuntimeDiagnosticsShortcut(67, 68), false);
+  assert.equal(isRuntimeDiagnosticsShortcut(69, 68), false);
+  assert.equal(isRuntimeDiagnosticsShortcut(Number.NaN, 68), false);
+  assert.equal(isRuntimeDiagnosticsShortcut(68, Number.NaN), false);
+});
+
+test('F18-ALL-PLATES-VISIBLE presentation activity is lifecycle-only', () => {
+  const plates = [
+    { id: 'plate-secured', lifecycle: 'secured' as const, dynamic: false },
+    { id: 'plate-released', lifecycle: 'released' as const, dynamic: true },
+    { id: 'plate-falling', lifecycle: 'falling' as const, dynamic: true },
+    { id: 'plate-removed', lifecycle: 'removed' as const, dynamic: false },
+  ];
+  assert.deepEqual(
+    plates
+      .filter((plate) => isPlatePresentationVisible(plate))
+      .map((plate) => plate.id),
+    ['plate-secured', 'plate-released', 'plate-falling'],
+  );
+});
+
+test('F18-ALL-PLATES-VISIBLE initial projection covers every plate in Levels 1-10', () => {
+  const expectedPlateTotals = Object.freeze([4, 6, 15, 13, 11, 13, 18, 24, 15, 13]);
+  const repository = productionRepository();
+  const matrix = expectedPlateTotals.map((expectedPlateCount, levelIndex) => {
+    const prepared = mustValue(repository.prepareForProduction(Object.freeze({
+      levelIndex,
+      randomSeed: 0,
+    }) as ScrewPuzzleRunInput));
+    const snapshot = ScrewPuzzleDomain.fromPrepared(prepared).snapshot();
+    const presentationVisibleIds = snapshot.plates
+      .filter((plate) => isPlatePresentationVisible(plate))
+      .map((plate) => plate.id);
+    assert.equal(snapshot.plates.length, expectedPlateCount, `Level ${levelIndex + 1} total`);
+    assert.equal(
+      presentationVisibleIds.length,
+      expectedPlateCount,
+      `Level ${levelIndex + 1} initial presentation`,
+    );
+    assert.deepEqual(
+      presentationVisibleIds,
+      snapshot.plates.map((plate) => plate.id),
+      `Level ${levelIndex + 1} preserves all non-removed plates`,
+    );
+    return Object.freeze({
+      level: levelIndex + 1,
+      legacyBandCount: snapshot.visiblePlateIds.length,
+      presentationCount: presentationVisibleIds.length,
+    });
+  });
+
+  assert.deepEqual(matrix[2], {
+    level: 3,
+    legacyBandCount: 8,
+    presentationCount: 15,
+  });
+});
+
+test('F18-ALL-PLATES-VISIBLE moving legacy bands cannot reveal an already-visible plate', () => {
+  const lowerPlate = Object.freeze({ id: 'plate-lower', lifecycle: 'secured' as const });
+  const initialLegacyBand = new Set(['plate-upper']);
+  const shiftedLegacyBand = new Set(['plate-upper', 'plate-lower']);
+  assert.equal(initialLegacyBand.has(lowerPlate.id), false);
+  assert.equal(shiftedLegacyBand.has(lowerPlate.id), true);
+  assert.equal(isPlatePresentationVisible(lowerPlate), true);
+  assert.equal(isPlatePresentationVisible(lowerPlate), true);
+  assert.equal(isPlatePresentationVisible({ ...lowerPlate, lifecycle: 'removed' }), false);
 });
 
 test('Cocos input wrapper uses explicit TOUCH_END nodes and its pure seam disposes once', async () => {
@@ -159,6 +448,60 @@ test('source timing contract is immutable and schedules the one-second plate pol
   assert.equal(result.ok, false);
   if (result.ok) assert.fail('Expected typed cancellation.');
   assert.equal(result.error.code, 'cancelled');
+});
+
+test('pure screw-pin policy tracks dynamic owner and present/reserved/removed lifecycles', () => {
+  const activePins = (holeLifecycles: readonly ('present' | 'reserved' | 'removed')[]) =>
+    holeLifecycles.filter((holeLifecycle) => isScrewSupportPinEnabled({
+      holeLifecycle,
+      ownerLifecycle: 'secured',
+      ownerDynamic: true,
+    })).length;
+
+  assert.equal(activePins(['present', 'present']), 2);
+  assert.equal(activePins(['present', 'reserved']), 1);
+  assert.equal(activePins(['reserved', 'removed']), 0);
+  assert.equal(isScrewSupportPinEnabled({
+    holeLifecycle: 'present',
+    ownerLifecycle: 'secured',
+    ownerDynamic: false,
+  }), false);
+  assert.equal(isScrewSupportPinEnabled({
+    holeLifecycle: 'present',
+    ownerLifecycle: 'removed',
+    ownerDynamic: true,
+  }), false);
+
+  const reserved = isScrewSupportPinEnabled({
+    holeLifecycle: 'reserved',
+    ownerLifecycle: 'secured',
+    ownerDynamic: true,
+  });
+  const rolledBack = isScrewSupportPinEnabled({
+    holeLifecycle: 'present',
+    ownerLifecycle: 'secured',
+    ownerDynamic: true,
+  });
+  assert.equal(reserved, false, 'reservation disables its pin before animation');
+  assert.equal(rolledBack, true, 'rollback to present restores its pin');
+});
+
+test('pure vertical progress geometry keeps its bottom fixed at 0, 50 and 100 percent', () => {
+  assert.deepEqual(verticalProgressReveal(0), {
+    ratio: 0,
+    height: 0,
+    bottomOffset: 0,
+  });
+  assert.deepEqual(verticalProgressReveal(0.5), {
+    ratio: 0.5,
+    height: 48,
+    bottomOffset: 0,
+  });
+  assert.deepEqual(verticalProgressReveal(1), {
+    ratio: 1,
+    height: 96,
+    bottomOffset: 0,
+  });
 });
 
 test('Lab cancellation uses the same driver decision and stays idempotent', async () => {
@@ -474,19 +817,39 @@ test('three distinct boxes replace in one max-time wave and settle exactly once'
   }
   const gates = [0, 1, 2].map((boxIndex) => {
     const gate = deferred<boolean>();
-    presentation.replacementShakeGates.set(boxIndex, gate);
+    presentation.replacementTransitionGates.set(boxIndex, gate);
     return gate;
   });
   const finalTaps = ['hole-2', 'hole-5', 'hole-8'].map((holeId) => input.tap(holeId));
-  await waitFor(() => presentation.replacements.length === 3);
+  await waitFor(() => presentation.replacementTransitions.length === 3);
 
   assert.deepEqual(presentation.replacements.map(
     (request) => request.action.boxIndex,
   ).toSorted(), [0, 1, 2]);
-  assert.equal(presentation.replacementTransitions.length, 0);
+  assert.equal(presentation.replacementTransitions.length, 3);
   assert.equal(presentation.maxReplacementInFlight, 3);
   assert.equal(new Set(presentation.replacementStartedTransactionIds).size, 3);
   assert.equal(replacementSettlements.size, 0, 'no branch settles before the shared barrier');
+  for (const request of presentation.replacementTransitions) {
+    const visual = presentation.boxVisuals.get(request.action.boxIndex);
+    assert.deepEqual(
+      visual?.halfFrames,
+      [request.action.replacementPaletteId, request.action.replacementPaletteId],
+    );
+  }
+  const replacementOwnedVisuals = new Map(
+    Array.from(presentation.boxVisuals, ([index, visual]) => [index, visual]),
+  );
+  for (let forcedSync = 0; forcedSync < 3; forcedSync += 1) {
+    await presentation.synchronize(session.snapshot(), 'maintenance');
+  }
+  for (const [index, visual] of replacementOwnedVisuals) {
+    assert.strictEqual(
+      presentation.boxVisuals.get(index),
+      visual,
+      `forced synchronization mutated replacing box ${index}`,
+    );
+  }
   const branchDurations = presentation.replacements.map((request) =>
     replacementBranchDuration(request));
   for (const duration of branchDurations) assert.ok(Math.abs(duration - 1.2) < 1e-9);
@@ -495,9 +858,17 @@ test('three distinct boxes replace in one max-time wave and settle exactly once'
     'the dispatch barrier proves wave makespan follows max(branch), not sum(branches)',
   );
 
-  for (const gate of gates) gate.resolve(true);
+  gates[0].resolve(true);
+  await waitFor(() => replacementSettlements.size === 1);
+  for (const index of [1, 2]) {
+    assert.strictEqual(
+      presentation.boxVisuals.get(index),
+      replacementOwnedVisuals.get(index),
+      `sibling settlement mutated replacing box ${index}`,
+    );
+  }
+  for (const gate of gates.slice(1)) gate.resolve(true);
   await Promise.all(finalTaps);
-  assert.equal(presentation.replacementTransitions.length, 3);
   assert.equal(new Set(presentation.replacementCompletedTransactionIds).size, 3);
   assert.equal(countCue(audio.cues, 'audio.booster-collect'), 3);
   assert.equal(presentation.syncReasons.filter(
@@ -511,6 +882,98 @@ test('three distinct boxes replace in one max-time wave and settle exactly once'
   assert.equal(state.activeReplacementCount, 0);
   assert.equal(state.outstandingReservationCount, 0);
   assert.deepEqual(state.boxes.map((box) => box.paletteId), ['orange', 'brown', 'yellow']);
+
+  input.cancel();
+  const decision = await execution;
+  assert.equal(decision.ok, true);
+  if (!decision.ok) assert.fail(`Expected cancellation decision: ${decision.error.message}`);
+  await driver.cleanup(session);
+});
+
+test('F15-BOX-CONTINUITY null replacements survive forced and sibling syncs then settle inactive once', async () => {
+  const level = mustValue(productionRepository().prepareForProduction(
+    Object.freeze({ levelIndex: 0, randomSeed: 0 }) as ScrewPuzzleRunInput,
+  ));
+  const trace: string[] = [];
+  const input = new FakeInputPort(trace);
+  const scheduler = new FakeSchedulingPort(trace);
+  const physics = new FakePhysicsPort(trace);
+  const presentation = new FakePresentationPort(trace);
+  const audio = new FakeAudioPort(trace);
+  const driver = new CocosBaseRunDriver({ input, scheduling: scheduler, physics, presentation, audio });
+  const replacementSettlements = new Map<string, number>();
+  const session = createDomainSession(
+    level,
+    new ScrewPuzzleDomain(syntheticNullReplacementSeed()),
+    {
+      onReplacementSettlement: (transactionId) => {
+        replacementSettlements.set(
+          transactionId,
+          (replacementSettlements.get(transactionId) ?? 0) + 1,
+        );
+      },
+    },
+  );
+  const execution = driver.execute(session);
+  await waitFor(() => input.bound);
+
+  for (const holeId of ['hole-0', 'hole-1', 'hole-3', 'hole-4']) {
+    await input.tap(holeId);
+  }
+  const gates = [0, 1].map((boxIndex) => {
+    const gate = deferred<boolean>();
+    presentation.replacementTransitionGates.set(boxIndex, gate);
+    return gate;
+  });
+  const finalTaps = ['hole-2', 'hole-5'].map((holeId) => input.tap(holeId));
+  await waitFor(() => presentation.replacementTransitions.length === 2);
+
+  assert.ok(presentation.replacementTransitions.every(
+    (request) => request.action.replacementPaletteId === null,
+  ));
+  assert.deepEqual(
+    session.snapshot().boxes.slice(0, 2).map((box) => box.lifecycle),
+    ['replacing', 'replacing'],
+  );
+  const animationOwned = new Map(
+    [0, 1].map((index) => [index, presentation.boxVisuals.get(index)]),
+  );
+  for (const [index, visual] of animationOwned) {
+    assert.equal(visual?.active, false, `null replacement box ${index} must be departed`);
+    assert.deepEqual(visual?.position, [index, 500, 0]);
+  }
+
+  for (let forcedSync = 0; forcedSync < 3; forcedSync += 1) {
+    await presentation.synchronize(session.snapshot(), 'maintenance');
+  }
+  for (const [index, visual] of animationOwned) {
+    assert.strictEqual(
+      presentation.boxVisuals.get(index),
+      visual,
+      `forced sync mutated null replacement box ${index}`,
+    );
+  }
+
+  gates[0].resolve(true);
+  await waitFor(() => replacementSettlements.size === 1);
+  assert.strictEqual(
+    presentation.boxVisuals.get(1),
+    animationOwned.get(1),
+    'sibling settlement repainted, reactivated or repositioned the held null replacement',
+  );
+  gates[1].resolve(true);
+  await Promise.all(finalTaps);
+
+  for (const request of presentation.replacementTransitions) {
+    assert.equal(replacementSettlements.get(request.action.transactionId), 1);
+  }
+  assert.deepEqual(
+    session.snapshot().boxes.slice(0, 2).map((box) => box.lifecycle),
+    ['inactive', 'inactive'],
+  );
+  for (const index of [0, 1]) {
+    assert.equal(presentation.boxVisuals.get(index)?.active, false);
+  }
 
   input.cancel();
   const decision = await execution;
@@ -650,6 +1113,34 @@ test('coverage contacts are reference-counted by stable identity and preserve la
   assert.equal(result.ok, false);
   if (result.ok) assert.fail('Expected typed cancellation.');
   assert.equal(result.error.code, 'cancelled');
+});
+
+test('each tap samples live plate transforms before coverage validation', async () => {
+  const domain = new ScrewPuzzleDomain(syntheticMovingCoverageSeed());
+  const harness = await startDomainHarness(domain);
+  const high = domain.snapshot().plates.find((plate) => plate.id === 'plate-high');
+  assert.ok(high);
+
+  harness.physics.samples = Object.freeze([Object.freeze({
+    plateId: 'plate-high',
+    transform: Object.freeze({ ...high.transform, x: 117 }),
+    dynamic: true,
+  })]);
+  await harness.input.tap('hole-0');
+  assert.equal(harness.presentation.rejections.at(-1)?.reason, 'covered-by-higher-layer');
+  assert.equal(harness.presentation.transfers.length, 0);
+
+  harness.physics.samples = Object.freeze([Object.freeze({
+    plateId: 'plate-high',
+    transform: Object.freeze({ ...high.transform, x: 117.000001 }),
+    dynamic: true,
+  })]);
+  await harness.input.tap('hole-0');
+  assert.equal(harness.presentation.transfers.at(-1)?.transfer.holeId, 'hole-0');
+  assert.equal(domain.snapshot().holes.find((hole) => hole.id === 'hole-0')?.lifecycle, 'removed');
+
+  harness.input.cancel();
+  await harness.run;
 });
 
 test('concurrent cleanup shares one teardown and makes delayed or retired callbacks inert', async () => {
@@ -800,6 +1291,29 @@ async function startHarness(levelIndex: number, randomSeed: number) {
   };
 }
 
+async function startDomainHarness(domain: ScrewPuzzleDomain) {
+  const prepared = mustValue(productionRepository().prepareForProduction({
+    levelIndex: 0,
+    randomSeed: 0,
+  } as ScrewPuzzleRunInput));
+  const trace: string[] = [];
+  const input = new FakeInputPort(trace);
+  const scheduler = new FakeSchedulingPort(trace);
+  const physics = new FakePhysicsPort(trace);
+  const presentation = new FakePresentationPort(trace);
+  const audio = new FakeAudioPort(trace);
+  const driver = new CocosBaseRunDriver({
+    input,
+    scheduling: scheduler,
+    physics,
+    presentation,
+    audio,
+  });
+  const run = driver.execute(createDomainSession(prepared, domain));
+  await waitFor(() => input.bound);
+  return { run, input, scheduler, physics, presentation, audio, driver, trace };
+}
+
 class FakeInputPort implements CocosInputPort {
   handlers: Readonly<CocosInputHandlers> | null = null;
   retiredHandlers: Readonly<CocosInputHandlers> | null = null;
@@ -934,6 +1448,17 @@ class FakePhysicsPort implements CocosPhysicsPort {
   }
 }
 
+interface FakeBoxVisual {
+  readonly halfFrames: readonly [
+    PaletteId | null,
+    PaletteId | null,
+  ];
+  readonly active: boolean;
+  readonly position: readonly [number, number, number];
+  readonly rotation: number;
+  readonly scale: readonly [number, number, number];
+}
+
 class FakePresentationPort implements CocosPresentationPort {
   mountCount = 0;
   unmountCount = 0;
@@ -952,6 +1477,8 @@ class FakePresentationPort implements CocosPresentationPort {
   nextReplacementTransitionResult = true;
   transferLiftGate: Deferred<boolean> | null = null;
   readonly replacementShakeGates = new Map<number, Deferred<boolean>>();
+  readonly replacementTransitionGates = new Map<number, Deferred<boolean>>();
+  readonly boxVisuals = new Map<number, Readonly<FakeBoxVisual>>();
   readonly replacementInFlightTransactionIds = new Set<string>();
   readonly replacementStartedTransactionIds: string[] = [];
   readonly replacementCompletedTransactionIds: string[] = [];
@@ -973,13 +1500,15 @@ class FakePresentationPort implements CocosPresentationPort {
   ): Promise<void> {
     this.mountCount += 1;
     this.mountedSnapshot = snapshot;
+    this.#synchronizeBoxVisuals(snapshot);
     this.trace.push('presentation:mount');
   }
 
   async synchronize(
-    _snapshot: Readonly<DomainSnapshot>,
+    snapshot: Readonly<DomainSnapshot>,
     reason: PresentationSyncReason,
   ): Promise<void> {
+    this.#synchronizeBoxVisuals(snapshot);
     this.syncReasons.push(reason);
     this.trace.push(`presentation:synchronize:${reason}`);
   }
@@ -1036,11 +1565,41 @@ class FakePresentationPort implements CocosPresentationPort {
   ): Promise<boolean> {
     this.replacementTransitions.push(request);
     this.trace.push(`replacement:transition:${request.action.transactionId}`);
-    const result = this.nextReplacementTransitionResult;
-    this.nextReplacementTransitionResult = true;
+    const prior = this.boxVisuals.get(request.action.boxIndex);
+    const replacementPaletteId = request.action.replacementPaletteId;
+    this.boxVisuals.set(request.action.boxIndex, Object.freeze({
+      halfFrames: replacementPaletteId
+        ? Object.freeze([replacementPaletteId, replacementPaletteId])
+        : prior?.halfFrames ?? Object.freeze([null, null]),
+      active: replacementPaletteId !== null,
+      position: replacementPaletteId
+        ? Object.freeze([request.action.boxIndex, 0, 0])
+        : Object.freeze([request.action.boxIndex, 500, 0]),
+      rotation: prior?.rotation ?? 0,
+      scale: prior?.scale ?? Object.freeze([1, 1, 1]),
+    }));
+    const gate = this.replacementTransitionGates.get(request.action.boxIndex);
+    const result = gate ? await gate.promise : this.nextReplacementTransitionResult;
+    if (!gate) this.nextReplacementTransitionResult = true;
     this.replacementInFlightTransactionIds.delete(request.action.transactionId);
     this.replacementCompletedTransactionIds.push(request.action.transactionId);
     return result;
+  }
+
+  #synchronizeBoxVisuals(snapshot: Readonly<DomainSnapshot>): void {
+    for (const box of snapshot.boxes) {
+      if (!shouldSynchronizeTargetBoxVisual(box)) continue;
+      const prior = this.boxVisuals.get(box.index);
+      this.boxVisuals.set(box.index, Object.freeze({
+        halfFrames: box.paletteId
+          ? Object.freeze([box.paletteId, box.paletteId])
+          : prior?.halfFrames ?? Object.freeze([null, null]),
+        active: box.lifecycle !== 'inactive',
+        position: Object.freeze([box.index, 0, 0]),
+        rotation: 0,
+        scale: Object.freeze([1, 1, 1]),
+      }));
+    }
   }
 
   async animateDrainLift(request: Readonly<DrainAnimationRequest>): Promise<boolean> {
@@ -1211,6 +1770,48 @@ function syntheticDrainSeed(): Readonly<DomainSeed> {
   return Object.freeze({ board, targetColorQueue, colorInventory });
 }
 
+function syntheticMovingCoverageSeed(): Readonly<DomainSeed> {
+  const base = syntheticDrainSeed();
+  const lowHoleIds = base.board.holes.slice(0, 6).map((hole) => hole.id);
+  const highHoleIds = base.board.holes.slice(6).map((hole) => hole.id);
+  return Object.freeze({
+    ...base,
+    board: Object.freeze({
+      ...base.board,
+      layerCount: 2,
+      plates: Object.freeze([
+        Object.freeze({
+          ...base.board.plates[0],
+          id: 'plate-low',
+          layerIndex: 0,
+          holeIds: Object.freeze(lowHoleIds),
+        }),
+        Object.freeze({
+          ...base.board.plates[0],
+          id: 'plate-high',
+          sourceFileId: 'synthetic-high',
+          layerIndex: 1,
+          childOrder: 0,
+          transform: Object.freeze({
+            x: 200,
+            y: 0,
+            rotationDegrees: 0,
+            scaleX: 1,
+            scaleY: 1,
+          }),
+          holeIds: Object.freeze(highHoleIds),
+        }),
+      ]),
+      holes: Object.freeze(base.board.holes.map((hole, index) => Object.freeze({
+        ...hole,
+        plateId: index < 6 ? 'plate-low' : 'plate-high',
+        layerIndex: index < 6 ? 0 : 1,
+        blockingPlateIds: Object.freeze([]),
+      }))),
+    }),
+  });
+}
+
 function syntheticReplacementBatchSeed(): Readonly<DomainSeed> {
   const targetColorQueue: readonly PaletteId[] = Object.freeze([
     'yellow', 'green', 'pink', 'orange', 'brown', 'yellow',
@@ -1227,6 +1828,54 @@ function syntheticReplacementBatchSeed(): Readonly<DomainSeed> {
     plates: Object.freeze([Object.freeze({
       id: 'plate-0',
       sourceFileId: 'synthetic-replacement-batch',
+      archetypeId: 'Plate_3H_1',
+      layerIndex: 0,
+      childOrder: 0,
+      transform: Object.freeze({
+        x: 0,
+        y: 0,
+        rotationDegrees: 0,
+        scaleX: 1,
+        scaleY: 1,
+      }),
+      holeIds: Object.freeze(holeIds),
+    })]),
+    holes: Object.freeze(colors.map((paletteId, holeIndex) => Object.freeze({
+      id: `hole-${holeIndex}`,
+      holeIndex,
+      plateId: 'plate-0',
+      layerIndex: 0,
+      localCenter: Object.freeze({ x: holeIndex * 60, y: 0 }),
+      paletteId,
+      blockingPlateIds: Object.freeze([]),
+    }))),
+  });
+  const palette: readonly PaletteId[] = ['yellow', 'green', 'pink', 'orange', 'brown'];
+  const colorInventory: readonly Readonly<PaletteInventoryFact>[] = Object.freeze(
+    palette.map((paletteId) => Object.freeze({
+      paletteId,
+      totalScrewCount: colors.filter((color) => color === paletteId).length,
+    })),
+  );
+  return Object.freeze({ board, targetColorQueue, colorInventory });
+}
+
+function syntheticNullReplacementSeed(): Readonly<DomainSeed> {
+  const targetColorQueue: readonly PaletteId[] = Object.freeze([
+    'yellow', 'green', 'pink',
+  ]);
+  const colors: readonly PaletteId[] = Object.freeze(
+    targetColorQueue.flatMap((paletteId) => [paletteId, paletteId, paletteId]),
+  );
+  const holeIds = colors.map((_, index) => `hole-${index}`);
+  const board: RuntimeBoardDefinition = Object.freeze({
+    sourceLayoutId: 'SyntheticNullReplacement',
+    sourceLayoutDigest: '2'.repeat(64),
+    rootOffsetX: 0,
+    layerCount: 1,
+    plates: Object.freeze([Object.freeze({
+      id: 'plate-0',
+      sourceFileId: 'synthetic-null-replacement',
       archetypeId: 'Plate_3H_1',
       layerIndex: 0,
       childOrder: 0,

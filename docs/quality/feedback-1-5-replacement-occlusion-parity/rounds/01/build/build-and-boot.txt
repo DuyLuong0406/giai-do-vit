@@ -1,0 +1,80 @@
+Feedback 1.5 independent QC - round 01 build evidence
+Date: 2026-07-25
+Task: corrective-feedback-1-5-replacement-occlusion-parity
+Source HEAD: d1291e85175cf9da62fde2e79aa7563170acb1b9
+Evidence mode: logic-only; no images
+
+RESULT: FAIL
+
+Fresh Creator 3.8.8 Web Mobile build
+------------------------------------
+Authenticated Cocos Skills request:
+POST http://127.0.0.1:1921/skill/build_start
+Body: {"platform":"web-mobile"}
+Started: 2026-07-25T07:02:46.6020995Z
+Finished: 2026-07-25T07:02:46.6906565Z
+HTTP status: 200
+Skill status: error
+Exact error:
+Build failed to start: Message does not exist: builder - build
+
+The project-pinned Skills For Cocos 1.3.0 implementation calls the unsupported
+Creator 3.8.8 message builder/build. The available Creator builder contract uses
+builder/add-task. The already-open framework request
+.agent-work/framework-requests/cocos-skills-builder-message-v1.json records
+that integration defect; this QC round does not edit framework or producer
+source.
+
+CLI fallback while Creator is open
+----------------------------------
+The project-orchestrator CLI attempt for output web-mobile-f18 was blocked by
+the live Editor's asset-db/profile lock. No build/web-mobile-f18 artifact was
+created.
+
+Build directory after the REST attempt:
+- web-mobile-f14, last write 2026-07-25 11:33:08 local
+- web-mobile-f15, last write 2026-07-25 11:44:16 local
+- web-mobile-f16, last write 2026-07-25 12:07:57 local
+- web-mobile-f17, last write 2026-07-25 12:11:10 local
+- web-mobile-f18: absent
+
+The f14-f17 outputs predate this final QC build attempt and cannot satisfy the
+locked requirement for a fresh artifact from the reviewed dirty source.
+
+Standalone boot
+---------------
+NOT RUN: there is no fresh f18 entry point to serve. Consequently this round
+has no fresh artifact digest, standalone boot/input markers or standalone
+browser-console result. Reusing the live Creator preview at 127.0.0.1:7456 or
+an earlier build would be stale-evidence reuse and is forbidden by the plan.
+
+Reviewed dirty source inventory
+-------------------------------
+assets/app/gameplay/domain/ScrewPuzzleDomain.ts
+  374071a2fc236e6304047f5e61e313290b8d814a820b7d4fe7a10ba4cc7590b5
+assets/app/gameplay/presentation/CocosBaseRunDriver.ts
+  35b05116ca8c6032cd83caa0c2fb2ab375f00e6d593b4b1ad5b67a866d5a65f7
+assets/app/gameplay/presentation/CocosBaseScenePorts.ts
+  d6a836c45486b088b7d3e705c522efc04d1a0944e2b368acb15f25444ac7ab27
+test/base-layer/stage2/cocos-adapters.test.ts
+  69d6439fa85f67804be1f67f8e3a04c8b62e3d629cd4b5ec1a016724368294a9
+test/base-layer/stage2/domain-transactions.test.ts
+  3f415572adb88830d830c7860d59d941d89ab931cf13916c660a05f795a3e6d3
+test/base-layer/stage2/cocos-components.test.ts
+  41624978bb22690a8e67df8fa3a8330a39d28bd3382fbfc32cf16d0452f403bf
+
+Finding F15-QC-FRESH-BUILD-001
+------------------------------
+Dimension: build
+Severity: high
+Owner: base-layer
+
+Required next action:
+1. Close Cocos Creator so the asset-db/profile lock is released.
+2. Run a fresh Creator 3.8.8 Web Mobile build whose start scene is the
+   full-game GearboxLab scene and whose output is a new f18 artifact.
+3. Serve that exact artifact standalone.
+4. Record source/artifact SHA-256, boot/input markers and zero fatal/uncaught
+   browser-console errors.
+
+Until those steps pass, F15-BUILD-BOOT fails and QC cannot be PASS.

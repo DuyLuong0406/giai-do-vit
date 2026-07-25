@@ -78,9 +78,9 @@
       "path": "docs/base-layer/ACCEPTANCE.md",
       "purpose": "Base Layer acceptance IDs.",
       "required": true,
-      "sha256": "ed512af36a8cc434af9931876e1b9862ecbfc9478b3f350eb16d77b40b55f800",
-      "tokenEstimate": 6642
+      "sha256": "d698acb3333ddaa0e2e7e877e531f110afd47dbd55eb156a66fff97cd3043ff0",
+      "tokenEstimate": 7830
     }
   ],
-  "generatedAt": "2026-07-24T09:40:53.470Z"
+  "generatedAt": "2026-07-25T12:33:50.485Z"
 }

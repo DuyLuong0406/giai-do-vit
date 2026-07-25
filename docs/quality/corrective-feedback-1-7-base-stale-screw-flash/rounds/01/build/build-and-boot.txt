@@ -1,0 +1,41 @@
+Feedback 1.7 Base stale-screw flash — independent QC round 01 build
+Date: 2026-07-25
+Evidence mode: logic-only
+
+Build route
+
+- Cocos Skills REST `build_start` result:
+  unsupported by the installed Editor message surface
+  (`Message does not exist: builder - build`).
+- Approved fallback: direct Cocos Creator 3.8.8 CLI.
+- Creator CLI exit: 36, the established successful completion code.
+- Output: build/web-mobile-f20
+- Platform: web-mobile
+- Build log: temp/builder/log/web-mobile-f20.log
+- Log result: `build Task (web-mobile-f20) Finished in (41 s)`
+- Artifact files: 232
+- Artifact bytes: 9,788,234
+
+Artifact identity
+
+- build/web-mobile-f20/src/settings.json
+  4272e364a3e6ecd7d7ea1a67ba21b06572c41fbff3124cb0bb22b9fcf554319f
+- temp/builder/log/web-mobile-f20.log
+  45850d96a68c99b04135a913afa511e42c294e4005c0724c71c578e3a1495356
+- build/web-mobile-f20/index.html
+  b7d94252fd86accb2d516208f661cadcc829b2da9c6c1c60886df3e042f4cbba
+
+Standalone objective boot
+
+- document ready state: complete
+- canvas elements: 1
+- browser errors: 0
+- browser warnings: 0
+- fatal/uncaught errors: 0
+
+The unsupported REST message is a tooling-surface limitation, not a build
+failure; the documented Creator CLI fallback produced and booted a fresh
+artifact successfully. No screenshot, viewport or subjective build-quality
+claim is present.
+
+RESULT: PASS

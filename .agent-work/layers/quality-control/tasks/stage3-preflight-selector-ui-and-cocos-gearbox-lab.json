@@ -34,10 +34,10 @@
   "quality": {
     "mode": "enabling-only"
   },
-  "needsRevalidation": false,
+  "needsRevalidation": true,
   "completionEvidencePaths": [
     "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/VERIFICATION-PLAN.md",
     "docs/quality/stage3-implement-selector-ui-and-cocos-gearbox-lab/EXECUTION-PREFLIGHT.md",
-    ".agent-work/quality/qc-stage3-selector-ui-and-cocos-gearbox-lab.json"
+    ".agent-work/integrity-archive/qc-integrity-20260725/originals/.agent-work/quality/qc-stage3-selector-ui-and-cocos-gearbox-lab.json"
   ]
 }

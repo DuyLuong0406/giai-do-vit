@@ -16,8 +16,8 @@
       "path": "docs/project/FRAMEWORK-IMPROVEMENTS.yaml",
       "purpose": "Current project-owned learning ledger and existing checkpoint/entry IDs.",
       "required": true,
-      "sha256": "22ad508acb4ecef501f7dcca0104006520f04661649358fe09c8cec8a17aeefc",
-      "tokenEstimate": 38737
+      "sha256": "90c3764a527731d99bb404d4a1409755be567b552fde1d0d45c94ba10c834a6c",
+      "tokenEstimate": 38748
     },
     {
       "path": ".agent-work/requests/stage1-refrozen-base-contract-framework-learning-20260720.json",
@@ -37,8 +37,8 @@
       "path": "docs/base-layer/REVIEW-GUIDE.md",
       "purpose": "Completion Review Guide defining the refrozen Base objective, risks, verification and next closed gate.",
       "required": true,
-      "sha256": "bad315578e29c5b590c0ff4fb4a1a5b46e500511d3429b6d81b29f63d14a6dbd",
-      "tokenEstimate": 2607
+      "sha256": "ccb4ae8e1b1633440d28ae568ed193d869276972148e978ee2ef63016ec5dc1e",
+      "tokenEstimate": 3649
     },
     {
       "path": "assets/app/gameplay/contracts/level-catalog.ts",
@@ -55,5 +55,5 @@
       "tokenEstimate": 7939
     }
   ],
-  "generatedAt": "2026-07-24T10:13:38.925Z"
+  "generatedAt": "2026-07-25T12:33:51.406Z"
 }
